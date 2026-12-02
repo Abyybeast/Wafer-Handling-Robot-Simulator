@@ -1,7 +1,8 @@
 #!/usr/bin/python3
 """Grid router for the WRH-E01 board (our own code; Freerouting could not be run in this environment).
 
-Board: 4 layers, F.Cu and B.Cu for routing, In1 = GND plane, In2 = +24 V plane (gen_pcb.py). Grid 0.1 mm.
+Board: 4 layers. F.Cu and B.Cu for routing; In1 = GND plane; In2 = +24 V plane over the driver band, the regulator
+column and the connector band (gen_pcb.PLANE24) and a third routing layer in the rest. Grid 0.1 mm.
 - Clearance: a cell is usable by net n when its distance (exact Euclidean distance transform) to copper of every
   other net exceeds half the track width + 0.20 mm + 0.05 mm rasterisation margin.
 - Fine-pitch pins (pitch < 1 mm) leave the package on a straight stub along the pin axis. Pins on the net of the
@@ -40,6 +41,13 @@ HALF_DIAG = 0.0708
 HOLE_MIN = 0.66            # via centre to any other hole centre: 0.15 + 0.25 hole-to-hole + 0.25 largest small drill radius
 VIA_D, VIA_DRILL = 0.6, 0.3
 PLANES = {"GND": pcbnew.In1_Cu, "+24V": pcbnew.In2_Cu}
+NL = 3                     # routing layers: F.Cu, B.Cu, and In2.Cu outside the +24 V plane
+
+
+def in_plane24(x, y):
+    """+24 V plane on In2: the driver band at the top, the regulator column at the left, the connector band at the
+    bottom; In2 carries signals in the rest (gen_pcb.PLANE24)."""
+    return (y <= gen_pcb.PLANE24["top"]) | (x <= gen_pcb.PLANE24["left"]) | (y >= gen_pcb.PLANE24["bottom"])
 POWER = {"M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1", "Z_B2", "BRAKE_N", "SPARE_OUT",
          "SH1_A", "SH1_B", "SH2_A", "SH2_B", "SH3_AB", "SH3_CD", "+24V_IN", "+24V"}
 MID = {"+12V", "+5V", "U8_SW", "U9_SW", "U10_SW", "+3V3"}
@@ -64,17 +72,21 @@ def mm(v):
 class Grid:
     def __init__(self, W, H):
         self.nx, self.ny = int(round(W / STEP)) + 1, int(round(H / STEP)) + 1
-        self.fixed = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]     # pads, stubs (never ripped)
-        self.wire = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]      # routed copper
+        self.fixed = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(NL)]    # pads, stubs (never ripped)
+        self.wire = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(NL)]     # routed copper
         # cells inside the copper itself (not dilated): targets for joining a net
-        self.core = {id(self.fixed): [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)],
-                     id(self.wire): [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]}
+        self.core = {id(self.fixed): [np.full((self.ny, self.nx), -1, np.int32) for _ in range(NL)],
+                     id(self.wire): [np.full((self.ny, self.nx), -1, np.int32) for _ in range(NL)]}
         X, Y = np.meshgrid(np.arange(self.nx) * STEP, np.arange(self.ny) * STEP)
         self.X, self.Y = X, Y
         m = 0.5 + 0.1
         self.keep = (X < m) | (Y < m) | (X > W - m) | (Y > H - m)
         for (hx, hy) in gen_pcb.HOLES:
             self.keep |= (X - hx) ** 2 + (Y - hy) ** 2 < 3.6 ** 2
+        p24 = in_plane24(X, Y)
+        near24 = ndimage.distance_transform_edt(~p24) * STEP < 0.6          # 0.3 zone clearance + margin
+        self.plane24 = p24
+        self.keep_l = [self.keep, self.keep, self.keep | near24]
 
     def ij(self, x, y):
         return int(round(y / STEP)), int(round(x / STEP))
@@ -114,7 +126,7 @@ class Grid:
 
 def pad_layers(pad):
     if pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
-        return (0, 1)
+        return (0, 1, 2)
     return (0,) if pad.IsOnLayer(pcbnew.F_Cu) else (1,)
 
 
@@ -165,7 +177,7 @@ class Router:
         self.wires.setdefault(net, {"t": [], "v": []})["v"].append((x, y))
         i, j = self.G.ij(x, y)
         self.holes[i, j] = True
-        for L in (0, 1):
+        for L in range(NL):
             self.G.paint_seg(self.G.wire, L, self.nid[net], x, y, x, y, VIA_D)
 
     def rip(self, net):
@@ -175,14 +187,14 @@ class Router:
         self.wires.pop(net, None)
         k = self.nid[net]
         cw = self.G.core[id(self.G.wire)]
-        for L in (0, 1):
+        for L in range(NL):
             self.G.wire[L][self.G.wire[L] == k] = -1
             cw[L][cw[L] == k] = -1
         for n2, w in self.wires.items():          # repaint the others where they shared cells
             for (L, x0, y0, x1, y1, wd) in w["t"]:
                 self.G.paint_seg(self.G.wire, L, self.nid[n2], x0, y0, x1, y1, wd)
             for (x, y) in w["v"]:
-                for L in (0, 1):
+                for L in range(NL):
                     self.G.paint_seg(self.G.wire, L, self.nid[n2], x, y, x, y, VIA_D)
 
     def owner(self, L):
@@ -235,10 +247,7 @@ class Router:
                 w = W_STUB if sig else wpad
                 ex, ey = (px + d * (half + L_out), py) if along_x else (px, py + d * (half + L_out))
                 self.add_fixed(0, net, px, py, ex, ey, w)
-                gx, gy = round(ex / STEP) * STEP, round(ey / STEP) * STEP     # end on a grid point: the search starts there
-                if math.hypot(gx - ex, gy - ey) > 1e-6:
-                    self.add_fixed(0, net, ex, ey, gx, gy, w)
-                self.stub_end[key] = (0, gx, gy)
+                self.stub_end[key] = (0, ex, ey)
 
     # ------------------------------------------------------------------------------------------------ search
     def free(self, net, w, soft=False):
@@ -246,11 +255,11 @@ class Router:
         (probe search), only pads and stubs block."""
         k = self.nid[net]
         out, vok = [], None
-        for L in range(2):
+        for L in range(NL):
             o = self.G.fixed[L] if soft else self.owner(L)
             other = (o != -1) & (o != k)
             dist = ndimage.distance_transform_edt(~other) * STEP
-            out.append((dist > w / 2 + CLR) & ~self.G.keep)
+            out.append((dist > w / 2 + CLR) & ~self.G.keep_l[L])
             ok = (dist > VIA_D / 2 + CLR) & ~self.G.keep
             vok = ok if vok is None else (vok & ok)
         vok = vok & (ndimage.distance_transform_edt(~self.holes) * STEP > HOLE_MIN)
@@ -275,12 +284,12 @@ class Router:
         k = self.nid[net]
         cf, cw = self.G.core[id(self.G.fixed)], self.G.core[id(self.G.wire)]
         out = set()
-        for L in range(2):
+        for L in range(NL):
             ii, jj = np.nonzero((cf[L] == k) | (cw[L] == k))
             out |= {(L, int(i), int(j)) for i, j in zip(ii, jj)}
         return out
 
-    def astar(self, sources, targets, free, vok, any_via=False, max_exp=400000, soft_pen=None, via_cost=12.0, pref=True):
+    def astar(self, sources, targets, free, vok, any_via=False, max_exp=400000, soft_pen=None, via_cost=12.0, pref=True, via_mask=None):
         tset = targets
         if tset:
             ti = np.fromiter((t[1] for t in tset), int)
@@ -295,10 +304,11 @@ class Router:
             def h(i, j):
                 return 0.0
         if pref:                                   # F.Cu prefers x (j), B.Cu prefers y (i)
-            cost = {0: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.8, (-1, 0): 1.8}, 1: {(1, 0): 1.0, (-1, 0): 1.0, (0, 1): 1.8, (0, -1): 1.8}}
+            cost = {0: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.8, (-1, 0): 1.8}, 1: {(1, 0): 1.0, (-1, 0): 1.0, (0, 1): 1.8, (0, -1): 1.8},
+                    2: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.0, (-1, 0): 1.0}}
             dcost = 1.414 * 1.25
         else:
-            cost = {L: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.0, (-1, 0): 1.0} for L in (0, 1)}
+            cost = {L: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.0, (-1, 0): 1.0} for L in range(NL)}
             dcost = 1.414
         NB = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)]
         openq, g, came = [], {}, {}
@@ -312,7 +322,7 @@ class Router:
             if gc > g.get(cur, 1e18):
                 continue
             L, i, j = cur
-            if cur in tset or (any_via and vok[i, j] and cur not in sources):
+            if cur in tset or (any_via and vok[i, j] and cur not in sources and (via_mask is None or via_mask[i, j])):
                 path = [cur]
                 while path[-1] in came:
                     path.append(came[path[-1]])
@@ -339,13 +349,16 @@ class Router:
                     came[nxt] = cur
                     heapq.heappush(openq, (ng + h(ii, jj), ng, nxt))
             if vok[i, j] and not any_via:
-                nxt = (1 - L, i, j)
-                if free[1 - L][i, j] or nxt in tset:
-                    ng = gc + via_cost + (25.0 if soft_pen is not None and soft_pen[1 - L][i, j] else 0.0)
-                    if ng < g.get(nxt, 1e18):
-                        g[nxt] = ng
-                        came[nxt] = cur
-                        heapq.heappush(openq, (ng + h(i, j), ng, nxt))
+                for L2 in range(NL):
+                    if L2 == L:
+                        continue
+                    nxt = (L2, i, j)
+                    if free[L2][i, j] or nxt in tset:
+                        ng = gc + via_cost + (25.0 if soft_pen is not None and soft_pen[L2][i, j] else 0.0)
+                        if ng < g.get(nxt, 1e18):
+                            g[nxt] = ng
+                            came[nxt] = cur
+                            heapq.heappush(openq, (ng + h(i, j), ng, nxt))
         return None
 
     def commit(self, net, path, w_of):
@@ -384,24 +397,24 @@ class Router:
             return None
         return ndimage.distance_transform_edt(~m) * STEP <= NECK_R
 
-    def connect(self, net, sources, targets, w, any_via=False, soft=False, max_exp=400000):
+    def connect(self, net, sources, targets, w, any_via=False, soft=False, max_exp=400000, via_mask=None):
         """Route sources -> targets at width w (neck width near fine-pitch pads). Returns the path or None."""
         free, vok = self.free(net, w)
         neck = self.neck_mask(net) if w > W_NECK else None
         if neck is not None:
             fn, _ = self.free(net, W_NECK)
-            free = [np.where(neck, fn[L], free[L]) for L in range(2)]
+            free = [np.where(neck, fn[L], free[L]) for L in range(NL)]
         pen = None
         if soft:
             fs, vs = self.free(net, w, soft=True)
             if neck is not None:
                 fsn, _ = self.free(net, W_NECK, soft=True)
-                fs = [np.where(neck, fsn[L], fs[L]) for L in range(2)]
-            pen = [fs[L] & ~free[L] for L in range(2)]
+                fs = [np.where(neck, fsn[L], fs[L]) for L in range(NL)]
+            pen = [fs[L] & ~free[L] for L in range(NL)]
             free, vok = fs, vs
         power = net in POWER
         path = self.astar(sources, targets, free, vok, any_via=any_via, max_exp=max_exp, soft_pen=pen,
-                          via_cost=60.0 if power else 12.0, pref=not power)
+                          via_cost=60.0 if power else 12.0, pref=not power, via_mask=via_mask)
         if path is None or soft:
             return path
 
@@ -430,21 +443,27 @@ class Router:
         k = self.nid[pad.GetNetname()]
         out = set()
         cf = self.G.core[id(self.G.fixed)]
-        for L in range(2):
+        for L in range(NL):
             ii, jj = np.nonzero(cf[L][i0:i1 + 1, j0:j1 + 1] == k)
             out |= {(L, int(i) + i0, int(j) + j0) for i, j in zip(ii, jj)}
         return out
 
     def route_plane_net(self, net):
-        """Vias beside the SMD pads of passives; fine-pitch pins to the nearest copper of the net."""
+        """Vias beside the SMD pads of passives; fine-pitch pins to the nearest copper of the net. +24 V: vias only
+        inside the In2 plane; pads outside it are joined to the net by a track."""
         fails = []
+        vmask = self.G.plane24 if net == "+24V" else None
+        outside = []
         for fp, pad in self.pads.get(net, []):
             key = (fp.GetReference(), pad.GetNumber())
             if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or is_ep(pad) or key in self.tied or key in self.fine:
                 continue
+            if vmask is not None and not in_plane24(mm(pad.GetPosition().x), mm(pad.GetPosition().y)):
+                outside.append((fp, pad))
+                continue
             area = mm(pad.GetBoundingBox().GetWidth()) * mm(pad.GetBoundingBox().GetHeight())
             for _ in range(2 if area > 2.0 else 1):
-                path = self.connect(net, self.pad_cells(fp, pad), set(), 0.3, any_via=True, max_exp=60000)
+                path = self.connect(net, self.pad_cells(fp, pad), set(), 0.3, any_via=True, max_exp=60000, via_mask=vmask)
                 if path is None:
                     fails.append(f"{net}:{key[0]}.{key[1]}")
                     break
@@ -457,15 +476,21 @@ class Router:
             src = self.pad_cells(fp, pad)
             tgt = self.net_cells(net) - self.cells_near_pad(fp, pad)
             w = W_POWER if net in POWER else W_MID
-            path = self.connect(net, src, tgt, w, any_via=True, max_exp=200000)
+            path = self.connect(net, src, tgt, w, any_via=True, max_exp=200000, via_mask=vmask)
             if path is None:
-                path = self.connect(net, src, tgt, W_SIG, any_via=True, max_exp=200000)
+                path = self.connect(net, src, tgt, W_SIG, any_via=True, max_exp=200000, via_mask=vmask)
             if path is None:
                 fails.append(f"{net}:{key[0]}.{key[1]}")
                 continue
             L, i, j = path[-1]
             if (L, i, j) not in tgt:
                 self.add_via(net, j * STEP, i * STEP)
+        for fp, pad in outside:                          # e.g. the bus-voltage divider: a track to the net
+            src = self.pad_cells(fp, pad)
+            tgt = self.net_cells(net) - self.cells_near_pad(fp, pad)
+            path = self.connect(net, src, tgt, 0.3, max_exp=600000) or self.connect(net, src, tgt, W_SIG, max_exp=600000)
+            if path is None:
+                fails.append(f"{net}:{fp.GetReference()}.{pad.GetNumber()}")
         return fails
 
     def route_net(self, net, tree=None, skip=()):
@@ -608,7 +633,7 @@ class Router:
                     dx, dy = x1 - x0, y1 - y0
                     L2_ = dx * dx + dy * dy
                     tt = 0.0 if L2_ == 0 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / L2_))
-                    if math.hypot(x - (x0 + tt * dx), y - (y0 + tt * dy)) <= w2 / 2 + 1e-3:
+                    if math.hypot(x - (x0 + tt * dx), y - (y0 + tt * dy)) <= min(w2 / 2, 0.075) + 1e-3:   # on the centre line
                         return True
                 return False
             drop_f, drop_w = set(), set()
@@ -631,7 +656,7 @@ class Router:
     def write(self, out):
         self.prune()
         b = self.b
-        layer = {0: pcbnew.F_Cu, 1: pcbnew.B_Cu}
+        layer = {0: pcbnew.F_Cu, 1: pcbnew.B_Cu, 2: pcbnew.In2_Cu}
 
         def track(L, net, x0, y0, x1, y1, w):
             if abs(x0 - x1) < 1e-9 and abs(y0 - y1) < 1e-9:

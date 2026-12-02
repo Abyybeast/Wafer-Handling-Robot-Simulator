@@ -131,7 +131,7 @@ def wrhe02():
                [[r[0], r[1], r[2], r[3], r[4]] for r in rows], title="DRILL TABLE (finished hole sizes)")
     stack = [["L1", "F.Cu, signal + GND pour", "70 µm (2 oz)", "-"], ["", "Prepreg", "-", "0.2"],
              ["L2", "In1.Cu, GND plane", "35 µm (1 oz)", "-"], ["", "Core FR-4", "-", "1.0"],
-             ["L3", "In2.Cu, +24 V plane", "35 µm (1 oz)", "-"], ["", "Prepreg", "-", "0.2"],
+             ["L3", "In2.Cu, +24 V plane / signal", "35 µm (1 oz)", "-"], ["", "Prepreg", "-", "0.2"],
              ["L4", "B.Cu, signal + GND pour", "70 µm (2 oz)", "-"]]
     yb = table(sh, 404.0, yb - 12.0, [("Layer", 14), ("Function", 74), ("Copper", 50), ("Dielectric", 42)], stack,
                title="STACK-UP, 1.6 ± 0.16 OVERALL")

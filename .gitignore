@@ -9,3 +9,5 @@ cad/fe/work/
 cad/fe/field_*.json
 shots/
 *.FCBak
+cad/electronics/wrh-e01/wrh-e01-r*.kicad_p*
+cad/electronics/wrh-e01/route_report-r*.json

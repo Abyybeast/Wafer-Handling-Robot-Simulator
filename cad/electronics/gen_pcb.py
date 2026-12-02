@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Board WRH-E01 from netlist.py with the KiCad 7 Python API (pcbnew): outline, 4-layer stack, footprints from the
-KiCad libraries with every pad on its net, placement by function, GND plane (In1) and +24 V plane (In2).
+KiCad libraries with every pad on its net, placement by function, GND plane (In1), +24 V plane on part of In2.
 Routing is done by our grid router (route.py); this script writes the unrouted board.
 
 Run (system Python with pcbnew):  /usr/bin/python3 cad/electronics/gen_pcb.py  -> wrh-e01/wrh-e01-placed.kicad_pcb
@@ -22,6 +22,8 @@ OUT = os.path.join(HERE, "wrh-e01")
 MM = pcbnew.FromMM
 W, H = 170.0, 120.0
 HOLES = [(4.0, 4.0), (W - 4.0, 4.0), (4.0, H - 4.0), (W - 4.0, H - 4.0)]
+# +24 V plane on In2: driver band (top), regulator column (left), connector band (bottom); signals on In2 elsewhere
+PLANE24 = {"top": 47.0, "left": 44.0, "bottom": 102.0}
 POWER_NETS = ("+24V", "+24V_IN", "+12V", "+5V", "M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1", "Z_B2",
               "BRAKE_N", "SPARE_OUT", "SH1_A", "SH1_B", "SH2_A", "SH2_B", "SH3_AB", "SH3_CD", "U8_SW", "U9_SW", "U10_SW")
 
@@ -105,7 +107,7 @@ def build():
     board = pcbnew.BOARD()
     board.SetCopperLayerCount(4)
     board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
-    board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)
+    board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_MIXED)
     ds = board.GetDesignSettings()
     ds.m_MinClearance = MM(0.15)
     ds.m_TrackMinWidth = MM(0.15)
@@ -166,7 +168,7 @@ def build():
         fp.SetPosition(pcbnew.VECTOR2I(MM(st["x"] - c[0]), MM(st["y"] - c[1])))
         st["x"] += w + 0.4
         st["h"] = max(st["h"], h)
-    # planes: GND on In1, +3V3 on In2 (whole board, 0.5 mm from the edge)
+    # planes: GND on In1 (whole board), +24 V on In2 (PLANE24 region), 0.5 mm from the edge
     for layer, net in ((pcbnew.In1_Cu, "GND"), (pcbnew.In2_Cu, "+24V")):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
@@ -179,7 +181,12 @@ def build():
         z.SetThermalReliefSpokeWidth(MM(0.4))
         ol = z.Outline()
         ol.NewOutline()
-        for (x, y) in ((0.5, 0.5), (W - 0.5, 0.5), (W - 0.5, H - 0.5), (0.5, H - 0.5)):
+        if net == "+24V":
+            t, l, b = PLANE24["top"], PLANE24["left"], PLANE24["bottom"]
+            pts = ((0.5, 0.5), (W - 0.5, 0.5), (W - 0.5, t), (l, t), (l, b), (W - 0.5, b), (W - 0.5, H - 0.5), (0.5, H - 0.5))
+        else:
+            pts = ((0.5, 0.5), (W - 0.5, 0.5), (W - 0.5, H - 0.5), (0.5, H - 0.5))
+        for (x, y) in pts:
             ol.Append(MM(x), MM(y))
         board.Add(z)
     os.makedirs(OUT, exist_ok=True)

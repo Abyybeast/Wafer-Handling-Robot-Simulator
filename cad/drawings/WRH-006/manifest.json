@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "87fd8e4309ec661a70eb78324af6108689c5aceb0b712427377aab9ff968ef02",
+      "sha256": "2c795ac7fbdf8a24630a1be4f8f7eee12dc9ab6b264b03de96b120d19491d945",
       "size_bytes": 3813,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "9c4fe5b5d849011919a3c4fab21bddace996167395d99f91a5201d441e516ceb",
-      "size_bytes": 630975,
+      "sha256": "cb1bf30113d1789608cf25f9198650ee0813811d3237caedc29d53fcc0918faa",
+      "size_bytes": 630977,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "27e8056aac49234014f8b5aa180255e4a797085685f20b0f729c9a8c302452bc",
-      "size_bytes": 1098940,
+      "sha256": "4feb45e842985b4374073220b41ba7c471d7d328919df38ff11b1c93b057b478",
+      "size_bytes": 1098861,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "ed8d403aa4adabd287e3fff63192860bd17c21254eb4fbc168539a795c484ff9",
-      "size_bytes": 91814,
+      "sha256": "2144507d677b483ae776fc5528af6374a1dda2f4d6fbefae62c682c56bd81bdd",
+      "size_bytes": 91608,
       "status": "created"
     }
   ],
@@ -3965,10 +3965,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "7CE",
-        "7D2"
+        "7CA",
+        "7CE"
       ],
-      "message": "Lines 7CE and 7D2 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 7CA and 7CE have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -4005,14 +4005,14 @@
     "document_id": "e4e8335482e04edcaddf2d444784e2a5",
     "name": "WRH-006_final.dxf",
     "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-006_final.dxf",
-    "revision": 1
+    "revision": 2
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-02T20:03:26.596475+00:00",
+  "generated_at": "2026-12-02T21:47:55.444627+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -4079,7 +4079,7 @@
       "Layout1"
     ]
   },
-  "report_hash": "87fd8e4309ec661a70eb78324af6108689c5aceb0b712427377aab9ff968ef02",
+  "report_hash": "2c795ac7fbdf8a24630a1be4f8f7eee12dc9ab6b264b03de96b120d19491d945",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -4104,18 +4104,18 @@
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 696.93,
-    "export_dxf_ms": 117.98,
-    "export_pdf_ms": 2961.65,
-    "export_png_ms": 2876.62,
-    "source_ms": 392.42,
-    "total_ms": 11426.56,
-    "validation_ms": 4252.71
+    "acceptance_ms": 832.45,
+    "export_dxf_ms": 111.91,
+    "export_pdf_ms": 3263.23,
+    "export_png_ms": 3149.8,
+    "source_ms": 456.85,
+    "total_ms": 12402.84,
+    "validation_ms": 4438.95
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "c3c56c8673e499bd87bc8028c8e0e59956433cc33e38e1a25b935be39fdb08e4",
+    "sha256": "916e2f6fc7076b9baadab9344e460a78e4969cda71b251b49624cdbd256db1dd",
     "size_bytes": 85777,
     "status": "created"
   },

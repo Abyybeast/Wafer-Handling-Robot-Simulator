@@ -3669,10 +3669,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "7CE",
-        "7D2"
+        "7CA",
+        "7CE"
       ],
-      "message": "Lines 7CE and 7D2 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 7CA and 7CE have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
