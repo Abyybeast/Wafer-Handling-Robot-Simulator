@@ -16,8 +16,10 @@ from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configura
 from ezdxf.addons.drawing.matplotlib import MatplotlibBackend  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594)}
-SHEETS = {"WRH-001": ("A2", 10.0), "WRH-002": ("A2", 1.0), "WRH-003": ("A2", 1.0), "WRH-004": ("A2", 1.0), "WRH-005": ("A1", 2.0)}
+SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594), "A0": (1189, 841)}
+sys.path.insert(0, str(HERE))
+from sheet_index import SHEETS as _IDX  # noqa: E402
+SHEETS = {k: (v["size"], v["S"]) for k, v in _IDX.items()}
 
 
 def plot(sid):
@@ -39,7 +41,7 @@ def plot(sid):
     out = HERE / sid
     out.mkdir(exist_ok=True)
     fig.savefig(out / f"{sid}_sheet.pdf")
-    fig.savefig(out / f"{sid}_sheet.png", dpi=150 if size == "A2" else 110)
+    fig.savefig(out / f"{sid}_sheet.png", dpi={"A3": 150, "A2": 150, "A1": 110, "A0": 80}[size])
     plt.close(fig)
     print(sid, "->", out / f"{sid}_sheet.pdf")
 

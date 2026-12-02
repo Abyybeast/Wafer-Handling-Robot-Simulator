@@ -1,0 +1,75 @@
+{
+ "frames": [
+  {
+   "symbol": "circular_runout",
+   "tolerance": 0.01,
+   "x": 253.5,
+   "y": 350.0,
+   "leader_to": [
+    223.5,
+    321.0
+   ],
+   "datums": [
+    "A"
+   ]
+  },
+  {
+   "symbol": "perpendicularity",
+   "tolerance": 0.01,
+   "x": 373.5,
+   "y": 350.0,
+   "leader_to": [
+    413.5,
+    327.0
+   ],
+   "datums": [
+    "A"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "x": 273.5,
+   "y": 321.0,
+   "ra": 0.4,
+   "machining": "required",
+   "process": "ground"
+  }
+ ],
+ "general_texture": {
+  "ra": 1.6,
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
+ },
+ "title": {
+  "title": "THETA-1 HOLLOW SHAFT",
+  "subtitle": "Drive unit WRH-006, item 7",
+  "drawing_no": "WRH-012",
+  "scale": "1:1",
+  "material": "17-4PH H1150 (1.4542)",
+  "mass": "4.031 kg",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "Ra 3.2 general, Ra 0.8 / 1.6 where shown"
+ },
+ "keep_out": [],
+ "datums": [
+  {
+   "letter": "A",
+   "x": 197.5,
+   "y": 320.0,
+   "flip": true
+  }
+ ],
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Material 17-4PH (1.4542), condition H1150, magnetic: return path of the outer seal (WRH-015).",
+  "5  Seal surface \u230062 g6 under the pole teeth: Ra 0.4, no lead, no scratches. Datum A: axis of the 6012 seat (zone Z3).",
+  "6  Zone Z1 (\u230060 k5, 61812 inner ring): 10.00 long, from -305.00 to -295.00 on the drive axis z.",
+  "7  Zone Z2 (\u230060 h6, encoder and rotor hubs): 72.43 long, from -272.80 to -200.37 on the drive axis z.",
+  "8  Zone Z3 (\u230060 k5, 6012 inner ring): 18.00 long, from -180.00 to -162.00 on the drive axis z."
+ ],
+ "S": 1.0
+}

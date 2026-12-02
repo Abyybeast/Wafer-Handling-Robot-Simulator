@@ -141,22 +141,22 @@
    "19",
    "1",
    "Theta-1 hollow shaft",
-   "part of 21",
-   "SS 304"
+   "WRH-012, item of 21",
+   "17-4PH"
   ],
   [
    "20",
    "1",
    "Theta-2 shaft",
-   "part of 21",
-   "SS 304"
+   "WRH-013, item of 21",
+   "17-4PH"
   ],
   [
    "21",
    "1",
-   "Coaxial drive unit (simplified)",
-   "purchased",
-   "-"
+   "Drive unit (Z, seals, motors)",
+   "WRH-006",
+   "see WRH-006"
   ],
   [
    "22",

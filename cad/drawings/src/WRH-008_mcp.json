@@ -1,0 +1,70 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 80.0,
+   "y": 357.0,
+   "flip": true
+  }
+ ],
+ "frames": [
+  {
+   "symbol": "flatness",
+   "tolerance": 0.02,
+   "x": 50.74958999765713,
+   "y": 365.0,
+   "leader_to": [
+    80.0,
+    357.0
+   ]
+  }
+ ],
+ "general_texture": {
+  "ra": 3.2,
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
+ },
+ "title": {
+  "title": "BOTTOM PLATE AND BEARING COVER",
+  "subtitle": "Drive unit WRH-006, items 2 and 3",
+  "drawing_no": "WRH-008",
+  "scale": "1:1, 2:1",
+  "material": "Al 6061-T6",
+  "mass": "2.325 / 0.0124 kg",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "Ra 3.2 general, Ra 0.8 / 1.6 where shown"
+ },
+ "parts": [
+  [
+   "3",
+   "1",
+   "Bearing cover",
+   "WRH-006 item 3",
+   "Al 6061-T6"
+  ],
+  [
+   "2",
+   "1",
+   "Bottom plate with screw support",
+   "WRH-006 item 2",
+   "Al 6061-T6"
+  ]
+ ],
+ "keep_out": [
+  [
+   192.5,
+   340.3366666666667,
+   203.165,
+   345.50333333333333
+  ]
+ ],
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Item 2: bearing seat \u230026 H7 for 2 \u00d7 6000 (ISO 15), fixed end of the ball screw.",
+  "5  Item 3 clamps the outer rings of the 6000 pair; screws ISO 4762 M3 \u00d7 8."
+ ],
+ "S": 1.0
+}

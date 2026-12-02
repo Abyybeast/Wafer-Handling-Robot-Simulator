@@ -1,5 +1,5 @@
 /* CAD & FE tab: the FreeCAD assembly in WebGL, the design table with sources, interference and clearance checks,
- * FE results (CalculiX), joint torques from the CAD inertias and the five ISO drawings with their measured
+ * FE results (CalculiX), joint torques from the CAD inertias, the drive and board studies and the ISO drawings with their measured
  * acceptance. All data is written into the page at build time (window.CAD_DATA). */
 (function () {
   "use strict";
@@ -74,9 +74,25 @@
       T.rows.map((r) => [r.move, f(r.T, 3), f(r.peak[0], 3), f(r.peak[1], 3), f(r.rms[0], 3), f(r.rms[1], 3), f(r.speed[0], 2), f(r.speed[1], 2)]), [1, 2, 3, 4, 5, 6, 7]));
     box.append(el("p", { class: "note" }, "Link inertia only: bearing and belt friction, motor and coupling inertia and joint compliance are not in the CAD and are left out. Payload (wrist, blade, pads, wafer) " + f(T.payload_kg, 3) + " kg."));
     box.append(el("h3", {}, "6. Drawings (2D CAD from the 3D model, checked by measurement on the delivered DXF)"));
-    box.append(tbl(["Sheet", "Title", "Scale", "Requirements measured", "Critique errors / warnings", "Files"], C.drawings.map((d) => [d.id, d.title, d.scale, d.pass + " / " + d.required + " pass", d.errors + " / " + d.warnings, "cad/drawings/" + d.id + "/"])));
+    box.append(tbl(["Sheet", "Title", "Scale", "Requirements measured", "Critique errors / warnings", "Overlaps", "Files"], C.drawings.map((d) => [d.id, d.title, d.scale, d.pass + " / " + d.required + " pass", d.errors + " / " + d.warnings, d.overlaps === null ? "-" : String(d.overlaps), "cad/drawings/" + d.id + "/"])));
     box.append(el("p", { class: "note" }, "ISO 128 lines (0.5 / 0.25, ISO 128-20 patterns), ISO 129-1 dimensions, ISO 128-50 hatching, ISO 5457 frame, ISO 7200 title block, ISO 7573 parts list, ISO 6433 balloons, ISO 1101 / 5459 GD&T, ISO 21920-1 surface texture, ISO 6410 threads, ISO 8826-1 bearings, ISO 3098 lettering. The remaining critique warnings flag sub-millimetre features (0.2 mm bands, 0.5 mm pulley lips) as possible untrimmed corners and the enlarged detail views dimensioned at true size (DIMLFAC)."));
+    box.append(el("p", { class: "note" }, "Sheets shown in blueprint style (white on Prussian blue); the DXF and PDF files are standard black on white."));
     for (const d of C.drawings) if (d.img) box.append(el("img", { src: d.img, alt: d.id, style: "max-width:100%;border:1px solid #ccc;margin:6px 0" }));
+    if (C.drive) {
+      const D = C.drive, z = D.z;
+      box.append(el("h3", {}, "7. Drive unit: motor currents and Z axis (WRH-006)"));
+      box.append(tbl(["Move", "Time (s)", "Peak torque m1 / m2 (N m)", "Peak current m1 / m2 (A)", "RMS current m1 / m2 (A)"],
+        D.rows.map((r) => [r.move, f(r.T, 3), f(r.peak_Nm[0], 2) + " / " + f(r.peak_Nm[1], 2), f(r.peak_A[0], 2) + " / " + f(r.peak_A[1], 2), f(r.rms_A[0], 2) + " / " + f(r.rms_A[1], 2)]), [1, 2, 3, 4]));
+      box.append(el("p", { class: "note" }, "Motor 1 KBM-35X01-A (Kt " + D.data.kt[0] + " N m/A, Ic " + D.data.ic[0] + " A), motor 2 KBM-25X01-A (Kt " + D.data.kt[1] + " N m/A, Ic " + D.data.ic[1] + " A); board limit " + D.data.board_peak_A + " A per phase. Rotor and shaft inertia " + f(D.J_kgm2[0] * 1e3, 2) + " / " + f(D.J_kgm2[1] * 1e3, 2) + " g m2 from the CAD; seal drag " + D.data.seal_Nm + " N m per seal."));
+      box.append(tbl(["Z case", "Screw force (N, + down)", "Screw torque (N m)"], Object.entries(z.cases).map(([k, v]) => [k, f(v.F_N, 0), f(v.T_Nm, 3)]), [1, 2]));
+      box.append(el("p", { class: "note" }, "Moving mass " + f(z.mass_kg, 2) + " kg; bellows vacuum load " + D.data.vacuum_N + " N up; stepper holding torque " + z.stepper_hold_Nm + " N m, brake " + z.brake_Nm + " N m; ball screw lead 5 mm, efficiency 0.9 (estimate)."));
+    }
+    if (C.elec) {
+      const E = C.elec;
+      box.append(el("h3", {}, "8. Axis controller board WRH-E01"));
+      box.append(el("p", {}, "4 layers, " + E.board.w + " x " + E.board.h + " mm, " + E.board.parts + " parts. Router (own code): " + (E.route ? E.route.tracks + " track segments, " + E.route.vias + " vias, " + E.route.failed + " connections open" : "-") + ". KiCad DRC: " + (E.drc ? E.drc.violations + " violations, " + E.drc.unconnected + " unconnected pads" : "not run") + ". Schematic: " + (E.sch ? E.sch.words + " texts, " + E.sch.findings.length + " overlapping" : "-") + "."));
+      if (E.img) box.append(el("img", { src: E.img, alt: "schematic", style: "max-width:100%;border:1px solid #ccc;margin:6px 0" }));
+    }
     redraw();
   }
 

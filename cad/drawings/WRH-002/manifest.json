@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "30744bc1449d1a72ccf2276f9f74373d642e27ed2affb4f2e66406ffffb222fe",
+      "sha256": "8b5934dbc00c57854d5584423d7ae0ace473bef42d18e2f9bce246abbad52dcb",
       "size_bytes": 21113,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "8506cb9316a051a17c40179b654786e44c8240d5104195b8407ba94fe849dd29",
-      "size_bytes": 107621,
+      "sha256": "47041abbcbd37f11e3ac90b45cb04d05f4252b099705570f6c1f4f97c7331d98",
+      "size_bytes": 108510,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "7d1907e3a53e8f6d6b01cff67023262f3fac4bce9d2febf9300ed9da1702b7b4",
-      "size_bytes": 333972,
+      "sha256": "aaf420d06353ba33ee68e24a42ad6148ccaaecf1f7f64c41f70df2d88126ebbc",
+      "size_bytes": 334300,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "efb4d84724fe161b0b9b219b0d103e554c9eb83a57353768a8f51aef6e0e54e0",
-      "size_bytes": 69127,
+      "sha256": "1db3016dcf9fe2a11d51d4b1330ddf6e6eba42dd1c8d0e79c2b6790c00f963b6",
+      "size_bytes": 69299,
       "status": "created"
     }
   ],
@@ -301,29 +301,6 @@
         "code": "dim_unbound",
         "dimlfac": 1.0,
         "display_rounding": 0.0,
-        "displayed_text": "R130",
-        "displayed_value": 130.0,
-        "geometric_value": null,
-        "handle": "129",
-        "layer": "DIM",
-        "measurement": 130.0,
-        "reason": "2 coincident circles under the dimension",
-        "repairable": false,
-        "space": "Model",
-        "status": "ambiguous"
-      },
-      "focus": "dimension_truth",
-      "handles": [
-        "129"
-      ],
-      "message": "Dimension 129 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
-      "severity": "info"
-    },
-    {
-      "detail": {
-        "code": "dim_unbound",
-        "dimlfac": 1.0,
-        "display_rounding": 0.0,
         "displayed_text": "120°",
         "displayed_value": 120.0,
         "geometric_value": null,
@@ -427,6 +404,29 @@
       ],
       "message": "Dimension 1BD (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": -0.0,
+        "displayed_text": "R130",
+        "displayed_value": 130.0,
+        "geometric_value": null,
+        "handle": "15C5",
+        "layer": "DIM",
+        "measurement": 130.00000000000003,
+        "reason": "2 coincident circles under the dimension",
+        "repairable": false,
+        "space": "Model",
+        "status": "ambiguous"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "15C5"
+      ],
+      "message": "Dimension 15C5 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
+      "severity": "info"
     }
   ],
   "critique_summary": {
@@ -439,14 +439,14 @@
     "document_id": "bfce7f6109fc49b9bdfd3fcc41172ea2",
     "name": "WRH-002_final.dxf",
     "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-002_final.dxf",
-    "revision": 6
+    "revision": 7
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-02T17:40:23.638591+00:00",
+  "generated_at": "2026-12-02T19:54:48.590580+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -513,7 +513,7 @@
       "Layout1"
     ]
   },
-  "report_hash": "30744bc1449d1a72ccf2276f9f74373d642e27ed2affb4f2e66406ffffb222fe",
+  "report_hash": "8b5934dbc00c57854d5584423d7ae0ace473bef42d18e2f9bce246abbad52dcb",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -538,19 +538,19 @@
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 157.95,
-    "export_dxf_ms": 43.84,
-    "export_pdf_ms": 1134.85,
-    "export_png_ms": 933.54,
-    "source_ms": 117.42,
-    "total_ms": 3337.61,
-    "validation_ms": 907.46
+    "acceptance_ms": 151.75,
+    "export_dxf_ms": 39.77,
+    "export_pdf_ms": 934.11,
+    "export_png_ms": 881.54,
+    "source_ms": 118.57,
+    "total_ms": 3448.93,
+    "validation_ms": 1300.1
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "21faa2b098990df28b81cf5023ea2ace28508b7c57749a74304f3ae42e772712",
-    "size_bytes": 5523,
+    "sha256": "d5d285ce041bfaccaeb644357fdc2b008198521dc5084a393d7d6c531d0dc638",
+    "size_bytes": 5540,
     "status": "created"
   },
   "validator": {

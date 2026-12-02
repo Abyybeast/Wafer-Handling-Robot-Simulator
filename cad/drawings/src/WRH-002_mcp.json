@@ -21,7 +21,7 @@
   {
    "symbol": "flatness",
    "tolerance": 0.05,
-   "x": 120.0,
+   "x": 110.74958999765713,
    "y": 380.5,
    "leader_to": [
     140.0,
@@ -63,7 +63,7 @@
     "C"
    ],
    "x": 64.0,
-   "y": 138.0
+   "y": 127.0
   }
  ],
  "textures": [
@@ -87,7 +87,9 @@
  ],
  "general_texture": {
   "ra": 1.6,
-  "machining": "required"
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
  },
  "title": {
   "title": "END EFFECTOR BLADE",

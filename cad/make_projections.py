@@ -33,7 +33,8 @@ D = design.D
 os.makedirs(os.path.join(HERE, "proj"), exist_ok=True)
 FRAMES = {"front": (V(1, 0, 0), V(0, 0, 1), V(0, -1, 0)), "top": (V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)),
           "left": (V(0, -1, 0), V(0, 0, 1), V(-1, 0, 0)), "right_x": (V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)),
-          "bottom": (V(1, 0, 0), V(0, -1, 0), V(0, 0, -1))}
+          "bottom": (V(1, 0, 0), V(0, -1, 0), V(0, 0, -1)), "back": (V(-1, 0, 0), V(0, 0, 1), V(0, 1, 0)),
+          "front_h": (V(0, 0, 1), V(-1, 0, 0), V(0, -1, 0))}   # front_h: axis horizontal, +z to the right, viewer at -y
 FASTENER = ("ISO 4762", "ISO 10642", "ISO 8734")
 SOLID_SHAFTS = ("shaft2", "post")
 
@@ -305,7 +306,7 @@ cell = G.cell_records()
 REC = {r.id: r for r in robot}
 
 
-def posed_robot(tr, groups=G.MOVING + ("drive", "hub"), skip=()):
+def posed_robot(tr, groups=G.MOVING + ("drive", "hub", "bellows") + G.DRIVE_MOVING, skip=()):
     out = []
     for r in robot:
         if r.group not in groups or r.id in skip:
@@ -334,13 +335,13 @@ for s in G.ST:
 robot_ids = {r.id for r in robot}
 views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids, c_rmin=40.0,
                              c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub",)})
-views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids | {"drive_housing", "drive_motor", "shaft1"}, c_rmin=40.0,
+views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids, c_rmin=40.0,
                               c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub", "drive_housing")})
 # -- WRH-005 arm assembly, links in line
 st = straight_pose()
 arm = posed_robot(st)
 arm = [(r, s) for r, s in arm if r.group != "wafer"]
-uns = {"drive_housing", "drive_motor"}
+uns = {"drive_housing"}
 views["arm_sec_a"] = make_view("arm_sec_a", arm, "front", cut=0.0, clip=[-200.0, -140.0, 1000.0, 130.0], c_rmin=1.0)
 views["arm_plan"] = make_view("arm_plan", arm, "top", hidden=False, c_rmin=1.0)
 views["arm_det_c"] = make_view("arm_det_c", arm, "front", cut=0.0, unsectioned=uns, clip=[D["L1"] - 45.0, 38.0, D["L1"] + 45.0, 104.0], c_rmin=1.0)
@@ -373,6 +374,85 @@ px, py = G.pad_xy()[1]
 views["bl_sec_b"] = make_view("bl_sec_b", bl, "front", cut=-py, clip=[px - 10.0, G.Z_BL - 1.0, px + 10.0, G.Z_BL + D["bl_t"] + 1.0], c_rmin=1.0)
 views["bl_sec_c"] = make_view("bl_sec_c", bl, "left", cut=-(D["d_w"] + D["bl_xt"] - 20.0), c_rmin=1.0,
                              clip=[-D["bl_w"] / 2 - 3.0, G.Z_BL - 1.0, -D["bl_gap"] / 2 + 3.0, G.Z_BL + D["bl_t"] + 1.0])
+# -- drive unit (WRH-006) and its parts (WRH-007 ...), drive at Z low, theta = 0
+import drive as DR  # noqa: E402
+DRIVE_GROUPS = ("drive", "bellows") + G.DRIVE_MOVING
+dr = [(r, r.shape) for r in robot if r.group in DRIVE_GROUPS]
+DR_UNS = {"ball_screw", "rail_a", "rail_b", "block_a", "block_b", "z_motor", "coupling", "home_sensor"} | {r.id for r, _ in dr if r.id.startswith("standoff")}
+views["dr_sec_a"] = make_view("dr_sec_a", dr, "front", cut=0.0, unsectioned=DR_UNS, c_rmin=3.0,
+                              c_parts={"drive_housing", "bottom_plate", "shaft1", "shaft2", "ball_screw", "carriage_low"})
+views["dr_sec_b"] = make_view("dr_sec_b", dr, "top", cut=-205.0, unsectioned=DR_UNS - {"rail_a", "rail_b", "block_a", "block_b"}, c_rmin=3.0,
+                              c_parts={"drive_housing", "shaft1", "shaft2"})
+views["dr_view_c"] = make_view("dr_view_c", dr, "right_x", hidden=False, c_rmin=3.0, c_parts={"drive_housing"})
+PARTV = {  # part: [(view key, frame, kwargs)]
+    "drive_housing": [("sec_a", "front", dict(cut=0.0)), ("top", "top", {}), ("bottom", "bottom", {}), ("back", "back", {})],
+    "bottom_plate": [("sec_a", "front", dict(cut=0.0)), ("bottom", "bottom", {})],
+    "bearing_cover": [("sec_a", "front", dict(cut=0.0)), ("top", "top", {})],
+    "carriage_upper": [("sec_a", "front", dict(cut=0.0)), ("top", "top", {}), ("bottom", "bottom", {}), ("side", "right_x", {})],
+    "carriage_mid": [("sec_a", "front", dict(cut=0.0)), ("top", "top", {})],
+    "carriage_low": [("sec_a", "front", dict(cut=0.0)), ("top", "top", {}), ("bottom", "bottom", {})],
+    "carriage_cap": [("sec_a", "front", dict(cut=0.0)), ("bottom", "bottom", {})],
+    "shaft1": [("sec_a", "front_h", dict(cut=0.0)), ("end_t", "top", {}), ("end_b", "bottom", {})],
+    "shaft2": [("front", "front_h", {}), ("end_b", "bottom", {})],
+    "ebox": [("back", "back", {}), ("top", "top", {}), ("side", "right_x", {})],
+    "ebox_lid": [("back", "back", {})],
+    "box_standoff1": [("front", "front", {}), ("side", "right_x", {})],
+    "standoff1": [("front", "front", {})],
+}
+for pid in ("rotor1_hub", "rotor2_hub", "enc1_hub", "enc2_hub", "spacer1", "spacer1b", "spacer2", "sleeve_61806_1",
+            "seal1_magnet", "seal2_magnet"):
+    PARTV[pid] = [("sec_a", "front", dict(cut=0.0))]
+for pid in ("shaft1_clamp", "shaft2_clamp"):
+    PARTV[pid] = [("sec_a", "front", dict(cut=0.0)), ("top", "top", {})]
+for pid, sd in (("seal1_pole_a", DR.SEAL1), ("seal2_pole_a", DR.SEAL2)):
+    PARTV[pid] = [("sec_a", "front", dict(cut=0.0)),
+                  ("det", "front", dict(cut=0.0, clip=[sd["ri"] - 0.4, sd["z0"] - 0.3, sd["ri"] + DR.TOOTH["h"] + 1.2, sd["z0"] + sd["pole"] + 0.3]))]
+
+
+def profile(shape):
+    """Axisymmetric features about the z axis: cylinders (r, z0, z1, bore?), planes normal to z (z, r_in, r_out), cones."""
+    cyl_, pl_, cone_ = [], [], []
+    for f in shape.Faces:
+        srf = f.Surface
+        n = srf.__class__.__name__
+        u0, u1, v0, v1 = f.ParameterRange
+        um, vm = (u0 + u1) / 2, (v0 + v1) / 2
+        if n == "Cylinder" and abs(abs(srf.Axis.z) - 1) < 1e-6 and math.hypot(srf.Center.x, srf.Center.y) < 1e-4:
+            p, nv = f.valueAt(um, vm), f.normalAt(um, vm)
+            inner = (nv.x * p.x + nv.y * p.y) < 0
+            bb = f.BoundBox
+            cyl_.append([R4(srf.Radius), R4(bb.ZMin), R4(bb.ZMax), inner, R4(math.degrees(u1 - u0))])
+        elif n == "Plane" and abs(abs(f.normalAt(um, vm).z) - 1) < 1e-6:
+            z = f.BoundBox.ZMin
+            ro = max(math.hypot(p.x, p.y) for p in f.OuterWire.discretize(Deflection=0.01))
+            ri = 0.0
+            if not f.isInside(V(0, 0, z), 1e-4, True):
+                rs = [e.Curve.Radius for w in f.Wires for e in w.Edges
+                      if e.Curve.__class__.__name__ == "Circle" and math.hypot(e.Curve.Center.x, e.Curve.Center.y) < 1e-4]
+                ri = min(rs) if rs else min(math.hypot(p.x, p.y) for w in f.Wires for p in w.discretize(Deflection=0.01))
+            pl_.append([R4(z), R4(ri), R4(ro), R4(f.normalAt(um, vm).z)])
+        elif n == "Cone" and abs(abs(srf.Axis.z) - 1) < 1e-6:
+            bb = f.BoundBox
+            cone_.append([R4(bb.ZMin), R4(bb.ZMax), R4(min(math.hypot(v.Point.x, v.Point.y) for v in f.Vertexes)),
+                          R4(max(math.hypot(v.Point.x, v.Point.y) for v in f.Vertexes))])
+    return {"cyl": cyl_, "plane": pl_, "cone": cone_}
+
+
+profiles = {}
+for pid, vl in PARTV.items():
+    rec = REC[pid]
+    one = [(rec, rec.shape)]
+    for key, fr, kw in vl:
+        views[f"p_{pid}_{key}"] = make_view(f"p_{pid}_{key}", one, fr, hidden=("cut" not in kw), c_rmin=0.5, **kw)
+    bb = rec.shape.BoundBox
+    profiles[pid] = dict(profile(rec.shape), bbox=[R4(bb.XMin), R4(bb.YMin), R4(bb.ZMin), R4(bb.XMax), R4(bb.YMax), R4(bb.ZMax)],
+                         volume_mm3=R4(rec.shape.Volume), material=rec.material, label=rec.label)
+bbx = {}
+for r, shp in dr:
+    bb = shp.BoundBox
+    bbx[r.id] = [R4(bb.XMin), R4(bb.YMin), R4(bb.ZMin), R4(bb.XMax), R4(bb.YMax), R4(bb.ZMax)]
+views["_drive"] = {"profiles": profiles, "bbox": bbx, "seal1": DR.SEAL1, "seal2": DR.SEAL2, "tooth": DR.TOOTH,
+                   "tooth_z1": DR.tooth_z(DR.SEAL1), "tooth_z2": DR.tooth_z(DR.SEAL2)}
 views["_meta"] = {"z_bl": G.Z_BL, "pads": G.pad_xy(), "wr_screws": G.WR_SCREWS, "wr_dowels": G.WR_DOWELS,
                   "ua_cover_screws": G.ua_cover_screws(), "fa_cover_screws": G.fa_cover_screws(), "elapsed_s": round(time.time() - t_all, 1),
                   "ga_pose": {"phi_deg": 90.0, "r_mm": D["r_st"], "dz_mm": D["z_stroke"]}, "ga_cut_z": 121.0}

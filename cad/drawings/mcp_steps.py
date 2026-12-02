@@ -23,8 +23,9 @@ def steps(sid):
         if f.get("diameter"):
             a["diameter"] = True
         out.append({"tool": "gd_frame", "args": a})
+    th = min((2.5, 3.5, 5.0, 7.0, 10.0, 14.0, 20.0), key=lambda v: abs(v - 3.5 * S))   # ISO 1302 text heights only
     for t in m.get("textures", []):
-        a = {"x": round(t["x"], 3), "y": round(t["y"], 3), "ra": t["ra"], "machining": t.get("machining", "required"), "height": 3.5}
+        a = {"x": round(t["x"], 3), "y": round(t["y"], 3), "ra": t["ra"], "machining": t.get("machining", "required"), "height": th}
         if t.get("process"):
             a["process"] = t["process"]
         if t.get("rotation"):
@@ -34,7 +35,8 @@ def steps(sid):
         out.append({"tool": "surface_texture", "args": a})
     g = m.get("general_texture")
     if g:
-        out.append({"tool": "surface_texture", "args": {"x": 364.0, "y": 22.0, "ra": g["ra"], "machining": g["machining"], "height": 3.5}})
+        out.append({"tool": "surface_texture", "args": {"x": round(g.get("x", 356.0), 3), "y": round(g.get("y", 22.0), 3), "ra": g["ra"],
+                                                        "machining": g["machining"], "height": th}})
     out.append({"tool": "drawing_save", "args": {"path": str(SRC / f"{sid}_mcp.dxf")}})
     out.append({"tool": "document_close", "args": {}})
     return out

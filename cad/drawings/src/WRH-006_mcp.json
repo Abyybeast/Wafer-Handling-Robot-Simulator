@@ -1,0 +1,433 @@
+{
+ "title": {
+  "title": "DRIVE UNIT ASSEMBLY",
+  "subtitle": "Bellows-sealed Z, coaxial magnetic-fluid seals, frameless motors",
+  "drawing_no": "WRH-006",
+  "scale": "1:2",
+  "material": "see parts list",
+  "mass": "41.4 kg",
+  "doctype": "Assembly drawing",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "see part drawings"
+ },
+ "parts": [
+  [
+   "1",
+   "1",
+   "Drive housing",
+   "WRH-007",
+   "Al 6061-T6"
+  ],
+  [
+   "2",
+   "1",
+   "Bottom plate with screw support",
+   "WRH-008",
+   "Al 6061-T6"
+  ],
+  [
+   "3",
+   "1",
+   "Bearing cover",
+   "WRH-008",
+   "Al 6061-T6"
+  ],
+  [
+   "4",
+   "1",
+   "Z carriage, upper body",
+   "WRH-009",
+   "Al 6061-T6"
+  ],
+  [
+   "5",
+   "1",
+   "Z carriage, theta-1 bearing plate",
+   "WRH-010",
+   "Al 6061-T6"
+  ],
+  [
+   "6",
+   "1",
+   "Z carriage, lower body",
+   "WRH-011",
+   "Al 6061-T6"
+  ],
+  [
+   "7",
+   "1",
+   "Theta-1 hollow shaft",
+   "WRH-012",
+   "17-4PH"
+  ],
+  [
+   "8",
+   "1",
+   "Theta-2 shaft",
+   "WRH-013",
+   "17-4PH"
+  ],
+  [
+   "9",
+   "1",
+   "Theta-1 rotor hub",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "10",
+   "1",
+   "Theta-2 rotor hub",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "11",
+   "1",
+   "Theta-1 encoder hub",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "12",
+   "1",
+   "Theta-2 encoder hub",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "13",
+   "1",
+   "Spacer 60 / 68",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "14",
+   "1",
+   "Spacer 60 / 64",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "15",
+   "1",
+   "Spacer 30 / 33.6",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "16",
+   "2",
+   "Bearing sleeve 44 / 42",
+   "WRH-014",
+   "SS 304"
+  ],
+  [
+   "17",
+   "1",
+   "Theta-1 end clamp",
+   "WRH-014",
+   "SS 304"
+  ],
+  [
+   "18",
+   "1",
+   "Theta-2 end clamp",
+   "WRH-014",
+   "SS 304"
+  ],
+  [
+   "19",
+   "1",
+   "Split clamp collar 30 \u00d7 45 \u00d7 10",
+   "purchased",
+   "Stainless"
+  ],
+  [
+   "20",
+   "4",
+   "Motor standoff 10 \u00d7 40",
+   "WRH-014",
+   "Al 6061-T6"
+  ],
+  [
+   "21",
+   "4",
+   "Seal pole piece, outer seal",
+   "WRH-015",
+   "SS 430"
+  ],
+  [
+   "22",
+   "1",
+   "Seal magnet ring, outer seal",
+   "WRH-015",
+   "NdFeB"
+  ],
+  [
+   "23",
+   "2",
+   "Seal pole piece, inner seal",
+   "WRH-015",
+   "SS 430"
+  ],
+  [
+   "24",
+   "1",
+   "Seal magnet ring, inner seal",
+   "WRH-015",
+   "NdFeB"
+  ],
+  [
+   "25",
+   "1",
+   "Electronics box",
+   "WRH-016",
+   "Al 6061-T6"
+  ],
+  [
+   "26",
+   "1",
+   "Electronics box lid",
+   "WRH-016",
+   "Al 6061-T6"
+  ],
+  [
+   "27",
+   "4",
+   "Box standoff",
+   "WRH-016",
+   "Al 6061-T6"
+  ],
+  [
+   "28",
+   "1",
+   "Edge-welded bellows DN63CF",
+   "VACOM EWB63R-20",
+   "SS 316L"
+  ],
+  [
+   "29",
+   "1",
+   "Bellows lower flange DN63CF",
+   "ISO 3669",
+   "SS 304"
+  ],
+  [
+   "30",
+   "1",
+   "Frameless motor, theta-1",
+   "Kollmorgen KBM-35X01-A",
+   "-"
+  ],
+  [
+   "31",
+   "1",
+   "Frameless motor, theta-2",
+   "Kollmorgen KBM-25X01-A",
+   "-"
+  ],
+  [
+   "32",
+   "1",
+   "Absolute encoder, theta-1",
+   "RLS AksIM-2 MB080 + MRA080",
+   "-"
+  ],
+  [
+   "33",
+   "1",
+   "Absolute encoder, theta-2",
+   "RLS AksIM-2 MB049 + MRA049",
+   "-"
+  ],
+  [
+   "34",
+   "1",
+   "Deep groove ball bearing 6012",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "35",
+   "1",
+   "Deep groove ball bearing 61812",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "36",
+   "2",
+   "Deep groove ball bearing 61806",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "37",
+   "1",
+   "Deep groove ball bearing 6006",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "38",
+   "2",
+   "Deep groove ball bearing 6000",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "39",
+   "2",
+   "Guide rail MGN12, 320 long",
+   "HIWIN MGN12R320",
+   "-"
+  ],
+  [
+   "40",
+   "2",
+   "Guide block MGN12H",
+   "HIWIN MGN12H",
+   "-"
+  ],
+  [
+   "41",
+   "1",
+   "Ball screw d 12, lead 5, with nut",
+   "HIWIN R12-05K4-FSCDIN",
+   "-"
+  ],
+  [
+   "42",
+   "1",
+   "Jaw coupling 25 \u00d7 30, bores 8 / 10",
+   "-",
+   "Al / TPU"
+  ],
+  [
+   "43",
+   "1",
+   "Stepper motor NEMA 23 with brake",
+   "StepperOnline 23HS22-2804D-B200",
+   "-"
+  ],
+  [
+   "44",
+   "1",
+   "Slot sensor (Z home)",
+   "Omron EE-SX672",
+   "-"
+  ],
+  [
+   "45",
+   "1",
+   "Axis controller board",
+   "WRH-E01",
+   "FR-4"
+  ],
+  [
+   "46",
+   "8",
+   "Socket head cap screw M8 \u00d7 25",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "47",
+   "16",
+   "Socket head cap screw M8 \u00d7 30",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "48",
+   "8",
+   "Socket head cap screw M6 \u00d7 25",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "49",
+   "16",
+   "Socket head cap screw M5 \u00d7 35",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "50",
+   "3",
+   "Socket head cap screw M5 \u00d7 12",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "51",
+   "6",
+   "Socket head cap screw M4 \u00d7 16",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "52",
+   "3",
+   "Socket head cap screw M4 \u00d7 10",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "53",
+   "3",
+   "Socket head cap screw M3 \u00d7 8",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "54",
+   "1",
+   "Z carriage, bearing cap",
+   "WRH-011",
+   "Al 6061-T6"
+  ],
+  [
+   "55",
+   "6",
+   "Socket head cap screw M5 \u00d7 20",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "56",
+   "1",
+   "Retaining ring for bores 95 \u00d7 3",
+   "DIN 472",
+   "Spring steel"
+  ],
+  [
+   "57",
+   "4",
+   "Hex spacer M3 \u00d7 10, female-female",
+   "-",
+   "SS 304"
+  ],
+  [
+   "58",
+   "4",
+   "Socket head cap screw M3 \u00d7 6",
+   "ISO 4762",
+   "A2-70"
+  ]
+ ],
+ "notes_width": 74,
+ "notes": [
+  "1  Drive unit drawn at Z low (bellows 91 long); Z stroke 10 up (bellows 81). Theta-1 = theta-2 = 0.",
+  "2  Vacuum side above the magnetic-fluid seals (items 21 to 24) and inside the bellows (item 28); motors, encoders, bearings and the Z axis are on the atmosphere side.",
+  "3  Assembly order: housing (1) to the chamber floor with items 46 through the foot notches; carriage, shafts and seals from below; bottom plate (2) last. Electronics box (25) after the housing screws at 67.5 and 112.5 deg.",
+  "4  Hub stacks on the shafts clamped axially by the end clamps 17 and 18 (friction drive of the hubs).",
+  "5  Fasteners, shafts, rails, guide blocks, ball screw, coupling and the purchased motor parts not sectioned (ISO 128-44); bearings in simplified representation (ISO 8826-1).",
+  "6  Interference and clearances over all poses: cad/checks.json (drive section).",
+  "7  Mass of the drive unit from the CAD: 41.4 kg.",
+  "8  Item 45 (board WRH-E01) inside the electronics box 25, on 4 hex spacers M3 \u00d7 10."
+ ],
+ "S": 2.0
+}

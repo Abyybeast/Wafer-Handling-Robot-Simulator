@@ -1,0 +1,119 @@
+{
+  "critique": [
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "30°",
+        "displayed_value": 30.0,
+        "geometric_value": null,
+        "handle": "16E",
+        "layer": "DIM",
+        "measurement": 29.999846291999244,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "16E"
+      ],
+      "message": "Dimension 16E (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "30°",
+        "displayed_value": 30.0,
+        "geometric_value": null,
+        "handle": "258",
+        "layer": "DIM",
+        "measurement": 29.99984629199927,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "258"
+      ],
+      "message": "Dimension 258 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 2,
+    "warning": 0
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 532
+      },
+      "source": {
+        "Model": 532
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 20.092605605047844,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 532,
+      "old_entities": 532,
+      "removed": 0,
+      "unchanged": 532
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "B",
+    "info": 2,
+    "invalidity_ratio": 0.0,
+    "score": 90.0,
+    "warnings": 1
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 19,
+          "sample_handles": [
+            "249",
+            "24A",
+            "348",
+            "34C",
+            "34D"
+          ]
+        },
+        "message": "9 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

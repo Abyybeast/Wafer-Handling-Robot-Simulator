@@ -14,7 +14,9 @@ reference package with tests, a technical report and a demo video.
 | Demo video (2 min) | [`docs/demo.mp4`](docs/demo.mp4) |
 | Figures and numbers | [`report/figures/`](report/figures), [`report/results.json`](report/results.json) |
 | FreeCAD 3D model | [`cad/WaferRobotCell.FCStd`](cad/WaferRobotCell.FCStd), STEP per part in [`cad/step/`](cad/step) |
-| 2D CAD drawings, ISO (DXF, PDF) | [WRH-001 layout](cad/drawings/WRH-001/WRH-001_sheet.pdf), [WRH-002 blade](cad/drawings/WRH-002/WRH-002_sheet.pdf), [WRH-003 upper arm](cad/drawings/WRH-003/WRH-003_sheet.pdf), [WRH-004 forearm](cad/drawings/WRH-004/WRH-004_sheet.pdf), [WRH-005 arm assembly](cad/drawings/WRH-005/WRH-005_sheet.pdf) |
+| 2D CAD drawings, ISO (DXF, PDF) | 16 sheets: cell and arm [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) to [WRH-005](cad/drawings/WRH-005/WRH-005_sheet.pdf), drive unit [WRH-006](cad/drawings/WRH-006/WRH-006_sheet.pdf) and its parts WRH-007 to WRH-016 (table below) |
+| Blueprint renders (white on Prussian blue) | `cad/drawings/WRH-0nn/WRH-0nn_blueprint.png` / `.pdf`, schematic [`wrh-e01_blueprint.pdf`](cad/electronics/wrh-e01/wrh-e01_blueprint.pdf) |
+| Controller board WRH-E01 (KiCad 7) | schematic [`wrh-e01.pdf`](cad/electronics/wrh-e01/wrh-e01.pdf), board [`wrh-e01.kicad_pcb`](cad/electronics/wrh-e01/wrh-e01.kicad_pcb), Gerber / drill / BOM / STEP in [`fab/`](cad/electronics/wrh-e01/fab), drawings [WRH-E02 fabrication](cad/drawings/WRH-E02/WRH-E02_sheet.pdf), [WRH-E03 assembly](cad/drawings/WRH-E03/WRH-E03_sheet.pdf) |
 
 ## Results at the default recipe
 
@@ -47,8 +49,8 @@ What the model shows:
 ## CAD, structure and drawings
 
 The cell and robot were designed in **FreeCAD 1.0** from a design table in which every dimension has a source
-([`cad/design.py`](cad/design.py)), turned into solids by [`cad/geometry.py`](cad/geometry.py): 221 parts, 70 of
-them in the robot. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
+([`cad/design.py`](cad/design.py)), turned into solids by [`cad/geometry.py`](cad/geometry.py) and, for the drive under
+the chamber floor, [`cad/drive.py`](cad/drive.py): 351 parts, 200 of them in the robot. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
 ISO 15 bearings 61806 / 61804 at the joints, a belt-slaved wrist (0.2 mm steel bands, pulleys 1:1 and 1:2),
 ISO 4762 / 10642 screws, ISO 8734 dowels, ISO-KF / ISO-K ports, CoorsTek AD-995 alumina blade, Al 6061-T6 links
 and chambers. The model is the input of the re-simulation:
@@ -57,34 +59,73 @@ and chambers. The model is the input of the re-simulation:
 |---|---|---|
 | Link lengths L1 = L2, wrist offset d_w | 300 mm, 190 mm | kinematics; elbow 178.1 deg folded, 70.5 deg stretched |
 | Why d_w = 190 mm (was 150) | at 150 mm the forearm end and the wrist flange ran under the wafers below the target slot of a 10 mm pitch cassette; at 190 mm the forearm end stays 8.2 mm outside them | geometry of the simulator |
-| Assembly fit (FreeCAD booleans) | 0 interferences among 848 touching part pairs (96 thread engagements excluded) | model check |
+| Assembly fit (FreeCAD booleans) | 0 interferences among 1405 touching part pairs (thread engagements excluded) | model check |
 | Interference, 212 working poses, with the wafers in the cassettes and on the pins | 0 collisions; 30.9 mm to the TC wall, 3.0 mm forearm to slit, 2.7 mm blade to the wafer below, 2.2 mm carried wafer to the wafer above | layout check |
 | Masses and inertias (upper arm, forearm, wrist + blade + wafer) | 1.164, 0.570, 0.705 kg | joint torques: peak 0.46 / 0.57 N m extend, 0.84 N m rotation |
 | Blade FE (gmsh + CalculiX C3D10), clamped under its 48 × 56 mm clamp bar | sag 170 um at 1 g with the wafer, peak stress 10.1 MPa (3 % of 379 MPa), first mode 45.4 Hz | slot-pitch and strength checks |
 | Arm FE, bearings meshed as rigid steel rings | first vertical mode 25.0 Hz, first in-plane 80.1 Hz (120 Hz in the first model, whose links were fused) | arm-compliance frequency f_n = 80 Hz in the simulator |
 | FE verification | cantilever vs Euler-Bernoulli: -0.8 % deflection, +0.5 % frequency | |
 
+### Drive unit (under the chamber floor)
+
+The drive (WRH-006) is modelled part by part: an edge-welded DN63CF bellows (VACOM EWB63R-20) seals the 10 mm Z stroke
+(the arrangement of US 5,234,303); two magnetic-fluid seals of our own design, theta-1 shaft to carriage and theta-2
+shaft to theta-1 shaft (US 7,950,672), with rectangular pole teeth 0.2 mm wide at a 0.1 mm gap (16 and 12 stages), keep
+the motors, encoders and bearings on the atmosphere side; frameless Kollmorgen KBM-35 and KBM-25 motors drive the
+shafts directly, RLS AksIM-2 absolute encoders (BiSS-C) read rings on the hubs, and a HIWIN R12-05 ball screw on two
+MGN12H guides lifts the carriage, driven by a NEMA 23 stepper with a 24 V brake. The drive passes its interference
+checks at Z low and Z high (9 cases, 0 interferences, 1.0 mm theta-1 shaft to the cap bore at the tightest).
+
+Reading the model for assembly found faults that no interference check sees, and the design was changed: the 6000
+pair of the screw support and the 6006 of the theta-2 shaft sat in bores closed at both ends (now open toward a cover
+and a new bearing cap that also carries the ball nut), the housing flange screws could not pass the foot (now 8
+notches), the 6012 had no stop downward (DIN 472 ring) and the theta-2 hub stack had nothing closing it (split
+collar).
+
+| Drive load (default recipe, loaded moves) | Value | Limit |
+|---|---|---|
+| Motor current, extend 480 mm, peak (motor 1 / motor 2) | 0.75 / 0.61 A | 3 A board phase limit; KBM Ic 5.41 / 3.10 A |
+| Motor current, rotate 180 deg, peak / rms | 0.62 / 0.33 A (motor 1) | same |
+| Z screw torque, worst case (vented, Z high) | 0.32 N m | stepper holding 1.26 N m, brake 2.0 N m |
+| Z screw force under vacuum, Z low | -237 N (the bellows lifts the carriage, the screw pulls down) | |
+
+### Drawings
+
 The 2D drawings are projections of the 3D model (hidden-line removal in FreeCAD), drawn to ISO 128 (lines,
-sections, hatching), ISO 129-1 (dimensions), ISO 5457 / ISO 7200 (A2 / A1 sheet, title block), ISO 5456-2 (first
+sections, hatching), ISO 129-1 (dimensions), ISO 5457 / ISO 7200 (A0 to A2 sheets, title block), ISO 5456-2 (first
 angle), ISO 1101 / ISO 5459 (GD&T, datums), ISO 21920-1 (surface texture), ISO 6410-1 (threads), ISO 8826-1
-(bearings), ISO 7573 / ISO 6433 (parts list, balloons) and ISO 2768-m / ISO 8015. Datums, feature control frames
-and texture symbols were placed and every sheet delivered with **AutoCAD MCP**; each requirement was measured on
-the delivered DXF:
+(bearings), ISO 7573 / ISO 6433 (parts list, balloons) and ISO 2768-m / ISO 8015. Turned parts of the drive are
+dimensioned from their axisymmetric profile in the model (every diameter, every axial level from the datum face,
+fits from the feature notes) and hole patterns are found as equal circles on a pitch circle and called out with the
+ISO 129-1 symbols. Datums, feature control frames and texture symbols were placed and every sheet delivered with
+**AutoCAD MCP**; each requirement was measured on the delivered DXF. An overlap checker
+([`cad/drawings/overlap.py`](cad/drawings/overlap.py)) takes the outline of every glyph and reports text on text and
+lines through text; a declutter pass moves dimensions, leaders and labels to free space before delivery. Every sheet
+is also rendered in blueprint style ([`cad/drawings/blueprint.py`](cad/drawings/blueprint.py)).
 
-| Sheet | Content | Scale | Requirements measured | Critique errors / warnings |
-|---|---|---|---|---|
-| WRH-001 | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | 1:10 | 5 / 5 pass | 0 / 22 |
-| WRH-002 | End-effector blade: front view, plan, sections B-B and C-C | 1:1, 5:1 | 9 / 9 pass | 0 / 4 |
-| WRH-003 | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | 1:1, 2:1 | 5 / 5 pass | 0 / 6 |
-| WRH-004 | Forearm housing: section A-A, plan, section B-B, detail D | 1:1, 2:1 | 5 / 5 pass | 0 / 9 |
-| WRH-005 | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | 1:2, 2:1 | 4 / 4 pass | 0 / 157 |
+| Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
+|---|---|---|---|---|---|
+| [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | A2, 1:10 | 5 / 5 pass | 0 / 26 | 0 |
+| [WRH-002](cad/drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
+| [WRH-003](cad/drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
+| [WRH-004](cad/drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
+| [WRH-005](cad/drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
+| [WRH-006](cad/drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 174 | 0 |
+| [WRH-007](cad/drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
+| [WRH-008](cad/drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
+| [WRH-009](cad/drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-010](cad/drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
+| [WRH-011](cad/drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-012](cad/drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
+| [WRH-013](cad/drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-014](cad/drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
+| [WRH-015](cad/drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
+| [WRH-016](cad/drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
 
-The critique warnings are line ends closer than 0.5 mm flagged as possible untrimmed corners; a script on the
-delivered DXF found each of them to be model geometry (steps, fillets, T-junctions, the 0.2 mm bands on their
-pulleys, 0.25 mm running clearances), under 0.3 mm on paper, plus the dimensions of the enlarged details, which the
-dimension style scales back to true size. They pull the MCP drafting score down (0-65 of 100); none of them marks missing or wrong
-geometry. Not yet checked: company-specific rules (edge distances, drawing-number
-format beyond `WRH-nnn`), which need the user's design rules.
+The critique warnings are line ends closer than 0.5 mm flagged as possible untrimmed corners: model geometry under
+0.3 mm on paper (steps, fillets, the 0.2 mm bands, the 0.2 mm seal teeth) and the dimensions of enlarged details,
+which the dimension style scales back to true size. They pull the MCP drafting score down; none of them marks missing
+or wrong geometry. Not yet checked: company-specific rules (edge distances, drawing-number format beyond `WRH-nnn`).
 
 Rebuild the CAD and its studies (FreeCAD, gmsh and CalculiX from conda-forge; see `cad/README.md`):
 
@@ -104,8 +145,12 @@ python cad/fe/fe.py
 python cad/drawings/sheets.py
 ```
 
+```bash
+python cad/drawings/drive_sheets.py
+```
+
 The GD&T / texture stamping and the delivery of the sheets run through AutoCAD MCP (`cad/drawings/mcp_steps.py`
-prints the batches); the full pipeline is in [`cad/README.md`](cad/README.md).
+prints the batches); the full pipeline, with the controller board, is in [`cad/README.md`](cad/README.md).
 
 ## Run it
 
@@ -198,7 +243,8 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 wafer_sim/          Python reference package (params, kinematics, trajectory, motion, slip, cluster, dynamics, rng)
 cad/                FreeCAD model (design.py, geometry.py, build_model.py), STEP, meshes, BOM, mass properties, checks, projections
 cad/fe/             gmsh + CalculiX studies (fe.py, plot_fe.py, results.json)
-cad/drawings/       2D drawings WRH-001..005: sheet scripts, DXF, PDF, PNG, acceptance reports
+cad/drawings/       2D drawings WRH-001..016, WRH-E02/E03: sheet scripts, DXF, PDF, PNG, blueprint renders, acceptance and overlap reports
+cad/electronics/    controller board WRH-E01: netlist in code, KiCad schematic and board, own router, DRC, fabrication outputs
 wafer_sim/data/     params.json, the single parameter table with sources and references
 tests/              pytest suite and the golden cases shared with the web page
 studies/            run_all.py (figures, results.json), make_report.py (report.tex, report.pdf)

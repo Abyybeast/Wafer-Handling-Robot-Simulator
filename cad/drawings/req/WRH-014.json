@@ -1,0 +1,57 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "K17",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      115.0,
+      160.0,
+      195.0,
+      240.0
+     ],
+     "radius_min": 1.64,
+     "radius_max": 1.66
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "item 17: 3 clearance holes 5.5 (M5)"
+   },
+   "target": {
+    "exact": 3
+   }
+  },
+  {
+   "id": "K18",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      280.0,
+      160.0,
+      360.0,
+      240.0
+     ],
+     "radius_min": 2.24,
+     "radius_max": 2.26
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "item 18: 3 clearance holes 4.5 (M4)"
+   },
+   "target": {
+    "exact": 3
+   }
+  }
+ ]
+}

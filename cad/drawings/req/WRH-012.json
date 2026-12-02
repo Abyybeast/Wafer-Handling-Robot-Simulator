@@ -1,0 +1,40 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "S1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      68.45,
+      311.95,
+      68.55,
+      320.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      421.45,
+      249.95,
+      421.55,
+      268.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "shaft1 length: z -305 to 48"
+   },
+   "target": {
+    "nominal": 353.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

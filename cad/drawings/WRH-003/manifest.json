@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "67065c24b40815cc54daa1c68e06f7a1b4e456826a8ba3c0703aa13154a37f3e",
+      "sha256": "6d0c5a410a067992fe0556be3f0ff1e5cdb63b60085a8e6193f917552d2582c8",
       "size_bytes": 15228,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "635c4da5c53b11fc6d9f74d0f3273e427f85d1f76b494afff32704df095bd6c1",
-      "size_bytes": 153197,
+      "sha256": "d60c7907c94ebffbe65f113db9e2af7203a5eb013bc2232c57b7ba50aa266b7e",
+      "size_bytes": 154276,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "a884abad7f1ed8e5d32657dcab8e6fa3d037490bf887b539a535a1462e5f198d",
-      "size_bytes": 336946,
+      "sha256": "3d4bc907590abca1748aefa1cf00fe743331dd7b6767f8d75bab469aae52db0a",
+      "size_bytes": 336598,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "3edacd5335667575fe8521df0d11f04472d493afd77927cbc6dec122cfe174d5",
-      "size_bytes": 91344,
+      "sha256": "991ba6864d318d55409c63bdf01974ba3119a9dd930185fcc37bc1572c8d0e8c",
+      "size_bytes": 91031,
       "status": "created"
     }
   ],
@@ -458,14 +458,14 @@
     "document_id": "4486fd4a95784efc8db059d5c71fb6f8",
     "name": "WRH-003_final.dxf",
     "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-003_final.dxf",
-    "revision": 4
+    "revision": 5
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-02T17:40:27.825194+00:00",
+  "generated_at": "2026-12-02T19:54:52.441843+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -532,7 +532,7 @@
       "Layout1"
     ]
   },
-  "report_hash": "67065c24b40815cc54daa1c68e06f7a1b4e456826a8ba3c0703aa13154a37f3e",
+  "report_hash": "6d0c5a410a067992fe0556be3f0ff1e5cdb63b60085a8e6193f917552d2582c8",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -557,19 +557,19 @@
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 157.53,
-    "export_dxf_ms": 63.27,
-    "export_pdf_ms": 1024.49,
-    "export_png_ms": 1017.12,
-    "source_ms": 407.95,
-    "total_ms": 4118.61,
-    "validation_ms": 1389.84
+    "acceptance_ms": 176.39,
+    "export_dxf_ms": 44.2,
+    "export_pdf_ms": 1059.69,
+    "export_png_ms": 1126.47,
+    "source_ms": 129.42,
+    "total_ms": 3791.47,
+    "validation_ms": 1214.01
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "0e7a21cbc267d455735db0e1519dc76aff82a2849f05fad545115cab14b61b95",
-    "size_bytes": 5780,
+    "sha256": "d3c4fdf05cd45481a7b88ef939706511a123141bdf8216a46f8da49a3927411a",
+    "size_bytes": 5781,
     "status": "created"
   },
   "validator": {
@@ -583,7 +583,7 @@
             "25B",
             "260",
             "395",
-            "3E5"
+            "1AA8"
           ]
         },
         "message": "6 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",

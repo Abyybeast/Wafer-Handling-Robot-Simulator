@@ -5,29 +5,6 @@
         "code": "dim_unbound",
         "dimlfac": 1.0,
         "display_rounding": 0.0,
-        "displayed_text": "R130",
-        "displayed_value": 130.0,
-        "geometric_value": null,
-        "handle": "129",
-        "layer": "DIM",
-        "measurement": 130.0,
-        "reason": "2 coincident circles under the dimension",
-        "repairable": false,
-        "space": "Model",
-        "status": "ambiguous"
-      },
-      "focus": "dimension_truth",
-      "handles": [
-        "129"
-      ],
-      "message": "Dimension 129 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
-      "severity": "info"
-    },
-    {
-      "detail": {
-        "code": "dim_unbound",
-        "dimlfac": 1.0,
-        "display_rounding": 0.0,
         "displayed_text": "120°",
         "displayed_value": 120.0,
         "geometric_value": null,
@@ -130,6 +107,29 @@
         "1BD"
       ],
       "message": "Dimension 1BD (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": -0.0,
+        "displayed_text": "R130",
+        "displayed_value": 130.0,
+        "geometric_value": null,
+        "handle": "15C5",
+        "layer": "DIM",
+        "measurement": 130.00000000000003,
+        "reason": "2 coincident circles under the dimension",
+        "repairable": false,
+        "space": "Model",
+        "status": "ambiguous"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "15C5"
+      ],
+      "message": "Dimension 15C5 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
       "severity": "info"
     }
   ],

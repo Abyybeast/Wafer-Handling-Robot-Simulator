@@ -51,25 +51,37 @@ def cad_data():
     import design
     res = json.loads((ROOT / "report" / "results.json").read_text())
     drawings = []
-    titles = {"WRH-001": ("Cluster tool general arrangement", "1:10"), "WRH-002": ("End effector blade", "1:1, 5:1"),
-              "WRH-003": ("Upper arm housing", "1:1, 2:1"), "WRH-004": ("Forearm housing", "1:1, 2:1"),
-              "WRH-005": ("Transfer robot arm assembly", "1:2, 2:1")}
-    for sid, (title, scale) in titles.items():
+    sys.path.insert(0, str(cad / "drawings"))
+    from sheet_index import SHEETS
+    for sid in SHEETS:
         man = cad / "drawings" / sid / "manifest.json"
-        if not man.exists():
+        mj = cad / "drawings" / "src" / f"{sid}_mcp.json"
+        if not man.exists() or not mj.exists():
             continue
         m = json.loads(man.read_text())
+        t = json.loads(mj.read_text())["title"]
         acc = json.loads((cad / "drawings" / sid / "acceptance.json").read_text())
-        sheet = cad / "drawings" / sid / f"{sid}_sheet.png"
+        ov = cad / "drawings" / sid / "overlap.json"
+        sheet = cad / "drawings" / sid / f"{sid}_blueprint.png"
         sc = m.get("score", {})
-        drawings.append({"id": sid, "title": title, "scale": scale, "required": acc["counts"]["required"], "pass": acc["counts"]["pass"],
-                         "score": sc.get("score"), "grade": sc.get("grade"), "errors": sc.get("errors"), "warnings": sc.get("warnings"),
-                         "img": b64png(sheet, 1400) if sheet.exists() else None})
+        drawings.append({"id": sid, "title": t["title"].capitalize(), "scale": t["scale"], "required": acc["counts"]["required"],
+                         "pass": acc["counts"]["pass"], "score": sc.get("score"), "grade": sc.get("grade"), "errors": sc.get("errors"),
+                         "warnings": sc.get("warnings"), "overlaps": len(json.loads(ov.read_text())["findings"]) if ov.exists() else None,
+                         "img": b64png(sheet, 1000) if sheet.exists() else None})
+    el = cad / "electronics" / "wrh-e01"
+    elec = {"route": json.loads((el / "route_report.json").read_text()) if (el / "route_report.json").exists() else None,
+            "drc": json.loads((el / "drc.json").read_text()) if (el / "drc.json").exists() else None,
+            "sch": json.loads((el / "wrh-e01.overlap.json").read_text()) if (el / "wrh-e01.overlap.json").exists() else None,
+            "board": json.loads((cad / "electronics" / "board.json").read_text()),
+            "img": b64png(el / "wrh-e01_blueprint.png", 1400) if (el / "wrh-e01_blueprint.png").exists() else None}
+    if elec["route"]:
+        elec["route"] = {k: (len(v) if isinstance(v, (list, dict)) else v) for k, v in elec["route"].items()}
     return {"mesh": json.loads((cad / "mesh" / "parts.json").read_text()),
             "mass": json.loads((cad / "mass_properties.json").read_text()),
             "checks": json.loads((cad / "checks.json").read_text()),
             "fe": json.loads((cad / "fe" / "results.json").read_text()),
             "design": design.table_rows(), "torques": res["torques"], "drawings": drawings, "vib_cad": res.get("vibration", {}).get("cad_fn"),
+            "drive": res.get("drive"), "elec": elec,
             "images": {"fe": [b64png(WEB / "fe_blade.png", 1400), b64png(WEB / "fe_arm.png", 1100)]}}
 
 

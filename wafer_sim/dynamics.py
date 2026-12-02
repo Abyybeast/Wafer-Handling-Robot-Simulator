@@ -8,7 +8,9 @@ Mass matrix  M(q) = sum_i m_i Jv_i^T Jv_i + I_i Jw_i^T Jw_i,   torque  tau = M q
 c_i = sum_jk (dM_ij/dq_k - 1/2 dM_jk/dq_i) q'_j q'_k   (derivatives of M by central differences).
 The joint trajectory comes from the planned move (r(t), phi(t)) through the inverse kinematics with the wrist
 offset; joint rates by central differences of the sampled angles.
-Not modelled: friction in bearings and belts, drive inertia (motors, magnetic couplings), joint compliance.
+drive_loads() adds the drive: rotor and shaft inertia (CAD groups theta1 / theta2), seal drag, the coupling of the
+coaxial shafts (motor 2 turns the forearm through a 1:1 band, motor angles m1 = theta1, m2 = theta1 + theta2), and
+gives the motor currents. Not modelled: bearing and band friction, joint compliance.
 """
 from __future__ import annotations
 
@@ -24,9 +26,13 @@ from . import motion
 MP = Path(__file__).resolve().parents[1] / "cad" / "mass_properties.json"
 
 
-def bodies():
-    """Mass, CoM (m, link frame) and Izz about the CoM (kg m^2) of the three moving bodies from the CAD."""
+def bodies(d_w=None):
+    """Mass, CoM (m, link frame) and Izz about the CoM (kg m^2) of the three moving bodies from the CAD.
+    d_w: wrist axis to wafer centre (m), default from the parameter table."""
     mp = json.loads(MP.read_text())
+    if d_w is None:
+        from . import params as _params
+        d_w = _params.load()["d_w"]
     out = {}
     for k in ("upper_arm", "forearm"):
         out[k] = (mp[k]["mass_kg"], np.array(mp[k]["com_mm"][:2]) * 1e-3, mp[k]["inertia_com_kg_m2"][2][2])
@@ -35,7 +41,6 @@ def bodies():
     for k in ("wrist", "blade", "pads"):
         parts.append((mp[k]["mass_kg"], np.array(mp[k]["com_mm"][:2]) * 1e-3, mp[k]["inertia_com_kg_m2"][2][2]))
     m_w = mp["wafer"]["mass_kg"]
-    d_w = 0.150
     parts.append((m_w, np.array([d_w, 0.0]), mp["wafer"]["inertia_com_kg_m2"][2][2]))
     m = sum(p[0] for p in parts)
     c = sum(p[0] * p[1] for p in parts) / m
@@ -119,3 +124,61 @@ def move_torques(P, kind, d, dt=1e-3, loaded=True):
     return {"t": t, "q": q, "qd": qd, "tau": tau, "T": prof.T,
             "peak": np.max(np.abs(tau), axis=0), "rms": np.sqrt(np.mean(tau[(t >= 0) & (t <= prof.T)] ** 2, axis=0)),
             "peak_speed": np.max(np.abs(qd), axis=0)}
+
+
+# drive data (sources: cad/design.py rows "mot1", "mot1_kt", "mot2", "mot2_kt", "seal_drag", "z_motor", "screw", "z_load")
+DRIVE = {"kt": (2.37, 1.66), "ic": (5.41, 3.10), "ip": (21.9, 10.9), "seal_Nm": 0.44,
+         "board_peak_A": 3.0,          # design: phase current limit of the WRH-E01 board (tracks, firmware limit)
+         "lead_m": 0.005, "eta_screw": 0.9,   # HIWIN R12-05: lead 5 mm; efficiency 0.9 is an estimate for a ball screw
+         "stepper_hold_Nm": 1.26, "brake_Nm": 2.0, "vacuum_N": 477.0}
+
+
+def drive_inertia():
+    mp = json.loads(MP.read_text())
+    return tuple(mp[g]["inertia_com_kg_m2"][2][2] for g in ("theta1", "theta2"))
+
+
+def drive_loads(P, kind, d, dt=1e-3, loaded=True):
+    """Motor torques and currents over a move: arm dynamics mapped to the motor angles, plus rotor/shaft inertia
+    and seal drag (seal 1: theta-1 shaft to carriage, seal 2: theta-2 shaft to theta-1 shaft)."""
+    res = move_torques(P, kind, d, dt, loaded)
+    t, q, tau = res["t"], res["q"], res["tau"]
+    m = np.column_stack([q[:, 0], q[:, 0] + q[:, 1]])                 # motor angles
+    md = np.gradient(m, dt, axis=0)
+    mdd = np.gradient(md, dt, axis=0)
+    J1, J2 = drive_inertia()
+    sg = lambda w: np.tanh(w / 0.05)                                  # smooth sign for the seal drag  # noqa: E731
+    rel = md[:, 1] - md[:, 0]
+    Ts = DRIVE["seal_Nm"]
+    tm1 = (tau[:, 0] - tau[:, 1]) + J1 * mdd[:, 0] + Ts * sg(md[:, 0]) - Ts * sg(rel)
+    tm2 = tau[:, 1] + J2 * mdd[:, 1] + Ts * sg(rel)
+    tm = np.column_stack([tm1, tm2])
+    I = np.abs(tm) / np.array(DRIVE["kt"])
+    win = (t >= 0) & (t <= res["T"])
+    return {"t": t, "tm": tm, "I": I, "T": res["T"], "peak_Nm": np.max(np.abs(tm), axis=0), "rms_Nm": np.sqrt(np.mean(tm[win] ** 2, axis=0)),
+            "peak_A": np.max(I, axis=0), "rms_A": np.sqrt(np.mean(I[win] ** 2, axis=0)), "J": (J1, J2)}
+
+
+def z_axis_loads(P):
+    """Ball-screw force and stepper torque for the Z handoff stroke: moving mass from the CAD (carriage, shafts,
+    motors, arm), the bellows vacuum load and spring, the planned Z acceleration. Force + = down on the screw."""
+    mp = json.loads(MP.read_text())
+    groups = ("drive_z", "theta1", "theta2", "upper_arm", "forearm", "wrist", "blade", "pads", "hub")
+    m = sum(mp[g]["mass_kg"] for g in groups if g in mp) + mp["wafer"]["mass_kg"]
+    g0, a = 9.81, P["a_z"]
+    F_up_vac = DRIVE["vacuum_N"]
+    # bellows spring (12 N/mm, free length 86): +60 N up at Z low (91 long), -60 N at Z high (81), from cad/checks.json
+    ck = json.loads((MP.parent / "checks.json").read_text()).get("drive", {}).get("z_axis", {})
+    sp_lo = ck.get("z_low", {}).get("spring_N", 0.0)
+    sp_hi = ck.get("z_high", {}).get("spring_N", 0.0)
+    cases = {}
+    for pos, sp in (("Z low", sp_lo), ("Z high", sp_hi)):
+        cases[f"hold under vacuum, {pos}"] = m * g0 - F_up_vac - sp
+        cases[f"accelerate up under vacuum, {pos}"] = m * (g0 + a) - F_up_vac - sp
+        cases[f"accelerate down under vacuum, {pos}"] = m * (g0 - a) - F_up_vac - sp
+        cases[f"hold vented, {pos}"] = m * g0 - sp
+    k = DRIVE["lead_m"] / (2 * math.pi * DRIVE["eta_screw"])
+    out = {"mass_kg": m, "cases": {c: {"F_N": F, "T_Nm": abs(F) * k} for c, F in cases.items()},
+           "stepper_hold_Nm": DRIVE["stepper_hold_Nm"], "brake_Nm": DRIVE["brake_Nm"]}
+    out["max_T_Nm"] = max(v["T_Nm"] for v in out["cases"].values())
+    return out

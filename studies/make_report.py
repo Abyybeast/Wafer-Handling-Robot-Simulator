@@ -57,18 +57,74 @@ FE = R.get("fe", {})
 CK = R.get("cad_checks", {})
 TQ = R.get("torques", {"rows": []})
 DR = []
-for sid in ("WRH-001", "WRH-002", "WRH-003", "WRH-004", "WRH-005"):
+sys.path.insert(0, str(ROOT / "cad" / "drawings"))
+from sheet_index import SHEETS as _SHEETS  # noqa: E402
+for sid in _SHEETS:
     acc = ROOT / "cad" / "drawings" / sid / "acceptance.json"
     man = ROOT / "cad" / "drawings" / sid / "manifest.json"
     if acc.exists() and man.exists():
         a_ = json.loads(acc.read_text()); m_ = json.loads(man.read_text())
         DR.append((sid, a_["counts"]["pass"], a_["counts"]["required"], m_["score"]["score"], m_["score"].get("errors", 0)))
+DRV = R.get("drive", {})
+EL = ROOT / "cad" / "electronics" / "wrh-e01"
+RT = json.loads((EL / "route_report.json").read_text()) if (EL / "route_report.json").exists() else {}
+DRC = json.loads((EL / "drc.json").read_text()) if (EL / "drc.json").exists() else {}
+SCH = json.loads((EL / "wrh-e01.overlap.json").read_text()) if (EL / "wrh-e01.overlap.json").exists() else {}
+OVL = 0
+for sid in _SHEETS:
+    _o = ROOT / "cad" / "drawings" / sid / "overlap.json"
+    if _o.exists():
+        OVL += len(json.loads(_o.read_text()).get("findings", []))
 CKF = {}
 _ck = ROOT / "cad" / "checks.json"
 if _ck.exists():
     CKF = json.loads(_ck.read_text())
 LLc = (CK.get("slit_and_pin_clearance") or {}).get("LL-A", {})
 AM = (FE.get("arm_modes") or [{"freq_hz": [0.0], "dominant_direction": ["in-plane"]}])[-1]
+
+def _drive_tex():
+    if not DRV:
+        return "Drive and board studies not run."
+    ck = CKF.get("drive", {})
+    ext, rot = DRV["rows"][0], DRV["rows"][1]
+    r180 = DRV["rows"][2]
+    z = DRV["z"]
+    zc = z["cases"]
+    d = DRV["data"]
+    worst_I = max(max(r["peak_A"]) for r in DRV["rows"])
+    t = (f"The drive (drawing WRH-006) hangs under the transfer-chamber floor. An edge-welded DN63CF bellows (VACOM EWB63R-20) "
+         f"seals the {f(P['z_stroke'] * 1000, 0)}\\,mm Z stroke, as in US 5,234,303; two magnetic-fluid seals of our own design, "
+         f"one from the theta-1 shaft to the carriage and one between the coaxial shafts (US 7,950,672), with 16 and 12 rectangular "
+         f"teeth 0.2\\,mm wide at a 0.1\\,mm gap, keep the motors, encoders and bearings on the atmosphere side. Frameless Kollmorgen "
+         f"KBM-35 and KBM-25 motors drive the shafts directly, RLS AksIM-2 absolute encoders (BiSS-C) read rings on the hubs, and a "
+         f"HIWIN R12-05 ball screw on two MGN12H guides lifts the carriage, driven by a NEMA~23 stepper with a 24\\,V brake. "
+         f"Boolean checks of the drive at Z low and Z high ({ck.get('cases', '-')} cases) find {len(ck.get('interference', []))} interferences. Reading the model "
+         f"for assembly found faults that no interference check sees: the 6000 pair of the screw support and the 6006 of the theta-2 "
+         f"shaft sat in bores closed at both ends, the flange screws of the housing could not pass its foot, the 6012 had no axial "
+         f"stop downward, and the theta-2 hub stack had nothing closing it. The bores now open toward a cover and a new bearing cap, the "
+         f"foot has notches under the screws, a DIN~472 ring holds the 6012 and a split collar closes the stack.\n\n"
+         f"Motor loads (Fig.~\\ref{{fig:drive}}): the arm torques from the CAD, mapped to the motor angles (motor~2 turns the forearm "
+         f"through the 1:1 band), plus rotor and shaft inertia ({DRV['J_kgm2'][0] * 1e3:.2f} and {DRV['J_kgm2'][1] * 1e3:.2f}\\,g\\,m$^2$) "
+         f"and seal drag give peak currents of {f(ext['peak_A'][0], 2)} / {f(ext['peak_A'][1], 2)}\\,A on the 480\\,mm extend and "
+         f"{f(r180['peak_A'][0], 2)} / {f(r180['peak_A'][1], 2)}\\,A on a 180\\,deg rotation (motor 1 / motor 2, rms "
+         f"{f(r180['rms_A'][0], 2)} / {f(r180['rms_A'][1], 2)}\\,A), against continuous ratings of {d['ic'][0]:g} and {d['ic'][1]:g}\\,A "
+         f"and the {d['board_peak_A']:g}\\,A limit of the board: the largest is {f(100 * worst_I / d['board_peak_A'], 0)}\\,\\% of the board limit. "
+         f"On the Z axis the vacuum pushes the carriage up with {d['vacuum_N']:g}\\,N against a moving mass of {f(z['mass_kg'], 1)}\\,kg, "
+         f"so under vacuum the screw pulls down: {f(zc['hold under vacuum, Z low']['F_N'], 0)}\\,N at rest, a screw torque of "
+         f"{f(zc['hold under vacuum, Z low']['T_Nm'], 2)}\\,N\\,m; the largest case needs {f(z['max_T_Nm'], 2)}\\,N\\,m against "
+         f"{d['stepper_hold_Nm']:g}\\,N\\,m holding torque and a {d['brake_Nm']:g}\\,N\\,m brake (screw efficiency 0.9, an estimate).\n\n")
+    el = (f"The controller board WRH-E01 carries an STM32G474 microcontroller, three DRV8412 dual full bridges (theta-1 and Z brake, "
+          f"theta-2, Z stepper), two ADM3491E RS-485 transceivers for the BiSS-C encoders, a TCAN332 CAN FD transceiver and three "
+          f"LMR36510 buck converters from the 24\\,V input. The schematic is generated from a netlist written in code and "
+          f"KiCad's own netlist of it equals the source on every pin; {SCH.get('words', 0)} texts on the plotted schematic, "
+          f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm four-layer board (GND and +24\\,V planes inside, "
+          f"2\\,oz outer copper for 3\\,A phase current) was routed by a grid router of our own, since Freerouting could not be run "
+          f"here: {RT.get('tracks', 0)} track segments and {RT.get('vias', 0)} vias, {len(RT.get('failed', []))} connections left open by "
+          f"the router; KiCad's DRC reports {DRC.get('violations', '-')} violations and {DRC.get('unconnected', '-')} unconnected pads. ")
+    return t + el
+
+
+drive_tex = _drive_tex()
 
 rows = []
 for r in T["params"]:
@@ -253,15 +309,25 @@ screws lumped at the joints, has its first vertical mode at {f(FE['arm_modes'][-
 {f(AM['freq_hz'][next(i for i, d in enumerate(AM['dominant_direction']) if 'in-plane' in d)], 0)}\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
 from the CAD inertias peak at {f(TQ['rows'][0]['peak'][0], 2) if TQ['rows'] else '-'} / {f(TQ['rows'][0]['peak'][1], 2) if TQ['rows'] else '-'}\,N\,m (shoulder / elbow)
 on the loaded extend and {f(TQ['rows'][1]['peak'][0], 2) if len(TQ['rows']) > 1 else '-'}\,N\,m at the shoulder on a 144\,deg rotation.
-Five drawings follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title block), ISO 7573/6433
-(parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection; every requirement
-was measured on the delivered DXF: {", ".join(f"{d[0]} {d[1]}/{d[2]}" for d in DR)}, with no critique errors. The critique
-warnings that remain flag model features under 0.3\,mm on paper (steps, fillets, the 0.2\,mm bands on their pulleys) as
-possible untrimmed corners and the scaled dimensions of the enlarged details.
+The {len(DR)} delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 and
+E03; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
+block), ISO 7573/6433 (parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection;
+every requirement was measured on the delivered DXF: {", ".join(f"{d[0]} {d[1]}/{d[2]}" for d in DR)}, with {sum(d[4] for d in DR)} critique
+errors. An overlap check of each delivered sheet (text boxes from the glyph outlines against every other text and every line)
+finds {OVL} findings, and each sheet is also rendered white on Prussian blue (blueprint style).
 
 \begin{{figure}}[t]\centering
 \includegraphics[width=\linewidth]{{figures/fig11_fe_blade.png}}
 \caption{{Alumina blade (CalculiX): displacement and stress under gravity and the 2.44\,m/s$^2$ peak, first mode with the wafer.}}\label{{fig:fe}}
+\end{{figure}}
+
+\section{{Drive unit and controller board}}
+{drive_tex}
+
+\begin{{figure}}[t]\centering
+\includegraphics[width=\linewidth]{{figures/fig13_drive_currents.png}}
+\caption{{Motor currents along the loaded moves: arm dynamics from the CAD mapped to the coaxial motors, rotor and shaft
+inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the board.}}\label{{fig:drive}}
 \end{{figure}}
 
 \section{{Verification}}
@@ -287,8 +353,8 @@ natural frequency and damping (residual vibration, Fig.~8 in the repository), an
 Parameter sources by class: {", ".join(f"{k} {v}" for k, v in sorted(classes.items(), key=lambda x: -x[1]))}. Estimates (marked $^*$):
 kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
 from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
-relative to the blade, Z acceleration on the normal force, motor and drive dynamics, notch effects on AWC, EFEM (one
-lumped exchange time).
+relative to the blade, Z acceleration on the normal force, motor electrical dynamics and current control, bearing and
+band friction, notch effects on AWC, EFEM (one lumped exchange time).
 
 {{\small
 \begin{{longtable}}{{p{{45mm}}rlp{{88mm}}}}\toprule

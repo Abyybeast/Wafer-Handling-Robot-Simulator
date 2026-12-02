@@ -32,7 +32,7 @@ import design  # noqa: E402
 D = design.D
 VIEWS = json.loads((CAD / "proj" / "views.json").read_text())
 FEAT = json.loads((CAD / "features.json").read_text())
-SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594)}
+SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594), "A0": (1189, 841)}
 LAYERS = {  # name: (aci colour, linetype, lineweight in 1/100 mm)
     "GEOMETRY": (7, "Continuous", 50), "HIDDEN": (3, "HIDDEN", 25), "CENTER": (1, "CENTER", 25),
     "PHANTOM": (6, "PHANTOM", 25), "DIM": (2, "Continuous", 25), "TEXT": (7, "Continuous", 35),
@@ -102,6 +102,13 @@ def clean_lines(prims, min_gap):
     return keep + other
 
 
+# ISO 129-1 diameter symbol: ezdxf prefixes diameter values with "Ø" (%%c); use U+2300, as in every other
+# text of the sheets, and never twice.
+from ezdxf.render import dim_diameter as _dd  # noqa: E402
+_dd.PREFIX = "\u2300"
+_dd.DiameterDimension.add_text = lambda self, text, pos, rotation, dxfattribs: super(_dd.DiameterDimension, self).add_text(text, pos, rotation, dxfattribs)
+
+
 class Sheet:
     def __init__(self, sid, title, size="A2", S=1.0):
         self.sid, self.title, self.size, self.S = sid, title, size, S
@@ -133,6 +140,9 @@ class Sheet:
         self.hatch_of = {}
         self.req = []
         self.notes = []
+        self.dims = []            # DimStyleOverride of every dimension, for declutter()
+        self.rdims = []           # radial, diameter and angular dimensions: redrawn by declutter() if they clash
+        self.groups = []          # movable annotations: {'ents': [...], 'pin': handle of a polyline/line whose first point stays, 'r': mm}
 
     # ------------------------------------------------------------------------------------------- styles
     def _dimstyle(self, name, lfac):
@@ -157,10 +167,15 @@ class Sheet:
     def line(self, p, q, layer="GEOMETRY"):
         return self.msp.add_line(p, q, dxfattribs={"layer": layer})
 
-    def text(self, s, p, h=3.5, layer="TEXT", align="MIDDLE_CENTER", rot=0.0):
+    def text(self, s, p, h=3.5, layer="TEXT", align="MIDDLE_CENTER", rot=0.0, move=6.0):
         t = self.msp.add_text(s, height=h * self.S, dxfattribs={"layer": layer, "style": "ISO3098", "rotation": rot})
         t.set_placement(p, align=TextEntityAlignment[align])
+        if move and layer == "TEXT":
+            self.groups.append({"ents": [t], "pin": None, "r": move})
         return t
+
+    def group(self, ents, r, pin=None):
+        self.groups.append({"ents": list(ents), "pin": pin, "r": r})
 
     def mtext(self, lines, p, h=3.5, width=None, layer="TEXT"):
         m = self.msp.add_mtext("\\P".join(lines), dxfattribs={"layer": layer, "style": "ISO3098", "char_height": h * self.S})
@@ -283,7 +298,7 @@ class Sheet:
         return P
 
     def label(self, s, p, h=5.0):
-        return self.text(s, p, h=h, layer="TEXT", align="BOTTOM_CENTER")
+        return self.text(s, p, h=h, layer="TEXT", align="BOTTOM_CENTER", move=12.0)
 
     # ------------------------------------------------------------------------------------------- dimensions
     @staticmethod
@@ -293,7 +308,7 @@ class Sheet:
             return "<>"
         return text
 
-    def dim_lin(self, p1, p2, base, angle=0.0, k=1.0, text="<>", tol=None, override=None, ted=False):
+    def dim_lin(self, p1, p2, base, angle=0.0, k=1.0, text="<>", tol=None, override=None, ted=False, text_at=None):
         ov = dict(override or {})
         text = self._post(text, ov)
         if ted:
@@ -304,7 +319,11 @@ class Sheet:
             ov.pop("dimgap")
         d = self.msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=angle, text=text, dimstyle=self.kstyle(k), override=ov,
                                     dxfattribs={"layer": "DIM"})
+        if text_at is not None:                      # value off the centre line (ISO 129-1: text clear of other lines)
+            d.set_location(text_at, leader=False, relative=False)
         d.render()
+        if not ted:
+            self.dims.append(d)
         if ted:                                  # frame around the value, drawn on the DIM layer
             meas = abs((p2[0] - p1[0]) if angle == 0 else (p2[1] - p1[1])) / k
             s = f"{meas:g}"
@@ -326,33 +345,65 @@ class Sheet:
             ov.update(dimtol=1, dimtp=tol[0], dimtm=tol[1] if len(tol) > 1 else tol[0], dimtfac=0.7)
         d = self.msp.add_aligned_dim(p1=p1, p2=p2, distance=dist, text=text, dimstyle=self.kstyle(k), override=ov, dxfattribs={"layer": "DIM"})
         d.render()
+        self.dims.append(d)
         return d
 
-    def dim_dia(self, c, r, angle, k=1.0, text="<>", tol=None):
+    def dim_dia(self, c, r, angle, k=1.0, text="<>", tol=None, _reg=True):
         ov = {"dimtofl": 1}
+        t0 = text
+        if text.startswith("\u2300"):              # the renderer adds the symbol itself
+            text = text[1:]
         text = self._post(text, ov)
         if tol is not None:
             ov.update(dimtol=1, dimtp=tol[0], dimtm=tol[1] if len(tol) > 1 else tol[0], dimtfac=0.7)
-        d = self.msp.add_diameter_dim(center=c, radius=r, angle=angle, text=text, dimstyle=self.kstyle(k), override=ov,
-                                      dxfattribs={"layer": "DIM"})
-        d.render()
+        for i in range(6):                          # ezdxf can fail on a text box that cuts the line once: turn a little
+            d = self.msp.add_diameter_dim(center=c, radius=r, angle=angle + 7.0 * i, text=text, dimstyle=self.kstyle(k), override=ov,
+                                          dxfattribs={"layer": "DIM"})
+            try:
+                d.render()
+                angle = angle + 7.0 * i
+                break
+            except TypeError:
+                self.msp.delete_entity(d.dimension)
+        if _reg:
+            self.rdims.append({"d": d, "kind": "dia", "args": dict(c=c, r=r, angle=angle, k=k, text=t0, tol=tol)})
         return d
 
-    def dim_rad(self, c, r, angle, k=1.0, text="<>"):
+    def dim_rad(self, c, r, angle, k=1.0, text="<>", _reg=True):
         d = self.msp.add_radius_dim(center=c, radius=r, angle=angle, text=text, dimstyle=self.kstyle(k), dxfattribs={"layer": "DIM"})
         d.render()
+        if _reg:
+            self.rdims.append({"d": d, "kind": "rad", "args": dict(c=c, r=r, angle=angle, k=k, text=text)})
         return d
 
-    def dim_ang(self, c, p1, p2, base, k=1.0, text="<>"):
+    def dim_ang(self, c, p1, p2, base, k=1.0, text="<>", _reg=True):
         d = self.msp.add_angular_dim_3p(base=base, center=c, p1=p1, p2=p2, text=text, dimstyle=self.kstyle(k), dxfattribs={"layer": "DIM"})
         d.render()
+        if _reg:
+            self.rdims.append({"d": d, "kind": "ang", "args": dict(c=c, p1=p1, p2=p2, base=base, k=k, text=text)})
         return d
 
-    def leader(self, pts, lines, h=3.5, side=1):
+    def remake(self, spec, **change):
+        """Delete a radial / diameter / angular dimension and draw it again with changed arguments."""
+        old = spec["d"].dimension
+        blk = old.dxf.geometry
+        self.msp.delete_entity(old)
+        try:
+            self.doc.blocks.delete_block(blk, safe=False)
+        except Exception:  # noqa: BLE001
+            pass
+        a = dict(spec["args"], **change)
+        fn = {"dia": self.dim_dia, "rad": self.dim_rad, "ang": self.dim_ang}[spec["kind"]]
+        spec["d"] = fn(_reg=False, **a)
+        spec["args"] = a
+        return spec["d"]
+
+    def leader(self, pts, lines, h=3.5, side=1, up=False):
         """Leader ending on an edge (arrow) with text at the last vertex, ISO 128-22 / ISO 129-1."""
         S = self.S
         pts = list(pts)
-        self.msp.add_lwpolyline(pts, dxfattribs={"layer": "DIM"})
+        pl = self.msp.add_lwpolyline(pts, dxfattribs={"layer": "DIM"})
+        g = [pl]
         (x0, y0), (x1, y1) = pts[0], pts[1]
         a = math.atan2(y1 - y0, x1 - x0)
         L, w = 3.0 * S, 0.5 * S
@@ -365,10 +416,14 @@ class Sheet:
         xe, ye = pts[-1]
         width = max(len(s) for s in lines) * h * 0.72 * S
         xa = xe if side > 0 else xe - width
-        self.line((xe, ye), (xe + side * width, ye), "DIM")
+        g.append(self.line((xe, ye), (xe + side * width, ye), "DIM"))
         for i, s in enumerate(lines):
-            self.text(s, (xa, ye + 1.0 * S - i * (h + 2.0) * S if i == 0 else ye - 1.0 * S - h * S - (i - 1) * (h + 2.0) * S),
-                      h=h, align="BOTTOM_LEFT" if i == 0 else "BOTTOM_LEFT")
+            if up:                                   # all lines above the reference line, the first on top
+                yy = ye + 1.0 * S + (len(lines) - 1 - i) * (h + 2.0) * S
+            else:
+                yy = ye + 1.0 * S - i * (h + 2.0) * S if i == 0 else ye - 1.0 * S - h * S - (i - 1) * (h + 2.0) * S
+            g.append(self.text(s, (xa, yy), h=h, align="BOTTOM_LEFT", move=0))
+        self.group(g, 25.0, pin=pl)
 
     def dot_leader(self, p, q, s, h=3.5):
         """Leader ending inside a surface (dot), text at q."""
@@ -377,10 +432,11 @@ class Sheet:
         hh = self.msp.add_hatch(color=256, dxfattribs={"layer": "HATCH"})
         hh.set_solid_fill(color=256, style=0)
         hh.paths.add_edge_path().add_arc(p, 0.5 * S, 0, 360)
-        self.line(p, q, "DIM")
+        ln = self.line(p, q, "DIM")
         w = len(s) * h * 0.72 * S
-        self.line(q, (q[0] + w, q[1]), "DIM")
-        self.text(s, (q[0], q[1] + 1.0 * S), h=h, align="BOTTOM_LEFT")
+        sh_ = self.line(q, (q[0] + w, q[1]), "DIM")
+        tx = self.text(s, (q[0], q[1] + 1.0 * S), h=h, align="BOTTOM_LEFT", move=0)
+        self.group([ln, sh_, tx], 20.0, pin=ln)
 
     # ------------------------------------------------------------------------------------------- symbols
     def cutting_plane(self, p, q, letter, view_dir, h=5.0):
@@ -409,13 +465,36 @@ class Sheet:
             lp = (tip[0] + dx * 1.5 * S - sgn * ux * 4.0 * S, tip[1] + dy * 1.5 * S - sgn * uy * 4.0 * S)
             self.text(letter, lp, h=h, align="MIDDLE_CENTER")
 
-    def detail_circle(self, c, r, letter, h=5.0):
+    def detail_circle(self, c, r, letter, h=5.0, ang=45.0):
         self.msp.add_circle(c, r, dxfattribs={"layer": "THIN"})
-        a = math.radians(45)
+        a = math.radians(ang)
         p = (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
-        q = (p[0] + 6 * self.S, p[1] + 6 * self.S)
-        self.line(p, q, "THIN")
-        self.text(letter, (q[0] + 2 * self.S, q[1]), h=h, align="BOTTOM_LEFT")
+        q = (p[0] + 8.5 * self.S * math.cos(a), p[1] + 8.5 * self.S * math.sin(a))
+        ln = self.line(p, q, "THIN")
+        tx = self.text(letter, (q[0] + 2 * self.S * (1 if math.cos(a) >= 0 else -1), q[1]), h=h,
+                       align="BOTTOM_LEFT" if math.cos(a) >= 0 else "BOTTOM_RIGHT", move=0)
+        self.group([ln, tx], 10.0, pin=ln)
+
+    def datum_axis(self, p, letter, side=1):
+        """ISO 5459 datum feature symbol in line with a dimension line (datum = the axis of the dimensioned feature):
+        filled triangle with its base on the extension line at p, pointing away along the dimension line, then a
+        square frame with the letter (frame 3.5 / 0.84 high, as the MCP datum_feature)."""
+        S = self.S
+        ds = 3.5 / 0.84 * S
+        x, y = p
+        th = 0.6 * ds
+        tri = [(x, y - th / 2), (x, y + th / 2), (x + side * th * 0.866, y)]
+        h_ = self.msp.add_hatch(color=256, dxfattribs={"layer": "DIM"})
+        h_.set_solid_fill(color=256, style=0)
+        h_.paths.add_polyline_path(tri, is_closed=True)
+        pl = self.msp.add_lwpolyline(tri, close=True, dxfattribs={"layer": "DIM"})
+        x1 = x + side * (th * 0.866 + 0.8 * ds)
+        ln = self.line((x + side * th * 0.866, y), (x1, y), "DIM")
+        bx0, bx1 = (x1, x1 + ds) if side > 0 else (x1 - ds, x1)
+        box = self.msp.add_lwpolyline([(bx0, y - ds / 2), (bx1, y - ds / 2), (bx1, y + ds / 2), (bx0, y + ds / 2)], close=True,
+                                      dxfattribs={"layer": "DIM"})
+        t = self.text(letter, ((bx0 + bx1) / 2, y), h=3.5, layer="TEXT", align="MIDDLE_CENTER", move=0)
+        return (min(x, bx0), y - ds / 2, max(x, bx1), y + ds / 2), [h_, pl, ln, box, t]
 
     def thread_ends(self, P, x, y, major, k=1.0):
         """ISO 6410-1 end view of a tapped hole: thread root as a narrow 3/4 circle (minor circle is the drawn hole)."""
@@ -430,6 +509,13 @@ class Sheet:
         self.req.append(item)
 
     def save(self, path):
+        # drop the anonymous dimension blocks left by declutter() trials (not referenced by any DIMENSION)
+        used = {e.dxf.geometry for e in self.msp.query("DIMENSION")} | {e.dxf.name for e in self.msp.query("INSERT")}
+        for b in [b.name for b in self.doc.blocks if b.name.startswith("*D") and b.name not in used]:
+            try:
+                self.doc.blocks.delete_block(b, safe=False)
+            except Exception:  # noqa: BLE001
+                pass
         self.doc.saveas(path)
         return path
 
@@ -462,7 +548,7 @@ def pt_region(p, tol=0.05):
 
 
 # ================================================================================================ sheet furniture
-ZONES = {"A3": (8, 6), "A2": (12, 8), "A1": (16, 12)}
+ZONES = {"A3": (8, 6), "A2": (12, 8), "A1": (16, 12), "A0": (24, 16)}
 LETTERS = "ABCDEFGHJKLMNPQRSTUV"                      # I and O are not used (ISO 5457)
 
 
@@ -527,8 +613,8 @@ def projection_symbol(sh, x, y, h=3.5):
     sh.msp.add_lwpolyline([(px * S, py * S) for px, py in pts], close=True, dxfattribs={"layer": "TITLEBLOCK"})
     for r in (d1 / 2, d2 / 2):
         sh.msp.add_circle((xc * S, y * S), r * S, dxfattribs={"layer": "TITLEBLOCK"})
-    sh.msp.add_line(((x0 - 1.5) * S, y * S), ((xc + d2 / 2 + 1.5) * S, y * S), dxfattribs={"layer": "CENTER"})
-    sh.msp.add_line((xc * S, (y - d2 / 2 - 1.5) * S), (xc * S, (y + d2 / 2 + 1.5) * S), dxfattribs={"layer": "CENTER"})
+    sh.msp.add_line(((x0 - 1.0) * S, y * S), ((xc + d2 / 2 + 1.0) * S, y * S), dxfattribs={"layer": "CENTER"})
+    sh.msp.add_line((xc * S, (y - d2 / 2 - 1.0) * S), (xc * S, (y + d2 / 2 + 1.0) * S), dxfattribs={"layer": "CENTER"})
 
 
 def title_block(sh, f):
@@ -546,8 +632,8 @@ def title_block(sh, f):
         if x0 > 0:
             sh.msp.add_line(((X0 + x0) * S, (Y0 + r0) * S), ((X0 + x0) * S, (Y0 + r1) * S), dxfattribs={"layer": "TITLEBLOCK"})
         sh.text(label, ((X0 + x0 + 1.2) * S, (Y0 + r1 - 1.2) * S), h=1.8, layer="TITLEBLOCK", align="TOP_LEFT")
-        if value:
-            sh.text(value, ((X0 + x0 + 1.5) * S, (Y0 + r0 + 1.6) * S), h=h, layer="TITLEBLOCK", align="BOTTOM_LEFT")
+        if value:                                # value at the bottom, clear of the label (ISO 7200 field layout)
+            sh.text(value, ((X0 + x0 + 1.5) * S, (Y0 + r0 + (1.2 if h >= 5.0 else 1.8)) * S), h=h, layer="TITLEBLOCK", align="LEFT")
 
     cell(0, 62, 0, 10, "Legal owner", f["owner"], 2.5)
     cell(62, 122, 0, 10, "Identification number", f["drawing_no"], 5.0)
@@ -555,8 +641,8 @@ def title_block(sh, f):
     cell(134, 162, 0, 10, "Date of issue", f.get("date", "2026-12-02"), 2.5)
     cell(162, 180, 0, 10, "Sheet", f.get("sheet", "1/1"), 2.5)
     cell(0, 140, 10, 24, "Title, supplementary title", "", 0)
-    sh.text(f["title"], ((X0 + 2) * S, (Y0 + 15.0) * S), h=5.0, layer="TITLEBLOCK", align="BOTTOM_LEFT")
-    sh.text(f.get("subtitle", ""), ((X0 + 2) * S, (Y0 + 11.0) * S), h=2.5, layer="TITLEBLOCK", align="BOTTOM_LEFT")
+    sh.text(f["title"], ((X0 + 2) * S, (Y0 + 15.0) * S), h=5.0, layer="TITLEBLOCK", align="LEFT")       # baselines
+    sh.text(f.get("subtitle", ""), ((X0 + 2) * S, (Y0 + 11.5) * S), h=2.5, layer="TITLEBLOCK", align="LEFT")
     cell(140, 160, 10, 24, "Size", sh.size)
     cell(160, 180, 10, 24, "Lang.", "en")
     cell(0, 50, 24, 34, "Document type", f.get("doctype", "Detail drawing"), 2.5)
@@ -567,7 +653,7 @@ def title_block(sh, f):
     cell(70, 98, 34, 46, "Mass", f.get("mass", ""), 2.5)
     cell(98, 122, 34, 46, "SCALE", f["scale"], 3.5)
     cell(122, 180, 34, 46, "Projection (ISO 5456-2)", "", 0)
-    projection_symbol(sh, X0 + 136, Y0 + 39.6, h=1.6)
+    projection_symbol(sh, X0 + 136, Y0 + 38.6, h=1.5)
     sh.text("FIRST ANGLE", ((X0 + 160) * S, (Y0 + 35.4) * S), h=1.8, layer="TITLEBLOCK", align="BOTTOM_LEFT")
     cell(0, 96, 46, 56, "General tolerances", f.get("tolerances", "ISO 2768-m, tolerancing ISO 8015"), 2.5)
     cell(96, 180, 46, 56, "Surface texture (ISO 21920-1)", f.get("texture", ""), 2.5)
@@ -603,11 +689,11 @@ def parts_list(sh, rows, x0, y0):
 
 def notes_block(sh, lines, x0, y0, width_chars=70, h=2.5):
     S = sh.S
-    sh.text("NOTES", (x0 * S, y0 * S), h=3.5, layer="TEXT", align="BOTTOM_LEFT")
+    sh.text("NOTES", (x0 * S, y0 * S), h=3.5, layer="TEXT", align="BOTTOM_LEFT", move=0)
     y = y0 - 5.0
     for ln in lines:
         for part in wrap(ln, width_chars):
-            sh.text(part, (x0 * S, y * S), h=h, layer="TEXT", align="BOTTOM_LEFT")
+            sh.text(part, (x0 * S, y * S), h=h, layer="TEXT", align="BOTTOM_LEFT", move=0)
             y -= h + 1.8
     return y
 
@@ -617,7 +703,7 @@ def balloon(sh, n, c, target, r=5.0):
     S = sh.S
     cx, cy = c
     sh.msp.add_circle(c, r * S, dxfattribs={"layer": "DIM"})
-    sh.text(str(n), c, h=7.0 if n < 10 else 5.0, layer="TEXT", align="MIDDLE_CENTER")
+    sh.text(str(n), c, h=7.0 if n < 10 else 5.0, layer="TEXT", align="MIDDLE_CENTER", move=0)
     dx, dy = target[0] - cx, target[1] - cy
     L = math.hypot(dx, dy)
     p = (cx + dx / L * r * S, cy + dy / L * r * S)

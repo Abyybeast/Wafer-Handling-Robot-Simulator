@@ -14,6 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from declutter import declutter  # noqa: E402
 from sheetlib import CAD, D, FEAT, VIEWS, Sheet, balloon, frame, line_region, notes_block, parts_list, title_block  # noqa: E402
 
 sys.path.insert(0, str(CAD))
@@ -110,7 +111,7 @@ def wrh002():
         "frames": [{"symbol": "flatness", "tolerance": 0.05, "x": PF(40, zb + t)[0], "y": PF(40, zb + t)[1] + 6, "leader_to": PF(60, zb + t)},
                    {"symbol": "parallelism", "tolerance": 0.03, "datums": ["A"], "x": PF(40, zb + t)[0] + 30, "y": PF(40, zb + t)[1] + 6, "leader_to": PF(110, zb + t)},
                    {"symbol": "position", "tolerance": 0.05, "diameter": True, "datums": ["A", "B", "C"], "x": PT(pads[2][0] - 40, 0)[0] - 92, "y": PT(0, pads[2][1] - 30)[1] - 9},
-                   {"symbol": "position", "tolerance": 0.1, "diameter": True, "datums": ["A", "B", "C"], "x": PT(-16, 0)[0], "y": PT(0, -58)[1] - 9}],
+                   {"symbol": "position", "tolerance": 0.1, "diameter": True, "datums": ["A", "B", "C"], "x": PT(-16, 0)[0], "y": PT(0, -58)[1] - 20}],
         "textures": [{"x": PF(200, zb + t)[0], "y": PF(200, zb + t)[1], "ra": 0.8, "machining": "required", "process": "ground"},
                      {"x": PB(px + 1.5, zb + t + 4)[0], "y": PB(px + 1.5, zb + t + 4)[1], "ra": 0.8, "machining": "required",
                       "leader_to": PB(px + 1.5, zb + t - 0.5)}],
@@ -188,7 +189,7 @@ def link_sheet(sid, key):
         if P_ is not None:
             sh.line(P_(-R0 - 6, 0), P_(L + R1 + 6, 0), "CENTER")
     # cutting plane A-A on the plan (y = 0, seen in +y) and B-B (x = L/2, seen in +x)
-    sh.cutting_plane(PT(-R0 - 14, 0), PT(L + R1 + 14, 0), "A", (0, 1))
+    sh.cutting_plane(PT(-R0 - 9, 0), PT(L + R1 + 9, 0), "A", (0, 1))
     sh.cutting_plane(PT(L / 2, -R0 - 8), PT(L / 2, R0 + 8), "B", (1, 0))
     # thread ends in the plan (cover screws, tapped from the top)
     for (x, y) in screws:
@@ -286,7 +287,7 @@ def link_sheet(sid, key):
     S_ = sh
     if ua:
         mcp = {"datums": [{"letter": "A", "x": PF(L * 0.55, z0)[0], "y": PF(L * 0.55, z0)[1], "below": True},
-                          {"letter": "B", "x": PF(-21, zt + 3)[0], "y": PF(-21, zt + 3)[1] + 1.5}],
+                          {"letter": "B", "x": PF(-21, zt + 3)[0], "y": PF(-21, zt + 3)[1] + 1.5, "flip": True}],
                "frames": [{"symbol": "flatness", "tolerance": 0.01, "x": PF(L * 0.4, z0)[0] + 8, "y": PF(L * 0.4, z0)[1] - 22, "leader_to": PF(L * 0.4 + 4, z0)},
                           {"symbol": "perpendicularity", "tolerance": 0.01, "diameter": True, "datums": ["A"], "x": PF(0, zt)[0] + 26, "y": PF(0, zt)[1] + 12, "leader_to": PF(21, zt + 3)},
                           {"symbol": "position", "tolerance": 0.02, "diameter": True, "datums": ["A", "B"], "x": PF(L, zt)[0] + 30, "y": PF(L, zt)[1] + 12, "leader_to": PF(L + 21, zt + 3)},
@@ -354,8 +355,8 @@ ARM_ITEMS = [  # item, qty, designation, reference / standard, material, part id
     (13, 1, "Pulley P4 " + DIAM + "56", "-", "Al 6061-T6"), (14, 1, "Steel band 6 × 0.2, P1-P2", "-", "SS 304"),
     (15, 1, "Steel band 3 × 0.2, P3-P4", "-", "SS 304"), (16, 3, "Deep groove ball bearing 61806", "ISO 15", "Bearing steel"),
     (17, 2, "Deep groove ball bearing 61804", "ISO 15", "Bearing steel"), (18, 1, "Drive cap", "-", "Al 6061-T6"),
-    (19, 1, "Theta-1 hollow shaft", "part of 21", "SS 304"), (20, 1, "Theta-2 shaft", "part of 21", "SS 304"),
-    (21, 1, "Coaxial drive unit (simplified)", "purchased", "-"), (22, 7, "Socket head cap screw M3 × 10", "ISO 4762", "A2-70"),
+    (19, 1, "Theta-1 hollow shaft", "WRH-012, item of 21", "17-4PH"), (20, 1, "Theta-2 shaft", "WRH-013, item of 21", "17-4PH"),
+    (21, 1, "Drive unit (Z, seals, motors)", "WRH-006", "see WRH-006"), (22, 7, "Socket head cap screw M3 × 10", "ISO 4762", "A2-70"),
     (23, 6, "Socket head cap screw M4 × 10", "ISO 4762", "A2-70"), (24, 8, "Countersunk screw M4 × 10", "ISO 10642", "A2-70"),
     (25, 5, "Countersunk screw M4 × 8", "ISO 10642", "A2-70"), (26, 6, "Socket head cap screw M6 × 45", "ISO 4762", "A2-70"),
     (27, 8, "Socket head cap screw M8 × 25", "ISO 4762", "A2-70"), (28, 2, "Dowel pin 3 × 8", "ISO 8734", "Steel, hardened"),
@@ -389,7 +390,7 @@ def wrh005():
     # adjacent parts (ISO 128 05.1): TC floor and the wafer on the pads
     sh.line(PS(-220, 0), PS(420, 0), "PHANTOM")
     sh.line(PS(-220, -30), PS(420, -30), "PHANTOM")
-    sh.text("TRANSFER CHAMBER FLOOR (ADJACENT PART)", PS(170, 4), h=2.5, align="BOTTOM_LEFT")
+    sh.text("TRANSFER CHAMBER FLOOR (ADJACENT PART)", PS(170, 4), h=2.5, align="BOTTOM_LEFT", move=90.0)
     wx = L1 + L2 + dw
     sh.line(PS(wx - 150, D["z_tp"]), PS(wx + 150, D["z_tp"]), "PHANTOM")
     sh.line(PS(wx - 150, D["z_tp"] + D["wafer_t"]), PS(wx + 150, D["z_tp"] + D["wafer_t"]), "PHANTOM")
@@ -564,6 +565,12 @@ SHEETS = {"WRH-001": wrh001, "WRH-002": wrh002, "WRH-003": wrh003, "WRH-004": wr
 def main(ids):
     for sid in ids:
         sh, mcp = SHEETS[sid]()
+        finish_sheet(sid, sh, mcp)
+
+
+def finish_sheet(sid, sh, mcp):
+    """Frame, title block, parts list, notes, general surface texture, leaders of the GD&T frames, declutter, save."""
+    if True:
         frame(sh)
         t = dict(mcp["title"])
         t.setdefault("owner", OWNER)
@@ -575,23 +582,55 @@ def main(ids):
         nx, ny = mcp.get("notes_at", (x0, ytop + 6 + 4.3 * nl + 6))
         notes_block(sh, sh.notes, nx, ny, width_chars=mcp.get("notes_width", 70))
         if mcp.get("general_texture"):                  # ISO 21920-1 general requirement: Ra x ( basic symbol )
-            gx, gy = 386.0, 22.0                       # clear of the title block (x0 = 404)
-            sh.text("(", (gx - 7.0, gy + 2.0), h=7.0, align="BOTTOM_LEFT")
-            sh.text(")", (gx + 7.5, gy + 2.0), h=7.0, align="BOTTOM_LEFT")
+            S0 = sh.S
+            gx, gy = (x0 - 18.0) * S0, 22.0 * S0       # clear of the title block; the Ra symbol (MCP) at x0 - 48
+            mcp["general_texture"]["x"], mcp["general_texture"]["y"] = (x0 - 48.0) * S0, 22.0 * S0
+            sh.text("(", (gx - 7.0 * S0, gy + 2.0 * S0), h=7.0, align="BOTTOM_LEFT", move=0)
+            sh.text(")", (gx + 7.5 * S0, gy + 2.0 * S0), h=7.0, align="BOTTOM_LEFT", move=0)
             c60 = 1.0 / math.tan(math.radians(60))
-            sh.msp.add_lwpolyline([(gx - 5.0 * c60, gy + 5.0), (gx, gy), (gx + 10.5 * c60, gy + 10.5)], dxfattribs={"layer": "DIM"})
+            sh.msp.add_lwpolyline([(gx - 5.0 * c60 * S0, gy + 5.0 * S0), (gx, gy), (gx + 10.5 * c60 * S0, gy + 10.5 * S0)], dxfattribs={"layer": "DIM"})
+        keep = [(x0, 10.0, sh.W - 10.0, ytop + 2.0)] + list(mcp.get("keep_out", []))   # title block, parts list, tables
+        S_ = sh.S
+        fh = 3.5 / 0.6 * S_                                  # frame height (mcp_steps: text 0.6 of the frame)
         for fr in mcp.get("frames", []):               # leader from the feature control frame to the feature (ISO 1101)
+            n_ch = len(("\u2300" if fr.get("diameter") else "") + f"{fr['tolerance']:g}")
+            wdt = fh + (2.625 * n_ch + 2.917) * fh / 5.8333 + fh * len(fr.get("datums") or [])
             if fr.get("leader_to"):
                 tx, ty = fr["leader_to"]
-                fx, fy = fr["x"], fr["y"] + 2.5
-                sh.msp.add_lwpolyline([(fx, fy), (fx - 4.0, fy), (tx, ty)], dxfattribs={"layer": "DIM"})
-                ang = math.atan2(fy - ty, fx - 4.0 - tx)
-                b_ = (tx + 3.0 * math.cos(ang), ty + 3.0 * math.sin(ang))
-                n_ = (-math.sin(ang) * 0.5, math.cos(ang) * 0.5)
+                if fr["x"] - 3.0 * S_ <= tx <= fr["x"] + wdt + 3.0 * S_:      # target under the frame: move the frame beside it
+                    placed = [k for k in keep[1:]]
+                    opts = sorted([tx - wdt - 10.0 * S_, tx + 10.0 * S_], key=lambda v: abs(v - fr["x"]))
+                    for xo in opts:
+                        bx_ = ((xo - 0.5 * S_) / S_, (fr["y"] - 0.5 * S_) / S_, (xo + wdt + 0.5 * S_) / S_, (fr["y"] + fh + 0.5 * S_) / S_)
+                        if not any(bx_[0] < k[2] and k[0] < bx_[2] and bx_[1] < k[3] and k[1] < bx_[3] for k in placed):
+                            fr["x"] = xo
+                            break
+                right = tx > fr["x"] + wdt
+                fx = fr["x"] + wdt if right else fr["x"]
+                fy = fr["y"] + fh / 2
+                st = fx + (4.0 if right else -4.0) * S_
+                sh.msp.add_lwpolyline([(fx, fy), (st, fy), (tx, ty)], dxfattribs={"layer": "DIM"})
+                ang = math.atan2(fy - ty, st - tx)
+                b_ = (tx + 3.0 * S_ * math.cos(ang), ty + 3.0 * S_ * math.sin(ang))
+                n_ = (-math.sin(ang) * 0.5 * S_, math.cos(ang) * 0.5 * S_)
                 hh = sh.msp.add_hatch(color=256, dxfattribs={"layer": "HATCH"})
                 hh.set_solid_fill(color=256, style=0)
                 hh.paths.add_polyline_path([(tx, ty), (b_[0] + n_[0], b_[1] + n_[1]), (b_[0] - n_[0], b_[1] - n_[1])], is_closed=True)
+            keep.append(((fr["x"] - 0.5 * S_) / S_, (fr["y"] - 0.5 * S_) / S_, (fr["x"] + wdt + 0.5 * S_) / S_, (fr["y"] + fh + 0.5 * S_) / S_))
+        ds = 3.5 / 0.84 * S_                                 # datum size (mcp_steps)
+        for dt in mcp.get("datums", []):                     # apex at (x, y); box below, or above when flipped
+            x_, y_ = dt["x"], dt["y"]
+            y0_, y1_ = (y_, y_ + 2.4 * ds) if dt.get("flip") else (y_ - 2.4 * ds, y_)
+            keep.append(((x_ - 0.75 * ds) / S_, y0_ / S_, (x_ + 0.75 * ds) / S_, y1_ / S_))
+        for tx_ in mcp.get("textures", []):
+            keep.append(((tx_["x"] - 3.5 * S_) / S_, (tx_["y"] - 1.0 * S_) / S_, (tx_["x"] + 17.0 * S_) / S_, (tx_["y"] + 11.0 * S_) / S_))
+            if tx_.get("leader_to"):                          # the leader of the symbol, as a thin box
+                lx, ly = tx_["leader_to"]
+                keep.append((min(lx, tx_["x"]) / S_ - 0.6, min(ly, tx_["y"]) / S_ - 0.6, max(lx, tx_["x"]) / S_ + 0.6, max(ly, tx_["y"]) / S_ + 0.6))
+        log = declutter(sh, keep_out=keep)
+        stuck = [x for x in log if x[2] is None]
         sh.save(SRC / f"{sid}_base.dxf")
+        print(sid, f"declutter: {len(log) - len(stuck)} moved, {len(stuck)} without a free place:", [(x[0], x[1]) for x in stuck])
         mcp["notes"] = sh.notes
         mcp["S"] = sh.S
         (SRC / f"{sid}_mcp.json").write_text(json.dumps(mcp, indent=1, default=list))

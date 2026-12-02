@@ -1,59 +1,43 @@
 {
  "drive": {
-  "material": "SS304",
+  "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 8.30908,
-   "SS304": 12.486086
+   "Al6061-T6": 10.746149,
+   "SS304": 2.566441,
+   "Steel-52100": 0.566396,
+   "FR4": 0.060289
   },
-  "volume_cm3": 4638.1979874009585,
-  "mass_kg": 20.795167486309,
+  "volume_cm3": 4405.971529479924,
+  "mass_kg": 13.939278106634765,
   "com_mm": [
-   -1.6828058614687393e-14,
-   -7.01525032350864e-15,
-   -143.91575745566988
+   -0.01793404656406244,
+   5.961595201247903,
+   -321.3149923864688
   ],
   "inertia_com_kg_m2": [
    [
-    0.2451063641362025,
-    8.768485069976517e-18,
-    -4.1931519020876884e-17
+    0.6431544027388224,
+    3.225691856667112e-05,
+    -1.0168981121492804e-05
    ],
    [
-    8.768485069976517e-18,
-    0.24510636413620235,
-    -1.0963994469259664e-17
+    3.225691856667112e-05,
+    0.6411919964464117,
+    0.0024937701227194984
    ],
    [
-    -4.1931519020876884e-17,
-    -1.0963994469259664e-17,
-    0.11131473193732537
+    -1.0168981121492804e-05,
+    0.0024937701227194984,
+    0.11617253385857733
    ]
   ],
-  "Izz_about_origin_kg_m2": 0.11131473193732537,
+  "Izz_about_origin_kg_m2": 0.11666794889110083,
   "components": [
    {
     "id": "drive_housing",
-    "label": "Drive housing (simplified purchased unit)",
+    "label": "Drive housing",
     "material": "Al6061-T6",
-    "mass_kg": 8.30908
-   },
-   {
-    "id": "drive_motor",
-    "label": "Coaxial motor package (simplified)",
-    "material": "SS304",
-    "mass_kg": 6.433982
-   },
-   {
-    "id": "shaft1",
-    "label": "Theta-1 hollow shaft with flange",
-    "material": "SS304",
-    "mass_kg": 3.775876
-   },
-   {
-    "id": "shaft2",
-    "label": "Theta-2 shaft",
-    "material": "SS304",
-    "mass_kg": 2.13754
+    "mass_kg": 7.616886
    },
    {
     "id": "drive_bolt1",
@@ -102,6 +86,950 @@
     "label": "Socket head cap screw M8 x 25",
     "material": "SS304",
     "mass_kg": 0.017336
+   },
+   {
+    "id": "bottom_plate",
+    "label": "Bottom plate with screw support",
+    "material": "Al6061-T6",
+    "mass_kg": 2.325042
+   },
+   {
+    "id": "bp_screw1",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw2",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw3",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw4",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw5",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw6",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw7",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw8",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bearing_cover",
+    "label": "Bearing cover",
+    "material": "Al6061-T6",
+    "mass_kg": 0.012376
+   },
+   {
+    "id": "bc_screw1",
+    "label": "Socket head cap screw M3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000939
+   },
+   {
+    "id": "bc_screw2",
+    "label": "Socket head cap screw M3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000939
+   },
+   {
+    "id": "bc_screw3",
+    "label": "Socket head cap screw M3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000939
+   },
+   {
+    "id": "brg_6000_1",
+    "label": "Deep groove ball bearing 6000",
+    "material": "Steel-52100",
+    "mass_kg": 0.026145
+   },
+   {
+    "id": "brg_6000_2",
+    "label": "Deep groove ball bearing 6000",
+    "material": "Steel-52100",
+    "mass_kg": 0.026145
+   },
+   {
+    "id": "ball_screw",
+    "label": "Ball screw d 12, lead 5",
+    "material": "Steel-52100",
+    "mass_kg": 0.066934
+   },
+   {
+    "id": "coupling",
+    "label": "Jaw coupling 25 x 30, bores 8 / 10",
+    "material": "Al6061-T6",
+    "mass_kg": 0.035587
+   },
+   {
+    "id": "standoff1",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "standoff2",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "standoff3",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "standoff4",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "z_motor",
+    "label": "Z stepper motor with 24 V brake",
+    "material": "SS304",
+    "mass_kg": 2.299073
+   },
+   {
+    "id": "rail_a",
+    "label": "Guide rail MGN12, 320 long",
+    "material": "Steel-52100",
+    "mass_kg": 0.223586
+   },
+   {
+    "id": "rail_b",
+    "label": "Guide rail MGN12, 320 long",
+    "material": "Steel-52100",
+    "mass_kg": 0.223586
+   },
+   {
+    "id": "home_sensor",
+    "label": "Slot sensor (Z home)",
+    "material": "SS304",
+    "mass_kg": 0.046207
+   },
+   {
+    "id": "ebox",
+    "label": "Electronics box",
+    "material": "Al6061-T6",
+    "mass_kg": 0.493426
+   },
+   {
+    "id": "ebox_lid",
+    "label": "Electronics box lid",
+    "material": "Al6061-T6",
+    "mass_kg": 0.205004
+   },
+   {
+    "id": "lid_screw1",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "lid_screw2",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "lid_screw3",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "lid_screw4",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "pcb_spacer1",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb_spacer2",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb_spacer3",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb_spacer4",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb",
+    "label": "Axis controller board WRH-E01, 4 layers 1.6",
+    "material": "FR4",
+    "mass_kg": 0.060289
+   },
+   {
+    "id": "box_standoff1",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   },
+   {
+    "id": "box_standoff2",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   },
+   {
+    "id": "box_standoff3",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   },
+   {
+    "id": "box_standoff4",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   }
+  ]
+ },
+ "bellows": {
+  "material": "SS304",
+  "mass_by_material_kg": {
+   "SS304": 1.60319
+  },
+  "volume_cm3": 200.39860521533748,
+  "mass_kg": 1.6031888417226994,
+  "com_mm": [
+   -9.141121459718158e-15,
+   1.1772656425394599e-15,
+   -66.50221429167465
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.0021690619317571024,
+    -2.371692252312041e-20,
+    -3.3373098121819433e-19
+   ],
+   [
+    -2.371692252312041e-20,
+    0.00216906193175707,
+    7.623296525288703e-21
+   ],
+   [
+    -3.3373098121819433e-19,
+    7.623296525288703e-21,
+    0.003087694451255581
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.003087694451255581,
+  "components": [
+   {
+    "id": "bellows",
+    "label": "Edge-welded bellows DN63CF",
+    "material": "SS304",
+    "mass_kg": 1.448414
+   },
+   {
+    "id": "cf_bolt_top1",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top2",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top3",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top4",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top5",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top6",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top7",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top8",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   }
+  ]
+ },
+ "drive_z": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "SS304": 1.215585,
+   "Al6061-T6": 9.261314,
+   "SS430": 0.144784,
+   "NdFeB": 0.072241,
+   "Steel-52100": 6.408528,
+   "FR4": 0.006647
+  },
+  "volume_cm3": 4826.3555599850215,
+  "mass_kg": 17.109090553080435,
+  "com_mm": [
+   -5.658480060466047e-15,
+   0.01338780612790565,
+   -275.46831526380726
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.18505612151605028,
+    2.4647335276120055e-18,
+    -6.938893903907228e-18
+   ],
+   [
+    2.4647335276120055e-18,
+    0.1863258814185994,
+    1.7585391485425203e-06
+   ],
+   [
+    -6.938893903907228e-18,
+    1.7585391485425203e-06,
+    0.06115214023570894
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.0611521433022286,
+  "components": [
+   {
+    "id": "bellows_flange_low",
+    "label": "Bellows lower flange DN63CF",
+    "material": "SS304",
+    "mass_kg": 0.895481
+   },
+   {
+    "id": "cf_bolt_low1",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low2",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low3",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low4",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low5",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low6",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low7",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low8",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "carriage_upper",
+    "label": "Z carriage, upper body",
+    "material": "Al6061-T6",
+    "mass_kg": 3.087912
+   },
+   {
+    "id": "carriage_mid",
+    "label": "Z carriage, theta-1 bearing plate",
+    "material": "Al6061-T6",
+    "mass_kg": 1.267328
+   },
+   {
+    "id": "carriage_low",
+    "label": "Z carriage, lower body",
+    "material": "Al6061-T6",
+    "mass_kg": 4.082002
+   },
+   {
+    "id": "carriage_cap",
+    "label": "Z carriage, bearing cap",
+    "material": "Al6061-T6",
+    "mass_kg": 0.824072
+   },
+   {
+    "id": "cap_screw1",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw2",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw3",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw4",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw5",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw6",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "car_screw_up1",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up2",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up3",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up4",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up5",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up6",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up7",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up8",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo1",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo2",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo3",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo4",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo5",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo6",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo7",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo8",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "nut_screw1",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw2",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw3",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw4",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw5",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw6",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "seal1_pole_a",
+    "label": "Outer seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.072392
+   },
+   {
+    "id": "seal1_magnet",
+    "label": "Outer seal magnet ring",
+    "material": "NdFeB",
+    "mass_kg": 0.072241
+   },
+   {
+    "id": "seal1_pole_b",
+    "label": "Outer seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.072392
+   },
+   {
+    "id": "brg_6012",
+    "label": "Deep groove ball bearing 6012",
+    "material": "Steel-52100",
+    "mass_kg": 0.578445
+   },
+   {
+    "id": "circlip_95",
+    "label": "Retaining ring for bores 95 x 3",
+    "material": "Steel-52100",
+    "mass_kg": 0.039313
+   },
+   {
+    "id": "brg_61812",
+    "label": "Deep groove ball bearing 61812",
+    "material": "Steel-52100",
+    "mass_kg": 0.14221
+   },
+   {
+    "id": "brg_6006",
+    "label": "Deep groove ball bearing 6006",
+    "material": "Steel-52100",
+    "mass_kg": 0.161317
+   },
+   {
+    "id": "stator1",
+    "label": "Theta-1 motor stator",
+    "material": "Steel-52100",
+    "mass_kg": 3.678976
+   },
+   {
+    "id": "stator2",
+    "label": "Theta-2 motor stator",
+    "material": "Steel-52100",
+    "mass_kg": 1.532908
+   },
+   {
+    "id": "readhead1",
+    "label": "Theta-1 encoder readhead",
+    "material": "FR4",
+    "mass_kg": 0.003092
+   },
+   {
+    "id": "readhead2",
+    "label": "Theta-2 encoder readhead",
+    "material": "FR4",
+    "mass_kg": 0.003555
+   },
+   {
+    "id": "ball_nut",
+    "label": "Ball nut with flange",
+    "material": "Steel-52100",
+    "mass_kg": 0.131245
+   },
+   {
+    "id": "block_a",
+    "label": "Guide block MGN12H",
+    "material": "Steel-52100",
+    "mass_kg": 0.072057
+   },
+   {
+    "id": "block_b",
+    "label": "Guide block MGN12H",
+    "material": "Steel-52100",
+    "mass_kg": 0.072057
+   }
+  ]
+ },
+ "theta1": {
+  "material": "SS630",
+  "mass_by_material_kg": {
+   "SS630": 4.03115,
+   "Al6061-T6": 0.158993,
+   "Steel-52100": 1.001024,
+   "NdFeB": 0.052089,
+   "SS430": 0.04618,
+   "SS304": 0.158865
+  },
+  "volume_cm3": 756.482807839952,
+  "mass_kg": 5.448299922348193,
+  "com_mm": [
+   -2.7025554895929844e-15,
+   -1.6492975301710249e-15,
+   -147.68525713080504
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.06142613375411745,
+    1.7575933655526732e-19,
+    -8.978549240895584e-20
+   ],
+   [
+    1.7575933655526732e-19,
+    0.06142613375411737,
+    -2.0159384144652348e-19
+   ],
+   [
+    -8.978549240895584e-20,
+    -2.0159384144652348e-19,
+    0.00478392824703842
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.00478392824703842,
+  "components": [
+   {
+    "id": "shaft1",
+    "label": "Theta-1 hollow shaft",
+    "material": "SS630",
+    "mass_kg": 4.03115
+   },
+   {
+    "id": "spacer1",
+    "label": "Theta-1 spacer 60 / 68",
+    "material": "Al6061-T6",
+    "mass_kg": 0.044233
+   },
+   {
+    "id": "rotor1_hub",
+    "label": "Theta-1 rotor hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.073077
+   },
+   {
+    "id": "rotor1",
+    "label": "Theta-1 motor rotor",
+    "material": "Steel-52100",
+    "mass_kg": 1.001024
+   },
+   {
+    "id": "enc1_hub",
+    "label": "Theta-1 encoder hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.018333
+   },
+   {
+    "id": "enc1_ring",
+    "label": "Theta-1 encoder ring",
+    "material": "NdFeB",
+    "mass_kg": 0.027143
+   },
+   {
+    "id": "spacer1b",
+    "label": "Theta-1 spacer 60 / 64",
+    "material": "Al6061-T6",
+    "mass_kg": 0.02335
+   },
+   {
+    "id": "seal2_pole_a",
+    "label": "Inner seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.02309
+   },
+   {
+    "id": "seal2_magnet",
+    "label": "Inner seal magnet ring",
+    "material": "NdFeB",
+    "mass_kg": 0.024946
+   },
+   {
+    "id": "seal2_pole_b",
+    "label": "Inner seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.02309
+   },
+   {
+    "id": "sleeve_61806_1",
+    "label": "Bearing sleeve 44 / 42",
+    "material": "SS304",
+    "mass_kg": 0.007565
+   },
+   {
+    "id": "sleeve_61806_2",
+    "label": "Bearing sleeve 44 / 42",
+    "material": "SS304",
+    "mass_kg": 0.007565
+   },
+   {
+    "id": "shaft1_clamp",
+    "label": "Theta-1 end clamp",
+    "material": "SS304",
+    "mass_kg": 0.132296
+   },
+   {
+    "id": "clamp1_screw1",
+    "label": "Socket head cap screw M5 x 12",
+    "material": "SS304",
+    "mass_kg": 0.003813
+   },
+   {
+    "id": "clamp1_screw2",
+    "label": "Socket head cap screw M5 x 12",
+    "material": "SS304",
+    "mass_kg": 0.003813
+   },
+   {
+    "id": "clamp1_screw3",
+    "label": "Socket head cap screw M5 x 12",
+    "material": "SS304",
+    "mass_kg": 0.003813
+   }
+  ]
+ },
+ "theta2": {
+  "material": "SS630",
+  "mass_by_material_kg": {
+   "SS630": 2.64999,
+   "Steel-52100": 0.323868,
+   "Al6061-T6": 0.139876,
+   "SS304": 0.12528,
+   "NdFeB": 0.014667
+  },
+  "volume_cm3": 500.43049714080774,
+  "mass_kg": 3.2536831147713765,
+  "com_mm": [
+   -5.843399195942211e-16,
+   1.386207838453444e-17,
+   -203.76775253040563
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.06695831349066024,
+    1.0971723644903359e-20,
+    -5.874173489208573e-19
+   ],
+   [
+    1.0971723644903359e-20,
+    0.06695831349066021,
+    7.411538288475128e-21
+   ],
+   [
+    -5.874173489208573e-19,
+    7.411538288475128e-21,
+    0.0006857518678762806
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.0006857518678762806,
+  "components": [
+   {
+    "id": "shaft2",
+    "label": "Theta-2 shaft",
+    "material": "SS630",
+    "mass_kg": 2.64999
+   },
+   {
+    "id": "brg_61806_d1",
+    "label": "Deep groove ball bearing 61806",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "brg_61806_d2",
+    "label": "Deep groove ball bearing 61806",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "rotor2_hub",
+    "label": "Theta-2 rotor hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.12278
+   },
+   {
+    "id": "rotor2",
+    "label": "Theta-2 motor rotor",
+    "material": "Steel-52100",
+    "mass_kg": 0.257092
+   },
+   {
+    "id": "collar2",
+    "label": "Split clamp collar 30 x 45 x 10",
+    "material": "SS304",
+    "mass_kg": 0.070686
+   },
+   {
+    "id": "enc2_hub",
+    "label": "Theta-2 encoder hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.012144
+   },
+   {
+    "id": "enc2_ring",
+    "label": "Theta-2 encoder ring",
+    "material": "NdFeB",
+    "mass_kg": 0.014667
+   },
+   {
+    "id": "spacer2",
+    "label": "Theta-2 spacer 30 / 33.6",
+    "material": "Al6061-T6",
+    "mass_kg": 0.004952
+   },
+   {
+    "id": "shaft2_clamp",
+    "label": "Theta-2 end clamp",
+    "material": "SS304",
+    "mass_kg": 0.048357
+   },
+   {
+    "id": "clamp2_screw1",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "clamp2_screw2",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "clamp2_screw3",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
    }
   ]
  },

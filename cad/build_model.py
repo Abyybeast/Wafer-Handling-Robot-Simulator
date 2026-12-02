@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() els
 sys.path.insert(0, HERE)
 import design  # noqa: E402
 import geometry as G  # noqa: E402
+import drive  # noqa: E402
 
 D, MAT = design.D, design.MATERIALS
 for sub in ("step", "step/parts", "step/fe", "mesh"):
@@ -56,7 +57,7 @@ for r in ALL:
 print("invalid shapes:", [k for k, v in validity.items() if not v])
 
 STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette")
-ROBOT_GROUPS = ("drive", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
+ROBOT_GROUPS = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
 default_phi = G.ST[2]["angle_deg"]                       # PM1, half extended: a readable default pose
 TR, (t1, t2) = G.pose_transforms(default_phi, 0.5 * (D["r_ret"] + D["r_st"]))
 
@@ -83,7 +84,9 @@ for i, r in enumerate(design.table_rows(), start=1):
 
 robot_part = doc.addObject("App::Part", "Robot")
 cont = {}
-for name, label in (("Drive", "Drive and cap (static)"), ("Link1", "Upper arm (theta 1)"), ("Link2", "Forearm (theta 1 + theta 2)"),
+for name, label in (("Drive", "Drive housing, bellows, Z axis and cap (static)"), ("ZCarriage", "Z carriage: seals, bearings, stators, readheads (z_lift)"),
+                    ("Theta1", "Theta-1 shaft, rotor and encoder ring (theta 1, z_lift)"), ("Theta2", "Theta-2 shaft, rotor and encoder ring (theta 1 + theta 2, z_lift)"),
+                    ("Link1", "Upper arm (theta 1)"), ("Link2", "Forearm (theta 1 + theta 2)"),
                     ("Wrist", "Wrist and end effector (phi = theta 1 + theta 2 / 2)"), ("WaferOnBlade", "Wafer on the blade")):
     c = doc.addObject("App::Part", name)
     c.Label = label
@@ -94,6 +97,11 @@ F1 = "Pose.L_1 * sin(Pose.th_1 * 1 deg)"
 E2 = "Pose.L_2 * cos((Pose.th_1 + Pose.th_2) * 1 deg)"
 F2 = "Pose.L_2 * sin((Pose.th_1 + Pose.th_2) * 1 deg)"
 PHI = "(Pose.th_1 + Pose.th_2 / 2) * 1 deg"
+cont["ZCarriage"].setExpression(".Placement.Base.z", "Pose.z_lift")
+cont["Theta1"].setExpression("Placement.Rotation.Angle", "Pose.th_1 * 1 deg")
+cont["Theta1"].setExpression(".Placement.Base.z", "Pose.z_lift")
+cont["Theta2"].setExpression("Placement.Rotation.Angle", "(Pose.th_1 + Pose.th_2) * 1 deg")
+cont["Theta2"].setExpression(".Placement.Base.z", "Pose.z_lift")
 cont["Link1"].setExpression("Placement.Rotation.Angle", "Pose.th_1 * 1 deg")
 cont["Link1"].setExpression(".Placement.Base.z", "Pose.z_lift")
 cont["Link2"].setExpression("Placement.Rotation.Angle", "(Pose.th_1 + Pose.th_2) * 1 deg")
@@ -107,8 +115,8 @@ cont["Wrist"].setExpression(".Placement.Base.z", "Pose.z_lift")
 cont["WaferOnBlade"].setExpression(".Placement.Base.x", f"{E1} + {E2} + Pose.d_w * cos({PHI})")
 cont["WaferOnBlade"].setExpression(".Placement.Base.y", f"{F1} + {F2} + Pose.d_w * sin({PHI})")
 cont["WaferOnBlade"].setExpression(".Placement.Base.z", "Pose.z_lift")
-GROUP_CONT = {"drive": "Drive", "hub": "Drive", "upper_arm": "Link1", "forearm": "Link2", "wrist": "Wrist", "blade": "Wrist",
-              "pads": "Wrist", "wafer": "WaferOnBlade"}
+GROUP_CONT = {"drive": "Drive", "bellows": "Drive", "hub": "Drive", "drive_z": "ZCarriage", "theta1": "Theta1", "theta2": "Theta2",
+              "upper_arm": "Link1", "forearm": "Link2", "wrist": "Wrist", "blade": "Wrist", "pads": "Wrist", "wafer": "WaferOnBlade"}
 
 cell_part = doc.addObject("App::Part", "Cell")
 sub = {}
@@ -187,7 +195,7 @@ for g, rs in groups.items():
         continue
     Part.makeCompound([r.shape for r in rs]).exportStep(os.path.join(HERE, "step", g + ".step"))
 PART_STEP = ("ua_housing", "ua_cover", "fa_housing", "fa_cover", "wrist_hub", "clamp", "blade", "pad1", "post", "P1", "P2", "P3", "P4",
-             "band1", "band2", "hub", "shaft1", "shaft2", "tc_body", "tc_lid", "wafer")
+             "band1", "band2", "hub", "shaft1", "shaft2", "tc_body", "tc_lid", "wafer") + drive.DRAWN
 for r in ALL:
     if r.id in PART_STEP:
         r.shape.exportStep(os.path.join(HERE, "step", "parts", r.id + ".step"))
@@ -212,6 +220,8 @@ def mass_props(recs, frame_note=""):
     sol = []
     for r in recs:
         rho = MAT[r.material]["rho"] * 1e-9                         # kg/mm^3
+        if r.id in drive.MASS:                                       # purchased parts: catalogue mass, solid as drawn
+            rho = drive.MASS[r.id] / (r.shape.Volume * 1e-9) * 1e-9
         m_r = 0.0
         for s in r.shape.Solids:
             m = s.Volume * rho
@@ -398,12 +408,74 @@ for s in G.ST:
         c["wrist_group_to_wafers_mm"] = min(comp[("lo", "wrist")].distToShape(below)[0], comp[("hi", "wrist")].distToShape(above)[0])
         c["carried_wafer_to_wafer_above_mm"] = comp[("hi", "wafer")].distToShape(above)[0]
     clear[s["name"]] = {k: round(v, 3) for k, v in c.items()}
+# (3) drive internals over the Z stroke and at several shaft angles: moving carriage, shafts and rotors against the
+# static housing, Z axis and cap, and against each other (the bellows changes length and is checked by its stroke)
+t_dr = time.time()
+static_drive = solids_of([r for r in robot if r.group in ("drive", "hub")] + [r for r in cell if r.id == "tc_body"])
+mov_drive = [r for r in robot if r.group in G.DRIVE_MOVING]
+drv = {"cases": 0, "interference": []}
+for dz in (0.0, D["z_stroke"] / 2, D["z_stroke"]):
+    for a1, a2 in ((0.0, 0.0), (37.0, 81.0), (180.0, -95.0)):
+        tr_d = {"drive_z": (0.0, 0.0, 0.0, dz), "theta1": (a1, 0.0, 0.0, dz), "theta2": (a2, 0.0, 0.0, dz)}
+        mw = [(r, G.posed(r.shape, tr_d[r.group])) for r in mov_drive]
+        vi, hits = interference(mw, static_drive)
+        for i in range(len(mw)):
+            ri, si = mw[i]
+            for j in range(i + 1, len(mw)):
+                rj, sj = mw[j]
+                if ri.group == rj.group or not si.BoundBox.intersect(sj.BoundBox):
+                    continue
+                v = si.common(sj).Volume
+                if v > 1e-3 and not any(f in ri.std + rj.std for f in FASTENER):
+                    vi += v
+                    hits.append(f"{ri.id} x {rj.id}")
+        drv["cases"] += 1
+        if vi > 1e-3:
+            drv["interference"].append({"dz": dz, "theta": [a1, a2], "volume_mm3": round(vi, 3), "hits": hits[:8]})
+REC_ = {r.id: r for r in robot}
+
+
+def _dist(a, b, dz_a=0.0):
+    sa = G.posed(REC_[a].shape, (0, 0, 0, dz_a)) if REC_[a].group in G.DRIVE_MOVING else REC_[a].shape
+    return round(sa.distToShape(REC_[b].shape)[0], 3)
+
+
+drv["clearance_mm"] = {
+    "bellows_convolutions_z_high": round((drive.Z_FL[0] - drive.CF["t"] - drive.BEL["neck"]) - (drive.Z_CAR + drive.CF["t"] + drive.BEL["neck"] + D["z_stroke"]), 3),
+    "ball_nut_to_boss_z_low": _dist("ball_nut", "bottom_plate", 0.0),
+    "screw_top_to_theta2_clamp_z_low": round((drive.Z_B6006[0] - 5.0) - drive.Z_THREAD[1], 3),
+    "screw_engagement_z_high_mm": round(drive.Z_THREAD[1] - (drive.Z_LOW[0] + D["z_stroke"]), 3),
+    "block_to_rail_end_z_high": round(drive.RAIL["z"][1] - (drive.Z_BLK[1] + D["z_stroke"]), 3),
+    "carriage_to_tube": _dist("carriage_upper", "drive_housing", 0.0),
+    "theta1_shaft_to_cap_bore": round(32.0 - 31.0, 3),
+    "flag_in_sensor_slot_x": round(2.5 - 0.75, 3)}
+drv["bellows_length_mm"] = {"z_low": D["bel_len"], "z_high": D["bel_len"] - D["z_stroke"], "catalogue_range": [76.0, 96.0]}
+# Z axis load: vacuum on the bellows pushes the carriage up, gravity pulls everything that rides on the ball nut down,
+# the bellows spring (12 N/mm about its free length 86) acts on the carriage
+m_z = sum(mp[g]["mass_kg"] for g in ("drive_z", "theta1", "theta2", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer"))
+g_ = 9.81
+for zz, L in (("z_low", D["bel_len"]), ("z_high", D["bel_len"] - D["z_stroke"])):
+    f_vac = D["z_load"]                                   # up, under vacuum
+    f_spr = 12.0 * (L - 86.0)                             # + : bellows longer than free, pulls the carriage up
+    drv.setdefault("z_axis", {})[zz] = {"vacuum_N": round(f_vac, 1), "weight_N": round(-m_z * g_, 1), "spring_N": round(f_spr, 1),
+                                        "net_up_vacuum_N": round(f_vac - m_z * g_ + f_spr, 1), "net_up_vented_N": round(-m_z * g_ + f_spr, 1)}
+f_max = max(abs(v[k]) for v in drv["z_axis"].values() for k in ("net_up_vacuum_N", "net_up_vented_N"))
+eta = 0.9                                                 # ball screw efficiency (estimate)
+drv["z_axis"]["moving_mass_kg"] = round(m_z, 3)
+drv["z_axis"]["max_screw_force_N"] = round(f_max, 1)
+drv["z_axis"]["motor_torque_needed_Nm"] = round(f_max * 0.005 / (2 * math.pi * eta), 3)
+drv["z_axis"]["motor_holding_Nm"] = 1.26
+drv["z_axis"]["brake_Nm"] = 2.0
+drv["z_axis"]["note"] = "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
+drv["elapsed_s"] = round(time.time() - t_dr, 1)
+print("drive internals:", {k: (v if not isinstance(v, list) else len(v)) for k, v in drv.items()})
+
 tr, _ = G.pose_transforms(0, D["r_ret"], D["z_stroke"])
 rob0 = Part.makeCompound([shp for _, shp in robot_world(tr)])
 tcb = next(r.shape for r in cell if r.id == "tc_body")
 env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
-          "assembly_fit": fit, "poses": poses,
+          "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
                       "slit_and_pin_clearance": clear, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),

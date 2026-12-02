@@ -1,0 +1,680 @@
+#!/usr/bin/python3
+"""Grid router for the WRH-E01 board (our own code; Freerouting could not be run in this environment).
+
+Board: 4 layers, F.Cu and B.Cu for routing, In1 = GND plane, In2 = +24 V plane (gen_pcb.py). Grid 0.1 mm.
+- Clearance: a cell is usable by net n when its distance (exact Euclidean distance transform) to copper of every
+  other net exceeds half the track width + 0.20 mm + 0.05 mm rasterisation margin.
+- Fine-pitch pins (pitch < 1 mm) leave the package on a straight stub along the pin axis. Pins on the net of the
+  exposed pad of the same package (GND of the DRV8412) are tied to that pad by a short stub under the package.
+- Power nets are 0.8 mm wide (2 oz outer copper, 3 A design phase current: IPC-2221 needs 0.45 mm for a 20 K rise)
+  and keep the pad width (0.4 mm) within 3 mm of a fine-pitch pin, where the pins are 0.635 mm apart.
+- Plane nets: vias beside the SMD pads of the passives; fine-pitch IC pins run to the nearest copper of their net.
+- Signals: 8-direction A*, F.Cu prefers x, B.Cu prefers y (off-direction steps cost more), vias cost 1.2 mm.
+- A net that cannot be completed rips up the nets in its way (probe search through their copper at a penalty)
+  and is routed again first; each net is ripped at most four times.
+Writes wrh-e01/wrh-e01.kicad_pcb and route_report.json; drc.py runs KiCad's DRC on the result.
+
+Run:  /usr/bin/python3 cad/electronics/route.py
+"""
+from __future__ import annotations
+
+import heapq
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+import pcbnew
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import gen_pcb  # noqa: E402
+
+MM = pcbnew.FromMM
+STEP = 0.1
+CLR = 0.20 + 0.03          # copper is painted conservatively (cells within half a cell diagonal of the copper)
+HALF_DIAG = 0.0708
+HOLE_MIN = 0.66            # via centre to any other hole centre: 0.15 + 0.25 hole-to-hole + 0.25 largest small drill radius
+VIA_D, VIA_DRILL = 0.6, 0.3
+PLANES = {"GND": pcbnew.In1_Cu, "+24V": pcbnew.In2_Cu}
+POWER = {"M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1", "Z_B2", "BRAKE_N", "SPARE_OUT",
+         "SH1_A", "SH1_B", "SH2_A", "SH2_B", "SH3_AB", "SH3_CD", "+24V_IN", "+24V"}
+MID = {"+12V", "+5V", "U8_SW", "U9_SW", "U10_SW", "+3V3"}
+W_POWER, W_MID, W_SIG, W_NECK, W_STUB = 0.8, 0.5, 0.2, 0.4, 0.15
+NECK_R = 3.0
+MAX_RIP = int(os.environ.get("ROUTE_MAX_RIP", "4"))           # rip-ups per net
+BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no more rip-ups: finish best effort
+
+
+def width_of(net):
+    return W_POWER if net in POWER else W_MID if net in MID else W_SIG
+
+
+def mm(v):
+    return v / 1e6
+
+
+class Grid:
+    def __init__(self, W, H):
+        self.nx, self.ny = int(round(W / STEP)) + 1, int(round(H / STEP)) + 1
+        self.fixed = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]     # pads, stubs (never ripped)
+        self.wire = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]      # routed copper
+        X, Y = np.meshgrid(np.arange(self.nx) * STEP, np.arange(self.ny) * STEP)
+        self.X, self.Y = X, Y
+        m = 0.5 + 0.1
+        self.keep = (X < m) | (Y < m) | (X > W - m) | (Y > H - m)
+        for (hx, hy) in gen_pcb.HOLES:
+            self.keep |= (X - hx) ** 2 + (Y - hy) ** 2 < 3.6 ** 2
+
+    def ij(self, x, y):
+        return int(round(y / STEP)), int(round(x / STEP))
+
+    def box(self, x0, y0, x1, y1):
+        i0, i1 = max(0, int(math.ceil(y0 / STEP))), min(self.ny - 1, int(math.floor(y1 / STEP)))
+        j0, j1 = max(0, int(math.ceil(x0 / STEP))), min(self.nx - 1, int(math.floor(x1 / STEP)))
+        return i0, i1, j0, j1
+
+    def paint_box(self, arr, layers, net, x0, y0, x1, y1):
+        i0, i1, j0, j1 = self.box(x0 - HALF_DIAG, y0 - HALF_DIAG, x1 + HALF_DIAG, y1 + HALF_DIAG)
+        if i1 < i0 or j1 < j0:
+            i, j = self.ij((x0 + x1) / 2, (y0 + y1) / 2)
+            i0 = i1 = i
+            j0 = j1 = j
+        for L in layers:
+            arr[L][i0:i1 + 1, j0:j1 + 1] = net
+
+    def paint_seg(self, arr, L, net, x0, y0, x1, y1, w):
+        r = w / 2 + HALF_DIAG
+        i0, i1, j0, j1 = self.box(min(x0, x1) - r, min(y0, y1) - r, max(x0, x1) + r, max(y0, y1) + r)
+        if i1 < i0 or j1 < j0:
+            return
+        X = self.X[i0:i1 + 1, j0:j1 + 1]
+        Y = self.Y[i0:i1 + 1, j0:j1 + 1]
+        dx, dy = x1 - x0, y1 - y0
+        L2 = dx * dx + dy * dy
+        t = np.clip(((X - x0) * dx + (Y - y0) * dy) / L2, 0, 1) if L2 > 0 else 0.0
+        d2 = (X - (x0 + t * dx)) ** 2 + (Y - (y0 + t * dy)) ** 2
+        sub = arr[L][i0:i1 + 1, j0:j1 + 1]
+        sub[d2 <= r * r] = net
+
+
+def pad_layers(pad):
+    if pad.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
+        return (0, 1)
+    return (0,) if pad.IsOnLayer(pcbnew.F_Cu) else (1,)
+
+
+def is_ep(pad):
+    bb = pad.GetBoundingBox()
+    return mm(bb.GetWidth()) > 3.0 and mm(bb.GetHeight()) > 3.0 and pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
+
+
+class Router:
+    def __init__(self, board):
+        self.b = board
+        self.G = Grid(gen_pcb.W, gen_pcb.H)
+        self.nets = {n.GetNetname(): n for n in board.GetNetsByName().values() if n.GetNetname()}
+        self.nid = {name: i for i, name in enumerate(sorted(self.nets))}
+        self.name = {i: n for n, i in self.nid.items()}
+        self.pads = {}                     # net -> [(fp, pad)]
+        self.stub_end = {}                 # (ref, pad) -> (L, x, y) start of the search
+        self.tied = set()                  # (ref, pad) tied to the exposed pad
+        self.fine = set()                  # (ref, pad) of fine-pitch pins
+        self.fixed_tracks = []             # (L, net, x0, y0, x1, y1, w)
+        self.wires = {}                    # net -> {"t": [...], "v": [...]}
+        self.report = {"failed": [], "ripped": {}, "neck": 0}
+        self.holes = np.zeros((self.G.ny, self.G.nx), bool)        # drill centres (pads with holes, vias)
+        NPTH = -2
+        for fp in board.GetFootprints():
+            for pad in fp.Pads():
+                bb = pad.GetBoundingBox()
+                name = pad.GetNetname()
+                owner = self.nid.get(name, NPTH)
+                self.G.paint_box(self.G.fixed, pad_layers(pad), owner, mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
+                if name in self.nid:
+                    self.pads.setdefault(name, []).append((fp, pad))
+                if pad.GetDrillSize().x > 0:
+                    i, j = self.G.ij(mm(pad.GetPosition().x), mm(pad.GetPosition().y))
+                    self.holes[i, j] = True
+        self.stubs()
+
+    # ------------------------------------------------------------------------------------------------ copper
+    def add_fixed(self, L, net, x0, y0, x1, y1, w):
+        self.fixed_tracks.append((L, net, x0, y0, x1, y1, w))
+        self.G.paint_seg(self.G.fixed, L, self.nid[net], x0, y0, x1, y1, w)
+
+    def add_wire(self, net, L, x0, y0, x1, y1, w):
+        self.wires.setdefault(net, {"t": [], "v": []})["t"].append((L, x0, y0, x1, y1, w))
+        self.G.paint_seg(self.G.wire, L, self.nid[net], x0, y0, x1, y1, w)
+
+    def add_via(self, net, x, y):
+        self.wires.setdefault(net, {"t": [], "v": []})["v"].append((x, y))
+        i, j = self.G.ij(x, y)
+        self.holes[i, j] = True
+        for L in (0, 1):
+            self.G.paint_seg(self.G.wire, L, self.nid[net], x, y, x, y, VIA_D)
+
+    def rip(self, net):
+        for (x, y) in self.wires.get(net, {"v": []})["v"]:
+            i, j = self.G.ij(x, y)
+            self.holes[i, j] = False
+        self.wires.pop(net, None)
+        k = self.nid[net]
+        for L in (0, 1):
+            self.G.wire[L][self.G.wire[L] == k] = -1
+        for n2, w in self.wires.items():          # repaint the others where they shared cells
+            for (L, x0, y0, x1, y1, wd) in w["t"]:
+                self.G.paint_seg(self.G.wire, L, self.nid[n2], x0, y0, x1, y1, wd)
+            for (x, y) in w["v"]:
+                for L in (0, 1):
+                    self.G.paint_seg(self.G.wire, L, self.nid[n2], x, y, x, y, VIA_D)
+
+    def owner(self, L):
+        o = self.G.wire[L].copy()
+        m = self.G.fixed[L] != -1
+        o[m] = self.G.fixed[L][m]
+        return o
+
+    # ------------------------------------------------------------------------------------------------ stubs
+    def stubs(self):
+        for fp in self.b.GetFootprints():
+            pads = [p for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.GetNetname()]
+            if len(pads) < 6:
+                continue
+            ep = [p for p in pads if is_ep(p)]
+            ep_net = ep[0].GetNetname() if ep else None
+            cx, cy = mm(fp.GetPosition().x), mm(fp.GetPosition().y)
+            pts = [(mm(p.GetPosition().x), mm(p.GetPosition().y)) for p in pads if not is_ep(p)]
+            for p in pads:
+                if is_ep(p):
+                    continue
+                px, py = mm(p.GetPosition().x), mm(p.GetPosition().y)
+                bb = p.GetBoundingBox()
+                sx, sy = mm(bb.GetWidth()), mm(bb.GetHeight())
+                near = min((math.hypot(px - qx, py - qy) for (qx, qy) in pts if (qx, qy) != (px, py)), default=9)
+                if near > 1.0:
+                    continue
+                key = (fp.GetReference(), p.GetNumber())
+                self.fine.add(key)
+                net = p.GetNetname()
+                along_x = sx >= sy
+                d = (1.0 if px > cx else -1.0) if along_x else (1.0 if py > cy else -1.0)
+                half = (sx if along_x else sy) / 2
+                wpad = min(sx, sy)
+                if net == ep_net:                                 # tie to the exposed pad, under the package
+                    ebb = ep[0].GetBoundingBox()
+                    if along_x:
+                        ex = mm(ebb.GetRight()) - 0.3 if px > cx else mm(ebb.GetLeft()) + 0.3
+                        self.add_fixed(0, net, px, py, ex, py, wpad)
+                    else:
+                        ey = mm(ebb.GetBottom()) - 0.3 if py > cy else mm(ebb.GetTop()) + 0.3
+                        self.add_fixed(0, net, px, py, px, ey, wpad)
+                    self.tied.add(key)
+                    continue
+                sig = width_of(net) == W_SIG and net not in PLANES
+                L_out = 0.7 if sig else 0.9
+                w = W_STUB if sig else wpad
+                ex, ey = (px + d * (half + L_out), py) if along_x else (px, py + d * (half + L_out))
+                self.add_fixed(0, net, px, py, ex, ey, w)
+                self.stub_end[key] = (0, ex, ey)
+
+    # ------------------------------------------------------------------------------------------------ search
+    def free(self, net, w, soft=False):
+        """Usable cells per layer and via sites for net at width w. soft: routed copper of other nets is ignored
+        (probe search), only pads and stubs block."""
+        k = self.nid[net]
+        out, vok = [], None
+        for L in range(2):
+            o = self.G.fixed[L] if soft else self.owner(L)
+            other = (o != -1) & (o != k)
+            dist = ndimage.distance_transform_edt(~other) * STEP
+            out.append((dist > w / 2 + CLR) & ~self.G.keep)
+            ok = (dist > VIA_D / 2 + CLR) & ~self.G.keep
+            vok = ok if vok is None else (vok & ok)
+        vok = vok & (ndimage.distance_transform_edt(~self.holes) * STEP > HOLE_MIN)
+        return out, vok
+
+    def pad_cells(self, fp, pad):
+        key = (fp.GetReference(), pad.GetNumber())
+        if key in self.stub_end:
+            L0, x, y = self.stub_end[key]
+            i, j = self.G.ij(x, y)
+            return {(L0, i, j)}
+        bb = pad.GetBoundingBox()
+        i0, i1, j0, j1 = self.G.box(mm(bb.GetLeft()) + 0.05, mm(bb.GetTop()) + 0.05, mm(bb.GetRight()) - 0.05, mm(bb.GetBottom()) - 0.05)
+        out = {(L, i, j) for L in pad_layers(pad) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)}
+        if not out:
+            i, j = self.G.ij(mm(pad.GetPosition().x), mm(pad.GetPosition().y))
+            out = {(L, i, j) for L in pad_layers(pad)}
+        return out
+
+    def net_cells(self, net):
+        """All copper of a net as grid cells (pads, stubs, wires, vias): targets for tree growth."""
+        k = self.nid[net]
+        out = set()
+        for L in range(2):
+            ii, jj = np.nonzero((self.G.fixed[L] == k) | (self.G.wire[L] == k))
+            out |= {(L, int(i), int(j)) for i, j in zip(ii, jj)}
+        return out
+
+    def astar(self, sources, targets, free, vok, any_via=False, max_exp=400000, soft_pen=None, via_cost=12.0, pref=True):
+        tset = targets
+        if tset:
+            ti = np.fromiter((t[1] for t in tset), int)
+            tj = np.fromiter((t[2] for t in tset), int)
+            bi0, bi1, bj0, bj1 = int(ti.min()), int(ti.max()), int(tj.min()), int(tj.max())
+
+            def h(i, j):
+                di = 0 if bi0 <= i <= bi1 else min(abs(i - bi0), abs(i - bi1))
+                dj = 0 if bj0 <= j <= bj1 else min(abs(j - bj0), abs(j - bj1))
+                return max(di, dj) + 0.414 * min(di, dj)
+        else:
+            def h(i, j):
+                return 0.0
+        if pref:                                   # F.Cu prefers x (j), B.Cu prefers y (i)
+            cost = {0: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.8, (-1, 0): 1.8}, 1: {(1, 0): 1.0, (-1, 0): 1.0, (0, 1): 1.8, (0, -1): 1.8}}
+            dcost = 1.414 * 1.25
+        else:
+            cost = {L: {(0, 1): 1.0, (0, -1): 1.0, (1, 0): 1.0, (-1, 0): 1.0} for L in (0, 1)}
+            dcost = 1.414
+        NB = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+        openq, g, came = [], {}, {}
+        for s in sources:
+            g[s] = 0.0
+            heapq.heappush(openq, (h(s[1], s[2]), 0.0, s))
+        n = 0
+        ny, nx = self.G.ny, self.G.nx
+        while openq:
+            f, gc, cur = heapq.heappop(openq)
+            if gc > g.get(cur, 1e18):
+                continue
+            L, i, j = cur
+            if cur in tset or (any_via and vok[i, j] and cur not in sources):
+                path = [cur]
+                while path[-1] in came:
+                    path.append(came[path[-1]])
+                return path[::-1]
+            n += 1
+            if n > max_exp:
+                return None
+            prev = came.get(cur)
+            for di, dj in NB:
+                ii, jj = i + di, j + dj
+                if not (0 <= ii < ny and 0 <= jj < nx):
+                    continue
+                nxt = (L, ii, jj)
+                if not (free[L][ii, jj] or nxt in tset):
+                    continue
+                c = cost[L][(di, dj)] if (di == 0 or dj == 0) else dcost
+                if prev is not None and prev[0] == L and (i - prev[1], j - prev[2]) != (di, dj):
+                    c += 0.3                                         # bends
+                if soft_pen is not None and soft_pen[L][ii, jj]:
+                    c += 25.0
+                ng = gc + c
+                if ng < g.get(nxt, 1e18):
+                    g[nxt] = ng
+                    came[nxt] = cur
+                    heapq.heappush(openq, (ng + h(ii, jj), ng, nxt))
+            if vok[i, j] and not any_via:
+                nxt = (1 - L, i, j)
+                if free[1 - L][i, j] or nxt in tset:
+                    ng = gc + via_cost + (25.0 if soft_pen is not None and soft_pen[1 - L][i, j] else 0.0)
+                    if ng < g.get(nxt, 1e18):
+                        g[nxt] = ng
+                        came[nxt] = cur
+                        heapq.heappush(openq, (ng + h(i, j), ng, nxt))
+        return None
+
+    def commit(self, net, path, w_of):
+        """Path cells -> straight segments (width from w_of(cell)) and vias."""
+        runs, cur = [], [path[0]]
+        for c in path[1:]:
+            if c[0] != cur[-1][0]:
+                runs.append(cur)
+                self.add_via(net, c[2] * STEP, c[1] * STEP)
+                cur = [c]
+            else:
+                cur.append(c)
+        runs.append(cur)
+        for run in runs:
+            pts = []
+            for c in run:
+                w = w_of(c)
+                if len(pts) >= 2 and pts[-1][3] == w and pts[-2][3] == w:
+                    a, b = pts[-2], pts[-1]
+                    if (b[1] - a[1]) * (c[2] - b[2]) == (b[2] - a[2]) * (c[1] - b[1]):
+                        pts[-1] = (c[0], c[1], c[2], w)
+                        continue
+                pts.append((c[0], c[1], c[2], w))
+            for a, b in zip(pts, pts[1:]):
+                self.add_wire(net, a[0], a[2] * STEP, a[1] * STEP, b[2] * STEP, b[1] * STEP, min(a[3], b[3]))
+
+    # ------------------------------------------------------------------------------------------------ nets
+    def neck_mask(self, net):
+        """Cells within NECK_R of a fine-pitch pad of the net (pad-width tracks allowed there)."""
+        m = np.zeros((self.G.ny, self.G.nx), bool)
+        for fp, pad in self.pads.get(net, []):
+            if (fp.GetReference(), pad.GetNumber()) in self.fine:
+                i, j = self.G.ij(mm(pad.GetPosition().x), mm(pad.GetPosition().y))
+                m[i, j] = True
+        if not m.any():
+            return None
+        return ndimage.distance_transform_edt(~m) * STEP <= NECK_R
+
+    def connect(self, net, sources, targets, w, any_via=False, soft=False, max_exp=400000):
+        """Route sources -> targets at width w (neck width near fine-pitch pads). Returns the path or None."""
+        free, vok = self.free(net, w)
+        neck = self.neck_mask(net) if w > W_NECK else None
+        if neck is not None:
+            fn, _ = self.free(net, W_NECK)
+            free = [np.where(neck, fn[L], free[L]) for L in range(2)]
+        pen = None
+        if soft:
+            fs, vs = self.free(net, w, soft=True)
+            if neck is not None:
+                fsn, _ = self.free(net, W_NECK, soft=True)
+                fs = [np.where(neck, fsn[L], fs[L]) for L in range(2)]
+            pen = [fs[L] & ~free[L] for L in range(2)]
+            free, vok = fs, vs
+        power = net in POWER
+        path = self.astar(sources, targets, free, vok, any_via=any_via, max_exp=max_exp, soft_pen=pen,
+                          via_cost=60.0 if power else 12.0, pref=not power)
+        if path is None or soft:
+            return path
+
+        def w_of(c):
+            return W_NECK if (neck is not None and neck[c[1], c[2]]) else w
+        self.commit(net, path, w_of)
+        if neck is not None:
+            self.report["neck"] += 1
+        return path
+
+    def blockers(self, net, path, w):
+        """Nets whose routed copper lies within the clearance of a probe path."""
+        k = self.nid[net]
+        r = int(math.ceil((w / 2 + CLR + 0.4) / STEP))
+        out = set()
+        for (L, i, j) in path:
+            sub = self.G.wire[L][max(0, i - r):i + r + 1, max(0, j - r):j + r + 1]
+            for v in np.unique(sub):
+                if v >= 0 and v != k:
+                    out.add(self.name[int(v)])
+        return out - set(PLANES)
+
+    def cells_near_pad(self, fp, pad):
+        bb = pad.GetBoundingBox()
+        i0, i1, j0, j1 = self.G.box(mm(bb.GetLeft()) - 1.0, mm(bb.GetTop()) - 1.0, mm(bb.GetRight()) + 1.0, mm(bb.GetBottom()) + 1.0)
+        k = self.nid[pad.GetNetname()]
+        out = set()
+        for L in range(2):
+            ii, jj = np.nonzero(self.G.fixed[L][i0:i1 + 1, j0:j1 + 1] == k)
+            out |= {(L, int(i) + i0, int(j) + j0) for i, j in zip(ii, jj)}
+        return out
+
+    def route_plane_net(self, net):
+        """Vias beside the SMD pads of passives; fine-pitch pins to the nearest copper of the net."""
+        fails = []
+        for fp, pad in self.pads.get(net, []):
+            key = (fp.GetReference(), pad.GetNumber())
+            if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or is_ep(pad) or key in self.tied or key in self.fine:
+                continue
+            area = mm(pad.GetBoundingBox().GetWidth()) * mm(pad.GetBoundingBox().GetHeight())
+            for _ in range(2 if area > 2.0 else 1):
+                path = self.connect(net, self.pad_cells(fp, pad), set(), 0.3, any_via=True, max_exp=60000)
+                if path is None:
+                    fails.append(f"{net}:{key[0]}.{key[1]}")
+                    break
+                L, i, j = path[-1]
+                self.add_via(net, j * STEP, i * STEP)
+        for fp, pad in self.pads.get(net, []):
+            key = (fp.GetReference(), pad.GetNumber())
+            if key not in self.fine or key in self.tied:
+                continue
+            src = self.pad_cells(fp, pad)
+            tgt = self.net_cells(net) - self.cells_near_pad(fp, pad)
+            w = W_POWER if net in POWER else W_MID
+            path = self.connect(net, src, tgt, w, any_via=True, max_exp=200000)
+            if path is None:
+                path = self.connect(net, src, tgt, W_SIG, any_via=True, max_exp=200000)
+            if path is None:
+                fails.append(f"{net}:{key[0]}.{key[1]}")
+                continue
+            L, i, j = path[-1]
+            if (L, i, j) not in tgt:
+                self.add_via(net, j * STEP, i * STEP)
+        return fails
+
+    def route_net(self, net, tree=None, skip=()):
+        """Tree growth: join each remaining pad to the nearest part of the net. Returns the first failure or None."""
+        w = width_of(net)
+        pl = [x for x in self.pads[net] if (x[0].GetReference(), x[1].GetNumber()) not in skip]
+        if tree is None:
+            tree = set(self.pad_cells(*pl[0]))
+            pl = pl[1:]
+        rest = [x for x in pl if not (self.pad_cells(*x) & tree)]
+        while rest:
+            ti = np.mean([c[1] for c in tree])
+            tj = np.mean([c[2] for c in tree])
+            rest.sort(key=lambda fp_pad: math.hypot(mm(fp_pad[1].GetPosition().y) / STEP - ti, mm(fp_pad[1].GetPosition().x) / STEP - tj))
+            fp, pad = rest.pop(0)
+            src = self.pad_cells(fp, pad)
+            path = self.connect(net, src, tree, w)
+            if path is None:
+                return (fp, pad, src, tree, w)
+            tree |= set(path) | src
+        return None
+
+    def route_net_budget(self, net):
+        """Route a net again with a large search budget (used when no other net is in the way)."""
+        w = width_of(net)
+        pl = list(self.pads[net])
+        tree = set(self.pad_cells(*pl[0]))
+        for fp, pad in pl[1:]:
+            src = self.pad_cells(fp, pad)
+            if src & tree:
+                continue
+            path = self.connect(net, src, tree, w, max_exp=3000000)
+            if path is None:
+                return False
+            tree |= set(path) | src
+        return True
+
+    def run(self):
+        t0 = time.time()
+        for net in PLANES:
+            f = self.route_plane_net(net)
+            self.report["failed"] += f
+            print(f"  plane {net}: {len(f)} failed, {time.time() - t0:.0f} s", flush=True)
+        order = []
+        for net, pl in self.pads.items():
+            if net in PLANES or len(pl) < 2:
+                continue
+            xs = [mm(p.GetPosition().x) for _, p in pl]
+            ys = [mm(p.GetPosition().y) for _, p in pl]
+            span = max(xs) - min(xs) + max(ys) - min(ys)
+            order.append((0 if net in POWER else 1 if net in MID else 2, span, net))
+        order.sort()
+        queue = [n for _, _, n in order]
+        ripped = {}
+        while queue:
+            net = queue.pop(0)
+            fail = self.route_net(net)
+            if fail is None:
+                continue
+            fp, pad, src, tree, w = fail
+            key = f"{net}:{fp.GetReference()}.{pad.GetNumber()}"
+            if ripped.get(net, 0) >= MAX_RIP or time.time() - t0 > BUDGET_S:
+                path = self.connect(net, src, tree, W_SIG) if w > W_SIG else None
+                if path is None:
+                    self.report["failed"].append(key)
+                    tree = tree | src
+                else:
+                    self.report.setdefault("narrowed", []).append(key)
+                    tree = tree | set(path) | src
+                more = self.route_net(net, tree=tree, skip={(fp.GetReference(), pad.GetNumber())})
+                if more is not None:
+                    self.report["failed"].append(f"{net}:{more[0].GetReference()}.{more[1].GetNumber()}")
+                continue
+            probe = self.connect(net, src, tree, w, soft=True, max_exp=600000)
+            if probe is None:
+                self.report["failed"].append(key + " (no probe path)")
+                continue
+            bl = self.blockers(net, probe, w)
+            if not bl:                                      # the search ran out of budget, not of space
+                self.rip(net)
+                path_ok = self.route_net_budget(net)
+                if not path_ok:
+                    self.report["failed"].append(key + " (search budget)")
+                continue
+            for b_ in bl:
+                self.rip(b_)
+                if b_ not in queue:
+                    queue.append(b_)
+                self.report["ripped"][b_] = self.report["ripped"].get(b_, 0) + 1
+            self.rip(net)
+            ripped[net] = ripped.get(net, 0) + 1
+            queue.insert(0, net)
+            print(f"  {net}: ripped {sorted(bl)}  {time.time() - t0:.0f} s", flush=True)
+        self.report["elapsed_s"] = round(time.time() - t0, 1)
+
+    # ------------------------------------------------------------------------------------------------ output
+    def prune(self):
+        """Remove track segments with a free end (stubs of connections that stayed open), repeatedly."""
+        ends = {}
+
+        def key(x, y):
+            return (round(x, 3), round(y, 3))
+        removed = 0
+        for _ in range(20):
+            items = [("f", i, t) for i, t in enumerate(self.fixed_tracks)] + \
+                    [("w", (n, i), t) for n, wd in self.wires.items() for i, t in enumerate(wd["t"])]
+            pts = {}
+            for kind, idx, t in items:
+                if kind == "f":
+                    L, net, x0, y0, x1, y1, w = t
+                else:
+                    net = idx[0]
+                    L, x0, y0, x1, y1, w = t
+                for p in ((x0, y0), (x1, y1)):
+                    pts.setdefault((net, L), []).append((p, w))
+            vias = {(n, key(x, y)) for n, wd in self.wires.items() for (x, y) in wd["v"]}
+            padbox = {}
+            for net, pl in self.pads.items():
+                for fp, pad in pl:
+                    bb = pad.GetBoundingBox()
+                    padbox.setdefault(net, []).append((mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()), pad_layers(pad)))
+
+            def touched(net, L, p, w, self_seg):
+                x, y = p
+                for (a, b, c, d, lays) in padbox.get(net, []):
+                    if L in lays and a - 1e-3 <= x <= c + 1e-3 and b - 1e-3 <= y <= d + 1e-3:
+                        return True
+                if (net, key(x, y)) in vias:
+                    return True
+                for kind, idx, t in items:
+                    if (kind, idx) == self_seg:
+                        continue
+                    if kind == "f":
+                        L2, n2, x0, y0, x1, y1, w2 = t
+                    else:
+                        n2 = idx[0]
+                        L2, x0, y0, x1, y1, w2 = t
+                    if n2 != net or L2 != L:
+                        continue
+                    dx, dy = x1 - x0, y1 - y0
+                    L2_ = dx * dx + dy * dy
+                    tt = 0.0 if L2_ == 0 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / L2_))
+                    if math.hypot(x - (x0 + tt * dx), y - (y0 + tt * dy)) <= w2 / 2 + 1e-3:
+                        return True
+                return False
+            drop_f, drop_w = set(), set()
+            for kind, idx, t in items:
+                if kind == "f":
+                    L, net, x0, y0, x1, y1, w = t
+                else:
+                    net = idx[0]
+                    L, x0, y0, x1, y1, w = t
+                if not (touched(net, L, (x0, y0), w, (kind, idx)) and touched(net, L, (x1, y1), w, (kind, idx))):
+                    (drop_f if kind == "f" else drop_w).add(idx)
+            if not drop_f and not drop_w:
+                break
+            removed += len(drop_f) + len(drop_w)
+            self.fixed_tracks = [t for i, t in enumerate(self.fixed_tracks) if i not in drop_f]
+            for n, wd in self.wires.items():
+                wd["t"] = [t for i, t in enumerate(wd["t"]) if (n, i) not in drop_w]
+        self.report["pruned_segments"] = removed
+
+    def write(self, out):
+        self.prune()
+        b = self.b
+        layer = {0: pcbnew.F_Cu, 1: pcbnew.B_Cu}
+
+        def track(L, net, x0, y0, x1, y1, w):
+            if abs(x0 - x1) < 1e-9 and abs(y0 - y1) < 1e-9:
+                return
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(pcbnew.VECTOR2I(MM(x0), MM(y0)))
+            t.SetEnd(pcbnew.VECTOR2I(MM(x1), MM(y1)))
+            t.SetWidth(MM(w))
+            t.SetLayer(layer[L])
+            t.SetNet(self.nets[net])
+            b.Add(t)
+        for (L, net, x0, y0, x1, y1, w) in self.fixed_tracks:
+            track(L, net, x0, y0, x1, y1, w)
+        nt = nv = 0
+        for net, wd in self.wires.items():
+            for (L, x0, y0, x1, y1, w) in wd["t"]:
+                track(L, net, x0, y0, x1, y1, w)
+                nt += 1
+            seen = set()
+            for (x, y) in wd["v"]:
+                k = (round(x, 3), round(y, 3))
+                if k in seen:
+                    continue
+                seen.add(k)
+                v = pcbnew.PCB_VIA(b)
+                v.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+                v.SetDrill(MM(VIA_DRILL))
+                v.SetWidth(MM(VIA_D))
+                v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                v.SetNet(self.nets[net])
+                b.Add(v)
+                nv += 1
+        self.report.update(tracks=nt + len(self.fixed_tracks), vias=nv)
+        for lay in (pcbnew.F_Cu, pcbnew.B_Cu):            # ground pour on the outer layers, around the routing
+            z = pcbnew.ZONE(b)
+            z.SetLayer(lay)
+            z.SetNet(self.nets["GND"])
+            z.SetLocalClearance(MM(0.3))
+            z.SetMinThickness(MM(0.25))
+            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)     # solid: routing around small pads starves thermal spokes
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+            ol = z.Outline()
+            ol.NewOutline()
+            for (x, y) in ((0.5, 0.5), (gen_pcb.W - 0.5, 0.5), (gen_pcb.W - 0.5, gen_pcb.H - 0.5), (0.5, gen_pcb.H - 0.5)):
+                ol.Append(MM(x), MM(y))
+            b.Add(z)
+        for fp in b.GetFootprints():                       # designators on the fab layer only (assembly drawing)
+            fp.Reference().SetVisible(False)
+            fp.Value().SetVisible(False)
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        b.Save(out)
+
+
+def main():
+    path, _, _ = gen_pcb.build()
+    board = pcbnew.LoadBoard(path)
+    r = Router(board)
+    r.run()
+    tag = os.environ.get("ROUTE_TAG", "")
+    out = os.path.join(gen_pcb.OUT, f"wrh-e01{tag}.kicad_pcb")
+    r.write(out)
+    json.dump(r.report, open(os.path.join(gen_pcb.OUT, f"route_report{tag}.json"), "w"), indent=1)
+    print(json.dumps({k: (v if not isinstance(v, (list, dict)) else (len(v), list(v)[:15])) for k, v in r.report.items()}))
+
+
+if __name__ == "__main__":
+    main()

@@ -16,7 +16,8 @@ import geometry as G  # noqa: E402
 
 D, MAT = design.D, design.MATERIALS
 STATIC = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette")
-ROBOT = ("drive", "hub", "upper_arm", "forearm", "wrist", "blade", "pads")
+ROBOT = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads")
+DRIVE = ("drive", "bellows", "drive_z", "theta1", "theta2")         # below the floor: coarser mesh, no fasteners
 FAST = ("ISO 4762", "ISO 10642", "ISO 8734")
 
 
@@ -37,7 +38,7 @@ def merge(items):
 def export(records):
     groups = {}
     for r in records:
-        if r.group in STATIC and any(f in r.std for f in FAST):
+        if (r.group in STATIC or r.group in DRIVE) and any(f in r.std for f in FAST):
             continue
         groups.setdefault(r.group, []).append(r)
     meshes = {}
@@ -50,7 +51,7 @@ def export(records):
         for r in groups[g]:
             by.setdefault(r.material, []).append(r)
         for mat, rs in by.items():
-            lin, ang = (3.0, 0.9) if g in STATIC else (0.4, 0.5)
+            lin, ang = (3.0, 0.9) if g in STATIC else (1.0, 0.6) if g in DRIVE else (0.4, 0.5)
             key = g if mat == main else f"{g}~{mat}"
             m = merge([tess(r.shape, lin, ang) for r in rs])
             m.update(material=mat, color=MAT[mat]["color"], moving=g in ("upper_arm", "forearm", "wrist", "blade", "pads"), follow=g)

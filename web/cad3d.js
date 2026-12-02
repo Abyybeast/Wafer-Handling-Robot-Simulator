@@ -143,8 +143,15 @@
   function items(st, meta) {
     const P = st.P, out = [];
     out.push({ mesh: "transfer_chamber", alpha: 0.2 }, { mesh: "slit_valve", alpha: 0.45 }, { mesh: "pm_body", alpha: 0.13 },
-      { mesh: "pm_chuck" }, { mesh: "pm_pins" }, { mesh: "ll_body", alpha: 0.13 }, { mesh: "ll_cassette" }, { mesh: "drive" }, { mesh: "hub" });
+      { mesh: "pm_chuck" }, { mesh: "pm_pins" }, { mesh: "ll_body", alpha: 0.13 }, { mesh: "ll_cassette" }, { mesh: "drive", alpha: 0.35 }, { mesh: "hub" },
+      { mesh: "bellows" });
     const zoff = (b) => st.pose.z[b] || 0;
+    // drive internals below the floor (arm A drive): Z carriage lifts, theta-1 / theta-2 shafts turn with their links
+    if (meta.subs && st.arms.length) {
+      const a0 = st.arms[0];
+      out.push({ mesh: "drive_z", M: rz(0, 0, 0, zoff(0)) }, { mesh: "theta1", M: rz(a0.th[0], 0, 0, zoff(0)) },
+        { mesh: "theta2", M: rz(a0.th[0] + a0.th[1], 0, 0, zoff(0)) });
+    }
     st.arms.forEach((a, b) => {
       const col = b === 0 ? null : "#e8a07a";
       out.push({ mesh: "upper_arm", M: rz(a.th[0], 0, 0, zoff(b) - 0.03 * b), color: col || "#0072BD" });

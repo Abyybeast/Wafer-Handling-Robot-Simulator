@@ -18,11 +18,18 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
 
 ## The model
 
-- **Robot** (70 parts): coaxial drive with two shafts, hub, upper arm and forearm as machined Al 6061-T6 trays with
+- **Robot** (200 parts): drive unit under the floor ([`drive.py`](drive.py), next item), hub, upper arm and forearm as machined Al 6061-T6 trays with
   bolted covers, ISO 15 deep groove ball bearings 61806 (shoulder and elbow) and 61804 (wrist), a belt-slaved wrist
   (steel bands 0.2 mm over pulleys 1:1 in the upper arm and 1:2 in the forearm, so the blade stays radial), wrist
   shaft with blade flange, CoorsTek AD-995 alumina blade with three contact pads, clamp bar, ISO 4762 / ISO 10642
   screws and ISO 8734 dowels.
+- **Drive unit** ([`drive.py`](drive.py), drawing WRH-006): housing bolted under the floor, DN63CF edge-welded bellows
+  for the Z stroke, Z carriage (upper body, theta-1 bearing plate, lower body, bearing cap) on two MGN12H guides,
+  ball screw R12-05 with its 6000 pair in the bottom plate, NEMA 23 brake stepper, theta-1 hollow shaft and theta-2
+  shaft (17-4PH, magnetic) in 6012 / 61812 and 6006 / 2 × 61806, two magnetic-fluid seals (430 pole pieces with 0.2 mm
+  teeth at 0.1 mm gap, NdFeB rings), frameless KBM-35 / KBM-25 stators and rotors on hubs, AksIM-2 readheads and
+  rings, slot sensor, electronics box with the controller board WRH-E01 on spacers. Catalogue masses override the
+  simplified purchased solids (`drive.MASS`).
 - **Cell** (151 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
   (body, gate, bonnet, actuator), two load locks with 25-slot cassettes on an elevator, three process modules with
   chuck, edge ring and lift pins.
@@ -47,17 +54,33 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | GD&T and surface texture | AutoCAD MCP `cad_batch` with the steps printed by `python cad/drawings/mcp_steps.py WRH-00x` | `drawings/src/WRH-00x_mcp.dxf` (`datum_feature`, `gd_frame`, `surface_texture`) |
 | Finish | `python cad/drawings/finish.py WRH-001 ... WRH-005` | `drawings/src/WRH-00x_final.dxf` (symbol font for the GD&T glyphs) |
 | Delivery | AutoCAD MCP `drawing_deliver` with `mcp_steps.deliver_steps(id)` | `drawings/WRH-00x/` (DXF, PDF, PNG, `acceptance.json`, `manifest.json`, `validation.json`) |
-| Sheet plots | `python cad/drawings/plot_sheets.py` | `drawings/WRH-00x/WRH-00x_sheet.pdf/.png` (A2 / A1 sheet at true scale) |
+| Drive sheet bases | `python cad/drawings/drive_sheets.py` | `drawings/src/WRH-006..016_base.dxf`: turned parts dimensioned from their profile in `proj/views.json` (`_drive.profiles`), hole patterns from the end views |
+| Sheet plots | `python cad/drawings/plot_sheets.py` | `drawings/WRH-0nn/WRH-0nn_sheet.pdf/.png` (A0 to A2 sheet at true scale) |
+| Overlap check | `python cad/drawings/overlap.py [ids] --src delivered` | `drawings/WRH-0nn/overlap.json`: text on text and lines through text, from the glyph outlines |
+| Blueprint renders | `python cad/drawings/blueprint.py [ids]` | `drawings/WRH-0nn/WRH-0nn_blueprint.pdf/.png` (white on Prussian blue; the DXF stays black on white) |
+| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`, `route.py`, `drc.py`, `export_geom.py`; `python3 electronics/fab.py`, `electronics/sch_check.py` | KiCad 7 schematic and board, netlist check, own router, KiCad DRC, Gerber / drill / position / BOM / STEP |
+| Board drawings | `python cad/drawings/pcb_sheets.py` | `drawings/src/WRH-E02/E03_base.dxf` (fabrication and assembly drawings) |
 
 ## Drawings
 
-| Sheet | Content | Size, scale |
-|---|---|---|
-| WRH-001 | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | A2, 1:10 |
-| WRH-002 | End-effector blade: front view, plan, section B-B through a pad pocket, section C-C through a tine | A2, 1:1 / 5:1 |
-| WRH-003 | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1 / 2:1 |
-| WRH-004 | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1 / 2:1 |
-| WRH-005 | Transfer robot arm assembly: section A-A along the extended arm, plan, details C, D, E, parts list with balloons | A1, 1:2 / 2:1 |
+| Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
+|---|---|---|---|---|---|
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | A2, 1:10 | 5 / 5 pass | 0 / 26 | 0 |
+| [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
+| [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
+| [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
+| [WRH-005](drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
+| [WRH-006](drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 174 | 0 |
+| [WRH-007](drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
+| [WRH-008](drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
+| [WRH-009](drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-010](drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
+| [WRH-011](drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-012](drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
+| [WRH-013](drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-014](drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
+| [WRH-015](drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
+| [WRH-016](drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
 
 Standards applied: ISO 5457 (sheet, frame, centring marks, grid), ISO 7200 (title block), ISO 5456-2 (first angle,
 symbol in the title block), ISO 128-20/24 (line types and widths 0.5 / 0.25), ISO 128-44/50 (sections, cutting
@@ -70,8 +93,12 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (848 pairs); thread
-    engagement of screws in tapped holes is excluded and counted (96); no interference.
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1405 pairs); thread
+    engagement of screws in tapped holes is excluded; no interference.
+  - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
+    bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the
+    rail end at Z high, 3.0 mm ball nut to the screw boss at Z low) and the Z-axis force budget (vacuum 477 N,
+    bellows spring, weight, screw torque against the stepper and brake).
   - `poses`: 212 working poses (rotation at the retracted radius every 10 deg at Z low and high; extension into
     every station every 40 mm with and without a wafer), the moving parts against chambers, valves, chucks, pins and
     the wafers in the cassettes; no interference.
@@ -98,5 +125,6 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 ## Not in the model
 
-Motor windings, encoders and magnetic couplings inside the drive (the motor package is a simplified shell), the
-vacuum seals of the drive (ferrofluid or bellows), cabling, the EFEM and the frame under the transfer chamber.
+Motor windings and magnets (stators and rotors are annuli with catalogue masses), the knife edges of the CF flanges
+(noted on the drawings), the ferrofluid, cabling, the components on the controller board (a plate in the FreeCAD
+model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM and the frame under the transfer chamber.

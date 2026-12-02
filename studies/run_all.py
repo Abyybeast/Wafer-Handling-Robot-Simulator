@@ -405,11 +405,37 @@ def fig_torques():
     R["torques"] = {"rows": rows, "payload_kg": B["payload"][0], "bodies": {k: {"m": v[0], "com_m": v[1].tolist(), "Izz": v[2]} for k, v in B.items()}}
 
 
+def fig_drive():
+    """Motor torques and currents of the drive unit (WRH-006) along the loaded moves, and the Z-axis loads."""
+    from wafer_sim import dynamics as dyn
+    P = params.load()
+    fig, ax = plt.subplots(2, 1, figsize=(7.2, 5.0))
+    rows = []
+    for (kind, d, name) in (("ext", P["r_st"] - P["r_ret"], "extend 480 mm"), ("rot", math.radians(144), "rotate 144 deg"),
+                            ("rot", math.pi, "rotate 180 deg")):
+        res = dyn.drive_loads(P, kind, d)
+        rows.append({"move": name, "T": res["T"], "peak_Nm": res["peak_Nm"].tolist(), "rms_Nm": res["rms_Nm"].tolist(),
+                     "peak_A": res["peak_A"].tolist(), "rms_A": res["rms_A"].tolist()})
+        if name != "rotate 180 deg":
+            a = ax[0] if kind == "ext" else ax[1]
+            a.plot(res["t"], res["I"][:, 0], label="motor 1 (KBM-35)")
+            a.plot(res["t"], res["I"][:, 1], label="motor 2 (KBM-25)")
+            a.axhline(dyn.DRIVE["board_peak_A"], color="k", ls="--", lw=0.8, label="board limit 3 A")
+            a.set_ylabel("|I| (A rms)")
+            a.set_title(f"{name}: peak {res['peak_A'][0]:.2f} / {res['peak_A'][1]:.2f} A, rms {res['rms_A'][0]:.2f} / {res['rms_A'][1]:.2f} A")
+            a.legend(loc="upper right", fontsize=7)
+    ax[-1].set_xlabel("t (s)")
+    fig.tight_layout()
+    save(fig, "fig13_drive_currents.png")
+    J1, J2 = dyn.drive_inertia()
+    R["drive"] = {"rows": rows, "J_kgm2": [J1, J2], "z": dyn.z_axis_loads(P), "data": dyn.DRIVE}
+
+
 def main():
     print("running studies ...")
     fig_kinematics(); fig_scurve(); fig_slip(); fig_wph_accel()
     tools = fig_wph_proc(); fig_gantt(tools)
-    fig_faults(); fig_vibration(); fig_awc(); fig_torques()
+    fig_faults(); fig_vibration(); fig_awc(); fig_torques(); fig_drive()
     fe = ROOT / "cad" / "fe" / "results.json"
     if fe.exists():
         R["fe"] = json.loads(fe.read_text())

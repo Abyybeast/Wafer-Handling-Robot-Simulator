@@ -9,7 +9,8 @@
   {
    "letter": "B",
    "x": 54.0,
-   "y": 281.5
+   "y": 281.5,
+   "flip": true
   }
  ],
  "frames": [
@@ -58,7 +59,7 @@
    "datums": [
     "A"
    ],
-   "x": 150.0,
+   "x": 164.0,
    "y": 289.0,
    "leader_to": [
     154.0,
@@ -96,7 +97,9 @@
  ],
  "general_texture": {
   "ra": 3.2,
-  "machining": "required"
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
  },
  "notes_at": [
   415.0,

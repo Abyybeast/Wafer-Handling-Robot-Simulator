@@ -58,7 +58,7 @@
    "datums": [
     "B"
    ],
-   "x": 155.0,
+   "x": 169.0,
    "y": 375.5,
    "leader_to": [
     159.0,
@@ -96,7 +96,9 @@
  ],
  "general_texture": {
   "ra": 3.2,
-  "machining": "required"
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
  },
  "notes_at": [
   418.0,

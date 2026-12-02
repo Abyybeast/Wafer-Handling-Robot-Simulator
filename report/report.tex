@@ -148,7 +148,7 @@ $(r_{sens}-r_{st})\,\delta\varphi$ into a placement error of the opposite sign.
 \end{figure}
 
 \section{CAD model, structure and drawings}
-The cell and robot are a FreeCAD 1.0 model of 221 parts (70 in the robot) built from a design table in
+The cell and robot are a FreeCAD 1.0 model of 351 parts (200 in the robot) built from a design table in
 which every dimension has a source: SEMI M1 wafer with its notch, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot
 pitch, ISO 15 bearings 61806/61804 at the joints, ISO 4762/10642 screws, ISO-KF and ISO-K ports, CoorsTek AD-995 alumina
 and Al 6061-T6. The arm is a belt-slaved two-link arm: steel bands over pulleys 1:1 in the upper arm and 1:2 in the forearm
@@ -156,7 +156,7 @@ keep the blade radial. Two findings changed the simulator. First, a real wrist s
 150\,mm in front of it the forearm end and the wrist flange would run under the wafers below in a 10\,mm pitch cassette, so
 $d_w$ was set to 190\,mm (forearm end 8.2\,mm outside them) with $L_1=L_2=300$\,mm
 (elbow 178.1\,deg folded, 70.5\,deg stretched).
-Boolean checks found no interference in the assembly (848 touching pairs, thread engagement
+Boolean checks found no interference in the assembly (1405 touching pairs, thread engagement
 excluded) and none over 212 working poses including the wafers in the cassettes and on the lift pins;
 the tightest clearances are 2.7\,mm from the blade to the wafer below and
 2.2\,mm from the carried wafer to the wafer above in the load lock, and 3.0\,mm
@@ -169,16 +169,30 @@ is 3\,\% of its flexural strength, and its first mode is
 screws lumped at the joints, has its first vertical mode at 25.0\,Hz and, second finding, its first in-plane mode at
 80\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
 from the CAD inertias peak at 0.46 / 0.57\,N\,m (shoulder / elbow)
-on the loaded extend and 0.84\,N\,m at the shoulder on a 144\,deg rotation.
-Five drawings follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title block), ISO 7573/6433
-(parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection; every requirement
-was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, with no critique errors. The critique
-warnings that remain flag model features under 0.3\,mm on paper (steps, fillets, the 0.2\,mm bands on their pulleys) as
-possible untrimmed corners and the scaled dimensions of the enlarged details.
+on the loaded extend and 0.86\,N\,m at the shoulder on a 144\,deg rotation.
+The 16 delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 and
+E03; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
+block), ISO 7573/6433 (parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection;
+every requirement was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, WRH-006 1/1, WRH-007 3/3, WRH-008 1/1, WRH-009 1/1, WRH-010 1/1, WRH-011 1/1, WRH-012 1/1, WRH-013 1/1, WRH-014 2/2, WRH-015 2/2, WRH-016 1/1, with 0 critique
+errors. An overlap check of each delivered sheet (text boxes from the glyph outlines against every other text and every line)
+finds 0 findings, and each sheet is also rendered white on Prussian blue (blueprint style).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figures/fig11_fe_blade.png}
 \caption{Alumina blade (CalculiX): displacement and stress under gravity and the 2.44\,m/s$^2$ peak, first mode with the wafer.}\label{fig:fe}
+\end{figure}
+
+\section{Drive unit and controller board}
+The drive (drawing WRH-006) hangs under the transfer-chamber floor. An edge-welded DN63CF bellows (VACOM EWB63R-20) seals the 10\,mm Z stroke, as in US 5,234,303; two magnetic-fluid seals of our own design, one from the theta-1 shaft to the carriage and one between the coaxial shafts (US 7,950,672), with 16 and 12 rectangular teeth 0.2\,mm wide at a 0.1\,mm gap, keep the motors, encoders and bearings on the atmosphere side. Frameless Kollmorgen KBM-35 and KBM-25 motors drive the shafts directly, RLS AksIM-2 absolute encoders (BiSS-C) read rings on the hubs, and a HIWIN R12-05 ball screw on two MGN12H guides lifts the carriage, driven by a NEMA~23 stepper with a 24\,V brake. Boolean checks of the - drive parts find [] interferences. Reading the model for assembly found faults that no interference check sees: the 6000 pair of the screw support and the 6006 of the theta-2 shaft sat in bores closed at both ends, the flange screws of the housing could not pass its foot, the 6012 had no axial stop downward, and the theta-2 hub stack had nothing closing it. The bores now open toward a cover and a new bearing cap, the foot has notches under the screws, a DIN~472 ring holds the 6012 and a split collar closes the stack.
+
+Motor loads (Fig.~\ref{fig:drive}): the arm torques from the CAD, mapped to the motor angles (motor~2 turns the forearm through the 1:1 band), plus rotor and shaft inertia (4.78 and 0.69\,g\,m$^2$) and seal drag give peak currents of 0.75 / 0.61\,A on the 480\,mm extend and 0.62 / 0.12\,A on a 180\,deg rotation (motor 1 / motor 2, rms 0.33 / 0.09\,A), against continuous ratings of 5.41 and 3.1\,A and the 3\,A limit of the board: the largest is 25\,\% of the board limit. On the Z axis the vacuum pushes the carriage up with 477\,N against a moving mass of 30.5\,kg, so under vacuum the screw pulls down: -237\,N at rest, a screw torque of 0.21\,N\,m; the largest case needs 0.32\,N\,m against 1.26\,N\,m holding torque and a 2\,N\,m brake (screw efficiency 0.9, an estimate).
+
+The controller board WRH-E01 carries an STM32G474 microcontroller, three DRV8412 dual full bridges (theta-1 and Z brake, theta-2, Z stepper), two ADM3491E RS-485 transceivers for the BiSS-C encoders, a TCAN332 CAN FD transceiver and three LMR36510 buck converters from the 24\,V input. The schematic is generated from a netlist written in code and KiCad's own netlist of it equals the source on every pin; 1604 texts on the plotted schematic, 0 overlapping. The 170\,$\times$\,120\,mm four-layer board (GND and +24\,V planes inside, 2\,oz outer copper for 3\,A phase current) was routed by a grid router of our own, since Freerouting could not be run here: 1224 track segments and 344 vias, 52 connections left open by the router; KiCad's DRC reports - violations and - unconnected pads. 
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig13_drive_currents.png}
+\caption{Motor currents along the loaded moves: arm dynamics from the CAD mapped to the coaxial motors, rotor and shaft
+inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the board.}\label{fig:drive}
 \end{figure}
 
 \section{Verification}
@@ -204,8 +218,8 @@ natural frequency and damping (residual vibration, Fig.~8 in the repository), an
 Parameter sources by class: design 30, scenario 5, estimate 4, CAD 4, patent 3, standard 2, open data 1, study 1, datasheet 1. Estimates (marked $^*$):
 kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
 from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
-relative to the blade, Z acceleration on the normal force, motor and drive dynamics, notch effects on AWC, EFEM (one
-lumped exchange time).
+relative to the blade, Z acceleration on the normal force, motor electrical dynamics and current control, bearing and
+band friction, notch effects on AWC, EFEM (one lumped exchange time).
 
 {\small
 \begin{longtable}{p{45mm}rlp{88mm}}\toprule

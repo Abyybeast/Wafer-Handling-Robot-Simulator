@@ -1,0 +1,108 @@
+{
+ "title": {
+  "title": "HUBS, SPACERS, CLAMPS AND STANDOFFS",
+  "subtitle": "Drive unit WRH-006, items 9 to 18 and 20",
+  "drawing_no": "WRH-014",
+  "scale": "1:1, 2:1",
+  "material": "see parts list",
+  "mass": "see WRH-006",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "Ra 1.6 general",
+  "doctype": "Collective drawing"
+ },
+ "parts": [
+  [
+   "20",
+   "4",
+   "Motor standoff 10 x 40",
+   "WRH-006",
+   "Al 6061-T6"
+  ],
+  [
+   "18",
+   "1",
+   "Theta-2 end clamp",
+   "WRH-006",
+   "SS 304"
+  ],
+  [
+   "17",
+   "1",
+   "Theta-1 end clamp",
+   "WRH-006",
+   "SS 304"
+  ],
+  [
+   "16",
+   "2",
+   "Bearing sleeve 44 / 42",
+   "outer rings of 2 \u00d7 61806",
+   "SS 304"
+  ],
+  [
+   "15",
+   "1",
+   "Theta-2 spacer 30 / 33.6",
+   "WRH-006",
+   "Al 6061-T6"
+  ],
+  [
+   "14",
+   "1",
+   "Theta-1 spacer 60 / 64",
+   "WRH-006",
+   "Al 6061-T6"
+  ],
+  [
+   "13",
+   "1",
+   "Theta-1 spacer 60 / 68",
+   "WRH-006",
+   "Al 6061-T6"
+  ],
+  [
+   "12",
+   "1",
+   "Theta-2 encoder hub",
+   "seat of the MRA049 ring",
+   "Al 6061-T6"
+  ],
+  [
+   "11",
+   "1",
+   "Theta-1 encoder hub",
+   "seat of the MRA080 ring",
+   "Al 6061-T6"
+  ],
+  [
+   "10",
+   "1",
+   "Theta-2 rotor hub",
+   "fit to the KBM-25 rotor ",
+   "Al 6061-T6"
+  ],
+  [
+   "9",
+   "1",
+   "Theta-1 rotor hub",
+   "fit to the KBM-35 rotor ",
+   "Al 6061-T6"
+  ]
+ ],
+ "general_texture": {
+  "ra": 1.6,
+  "machining": "required",
+  "x": 603.0,
+  "y": 22.0
+ },
+ "keep_out": [],
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Hub and spacer stacks are clamped axially by items 17 and 18; faces parallel within 0.01.",
+  "5  Rotor hubs: diametral clearance to the rotor bore 0.02 to 0.05 for the bonded joint (design value; confirm with the Kollmorgen KBM installation instructions).",
+  "6  Scales: 2:1 where marked, others 1:1."
+ ],
+ "S": 1.0
+}

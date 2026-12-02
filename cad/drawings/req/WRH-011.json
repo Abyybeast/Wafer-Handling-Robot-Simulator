@@ -1,0 +1,40 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "C1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      117.05,
+      493.95,
+      135.04950000000002,
+      494.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      109.95,
+      373.95,
+      162.55,
+      374.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "carriage_low: height 120"
+   },
+   "target": {
+    "nominal": 120.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

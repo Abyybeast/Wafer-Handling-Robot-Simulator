@@ -221,7 +221,7 @@ FEATURES = {}          # part key -> list of hole/thread features in the part fr
 
 def feat(part, kind, x, y, z, d, depth, note, axis=(0, 0, -1), n=1):
     FEATURES.setdefault(part, []).append({"kind": kind, "x": round(x, 4), "y": round(y, 4), "z": round(z, 4), "d": d,
-                                          "depth": depth, "axis": list(axis), "note": note})
+                                          "depth": depth, "axis": list(axis), "note": note, "n": n})
 
 
 # ------------------------------------------------------------------------------------------------ robot: links
@@ -448,25 +448,6 @@ HUB_PCD, HUB_N = 160.0, 6
 DRV_PCD, DRV_N = 236.0, 8
 
 
-def drive_parts():
-    """Static drive below the floor (simplified purchased unit) with its bolts, and the coaxial shafts."""
-    fl = cut(cyl(D["drive_d"] / 2, 15.0, z=-45.0),
-             [ann(77.2, 70.0, 4.1, z=-34.0)] +
-             [cyl(CLR[8] / 2, 15.2, DRV_PCD / 2 * math.cos(math.radians(22.5 + 45 * i)), DRV_PCD / 2 * math.sin(math.radians(22.5 + 45 * i)), -45.1) for i in range(DRV_N)] +
-             [cyl(cbore(8)[0] / 2, cbore(8)[1] + 0.1, DRV_PCD / 2 * math.cos(math.radians(22.5 + 45 * i)), DRV_PCD / 2 * math.sin(math.radians(22.5 + 45 * i)), -45.1) for i in range(DRV_N)] +
-             [cyl(32.0, 16.0, z=-45.5)])
-    neck = ann(64.0, 32.0, 30.0, z=-30.0)
-    shell = cut(cyl(100.0, 285.0, z=-330.0), [cyl(90.0, 270.0, z=-320.0), cyl(32.0, 20.0, z=-51.0)])
-    motor = ann(85.0, 75.0, 160.0, z=-250.0)
-    housing = fuse([fl, neck, shell])
-    shaft1 = fuse([ann(30.0, 22.0, Z_SH_FL[0] + 300.0, z=-300.0), ann(40.0, 22.0, Z_SH_FL[1] - Z_SH_FL[0], z=Z_SH_FL[0])])
-    shaft1 = cut(shaft1, [cyl(TAP[4] / 2, 8.2, SH_PCD / 2 * math.cos(math.radians(30 + 60 * i)), SH_PCD / 2 * math.sin(math.radians(30 + 60 * i)), Z_SH_FL[0] - 0.1) for i in range(SH_N)])
-    shaft2 = cyl(15.0, Z_BELT1[1] + 310.0, z=-310.0)
-    bolts = [place(shcs(8, 25), DRV_PCD / 2 * math.cos(math.radians(22.5 + 45 * i)), DRV_PCD / 2 * math.sin(math.radians(22.5 + 45 * i)), -45.0 + cbore(8)[1], flip=True)
-             for i in range(DRV_N)]
-    return housing, motor, shaft1, shaft2, bolts
-
-
 def hub_part():
     h = D["hub_h"]
     body = ann(D["hub_d"] / 2, 32.0, h)
@@ -490,12 +471,8 @@ def robot_records():
     """Robot parts in local frames (see module docstring)."""
     L1, L2 = D["L1"], D["L2"]
     R = []
-    housing, motor, shaft1, shaft2, bolts = drive_parts()
-    R += [Rec("drive_housing", "Drive housing (simplified purchased unit)", "drive", "Al6061-T6", housing),
-          Rec("drive_motor", "Coaxial motor package (simplified)", "drive", "SS304", motor),
-          Rec("shaft1", "Theta-1 hollow shaft with flange", "drive", "SS304", shaft1),
-          Rec("shaft2", "Theta-2 shaft", "drive", "SS304", shaft2)]
-    R += [Rec(f"drive_bolt{i + 1}", "Socket head cap screw M8 x 25", "drive", "SS304", b, std="ISO 4762 - M8 x 25 - A2-70") for i, b in enumerate(bolts)]
+    import drive                                        # drive internals: housing, Z carriage, seals, motors, encoders
+    R += drive.records()
     R.append(Rec("hub", "Drive cap", "hub", "Al6061-T6", hub_part()))
     cb_h = cbore(6)[1]
     for i in range(HUB_N):
@@ -780,6 +757,7 @@ def cell_records():
 
 # ------------------------------------------------------------------------------------------------ posing
 MOVING = ("upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
+DRIVE_MOVING = ("drive_z", "theta1", "theta2")         # below the floor, checked against the static drive
 
 
 def pose_transforms(phi_deg, r_wafer, dz=0.0, elbow=+1):
@@ -791,7 +769,9 @@ def pose_transforms(phi_deg, r_wafer, dz=0.0, elbow=+1):
     cx, cy = r_wafer * math.cos(math.radians(phi_deg)), r_wafer * math.sin(math.radians(phi_deg))
     return {"upper_arm": (math.degrees(t1), 0.0, 0.0, dz), "forearm": (math.degrees(t1 + t2), ex, ey, dz),
             "wrist": (phi_deg, wx, wy, dz), "blade": (phi_deg, wx, wy, dz), "pads": (phi_deg, wx, wy, dz),
-            "wafer": (0.0, cx, cy, dz)}, (t1, t2)
+            "wafer": (0.0, cx, cy, dz),
+            "drive_z": (0.0, 0.0, 0.0, dz), "theta1": (math.degrees(t1), 0.0, 0.0, dz),
+            "theta2": (math.degrees(t1 + t2), 0.0, 0.0, dz)}, (t1, t2)
 
 
 def posed(shape, tr):

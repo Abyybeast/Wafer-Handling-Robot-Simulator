@@ -1,15 +1,60 @@
 {
  "validity": {
-  "shapes": 221,
+  "shapes": 351,
   "invalid": []
  },
  "assembly_fit": {
-  "pairs_tested": 848,
-  "thread_engagement": 96,
+  "pairs_tested": 1405,
+  "thread_engagement": 161,
   "interference": [],
-  "elapsed_s": 14.2
+  "elapsed_s": 27.1
  },
  "poses": [],
+ "drive": {
+  "cases": 9,
+  "interference": [],
+  "clearance_mm": {
+   "bellows_convolutions_z_high": 26.0,
+   "ball_nut_to_boss_z_low": 3.0,
+   "screw_top_to_theta2_clamp_z_low": 10.0,
+   "screw_engagement_z_high_mm": 2.0,
+   "block_to_rail_end_z_high": 2.0,
+   "carriage_to_tube": 11.997,
+   "theta1_shaft_to_cap_bore": 1.0,
+   "flag_in_sensor_slot_x": 1.75
+  },
+  "bellows_length_mm": {
+   "z_low": 91.0,
+   "z_high": 81.0,
+   "catalogue_range": [
+    76.0,
+    96.0
+   ]
+  },
+  "z_axis": {
+   "z_low": {
+    "vacuum_N": 477.0,
+    "weight_N": -277.1,
+    "spring_N": 60.0,
+    "net_up_vacuum_N": 259.9,
+    "net_up_vented_N": -217.1
+   },
+   "z_high": {
+    "vacuum_N": 477.0,
+    "weight_N": -277.1,
+    "spring_N": -60.0,
+    "net_up_vacuum_N": 139.9,
+    "net_up_vented_N": -337.1
+   },
+   "moving_mass_kg": 28.25,
+   "max_screw_force_N": 337.1,
+   "motor_torque_needed_Nm": 0.298,
+   "motor_holding_Nm": 1.26,
+   "brake_Nm": 2.0,
+   "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
+  },
+  "elapsed_s": 38.3
+ },
  "summary": {
   "poses_checked": 212,
   "poses_with_interference": 0,
@@ -79,8 +124,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 221,
-  "robot_parts": 70,
-  "elapsed_s": 458.3
+  "parts": 351,
+  "robot_parts": 200,
+  "elapsed_s": 611.9
  }
 }

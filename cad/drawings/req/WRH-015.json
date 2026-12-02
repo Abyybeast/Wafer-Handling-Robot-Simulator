@@ -1,0 +1,75 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "M22",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      22.45,
+      129.45,
+      22.55,
+      135.55
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      102.45,
+      129.45,
+      102.55,
+      135.55
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "item 22: magnet ring OD 80 = pole piece OD"
+   },
+   "target": {
+    "nominal": 80.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "M24",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      142.95,
+      129.95,
+      143.05,
+      135.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      186.95,
+      129.95,
+      187.05,
+      135.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "item 24: magnet ring OD 44 = pole piece OD"
+   },
+   "target": {
+    "nominal": 44.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}
