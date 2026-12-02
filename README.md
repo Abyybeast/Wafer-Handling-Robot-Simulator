@@ -10,11 +10,11 @@ reference package with tests, a technical report and a demo video.
 | | |
 |---|---|
 | Interactive simulator | [`docs/index.html`](docs/index.html), one file, opens offline in any browser |
-| Technical report (6 pages) | [`report/report.pdf`](report/report.pdf), LaTeX source [`report/report.tex`](report/report.tex) |
+| Technical report (8 pages) | [`report/report.pdf`](report/report.pdf), LaTeX source [`report/report.tex`](report/report.tex) |
 | Demo video (2 min) | [`docs/demo.mp4`](docs/demo.mp4) |
 | Figures and numbers | [`report/figures/`](report/figures), [`report/results.json`](report/results.json) |
 | FreeCAD 3D model | [`cad/WaferRobotCell.FCStd`](cad/WaferRobotCell.FCStd), STEP per part in [`cad/step/`](cad/step) |
-| 2D CAD drawings (DXF, PDF) | [WRH-001 layout](cad/drawings/WRH-001/WRH-001_sheet.pdf), [WRH-002 blade](cad/drawings/WRH-002/WRH-002_sheet.pdf), [WRH-003 arm links](cad/drawings/WRH-003/WRH-003_sheet.pdf) |
+| 2D CAD drawings, ISO (DXF, PDF) | [WRH-001 layout](cad/drawings/WRH-001/WRH-001_sheet.pdf), [WRH-002 blade](cad/drawings/WRH-002/WRH-002_sheet.pdf), [WRH-003 upper arm](cad/drawings/WRH-003/WRH-003_sheet.pdf), [WRH-004 forearm](cad/drawings/WRH-004/WRH-004_sheet.pdf), [WRH-005 arm assembly](cad/drawings/WRH-005/WRH-005_sheet.pdf) |
 
 ## Results at the default recipe
 
@@ -47,26 +47,44 @@ What the model shows:
 ## CAD, structure and drawings
 
 The cell and robot were designed in **FreeCAD 1.0** from a design table in which every dimension has a source
-([`cad/design.py`](cad/design.py)): SEMI M1 wafer, SMC XGTP 300 mm slit opening 50 × 336 mm, 10 mm slot pitch,
-CoorsTek AD-995 alumina blade, Al 6061-T6 links and chambers. The model is the input of the re-simulation:
+([`cad/design.py`](cad/design.py)), turned into solids by [`cad/geometry.py`](cad/geometry.py): 221 parts, 70 of
+them in the robot. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
+ISO 15 bearings 61806 / 61804 at the joints, a belt-slaved wrist (0.2 mm steel bands, pulleys 1:1 and 1:2),
+ISO 4762 / 10642 screws, ISO 8734 dowels, ISO-KF / ISO-K ports, CoorsTek AD-995 alumina blade, Al 6061-T6 links
+and chambers. The model is the input of the re-simulation:
 
 | From the CAD | Value | Used for |
 |---|---|---|
-| Link lengths L1 = L2, wrist offset d_w | 300 mm, 150 mm | kinematics; elbow 170.4 deg folded, 55.9 deg stretched |
-| Interference, 212 working poses (FreeCAD booleans) | 0 collisions; 30.9 mm to the TC wall, 3.0 mm forearm to slit | layout check |
-| Masses and inertias (upper arm, forearm, payload) | 0.927, 0.539, 0.495 kg | joint torques: peak 0.43 N m extend, 0.69 N m rotation |
-| Blade FE (gmsh + CalculiX C3D10) | sag 159 um at 1 g, peak stress 8.8 MPa, first mode 46.5 Hz | slot-pitch and strength checks |
-| Arm FE, joints rigid | first vertical mode 35.6 Hz, first in-plane 120 Hz | arm-compliance frequency in the simulator |
+| Link lengths L1 = L2, wrist offset d_w | 300 mm, 190 mm | kinematics; elbow 178.1 deg folded, 70.5 deg stretched |
+| Why d_w = 190 mm (was 150) | at 150 mm the forearm end and the wrist flange ran under the wafers below the target slot of a 10 mm pitch cassette; at 190 mm the forearm end stays 8.2 mm outside them | geometry of the simulator |
+| Assembly fit (FreeCAD booleans) | 0 interferences among 848 touching part pairs (96 thread engagements excluded) | model check |
+| Interference, 212 working poses, with the wafers in the cassettes and on the pins | 0 collisions; 30.9 mm to the TC wall, 3.0 mm forearm to slit, 2.7 mm blade to the wafer below, 2.2 mm carried wafer to the wafer above | layout check |
+| Masses and inertias (upper arm, forearm, wrist + blade + wafer) | 1.164, 0.570, 0.705 kg | joint torques: peak 0.46 / 0.57 N m extend, 0.84 N m rotation |
+| Blade FE (gmsh + CalculiX C3D10), clamped under its 48 × 56 mm clamp bar | sag 170 um at 1 g with the wafer, peak stress 10.1 MPa (3 % of 379 MPa), first mode 45.4 Hz | slot-pitch and strength checks |
+| Arm FE, bearings meshed as rigid steel rings | first vertical mode 25.0 Hz, first in-plane 80.1 Hz (120 Hz in the first model, whose links were fused) | arm-compliance frequency f_n = 80 Hz in the simulator |
 | FE verification | cantilever vs Euler-Bernoulli: -0.8 % deflection, +0.5 % frequency | |
 
-The 2D drawings are projections of the 3D model, dimensioned with AutoCAD MCP and checked by measuring each
-requirement on the delivered DXF (ISO 7200 title block, first-angle projection):
+The 2D drawings are projections of the 3D model (hidden-line removal in FreeCAD), drawn to ISO 128 (lines,
+sections, hatching), ISO 129-1 (dimensions), ISO 5457 / ISO 7200 (A2 / A1 sheet, title block), ISO 5456-2 (first
+angle), ISO 1101 / ISO 5459 (GD&T, datums), ISO 21920-1 (surface texture), ISO 6410-1 (threads), ISO 8826-1
+(bearings), ISO 7573 / ISO 6433 (parts list, balloons) and ISO 2768-m / ISO 8015. Datums, feature control frames
+and texture symbols were placed and every sheet delivered with **AutoCAD MCP**; each requirement was measured on
+the delivered DXF:
 
-| Sheet | Content | Scale | Requirements measured | Drafting score |
+| Sheet | Content | Scale | Requirements measured | Critique errors / warnings |
 |---|---|---|---|---|
-| WRH-001 | Cluster-tool layout: plan section at z = 125, section A-A through PM2 | 1:10 | 7 / 7 pass | 98 |
-| WRH-002 | End-effector blade: plan and front view, pads, clamp | 1:1 | 8 / 8 pass | 100 |
-| WRH-003 | Upper arm and forearm: plans, front views, sections | 1:2 | 8 / 8 pass | 99 |
+| WRH-001 | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | 1:10 | 5 / 5 pass | 0 / 22 |
+| WRH-002 | End-effector blade: front view, plan, sections B-B and C-C | 1:1, 5:1 | 9 / 9 pass | 0 / 4 |
+| WRH-003 | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | 1:1, 2:1 | 5 / 5 pass | 0 / 6 |
+| WRH-004 | Forearm housing: section A-A, plan, section B-B, detail D | 1:1, 2:1 | 5 / 5 pass | 0 / 9 |
+| WRH-005 | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | 1:2, 2:1 | 4 / 4 pass | 0 / 157 |
+
+The critique warnings are line ends closer than 0.5 mm flagged as possible untrimmed corners; a script on the
+delivered DXF found each of them to be model geometry (steps, fillets, T-junctions, the 0.2 mm bands on their
+pulleys, 0.25 mm running clearances), under 0.3 mm on paper, plus the dimensions of the enlarged details, which the
+dimension style scales back to true size. They pull the MCP drafting score down (0-65 of 100); none of them marks missing or wrong
+geometry. Not yet checked: company-specific rules (edge distances, drawing-number
+format beyond `WRH-nnn`), which need the user's design rules.
 
 Rebuild the CAD and its studies (FreeCAD, gmsh and CalculiX from conda-forge; see `cad/README.md`):
 
@@ -81,6 +99,13 @@ freecadcmd cad/make_projections.py
 ```bash
 python cad/fe/fe.py
 ```
+
+```bash
+python cad/drawings/sheets.py
+```
+
+The GD&T / texture stamping and the delivery of the sheets run through AutoCAD MCP (`cad/drawings/mcp_steps.py`
+prints the batches); the full pipeline is in [`cad/README.md`](cad/README.md).
 
 ## Run it
 
@@ -97,7 +122,7 @@ Open the simulator: double-click `docs/index.html` (no server, no install). Tabs
   Perkinson-style bound, time shares, Gantt chart, bottleneck table.
 - **Faults**: four case studies with symptom, root cause, fix and verification, computed in the page.
 - **CAD & FE**: the FreeCAD assembly, design table with sources, interference checks, FE results, joint torques
-  and the three drawings with their measured acceptance.
+  and the five ISO drawings with their measured acceptance.
 - **Report**: the technical report generated from the current parameters, with live verification checks;
   export as Markdown.
 
@@ -137,7 +162,7 @@ To publish the page with GitHub Pages, set Pages to deploy from the `docs/` fold
 
 | Module | Model | Main output |
 |---|---|---|
-| Kinematics | 2-link arm from the CAD, L1 = L2 = 300 mm, belt-slaved wrist 150 mm behind the wafer keeps the blade radial; FK, IK, Jacobian, encoder quantisation | workspace, poses at 5 stations, station error |
+| Kinematics | 2-link arm from the CAD, L1 = L2 = 300 mm, belt-slaved wrist 190 mm behind the wafer keeps the blade radial; FK, IK, Jacobian, encoder quantisation | workspace, poses at 5 stations, station error |
 | Dynamics | joint torques by inverse dynamics with the CAD masses and inertias | peak and RMS torque per move |
 | Trajectory | rest-to-rest double-S (7 segments, Biagiotti and Melchiorri 2008, sec. 3.4) on extension r and rotation φ; trapezoid for comparison; time scaling | move times, peak wafer acceleration |
 | Wafer slip | Coulomb stick-slip of the wafer centre on three pads, full blade-frame kinematics A = b'' + 2φ' J b' + φ'' J c − φ'² c; wafer lost when it leaves the pad triangle; optional one-mode arm compliance | slip per move, wafer loss, residual vibration |
@@ -171,9 +196,9 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 
 ```
 wafer_sim/          Python reference package (params, kinematics, trajectory, motion, slip, cluster, dynamics, rng)
-cad/                FreeCAD model (build_model.py, design.py), STEP, meshes, mass properties, checks, projections
+cad/                FreeCAD model (design.py, geometry.py, build_model.py), STEP, meshes, BOM, mass properties, checks, projections
 cad/fe/             gmsh + CalculiX studies (fe.py, plot_fe.py, results.json)
-cad/drawings/       2D drawings WRH-001..003: DXF, PDF, PNG, acceptance reports
+cad/drawings/       2D drawings WRH-001..005: sheet scripts, DXF, PDF, PNG, acceptance reports
 wafer_sim/data/     params.json, the single parameter table with sources and references
 tests/              pytest suite and the golden cases shared with the web page
 studies/            run_all.py (figures, results.json), make_report.py (report.tex, report.pdf)

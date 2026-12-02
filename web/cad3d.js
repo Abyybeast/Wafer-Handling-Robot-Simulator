@@ -151,6 +151,9 @@
       out.push({ mesh: "forearm", M: rz(a.th[0] + a.th[1], a.elbow[0], a.elbow[1], zoff(b) - 0.03 * b), color: col || "#4DA3DB" });
       for (const k of ["wrist", "blade", "pads"]) out.push({ mesh: k, M: rz(a.dir, a.wristPt[0], a.wristPt[1], zoff(b)) });
     });
+    // parts of another material in a group (screws, bearings, glass) follow the group's transform, in their own colour
+    const subs = meta.subs || {};
+    for (const it of out.slice()) for (const k of subs[it.mesh] || []) out.push({ mesh: k, M: it.M, alpha: it.alpha });
     const zt = meta.z_tp_m;
     for (const w of st.wafers) {
       let z = w.loc[0] === "PM" ? 0.070 : w.loc[0] === "LL" ? meta.ll_slot_z_m[w.loc[2] % 25] : zt + (w.z - 0.2);

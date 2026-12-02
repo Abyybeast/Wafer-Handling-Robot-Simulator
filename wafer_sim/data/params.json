@@ -125,7 +125,7 @@
     800
    ],
    "step": 1,
-   "source": "CAD: cad/design.py, L = 300 so the wrist spans 50-530 mm at elbow 170.4-55.9 deg"
+   "source": "CAD: cad/design.py, L = 300 so the wrist spans 10-490 mm at elbow 178.1-70.5 deg"
   },
   {
    "group": "Robot geometry",
@@ -151,17 +151,17 @@
    "label": "Wrist axis to wafer centre",
    "unit": "mm",
    "scale": 0.001,
-   "value": 150,
+   "value": 190,
    "rec": [
-    100,
-    200
+    150,
+    250
    ],
    "phys": [
     0,
     400
    ],
    "step": 1,
-   "source": "CAD: wrist under the blade palm, 150 mm behind the wafer centre (WRH-002)"
+   "source": "CAD: wrist 40 mm behind the wafer edge so the forearm end clears the wafers below in the cassette (cad/design.py, WRH-005)"
   },
   {
    "group": "Robot geometry",
@@ -439,7 +439,7 @@
    "label": "Arm-blade natural frequency",
    "unit": "Hz",
    "scale": 1,
-   "value": 120,
+   "value": 80,
    "rec": [
     5,
     200
@@ -449,7 +449,7 @@
     500
    ],
    "step": 0.5,
-   "source": "study: FE (CalculiX), extended arm, joints rigid: 120.3 Hz in-plane; upper bound, joint stiffness not modelled"
+   "source": "study: FE (CalculiX C3D10, cad/fe/results.json), extended arm with the bearings as rigid steel rings: first in-plane mode 80.1 Hz (6 mm mesh); upper bound, bearing, band and drive compliance not modelled"
   },
   {
    "group": "Arm compliance",

@@ -1,0 +1,124 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 240.0,
+   "y": 250.0,
+   "below": true
+  },
+  {
+   "letter": "B",
+   "x": 54.0,
+   "y": 281.5
+  }
+ ],
+ "frames": [
+  {
+   "symbol": "flatness",
+   "tolerance": 0.01,
+   "x": 203.0,
+   "y": 228.0,
+   "leader_to": [
+    199.0,
+    250.0
+   ]
+  },
+  {
+   "symbol": "perpendicularity",
+   "tolerance": 0.01,
+   "diameter": true,
+   "datums": [
+    "A"
+   ],
+   "x": 101.0,
+   "y": 289.0,
+   "leader_to": [
+    96.0,
+    280.0
+   ]
+  },
+  {
+   "symbol": "position",
+   "tolerance": 0.02,
+   "diameter": true,
+   "datums": [
+    "A",
+    "B"
+   ],
+   "x": 405.0,
+   "y": 289.0,
+   "leader_to": [
+    396.0,
+    280.0
+   ]
+  },
+  {
+   "symbol": "parallelism",
+   "tolerance": 0.02,
+   "datums": [
+    "A"
+   ],
+   "x": 150.0,
+   "y": 289.0,
+   "leader_to": [
+    154.0,
+    277.0
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "x": 428.0,
+   "y": 224.0,
+   "ra": 0.8,
+   "machining": "required",
+   "leader_to": [
+    453.0,
+    177.0
+   ]
+  },
+  {
+   "x": 300.0,
+   "y": 238.0,
+   "ra": 0.8,
+   "machining": "required",
+   "leader_to": [
+    292.0,
+    250.0
+   ]
+  },
+  {
+   "x": 255.0,
+   "y": 277.0,
+   "ra": 1.6,
+   "machining": "required"
+  }
+ ],
+ "general_texture": {
+  "ra": 3.2,
+  "machining": "required"
+ },
+ "notes_at": [
+  415.0,
+  142.0
+ ],
+ "notes_width": 92,
+ "title": {
+  "title": "UPPER ARM HOUSING",
+  "subtitle": "Transfer robot, item 1 of WRH-005",
+  "drawing_no": "WRH-003",
+  "scale": "1:1, 2:1",
+  "material": "Al 6061-T6",
+  "mass": "0.591 kg",
+  "texture": "Ra 3.2 general, finer where shown"
+ },
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-m.",
+  "2  Material Al 6061-T6 (EN AW-6061 T6), stress relieved before finish machining.",
+  "3  Threads ISO 261 coarse, tolerance class 6H; representation ISO 6410-1.",
+  "4  Break sharp edges 0.2 max. Internal edges R0.5 max.",
+  "5  Clean for vacuum service: no anodizing, no lubricant, vented blind holes not required (covered).",
+  "6  Bearing seats B2b (cover) machined with the cover fitted to the housing."
+ ],
+ "S": 1.0
+}

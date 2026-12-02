@@ -146,8 +146,8 @@
       ctx.strokeStyle = k === 0 ? "#4DA3DB" : "#E8915F"; ctx.lineWidth = GEOM.link2W * 1000 * (ax.X(1) - ax.X(0));
       ctx.beginPath(); ctx.moveTo(X(a.elbow[0]), Y(a.elbow[1])); ctx.lineTo(X(a.wristPt[0]), Y(a.wristPt[1])); ctx.stroke();
       ctx.lineCap = "butt";
-      // blade outline from the CAD (WRH-002), wrist frame: palm -40..55 mm, tines to 240 mm, width 256, gap 194
-      const bl = rotPts([[-0.040, -0.128], [0.240, -0.128], [0.240, -0.097], [0.055, -0.097], [0.055, 0.097], [0.240, 0.097], [0.240, 0.128], [-0.040, 0.128]], a.dir)
+      // blade outline from the CAD (WRH-002), wrist frame: palm -35..95 mm, tines to 280 mm, width 256, gap 194
+      const bl = rotPts([[-0.035, -0.128], [0.280, -0.128], [0.280, -0.097], [0.095, -0.097], [0.095, 0.097], [0.280, 0.097], [0.280, 0.128], [-0.035, 0.128]], a.dir)
         .map(([u, v]) => [u + a.wristPt[0], v + a.wristPt[1]]);
       poly(bl, C.blade, "#3b4650", 1);
       circ(a.wristPt[0], a.wristPt[1], 0.025, "#cfd6dd", "#3b4650", 1);

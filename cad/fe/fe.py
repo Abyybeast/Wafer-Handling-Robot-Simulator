@@ -5,7 +5,7 @@ Units inside the solver: mm, N, tonne, s, MPa (frequencies in Hz).
 
 Studies
   0. verification: alumina cantilever 200 x 31 x 2.5 mm, tip load and first mode vs Euler-Bernoulli
-  1. end-effector blade, clamped on the wrist hub (r <= 25 mm): wafer on three pads
+  1. end-effector blade, clamped between the wrist flange and the clamp bar (48 x 56 mm): wafer on three pads
        LC1 gravity; LC2 gravity + peak radial acceleration of a loaded rotation; LC3 gravity + Z acceleration
        -> sag at the tine tips, max principal stress vs alumina flexural strength, mesh refinement
   2. blade with the wafer as three point masses: first six modes
@@ -45,7 +45,10 @@ def mat_card(name, key):
 
 
 # ------------------------------------------------------------------------------------------------ meshing
-def mesh(step: Path, size: float, tag: str, extra_geo: str = "") -> Path:
+def mesh(step: Path, size: float, tag: str, extra_geo: str = "", straight: bool = False, alg2d: int = 6) -> Path:
+    """C3D10 mesh. straight=True puts the mid-side nodes on straight edges: a curved quadratic tet on a small
+    feature of the detailed arm can fold over (non-positive Jacobian); a straight-sided one is valid whenever
+    its linear tet is, at the cost of faceting curved faces at the element size."""
     geo = WORK / f"{tag}.geo"
     inp = WORK / f"{tag}_mesh.inp"
     geo.write_text(f"""SetFactory("OpenCASCADE");
@@ -55,7 +58,8 @@ Coherence;
 Mesh.CharacteristicLengthMax = {size};
 Mesh.CharacteristicLengthMin = {size / 3};
 Mesh.ElementOrder = 2;
-Mesh.SecondOrderLinear = 0;
+Mesh.SecondOrderLinear = {1 if straight else 0};
+Mesh.Algorithm = {alg2d};
 Mesh.Optimize = 1;
 Mesh.HighOrderOptimize = 0;
 Physical Volume("SOLID") = Volume{{:}};
@@ -231,13 +235,13 @@ Save "{step}";
 
 
 def blade_model(size):
-    inp = mesh(CAD / "step" / "blade.step", size, f"blade_{size}")
+    inp = mesh(CAD / "step" / "fe" / "blade.step", size, f"blade_{size}")
     ids, xyz, el = read_inp(inp)
     write_mesh(WORK / f"blade_{size}_m.inp", ids, xyz, el)
     ztop = xyz[:, 2].max()
     zbot = xyz[:, 2].min()
-    rr = np.hypot(xyz[:, 0], xyz[:, 1])
-    fix = ids[rr <= D["wr_d"] / 2 + 1e-6]                             # clamped on the wrist hub, full thickness
+    # clamped between the wrist flange and the clamp bar (48 x 56, centred on the wrist axis), full thickness
+    fix = ids[(np.abs(xyz[:, 0]) <= 24.0 + 1e-6) & (np.abs(xyz[:, 1]) <= 28.0 + 1e-6)]
     pads = []
     dw = D["d_w"]
     for a in (180, 60, -60):
@@ -309,30 +313,57 @@ def arm_modes(size):
     L1, dw = D["L1"], D["d_w"]
     ex, ey = L1 * math.cos(t1), L1 * math.sin(t1)
     wx = D["r_st"] - dw
+    # The links meet only through their bearings (ISO 15 61806 at the elbow, 61804 at the wrist), which are not in
+    # the FE STEP files; each bearing is meshed as a solid ring d..D x B so the joints are rigid, with an effective
+    # density that gives the CAD bearing mass (the mass then leaves the lumped joint masses below).
+    MP = json.loads((CAD / "mass_properties.json").read_text())
+    cm = {c["id"]: c["mass_kg"] for g in ("upper_arm", "forearm") for c in MP[g]["components"]}
+    ua_z0, ua_t, ua_h = D["ua_z0"], D["ua_t"], D["ua_h"]
+    fz0 = D["fa_z0"]
+    BR = {"61806": (30.0, 42.0, 7.0), "61804": (20.0, 32.0, 7.0)}      # ISO 15 d, D, B (cad/geometry.py BRG)
+    rings = [("brg_B2a", "61806", ex, ey, ua_z0 + ua_t), ("brg_B2b", "61806", ex, ey, ua_z0 + ua_h - 3.0 - 5.0),
+             ("brg_B3a", "61804", wx, 0.0, fz0 + 1.0), ("brg_B3b", "61804", wx, 0.0, fz0 + D["fa_h"] - 7.0)]
+    rings_geo, ring_vols = "", ""
+    for k, (_, code, x, y, zb) in enumerate(rings):
+        d_, D_, B_ = BR[code]
+        a, b, c = 20 + 3 * k, 21 + 3 * k, 22 + 3 * k
+        rings_geo += (f"Cylinder({a}) = {{{x}, {y}, {zb}, 0, 0, {B_}, {D_ / 2}}};\n"
+                      f"Cylinder({b}) = {{{x}, {y}, {zb}, 0, 0, {B_}, {d_ / 2}}};\n"
+                      f"BooleanDifference({c}) = {{ Volume{{{a}}}; Delete; }}{{ Volume{{{b}}}; Delete; }};\n")
+        ring_vols += f"Volume{{{c}}}; "
     geo = f"""
 Rotate {{{{0,0,1}}, {{0,0,0}}, {t1}}} {{ Volume{{1}}; }}
 Rotate {{{{0,0,1}}, {{0,0,0}}, {t1 + t2}}} {{ Volume{{2}}; }}
 Translate {{{ex}, {ey}, 0}} {{ Volume{{2}}; }}
 Translate {{{wx}, 0, 0}} {{ Volume{{3}}; Volume{{4}}; }}
-BooleanUnion{{ Volume{{1}}; Delete; }}{{ Volume{{2}}; Volume{{3}}; Volume{{4}}; Delete; }}
+{rings_geo}
+BooleanUnion{{ Volume{{1}}; Delete; }}{{ Volume{{2}}; Volume{{3}}; Volume{{4}}; {ring_vols} Delete; }}
 """
     step = WORK / "arm_parts.step"
     # one STEP with the four solids in their local frames, in a known order
     parts = ["upper_arm", "forearm", "wrist", "blade"]
-    merge = "\n".join(f'Merge "{CAD / "step" / (p + ".step")}";' for p in parts)
+    merge = "\n".join(f'Merge "{CAD / "step" / "fe" / (p + ".step")}";' for p in parts)
     (WORK / "arm_merge.geo").write_text(f'SetFactory("OpenCASCADE");\n{merge}\nSave "{step}";\n')
     subprocess.run([GMSH, str(WORK / "arm_merge.geo"), "-0", "-o", str(step), "-v", "1"], check=True, capture_output=True)
-    inp = mesh(step, size, f"arm_{size}", extra_geo=geo)
+    inp = mesh(step, size, f"arm_{size}", extra_geo=geo, straight=True, alg2d=5)   # Delaunay 2D: frontal fails on a seat face
     ids, xyz, el = read_inp(inp)
     write_mesh(WORK / f"arm_{size}_m.inp", ids, xyz, el)
     rr = np.hypot(xyz[:, 0], xyz[:, 1])
     zmin = D["ua_z0"]
-    fix = ids[(rr <= D["ua_w"] / 2) & (xyz[:, 2] <= zmin + 1e-3)]          # shoulder flange on the hub
+    fix = ids[(rr <= 40.0) & (xyz[:, 2] <= zmin + 1e-3)]                  # bolted to the theta-1 shaft flange (80)
     # materials: blade elements (z above the forearm + wrist) alumina, the rest aluminium
     zbl = D["z_tp"] - D["pad_h"] - D["bl_t"] - 1e-3
     cz = np.array([np.mean(xyz[np.searchsorted(ids, e[:4]), 2]) for e in el])
-    bl = [k + 1 for k in range(len(el)) if cz[k] > zbl]
-    al = [k + 1 for k in range(len(el)) if cz[k] <= zbl]
+    cx_ = np.array([np.mean(xyz[np.searchsorted(ids, e[:4]), 0]) for e in el])
+    cy_ = np.array([np.mean(xyz[np.searchsorted(ids, e[:4]), 1]) for e in el])
+    ring_of = np.full(len(el), -1)
+    for j, (_, code, x, y, zb) in enumerate(rings):
+        d_, D_, B_ = BR[code]
+        r_ = np.hypot(cx_ - x, cy_ - y)
+        ring_of[(r_ >= d_ / 2 - 1e-6) & (r_ <= D_ / 2 + 1e-6) & (cz >= zb - 1e-6) & (cz <= zb + B_ + 1e-6)] = j
+    bl = [k + 1 for k in range(len(el)) if cz[k] > zbl and ring_of[k] < 0]
+    al = [k + 1 for k in range(len(el)) if cz[k] <= zbl and ring_of[k] < 0]
+    brg = {code: [k + 1 for k in range(len(el)) if ring_of[k] >= 0 and rings[ring_of[k]][1] == code] for code in BR}
     def elset(name, lst):
         s = f"*ELSET, ELSET={name}\n"
         for k in range(0, len(lst), 12):
@@ -341,12 +372,29 @@ BooleanUnion{{ Volume{{1}}; Delete; }}{{ Volume{{2}}; Volume{{3}}; Volume{{4}}; 
     txt = f"*INCLUDE, INPUT=arm_{size}_m.inp\n" + nset("FIX", fix) + elset("EBL", bl) + elset("EAL", al)
     txt += mat_card("AL2O3", "Alumina-99.5") + mat_card("AL6061", "Al6061-T6")
     txt += "*SOLID SECTION, ELSET=EBL, MATERIAL=AL2O3\n*SOLID SECTION, ELSET=EAL, MATERIAL=AL6061\n"
+    st = MAT["Steel-52100"]
+    rho_eff = {}
+    for code, (d_, D_, B_) in BR.items():
+        vol = math.pi / 4 * (D_ ** 2 - d_ ** 2) * B_                                  # mm^3
+        m_ = cm[[r[0] for r in rings if r[1] == code][0]]                             # kg, CAD bearing
+        rho_eff[code] = m_ / (vol * 1e-9)
+        txt += elset(f"E{code}", brg[code])
+        txt += f"*MATERIAL, NAME=B{code}\n*ELASTIC\n{st['E'] / 1e6:.6g}, {st['nu']}\n*DENSITY\n{rho_eff[code] * 1e-12:.6g}\n"
+        txt += f"*SOLID SECTION, ELSET=E{code}, MATERIAL=B{code}\n"
     # wafer: three point masses at the pad positions (nearest top-surface nodes of the blade)
     k = len(el) + 1
     for j, a in enumerate((180, 60, -60)):
         cx, cy = D["r_st"] + D["r_pad"] * math.cos(math.radians(a)), D["r_pad"] * math.sin(math.radians(a))
         n = ids[np.argmin(np.hypot(xyz[:, 0] - cx, xyz[:, 1] - cy) + 5 * np.abs(xyz[:, 2] - xyz[:, 2].max()))]
         txt += f"*ELEMENT, TYPE=MASS, ELSET=WM{j}\n{k}, {n}\n*MASS, ELSET=WM{j}\n{M_WAFER / 3:.8g}\n"
+        k += 1
+    # parts that are not meshed (bearings, pulleys, bands, post, screws, clamp): lumped at the elbow and the wrist
+    lump = {"elbow": MP["upper_arm"]["mass_kg"] - MP["upper_arm"]["fe_solid_mass_kg"] - cm["brg_B2a"] - cm["brg_B2b"],
+            "wrist": (MP["forearm"]["mass_kg"] - MP["forearm"]["fe_solid_mass_kg"] - cm["brg_B3a"] - cm["brg_B3b"])
+                     + (MP["wrist"]["mass_kg"] - MP["wrist"]["fe_solid_mass_kg"])}
+    for j, (key, (px, py)) in enumerate((("elbow", (ex, ey)), ("wrist", (wx, 0.0)))):
+        n = ids[np.argmin(np.hypot(xyz[:, 0] - px, xyz[:, 1] - py) + 0.01 * np.abs(xyz[:, 2] - 85.0))]
+        txt += f"*ELEMENT, TYPE=MASS, ELSET=LM{j}\n{k}, {n}\n*MASS, ELSET=LM{j}\n{lump[key] * 1e-3:.8g}\n"
         k += 1
     txt += "*BOUNDARY\nFIX, 1, 3\n*STEP\n*FREQUENCY\n6\n*NODE FILE\nU\n*END STEP\n"
     t = run_ccx(f"arm_modes_{size}", txt)
@@ -360,7 +408,9 @@ BooleanUnion{{ Volume{{1}}; Delete; }}{{ Volume{{2}}; Volume{{3}}; Volume{{4}}; 
         a = np.array([U[n][:3] for n in U])
         shapes.append(["x (radial, in-plane)", "y (tangential, in-plane)", "z (vertical)"][int(np.argmax(np.sum(a * a, axis=0)))])
     return {"size_mm": size, "nodes": len(ids), "elements": len(el), "freq_hz": f, "dominant_direction": shapes, "solve_s": round(t, 1),
-            "pose": "full extension, wafer centre at r_st", "joints": "rigid (bearings, belts and drive compliance not modelled)"}, (ids, xyz, el, st)
+            "pose": "full extension, wafer centre at r_st", "mesh": "C3D10, straight-sided (mid-side nodes on chords)", "joints": "rigid: bearings meshed as solid steel rings (61806 at the elbow, 61804 at the wrist); bearing, belt and drive compliance not modelled",
+            "bearing_rings": {code: {"elements": len(brg[code]), "rho_eff_kg_m3": round(rho_eff[code], 1)} for code in BR},
+            "lumped_kg": {k_: round(v_, 4) for k_, v_ in lump.items()}}, (ids, xyz, el, st)
 
 
 def main():

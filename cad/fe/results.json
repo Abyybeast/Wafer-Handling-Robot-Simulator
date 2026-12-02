@@ -23,7 +23,7 @@
     "tip_err_pct": -0.8231608868362383,
     "f1_hz": 98.86024,
     "f1_err_pct": 0.5293455850190254,
-    "solve_s": 4.4
+    "solve_s": 4.0
    },
    {
     "size_mm": 1.6,
@@ -32,95 +32,95 @@
     "tip_err_pct": -0.8084646124589034,
     "f1_hz": 98.85054,
     "f1_err_pct": 0.5194818151943226,
-    "solve_s": 10.5
+    "solve_s": 10.4
    }
   ]
  },
  "blade_static": [
   {
    "size_mm": 4.0,
-   "nodes": 35817,
-   "elements": 17444,
-   "solve_s": 9.7,
+   "nodes": 72412,
+   "elements": 36200,
+   "solve_s": 18.0,
    "LC1 gravity": {
-    "tip_sag_mm": 0.158563,
-    "max_principal_MPa": 6.460723131765785,
-    "max_von_mises_MPa": 6.576148423109596,
-    "max_disp_mm": 0.15856721215376685
+    "tip_sag_mm": 0.16963,
+    "max_principal_MPa": 8.771784387624614,
+    "max_von_mises_MPa": 7.4697392829115525,
+    "max_disp_mm": 0.16963105716900673
    },
    "LC2 gravity + radial a": {
-    "tip_sag_mm": 0.158352,
-    "max_principal_MPa": 6.4489780580600975,
-    "max_von_mises_MPa": 6.57337335360152,
-    "max_disp_mm": 0.15835622411343364
+    "tip_sag_mm": 0.169407,
+    "max_principal_MPa": 8.760419543624169,
+    "max_von_mises_MPa": 7.459078438594878,
+    "max_disp_mm": 0.16940806286443666
    },
    "LC3 gravity + Z a": {
-    "tip_sag_mm": 0.166647,
-    "max_principal_MPa": 6.790106987801574,
-    "max_von_mises_MPa": 6.91142122912794,
-    "max_disp_mm": 0.16665142692340243
+    "tip_sag_mm": 0.178278,
+    "max_principal_MPa": 9.218990882486558,
+    "max_von_mises_MPa": 7.850561973075304,
+    "max_disp_mm": 0.17827911107061492
    }
   },
   {
    "size_mm": 2.5,
-   "nodes": 89678,
-   "elements": 44781,
-   "solve_s": 29.2,
+   "nodes": 142834,
+   "elements": 71767,
+   "solve_s": 57.6,
    "LC1 gravity": {
-    "tip_sag_mm": 0.158633,
-    "max_principal_MPa": 7.86371788466691,
-    "max_von_mises_MPa": 7.68428142239703,
-    "max_disp_mm": 0.1586372067807326
+    "tip_sag_mm": 0.169896,
+    "max_principal_MPa": 8.600567972881631,
+    "max_von_mises_MPa": 7.266210054377935,
+    "max_disp_mm": 0.16990023674780147
    },
    "LC2 gravity + radial a": {
-    "tip_sag_mm": 0.158422,
-    "max_principal_MPa": 7.849936975822427,
-    "max_von_mises_MPa": 7.67084755453142,
-    "max_disp_mm": 0.1584262188432919
+    "tip_sag_mm": 0.169672,
+    "max_principal_MPa": 8.588313799013395,
+    "max_von_mises_MPa": 7.267805550399584,
+    "max_disp_mm": 0.1696762432554446
    },
    "LC3 gravity + Z a": {
-    "tip_sag_mm": 0.166721,
-    "max_principal_MPa": 8.264631019112969,
-    "max_von_mises_MPa": 8.076047058435627,
-    "max_disp_mm": 0.16672542129120474
+    "tip_sag_mm": 0.178558,
+    "max_principal_MPa": 9.039050460766838,
+    "max_von_mises_MPa": 7.636655104787828,
+    "max_disp_mm": 0.17856245271405963
    }
   },
   {
    "size_mm": 1.8,
-   "nodes": 166470,
-   "elements": 83031,
-   "solve_s": 69.6,
+   "nodes": 231666,
+   "elements": 116428,
+   "solve_s": 113.2,
    "LC1 gravity": {
-    "tip_sag_mm": 0.1589,
-    "max_principal_MPa": 8.39123639191229,
-    "max_von_mises_MPa": 8.813087817595934,
-    "max_disp_mm": 0.15890128730576233
+    "tip_sag_mm": 0.170142,
+    "max_principal_MPa": 9.653162338013699,
+    "max_von_mises_MPa": 8.127613545617741,
+    "max_disp_mm": 0.17014204739101305
    },
    "LC2 gravity + radial a": {
-    "tip_sag_mm": 0.158689,
-    "max_principal_MPa": 8.377510381517324,
-    "max_von_mises_MPa": 8.809010507535303,
-    "max_disp_mm": 0.15869027305435426
+    "tip_sag_mm": 0.169918,
+    "max_principal_MPa": 9.639756254146196,
+    "max_von_mises_MPa": 8.115505944700491,
+    "max_disp_mm": 0.16991804573348002
    },
    "LC3 gravity + Z a": {
-    "tip_sag_mm": 0.167001,
-    "max_principal_MPa": 8.819053918431745,
-    "max_von_mises_MPa": 9.262404655264888,
-    "max_disp_mm": 0.16700235293875895
+    "tip_sag_mm": 0.178816,
+    "max_principal_MPa": 10.14530082722959,
+    "max_von_mises_MPa": 8.541975743636538,
+    "max_disp_mm": 0.17881604980770208
    }
   }
  ],
  "blade_modes": [
   {
    "size_mm": 4.0,
-   "nodes": 35817,
+   "nodes": 72412,
    "freq_hz": [
-    46.17177,
-    46.28616,
-    264.576,
-    265.1032,
-    506.4608,
-    507.93
+    45.50009,
+    45.95978,
+    260.4828,
+    267.7946,
+    477.2731,
+    503.4477
    ],
    "dominant_direction": [
     "z (vertical)",
@@ -130,18 +130,18 @@
     "z (vertical)",
     "z (vertical)"
    ],
-   "solve_s": 10.3
+   "solve_s": 14.9
   },
   {
    "size_mm": 2.5,
-   "nodes": 89678,
+   "nodes": 142834,
    "freq_hz": [
-    46.51697,
-    46.65737,
-    264.9338,
-    266.4678,
-    508.4714,
-    510.4802
+    45.44525,
+    45.99986,
+    259.9012,
+    267.3384,
+    478.3341,
+    503.8372
    ],
    "dominant_direction": [
     "z (vertical)",
@@ -151,21 +151,21 @@
     "z (vertical)",
     "z (vertical)"
    ],
-   "solve_s": 22.6
+   "solve_s": 45.0
   }
  ],
  "arm_modes": [
   {
    "size_mm": 8.0,
-   "nodes": 44235,
-   "elements": 22085,
+   "nodes": 82929,
+   "elements": 42344,
    "freq_hz": [
-    35.78469,
-    45.26598,
-    78.3282,
-    120.3453,
-    195.167,
-    250.2256
+    25.14979,
+    42.7298,
+    58.84752,
+    80.18612,
+    140.3693,
+    183.5775
    ],
    "dominant_direction": [
     "z (vertical)",
@@ -175,21 +175,36 @@
     "z (vertical)",
     "z (vertical)"
    ],
-   "solve_s": 32.2,
+   "solve_s": 23.0,
    "pose": "full extension, wafer centre at r_st",
-   "joints": "rigid (bearings, belts and drive compliance not modelled)"
+   "mesh": "C3D10, straight-sided (mid-side nodes on chords)",
+   "joints": "rigid: bearings meshed as solid steel rings (61806 at the elbow, 61804 at the wrist); bearing, belt and drive compliance not modelled",
+   "bearing_rings": {
+    "61806": {
+     "elements": 268,
+     "rho_eff_kg_m3": 7028.9
+    },
+    "61804": {
+     "elements": 192,
+     "rho_eff_kg_m3": 7029.1
+    }
+   },
+   "lumped_kg": {
+    "elbow": 0.2588,
+    "wrist": 0.1009
+   }
   },
   {
    "size_mm": 6.0,
-   "nodes": 75011,
-   "elements": 37582,
+   "nodes": 126255,
+   "elements": 64757,
    "freq_hz": [
-    35.64211,
-    45.00562,
-    78.09064,
-    120.293,
-    194.1975,
-    249.0971
+    25.00188,
+    42.59853,
+    58.60529,
+    80.13579,
+    140.7454,
+    183.5211
    ],
    "dominant_direction": [
     "z (vertical)",
@@ -199,12 +214,27 @@
     "z (vertical)",
     "z (vertical)"
    ],
-   "solve_s": 27.1,
+   "solve_s": 37.4,
    "pose": "full extension, wafer centre at r_st",
-   "joints": "rigid (bearings, belts and drive compliance not modelled)"
+   "mesh": "C3D10, straight-sided (mid-side nodes on chords)",
+   "joints": "rigid: bearings meshed as solid steel rings (61806 at the elbow, 61804 at the wrist); bearing, belt and drive compliance not modelled",
+   "bearing_rings": {
+    "61806": {
+     "elements": 377,
+     "rho_eff_kg_m3": 7028.9
+    },
+    "61804": {
+     "elements": 252,
+     "rho_eff_kg_m3": 7029.1
+    }
+   },
+   "lumped_kg": {
+    "elbow": 0.2588,
+    "wrist": 0.1009
+   }
   }
  ],
- "elapsed_s": 260.5,
+ "elapsed_s": 392.8,
  "loads": {
   "wafer_mass_kg": 0.12756,
   "a_radial_m_s2": 2.44,

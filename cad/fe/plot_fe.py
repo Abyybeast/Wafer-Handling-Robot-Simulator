@@ -67,7 +67,9 @@ pc = PolyCollection(P[order][:, :, [0, 2]], array=valm[fm[order]].mean(axis=1), 
 a.add_collection(pc); a.autoscale()
 a.set_xlabel("x from the wrist axis (mm)"); a.set_ylabel("z (mm); largest deflection drawn as %g mm" % dm["deform_scale"])
 bm = R["blade_modes"][-1]["freq_hz"]
-a.set_title(f"Mode 1 with the wafer as three point masses: {bm[0]:.1f} Hz\nmodes 2-4: {bm[1]:.1f}, {bm[2]:.0f}, {bm[3]:.0f} Hz (all vertical)")
+bd = R["blade_modes"][-1].get("dominant_direction", [])
+allz = len(bd) >= 4 and all(d.startswith("z") for d in bd[:4])
+a.set_title(f"Mode 1 with the wafer as three point masses: {bm[0]:.1f} Hz\nmodes 2-4: {bm[1]:.1f}, {bm[2]:.0f}, {bm[3]:.0f} Hz" + (" (all vertical)" if allz else ""))
 cb = plt.colorbar(pc, ax=a, fraction=0.035, pad=0.02); cb.set_label("normalised")
 fig.tight_layout()
 fig.savefig(ROOT / "report" / "figures" / "fig11_fe_blade.png")
@@ -87,7 +89,7 @@ ax.set_xlim(mn[0], mx[0]); ax.set_ylim(mn[1], mx[1]); ax.set_zlim(mn[2] - 100, m
 ax.set_box_aspect((mx[0] - mn[0], mx[1] - mn[1], (mx[2] - mn[2]) + 200))
 ax.view_init(25, -60); ax.set_proj_type("ortho")
 am = R["arm_modes"][-1]
-ax.set_title(f"Arm at full extension, mode 1: {am['freq_hz'][0]:.1f} Hz\n(joints rigid; largest deflection drawn as {d['deform_scale']:g} mm)")
+ax.set_title(f"Arm at full extension, mode 1: {am['freq_hz'][0]:.1f} Hz\n(bearings as rigid rings; peak drawn as {d['deform_scale']:g} mm)")
 ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
 b = fig.add_subplot(1, 2, 2)
 fr = am["freq_hz"]; dirs = am["dominant_direction"]

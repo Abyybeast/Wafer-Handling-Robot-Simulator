@@ -39,11 +39,14 @@ def test_fk_ik_roundtrip(P, r, phi):
     assert math.hypot(x - r * math.cos(phi), y - r * math.sin(phi)) < 1e-12
 
 
-def test_elbow_stays_off_the_singularities(P):
-    """The CAD sizing keeps the elbow angle between 40 and 172 deg over the whole stroke."""
+def test_elbow_stays_off_the_stretched_singularity(P):
+    """Over the whole stroke the elbow stays at least 60 deg from the stretched singularity, and the radial gain of
+    the arm dr_w/dtheta2 = L sin(theta2 / 2) stays above 0.5 L (retracted, the arm folds to 178 deg, where the gain
+    is close to L: the folded pose is well conditioned for radial motion)."""
     for r in np.linspace(P["r_ret"], P["r_st"], 50):
         _, t2 = kin.ik_wafer(r, 0.0, P["L1"], P["L2"], P["d_w"])
-        assert 40 < abs(math.degrees(t2)) < 172
+        assert abs(math.degrees(t2)) > 60
+        assert math.sin(abs(t2) / 2) > 0.5
 
 
 def test_ik_outside_workspace(P):

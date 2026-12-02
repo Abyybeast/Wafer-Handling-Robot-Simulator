@@ -1,0 +1,167 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "L1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      69.75,
+      184.75,
+      90.25,
+      205.25
+     ],
+     "radius_min": 9.99,
+     "radius_max": 10.01
+    },
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      363.75,
+      178.75,
+      396.25,
+      211.25
+     ],
+     "radius_min": 15.99,
+     "radius_max": 16.01
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "L2 = 300 (joint axis to joint axis)"
+   },
+   "target": {
+    "nominal": 300.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "L2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      94.95,
+      346.45,
+      367.05,
+      346.55
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      235.45,
+      363.45,
+      380.34000000000003,
+      363.55
+     ]
+    }
+   ],
+   "provenance": "derived",
+   "source": {
+    "document": "cad/design.py",
+    "label": "fa_h - cover 3 = 17 (tray height, section A-A)"
+   },
+   "target": {
+    "nominal": 17.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "L3",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      39.9,
+      154.9,
+      417.1,
+      235.1
+     ],
+     "radius_min": 1.64,
+     "radius_max": 1.66
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "5 cover screw holes M4 (drill 3.3)"
+   },
+   "target": {
+    "exact": 5
+   }
+  },
+  {
+   "id": "L4",
+   "quantity": "diameter",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      363.75,
+      178.75,
+      396.25,
+      211.25
+     ],
+     "radius_min": 15.99,
+     "radius_max": 16.01
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "61804 bearing seat D = 32 (ISO 15)"
+   },
+   "target": {
+    "nominal": 32.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "L5",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      64.95,
+      317.95,
+      65.05,
+      346.55
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      94.95,
+      317.95,
+      95.05,
+      346.55
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "spigot 30 = 61806 bore (ISO 15)"
+   },
+   "target": {
+    "nominal": 30.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

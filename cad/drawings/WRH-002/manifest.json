@@ -5,31 +5,31 @@
     "counts": {
       "ambiguous": 0,
       "fail": 0,
-      "pass": 8,
-      "required": 8,
+      "pass": 9,
+      "required": 9,
       "unknown": 0,
       "unsupported": 0
     },
     "coverage": {
-      "measured": 8,
+      "measured": 9,
       "ratio": 1.0,
-      "required": 8
+      "required": 9
     },
     "markdown": {
       "filename": "acceptance.md",
       "format": "md",
-      "sha256": "45fbb91675f1305dde6e56676968bfb82777a6e531598ef084b836e65e9e3009",
-      "size_bytes": 1378,
+      "sha256": "03847f385e8e5929947c37d23bc571befcce8db30b58e2c992b5012e50ab7c0c",
+      "size_bytes": 1639,
       "status": "created"
     },
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "9aae22b6653d767233675acb7d364a16340f52a3786641a3ccafa43e3154c0bc",
-      "size_bytes": 19415,
+      "sha256": "30744bc1449d1a72ccf2276f9f74373d642e27ed2affb4f2e66406ffffb222fe",
+      "size_bytes": 21113,
       "status": "created"
     },
-    "requirements_digest": "sha256:37229be78b9e2246db000b5f78a85ffcd6af209af3665da5024e3a9ef26216c0",
+    "requirements_digest": "sha256:068a0055915d467e463c27a05faa11fb2d40a8f411d4f14dd7e84289e6e6cc47",
     "stale": false,
     "stale_reason": null,
     "status": "pass"
@@ -38,27 +38,29 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "db831f7f962842006c9ca668cb49e39834714bd72a15ce2e95d1fa4b364be21f",
-      "size_bytes": 62698,
+      "sha256": "8506cb9316a051a17c40179b654786e44c8240d5104195b8407ba94fe849dd29",
+      "size_bytes": 107621,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "f0985b5aa16aae96adde5946fb649170049895d217f81d37467e65e18d2c99eb",
-      "size_bytes": 175882,
+      "sha256": "7d1907e3a53e8f6d6b01cff67023262f3fac4bce9d2febf9300ed9da1702b7b4",
+      "size_bytes": 333972,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "89eb04f092dfa6a3e4fbd8fdb59606665cf839342bed2646b0b3f6e8a5e172af",
-      "size_bytes": 39947,
+      "sha256": "efb4d84724fe161b0b9b219b0d103e554c9eb83a57353768a8f51aef6e0e54e0",
+      "size_bytes": 69127,
       "status": "created"
     }
   ],
   "backend": "ezdxf",
-  "blocking": [],
+  "blocking": [
+    "score: 65.0 < min_score 90.0"
+  ],
   "build": {
     "git_sha": null,
     "version": "1.8.0"
@@ -293,27 +295,160 @@
       }
     }
   },
-  "critique": [],
+  "critique": [
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": 0.0,
+        "displayed_text": "R130",
+        "displayed_value": 130.0,
+        "geometric_value": null,
+        "handle": "129",
+        "layer": "DIM",
+        "measurement": 130.0,
+        "reason": "2 coincident circles under the dimension",
+        "repairable": false,
+        "space": "Model",
+        "status": "ambiguous"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "129"
+      ],
+      "message": "Dimension 129 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": 0.0,
+        "displayed_text": "120°",
+        "displayed_value": 120.0,
+        "geometric_value": null,
+        "handle": "134",
+        "layer": "DIM",
+        "measurement": 120.0,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "134"
+      ],
+      "message": "Dimension 134 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.2,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø8 H8",
+        "displayed_value": 8.0,
+        "geometric_value": 40.0,
+        "handle": "184",
+        "layer": "DIM",
+        "measurement": 40.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "184"
+      ],
+      "message": "Dimension 184 (Model): DIMLFAC 0.2 makes it show 'Ø8 H8' over 40 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.2,
+        "display_rounding": 0.0,
+        "displayed_text": "0.5",
+        "displayed_value": 0.5,
+        "geometric_value": 2.5,
+        "handle": "193",
+        "layer": "DIM",
+        "measurement": 2.5,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "193"
+      ],
+      "message": "Dimension 193 (Model): DIMLFAC 0.2 makes it show '0.5' over 2.5 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.2,
+        "display_rounding": 0.0,
+        "displayed_text": "(2.5)",
+        "displayed_value": 2.5,
+        "geometric_value": 12.5,
+        "handle": "1A4",
+        "layer": "DIM",
+        "measurement": 12.5,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1A4"
+      ],
+      "message": "Dimension 1A4 (Model): DIMLFAC 0.2 makes it show '(2.5)' over 12.5 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 0.2,
+        "display_rounding": 0.0,
+        "displayed_text": "(31)",
+        "displayed_value": 31.0,
+        "geometric_value": null,
+        "handle": "1BD",
+        "layer": "DIM",
+        "measurement": 155.0,
+        "reason": "a measured point lies on no feature",
+        "repairable": false,
+        "space": "Model",
+        "status": "unknown"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1BD"
+      ],
+      "message": "Dimension 1BD (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "severity": "info"
+    }
+  ],
   "critique_summary": {
     "error": 0,
-    "info": 0,
-    "warning": 0
+    "info": 3,
+    "warning": 3
   },
   "document": {
     "backend": "ezdxf",
-    "document_id": "6df2cb985c69414d858e23ac73717fae",
-    "name": "WRH-002_base.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-002_base.dxf",
-    "revision": 69
+    "document_id": "bfce7f6109fc49b9bdfd3fcc41172ea2",
+    "name": "WRH-002_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-002_final.dxf",
+    "revision": 6
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-02T15:04:56.053026+00:00",
+  "generated_at": "2026-12-02T17:40:23.638591+00:00",
   "git_sha": null,
-  "min_score": 95.0,
+  "min_score": 90.0,
   "parity": {
     "blocks": {
       "added": [],
@@ -324,31 +459,29 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "A2": 39,
-        "Model": 69
+        "Model": 369
       },
       "source": {
-        "A2": 39,
-        "Model": 69
+        "Model": 369
       }
     },
     "differences": [],
     "handles_stable": true,
-    "move_tol": 11.572125993092195,
+    "move_tol": 14.04992526670516,
     "ok": true,
     "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 108,
-      "old_entities": 108,
+      "new_entities": 369,
+      "old_entities": 369,
       "removed": 0,
-      "unchanged": 108
+      "unchanged": 369
     },
     "tolerance": 1e-06
   },
   "qa_coverage": {
-    "complete": false,
+    "complete": true,
     "domain_absent": [
       "arch_opening_clash",
       "arch_room_unlabelled",
@@ -372,69 +505,77 @@
       "topo_interior_crossing",
       "topo_near_miss"
     ],
-    "not_checked": [
-      {
-        "focus": "iso128",
-        "lane": "dimension_legibility",
-        "layout": "A2",
-        "reason": "viewport_scale_deferred"
-      }
-    ],
+    "not_checked": [],
     "reason": null,
-    "records": 108,
+    "records": 369,
     "spaces": [
       "Model",
-      "Layout1",
-      "A2"
+      "Layout1"
     ]
   },
-  "report_hash": "9aae22b6653d767233675acb7d364a16340f52a3786641a3ccafa43e3154c0bc",
+  "report_hash": "30744bc1449d1a72ccf2276f9f74373d642e27ed2affb4f2e66406ffffb222fe",
   "requested_formats": [
     "dxf",
     "pdf",
     "png"
   ],
-  "requirements_hash": "sha256:37229be78b9e2246db000b5f78a85ffcd6af209af3665da5024e3a9ef26216c0",
+  "requirements_hash": "sha256:068a0055915d467e463c27a05faa11fb2d40a8f411d4f14dd7e84289e6e6cc47",
   "schema_version": "1.1",
   "score": {
     "errors": 0,
-    "grade": "A",
-    "info": 0,
+    "grade": "D",
+    "info": 3,
     "invalidity_ratio": 0.0,
-    "score": 100.0,
-    "warnings": 0
+    "score": 65.0,
+    "warnings": 4
   },
   "source_document": {
-    "name": "WRH-002_base.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-002_base.dxf",
-    "saved": false
+    "name": "WRH-002_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-002_final.dxf",
+    "saved": true
   },
   "spec_hash": null,
-  "status": "success",
+  "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 55.15,
-    "export_dxf_ms": 16.45,
-    "export_pdf_ms": 415.56,
-    "export_png_ms": 341.31,
-    "source_ms": 58.59,
-    "total_ms": 1413.82,
-    "validation_ms": 500.12
+    "acceptance_ms": 157.95,
+    "export_dxf_ms": 43.84,
+    "export_pdf_ms": 1134.85,
+    "export_png_ms": 933.54,
+    "source_ms": 117.42,
+    "total_ms": 3337.61,
+    "validation_ms": 907.46
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "f8d60cbba4084885fa642747aa7cc65e4effc40b9de9a258a2121692ad260a1a",
-    "size_bytes": 1389,
+    "sha256": "21faa2b098990df28b81cf5023ea2ace28508b7c57749a74304f3ae42e772712",
+    "size_bytes": 5523,
     "status": "created"
   },
   "validator": {
-    "findings": [],
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 16,
+          "sample_handles": [
+            "99",
+            "147",
+            "14B",
+            "14F",
+            "153"
+          ]
+        },
+        "message": "13 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
     "ok": true,
     "summary": {
       "error": 0,
       "info": 0,
-      "warning": 0
+      "warning": 1
     }
   },
   "version": "1.8.0"

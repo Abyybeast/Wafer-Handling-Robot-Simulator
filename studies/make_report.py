@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from wafer_sim import params  # noqa: E402
+from wafer_sim import kinematics as kin  # noqa: E402
 
 R = json.loads((ROOT / "report" / "results.json").read_text())
 T = params.table()
@@ -56,12 +57,18 @@ FE = R.get("fe", {})
 CK = R.get("cad_checks", {})
 TQ = R.get("torques", {"rows": []})
 DR = []
-for sid in ("WRH-001", "WRH-002", "WRH-003"):
+for sid in ("WRH-001", "WRH-002", "WRH-003", "WRH-004", "WRH-005"):
     acc = ROOT / "cad" / "drawings" / sid / "acceptance.json"
     man = ROOT / "cad" / "drawings" / sid / "manifest.json"
     if acc.exists() and man.exists():
         a_ = json.loads(acc.read_text()); m_ = json.loads(man.read_text())
-        DR.append((sid, a_["counts"]["pass"], a_["counts"]["required"], m_["score"]["score"]))
+        DR.append((sid, a_["counts"]["pass"], a_["counts"]["required"], m_["score"]["score"], m_["score"].get("errors", 0)))
+CKF = {}
+_ck = ROOT / "cad" / "checks.json"
+if _ck.exists():
+    CKF = json.loads(_ck.read_text())
+LLc = (CK.get("slit_and_pin_clearance") or {}).get("LL-A", {})
+AM = (FE.get("arm_modes") or [{"freq_hz": [0.0], "dominant_direction": ["in-plane"]}])[-1]
 
 rows = []
 for r in T["params"]:
@@ -113,6 +120,7 @@ $d_w={f(P['d_w'] * 1000, 0)}$\,mm behind the wafer centre, so the links reach $r
 \begin{{equation}}
 x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2),\qquad y = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2).
 \end{{equation}}
+Retracted, the elbow folds to {f(math.degrees(abs(kin.ik_wafer(P['r_ret'], 0.0, P['L1'], P['L2'], P['d_w'])[1])), 1)}\,deg, so the wrist manipulability $L_1L_2|\sin\theta_2|$ is small there (Fig.~1); the robot only rotates and extends radially at that pose, and the radial rate $\partial r/\partial\theta_2=-L\sin(\theta_2/2)$ stays at or above {f(math.floor(100 * math.sin(abs(kin.ik_wafer(P['r_st'], 0.0, P['L1'], P['L2'], P['d_w'])[1]) / 2)) / 100, 2)}\,$L$ over the whole stroke, the stretched end keeping {f(math.degrees(abs(kin.ik_wafer(P['r_st'], 0.0, P['L1'], P['L2'], P['d_w'])[1])), 1)}\,deg from $\theta_2=0$.
 Five stations sit at $r_{{st}}={f(P['r_st'] * 1000, 0)}$\,mm (cf.\ Rorze RR493L180, 635\,mm transfer distance \cite{{R4}}); the robot rotates at
 $r_{{ret}}={f(P['r_ret'] * 1000, 0)}$\,mm. With {int(P['enc_bits'])}-bit joint encoders the worst position error from
 quantisation is {f(max(R['kinematics']['station_error_mm'].values()), 4)}\,mm at every station, 3\,\% of the 0.1\,mm budget
@@ -223,25 +231,33 @@ $(r_{{sens}}-r_{{st}})\,\delta\varphi$ into a placement error of the opposite si
 \end{{figure}}
 
 \section{{CAD model, structure and drawings}}
-The cell and robot are a parametric FreeCAD 1.0 model built from a design table in which every dimension has a
-source (SEMI M1 wafer, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot pitch, CoorsTek AD-995 alumina,
-Al 6061-T6). Two findings changed the simulator: a real wrist sits behind the wafer, so with $d_w=150$\,mm the links
-were re-sized to $L_1=L_2=300$\,mm (elbow angle {f((CK.get('l_derivation') or dict()).get('theta2_folded_deg', 170.4), 1)}\,deg folded,
-{f((CK.get('l_derivation') or dict()).get('theta2_stretched_deg', 55.9), 1)}\,deg stretched, away from both singularities); and
-boolean interference over {CK.get('poses_checked', 212)} working poses found {CK.get('poses_with_interference', 0)} collisions,
-with {f(CK.get('rotation_clearance_to_tc_wall_mm', 30.9), 1)}\,mm to the chamber wall while rotating and 3.0\,mm between the
-forearm and the slit valve. FE with gmsh and CalculiX (C3D10), checked against Euler-Bernoulli to
+The cell and robot are a FreeCAD 1.0 model of {CK.get('parts', 221)} parts ({CK.get('robot_parts', 70)} in the robot) built from a design table in
+which every dimension has a source: SEMI M1 wafer with its notch, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot
+pitch, ISO 15 bearings 61806/61804 at the joints, ISO 4762/10642 screws, ISO-KF and ISO-K ports, CoorsTek AD-995 alumina
+and Al 6061-T6. The arm is a belt-slaved two-link arm: steel bands over pulleys 1:1 in the upper arm and 1:2 in the forearm
+keep the blade radial. Two findings changed the simulator. First, a real wrist sits behind the wafer; with the wafer centre
+150\,mm in front of it the forearm end and the wrist flange would run under the wafers below in a 10\,mm pitch cassette, so
+$d_w$ was set to {f(P['d_w'] * 1000, 0)}\,mm (forearm end {f(LLc.get('forearm_to_wafer_below_mm', 8.2), 1)}\,mm outside them) with $L_1=L_2=300$\,mm
+(elbow {f((CK.get('l_derivation') or dict()).get('theta2_folded_deg', 178.1), 1)}\,deg folded, {f((CK.get('l_derivation') or dict()).get('theta2_stretched_deg', 70.5), 1)}\,deg stretched).
+Boolean checks found no interference in the assembly ({(CKF.get('assembly_fit') or dict()).get('pairs_tested', 0)} touching pairs, thread engagement
+excluded) and none over {CK.get('poses_checked', 212)} working poses including the wafers in the cassettes and on the lift pins;
+the tightest clearances are {f(LLc.get('blade_to_wafer_below_mm', 2.7), 1)}\,mm from the blade to the wafer below and
+{f(LLc.get('carried_wafer_to_wafer_above_mm', 2.2), 1)}\,mm from the carried wafer to the wafer above in the load lock, and 3.0\,mm
+between the forearm and the slit. FE with gmsh and CalculiX (C3D10), checked against Euler-Bernoulli to
 {f(FE['verification']['meshes'][-1]['tip_err_pct'], 1)}\,\% (deflection) and {f(FE['verification']['meshes'][-1]['f1_err_pct'], 1)}\,\% (frequency):
-the alumina blade sags {f(FE['blade_static'][-1]['LC1 gravity']['tip_sag_mm'] * 1000, 0)}\,$\mu$m at the tine tips with the wafer
-(well inside the 10\,mm slot pitch), the peak stress of {f(FE['blade_static'][-1]['LC3 gravity + Z a']['max_principal_MPa'], 1)}\,MPa is 2\,\%
-of its flexural strength, and its first mode is {f(FE['blade_modes'][-1]['freq_hz'][0], 1)}\,Hz (Fig.~\ref{{fig:fe}}). The extended arm with
-rigid joints has its first vertical mode at {f(FE['arm_modes'][-1]['freq_hz'][0], 1)}\,Hz and first in-plane mode at
-{f(FE['arm_modes'][-1]['freq_hz'][3], 0)}\,Hz; used as the arm-compliance frequency in the re-simulation it leaves less than
-1\,$\mu$m of residual vibration, so the structure does not erode the slip margin (joint and belt stiffness, not in the
-CAD, will lower it on a real robot). Joint torques from the CAD inertias peak at
-{f(TQ['rows'][0]['peak'][0], 2) if TQ['rows'] else '-'} / {f(TQ['rows'][0]['peak'][1], 2) if TQ['rows'] else '-'}\,N\,m (shoulder / elbow) on the loaded extend
-and {f(TQ['rows'][1]['peak'][0], 2) if len(TQ['rows']) > 1 else '-'}\,N\,m at the shoulder on a 144\,deg rotation. Three drawings were produced
-from the model's projections with AutoCAD MCP (ISO 7200 title blocks, first-angle): {", ".join(f"{d[0]} {d[1]}/{d[2]} requirements measured on the delivered DXF, score {d[3]}" for d in DR)}.
+the alumina blade, clamped under the 48\,$\times$\,56\,mm clamp bar, sags {f(FE['blade_static'][-1]['LC1 gravity']['tip_sag_mm'] * 1000, 0)}\,$\mu$m at the
+tine tips with the wafer (well inside the slot pitch), its peak stress of {f(FE['blade_static'][-1]['LC3 gravity + Z a']['max_principal_MPa'], 1)}\,MPa
+is {f(100 * FE['blade_static'][-1]['LC3 gravity + Z a']['max_principal_MPa'] / 379, 0)}\,\% of its flexural strength, and its first mode is
+{f(FE['blade_modes'][-1]['freq_hz'][0], 1)}\,Hz (Fig.~\ref{{fig:fe}}). The extended arm, its bearings meshed as rigid steel rings and the pulleys, bands and
+screws lumped at the joints, has its first vertical mode at {f(FE['arm_modes'][-1]['freq_hz'][0], 1)}\,Hz and, second finding, its first in-plane mode at
+{f(AM['freq_hz'][next(i for i, d in enumerate(AM['dominant_direction']) if 'in-plane' in d)], 0)}\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
+from the CAD inertias peak at {f(TQ['rows'][0]['peak'][0], 2) if TQ['rows'] else '-'} / {f(TQ['rows'][0]['peak'][1], 2) if TQ['rows'] else '-'}\,N\,m (shoulder / elbow)
+on the loaded extend and {f(TQ['rows'][1]['peak'][0], 2) if len(TQ['rows']) > 1 else '-'}\,N\,m at the shoulder on a 144\,deg rotation.
+Five drawings follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title block), ISO 7573/6433
+(parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection; every requirement
+was measured on the delivered DXF: {", ".join(f"{d[0]} {d[1]}/{d[2]}" for d in DR)}, with no critique errors. The critique
+warnings that remain flag model features under 0.3\,mm on paper (steps, fillets, the 0.2\,mm bands on their pulleys) as
+possible untrimmed corners and the scaled dimensions of the enlarged details.
 
 \begin{{figure}}[t]\centering
 \includegraphics[width=\linewidth]{{figures/fig11_fe_blade.png}}

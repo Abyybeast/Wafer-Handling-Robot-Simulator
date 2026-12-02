@@ -1,0 +1,153 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "E1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "CENTER",
+     "region": [
+      208.0,
+      858.0,
+      212.0,
+      1142.0
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "CENTER",
+     "region": [
+      508.0,
+      858.0,
+      512.0,
+      1142.0
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "L1 = 300 (shoulder to elbow axis)"
+   },
+   "target": {
+    "nominal": 300.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "E2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "CENTER",
+     "region": [
+      508.0,
+      858.0,
+      512.0,
+      1142.0
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "CENTER",
+     "region": [
+      808.0,
+      858.0,
+      812.0,
+      1142.0
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "L2 = 300 (elbow to wrist axis)"
+   },
+   "target": {
+    "nominal": 300.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "E3",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "CENTER",
+     "region": [
+      808.0,
+      858.0,
+      812.0,
+      1142.0
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "CENTER",
+     "region": [
+      998.0,
+      858.0,
+      1002.0,
+      1142.0
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "d_w = 190 (wrist axis to wafer centre)"
+   },
+   "target": {
+    "nominal": 190.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "E4",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "PHANTOM",
+     "region": [
+      -11.1,
+      1004.8,
+      631.1,
+      1005.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "PHANTOM",
+     "region": [
+      848.9,
+      1114.89,
+      1151.1,
+      1115.11
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "z_tp = 110 (transfer plane above the chamber floor)"
+   },
+   "target": {
+    "nominal": 110.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

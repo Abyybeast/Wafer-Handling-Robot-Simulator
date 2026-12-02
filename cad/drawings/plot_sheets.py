@@ -1,43 +1,49 @@
-"""Plot the paper-space sheet of each delivered drawing (frame, title block and viewport content) to PDF and PNG.
+"""Plot the delivered drawings as sheets: model space at paper size (1 drawing unit = S mm of the object), ISO 128
+line widths (absolute, from the layers), ISO 128-20 line patterns, osifont lettering.
 
-The headless CAD engine exports model space only; ezdxf's drawing add-on renders the layout with its viewports.
-Usage: python cad/drawings/plot_sheets.py  -> cad/drawings/<sheet>/<sheet>_sheet.pdf and .png (white paper, black ink)
+Run:  python cad/drawings/plot_sheets.py [WRH-001 ...]   -> cad/drawings/<id>/<id>_sheet.pdf and _sheet.png
 """
+import json
+import sys
 from pathlib import Path
 
-import ezdxf
 import matplotlib
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from ezdxf.addons.drawing import Frontend, RenderContext, layout  # noqa: E402
-from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configuration, LineweightPolicy  # noqa: E402
+import ezdxf  # noqa: E402
+from ezdxf.addons.drawing import Frontend, RenderContext  # noqa: E402
+from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configuration, LinePolicy, LineweightPolicy  # noqa: E402
 from ezdxf.addons.drawing.matplotlib import MatplotlibBackend  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-SIZES = {"A2": (594, 420), "A3": (420, 297)}
-PORTRAIT = {"WRH-002"}
+SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594)}
+SHEETS = {"WRH-001": ("A2", 10.0), "WRH-002": ("A2", 1.0), "WRH-003": ("A2", 1.0), "WRH-004": ("A2", 1.0), "WRH-005": ("A1", 2.0)}
 
-for sheet in sorted(p for p in HERE.glob("WRH-*") if p.is_dir()):
-    dxf = sheet / "drawing.dxf"
-    if not dxf.exists():
-        continue
-    doc = ezdxf.readfile(dxf)
-    names = [n for n in doc.layouts.names_in_taborder() if n in SIZES]
-    if not names:
-        continue
-    name = names[0]
-    w, h = SIZES[name][::-1] if sheet.name in PORTRAIT else SIZES[name]
-    psp = doc.layouts.get(name)
-    cfg = Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK,
-                        lineweight_policy=LineweightPolicy.RELATIVE, lineweight_scaling=0.6)
-    fig = plt.figure(figsize=(w / 25.4, h / 25.4))
+
+def plot(sid):
+    size, S = SHEETS[sid]
+    W, H = SIZES[size]
+    src = HERE / sid / "drawing.dxf"
+    if not src.exists():
+        src = HERE / "src" / f"{sid}_final.dxf"
+    doc = ezdxf.readfile(src)
+    cfg = Configuration(line_policy=LinePolicy.ACCURATE, lineweight_policy=LineweightPolicy.ABSOLUTE, color_policy=ColorPolicy.BLACK,
+                        background_policy=BackgroundPolicy.WHITE, lineweight_scaling=1.0, min_lineweight=0.18)
+    fig = plt.figure(figsize=(W / 25.4, H / 25.4))
     ax = fig.add_axes([0, 0, 1, 1])
-    ctx = RenderContext(doc)
-    ctx.set_current_layout(psp)
-    Frontend(ctx, MatplotlibBackend(ax), config=cfg).draw_layout(psp, finalize=True)
-    ax.set_xlim(0, w); ax.set_ylim(0, h); ax.set_aspect("equal"); ax.axis("off")
-    for ext, dpi in (("pdf", 72), ("png", 150)):
-        fig.savefig(sheet / f"{sheet.name}_sheet.{ext}", dpi=dpi, facecolor="white")
+    Frontend(RenderContext(doc), MatplotlibBackend(ax), config=cfg).draw_layout(doc.modelspace(), finalize=False)
+    ax.set_xlim(0, W * S)
+    ax.set_ylim(0, H * S)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    out = HERE / sid
+    out.mkdir(exist_ok=True)
+    fig.savefig(out / f"{sid}_sheet.pdf")
+    fig.savefig(out / f"{sid}_sheet.png", dpi=150 if size == "A2" else 110)
     plt.close(fig)
-    print("plotted", sheet.name, name)
+    print(sid, "->", out / f"{sid}_sheet.pdf")
+
+
+if __name__ == "__main__":
+    for sid in sys.argv[1:] or list(SHEETS):
+        plot(sid)

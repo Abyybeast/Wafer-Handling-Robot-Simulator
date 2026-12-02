@@ -4,8 +4,8 @@
     "dxf_version": "AC1032",
     "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-003/drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "c0ba5949ff1cb793dca7059e5f5e3db83ab9344b71ad3e89a16bf778ad9e9b85",
-    "size_bytes": 68441
+    "sha256": "635c4da5c53b11fc6d9f74d0f3273e427f85d1f76b494afff32704df095bd6c1",
+    "size_bytes": 153197
   },
   "blocking": [],
   "comparison": [
@@ -19,105 +19,69 @@
         "value": 300.0
       },
       "changed": false,
-      "id": "A1"
+      "id": "L1"
     },
     {
       "after": {
         "status": "pass",
-        "value": 300.0
+        "value": 27.0
       },
       "before": {
         "status": "pass",
-        "value": 300.0
+        "value": 27.0
       },
       "changed": false,
-      "id": "A2"
+      "id": "L2"
     },
     {
       "after": {
         "status": "pass",
-        "value": 90.0
+        "value": 8.0
       },
       "before": {
         "status": "pass",
-        "value": 90.0
+        "value": 8.0
       },
       "changed": false,
-      "id": "A3"
+      "id": "L3"
     },
     {
       "after": {
         "status": "pass",
-        "value": 70.0
+        "value": 6.0
       },
       "before": {
         "status": "pass",
-        "value": 70.0
+        "value": 6.0
       },
       "changed": false,
-      "id": "A4"
+      "id": "L4"
     },
     {
       "after": {
         "status": "pass",
-        "value": 30.0
+        "value": 42.0
       },
       "before": {
         "status": "pass",
-        "value": 30.0
+        "value": 42.0
       },
       "changed": false,
-      "id": "A5"
-    },
-    {
-      "after": {
-        "status": "pass",
-        "value": 22.0
-      },
-      "before": {
-        "status": "pass",
-        "value": 22.0
-      },
-      "changed": false,
-      "id": "A6"
-    },
-    {
-      "after": {
-        "status": "pass",
-        "value": 4.0
-      },
-      "before": {
-        "status": "pass",
-        "value": 4.0
-      },
-      "changed": false,
-      "id": "A7"
-    },
-    {
-      "after": {
-        "status": "pass",
-        "value": 3.0
-      },
-      "before": {
-        "status": "pass",
-        "value": 3.0
-      },
-      "changed": false,
-      "id": "A8"
+      "id": "L5"
     }
   ],
   "counts": {
     "ambiguous": 0,
     "fail": 0,
-    "pass": 8,
-    "required": 8,
+    "pass": 5,
+    "required": 5,
     "unknown": 0,
     "unsupported": 0
   },
   "coverage": {
-    "measured": 8,
+    "measured": 5,
     "ratio": 1.0,
-    "required": 8
+    "required": 5
   },
   "document": {
     "backend": "file",
@@ -127,19 +91,19 @@
     "revision": null
   },
   "evidence": {
-    "document_id": "66428985ca834166a807c04cc02535ec",
-    "measured_at": "2026-12-02T15:06:38.929667+00:00",
-    "revision": 142,
+    "document_id": "4486fd4a95784efc8db059d5c71fb6f8",
+    "measured_at": "2026-12-02T17:40:27.819906+00:00",
+    "revision": 4,
     "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-003/drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 130,
+    "artifact_entities": 555,
     "handles_stable": true,
-    "matched": 130,
+    "matched": 555,
     "share": 1.0,
-    "source_entities": 130,
+    "source_entities": 555,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -147,56 +111,38 @@
     "handles_stable": true,
     "rows": [
       {
-        "id": "A1",
+        "id": "L1",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       },
       {
-        "id": "A2",
+        "id": "L2",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       },
       {
-        "id": "A3",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "id": "L3",
+        "method": "fresh",
+        "reason": "counted afresh on the saved file (8): geometric predicate: 8 counted; the source document counted 8",
         "status": "bound"
       },
       {
-        "id": "A4",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "id": "L4",
+        "method": "fresh",
+        "reason": "counted afresh on the saved file (6): geometric predicate: 6 counted; the source document counted 6",
         "status": "bound"
       },
       {
-        "id": "A5",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      {
-        "id": "A6",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      {
-        "id": "A7",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      {
-        "id": "A8",
+        "id": "L5",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       }
     ]
   },
-  "requirements_digest": "sha256:641ea0ac2b0a96f48c70dcb390ed0b2e5dfaa5713845ea1a910af22bccb89190",
+  "requirements_digest": "sha256:138ed3b5efbc2324b3232c03b225cd5d300b8524fef01ca4ebb1c19750d756ba",
   "rows": [
     {
       "binding": {
@@ -211,7 +157,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "76"
+            "EA"
           ],
           "space": "Model"
         },
@@ -219,42 +165,422 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "7A"
+            "F2"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "76",
-        "7A"
+        "EA",
+        "F2"
       ],
-      "id": "A1",
+      "id": "L1",
       "kind": null,
       "measured": {
         "detail": {
           "basis": "verification_epsilon",
           "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
+          "epsilon": 5.94e-07,
           "unit_source": "declared"
         },
         "method": "point_point",
         "residual": 0.0,
         "unit": "mm",
         "value": 300.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "L1 = 300 (joint axis to joint axis)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 300.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "74"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "76"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "74",
+        "76"
+      ],
+      "id": "L2",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 5.94e-07,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 27.0
       },
       "provenance": "derived",
       "quantity": "distance",
       "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
       "source": {
         "document": "cad/design.py",
-        "label": "L1 = 300 (shoulder to elbow)"
+        "label": "ua_h - cover 3 = 27 (tray height, section A-A)"
       },
       "stale": false,
       "status": "pass",
       "target": {
-        "nominal": 300.0,
+        "nominal": 27.0,
         "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "CD"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "CE"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "CF"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "D0"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "E3"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "E4"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "E5"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "E6"
+            ],
+            "space": "Model"
+          }
+        ],
+        "reason": "counted afresh on the saved file (8): geometric predicate: 8 counted; the source document counted 8",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "CD"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "CE"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "CF"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "D0"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "E3"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "E4"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "E5"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "E6"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "CD",
+        "CE",
+        "CF",
+        "D0",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "id": "L3",
+      "kind": null,
+      "measured": {
+        "detail": {},
+        "method": "count",
+        "residual": 0.0,
+        "unit": "count",
+        "value": 8.0
+      },
+      "provenance": "explicit",
+      "quantity": "count",
+      "reason": "counted afresh on the saved file (8): geometric predicate: 8 counted; the source document counted 8",
+      "source": {
+        "document": "cad/design.py",
+        "label": "8 cover screw holes M4 (drill 3.3)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "exact": 8
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "53"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "54"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "55"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "59"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "5A"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "5B"
+            ],
+            "space": "Model"
+          }
+        ],
+        "reason": "counted afresh on the saved file (6): geometric predicate: 6 counted; the source document counted 6",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "53"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "54"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "55"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "59"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "5A"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "5B"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "53",
+        "54",
+        "55",
+        "59",
+        "5A",
+        "5B"
+      ],
+      "id": "L4",
+      "kind": null,
+      "measured": {
+        "detail": {},
+        "method": "count",
+        "residual": 0.0,
+        "unit": "count",
+        "value": 6.0
+      },
+      "provenance": "explicit",
+      "quantity": "count",
+      "reason": "counted afresh on the saved file (6): geometric predicate: 6 counted; the source document counted 6",
+      "source": {
+        "document": "cad/design.py",
+        "label": "6 x 4.5 on PCD 68 (theta-1 shaft flange)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "exact": 6
       },
       "tolerance": {
         "manufacturing_tolerance": null,
@@ -275,433 +601,39 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "9C"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "A0"
+            "F1"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "9C",
-        "A0"
+        "F1"
       ],
-      "id": "A2",
+      "id": "L5",
       "kind": null,
       "measured": {
         "detail": {
           "basis": "verification_epsilon",
           "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
+          "epsilon": 5.94e-07,
           "unit_source": "declared"
         },
-        "method": "point_point",
+        "method": "circle_diameter",
         "residual": 0.0,
         "unit": "mm",
-        "value": 300.0
+        "value": 42.0
       },
       "provenance": "explicit",
-      "quantity": "distance",
+      "quantity": "diameter",
       "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
       "source": {
         "document": "cad/design.py",
-        "label": "L2 = 300 (elbow to wrist)"
+        "label": "61806 bearing seat D = 42 (ISO 15)"
       },
       "stale": false,
       "status": "pass",
       "target": {
-        "nominal": 300.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "61"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "64"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "61",
-        "64"
-      ],
-      "id": "A3",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 90.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "ua_w = 90"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 90.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "86"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "89"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "86",
-        "89"
-      ],
-      "id": "A4",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 70.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "fa_w = 70"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 70.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "6B"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "69"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "69",
-        "6B"
-      ],
-      "id": "A5",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 30.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "ua_h = 30 (front view)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 30.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "8F"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "8D"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "8D",
-        "8F"
-      ],
-      "id": "A6",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 22.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "fa_h = 22 (front view)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 22.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "70"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "71"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "70",
-        "71"
-      ],
-      "id": "A7",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 4.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "ua_t = 4 (section A-A)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 4.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "96"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "97"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "96",
-        "97"
-      ],
-      "id": "A8",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 8.850000000000001e-07,
-          "inferred_unit": "in",
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 3.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "fa_t = 3 (section B-B)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 3.0,
+        "nominal": 42.0,
         "unit": "mm"
       },
       "tolerance": {
@@ -714,17 +646,17 @@
   "schema_version": 1,
   "source_document": {
     "backend": "ezdxf",
-    "document_id": "66428985ca834166a807c04cc02535ec",
-    "name": "WRH-003_base.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-003_base.dxf",
-    "revision": 142
+    "document_id": "4486fd4a95784efc8db059d5c71fb6f8",
+    "name": "WRH-003_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-003_final.dxf",
+    "revision": 4
   },
   "stale": false,
   "stale_reason": null,
   "status": "pass",
   "units": {
     "declared": "mm",
-    "inferred": "in",
+    "inferred": "mm",
     "requirements": "mm"
   }
 }

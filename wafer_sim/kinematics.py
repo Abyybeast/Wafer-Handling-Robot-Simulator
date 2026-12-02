@@ -3,7 +3,7 @@
 Joint angles: theta1 (shoulder, from the x axis) and theta2 (elbow, relative to link 1). The blade is kept
 pointing radially (along the line from the robot axis to the wafer centre) by a belt-driven wrist, so the
 wafer centre position alone defines the pose. The wrist axis sits d_w behind the wafer centre on the same ray
-(FreeCAD model: d_w = 150 mm), so the links reach the wrist radius r - d_w. Lengths in m, angles in rad.
+(FreeCAD model: d_w = 190 mm), so the links reach the wrist radius r - d_w. Lengths in m, angles in rad.
 
     wrist:  x = L1 cos(theta1) + L2 cos(theta1 + theta2),  y = L1 sin(theta1) + L2 sin(theta1 + theta2)
     wafer:  wrist + d_w (cos phi, sin phi),  phi = atan2(y_wrist, x_wrist)

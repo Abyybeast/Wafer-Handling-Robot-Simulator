@@ -1,4 +1,14 @@
 {
+ "validity": {
+  "shapes": 221,
+  "invalid": []
+ },
+ "assembly_fit": {
+  "pairs_tested": 848,
+  "thread_engagement": 96,
+  "interference": [],
+  "elapsed_s": 14.2
+ },
  "poses": [],
  "summary": {
   "poses_checked": 212,
@@ -6,38 +16,71 @@
   "max_interference_mm3": 0.0,
   "slit_and_pin_clearance": {
    "LL-A": {
-    "wafer_to_valve_mm": 70.37187382044047,
+    "wafer_to_valve_mm": 70.372,
     "forearm_to_valve_mm": 3.0,
-    "blade_to_pins_mm": null
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_wafer_below_mm": 2.725,
+    "pads_to_target_wafer_mm": 3.0,
+    "forearm_to_wafer_below_mm": 8.246,
+    "wrist_group_to_wafers_mm": 12.0,
+    "carried_wafer_to_wafer_above_mm": 2.225
    },
    "LL-B": {
-    "wafer_to_valve_mm": 70.37187382044043,
+    "wafer_to_valve_mm": 70.372,
     "forearm_to_valve_mm": 3.0,
-    "blade_to_pins_mm": null
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_wafer_below_mm": 2.725,
+    "pads_to_target_wafer_mm": 3.0,
+    "forearm_to_wafer_below_mm": 8.246,
+    "wrist_group_to_wafers_mm": 12.0,
+    "carried_wafer_to_wafer_above_mm": 2.225
    },
    "PM1": {
-    "wafer_to_valve_mm": 70.37187382044047,
+    "wafer_to_valve_mm": 70.372,
     "forearm_to_valve_mm": 3.0,
-    "blade_to_pins_mm": 25.717967697244926
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_pins_mm": 25.718,
+    "pads_to_wafer_on_pins_mm": 5.0
    },
    "PM2": {
-    "wafer_to_valve_mm": 70.3718738204405,
+    "wafer_to_valve_mm": 70.375,
     "forearm_to_valve_mm": 3.0,
-    "blade_to_pins_mm": 25.7179676972449
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_pins_mm": 25.718,
+    "pads_to_wafer_on_pins_mm": 5.0
    },
    "PM3": {
-    "wafer_to_valve_mm": 70.37187382044046,
+    "wafer_to_valve_mm": 70.372,
     "forearm_to_valve_mm": 3.0,
-    "blade_to_pins_mm": 25.71796769724495
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_pins_mm": 25.718,
+    "pads_to_wafer_on_pins_mm": 5.0
    }
   },
-  "rotation_clearance_to_tc_wall_mm": 30.857748216614954,
+  "rotation_clearance_to_tc_wall_mm": 30.858,
   "l_derivation": {
-   "r_w_min": 50.0,
-   "r_w_max": 530.0,
-   "theta2_stretched_deg": 55.90577317827029,
-   "theta2_folded_deg": 170.43961630560167
+   "r_w_min": 10.0,
+   "r_w_max": 490.0,
+   "theta2_stretched_deg": 70.49501398410521,
+   "theta2_folded_deg": 178.09005225243018
   },
-  "elapsed_s": 39.8
+  "parts": 221,
+  "robot_parts": 70,
+  "elapsed_s": 458.3
  }
 }

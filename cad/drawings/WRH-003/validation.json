@@ -2,32 +2,160 @@
   "critique": [
     {
       "detail": {
+        "gap_mm": 0.19486369999999908,
+        "p1": [
+          102.0,
+          254.0
+        ],
+        "p2": [
+          102.1948637,
+          254.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "75",
+        "A5"
+      ],
+      "message": "Lines 75 and A5 have endpoints 0.195 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19486369999999908,
+        "p1": [
+          102.0,
+          254.0
+        ],
+        "p2": [
+          102.1948637,
+          254.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "96",
+        "A5"
+      ],
+      "message": "Lines 96 and A5 have endpoints 0.195 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
         "code": "dim_unbound",
         "dimlfac": 1.0,
-        "display_rounding": -0.0,
-        "displayed_text": "R45",
-        "displayed_value": 45.0,
+        "display_rounding": 0.0,
+        "displayed_text": "30°",
+        "displayed_value": 30.0,
         "geometric_value": null,
-        "handle": "D0",
-        "layer": "0",
-        "measurement": 45.00000000000002,
-        "reason": "2 coincident circles under the dimension",
+        "handle": "261",
+        "layer": "DIM",
+        "measurement": 29.999999999999993,
+        "reason": "dimension type 5 is not bound",
         "repairable": false,
         "space": "Model",
-        "status": "ambiguous"
+        "status": "unsupported"
       },
       "focus": "dimension_truth",
       "handles": [
-        "D0"
+        "261"
       ],
-      "message": "Dimension D0 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
+      "message": "Dimension 261 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": 0.0,
+        "displayed_text": "4",
+        "displayed_value": 4.0,
+        "geometric_value": null,
+        "handle": "29F",
+        "layer": "DIM",
+        "measurement": 4.0,
+        "reason": "a measured point lies on no feature",
+        "repairable": false,
+        "space": "Model",
+        "status": "unknown"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "29F"
+      ],
+      "message": "Dimension 29F (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "7",
+        "displayed_value": 7.0,
+        "geometric_value": 14.0,
+        "handle": "2D7",
+        "layer": "DIM",
+        "measurement": 14.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "2D7"
+      ],
+      "message": "Dimension 2D7 (Model): DIMLFAC 0.5 makes it show '7' over 14 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "7",
+        "displayed_value": 7.0,
+        "geometric_value": 14.0,
+        "handle": "2E6",
+        "layer": "DIM",
+        "measurement": 14.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "2E6"
+      ],
+      "message": "Dimension 2E6 (Model): DIMLFAC 0.5 makes it show '7' over 14 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø56",
+        "displayed_value": 56.0,
+        "geometric_value": 112.0,
+        "handle": "2F5",
+        "layer": "DIM",
+        "measurement": 112.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "2F5"
+      ],
+      "message": "Dimension 2F5 (Model): DIMLFAC 0.5 makes it show 'Ø56' over 112 of geometry",
+      "severity": "warning"
     }
   ],
   "critique_summary": {
     "error": 0,
-    "info": 1,
-    "warning": 0
+    "info": 2,
+    "warning": 5
   },
   "parity": {
     "blocks": {
@@ -39,44 +167,58 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "A2": 39,
-        "Model": 91
+        "Model": 555
       },
       "source": {
-        "A2": 39,
-        "Model": 91
+        "Model": 555
       }
     },
     "differences": [],
     "handles_stable": true,
-    "move_tol": 22.62957702322339,
+    "move_tol": 14.04992526670516,
     "ok": true,
     "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 130,
-      "old_entities": 130,
+      "new_entities": 555,
+      "old_entities": 555,
       "removed": 0,
-      "unchanged": 130
+      "unchanged": 555
     },
     "tolerance": 1e-06
   },
   "score": {
     "errors": 0,
-    "grade": "A",
-    "info": 1,
+    "grade": "D",
+    "info": 2,
     "invalidity_ratio": 0.0,
-    "score": 99.0,
-    "warnings": 0
+    "score": 50.0,
+    "warnings": 6
   },
   "validator": {
-    "findings": [],
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 25,
+          "sample_handles": [
+            "1BE",
+            "25B",
+            "260",
+            "395",
+            "3E5"
+          ]
+        },
+        "message": "6 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
     "ok": true,
     "summary": {
       "error": 0,
       "info": 0,
-      "warning": 0
+      "warning": 1
     }
   }
 }

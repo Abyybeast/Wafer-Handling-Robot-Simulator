@@ -56,10 +56,12 @@ def fig_kinematics():
     P = params.load()
     fig, ax = plt.subplots(1, 2, figsize=(9.2, 4.2), gridspec_kw={"width_ratios": [1.15, 1]})
     a = ax[0]
-    r_min, r_max = kin.workspace_grid(P["L1"], P["L2"])
+    # the links sit at different heights (CAD), so the elbow folds as far as the retracted pose needs
+    t2_ret = abs(kin.ik_wafer(P["r_ret"], 0.0, P["L1"], P["L2"], P["d_w"])[1])
+    r_min, r_max = kin.workspace_grid(P["L1"], P["L2"], theta2_limit=t2_ret)
     th = np.linspace(0, 2 * np.pi, 400)
     a.fill(np.r_[r_max * np.cos(th), r_min * np.cos(th[::-1])] * 1000, np.r_[r_max * np.sin(th), r_min * np.sin(th[::-1])] * 1000,
-           color="#dbe9f6", label="wrist reach, |theta2| <= 165 deg")
+           color="#dbe9f6", label=f"wrist reach, |theta2| <= {math.degrees(t2_ret):.1f} deg")
     for s, c in zip(P["stations"], MATLAB):
         for r, ls in ((P["r_st"], "-"), (P["r_ret"], ":")):
             t1, t2 = kin.ik_wafer(r, s["angle"], P["L1"], P["L2"], P["d_w"])
@@ -80,7 +82,7 @@ def fig_kinematics():
     b.plot(r * 1000, np.degrees(t1[:, 1]), label="theta2 elbow")
     b2 = b.twinx(); b2.plot(r * 1000, np.array(man) * 1e4, color=MATLAB[2], ls="--", label="manipulability"); b2.set_ylabel("manipulability sqrt(det JJ^T) (cm^2)")
     b2.grid(False)
-    b.set_xlabel("wafer-centre radius r (mm)"); b.set_ylabel("joint angle (deg)"); b.set_title("Radial extension, L1 = L2 = 300, d_w = 150 mm")
+    b.set_xlabel("wafer-centre radius r (mm)"); b.set_ylabel("joint angle (deg)"); b.set_title(f"Radial extension, L1 = L2 = {P['L1'] * 1000:.0f}, d_w = {P['d_w'] * 1000:.0f} mm")
     h1, l1 = b.get_legend_handles_labels(); h2, l2 = b2.get_legend_handles_labels(); b.legend(h1 + h2, l1 + l2, loc="center left")
     save(fig, "fig1_kinematics.png")
     err = {s["name"]: kin.station_error(P["r_st"], s["angle"], P["L1"], P["L2"], P["enc_bits"], P["d_w"]) * 1000 for s in P["stations"]}
@@ -335,6 +337,12 @@ def fig_vibration():
     ax.legend()
     save(fig, "fig8_vibration.png")
     R["vibration"] = {"j": jv, "amp_mm": {str(k): v for k, v in out.items()}}
+    # the default recipe with the arm frequency from the CAD FE (params.json f_n)
+    P = params.load(compliance="On")
+    r = slip.move_ext(P, P["r_st"] - P["r_ret"], mu_s=10, tail=0.6)
+    k0 = int(math.ceil(r["profile"].T / slip.DT))
+    R["vibration"]["cad_fn"] = {"f_n": P["f_n"], "j_max": P["j_max"], "zeta": P["zeta"],
+                                "amp_um": float(np.max(np.hypot(r["q"][k0:, 0], r["q"][k0:, 1]))) * 1e6}
 
 
 def fig_awc():

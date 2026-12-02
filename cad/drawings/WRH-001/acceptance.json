@@ -4,34 +4,22 @@
     "dxf_version": "AC1032",
     "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-001/drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "f542e183b6b1539b3ee549c8bf23edff75c1874837bb36497c244064dcca3dd8",
-    "size_bytes": 121269
+    "sha256": "03e826eee55e5d860433460e4f91199d706aa4cc650288179be62e6f97416789",
+    "size_bytes": 494829
   },
   "blocking": [],
   "comparison": [
     {
       "after": {
         "status": "pass",
-        "value": 679.9999999999999
+        "value": 1293.4368622000002
       },
       "before": {
         "status": "pass",
-        "value": 679.9999999999999
+        "value": 1293.4368622000002
       },
       "changed": false,
-      "id": "R1"
-    },
-    {
-      "after": {
-        "status": "pass",
-        "value": 298.0
-      },
-      "before": {
-        "status": "pass",
-        "value": 298.0
-      },
-      "changed": false,
-      "id": "R2"
+      "id": "G1"
     },
     {
       "after": {
@@ -43,19 +31,7 @@
         "value": 2.0
       },
       "changed": false,
-      "id": "R3"
-    },
-    {
-      "after": {
-        "status": "pass",
-        "value": 350.0
-      },
-      "before": {
-        "status": "pass",
-        "value": 350.0
-      },
-      "changed": false,
-      "id": "R4"
+      "id": "G2"
     },
     {
       "after": {
@@ -67,19 +43,19 @@
         "value": 336.0
       },
       "changed": false,
-      "id": "R5"
+      "id": "G3"
     },
     {
       "after": {
         "status": "pass",
-        "value": 110.0
+        "value": 350.0
       },
       "before": {
         "status": "pass",
-        "value": 110.0
+        "value": 350.0
       },
       "changed": false,
-      "id": "R6"
+      "id": "G4"
     },
     {
       "after": {
@@ -91,21 +67,21 @@
         "value": 50.0
       },
       "changed": false,
-      "id": "R7"
+      "id": "G5"
     }
   ],
   "counts": {
     "ambiguous": 0,
     "fail": 0,
-    "pass": 7,
-    "required": 7,
+    "pass": 5,
+    "required": 5,
     "unknown": 0,
     "unsupported": 0
   },
   "coverage": {
-    "measured": 7,
+    "measured": 5,
     "ratio": 1.0,
-    "required": 7
+    "required": 5
   },
   "document": {
     "backend": "file",
@@ -115,19 +91,19 @@
     "revision": null
   },
   "evidence": {
-    "document_id": "2b50bacf514e40c59bdc8caa156e03a7",
-    "measured_at": "2026-12-02T15:03:09.661907+00:00",
-    "revision": 231,
+    "document_id": "23d65c7f84ba42279d98234ac736a827",
+    "measured_at": "2026-12-02T17:40:20.217209+00:00",
+    "revision": 4,
     "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-001/drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 500,
+    "artifact_entities": 1679,
     "handles_stable": true,
-    "matched": 500,
+    "matched": 1679,
     "share": 1.0,
-    "source_entities": 500,
+    "source_entities": 1679,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -135,50 +111,38 @@
     "handles_stable": true,
     "rows": [
       {
-        "id": "R1",
+        "id": "G1",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       },
       {
-        "id": "R2",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      {
-        "id": "R3",
+        "id": "G2",
         "method": "fresh",
         "reason": "counted afresh on the saved file (2): geometric predicate: 2 counted; the source document counted 2",
         "status": "bound"
       },
       {
-        "id": "R4",
+        "id": "G3",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       },
       {
-        "id": "R5",
+        "id": "G4",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       },
       {
-        "id": "R6",
-        "method": "handle",
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      {
-        "id": "R7",
+        "id": "G5",
         "method": "handle",
         "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
         "status": "bound"
       }
     ]
   },
-  "requirements_digest": "sha256:770e643a54843170b89ccb95c5b58c2b61f44fa50e089062278dc84d6e7cfea6",
+  "requirements_digest": "sha256:16a2ac97eaa2c76fbe12510a90eeb26fb80c0bcba1bada9601e6781be62a78f6",
   "rows": [
     {
       "binding": {
@@ -187,13 +151,13 @@
         "status": "bound"
       },
       "datum": null,
-      "delta": -1.1368683772161603e-13,
+      "delta": 3.859145181195345e-08,
       "features": [
         {
           "block_path": [],
           "feature": null,
           "handles": [
-            "13B"
+            "230"
           ],
           "space": "Model"
         },
@@ -201,94 +165,40 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "145"
+            "25D"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "13B",
-        "145"
+        "230",
+        "25D"
       ],
-      "id": "R1",
+      "id": "G1",
       "kind": null,
       "measured": {
         "detail": {
           "basis": "verification_epsilon",
           "drawing_unit": "mm",
-          "epsilon": 3.4e-06,
+          "epsilon": 5.940000000000001e-06,
           "unit_source": "declared"
         },
         "method": "point_point",
-        "residual": -1.1368683772161603e-13,
+        "residual": 3.859145181195345e-08,
         "unit": "mm",
-        "value": 679.9999999999999
+        "value": 1293.4368622000002
       },
-      "provenance": "explicit",
+      "provenance": "derived",
       "quantity": "distance",
       "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
       "source": {
         "document": "cad/design.py",
-        "label": "r_st = 680 (robot axis to PM3 station)"
+        "label": "r_st = 680, stations 144 deg apart (PM1, PM3): 2 r_st sin 72 = 1293.4"
       },
       "stale": false,
       "status": "pass",
       "target": {
-        "nominal": 680.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "D9"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "D9"
-      ],
-      "id": "R2",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 3.4e-06,
-          "unit_source": "declared"
-        },
-        "method": "circle_diameter",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 298.0
-      },
-      "provenance": "explicit",
-      "quantity": "diameter",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "chuck_d = 298 (PM1)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 298.0,
+        "nominal": 1293.4368621614087,
         "unit": "mm"
       },
       "tolerance": {
@@ -304,7 +214,7 @@
             "block_path": [],
             "feature": null,
             "handles": [
-              "D9"
+              "230"
             ],
             "space": "Model"
           },
@@ -312,7 +222,7 @@
             "block_path": [],
             "feature": null,
             "handles": [
-              "DA"
+              "25D"
             ],
             "space": "Model"
           }
@@ -327,7 +237,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "D9"
+            "230"
           ],
           "space": "Model"
         },
@@ -335,16 +245,16 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "DA"
+            "25D"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "D9",
-        "DA"
+        "230",
+        "25D"
       ],
-      "id": "R3",
+      "id": "G2",
       "kind": null,
       "measured": {
         "detail": {},
@@ -353,11 +263,12 @@
         "unit": "count",
         "value": 2.0
       },
-      "provenance": "derived",
+      "provenance": "explicit",
       "quantity": "count",
       "reason": "counted afresh on the saved file (2): geometric predicate: 2 counted; the source document counted 2",
       "source": {
-        "label": "PM1 and PM3 chucks visible; PM2 chuck under the wafer on the blade"
+        "document": "cad/design.py",
+        "label": "edge rings 340 visible in full in PM1 and PM3 (PM2 under the robot)"
       },
       "stale": false,
       "status": "pass",
@@ -383,21 +294,84 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "146"
+            "F2"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "F3"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "146"
+        "F2",
+        "F3"
       ],
-      "id": "R4",
+      "id": "G3",
       "kind": null,
       "measured": {
         "detail": {
           "basis": "verification_epsilon",
           "drawing_unit": "mm",
-          "epsilon": 3.4e-06,
+          "epsilon": 5.940000000000001e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 336.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "SMC XGTP 300 mm slit valve opening 336 (PM2 port in the TC wall)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 336.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "586"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "586"
+      ],
+      "id": "G4",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 5.940000000000001e-06,
           "unit_source": "declared"
         },
         "method": "circle_radius",
@@ -437,7 +411,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "67"
+            "385"
           ],
           "space": "Model"
         },
@@ -445,148 +419,22 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "6D"
+            "383"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "67",
-        "6D"
+        "383",
+        "385"
       ],
-      "id": "R5",
+      "id": "G5",
       "kind": null,
       "measured": {
         "detail": {
           "basis": "verification_epsilon",
           "drawing_unit": "mm",
-          "epsilon": 3.4e-06,
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 336.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "SMC XGTP 300 mm slit valve datasheet",
-        "label": "opening width 336 (PM2 port in the TC wall)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 336.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "166"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "219"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "166",
-        "219"
-      ],
-      "id": "R6",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 3.4e-06,
-          "unit_source": "declared"
-        },
-        "method": "line_line",
-        "residual": 0.0,
-        "unit": "mm",
-        "value": 110.0
-      },
-      "provenance": "explicit",
-      "quantity": "distance",
-      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-      "source": {
-        "document": "cad/design.py",
-        "label": "transfer plane z_tp = 110 above the TC floor (section A-A)"
-      },
-      "stale": false,
-      "status": "pass",
-      "target": {
-        "nominal": 110.0,
-        "unit": "mm"
-      },
-      "tolerance": {
-        "manufacturing_tolerance": null,
-        "verification_epsilon": null
-      },
-      "tolerance_basis": "verification_epsilon"
-    },
-    {
-      "binding": {
-        "candidates": [],
-        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
-        "status": "bound"
-      },
-      "datum": null,
-      "delta": 0.0,
-      "features": [
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "163"
-          ],
-          "space": "Model"
-        },
-        {
-          "block_path": [],
-          "feature": null,
-          "handles": [
-            "15F"
-          ],
-          "space": "Model"
-        }
-      ],
-      "handles": [
-        "15F",
-        "163"
-      ],
-      "id": "R7",
-      "kind": null,
-      "measured": {
-        "detail": {
-          "basis": "verification_epsilon",
-          "drawing_unit": "mm",
-          "epsilon": 3.4e-06,
+          "epsilon": 5.940000000000001e-06,
           "unit_source": "declared"
         },
         "method": "line_line",
@@ -598,8 +446,8 @@
       "quantity": "distance",
       "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
       "source": {
-        "document": "SMC XGTP 300 mm slit valve datasheet",
-        "label": "opening height 50 (section A-A)"
+        "document": "cad/design.py",
+        "label": "SMC XGTP slit opening height 50 (TC wall at PM2, section A-A)"
       },
       "stale": false,
       "status": "pass",
@@ -617,10 +465,10 @@
   "schema_version": 1,
   "source_document": {
     "backend": "ezdxf",
-    "document_id": "2b50bacf514e40c59bdc8caa156e03a7",
-    "name": "WRH-001_base.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-001_base.dxf",
-    "revision": 231
+    "document_id": "23d65c7f84ba42279d98234ac736a827",
+    "name": "WRH-001_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-001_final.dxf",
+    "revision": 4
   },
   "stale": false,
   "stale_reason": null,
