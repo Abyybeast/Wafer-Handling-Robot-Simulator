@@ -43,6 +43,7 @@ PLANES = {"GND": pcbnew.In1_Cu, "+24V": pcbnew.In2_Cu}
 POWER = {"M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1", "Z_B2", "BRAKE_N", "SPARE_OUT",
          "SH1_A", "SH1_B", "SH2_A", "SH2_B", "SH3_AB", "SH3_CD", "+24V_IN", "+24V"}
 MID = {"+12V", "+5V", "U8_SW", "U9_SW", "U10_SW", "+3V3"}
+LATE = {"+3V3": 0.3, "+5V": 0.4}   # logic supplies (< 0.4 A): narrower, routed after the signals so they do not wall in the MCU
 W_POWER, W_MID, W_SIG, W_STUB = 0.8, 0.5, 0.2, 0.15
 W_NECK = float(os.environ.get("ROUTE_NECK", "0.25"))   # within 3 mm of a 0.635 mm pitch pin: fits between the neighbours
 NECK_R = 3.0
@@ -51,6 +52,8 @@ BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no m
 
 
 def width_of(net):
+    if net in LATE:
+        return LATE[net]
     return W_POWER if net in POWER else W_MID if net in MID else W_SIG
 
 
@@ -226,6 +229,9 @@ class Router:
                     continue
                 sig = width_of(net) == W_SIG and net not in PLANES
                 L_out = 0.7 if sig else 0.9
+                if near < 0.55:                                  # 0.5 mm pitch: alternate short and long stubs
+                    idx = round((py if along_x else px) / near)
+                    L_out += 0.9 if idx % 2 else 0.0
                 w = W_STUB if sig else wpad
                 ex, ey = (px + d * (half + L_out), py) if along_x else (px, py + d * (half + L_out))
                 self.add_fixed(0, net, px, py, ex, ey, w)
@@ -510,7 +516,7 @@ class Router:
             xs = [mm(p.GetPosition().x) for _, p in pl]
             ys = [mm(p.GetPosition().y) for _, p in pl]
             span = max(xs) - min(xs) + max(ys) - min(ys)
-            order.append((0 if net in POWER else 1 if net in MID else 2, span, net))
+            order.append((0 if net in POWER else 3 if net in LATE else 1 if net in MID else 2, span, net))
         order.sort()
         queue = [n for _, _, n in order]
         ripped = {}
