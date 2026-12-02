@@ -114,11 +114,13 @@ def _drive_tex():
          f"{f(zc['hold under vacuum, Z low']['T_Nm'], 2)}\\,N\\,m; the largest case needs {f(z['max_T_Nm'], 2)}\\,N\\,m against "
          f"{d['stepper_hold_Nm']:g}\\,N\\,m holding torque and a {d['brake_Nm']:g}\\,N\\,m brake (screw efficiency 0.9, an estimate).\n\n")
     el = (f"The controller board WRH-E01 carries an STM32G474 microcontroller, three DRV8412 dual full bridges (theta-1 and Z brake, "
-          f"theta-2, Z stepper), two ADM3491E RS-485 transceivers for the BiSS-C encoders, a TCAN332 CAN FD transceiver and three "
-          f"LMR36510 buck converters from the 24\\,V input. The schematic is generated from a netlist written in code and "
+          f"theta-2, Z stepper), two ADM3491E RS-485 transceivers for the BiSS-C encoders, a TCAN332G CAN FD transceiver and three "
+          f"LMR36510 buck converters from the 24\\,V input. Phase current is read on 10\\,m$\\Omega$ low-side shunts (the DRV8412 "
+          f"datasheet allows 10\\,m$\\Omega$ or 100\\,mV at most on the low side) through the internal amplifiers at gain 32, "
+          f"$\\pm$5.2\\,A full scale; each DRV8412 has its own analog ground, joined to GND through 1\\,$\\Omega$ as its datasheet asks. The schematic is generated from a netlist written in code and "
           f"KiCad's own netlist of it equals the source on every pin; {SCH.get('words', 0)} texts on the plotted schematic, "
-          f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm four-layer board (GND and +24\\,V planes inside, "
-          f"2\\,oz outer copper for 3\\,A phase current) was routed by a grid router of our own, since Freerouting could not be run "
+          f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm four-layer board (GND plane on In1; on In2 a +24\\,V "
+          f"plane under the bridges, regulators and connectors and signal tracks in the rest; 2\\,oz outer copper for 3\\,A phase current) was routed by a grid router of our own, since Freerouting could not be run "
           f"here: {RT.get('tracks', 0)} track segments and {RT.get('vias', 0)} vias, {len(RT.get('failed', []))} connections left open by "
           f"the router; KiCad's DRC reports {DRC.get('violations', '-')} violations and {DRC.get('unconnected', '-')} unconnected pads. ")
     return t + el

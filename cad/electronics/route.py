@@ -53,7 +53,10 @@ POWER = {"M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1",
 MID = {"+12V", "+5V", "U8_SW", "U9_SW", "U10_SW", "+3V3"}
 LATE = {"+3V3": 0.3, "+5V": 0.4}   # logic supplies (< 0.4 A): narrower, routed after the signals so they do not wall in the MCU
 W_POWER, W_MID, W_SIG, W_STUB = 0.8, 0.5, 0.2, 0.15
-W_NECK = float(os.environ.get("ROUTE_NECK", "0.25"))   # within 3 mm of a 0.635 mm pitch pin: fits between the neighbours
+W_NECK = float(os.environ.get("ROUTE_NECK", "0.25"))     # within 3 mm of a 0.635 mm pitch pin: fits between the neighbours
+# rip-up probe: a step through another net's copper costs PROBE_PEN cells; a high cost makes the search flood the board
+PROBE_PEN = float(os.environ.get("ROUTE_PROBE_PEN", "6"))
+PROBE_EXP = int(os.environ.get("ROUTE_PROBE_EXP", "2000000"))
 NECK_R = 3.0
 MAX_RIP = int(os.environ.get("ROUTE_MAX_RIP", "4"))           # rip-ups per net
 BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no more rip-ups: finish best effort
@@ -96,8 +99,8 @@ class Grid:
         j0, j1 = max(0, int(math.ceil(x0 / STEP))), min(self.nx - 1, int(math.floor(x1 / STEP)))
         return i0, i1, j0, j1
 
-    def paint_box(self, arr, layers, net, x0, y0, x1, y1):
-        for grow, tgt in ((HALF_DIAG, arr), (0.0, self.core[id(arr)])):
+    def paint_box(self, arr, layers, net, x0, y0, x1, y1, core=True):
+        for grow, tgt in ((HALF_DIAG, arr), (0.0, self.core[id(arr)]))[:2 if core else 1]:
             i0, i1, j0, j1 = self.box(x0 - grow, y0 - grow, x1 + grow, y1 + grow)
             if i1 < i0 or j1 < j0:
                 i, j = self.ij((x0 + x1) / 2, (y0 + y1) / 2)
@@ -122,6 +125,23 @@ class Grid:
         if core:
             c = self.core[id(arr)][L][i0:i1 + 1, j0:j1 + 1]
             c[d2 <= (w / 2) ** 2 + 1e-9] = net
+
+
+def pad_inside(G, pad, margin=0.03):
+    """Grid cells whose centre lies inside the copper of the pad (its real shape: oval, round, rounded rectangle),
+    at least `margin` from the edge, so a track ending there is joined to the pad."""
+    bb = pad.GetBoundingBox()
+    i0, i1, j0, j1 = G.box(mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
+    m = int(margin * 1e6)
+    out = []
+    for i in range(i0, i1 + 1):
+        for j in range(j0, j1 + 1):
+            x, y = int(round(j * STEP * 1e6)), int(round(i * STEP * 1e6))
+            if all(pad.HitTest(pcbnew.VECTOR2I(x + dx, y + dy)) for dx, dy in ((0, 0), (m, 0), (-m, 0), (0, m), (0, -m))):
+                out.append((i, j))
+    if not out:
+        out = [G.ij(mm(pad.GetPosition().x), mm(pad.GetPosition().y))]
+    return out
 
 
 def pad_layers(pad):
@@ -150,13 +170,21 @@ class Router:
         self.wires = {}                    # net -> {"t": [...], "v": [...]}
         self.report = {"failed": [], "ripped": {}, "neck": 0}
         self.holes = np.zeros((self.G.ny, self.G.nx), bool)        # drill centres (pads with holes, vias)
+        self.inside = {}                   # (ref, pad) -> grid cells inside the pad copper
         NPTH = -2
         for fp in board.GetFootprints():
             for pad in fp.Pads():
                 bb = pad.GetBoundingBox()
                 name = pad.GetNetname()
                 owner = self.nid.get(name, NPTH)
-                self.G.paint_box(self.G.fixed, pad_layers(pad), owner, mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
+                self.G.paint_box(self.G.fixed, pad_layers(pad), owner, mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()),
+                                 core=False)                  # obstacle: the box; target: the real shape
+                cells = pad_inside(self.G, pad)
+                self.inside[(fp.GetReference(), pad.GetNumber())] = cells
+                cf = self.G.core[id(self.G.fixed)]
+                for L in pad_layers(pad):
+                    for (i, j) in cells:
+                        cf[L][i, j] = owner
                 if name in self.nid:
                     self.pads.setdefault(name, []).append((fp, pad))
                 if pad.GetDrillSize().x > 0:
@@ -244,7 +272,7 @@ class Router:
                 if near < 0.55:                                  # 0.5 mm pitch: alternate short and long stubs
                     idx = round((py if along_x else px) / near)
                     L_out += 0.9 if idx % 2 else 0.0
-                w = W_STUB if sig else wpad
+                w = W_STUB if (sig or near < 0.55) else wpad       # 0.5 mm pitch: a pad-wide stub walls in the neighbours
                 ex, ey = (px + d * (half + L_out), py) if along_x else (px, py + d * (half + L_out))
                 self.add_fixed(0, net, px, py, ex, ey, w)
                 self.stub_end[key] = (0, ex, ey)
@@ -271,13 +299,7 @@ class Router:
             L0, x, y = self.stub_end[key]
             i, j = self.G.ij(x, y)
             return {(L0, i, j)}
-        bb = pad.GetBoundingBox()
-        i0, i1, j0, j1 = self.G.box(mm(bb.GetLeft()) + 0.05, mm(bb.GetTop()) + 0.05, mm(bb.GetRight()) - 0.05, mm(bb.GetBottom()) - 0.05)
-        out = {(L, i, j) for L in pad_layers(pad) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)}
-        if not out:
-            i, j = self.G.ij(mm(pad.GetPosition().x), mm(pad.GetPosition().y))
-            out = {(L, i, j) for L in pad_layers(pad)}
-        return out
+        return {(L, i, j) for L in pad_layers(pad) for (i, j) in self.inside[key]}
 
     def net_cells(self, net):
         """All copper of a net as grid cells (pads, stubs, wires, vias), inside the copper: targets for tree growth."""
@@ -342,7 +364,7 @@ class Router:
                 if prev is not None and prev[0] == L and (i - prev[1], j - prev[2]) != (di, dj):
                     c += 0.3                                         # bends
                 if soft_pen is not None and soft_pen[L][ii, jj]:
-                    c += 25.0
+                    c += PROBE_PEN
                 ng = gc + c
                 if ng < g.get(nxt, 1e18):
                     g[nxt] = ng
@@ -354,7 +376,7 @@ class Router:
                         continue
                     nxt = (L2, i, j)
                     if free[L2][i, j] or nxt in tset:
-                        ng = gc + via_cost + (25.0 if soft_pen is not None and soft_pen[L2][i, j] else 0.0)
+                        ng = gc + via_cost + (PROBE_PEN if soft_pen is not None and soft_pen[L2][i, j] else 0.0)
                         if ng < g.get(nxt, 1e18):
                             g[nxt] = ng
                             came[nxt] = cur
@@ -485,12 +507,18 @@ class Router:
             L, i, j = path[-1]
             if (L, i, j) not in tgt:
                 self.add_via(net, j * STEP, i * STEP)
-        for fp, pad in outside:                          # e.g. the bus-voltage divider: a track to the net
+        for fp, pad in outside:                          # e.g. the bus-voltage divider: a track into the plane region, a via
             src = self.pad_cells(fp, pad)
-            tgt = self.net_cells(net) - self.cells_near_pad(fp, pad)
-            path = self.connect(net, src, tgt, 0.3, max_exp=600000) or self.connect(net, src, tgt, W_SIG, max_exp=600000)
+            path = None
+            for w in (0.3, W_SIG):
+                path = self.connect(net, src, set(), w, any_via=True, max_exp=2000000, via_mask=vmask)
+                if path is not None:
+                    break
             if path is None:
                 fails.append(f"{net}:{fp.GetReference()}.{pad.GetNumber()}")
+                continue
+            L, i, j = path[-1]
+            self.add_via(net, j * STEP, i * STEP)
         return fails
 
     def route_net(self, net, tree=None, skip=()):
@@ -564,7 +592,7 @@ class Router:
                 if more is not None:
                     self.report["failed"].append(f"{net}:{more[0].GetReference()}.{more[1].GetNumber()}")
                 continue
-            probe = self.connect(net, src, tree, w, soft=True, max_exp=600000)
+            probe = self.connect(net, src, tree, w, soft=True, max_exp=PROBE_EXP)
             if probe is None:
                 self.report["failed"].append(key + " (no probe path)")
                 continue
@@ -607,16 +635,10 @@ class Router:
                 for p in ((x0, y0), (x1, y1)):
                     pts.setdefault((net, L), []).append((p, w))
             vias = {(n, key(x, y)) for n, wd in self.wires.items() for (x, y) in wd["v"]}
-            padbox = {}
-            for net, pl in self.pads.items():
-                for fp, pad in pl:
-                    bb = pad.GetBoundingBox()
-                    padbox.setdefault(net, []).append((mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()), pad_layers(pad)))
-
             def touched(net, L, p, w, self_seg):
                 x, y = p
-                for (a, b, c, d, lays) in padbox.get(net, []):
-                    if L in lays and a - 1e-3 <= x <= c + 1e-3 and b - 1e-3 <= y <= d + 1e-3:
+                for fp_, pad in self.pads.get(net, []):
+                    if L in pad_layers(pad) and pad.HitTest(pcbnew.VECTOR2I(int(round(x * 1e6)), int(round(y * 1e6)))):
                         return True
                 if (net, key(x, y)) in vias:
                     return True

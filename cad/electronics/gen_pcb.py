@@ -34,7 +34,8 @@ FIXED = {
     "C1": (16.8, 35.0, 0), "C2": (63.6, 25.0, 0), "C3": (108.6, 25.0, 0),
     "U2": (45.0, 32.0, 90), "U3": (90.0, 32.0, 90), "U4": (140.0, 32.0, 90),
     "U8": (14.0, 56.0, 0), "L8": (28.0, 56.0, 0), "U9": (14.0, 78.0, 0), "L9": (28.0, 78.0, 0), "U10": (14.0, 100.0, 0), "L10": (28.0, 100.0, 0),
-    "U1": (88.0, 82.0, 0), "Y1": (72.0, 92.0, 90), "J10": (100.0, 108.0, 0),
+    "U1": (88.05, 82.05, 0),        # LQFP-64, 0.5 pitch: the 0.05 offset puts every pin axis on the 0.1 routing grid
+    "Y1": (72.0, 92.0, 90), "J10": (100.0, 108.0, 0),
     "U5": (128.0, 82.0, 0), "U6": (150.0, 82.0, 0), "J6": (118.0, 112.0, 0), "J7": (140.0, 112.0, 0),
     "U7": (128.0, 60.0, 0), "J8": (162.0, 50.0, 90), "J9": (162.0, 64.0, 90),
     "J11": (48.0, 108.5, 0),
@@ -65,7 +66,7 @@ def groups(parts):
             g[r] = "IN"
         elif any(n.startswith(("LED_", "D2_", "D3_", "D4_", "D5_")) for n in nets) or r in ("D2", "D3", "D4", "D5"):
             g[r] = "LED"
-        elif any(n.startswith("SH") for n in nets) and p["value"].startswith("0.05"):
+        elif any(n.startswith("SH") for n in nets) and p["fp"].endswith("R_2512_6332Metric"):      # current shunts
             g[r] = {"SH1": "U2p", "SH2": "U3p", "SH3": "U4p"}[next(n for n in nets if n.startswith("SH"))[:3]]
         elif any(n in ("CANH", "CANL", "CAN_TERM") for n in nets) or r == "JP1":
             g[r] = "U7"
@@ -73,7 +74,8 @@ def groups(parts):
             g[r] = "U1"
         elif r in ("C1", "C2", "C3"):
             g[r] = "PWR"
-        elif cur in ("U2", "U3", "U4") and (any("_BST_" in n for n in nets) or (p["value"].startswith("2.2u") and "+24V" in nets)):
+        elif cur in ("U2", "U3", "U4") and (any("_BST_" in n for n in nets) or
+                                            (p["value"].startswith(("2.2u", "100n 100V")) and "+24V" in nets)):
             g[r] = cur + "p"                              # power side of the bridge, toward the motor connectors
         elif cur in REGION:
             g[r] = cur

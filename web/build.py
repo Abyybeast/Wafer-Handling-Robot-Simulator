@@ -73,7 +73,8 @@ def cad_data():
             "drc": json.loads((el / "drc.json").read_text()) if (el / "drc.json").exists() else None,
             "sch": json.loads((el / "wrh-e01.overlap.json").read_text()) if (el / "wrh-e01.overlap.json").exists() else None,
             "board": json.loads((cad / "electronics" / "board.json").read_text()),
-            "img": b64png(el / "wrh-e01_blueprint.png", 1400) if (el / "wrh-e01_blueprint.png").exists() else None}
+            "img": b64png(el / "wrh-e01_blueprint.png", 1400) if (el / "wrh-e01_blueprint.png").exists() else None,
+            "pcb": [b64png(el / f"render_{n}.png", 1400) for n in ("top", "bottom", "in2") if (el / f"render_{n}.png").exists()]}
     if elec["route"]:
         elec["route"] = {k: (len(v) if isinstance(v, (list, dict)) else v) for k, v in elec["route"].items()}
     return {"mesh": json.loads((cad / "mesh" / "parts.json").read_text()),

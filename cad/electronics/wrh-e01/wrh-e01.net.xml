@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/user/Wafer-Handling-Robot-Simulator/cad/electronics/wrh-e01/wrh-e01.kicad_sch</source>
-    <date>Wed Dec  2 19:40:39 2026</date>
+    <date>Wed Dec  2 23:14:21 2026</date>
     <tool>Eeschema 7.0.11+dfsg-1build4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -39,7 +39,7 @@
       <property name="ki_description" value="Polarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2c55aa0d-9063-4ba9-957a-cea98dad8e41</tstamps>
+      <tstamps>c89b9dec-6064-4090-8cb5-e368d780c4ff</tstamps>
     </comp>
     <comp ref="C2">
       <value>100u 63V</value>
@@ -56,7 +56,7 @@
       <property name="ki_description" value="Polarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b9b86bf1-3cc0-429e-b4aa-16e7924f564c</tstamps>
+      <tstamps>b4bc8e7e-c7b3-4d28-aa6d-19772ec3da40</tstamps>
     </comp>
     <comp ref="C3">
       <value>100u 63V</value>
@@ -73,7 +73,7 @@
       <property name="ki_description" value="Polarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6b5d10d7-51ac-483b-b2e5-40951e46c828</tstamps>
+      <tstamps>0e4fdbd3-e048-468d-9ea9-6b1b4cdaf036</tstamps>
     </comp>
     <comp ref="C4">
       <value>4.7u 100V</value>
@@ -89,7 +89,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>90466c96-e084-4cbf-bc7f-414fe34d4455</tstamps>
+      <tstamps>fde3f067-62e7-4e58-aba2-46816eac3b2d</tstamps>
     </comp>
     <comp ref="C5">
       <value>100n 100V</value>
@@ -105,7 +105,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>16709251-3a61-42ec-90a9-3857ca3674e1</tstamps>
+      <tstamps>cdea2dbf-c560-4390-b3f1-c94bc0eb61d2</tstamps>
     </comp>
     <comp ref="C6">
       <value>100n</value>
@@ -121,7 +121,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7a347c68-d365-4b22-9839-5da7b2d39106</tstamps>
+      <tstamps>b970e1cb-21cf-4220-9f24-b22a26f50a87</tstamps>
     </comp>
     <comp ref="C7">
       <value>1u</value>
@@ -137,7 +137,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a8390cbb-db98-4526-a6dd-39c7779aad37</tstamps>
+      <tstamps>e827f360-4c2c-40fe-b1f2-c094062020a6</tstamps>
     </comp>
     <comp ref="C8">
       <value>22u 25V</value>
@@ -153,7 +153,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>456033ec-e21e-4613-97ce-d849073d4b1c</tstamps>
+      <tstamps>5cdc809e-1629-433f-877d-8f2d769db30d</tstamps>
     </comp>
     <comp ref="C9">
       <value>22u 25V</value>
@@ -169,7 +169,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c8263722-4471-4f39-be36-9ac30a36845e</tstamps>
+      <tstamps>b6916d17-385d-4621-a8ce-be062194374c</tstamps>
     </comp>
     <comp ref="C10">
       <value>4.7u 100V</value>
@@ -185,7 +185,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>17582a06-19ed-4f93-b950-09d64aef32c8</tstamps>
+      <tstamps>bc6c04fd-bc6c-4ed5-8af4-ea9917a75ddb</tstamps>
     </comp>
     <comp ref="C11">
       <value>100n 100V</value>
@@ -201,7 +201,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8f7490b2-7c2f-4b3a-9de5-533ad45e9e54</tstamps>
+      <tstamps>c7c74d06-d6f5-41e9-83c3-69f1919437cc</tstamps>
     </comp>
     <comp ref="C12">
       <value>100n</value>
@@ -217,7 +217,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ba0513d4-6cb6-46e9-afdb-c04d3b762591</tstamps>
+      <tstamps>437b4ffe-b3b7-4c7a-90a7-f9a8923c8ba3</tstamps>
     </comp>
     <comp ref="C13">
       <value>1u</value>
@@ -233,7 +233,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a3b28316-ee6c-498b-8032-79165ffae1bc</tstamps>
+      <tstamps>2a6fa7e2-20fa-41c9-9197-2a34eb25c482</tstamps>
     </comp>
     <comp ref="C14">
       <value>22u 16V</value>
@@ -249,7 +249,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2b1b6859-87bc-4134-9ea7-4acc09690f68</tstamps>
+      <tstamps>deb7bde4-5af3-40cc-b4e8-f4b693d99463</tstamps>
     </comp>
     <comp ref="C15">
       <value>22u 16V</value>
@@ -265,7 +265,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ef503cdd-383e-4459-8def-c21b4fc19759</tstamps>
+      <tstamps>2f2afdf0-3347-46d8-8b6f-f9f76f270cea</tstamps>
     </comp>
     <comp ref="C16">
       <value>4.7u 100V</value>
@@ -281,7 +281,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>acc3e139-059a-49b0-afa6-36808cd99c4f</tstamps>
+      <tstamps>d060586f-fac3-4aa5-bf96-961f36c9193b</tstamps>
     </comp>
     <comp ref="C17">
       <value>100n 100V</value>
@@ -297,7 +297,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>81566740-90ef-4a79-b86f-b772f90ac70f</tstamps>
+      <tstamps>4dab7db4-6950-4848-8ddd-af254e7846a4</tstamps>
     </comp>
     <comp ref="C18">
       <value>100n</value>
@@ -313,7 +313,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b68f9d6e-2b00-46fb-8e0c-faf546b9ec42</tstamps>
+      <tstamps>acf8abbb-1326-462f-ac8c-a104d4a5d407</tstamps>
     </comp>
     <comp ref="C19">
       <value>1u</value>
@@ -329,7 +329,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ad515801-ab0d-4ab0-b11c-14bc3b7c3756</tstamps>
+      <tstamps>61b6c01a-2f87-435f-8ce8-d65d5fe601c3</tstamps>
     </comp>
     <comp ref="C20">
       <value>22u 10V</value>
@@ -345,7 +345,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b6cafe78-00fd-488c-9bb7-9c9aecbd189a</tstamps>
+      <tstamps>67cc70b7-e39f-45ff-8881-a87991569a1f</tstamps>
     </comp>
     <comp ref="C21">
       <value>22u 10V</value>
@@ -361,7 +361,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>63a46f19-1f8f-423c-9278-0f0458ab7b27</tstamps>
+      <tstamps>40ca361d-4306-4750-8994-091ef6531a12</tstamps>
     </comp>
     <comp ref="C22">
       <value>1u</value>
@@ -377,7 +377,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1c51e61c-1fd1-4522-a4b1-cc408afd4ceb</tstamps>
+      <tstamps>3548930d-4191-4d57-8875-4d97ec25bf8a</tstamps>
     </comp>
     <comp ref="C23">
       <value>100n</value>
@@ -393,7 +393,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a54526c8-1033-459d-ab21-24b30d690822</tstamps>
+      <tstamps>951fb4d1-77ab-4782-8e5f-b6684f0ee8ea</tstamps>
     </comp>
     <comp ref="C24">
       <value>100n</value>
@@ -409,7 +409,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6360dd8c-ab28-48b7-b385-60cced029ed1</tstamps>
+      <tstamps>3999669a-dca1-44da-aa4b-160ba80c5b64</tstamps>
     </comp>
     <comp ref="C25">
       <value>100n</value>
@@ -425,7 +425,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b38628f1-df8b-40a8-a9e8-b1969911e075</tstamps>
+      <tstamps>1f927c10-70ad-4631-9678-ee947bf2542d</tstamps>
     </comp>
     <comp ref="C26">
       <value>100n</value>
@@ -441,7 +441,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>29763d04-3130-4faf-a95f-2c36d6862658</tstamps>
+      <tstamps>d79d4027-6710-4d33-a88e-b4ce26e5bd95</tstamps>
     </comp>
     <comp ref="C27">
       <value>100n</value>
@@ -457,7 +457,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>24092485-ed9a-4698-ab82-3f3260ed884c</tstamps>
+      <tstamps>a91e2772-7569-4279-8224-4034f92559d3</tstamps>
     </comp>
     <comp ref="C28">
       <value>4.7u</value>
@@ -473,7 +473,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0baffdf8-2606-4983-bf1d-6d58b169801d</tstamps>
+      <tstamps>9242f100-894d-4abb-a9a7-ca1a453375ef</tstamps>
     </comp>
     <comp ref="C29">
       <value>100n</value>
@@ -489,7 +489,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>01796180-82b7-4947-a345-5daa3f6b394f</tstamps>
+      <tstamps>32258ba5-7441-4c3d-8b1b-c3145efb4ea0</tstamps>
     </comp>
     <comp ref="C30">
       <value>100n</value>
@@ -505,7 +505,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>efdbedc3-6808-4d2e-808c-80c1a8cdff58</tstamps>
+      <tstamps>6b67085f-05e9-4421-99ba-d4c4e514924b</tstamps>
     </comp>
     <comp ref="C31">
       <value>12p</value>
@@ -521,7 +521,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d6c50743-365f-4005-b9c2-f7a369ee3468</tstamps>
+      <tstamps>07815f8a-190e-4ef5-98f0-17a825597b23</tstamps>
     </comp>
     <comp ref="C32">
       <value>12p</value>
@@ -537,7 +537,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>378c29bf-b383-4197-a6f6-e15bde7bf39a</tstamps>
+      <tstamps>4d078c7a-f010-4998-bf5d-6a9589d6aa47</tstamps>
     </comp>
     <comp ref="C33">
       <value>100n 50V</value>
@@ -553,7 +553,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2c24303d-251b-4174-91c2-99ef076255e7</tstamps>
+      <tstamps>ae3a45bf-e79b-486f-9119-14203b4e7f52</tstamps>
     </comp>
     <comp ref="C34">
       <value>100n 50V</value>
@@ -569,7 +569,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0e08c02d-fb19-4452-9146-ac5140cc8c40</tstamps>
+      <tstamps>375f692d-f471-4152-b871-96a58f24749e</tstamps>
     </comp>
     <comp ref="C35">
       <value>100n 50V</value>
@@ -585,7 +585,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>25794506-0699-4b78-b210-486bd82be0f7</tstamps>
+      <tstamps>896c5db8-3c8c-4739-a363-e43b73081b35</tstamps>
     </comp>
     <comp ref="C36">
       <value>100n 50V</value>
@@ -601,23 +601,24 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>20e09452-13e7-4793-917f-8a05d5610166</tstamps>
+      <tstamps>46d1d5f9-22a3-4b7a-af71-076ca247eb29</tstamps>
     </comp>
     <comp ref="C37">
-      <value>1u 25V</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <value>22u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
+        <field name="MPN">Murata GRM21BR61E226ME44</field>
+        <field name="Source">datasheet: SLES242H 2.1.2.3, VDD 22-47 uF + 0.1-1 uF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="MPN" value="Murata GRM21BR61E226ME44"/>
+      <property name="Source" value="datasheet: SLES242H 2.1.2.3, VDD 22-47 uF + 0.1-1 uF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7f18d9a5-b4bc-4ae7-8931-97c7480ec2f2</tstamps>
+      <tstamps>e8133c03-2fb2-42ba-bdcc-0cddaea7d83d</tstamps>
     </comp>
     <comp ref="C38">
       <value>1u 25V</value>
@@ -633,7 +634,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6b05cbb4-2a4d-4dee-bc17-80d276fa95c1</tstamps>
+      <tstamps>36973856-88a3-49cc-9bc8-e930687e2df4</tstamps>
     </comp>
     <comp ref="C39">
       <value>1u 25V</value>
@@ -649,7 +650,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e08d4ff2-606f-4915-b1e2-629156d48f0e</tstamps>
+      <tstamps>d1f363d7-d60f-409f-8133-0f704181078f</tstamps>
     </comp>
     <comp ref="C40">
       <value>1u 25V</value>
@@ -665,39 +666,39 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1287e8c5-ac22-46a5-bd9d-beb27fa87e94</tstamps>
+      <tstamps>a0b68336-d54c-4226-8d76-27ef6fc529c7</tstamps>
     </comp>
     <comp ref="C41">
-      <value>1u</value>
+      <value>1u 25V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: VREG needs a capacitor</field>
+        <field name="Source">design: GVDD / VDD decoupling</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: VREG needs a capacitor"/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2afb981-d02c-4cf2-8739-264e07f81ce2</tstamps>
+      <tstamps>8e1fe222-e889-410b-a8b0-697510fbc682</tstamps>
     </comp>
     <comp ref="C42">
-      <value>2.2u 100V</value>
-      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+        <field name="Source">datasheet: Table 4-1, VREG 0.1 uF to AGND</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="Source" value="datasheet: Table 4-1, VREG 0.1 uF to AGND"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f61b7c08-84a4-4c33-9b91-cbcc2314efe0</tstamps>
+      <tstamps>02c43cfe-f81c-4f8a-8cf9-9f3bbc5148da</tstamps>
     </comp>
     <comp ref="C43">
       <value>2.2u 100V</value>
@@ -713,233 +714,346 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f7d1ba41-19c8-4375-aa63-a52c04fef48c</tstamps>
+      <tstamps>1b8f884d-d09f-43bb-a0d5-35b9b1a7dc63</tstamps>
     </comp>
     <comp ref="C44">
-      <value>100n 50V</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <value>2.2u 100V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4c589c4f-3d65-401c-b4d5-cedd8d2a830f</tstamps>
+      <tstamps>a528840d-f55b-4565-a493-9741ba276e4f</tstamps>
     </comp>
     <comp ref="C45">
-      <value>100n 50V</value>
+      <value>100n 100V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>86de4796-46c4-4a81-89c8-d4191896cf71</tstamps>
+      <tstamps>4664086c-e751-4f60-ab5b-f8118a63387b</tstamps>
     </comp>
     <comp ref="C46">
-      <value>100n 50V</value>
+      <value>100n 100V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>37eeb732-f4e3-48c4-8ada-298e3a87f75d</tstamps>
+      <tstamps>ddcd18c3-759b-48ea-b18a-50aa56536996</tstamps>
     </comp>
     <comp ref="C47">
-      <value>100n 50V</value>
+      <value>100n 100V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e55bc45d-6091-465d-8154-8ffb6162852b</tstamps>
+      <tstamps>9de55d0c-09fa-4ab4-9576-3021185bb837</tstamps>
     </comp>
     <comp ref="C48">
-      <value>1u 25V</value>
+      <value>100n 100V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b433b81b-90f0-464e-8b1c-dc57151aa35f</tstamps>
+      <tstamps>db054f16-224c-4364-98f4-f08270be7dc5</tstamps>
     </comp>
     <comp ref="C49">
-      <value>1u 25V</value>
+      <value>100n 50V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3d5d3fd4-f6f7-4d6d-a4f4-19d3dc46b5cf</tstamps>
+      <tstamps>b8a01173-5b45-4598-84cb-eb4f555ba732</tstamps>
     </comp>
     <comp ref="C50">
-      <value>1u 25V</value>
+      <value>100n 50V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e28446d4-bad5-40af-b4fc-f146186396e8</tstamps>
+      <tstamps>c263c210-e67d-4402-8aff-ba674c3650b3</tstamps>
     </comp>
     <comp ref="C51">
-      <value>1u 25V</value>
+      <value>100n 50V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5d4ab454-25f6-4007-87f2-c3310597bb7a</tstamps>
+      <tstamps>052627dc-7a9e-458e-89ef-05f6c9ae0dca</tstamps>
     </comp>
     <comp ref="C52">
-      <value>1u</value>
+      <value>100n 50V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: VREG needs a capacitor</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: VREG needs a capacitor"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f38c1e86-6254-4ac1-91bd-afcb34a29e55</tstamps>
+      <tstamps>72c57564-33d7-4cb7-84eb-634328e12782</tstamps>
     </comp>
     <comp ref="C53">
-      <value>2.2u 100V</value>
-      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <value>22u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+        <field name="MPN">Murata GRM21BR61E226ME44</field>
+        <field name="Source">datasheet: SLES242H 2.1.2.3, VDD 22-47 uF + 0.1-1 uF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="MPN" value="Murata GRM21BR61E226ME44"/>
+      <property name="Source" value="datasheet: SLES242H 2.1.2.3, VDD 22-47 uF + 0.1-1 uF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6f27a289-0e9f-40c2-b9c7-44c65467675d</tstamps>
+      <tstamps>6f310d9d-d0b1-4911-b43b-aadc8ab19c65</tstamps>
     </comp>
     <comp ref="C54">
-      <value>2.2u 100V</value>
-      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+        <field name="Source">design: GVDD / VDD decoupling</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c5225067-bfee-45a8-b6dc-c11c2976e9e6</tstamps>
+      <tstamps>5d260250-e3bf-4d18-91ab-d886e4dee016</tstamps>
     </comp>
     <comp ref="C55">
-      <value>100n 50V</value>
+      <value>1u 25V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">design: GVDD / VDD decoupling</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f25b5dbc-1a71-4bea-89a7-782115001cf1</tstamps>
+      <tstamps>64d4cc26-cb44-450b-a8b5-02e91ba4af75</tstamps>
     </comp>
     <comp ref="C56">
-      <value>100n 50V</value>
+      <value>1u 25V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">design: GVDD / VDD decoupling</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f48713d7-a1e6-4382-b243-56a1ddcadbee</tstamps>
+      <tstamps>f9ee7164-0b66-48de-9c20-09515d47d5cd</tstamps>
     </comp>
     <comp ref="C57">
-      <value>100n 50V</value>
+      <value>1u 25V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: bootstrap 33-220 nF</field>
+        <field name="Source">design: GVDD / VDD decoupling</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>297681fd-5d4f-4b84-adb7-b24d6b58c022</tstamps>
+      <tstamps>641da445-fd05-4557-9372-0667c5b81d5d</tstamps>
     </comp>
     <comp ref="C58">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: Table 4-1, VREG 0.1 uF to AGND</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: Table 4-1, VREG 0.1 uF to AGND"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1793de1f-189c-4369-913b-60f602697055</tstamps>
+    </comp>
+    <comp ref="C59">
+      <value>2.2u 100V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>815c875c-2672-4f8b-ac54-54018e1afef8</tstamps>
+    </comp>
+    <comp ref="C60">
+      <value>2.2u 100V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c461febf-79f0-4e77-861e-6e3166fc9ba2</tstamps>
+    </comp>
+    <comp ref="C61">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e422098-2aa4-4882-ba05-c1f2b3ca1669</tstamps>
+    </comp>
+    <comp ref="C62">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9eac235-cf53-46ef-95f4-b9fa516bcd55</tstamps>
+    </comp>
+    <comp ref="C63">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2552ca1-7771-465c-ae8d-0a5584aa0384</tstamps>
+    </comp>
+    <comp ref="C64">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c01cb5e3-c2e1-4e68-a350-690935d1f809</tstamps>
+    </comp>
+    <comp ref="C65">
       <value>100n 50V</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
@@ -953,201 +1067,250 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b275b7ae-d08f-4ba8-bd9d-a0aef5738fd9</tstamps>
-    </comp>
-    <comp ref="C59">
-      <value>1u 25V</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>ffe7e557-8101-4cd5-8673-95ec499bca0e</tstamps>
-    </comp>
-    <comp ref="C60">
-      <value>1u 25V</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>90751e4a-3353-4b5d-bee3-8ef5776e9740</tstamps>
-    </comp>
-    <comp ref="C61">
-      <value>1u 25V</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>ab41b836-a80d-44b9-8419-21422b6609ad</tstamps>
-    </comp>
-    <comp ref="C62">
-      <value>1u 25V</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">design: GVDD / VDD decoupling</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: GVDD / VDD decoupling"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d2114c92-9190-4458-8a7d-d015c5c7027f</tstamps>
-    </comp>
-    <comp ref="C63">
-      <value>1u</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">datasheet: VREG needs a capacitor</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: VREG needs a capacitor"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a0a3a559-f083-4a9a-b6f0-f4b99591cd69</tstamps>
-    </comp>
-    <comp ref="C64">
-      <value>2.2u 100V</value>
-      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
-      <fields>
-        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>54d466fb-439c-4d3b-aea9-bccd2f19a914</tstamps>
-    </comp>
-    <comp ref="C65">
-      <value>2.2u 100V</value>
-      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
-      <fields>
-        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Unpolarized capacitor"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>e49221f3-01f3-45f3-ace2-a228821cdbae</tstamps>
+      <tstamps>d9c93ade-6ac6-4b95-9c18-344969ab7c09</tstamps>
     </comp>
     <comp ref="C66">
-      <value>1n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <value>100n 50V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: 100 ns filter at the amplifier input</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a7bd2da6-1a5b-4c7c-8657-4980d86876cc</tstamps>
+      <tstamps>d148cfea-7c7a-4fa3-aab0-766c6ad2ad1c</tstamps>
     </comp>
     <comp ref="C67">
-      <value>1n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <value>100n 50V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: 100 ns filter at the amplifier input</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6c080a33-b9eb-4ddb-b491-e2d5f773c392</tstamps>
+      <tstamps>b542b1a9-b7b6-467d-a712-9cc80654771f</tstamps>
     </comp>
     <comp ref="C68">
-      <value>1n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <value>100n 50V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: 100 ns filter at the amplifier input</field>
+        <field name="Source">datasheet: bootstrap 33-220 nF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Source" value="datasheet: bootstrap 33-220 nF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>33792979-3a9c-4cdc-8b12-7e989ba94e8c</tstamps>
+      <tstamps>ddddef7a-a43c-49c5-bf8b-f3d13ba5ed7a</tstamps>
     </comp>
     <comp ref="C69">
-      <value>1n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <value>22u 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Source">design: 100 ns filter at the amplifier input</field>
+        <field name="MPN">Murata GRM21BR61E226ME44</field>
+        <field name="Source">datasheet: SLES242H 2.1.2.3, VDD 22-47 uF + 0.1-1 uF</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="MPN" value="Murata GRM21BR61E226ME44"/>
+      <property name="Source" value="datasheet: SLES242H 2.1.2.3, VDD 22-47 uF + 0.1-1 uF"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>05f9c7df-212e-403d-9da3-d3b1ce31ade2</tstamps>
+      <tstamps>5e9680af-a3e0-4cf5-bc06-c1d81920aa6a</tstamps>
     </comp>
     <comp ref="C70">
-      <value>1n</value>
-      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: 100 ns filter at the amplifier input</field>
+        <field name="Source">design: GVDD / VDD decoupling</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>df9f50e0-a061-46af-a5a1-a9e70729fa38</tstamps>
+      <tstamps>d0ec9c51-4761-4a4d-b429-cbf9e1e39a3a</tstamps>
     </comp>
     <comp ref="C71">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">design: GVDD / VDD decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>873c1b48-991f-478f-976c-8ae8be19913a</tstamps>
+    </comp>
+    <comp ref="C72">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">design: GVDD / VDD decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1522219e-fa7a-4bac-a892-24bd58ad39ef</tstamps>
+    </comp>
+    <comp ref="C73">
+      <value>1u 25V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">design: GVDD / VDD decoupling</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: GVDD / VDD decoupling"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c5284fd-19ed-4f2c-bd77-5c0b65356987</tstamps>
+    </comp>
+    <comp ref="C74">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: Table 4-1, VREG 0.1 uF to AGND</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: Table 4-1, VREG 0.1 uF to AGND"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86a5b10a-c31f-4362-9e01-afb507fa51cc</tstamps>
+    </comp>
+    <comp ref="C75">
+      <value>2.2u 100V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18475095-6af7-4c8b-b8e3-7090dec3ac4c</tstamps>
+    </comp>
+    <comp ref="C76">
+      <value>2.2u 100V</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Source">design: PVDD decoupling at each PVDD pair</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: PVDD decoupling at each PVDD pair"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4eab80c8-64e5-418c-bb36-a2d8bf6c02b2</tstamps>
+    </comp>
+    <comp ref="C77">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46170579-e40c-4616-a159-e629dc751560</tstamps>
+    </comp>
+    <comp ref="C78">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>294cade2-b8a7-4b5c-9229-2389f1f61709</tstamps>
+    </comp>
+    <comp ref="C79">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>670973fc-b3a4-4fee-9fbe-9b1f0e0efbe7</tstamps>
+    </comp>
+    <comp ref="C80">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 4.1.3, a ceramic capacitor at each PVDD_X pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d8705c3-5ba8-41ca-8b87-6a8220cd2de9</tstamps>
+    </comp>
+    <comp ref="C81">
       <value>1n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1161,9 +1324,89 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>30875713-ee4d-46c0-96a7-f534cd1fe6e6</tstamps>
+      <tstamps>efc48047-e9fa-468d-a333-ae766965991b</tstamps>
     </comp>
-    <comp ref="C72">
+    <comp ref="C82">
+      <value>1n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: 100 ns filter at the amplifier input</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>506c25b7-f1c5-414f-a4e0-a7264cfd0c95</tstamps>
+    </comp>
+    <comp ref="C83">
+      <value>1n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: 100 ns filter at the amplifier input</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8627990-d870-47ce-a6b1-4c8d4f6e617f</tstamps>
+    </comp>
+    <comp ref="C84">
+      <value>1n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: 100 ns filter at the amplifier input</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9dc5ebfd-5a21-46b3-8139-c419d0eb83a6</tstamps>
+    </comp>
+    <comp ref="C85">
+      <value>1n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: 100 ns filter at the amplifier input</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13604f2c-14d8-4327-aba4-ba9a1e68bdca</tstamps>
+    </comp>
+    <comp ref="C86">
+      <value>1n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: 100 ns filter at the amplifier input</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: 100 ns filter at the amplifier input"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63dfbc70-8da1-4344-96ce-b8bb27b94572</tstamps>
+    </comp>
+    <comp ref="C87">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1177,9 +1420,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8d6be08a-9006-4ef3-8108-14c5f00a563f</tstamps>
+      <tstamps>ecdaec92-3aed-45bd-9226-a3ff2761d931</tstamps>
     </comp>
-    <comp ref="C73">
+    <comp ref="C88">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1193,9 +1436,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00e7a058-6795-4ec4-8c59-820e946b72f0</tstamps>
+      <tstamps>745e36f0-aae7-4c35-b9a2-47aba8f30d70</tstamps>
     </comp>
-    <comp ref="C74">
+    <comp ref="C89">
       <value>10u</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
@@ -1209,9 +1452,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bbbd812c-ecf0-4c65-985b-837e215956f4</tstamps>
+      <tstamps>3f83999c-1796-431d-adb1-02547eb93066</tstamps>
     </comp>
-    <comp ref="C75">
+    <comp ref="C90">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1225,9 +1468,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c1d93731-ea4c-44cf-a977-c5a5cafcf9f4</tstamps>
+      <tstamps>a4bca677-5260-4306-a814-ca921e815156</tstamps>
     </comp>
-    <comp ref="C76">
+    <comp ref="C91">
       <value>10n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1241,9 +1484,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>436a13b0-f9ef-4bca-bab5-800e5ecf64d1</tstamps>
+      <tstamps>7875f557-b6fa-4cbc-825b-f50b8c668719</tstamps>
     </comp>
-    <comp ref="C77">
+    <comp ref="C92">
       <value>10n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1257,9 +1500,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b754e435-02a2-4bd0-be26-a2b1fbc67c14</tstamps>
+      <tstamps>c6d25555-a13f-4c9a-9ba5-956c9af56d7c</tstamps>
     </comp>
-    <comp ref="C78">
+    <comp ref="C93">
       <value>10n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1273,9 +1516,9 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>29976a35-26a3-4229-9487-5af873af8f30</tstamps>
+      <tstamps>f96b22dd-e630-4d09-a780-41b185f2ac5d</tstamps>
     </comp>
-    <comp ref="C79">
+    <comp ref="C94">
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
       <fields>
@@ -1289,24 +1532,24 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4b63ba08-116e-4787-889a-03ae840faf10</tstamps>
+      <tstamps>4d302517-44ab-444f-9d1e-357213cd092f</tstamps>
     </comp>
     <comp ref="D1">
       <value>SMAJ33A</value>
       <footprint>Diode_SMD:D_SMA</footprint>
       <fields>
         <field name="MPN">Littelfuse SMAJ33A</field>
-        <field name="Source">datasheet: SMAJ series, VR 33 V; clamps surges, reverse polarity opens F1</field>
+        <field name="Source">web summary of the Littelfuse SMAJ page (PDF not downloadable here): VR 33 V, VC 53.3 V; the Diodes SMBJ33A datasheet DS19002 gives the same VC; below the 65 V of the LMR36510 and the 70 V transient limit of the DRV8412</field>
       </fields>
       <libsource lib="Diode" part="SMAJ33A" description="400W unidirectional Transient Voltage Suppressor, 33.0Vr, SMA(DO-214AC)"/>
       <property name="MPN" value="Littelfuse SMAJ33A"/>
-      <property name="Source" value="datasheet: SMAJ series, VR 33 V; clamps surges, reverse polarity opens F1"/>
+      <property name="Source" value="web summary of the Littelfuse SMAJ page (PDF not downloadable here): VR 33 V, VC 53.3 V; the Diodes SMBJ33A datasheet DS19002 gives the same VC; below the 65 V of the LMR36510 and the 70 V transient limit of the DRV8412"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="400W unidirectional Transient Voltage Suppressor, 33.0Vr, SMA(DO-214AC)"/>
       <property name="ki_keywords" value="unidirectional diode TVS voltage suppressor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1a18fe6d-553e-461e-8891-aafe7472e018</tstamps>
+      <tstamps>5841b35d-ad9c-48d2-a2a2-34d3c8ec52c6</tstamps>
     </comp>
     <comp ref="D2">
       <value>green</value>
@@ -1322,7 +1565,7 @@
       <property name="ki_description" value="Light emitting diode"/>
       <property name="ki_keywords" value="LED diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b112c47f-8d42-4799-b885-42422c3ff824</tstamps>
+      <tstamps>a5f25755-5a91-4087-b30a-976e8ccc1ac2</tstamps>
     </comp>
     <comp ref="D3">
       <value>red</value>
@@ -1338,7 +1581,7 @@
       <property name="ki_description" value="Light emitting diode"/>
       <property name="ki_keywords" value="LED diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2b85814-cb07-4106-af9a-0645de9760f1</tstamps>
+      <tstamps>91e9128a-6f01-4232-b469-8b3a90761853</tstamps>
     </comp>
     <comp ref="D4">
       <value>yellow</value>
@@ -1354,7 +1597,7 @@
       <property name="ki_description" value="Light emitting diode"/>
       <property name="ki_keywords" value="LED diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c2d80853-89ca-4cd0-b44e-4203e3b2a019</tstamps>
+      <tstamps>89e16de9-1fb2-4349-978b-adc3c5a265c2</tstamps>
     </comp>
     <comp ref="D5">
       <value>green</value>
@@ -1370,7 +1613,7 @@
       <property name="ki_description" value="Light emitting diode"/>
       <property name="ki_keywords" value="LED diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>94e11992-0742-4b91-a6b7-de13fb924694</tstamps>
+      <tstamps>2b246b0c-4ba7-4014-9732-455bab527487</tstamps>
     </comp>
     <comp ref="F1">
       <value>5A slow</value>
@@ -1387,7 +1630,7 @@
       <property name="ki_description" value="Fuse"/>
       <property name="ki_keywords" value="fuse"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c549b7e5-1ba2-403b-989b-a0706f251e63</tstamps>
+      <tstamps>47dbe297-18e9-4bd9-809e-a5c4d006457c</tstamps>
     </comp>
     <comp ref="FB1">
       <value>600R@100MHz</value>
@@ -1404,7 +1647,7 @@
       <property name="ki_description" value="Ferrite bead"/>
       <property name="ki_keywords" value="L ferrite bead inductor filter"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9042db67-4fce-4894-a17d-ce9a2b030022</tstamps>
+      <tstamps>beea573e-15c1-491d-8824-303a636f7b3f</tstamps>
     </comp>
     <comp ref="H1">
       <value>M3</value>
@@ -1420,7 +1663,7 @@
       <property name="ki_description" value="Mounting Hole with connection"/>
       <property name="ki_keywords" value="mounting hole"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3bd66d61-97e6-4959-9ce6-5d25e62b45cb</tstamps>
+      <tstamps>d7a9eab8-f885-4791-9b65-3f29f0885cb3</tstamps>
     </comp>
     <comp ref="H2">
       <value>M3</value>
@@ -1436,7 +1679,7 @@
       <property name="ki_description" value="Mounting Hole with connection"/>
       <property name="ki_keywords" value="mounting hole"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>21def08b-c81c-43e4-8a52-3f8723f6c53f</tstamps>
+      <tstamps>c6d90bee-3052-4336-825d-7bc185152a63</tstamps>
     </comp>
     <comp ref="H3">
       <value>M3</value>
@@ -1452,7 +1695,7 @@
       <property name="ki_description" value="Mounting Hole with connection"/>
       <property name="ki_keywords" value="mounting hole"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>523fe3e4-ad4d-4f5c-8cd3-ccd9eddf3e04</tstamps>
+      <tstamps>11c864a2-9bb8-4dd1-919c-c0c8f1306b0a</tstamps>
     </comp>
     <comp ref="H4">
       <value>M3</value>
@@ -1468,7 +1711,7 @@
       <property name="ki_description" value="Mounting Hole with connection"/>
       <property name="ki_keywords" value="mounting hole"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>722e7ff5-8348-4484-8be6-951153e0ab21</tstamps>
+      <tstamps>ada95e1b-4ba6-4210-852c-9a630fcfeef6</tstamps>
     </comp>
     <comp ref="J1">
       <value>24V IN</value>
@@ -1485,7 +1728,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>80f06533-3bb7-4647-9c42-0f727a4de435</tstamps>
+      <tstamps>74b96a9e-3dd0-43bc-9b3c-4aa4e156b9c5</tstamps>
     </comp>
     <comp ref="J2">
       <value>THETA1 MOTOR</value>
@@ -1502,7 +1745,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>befbb489-aa3d-4479-aa33-a37cdf579694</tstamps>
+      <tstamps>e0e7a2b1-3694-401d-9a8c-0d7732ee3eae</tstamps>
     </comp>
     <comp ref="J3">
       <value>THETA2 MOTOR</value>
@@ -1519,7 +1762,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>53eac222-a158-46c6-85ca-abd1fecef2c8</tstamps>
+      <tstamps>f7bfd6c8-7400-4239-8657-cea9386dafba</tstamps>
     </comp>
     <comp ref="J4">
       <value>Z MOTOR + BRAKE</value>
@@ -1536,7 +1779,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f44591b0-8f6b-44d4-991c-8e4ee8a6704b</tstamps>
+      <tstamps>62f4d619-2dc3-4a7e-a2c7-69c3530ebede</tstamps>
     </comp>
     <comp ref="J5">
       <value>SPARE OUT</value>
@@ -1553,7 +1796,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2332baac-88c5-4049-94a3-9a372b223b2a</tstamps>
+      <tstamps>2aa4d2c6-acd7-47f3-82d1-2d0748389ab7</tstamps>
     </comp>
     <comp ref="J6">
       <value>ENCODER 1</value>
@@ -1570,7 +1813,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>23c006bb-e483-4f58-a694-c9ab2c7044d5</tstamps>
+      <tstamps>bfcb0250-4e2f-431c-8491-7ebe55fe9f95</tstamps>
     </comp>
     <comp ref="J7">
       <value>ENCODER 2</value>
@@ -1587,7 +1830,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ce930f55-53e8-4b24-851d-22ee1ae7eb49</tstamps>
+      <tstamps>171d60f2-8d51-4ad2-b944-214443c0227a</tstamps>
     </comp>
     <comp ref="J8">
       <value>CAN</value>
@@ -1604,7 +1847,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>113570e9-2633-4618-bef3-22fe5f117d3b</tstamps>
+      <tstamps>30d4144f-2fad-4462-9382-c624301aaf31</tstamps>
     </comp>
     <comp ref="J9">
       <value>CAN</value>
@@ -1621,7 +1864,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fb83c1c4-a151-48f5-a9ab-09250820fd38</tstamps>
+      <tstamps>6e9c5105-8898-446e-8f71-1049d956eea0</tstamps>
     </comp>
     <comp ref="J10">
       <value>SWD</value>
@@ -1638,7 +1881,7 @@
       <property name="ki_description" value="Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface"/>
       <property name="ki_keywords" value="Cortex Debug Connector ARM SWD JTAG"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>df294f51-8f7a-4663-904f-d98403f3f264</tstamps>
+      <tstamps>de39e1c9-dce3-4847-839c-80bd4aa53bdf</tstamps>
     </comp>
     <comp ref="J11">
       <value>Z SENSORS</value>
@@ -1655,7 +1898,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>778bf8a3-1c6c-4129-b90d-d68750ecdef7</tstamps>
+      <tstamps>50d9059c-16b1-4052-9a16-48afe043b91b</tstamps>
     </comp>
     <comp ref="JP1">
       <value>TERM</value>
@@ -1671,7 +1914,7 @@
       <property name="ki_description" value="Solder Jumper, 2-pole, open"/>
       <property name="ki_keywords" value="solder jumper SPST"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ba76d250-6d8a-4745-9c3f-34f02565c971</tstamps>
+      <tstamps>ed471a32-6690-4ae4-8b76-dedbf8ac25ef</tstamps>
     </comp>
     <comp ref="L8">
       <value>47u</value>
@@ -1688,7 +1931,7 @@
       <property name="ki_description" value="Inductor"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cf599f63-0da6-41ee-b974-32c7b07236b1</tstamps>
+      <tstamps>2eb996c7-d661-46a2-a2ad-1000bf7b9316</tstamps>
     </comp>
     <comp ref="L9">
       <value>33u</value>
@@ -1705,7 +1948,7 @@
       <property name="ki_description" value="Inductor"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0ccb5b27-3888-4a26-8044-4a0ac7176232</tstamps>
+      <tstamps>c1ce29d4-3e2d-4db4-a030-764f47fbbd12</tstamps>
     </comp>
     <comp ref="L10">
       <value>22u</value>
@@ -1722,7 +1965,7 @@
       <property name="ki_description" value="Inductor"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8929fcf8-6017-477d-9b35-1acdcb08875b</tstamps>
+      <tstamps>9ea8fa93-8ab4-4714-b7a5-4c769fcc5df1</tstamps>
     </comp>
     <comp ref="R1">
       <value>100k</value>
@@ -1738,7 +1981,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f52ae9d2-e2f2-4d61-b116-ec47862b4494</tstamps>
+      <tstamps>cc8ed52a-7105-42cc-ba48-3786d3674baf</tstamps>
     </comp>
     <comp ref="R2">
       <value>9.09k</value>
@@ -1754,7 +1997,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d64515ca-b195-4bed-874a-6794c9df29c5</tstamps>
+      <tstamps>f5e5c257-8f3e-44f7-b838-26946b27a178</tstamps>
     </comp>
     <comp ref="R3">
       <value>100k</value>
@@ -1770,7 +2013,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c5f305ff-5164-4b25-8c27-11d252e738dc</tstamps>
+      <tstamps>fecea24d-8d73-46e2-a910-f3660f3c18ac</tstamps>
     </comp>
     <comp ref="R4">
       <value>24.9k</value>
@@ -1786,7 +2029,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dbeb4aa2-56b9-433b-b0fe-4f38e11c31e5</tstamps>
+      <tstamps>afaf8f53-7f7c-4fce-9bdb-c1bb9dbefe57</tstamps>
     </comp>
     <comp ref="R5">
       <value>100k</value>
@@ -1802,7 +2045,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cbf7f79d-ff32-48ef-80ed-4ea0fa29e728</tstamps>
+      <tstamps>57ba8b4b-2301-4f19-bfe7-377c3b78a697</tstamps>
     </comp>
     <comp ref="R6">
       <value>43.2k</value>
@@ -1818,7 +2061,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c909541b-812c-44a7-92f2-b035b0636f2c</tstamps>
+      <tstamps>1b32ca05-cc81-497e-a849-8da037977721</tstamps>
     </comp>
     <comp ref="R7">
       <value>10k</value>
@@ -1834,108 +2077,60 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7cdcb8e3-b110-491f-a828-7b78a3850e02</tstamps>
+      <tstamps>b30fbbdf-049f-4dba-8af2-329db10527ca</tstamps>
     </comp>
     <comp ref="R8">
       <value>27k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">datasheet: OC_ADJ 24-200 k (CBC); 27 k = 9.7 A in the design example</field>
+        <field name="Source">datasheet: Table 4-1, OC_ADJ resistor to AGND, 24-200 k; 27 k = 9.7 A</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: OC_ADJ 24-200 k (CBC); 27 k = 9.7 A in the design example"/>
+      <property name="Source" value="datasheet: Table 4-1, OC_ADJ resistor to AGND, 24-200 k; 27 k = 9.7 A"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fd6b8a7c-d656-4fb9-883a-fcd87bf9b0f7</tstamps>
+      <tstamps>dcf6f879-f354-4eef-8f1f-1a479462bb1d</tstamps>
     </comp>
     <comp ref="R9">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <value>1</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Source">design: bridges off (Hi-Z) while the MCU is in reset; brake engaged</field>
+        <field name="Source">datasheet: SLES242H 3.4.4 / 4.1.3, 1 ohm between AGND and GND</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bridges off (Hi-Z) while the MCU is in reset; brake engaged"/>
+      <property name="Source" value="datasheet: SLES242H 3.4.4 / 4.1.3, 1 ohm between AGND and GND"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>36c4baca-dbdf-4465-93e5-669b1d703cd9</tstamps>
+      <tstamps>bd20acd6-24a8-455e-9f0c-6575eb901587</tstamps>
     </comp>
     <comp ref="R10">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: open-drain pull-up</field>
+        <field name="Source">design: bridges off (Hi-Z) while the MCU is in reset; brake engaged</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: open-drain pull-up"/>
+      <property name="Source" value="design: bridges off (Hi-Z) while the MCU is in reset; brake engaged"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ec6b9d91-9b9a-44bc-82f1-1bf9679a1639</tstamps>
+      <tstamps>95d6a64d-736b-46c9-b9db-a218326a32a4</tstamps>
     </comp>
     <comp ref="R11">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f90b1cee-d348-4fe1-84bc-a81e79d07d1f</tstamps>
-    </comp>
-    <comp ref="R12">
-      <value>27k</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">datasheet: OC_ADJ 24-200 k (CBC); 27 k = 9.7 A in the design example</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: OC_ADJ 24-200 k (CBC); 27 k = 9.7 A in the design example"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>de3b5df7-202e-4729-9666-8257d367688b</tstamps>
-    </comp>
-    <comp ref="R13">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design: bridges off (Hi-Z) while the MCU is in reset; brake engaged</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: bridges off (Hi-Z) while the MCU is in reset; brake engaged"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>4106eeca-84f2-4fe6-9d12-d92cd2422fd7</tstamps>
-    </comp>
-    <comp ref="R14">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
         <field name="Source">design: open-drain pull-up</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
@@ -1946,44 +2141,60 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>faaa7c5b-d272-4259-9afb-19a9b24707ec</tstamps>
+      <tstamps>734c0bb8-a312-48ad-859e-1edcaf5a5b32</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>709acd9e-6610-4ca0-95e5-62612dddd832</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: Table 4-1, OC_ADJ resistor to AGND, 24-200 k; 27 k = 9.7 A</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: Table 4-1, OC_ADJ resistor to AGND, 24-200 k; 27 k = 9.7 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b384f6b9-f319-44df-9eb8-e37616ab47fe</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>1</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 3.4.4 / 4.1.3, 1 ohm between AGND and GND</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 3.4.4 / 4.1.3, 1 ohm between AGND and GND"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d16b10bf-a963-4a8b-babe-89a3dda9c53f</tstamps>
     </comp>
     <comp ref="R15">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d4474505-847d-4977-a35a-83cc514a0d88</tstamps>
-    </comp>
-    <comp ref="R16">
-      <value>27k</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <fields>
-        <field name="Source">datasheet: OC_ADJ 24-200 k (CBC); 27 k = 9.7 A in the design example</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="datasheet: OC_ADJ 24-200 k (CBC); 27 k = 9.7 A in the design example"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>e379f939-7f5c-4bc6-b3e7-ab9ec3daa93b</tstamps>
-    </comp>
-    <comp ref="R17">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
         <field name="Source">design: bridges off (Hi-Z) while the MCU is in reset; brake engaged</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
@@ -1994,9 +2205,9 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a324c3b0-34e4-4ca1-8354-f4d413c94120</tstamps>
+      <tstamps>b93c4852-6bf9-4b40-98b6-86024c6a43b1</tstamps>
     </comp>
-    <comp ref="R18">
+    <comp ref="R16">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
@@ -2010,9 +2221,9 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>71be20a9-254e-4562-9739-66eda43a045e</tstamps>
+      <tstamps>3f8fc7d5-09b0-43f0-bacb-206626f12c2c</tstamps>
     </comp>
-    <comp ref="R19">
+    <comp ref="R17">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
@@ -2026,73 +2237,104 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>344d3857-4968-449b-a260-0c91f9b1e4a5</tstamps>
+      <tstamps>d1f2dc57-1087-42fe-a946-26fb7088f413</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>27k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: Table 4-1, OC_ADJ resistor to AGND, 24-200 k; 27 k = 9.7 A</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: Table 4-1, OC_ADJ resistor to AGND, 24-200 k; 27 k = 9.7 A"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d6bf543-3a51-4a31-b82c-9f91ff8b7d23</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>1</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">datasheet: SLES242H 3.4.4 / 4.1.3, 1 ohm between AGND and GND</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="datasheet: SLES242H 3.4.4 / 4.1.3, 1 ohm between AGND and GND"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6641cf53-7c92-4599-b732-984452357e2a</tstamps>
     </comp>
     <comp ref="R20">
-      <value>0.05 1W</value>
-      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="MPN">Vishay WSL2512R0500FEA</field>
-        <field name="Source">design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA</field>
+        <field name="Source">design: bridges off (Hi-Z) while the MCU is in reset; brake engaged</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="Vishay WSL2512R0500FEA"/>
-      <property name="Source" value="design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: bridges off (Hi-Z) while the MCU is in reset; brake engaged"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>58249fdb-e0cd-4e0d-b5df-08d1330ddf33</tstamps>
+      <tstamps>db5e002b-1208-4388-aa0b-84b9c442422f</tstamps>
     </comp>
     <comp ref="R21">
-      <value>1k</value>
+      <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: shunt to OPAMP input</field>
+        <field name="Source">design: open-drain pull-up</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: shunt to OPAMP input"/>
+      <property name="Source" value="design: open-drain pull-up"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>03d1cb35-1ede-4f3e-bd09-8235d2bc0432</tstamps>
+      <tstamps>916df5ce-97c4-4802-bf0d-7d12b4729350</tstamps>
     </comp>
     <comp ref="R22">
-      <value>15k</value>
+      <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: bias, 1.65 V mid-scale at PGA gain 8</field>
+        <field name="Source">design</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bias, 1.65 V mid-scale at PGA gain 8"/>
+      <property name="Source" value="design"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5f6027bd-125f-4d51-aa3a-e1e17adbe42f</tstamps>
+      <tstamps>3be68162-034a-4598-854c-b7b8d36926f5</tstamps>
     </comp>
     <comp ref="R23">
-      <value>0.05 1W</value>
+      <value>0.01 1W</value>
       <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="MPN">Vishay WSL2512R0500FEA</field>
-        <field name="Source">design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA</field>
+        <field name="MPN">Vishay WSL2512R0100FEA</field>
+        <field name="Source">datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="Vishay WSL2512R0500FEA"/>
-      <property name="Source" value="design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA"/>
+      <property name="MPN" value="Vishay WSL2512R0100FEA"/>
+      <property name="Source" value="datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>47af7bf6-5154-4c51-8be3-8c7a5eb7d138</tstamps>
+      <tstamps>1f2c41c5-ce65-456e-974c-abcadf74226e</tstamps>
     </comp>
     <comp ref="R24">
       <value>1k</value>
@@ -2108,40 +2350,40 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7c41dba9-db14-4d05-aa5a-a8fb2e31b71f</tstamps>
+      <tstamps>77864b2f-f654-4640-a3ae-b46f9c714c9e</tstamps>
     </comp>
     <comp ref="R25">
-      <value>15k</value>
+      <value>63.4k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: bias, 1.65 V mid-scale at PGA gain 8</field>
+        <field name="Source">design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bias, 1.65 V mid-scale at PGA gain 8"/>
+      <property name="Source" value="design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1b4625af-c155-4ced-8c86-f45486b20503</tstamps>
+      <tstamps>25f8f9a0-acd4-4410-be99-1be8bd970f4c</tstamps>
     </comp>
     <comp ref="R26">
-      <value>0.05 1W</value>
+      <value>0.01 1W</value>
       <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="MPN">Vishay WSL2512R0500FEA</field>
-        <field name="Source">design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA</field>
+        <field name="MPN">Vishay WSL2512R0100FEA</field>
+        <field name="Source">datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="Vishay WSL2512R0500FEA"/>
-      <property name="Source" value="design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA"/>
+      <property name="MPN" value="Vishay WSL2512R0100FEA"/>
+      <property name="Source" value="datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4565ae11-123c-488a-a170-3a0b0ba2ec89</tstamps>
+      <tstamps>b5b8f98b-b4b3-4a96-b0ba-b170b86f8ce6</tstamps>
     </comp>
     <comp ref="R27">
       <value>1k</value>
@@ -2157,40 +2399,40 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5b412e1f-50fc-47e4-b824-42eae161d180</tstamps>
+      <tstamps>827c2b0a-19e7-4e66-8422-c6f87219e542</tstamps>
     </comp>
     <comp ref="R28">
-      <value>15k</value>
+      <value>63.4k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: bias, 1.65 V mid-scale at PGA gain 8</field>
+        <field name="Source">design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bias, 1.65 V mid-scale at PGA gain 8"/>
+      <property name="Source" value="design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c53095bb-6a9d-4e27-a498-66913a61836b</tstamps>
+      <tstamps>a32a3206-a417-4b79-af48-0f61008acaeb</tstamps>
     </comp>
     <comp ref="R29">
-      <value>0.05 1W</value>
+      <value>0.01 1W</value>
       <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="MPN">Vishay WSL2512R0500FEA</field>
-        <field name="Source">design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA</field>
+        <field name="MPN">Vishay WSL2512R0100FEA</field>
+        <field name="Source">datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="Vishay WSL2512R0500FEA"/>
-      <property name="Source" value="design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA"/>
+      <property name="MPN" value="Vishay WSL2512R0100FEA"/>
+      <property name="Source" value="datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>12d6bee6-f05a-4dfd-ae49-4e1a041ec7e8</tstamps>
+      <tstamps>2c6a05b3-26ef-4a43-bf6b-b04c66564645</tstamps>
     </comp>
     <comp ref="R30">
       <value>1k</value>
@@ -2206,40 +2448,40 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b2ef4735-96ab-4c09-8e2a-ba463cba2a4c</tstamps>
+      <tstamps>e27ce949-ec9b-4a23-9e1b-e89412f12b6c</tstamps>
     </comp>
     <comp ref="R31">
-      <value>15k</value>
+      <value>63.4k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: bias, 1.65 V mid-scale at PGA gain 8</field>
+        <field name="Source">design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bias, 1.65 V mid-scale at PGA gain 8"/>
+      <property name="Source" value="design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4051b85e-07f0-4e0a-a276-39f1ee450156</tstamps>
+      <tstamps>3d6e878b-60a1-4b3c-a860-f39102773547</tstamps>
     </comp>
     <comp ref="R32">
-      <value>0.05 1W</value>
+      <value>0.01 1W</value>
       <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="MPN">Vishay WSL2512R0500FEA</field>
-        <field name="Source">design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA</field>
+        <field name="MPN">Vishay WSL2512R0100FEA</field>
+        <field name="Source">datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="Vishay WSL2512R0500FEA"/>
-      <property name="Source" value="design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA"/>
+      <property name="MPN" value="Vishay WSL2512R0100FEA"/>
+      <property name="Source" value="datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7f1fe6fd-4e8b-4059-9b4c-605b4e8d6160</tstamps>
+      <tstamps>19d3838a-926a-47af-bef6-9b95146565c6</tstamps>
     </comp>
     <comp ref="R33">
       <value>1k</value>
@@ -2255,40 +2497,40 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>21a53318-e547-48a8-85a6-489859601586</tstamps>
+      <tstamps>8047b4c0-e30c-4a40-a204-4c997855a933</tstamps>
     </comp>
     <comp ref="R34">
-      <value>15k</value>
+      <value>63.4k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: bias, 1.65 V mid-scale at PGA gain 8</field>
+        <field name="Source">design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bias, 1.65 V mid-scale at PGA gain 8"/>
+      <property name="Source" value="design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2e12f7bc-1b2c-4b5e-bf74-9b9fec6844c5</tstamps>
+      <tstamps>176d38c6-b6cf-4d21-a74f-21b950505bb6</tstamps>
     </comp>
     <comp ref="R35">
-      <value>0.05 1W</value>
+      <value>0.01 1W</value>
       <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="MPN">Vishay WSL2512R0500FEA</field>
-        <field name="Source">design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA</field>
+        <field name="MPN">Vishay WSL2512R0100FEA</field>
+        <field name="Source">datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="Vishay WSL2512R0500FEA"/>
-      <property name="Source" value="design: +-3 A -&gt; +-150 mV, 1.125 V swing after the PGA"/>
+      <property name="MPN" value="Vishay WSL2512R0100FEA"/>
+      <property name="Source" value="datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>019464c6-28b1-4f95-ae4b-6a215175ee91</tstamps>
+      <tstamps>12f721f4-9cb5-4777-96ca-ac5ede3e0ad6</tstamps>
     </comp>
     <comp ref="R36">
       <value>1k</value>
@@ -2304,41 +2546,74 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ace408d0-ed2d-46cf-9f67-04d183b47999</tstamps>
+      <tstamps>f4e59cb0-1b44-49e6-b050-fb49545f963e</tstamps>
     </comp>
     <comp ref="R37">
-      <value>15k</value>
+      <value>63.4k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
-        <field name="Source">design: bias, 1.65 V mid-scale at PGA gain 8</field>
+        <field name="Source">design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value=""/>
-      <property name="Source" value="design: bias, 1.65 V mid-scale at PGA gain 8"/>
+      <property name="Source" value="design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0530f684-1adf-4af8-9f31-24b6f34268a9</tstamps>
+      <tstamps>d24fad2e-e2c9-46cd-85d2-7a05b08b618b</tstamps>
     </comp>
     <comp ref="R38">
-      <value>120</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <value>0.01 1W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="Source">design: line termination at the receiver</field>
+        <field name="MPN">Vishay WSL2512R0100FEA</field>
+        <field name="Source">datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: line termination at the receiver"/>
+      <property name="MPN" value="Vishay WSL2512R0100FEA"/>
+      <property name="Source" value="datasheet: SLES242H 6.4, low-side shunt 10 mOhm or less; +-3 A -&gt; +-30 mV, +-0.95 V after the PGA"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6011e068-8371-48a4-8f6e-c4d5b9e1c3b7</tstamps>
+      <tstamps>49ace818-0897-4b69-ba31-15f27a626a47</tstamps>
     </comp>
     <comp ref="R39">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: shunt to OPAMP input</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: shunt to OPAMP input"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30eaf501-85e8-4b73-9ee8-cb238467e143</tstamps>
+    </comp>
+    <comp ref="R40">
+      <value>63.4k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: bias 51 mV, 1.64 V mid-scale at PGA gain 32 (DS12288 3.22)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d7d3633-b8c6-450e-8116-8be6109852a6</tstamps>
+    </comp>
+    <comp ref="R41">
       <value>120</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
@@ -2352,9 +2627,25 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>df350fe3-c2be-4253-bbaf-8d7eb8f407ee</tstamps>
+      <tstamps>1e1943ef-11d4-439e-91c5-5dc80418a839</tstamps>
     </comp>
-    <comp ref="R40">
+    <comp ref="R42">
+      <value>120</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Source">design: line termination at the receiver</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: line termination at the receiver"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25c7f6d0-380c-4c7a-b9e7-1bebc5e19e73</tstamps>
+    </comp>
+    <comp ref="R43">
       <value>120</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
@@ -2368,73 +2659,9 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7890adfc-0775-47f0-87d9-d1dc2c6c8f2b</tstamps>
-    </comp>
-    <comp ref="R41">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design: pull-up for the NPN output</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: pull-up for the NPN output"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>0976c21a-6611-4fcf-bee1-f03ffb8a9a75</tstamps>
-    </comp>
-    <comp ref="R42">
-      <value>1k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design: series resistor</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: series resistor"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d04444f2-5b08-4d3e-be86-c3de74df346e</tstamps>
-    </comp>
-    <comp ref="R43">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design: pull-up for the NPN output</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: pull-up for the NPN output"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a4b399ed-e27d-4cb6-86ee-79506b2f73df</tstamps>
+      <tstamps>1db57027-2e97-40b7-83e5-a163640c0aab</tstamps>
     </comp>
     <comp ref="R44">
-      <value>1k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design: series resistor</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design: series resistor"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e2b825d-0fd1-49b7-b4e4-9b1569f2861a</tstamps>
-    </comp>
-    <comp ref="R45">
       <value>10k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
@@ -2448,9 +2675,9 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>937f0238-3999-445a-b0fe-c3fdaf6b902c</tstamps>
+      <tstamps>8b4c1d99-08b9-4b01-b2b0-f7778fd076a4</tstamps>
     </comp>
-    <comp ref="R46">
+    <comp ref="R45">
       <value>1k</value>
       <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
       <fields>
@@ -2464,9 +2691,73 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6b843483-1720-412d-ae8b-f83e34d181d7</tstamps>
+      <tstamps>3ca8a3ae-0772-453d-a5f8-ced7ab177127</tstamps>
+    </comp>
+    <comp ref="R46">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: pull-up for the NPN output</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: pull-up for the NPN output"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a4af7340-beed-46b2-8817-c565d38b73fd</tstamps>
     </comp>
     <comp ref="R47">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: series resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: series resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>074c08b1-0369-4ee0-9dec-e75a8d65945a</tstamps>
+    </comp>
+    <comp ref="R48">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: pull-up for the NPN output</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: pull-up for the NPN output"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36f9188e-a792-45c2-9ef9-c4f334a3d467</tstamps>
+    </comp>
+    <comp ref="R49">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design: series resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design: series resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15279cdb-8039-450e-a2cc-4321f8a9bcce</tstamps>
+    </comp>
+    <comp ref="R50">
       <value>100k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
@@ -2480,9 +2771,9 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8da8ce5e-d56f-4ead-bd7c-1114e1bb1b2a</tstamps>
+      <tstamps>a7785aa0-a821-4933-b09c-44d7efd740db</tstamps>
     </comp>
-    <comp ref="R48">
+    <comp ref="R51">
       <value>6.8k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
@@ -2496,55 +2787,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0fdbc13c-739f-4ce9-82c7-7efa7af5ced4</tstamps>
-    </comp>
-    <comp ref="R49">
-      <value>1k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>01d96e61-0811-4fa8-bbfd-80552b1c1dc6</tstamps>
-    </comp>
-    <comp ref="R50">
-      <value>1k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f78c1186-8ea4-4d4b-9abe-afc982614600</tstamps>
-    </comp>
-    <comp ref="R51">
-      <value>1k</value>
-      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
-      <fields>
-        <field name="Source">design</field>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value=""/>
-      <property name="Source" value="design"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="Resistor"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1d5b1963-1577-4dc1-a807-ef37b83240de</tstamps>
+      <tstamps>35fe443c-e682-43e3-9e49-2812dba6dca5</tstamps>
     </comp>
     <comp ref="R52">
       <value>1k</value>
@@ -2560,7 +2803,55 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a759af81-64ba-4d6a-9479-70cf61475680</tstamps>
+      <tstamps>f4de70c0-73d2-4ac9-8ec7-241347ff56ac</tstamps>
+    </comp>
+    <comp ref="R53">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bb7a098-249f-48d7-a022-880cdba989c7</tstamps>
+    </comp>
+    <comp ref="R54">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>688aced4-3eef-467c-8f4e-4dd79f540897</tstamps>
+    </comp>
+    <comp ref="R55">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Source">design</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Source" value="design"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
+      <property name="ki_description" value="Resistor"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f852a5b6-157b-4d20-93d8-14bb2c959fd0</tstamps>
     </comp>
     <comp ref="U1">
       <value>STM32G474RET6</value>
@@ -2577,160 +2868,160 @@
       <property name="ki_description" value="STMicroelectronics Arm Cortex-M4 MCU, 512KB flash, 128KB RAM, 170 MHz, 1.71-3.6V, 52 GPIO, LQFP64"/>
       <property name="ki_keywords" value="Arm Cortex-M4 STM32G4 STM32G4x4"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>607554d0-8a02-4db1-b532-9880c7be1b18</tstamps>
+      <tstamps>264b9125-bdc2-4546-9554-47355dbcb643</tstamps>
     </comp>
     <comp ref="U2">
       <value>DRV8412</value>
       <footprint>Package_SO:HTSSOP-44-1EP_6.1x14mm_P0.635mm_EP5.2x14mm_Mask4.31x8.26mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI DRV8412DDWR</field>
-        <field name="Source">datasheet: SLES242H; M1 = M2 = M3 = AGND (four half bridges, PWM_x drives half bridge x; confirm the mode code)</field>
+        <field name="Source">datasheet: SLES242H Table 4-2: M3 M2 M1 = 000, four half bridges with cycle-by-cycle current limit, PWM_x drives half bridge x (every PWM input must toggle, the brake too); NC pins to GND</field>
       </fields>
       <libsource lib="Driver_Motor" part="DRV8412" description="Dual Full-Bridge PWM Motor Driver 50V 2x6A Peak, HTSSOP-44 EP ThermalVias"/>
       <property name="MPN" value="TI DRV8412DDWR"/>
-      <property name="Source" value="datasheet: SLES242H; M1 = M2 = M3 = AGND (four half bridges, PWM_x drives half bridge x; confirm the mode code)"/>
+      <property name="Source" value="datasheet: SLES242H Table 4-2: M3 M2 M1 = 000, four half bridges with cycle-by-cycle current limit, PWM_x drives half bridge x (every PWM input must toggle, the brake too); NC pins to GND"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Dual Full-Bridge PWM Motor Driver 50V 2x6A Peak, HTSSOP-44 EP ThermalVias"/>
       <property name="ki_keywords" value="Dual Full-Bridge PWM Motor Driver"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7642e50b-79dc-4e91-a525-fa6b87ec6f18</tstamps>
+      <tstamps>15c2774c-413b-4067-b9a7-42ec123e4d55</tstamps>
     </comp>
     <comp ref="U3">
       <value>DRV8412</value>
       <footprint>Package_SO:HTSSOP-44-1EP_6.1x14mm_P0.635mm_EP5.2x14mm_Mask4.31x8.26mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI DRV8412DDWR</field>
-        <field name="Source">datasheet: SLES242H; M1 = M2 = M3 = AGND (four half bridges, PWM_x drives half bridge x; confirm the mode code)</field>
+        <field name="Source">datasheet: SLES242H Table 4-2: M3 M2 M1 = 000, four half bridges with cycle-by-cycle current limit, PWM_x drives half bridge x (every PWM input must toggle, the brake too); NC pins to GND</field>
       </fields>
       <libsource lib="Driver_Motor" part="DRV8412" description="Dual Full-Bridge PWM Motor Driver 50V 2x6A Peak, HTSSOP-44 EP ThermalVias"/>
       <property name="MPN" value="TI DRV8412DDWR"/>
-      <property name="Source" value="datasheet: SLES242H; M1 = M2 = M3 = AGND (four half bridges, PWM_x drives half bridge x; confirm the mode code)"/>
+      <property name="Source" value="datasheet: SLES242H Table 4-2: M3 M2 M1 = 000, four half bridges with cycle-by-cycle current limit, PWM_x drives half bridge x (every PWM input must toggle, the brake too); NC pins to GND"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Dual Full-Bridge PWM Motor Driver 50V 2x6A Peak, HTSSOP-44 EP ThermalVias"/>
       <property name="ki_keywords" value="Dual Full-Bridge PWM Motor Driver"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9f35fa88-6ce9-415e-84b2-d26344b37b8a</tstamps>
+      <tstamps>ff1a5ee3-079e-4597-b239-948e3d7d5a28</tstamps>
     </comp>
     <comp ref="U4">
       <value>DRV8412</value>
       <footprint>Package_SO:HTSSOP-44-1EP_6.1x14mm_P0.635mm_EP5.2x14mm_Mask4.31x8.26mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI DRV8412DDWR</field>
-        <field name="Source">datasheet: SLES242H; M1 = M2 = M3 = AGND (four half bridges, PWM_x drives half bridge x; confirm the mode code)</field>
+        <field name="Source">datasheet: SLES242H Table 4-2: M3 M2 M1 = 000, four half bridges with cycle-by-cycle current limit, PWM_x drives half bridge x (every PWM input must toggle, the brake too); NC pins to GND</field>
       </fields>
       <libsource lib="Driver_Motor" part="DRV8412" description="Dual Full-Bridge PWM Motor Driver 50V 2x6A Peak, HTSSOP-44 EP ThermalVias"/>
       <property name="MPN" value="TI DRV8412DDWR"/>
-      <property name="Source" value="datasheet: SLES242H; M1 = M2 = M3 = AGND (four half bridges, PWM_x drives half bridge x; confirm the mode code)"/>
+      <property name="Source" value="datasheet: SLES242H Table 4-2: M3 M2 M1 = 000, four half bridges with cycle-by-cycle current limit, PWM_x drives half bridge x (every PWM input must toggle, the brake too); NC pins to GND"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Dual Full-Bridge PWM Motor Driver 50V 2x6A Peak, HTSSOP-44 EP ThermalVias"/>
       <property name="ki_keywords" value="Dual Full-Bridge PWM Motor Driver"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>32acdeae-82bf-4d97-9613-59fd0faee81e</tstamps>
+      <tstamps>a1822256-c571-4441-8c26-e9d1e555e2c5</tstamps>
     </comp>
     <comp ref="U5">
       <value>ADM3491E</value>
       <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
       <fields>
         <field name="MPN">Analog Devices ADM3491EARZ</field>
-        <field name="Source">datasheet: full-duplex 3.3 V RS-485; driver = MA clock, receiver = SLO data (BiSS-C)</field>
+        <field name="Source">KiCad 7 symbol pinout; ADI datasheet not downloadable here (12 Mbps per the ADI selection table). Driver = MA clock, receiver = SLO data; MA 2 MHz: 8 m of cable without line-delay compensation (Renishaw L-9517-9665)</field>
       </fields>
       <libsource lib="Interface_UART" part="ADM3491ExR" description="RS-485, RS-422 full duplex 12 Mbps transceiver, SOIC-14"/>
       <property name="MPN" value="Analog Devices ADM3491EARZ"/>
-      <property name="Source" value="datasheet: full-duplex 3.3 V RS-485; driver = MA clock, receiver = SLO data (BiSS-C)"/>
+      <property name="Source" value="KiCad 7 symbol pinout; ADI datasheet not downloadable here (12 Mbps per the ADI selection table). Driver = MA clock, receiver = SLO data; MA 2 MHz: 8 m of cable without line-delay compensation (Renishaw L-9517-9665)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="RS-485, RS-422 full duplex 12 Mbps transceiver, SOIC-14"/>
       <property name="ki_keywords" value="RS485 RS422 transceiver full duplex"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c8e5bc27-f315-4960-b6fa-877c267e2ecd</tstamps>
+      <tstamps>c138b583-4978-495b-9a85-9cd4007f8a89</tstamps>
     </comp>
     <comp ref="U6">
       <value>ADM3491E</value>
       <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
       <fields>
         <field name="MPN">Analog Devices ADM3491EARZ</field>
-        <field name="Source">datasheet: full-duplex 3.3 V RS-485; driver = MA clock, receiver = SLO data (BiSS-C)</field>
+        <field name="Source">KiCad 7 symbol pinout; ADI datasheet not downloadable here (12 Mbps per the ADI selection table). Driver = MA clock, receiver = SLO data; MA 2 MHz: 8 m of cable without line-delay compensation (Renishaw L-9517-9665)</field>
       </fields>
       <libsource lib="Interface_UART" part="ADM3491ExR" description="RS-485, RS-422 full duplex 12 Mbps transceiver, SOIC-14"/>
       <property name="MPN" value="Analog Devices ADM3491EARZ"/>
-      <property name="Source" value="datasheet: full-duplex 3.3 V RS-485; driver = MA clock, receiver = SLO data (BiSS-C)"/>
+      <property name="Source" value="KiCad 7 symbol pinout; ADI datasheet not downloadable here (12 Mbps per the ADI selection table). Driver = MA clock, receiver = SLO data; MA 2 MHz: 8 m of cable without line-delay compensation (Renishaw L-9517-9665)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="RS-485, RS-422 full duplex 12 Mbps transceiver, SOIC-14"/>
       <property name="ki_keywords" value="RS485 RS422 transceiver full duplex"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f71a7099-361e-412c-997a-2b24854d4a65</tstamps>
+      <tstamps>219ce8c4-2a8e-4554-8b92-d7c07d846644</tstamps>
     </comp>
     <comp ref="U7">
-      <value>TCAN332</value>
+      <value>TCAN332G</value>
       <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
       <fields>
-        <field name="MPN">TI TCAN332D</field>
-        <field name="Source">datasheet: 3.3 V CAN FD transceiver</field>
+        <field name="MPN">TI TCAN332GD</field>
+        <field name="Source">datasheet: SLLSEQ7F, 3.3 V, CAN FD to 5 Mbps (the plain TCAN332 is a 1 Mbps part); 100 nF at VCC</field>
       </fields>
-      <libsource lib="Interface_CAN_LIN" part="TCAN332" description="High-Speed CAN Transceiver, 1Mbps, 3.3V supply, SOT-23-8/SOIC-8"/>
-      <property name="MPN" value="TI TCAN332D"/>
-      <property name="Source" value="datasheet: 3.3 V CAN FD transceiver"/>
+      <libsource lib="Interface_CAN_LIN" part="TCAN332G" description="High-Speed CAN Transceiver with CAN FD, 5Mbps, 3.3V supply, SOT-23-8/SOIC-8"/>
+      <property name="MPN" value="TI TCAN332GD"/>
+      <property name="Source" value="datasheet: SLLSEQ7F, 3.3 V, CAN FD to 5 Mbps (the plain TCAN332 is a 1 Mbps part); 100 nF at VCC"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
-      <property name="ki_description" value="High-Speed CAN Transceiver, 1Mbps, 3.3V supply, SOT-23-8/SOIC-8"/>
+      <property name="ki_description" value="High-Speed CAN Transceiver with CAN FD, 5Mbps, 3.3V supply, SOT-23-8/SOIC-8"/>
       <property name="ki_keywords" value="High-Speed CAN Transceiver"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>89005dbf-35cc-4fe1-9067-6894b69494c9</tstamps>
+      <tstamps>7c5eefc0-4b62-42e2-8871-2df51390685a</tstamps>
     </comp>
     <comp ref="U8">
       <value>LMR36510ADDA</value>
       <footprint>Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI LMR36510ADDAR</field>
-        <field name="Source">datasheet: SNVSBD7, 4.2-65 V in, 1 A, 400 kHz, VREF 1.0 V, EN tied to VIN</field>
+        <field name="Source">datasheet: SNVSBD7B, 4.2-65 V in (70 V abs. max.), 1 A, 400 kHz, VFB 1.0 V, tON-min 92 ns, EN tied to VIN</field>
       </fields>
       <libsource lib="Regulator_Switching" part="LMR36510ADDA" description="Simple Switcher Synchronous Buck Regulator, Vin=4.2-65V, Iout=1A, F=400kHz, Adjustable output voltage, HSOP-8"/>
       <property name="MPN" value="TI LMR36510ADDAR"/>
-      <property name="Source" value="datasheet: SNVSBD7, 4.2-65 V in, 1 A, 400 kHz, VREF 1.0 V, EN tied to VIN"/>
+      <property name="Source" value="datasheet: SNVSBD7B, 4.2-65 V in (70 V abs. max.), 1 A, 400 kHz, VFB 1.0 V, tON-min 92 ns, EN tied to VIN"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Simple Switcher Synchronous Buck Regulator, Vin=4.2-65V, Iout=1A, F=400kHz, Adjustable output voltage, HSOP-8"/>
       <property name="ki_keywords" value="synchronous buck step-down"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d3a1abf9-3037-47c2-bd55-f21cbb4fa1a8</tstamps>
+      <tstamps>282d673a-7941-4373-b4bd-4206d1491e9a</tstamps>
     </comp>
     <comp ref="U9">
       <value>LMR36510ADDA</value>
       <footprint>Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI LMR36510ADDAR</field>
-        <field name="Source">datasheet: SNVSBD7, 4.2-65 V in, 1 A, 400 kHz, VREF 1.0 V, EN tied to VIN</field>
+        <field name="Source">datasheet: SNVSBD7B, 4.2-65 V in (70 V abs. max.), 1 A, 400 kHz, VFB 1.0 V, tON-min 92 ns, EN tied to VIN</field>
       </fields>
       <libsource lib="Regulator_Switching" part="LMR36510ADDA" description="Simple Switcher Synchronous Buck Regulator, Vin=4.2-65V, Iout=1A, F=400kHz, Adjustable output voltage, HSOP-8"/>
       <property name="MPN" value="TI LMR36510ADDAR"/>
-      <property name="Source" value="datasheet: SNVSBD7, 4.2-65 V in, 1 A, 400 kHz, VREF 1.0 V, EN tied to VIN"/>
+      <property name="Source" value="datasheet: SNVSBD7B, 4.2-65 V in (70 V abs. max.), 1 A, 400 kHz, VFB 1.0 V, tON-min 92 ns, EN tied to VIN"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Simple Switcher Synchronous Buck Regulator, Vin=4.2-65V, Iout=1A, F=400kHz, Adjustable output voltage, HSOP-8"/>
       <property name="ki_keywords" value="synchronous buck step-down"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f760e75a-bf24-4e48-ad11-482a8d50e0ba</tstamps>
+      <tstamps>02590c2a-f553-484e-9181-053ee2456b9b</tstamps>
     </comp>
     <comp ref="U10">
       <value>LMR36510ADDA</value>
       <footprint>Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI LMR36510ADDAR</field>
-        <field name="Source">datasheet: SNVSBD7, 4.2-65 V in, 1 A, 400 kHz, VREF 1.0 V, EN tied to VIN</field>
+        <field name="Source">datasheet: SNVSBD7B, 4.2-65 V in (70 V abs. max.), 1 A, 400 kHz, VFB 1.0 V, tON-min 92 ns, EN tied to VIN</field>
       </fields>
       <libsource lib="Regulator_Switching" part="LMR36510ADDA" description="Simple Switcher Synchronous Buck Regulator, Vin=4.2-65V, Iout=1A, F=400kHz, Adjustable output voltage, HSOP-8"/>
       <property name="MPN" value="TI LMR36510ADDAR"/>
-      <property name="Source" value="datasheet: SNVSBD7, 4.2-65 V in, 1 A, 400 kHz, VREF 1.0 V, EN tied to VIN"/>
+      <property name="Source" value="datasheet: SNVSBD7B, 4.2-65 V in (70 V abs. max.), 1 A, 400 kHz, VFB 1.0 V, tON-min 92 ns, EN tied to VIN"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="wrh-e01.kicad_sch"/>
       <property name="ki_description" value="Simple Switcher Synchronous Buck Regulator, Vin=4.2-65V, Iout=1A, F=400kHz, Adjustable output voltage, HSOP-8"/>
       <property name="ki_keywords" value="synchronous buck step-down"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4d675020-86df-4543-bc20-09202dfb4fbd</tstamps>
+      <tstamps>f961f1a9-e14b-46e0-926c-846136f0e6c3</tstamps>
     </comp>
     <comp ref="Y1">
       <value>8MHz</value>
@@ -2747,7 +3038,7 @@
       <property name="ki_description" value="Two pin crystal"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c49835f1-f69a-4866-a80a-9947c940ffac</tstamps>
+      <tstamps>3e7caf85-7630-4723-9161-5c5c7ba6cfdb</tstamps>
     </comp>
   </components>
   <libparts>
@@ -3077,8 +3368,8 @@
         <pin num="45" name="EP" type="power_in"/>
       </pins>
     </libpart>
-    <libpart lib="Interface_CAN_LIN" part="TCAN332">
-      <description>High-Speed CAN Transceiver, 1Mbps, 3.3V supply, SOT-23-8/SOIC-8</description>
+    <libpart lib="Interface_CAN_LIN" part="TCAN332G">
+      <description>High-Speed CAN Transceiver with CAN FD, 5Mbps, 3.3V supply, SOT-23-8/SOIC-8</description>
       <docs>http://www.ti.com/lit/ds/symlink/tcan337.pdf</docs>
       <footprints>
         <fp>*TSOT?23*</fp>
@@ -3086,7 +3377,7 @@
       </footprints>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">TCAN332</field>
+        <field name="Value">TCAN332G</field>
         <field name="Datasheet">http://www.ti.com/lit/ds/symlink/tcan337.pdf</field>
       </fields>
       <pins>
@@ -3275,22 +3566,22 @@
       <node ref="C26" pin="1" pintype="passive"/>
       <node ref="C27" pin="1" pintype="passive"/>
       <node ref="C28" pin="1" pintype="passive"/>
-      <node ref="C72" pin="1" pintype="passive"/>
-      <node ref="C73" pin="1" pintype="passive"/>
-      <node ref="C75" pin="1" pintype="passive"/>
+      <node ref="C87" pin="1" pintype="passive"/>
+      <node ref="C88" pin="1" pintype="passive"/>
+      <node ref="C90" pin="1" pintype="passive"/>
       <node ref="D5" pin="2" pinfunction="A" pintype="passive"/>
       <node ref="FB1" pin="1" pintype="passive"/>
       <node ref="J10" pin="1" pinfunction="VTref" pintype="power_in"/>
       <node ref="L10" pin="2" pinfunction="2" pintype="passive"/>
-      <node ref="R10" pin="2" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
-      <node ref="R14" pin="2" pintype="passive"/>
-      <node ref="R15" pin="2" pintype="passive"/>
-      <node ref="R18" pin="2" pintype="passive"/>
-      <node ref="R19" pin="2" pintype="passive"/>
-      <node ref="R41" pin="2" pintype="passive"/>
-      <node ref="R43" pin="2" pintype="passive"/>
-      <node ref="R45" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R44" pin="2" pintype="passive"/>
+      <node ref="R46" pin="2" pintype="passive"/>
+      <node ref="R48" pin="2" pintype="passive"/>
       <node ref="R5" pin="1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="VBAT" pintype="power_in"/>
       <node ref="U1" pin="16" pinfunction="VDD" pintype="power_in"/>
@@ -3309,19 +3600,19 @@
       <node ref="C22" pin="1" pintype="passive"/>
       <node ref="C29" pin="1" pintype="passive"/>
       <node ref="FB1" pin="2" pintype="passive"/>
-      <node ref="R22" pin="2" pintype="passive"/>
       <node ref="R25" pin="2" pintype="passive"/>
       <node ref="R28" pin="2" pintype="passive"/>
       <node ref="R31" pin="2" pintype="passive"/>
       <node ref="R34" pin="2" pintype="passive"/>
       <node ref="R37" pin="2" pintype="passive"/>
+      <node ref="R40" pin="2" pintype="passive"/>
       <node ref="U1" pin="28" pinfunction="VREF+" pintype="input"/>
       <node ref="U1" pin="29" pinfunction="VDDA" pintype="power_in"/>
     </net>
     <net code="3" name="/+5V">
       <node ref="C14" pin="1" pintype="passive"/>
       <node ref="C15" pin="1" pintype="passive"/>
-      <node ref="C74" pin="1" pintype="passive"/>
+      <node ref="C89" pin="1" pintype="passive"/>
       <node ref="J6" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="J7" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="L9" pin="2" pinfunction="2" pintype="passive"/>
@@ -3332,14 +3623,17 @@
       <node ref="C38" pin="1" pintype="passive"/>
       <node ref="C39" pin="1" pintype="passive"/>
       <node ref="C40" pin="1" pintype="passive"/>
-      <node ref="C48" pin="1" pintype="passive"/>
-      <node ref="C49" pin="1" pintype="passive"/>
-      <node ref="C50" pin="1" pintype="passive"/>
-      <node ref="C51" pin="1" pintype="passive"/>
-      <node ref="C59" pin="1" pintype="passive"/>
-      <node ref="C60" pin="1" pintype="passive"/>
-      <node ref="C61" pin="1" pintype="passive"/>
-      <node ref="C62" pin="1" pintype="passive"/>
+      <node ref="C41" pin="1" pintype="passive"/>
+      <node ref="C53" pin="1" pintype="passive"/>
+      <node ref="C54" pin="1" pintype="passive"/>
+      <node ref="C55" pin="1" pintype="passive"/>
+      <node ref="C56" pin="1" pintype="passive"/>
+      <node ref="C57" pin="1" pintype="passive"/>
+      <node ref="C69" pin="1" pintype="passive"/>
+      <node ref="C70" pin="1" pintype="passive"/>
+      <node ref="C71" pin="1" pintype="passive"/>
+      <node ref="C72" pin="1" pintype="passive"/>
+      <node ref="C73" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
       <node ref="L8" pin="2" pinfunction="2" pintype="passive"/>
@@ -3369,18 +3663,30 @@
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
-      <node ref="C42" pin="1" pintype="passive"/>
       <node ref="C43" pin="1" pintype="passive"/>
+      <node ref="C44" pin="1" pintype="passive"/>
+      <node ref="C45" pin="1" pintype="passive"/>
+      <node ref="C46" pin="1" pintype="passive"/>
+      <node ref="C47" pin="1" pintype="passive"/>
+      <node ref="C48" pin="1" pintype="passive"/>
       <node ref="C5" pin="1" pintype="passive"/>
-      <node ref="C53" pin="1" pintype="passive"/>
-      <node ref="C54" pin="1" pintype="passive"/>
+      <node ref="C59" pin="1" pintype="passive"/>
+      <node ref="C60" pin="1" pintype="passive"/>
+      <node ref="C61" pin="1" pintype="passive"/>
+      <node ref="C62" pin="1" pintype="passive"/>
+      <node ref="C63" pin="1" pintype="passive"/>
       <node ref="C64" pin="1" pintype="passive"/>
-      <node ref="C65" pin="1" pintype="passive"/>
+      <node ref="C75" pin="1" pintype="passive"/>
+      <node ref="C76" pin="1" pintype="passive"/>
+      <node ref="C77" pin="1" pintype="passive"/>
+      <node ref="C78" pin="1" pintype="passive"/>
+      <node ref="C79" pin="1" pintype="passive"/>
+      <node ref="C80" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="A1" pintype="passive"/>
       <node ref="F1" pin="2" pintype="passive"/>
       <node ref="J11" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="J4" pin="5" pinfunction="Pin_5" pintype="passive"/>
-      <node ref="R47" pin="1" pintype="passive"/>
+      <node ref="R50" pin="1" pintype="passive"/>
       <node ref="U10" pin="2" pinfunction="VIN" pintype="power_in"/>
       <node ref="U10" pin="3" pinfunction="EN" pintype="input"/>
       <node ref="U2" pin="26" pinfunction="PVDD_A" pintype="power_in"/>
@@ -3428,7 +3734,7 @@
     <net code="10" name="/CANL">
       <node ref="J8" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="J9" pin="2" pinfunction="Pin_2" pintype="passive"/>
-      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R43" pin="2" pintype="passive"/>
       <node ref="U7" pin="6" pinfunction="CANL" pintype="bidirectional"/>
     </net>
     <net code="11" name="/CAN_RXD">
@@ -3437,7 +3743,7 @@
     </net>
     <net code="12" name="/CAN_TERM">
       <node ref="JP1" pin="2" pinfunction="B" pintype="passive"/>
-      <node ref="R40" pin="1" pintype="passive"/>
+      <node ref="R43" pin="1" pintype="passive"/>
     </net>
     <net code="13" name="/CAN_TXD">
       <node ref="U1" pin="46" pinfunction="PA12" pintype="bidirectional"/>
@@ -3445,19 +3751,19 @@
     </net>
     <net code="14" name="/D2_K">
       <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
-      <node ref="R49" pin="1" pintype="passive"/>
+      <node ref="R52" pin="1" pintype="passive"/>
     </net>
     <net code="15" name="/D3_K">
       <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
-      <node ref="R50" pin="1" pintype="passive"/>
+      <node ref="R53" pin="1" pintype="passive"/>
     </net>
     <net code="16" name="/D4_K">
       <node ref="D4" pin="1" pinfunction="K" pintype="passive"/>
-      <node ref="R51" pin="1" pintype="passive"/>
+      <node ref="R54" pin="1" pintype="passive"/>
     </net>
     <net code="17" name="/D5_K">
       <node ref="D5" pin="1" pinfunction="K" pintype="passive"/>
-      <node ref="R52" pin="1" pintype="passive"/>
+      <node ref="R55" pin="1" pintype="passive"/>
     </net>
     <net code="18" name="/ENC1_MA">
       <node ref="U1" pin="19" pinfunction="PA5" pintype="bidirectional"/>
@@ -3476,17 +3782,17 @@
       <node ref="U6" pin="2" pinfunction="RO" pintype="output"/>
     </net>
     <net code="22" name="/FAULT1">
-      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="PC13" pintype="bidirectional"/>
       <node ref="U2" pin="18" pinfunction="~{FAULT}" pintype="open_collector"/>
     </net>
     <net code="23" name="/FAULT2">
-      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="PC14" pintype="bidirectional"/>
       <node ref="U3" pin="18" pinfunction="~{FAULT}" pintype="open_collector"/>
     </net>
     <net code="24" name="/FAULT3">
-      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
       <node ref="U1" pin="4" pinfunction="PC15" pintype="bidirectional"/>
       <node ref="U4" pin="18" pinfunction="~{FAULT}" pintype="open_collector"/>
     </net>
@@ -3521,40 +3827,52 @@
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="C40" pin="2" pintype="passive"/>
       <node ref="C41" pin="2" pintype="passive"/>
-      <node ref="C42" pin="2" pintype="passive"/>
       <node ref="C43" pin="2" pintype="passive"/>
+      <node ref="C44" pin="2" pintype="passive"/>
+      <node ref="C45" pin="2" pintype="passive"/>
+      <node ref="C46" pin="2" pintype="passive"/>
+      <node ref="C47" pin="2" pintype="passive"/>
       <node ref="C48" pin="2" pintype="passive"/>
-      <node ref="C49" pin="2" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
-      <node ref="C50" pin="2" pintype="passive"/>
-      <node ref="C51" pin="2" pintype="passive"/>
-      <node ref="C52" pin="2" pintype="passive"/>
       <node ref="C53" pin="2" pintype="passive"/>
       <node ref="C54" pin="2" pintype="passive"/>
+      <node ref="C55" pin="2" pintype="passive"/>
+      <node ref="C56" pin="2" pintype="passive"/>
+      <node ref="C57" pin="2" pintype="passive"/>
       <node ref="C59" pin="2" pintype="passive"/>
       <node ref="C60" pin="2" pintype="passive"/>
       <node ref="C61" pin="2" pintype="passive"/>
       <node ref="C62" pin="2" pintype="passive"/>
       <node ref="C63" pin="2" pintype="passive"/>
       <node ref="C64" pin="2" pintype="passive"/>
-      <node ref="C65" pin="2" pintype="passive"/>
-      <node ref="C66" pin="2" pintype="passive"/>
-      <node ref="C67" pin="2" pintype="passive"/>
-      <node ref="C68" pin="2" pintype="passive"/>
       <node ref="C69" pin="2" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
       <node ref="C70" pin="2" pintype="passive"/>
       <node ref="C71" pin="2" pintype="passive"/>
       <node ref="C72" pin="2" pintype="passive"/>
       <node ref="C73" pin="2" pintype="passive"/>
-      <node ref="C74" pin="2" pintype="passive"/>
       <node ref="C75" pin="2" pintype="passive"/>
       <node ref="C76" pin="2" pintype="passive"/>
       <node ref="C77" pin="2" pintype="passive"/>
       <node ref="C78" pin="2" pintype="passive"/>
       <node ref="C79" pin="2" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C80" pin="2" pintype="passive"/>
+      <node ref="C81" pin="2" pintype="passive"/>
+      <node ref="C82" pin="2" pintype="passive"/>
+      <node ref="C83" pin="2" pintype="passive"/>
+      <node ref="C84" pin="2" pintype="passive"/>
+      <node ref="C85" pin="2" pintype="passive"/>
+      <node ref="C86" pin="2" pintype="passive"/>
+      <node ref="C87" pin="2" pintype="passive"/>
+      <node ref="C88" pin="2" pintype="passive"/>
+      <node ref="C89" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="C90" pin="2" pintype="passive"/>
+      <node ref="C91" pin="2" pintype="passive"/>
+      <node ref="C92" pin="2" pintype="passive"/>
+      <node ref="C93" pin="2" pintype="passive"/>
+      <node ref="C94" pin="2" pintype="passive"/>
       <node ref="D1" pin="2" pinfunction="A2" pintype="passive"/>
       <node ref="H1" pin="1" pinfunction="1" pintype="input"/>
       <node ref="H2" pin="1" pinfunction="1" pintype="input"/>
@@ -3572,10 +3890,10 @@
       <node ref="J7" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="J8" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="J9" pin="3" pinfunction="Pin_3" pintype="passive"/>
-      <node ref="R12" pin="2" pintype="passive"/>
-      <node ref="R13" pin="2" pintype="passive"/>
-      <node ref="R16" pin="2" pintype="passive"/>
-      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="R20" pin="2" pintype="passive"/>
       <node ref="R23" pin="2" pintype="passive"/>
@@ -3583,15 +3901,15 @@
       <node ref="R29" pin="2" pintype="passive"/>
       <node ref="R32" pin="2" pintype="passive"/>
       <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R38" pin="2" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
-      <node ref="R48" pin="2" pintype="passive"/>
-      <node ref="R49" pin="2" pintype="passive"/>
-      <node ref="R50" pin="2" pintype="passive"/>
       <node ref="R51" pin="2" pintype="passive"/>
       <node ref="R52" pin="2" pintype="passive"/>
+      <node ref="R53" pin="2" pintype="passive"/>
+      <node ref="R54" pin="2" pintype="passive"/>
+      <node ref="R55" pin="2" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="R7" pin="2" pintype="passive"/>
-      <node ref="R8" pin="2" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U1" pin="15" pinfunction="VSS" pintype="power_in"/>
       <node ref="U1" pin="27" pinfunction="VSSA" pintype="power_in"/>
@@ -3600,8 +3918,6 @@
       <node ref="U1" pin="63" pinfunction="VSS" pintype="passive"/>
       <node ref="U10" pin="1" pinfunction="PGND" pintype="power_in"/>
       <node ref="U10" pin="9" pinfunction="PAD" pintype="power_in"/>
-      <node ref="U2" pin="10" pinfunction="M3" pintype="input"/>
-      <node ref="U2" pin="12" pinfunction="AGND" pintype="power_in"/>
       <node ref="U2" pin="13" pinfunction="GND" pintype="power_in"/>
       <node ref="U2" pin="19" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U2" pin="20" pinfunction="NC/GND" pintype="passive"/>
@@ -3612,10 +3928,6 @@
       <node ref="U2" pin="4" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U2" pin="42" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U2" pin="45" pinfunction="EP" pintype="power_in"/>
-      <node ref="U2" pin="8" pinfunction="M1" pintype="input"/>
-      <node ref="U2" pin="9" pinfunction="M2" pintype="input"/>
-      <node ref="U3" pin="10" pinfunction="M3" pintype="input"/>
-      <node ref="U3" pin="12" pinfunction="AGND" pintype="power_in"/>
       <node ref="U3" pin="13" pinfunction="GND" pintype="power_in"/>
       <node ref="U3" pin="19" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U3" pin="20" pinfunction="NC/GND" pintype="passive"/>
@@ -3626,10 +3938,6 @@
       <node ref="U3" pin="4" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U3" pin="42" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U3" pin="45" pinfunction="EP" pintype="power_in"/>
-      <node ref="U3" pin="8" pinfunction="M1" pintype="input"/>
-      <node ref="U3" pin="9" pinfunction="M2" pintype="input"/>
-      <node ref="U4" pin="10" pinfunction="M3" pintype="input"/>
-      <node ref="U4" pin="12" pinfunction="AGND" pintype="power_in"/>
       <node ref="U4" pin="13" pinfunction="GND" pintype="power_in"/>
       <node ref="U4" pin="19" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U4" pin="20" pinfunction="NC/GND" pintype="passive"/>
@@ -3638,8 +3946,6 @@
       <node ref="U4" pin="4" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U4" pin="42" pinfunction="NC/GND" pintype="passive"/>
       <node ref="U4" pin="45" pinfunction="EP" pintype="power_in"/>
-      <node ref="U4" pin="8" pinfunction="M1" pintype="input"/>
-      <node ref="U4" pin="9" pinfunction="M2" pintype="input"/>
       <node ref="U5" pin="3" pinfunction="~{RE}" pintype="input"/>
       <node ref="U5" pin="6" pinfunction="GND" pintype="power_in"/>
       <node ref="U5" pin="7" pinfunction="GND" pintype="passive"/>
@@ -3654,8 +3960,8 @@
     </net>
     <net code="26" name="/HOME_EXT">
       <node ref="J11" pin="3" pinfunction="Pin_3" pintype="passive"/>
-      <node ref="R41" pin="1" pintype="passive"/>
-      <node ref="R42" pin="1" pintype="passive"/>
+      <node ref="R44" pin="1" pintype="passive"/>
+      <node ref="R45" pin="1" pintype="passive"/>
     </net>
     <net code="27" name="/HSE_IN">
       <node ref="C31" pin="1" pintype="passive"/>
@@ -3668,54 +3974,54 @@
       <node ref="Y1" pin="2" pinfunction="2" pintype="passive"/>
     </net>
     <net code="29" name="/IN_HOME">
-      <node ref="C76" pin="1" pintype="passive"/>
-      <node ref="R42" pin="2" pintype="passive"/>
+      <node ref="C91" pin="1" pintype="passive"/>
+      <node ref="R45" pin="2" pintype="passive"/>
       <node ref="U1" pin="22" pinfunction="PC4" pintype="bidirectional"/>
     </net>
     <net code="30" name="/IN_LIMD">
-      <node ref="C78" pin="1" pintype="passive"/>
-      <node ref="R46" pin="2" pintype="passive"/>
+      <node ref="C93" pin="1" pintype="passive"/>
+      <node ref="R49" pin="2" pintype="passive"/>
       <node ref="U1" pin="25" pinfunction="PB1" pintype="bidirectional"/>
     </net>
     <net code="31" name="/IN_LIMU">
-      <node ref="C77" pin="1" pintype="passive"/>
-      <node ref="R44" pin="2" pintype="passive"/>
+      <node ref="C92" pin="1" pintype="passive"/>
+      <node ref="R47" pin="2" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="PC5" pintype="bidirectional"/>
     </net>
     <net code="32" name="/ISENS1_A">
-      <node ref="C66" pin="1" pintype="passive"/>
-      <node ref="R21" pin="2" pintype="passive"/>
-      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="C81" pin="1" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="PA1" pintype="bidirectional"/>
     </net>
     <net code="33" name="/ISENS1_B">
-      <node ref="C67" pin="1" pintype="passive"/>
-      <node ref="R24" pin="2" pintype="passive"/>
-      <node ref="R25" pin="1" pintype="passive"/>
+      <node ref="C82" pin="1" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="R28" pin="1" pintype="passive"/>
       <node ref="U1" pin="21" pinfunction="PA7" pintype="bidirectional"/>
     </net>
     <net code="34" name="/ISENS2_A">
-      <node ref="C68" pin="1" pintype="passive"/>
-      <node ref="R27" pin="2" pintype="passive"/>
-      <node ref="R28" pin="1" pintype="passive"/>
+      <node ref="C83" pin="1" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
       <node ref="U1" pin="24" pinfunction="PB0" pintype="bidirectional"/>
     </net>
     <net code="35" name="/ISENS2_B">
-      <node ref="C69" pin="1" pintype="passive"/>
-      <node ref="R30" pin="2" pintype="passive"/>
-      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="C84" pin="1" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="R34" pin="1" pintype="passive"/>
       <node ref="U1" pin="33" pinfunction="PB11" pintype="bidirectional"/>
     </net>
     <net code="36" name="/ISENS3_AB">
-      <node ref="C70" pin="1" pintype="passive"/>
-      <node ref="R33" pin="2" pintype="passive"/>
-      <node ref="R34" pin="1" pintype="passive"/>
+      <node ref="C85" pin="1" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="R37" pin="1" pintype="passive"/>
       <node ref="U1" pin="11" pinfunction="PC3" pintype="bidirectional"/>
     </net>
     <net code="37" name="/ISENS3_CD">
-      <node ref="C71" pin="1" pintype="passive"/>
-      <node ref="R36" pin="2" pintype="passive"/>
-      <node ref="R37" pin="1" pintype="passive"/>
+      <node ref="C86" pin="1" pintype="passive"/>
+      <node ref="R39" pin="2" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
       <node ref="U1" pin="34" pinfunction="PB12" pintype="bidirectional"/>
     </net>
     <net code="38" name="/LED_CAN">
@@ -3732,13 +4038,13 @@
     </net>
     <net code="41" name="/LIMD_EXT">
       <node ref="J11" pin="5" pinfunction="Pin_5" pintype="passive"/>
-      <node ref="R45" pin="1" pintype="passive"/>
-      <node ref="R46" pin="1" pintype="passive"/>
+      <node ref="R48" pin="1" pintype="passive"/>
+      <node ref="R49" pin="1" pintype="passive"/>
     </net>
     <net code="42" name="/LIMU_EXT">
       <node ref="J11" pin="4" pinfunction="Pin_4" pintype="passive"/>
-      <node ref="R43" pin="1" pintype="passive"/>
-      <node ref="R44" pin="1" pintype="passive"/>
+      <node ref="R46" pin="1" pintype="passive"/>
+      <node ref="R47" pin="1" pintype="passive"/>
     </net>
     <net code="43" name="/M1_U">
       <node ref="C33" pin="2" pintype="passive"/>
@@ -3756,17 +4062,17 @@
       <node ref="U2" pin="36" pinfunction="OUT_C" pintype="output"/>
     </net>
     <net code="46" name="/M2_U">
-      <node ref="C44" pin="2" pintype="passive"/>
+      <node ref="C49" pin="2" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="U3" pin="28" pinfunction="OUT_A" pintype="output"/>
     </net>
     <net code="47" name="/M2_V">
-      <node ref="C45" pin="2" pintype="passive"/>
+      <node ref="C50" pin="2" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="U3" pin="31" pinfunction="OUT_B" pintype="output"/>
     </net>
     <net code="48" name="/M2_W">
-      <node ref="C46" pin="2" pintype="passive"/>
+      <node ref="C51" pin="2" pintype="passive"/>
       <node ref="J3" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="U3" pin="36" pinfunction="OUT_C" pintype="output"/>
     </net>
@@ -3792,17 +4098,17 @@
       <node ref="U1" pin="7" pinfunction="PG10" pintype="bidirectional"/>
     </net>
     <net code="54" name="/OTW1">
-      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
       <node ref="U1" pin="26" pinfunction="PB2" pintype="bidirectional"/>
       <node ref="U2" pin="21" pinfunction="~{OTW}" pintype="open_collector"/>
     </net>
     <net code="55" name="/OTW2">
-      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
       <node ref="U1" pin="35" pinfunction="PB13" pintype="bidirectional"/>
       <node ref="U3" pin="21" pinfunction="~{OTW}" pintype="open_collector"/>
     </net>
     <net code="56" name="/OTW3">
-      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
       <node ref="U1" pin="36" pinfunction="PB14" pintype="bidirectional"/>
       <node ref="U4" pin="21" pinfunction="~{OTW}" pintype="open_collector"/>
     </net>
@@ -3855,77 +4161,77 @@
       <node ref="U3" pin="5" pinfunction="PWM_D" pintype="input"/>
     </net>
     <net code="69" name="/RESET1">
-      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="PC0" pintype="bidirectional"/>
       <node ref="U2" pin="16" pinfunction="~{RESET_AB}" pintype="input"/>
       <node ref="U2" pin="6" pinfunction="~{RESET_CD}" pintype="input"/>
     </net>
     <net code="70" name="/RESET2">
-      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
       <node ref="U1" pin="9" pinfunction="PC1" pintype="bidirectional"/>
       <node ref="U3" pin="16" pinfunction="~{RESET_AB}" pintype="input"/>
       <node ref="U3" pin="6" pinfunction="~{RESET_CD}" pintype="input"/>
     </net>
     <net code="71" name="/RESET3">
-      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="PC2" pintype="bidirectional"/>
       <node ref="U4" pin="16" pinfunction="~{RESET_AB}" pintype="input"/>
       <node ref="U4" pin="6" pinfunction="~{RESET_CD}" pintype="input"/>
     </net>
     <net code="72" name="/SH1_A">
-      <node ref="R20" pin="1" pintype="passive"/>
-      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="R24" pin="1" pintype="passive"/>
       <node ref="U2" pin="29" pinfunction="GND_A" pintype="power_in"/>
     </net>
     <net code="73" name="/SH1_B">
-      <node ref="R23" pin="1" pintype="passive"/>
-      <node ref="R24" pin="1" pintype="passive"/>
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
       <node ref="U2" pin="30" pinfunction="GND_B" pintype="power_in"/>
     </net>
     <net code="74" name="/SH2_A">
-      <node ref="R26" pin="1" pintype="passive"/>
-      <node ref="R27" pin="1" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
       <node ref="U3" pin="29" pinfunction="GND_A" pintype="power_in"/>
     </net>
     <net code="75" name="/SH2_B">
-      <node ref="R29" pin="1" pintype="passive"/>
-      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
       <node ref="U3" pin="30" pinfunction="GND_B" pintype="power_in"/>
     </net>
     <net code="76" name="/SH3_AB">
-      <node ref="R32" pin="1" pintype="passive"/>
-      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="R35" pin="1" pintype="passive"/>
+      <node ref="R36" pin="1" pintype="passive"/>
       <node ref="U4" pin="29" pinfunction="GND_A" pintype="power_in"/>
       <node ref="U4" pin="30" pinfunction="GND_B" pintype="power_in"/>
     </net>
     <net code="77" name="/SH3_CD">
-      <node ref="R35" pin="1" pintype="passive"/>
-      <node ref="R36" pin="1" pintype="passive"/>
+      <node ref="R38" pin="1" pintype="passive"/>
+      <node ref="R39" pin="1" pintype="passive"/>
       <node ref="U4" pin="37" pinfunction="GND_C" pintype="power_in"/>
       <node ref="U4" pin="38" pinfunction="GND_D" pintype="power_in"/>
     </net>
     <net code="78" name="/SLO1_N">
       <node ref="J6" pin="6" pinfunction="Pin_6" pintype="passive"/>
-      <node ref="R38" pin="2" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
       <node ref="U5" pin="11" pinfunction="B" pintype="input"/>
     </net>
     <net code="79" name="/SLO1_P">
       <node ref="J6" pin="5" pinfunction="Pin_5" pintype="passive"/>
-      <node ref="R38" pin="1" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
       <node ref="U5" pin="12" pinfunction="A" pintype="input"/>
     </net>
     <net code="80" name="/SLO2_N">
       <node ref="J7" pin="6" pinfunction="Pin_6" pintype="passive"/>
-      <node ref="R39" pin="2" pintype="passive"/>
+      <node ref="R42" pin="2" pintype="passive"/>
       <node ref="U6" pin="11" pinfunction="B" pintype="input"/>
     </net>
     <net code="81" name="/SLO2_P">
       <node ref="J7" pin="5" pinfunction="Pin_5" pintype="passive"/>
-      <node ref="R39" pin="1" pintype="passive"/>
+      <node ref="R42" pin="1" pintype="passive"/>
       <node ref="U6" pin="12" pinfunction="A" pintype="input"/>
     </net>
     <net code="82" name="/SPARE_OUT">
-      <node ref="C47" pin="2" pintype="passive"/>
+      <node ref="C52" pin="2" pintype="passive"/>
       <node ref="J5" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="U3" pin="39" pinfunction="OUT_D" pintype="output"/>
     </net>
@@ -3937,210 +4243,237 @@
       <node ref="J10" pin="2" pinfunction="SWDIO/TMS" pintype="bidirectional"/>
       <node ref="U1" pin="49" pinfunction="PA13" pintype="bidirectional"/>
     </net>
-    <net code="85" name="/U2_BST_A">
+    <net code="85" name="/U2_AGND">
+      <node ref="C42" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="M3" pintype="input"/>
+      <node ref="U2" pin="12" pinfunction="AGND" pintype="power_in"/>
+      <node ref="U2" pin="8" pinfunction="M1" pintype="input"/>
+      <node ref="U2" pin="9" pinfunction="M2" pintype="input"/>
+    </net>
+    <net code="86" name="/U2_BST_A">
       <node ref="C33" pin="1" pintype="passive"/>
       <node ref="U2" pin="24" pinfunction="BST_A" pintype="input"/>
     </net>
-    <net code="86" name="/U2_BST_B">
+    <net code="87" name="/U2_BST_B">
       <node ref="C34" pin="1" pintype="passive"/>
       <node ref="U2" pin="33" pinfunction="BST_B" pintype="input"/>
     </net>
-    <net code="87" name="/U2_BST_C">
+    <net code="88" name="/U2_BST_C">
       <node ref="C35" pin="1" pintype="passive"/>
       <node ref="U2" pin="34" pinfunction="BST_C" pintype="input"/>
     </net>
-    <net code="88" name="/U2_BST_D">
+    <net code="89" name="/U2_BST_D">
       <node ref="C36" pin="1" pintype="passive"/>
       <node ref="U2" pin="43" pinfunction="BST_D" pintype="input"/>
     </net>
-    <net code="89" name="/U2_OCADJ">
+    <net code="90" name="/U2_OCADJ">
       <node ref="R8" pin="1" pintype="passive"/>
       <node ref="U2" pin="14" pinfunction="OC_ADJ" pintype="input"/>
     </net>
-    <net code="90" name="/U2_VREG">
-      <node ref="C41" pin="1" pintype="passive"/>
+    <net code="91" name="/U2_VREG">
+      <node ref="C42" pin="1" pintype="passive"/>
       <node ref="U2" pin="11" pinfunction="VREG" pintype="output"/>
     </net>
-    <net code="91" name="/U3_BST_A">
-      <node ref="C44" pin="1" pintype="passive"/>
+    <net code="92" name="/U3_AGND">
+      <node ref="C58" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="M3" pintype="input"/>
+      <node ref="U3" pin="12" pinfunction="AGND" pintype="power_in"/>
+      <node ref="U3" pin="8" pinfunction="M1" pintype="input"/>
+      <node ref="U3" pin="9" pinfunction="M2" pintype="input"/>
+    </net>
+    <net code="93" name="/U3_BST_A">
+      <node ref="C49" pin="1" pintype="passive"/>
       <node ref="U3" pin="24" pinfunction="BST_A" pintype="input"/>
     </net>
-    <net code="92" name="/U3_BST_B">
-      <node ref="C45" pin="1" pintype="passive"/>
+    <net code="94" name="/U3_BST_B">
+      <node ref="C50" pin="1" pintype="passive"/>
       <node ref="U3" pin="33" pinfunction="BST_B" pintype="input"/>
     </net>
-    <net code="93" name="/U3_BST_C">
-      <node ref="C46" pin="1" pintype="passive"/>
+    <net code="95" name="/U3_BST_C">
+      <node ref="C51" pin="1" pintype="passive"/>
       <node ref="U3" pin="34" pinfunction="BST_C" pintype="input"/>
     </net>
-    <net code="94" name="/U3_BST_D">
-      <node ref="C47" pin="1" pintype="passive"/>
+    <net code="96" name="/U3_BST_D">
+      <node ref="C52" pin="1" pintype="passive"/>
       <node ref="U3" pin="43" pinfunction="BST_D" pintype="input"/>
     </net>
-    <net code="95" name="/U3_OCADJ">
-      <node ref="R12" pin="1" pintype="passive"/>
+    <net code="97" name="/U3_OCADJ">
+      <node ref="R13" pin="1" pintype="passive"/>
       <node ref="U3" pin="14" pinfunction="OC_ADJ" pintype="input"/>
     </net>
-    <net code="96" name="/U3_VREG">
-      <node ref="C52" pin="1" pintype="passive"/>
+    <net code="98" name="/U3_VREG">
+      <node ref="C58" pin="1" pintype="passive"/>
       <node ref="U3" pin="11" pinfunction="VREG" pintype="output"/>
     </net>
-    <net code="97" name="/U4_BST_A">
-      <node ref="C55" pin="1" pintype="passive"/>
+    <net code="99" name="/U4_AGND">
+      <node ref="C74" pin="2" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="M3" pintype="input"/>
+      <node ref="U4" pin="12" pinfunction="AGND" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="M1" pintype="input"/>
+      <node ref="U4" pin="9" pinfunction="M2" pintype="input"/>
+    </net>
+    <net code="100" name="/U4_BST_A">
+      <node ref="C65" pin="1" pintype="passive"/>
       <node ref="U4" pin="24" pinfunction="BST_A" pintype="input"/>
     </net>
-    <net code="98" name="/U4_BST_B">
-      <node ref="C56" pin="1" pintype="passive"/>
+    <net code="101" name="/U4_BST_B">
+      <node ref="C66" pin="1" pintype="passive"/>
       <node ref="U4" pin="33" pinfunction="BST_B" pintype="input"/>
     </net>
-    <net code="99" name="/U4_BST_C">
-      <node ref="C57" pin="1" pintype="passive"/>
+    <net code="102" name="/U4_BST_C">
+      <node ref="C67" pin="1" pintype="passive"/>
       <node ref="U4" pin="34" pinfunction="BST_C" pintype="input"/>
     </net>
-    <net code="100" name="/U4_BST_D">
-      <node ref="C58" pin="1" pintype="passive"/>
+    <net code="103" name="/U4_BST_D">
+      <node ref="C68" pin="1" pintype="passive"/>
       <node ref="U4" pin="43" pinfunction="BST_D" pintype="input"/>
     </net>
-    <net code="101" name="/U4_OCADJ">
-      <node ref="R16" pin="1" pintype="passive"/>
+    <net code="104" name="/U4_OCADJ">
+      <node ref="R18" pin="1" pintype="passive"/>
       <node ref="U4" pin="14" pinfunction="OC_ADJ" pintype="input"/>
     </net>
-    <net code="102" name="/U4_VREG">
-      <node ref="C63" pin="1" pintype="passive"/>
+    <net code="105" name="/U4_VREG">
+      <node ref="C74" pin="1" pintype="passive"/>
       <node ref="U4" pin="11" pinfunction="VREG" pintype="output"/>
     </net>
-    <net code="103" name="/U8_BST">
+    <net code="106" name="/U8_BST">
       <node ref="C6" pin="1" pintype="passive"/>
       <node ref="U8" pin="7" pinfunction="BOOT" pintype="input"/>
     </net>
-    <net code="104" name="/U8_FB">
+    <net code="107" name="/U8_FB">
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
       <node ref="U8" pin="5" pinfunction="FB" pintype="input"/>
     </net>
-    <net code="105" name="/U8_SW">
+    <net code="108" name="/U8_SW">
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="L8" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U8" pin="8" pinfunction="SW" pintype="output"/>
     </net>
-    <net code="106" name="/U8_VCC">
+    <net code="109" name="/U8_VCC">
       <node ref="C7" pin="1" pintype="passive"/>
       <node ref="U8" pin="6" pinfunction="VCC" pintype="power_out"/>
     </net>
-    <net code="107" name="/U9_BST">
+    <net code="110" name="/U9_BST">
       <node ref="C12" pin="1" pintype="passive"/>
       <node ref="U9" pin="7" pinfunction="BOOT" pintype="input"/>
     </net>
-    <net code="108" name="/U9_FB">
+    <net code="111" name="/U9_FB">
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
       <node ref="U9" pin="5" pinfunction="FB" pintype="input"/>
     </net>
-    <net code="109" name="/U9_SW">
+    <net code="112" name="/U9_SW">
       <node ref="C12" pin="2" pintype="passive"/>
       <node ref="L9" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U9" pin="8" pinfunction="SW" pintype="output"/>
     </net>
-    <net code="110" name="/U9_VCC">
+    <net code="113" name="/U9_VCC">
       <node ref="C13" pin="1" pintype="passive"/>
       <node ref="U9" pin="6" pinfunction="VCC" pintype="power_out"/>
     </net>
-    <net code="111" name="/U10_BST">
+    <net code="114" name="/U10_BST">
       <node ref="C18" pin="1" pintype="passive"/>
       <node ref="U10" pin="7" pinfunction="BOOT" pintype="input"/>
     </net>
-    <net code="112" name="/U10_FB">
+    <net code="115" name="/U10_FB">
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U10" pin="5" pinfunction="FB" pintype="input"/>
     </net>
-    <net code="113" name="/U10_SW">
+    <net code="116" name="/U10_SW">
       <node ref="C18" pin="2" pintype="passive"/>
       <node ref="L10" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U10" pin="8" pinfunction="SW" pintype="output"/>
     </net>
-    <net code="114" name="/U10_VCC">
+    <net code="117" name="/U10_VCC">
       <node ref="C19" pin="1" pintype="passive"/>
       <node ref="U10" pin="6" pinfunction="VCC" pintype="power_out"/>
     </net>
-    <net code="115" name="/VBUS_SENSE">
-      <node ref="C79" pin="1" pintype="passive"/>
-      <node ref="R47" pin="2" pintype="passive"/>
-      <node ref="R48" pin="1" pintype="passive"/>
+    <net code="118" name="/VBUS_SENSE">
+      <node ref="C94" pin="1" pintype="passive"/>
+      <node ref="R50" pin="2" pintype="passive"/>
+      <node ref="R51" pin="1" pintype="passive"/>
       <node ref="U1" pin="18" pinfunction="PA4" pintype="bidirectional"/>
     </net>
-    <net code="116" name="/Z_A1">
-      <node ref="C55" pin="2" pintype="passive"/>
+    <net code="119" name="/Z_A1">
+      <node ref="C65" pin="2" pintype="passive"/>
       <node ref="J4" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="U4" pin="28" pinfunction="OUT_A" pintype="output"/>
     </net>
-    <net code="117" name="/Z_A2">
-      <node ref="C56" pin="2" pintype="passive"/>
+    <net code="120" name="/Z_A2">
+      <node ref="C66" pin="2" pintype="passive"/>
       <node ref="J4" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="U4" pin="31" pinfunction="OUT_B" pintype="output"/>
     </net>
-    <net code="118" name="/Z_B1">
-      <node ref="C57" pin="2" pintype="passive"/>
+    <net code="121" name="/Z_B1">
+      <node ref="C67" pin="2" pintype="passive"/>
       <node ref="J4" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="U4" pin="36" pinfunction="OUT_C" pintype="output"/>
     </net>
-    <net code="119" name="/Z_B2">
-      <node ref="C58" pin="2" pintype="passive"/>
+    <net code="122" name="/Z_B2">
+      <node ref="C68" pin="2" pintype="passive"/>
       <node ref="J4" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="U4" pin="39" pinfunction="OUT_D" pintype="output"/>
     </net>
-    <net code="120" name="unconnected-(J10-KEY-Pad7)">
+    <net code="123" name="unconnected-(J10-KEY-Pad7)">
       <node ref="J10" pin="7" pinfunction="KEY" pintype="no_connect"/>
     </net>
-    <net code="121" name="unconnected-(J10-NC{slash}TDI-Pad8)">
+    <net code="124" name="unconnected-(J10-NC{slash}TDI-Pad8)">
       <node ref="J10" pin="8" pinfunction="NC/TDI" pintype="output+no_connect"/>
     </net>
-    <net code="122" name="unconnected-(J10-SWO{slash}TDO-Pad6)">
+    <net code="125" name="unconnected-(J10-SWO{slash}TDO-Pad6)">
       <node ref="J10" pin="6" pinfunction="SWO/TDO" pintype="input+no_connect"/>
     </net>
-    <net code="123" name="unconnected-(U1-PB4-Pad57)">
+    <net code="126" name="unconnected-(U1-PB4-Pad57)">
       <node ref="U1" pin="57" pinfunction="PB4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="124" name="unconnected-(U1-PB5-Pad58)">
+    <net code="127" name="unconnected-(U1-PB5-Pad58)">
       <node ref="U1" pin="58" pinfunction="PB5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="125" name="unconnected-(U1-PB6-Pad59)">
+    <net code="128" name="unconnected-(U1-PB6-Pad59)">
       <node ref="U1" pin="59" pinfunction="PB6" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="126" name="unconnected-(U1-PB7-Pad60)">
+    <net code="129" name="unconnected-(U1-PB7-Pad60)">
       <node ref="U1" pin="60" pinfunction="PB7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="127" name="unconnected-(U1-PB9-Pad62)">
+    <net code="130" name="unconnected-(U1-PB9-Pad62)">
       <node ref="U1" pin="62" pinfunction="PB9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="128" name="unconnected-(U1-PD2-Pad55)">
+    <net code="131" name="unconnected-(U1-PD2-Pad55)">
       <node ref="U1" pin="55" pinfunction="PD2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="129" name="unconnected-(U5-NC-Pad1)">
+    <net code="132" name="unconnected-(U5-NC-Pad1)">
       <node ref="U5" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="130" name="unconnected-(U5-NC-Pad8)">
+    <net code="133" name="unconnected-(U5-NC-Pad8)">
       <node ref="U5" pin="8" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="131" name="unconnected-(U6-NC-Pad1)">
+    <net code="134" name="unconnected-(U6-NC-Pad1)">
       <node ref="U6" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="132" name="unconnected-(U6-NC-Pad8)">
+    <net code="135" name="unconnected-(U6-NC-Pad8)">
       <node ref="U6" pin="8" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="133" name="unconnected-(U7-NC-Pad5)">
+    <net code="136" name="unconnected-(U7-NC-Pad5)">
       <node ref="U7" pin="5" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="134" name="unconnected-(U7-NC-Pad8)">
+    <net code="137" name="unconnected-(U7-NC-Pad8)">
       <node ref="U7" pin="8" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="135" name="unconnected-(U8-PG-Pad4)">
+    <net code="138" name="unconnected-(U8-PG-Pad4)">
       <node ref="U8" pin="4" pinfunction="PG" pintype="open_collector+no_connect"/>
     </net>
-    <net code="136" name="unconnected-(U9-PG-Pad4)">
+    <net code="139" name="unconnected-(U9-PG-Pad4)">
       <node ref="U9" pin="4" pinfunction="PG" pintype="open_collector+no_connect"/>
     </net>
-    <net code="137" name="unconnected-(U10-PG-Pad4)">
+    <net code="140" name="unconnected-(U10-PG-Pad4)">
       <node ref="U10" pin="4" pinfunction="PG" pintype="open_collector+no_connect"/>
     </net>
   </nets>

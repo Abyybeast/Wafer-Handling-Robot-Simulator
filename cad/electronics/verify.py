@@ -51,6 +51,11 @@ def main(xml_path):
     print("pins without net or no-connect flag:", unconnected[:10])
     ok = not (missing or wrong or extra or unconnected) and len(comps) == len(parts)
     print("VERIFIED: schematic connectivity equals netlist.py" if ok else "NOT VERIFIED")
+    import json
+    json.dump({"source_nets": len(src), "kicad_nets": len(kn), "components": len(comps), "parts": len(parts),
+               "mismatches": [["missing", m] for m in missing] + [["different", w[0]] for w in wrong] +
+                             [["extra", e] for e in extra] + [["no net", u] for u in unconnected],
+               "verified": ok}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wrh-e01", "verify.json"), "w"), indent=1)
     return ok
 
 

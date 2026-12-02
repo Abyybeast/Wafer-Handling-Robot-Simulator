@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fabrication and assembly outputs of the routed board with kicad-cli (KiCad 7):
 Gerber X2 (copper, mask, paste, silkscreen, outline), Excellon drill files with a drill map, component positions,
-STEP model with the KiCad 3D library parts, schematic PDF (standard and blueprint theme), BOM (KiCad XML) and a CSV BOM.
+STEP model with the KiCad 3D library parts, schematic PDF (standard and blueprint theme), BOM (KiCad XML) and a CSV BOM,
+layer plots of the routed board (render_top/bottom/in2.png).
 
 Run:  python3 cad/electronics/fab.py   -> cad/electronics/wrh-e01/fab/
 """
@@ -55,7 +56,20 @@ def main():
         w.writerow(["Qty", "References", "Value", "Footprint", "MPN"])
         for (val, fp, mpn), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
             w.writerow([len(refs), " ".join(sorted(refs, key=lambda r: (r.rstrip("0123456789"), int("0" + r[len(r.rstrip("0123456789")):])))), val, fp, mpn])
+    render()
     print("fab outputs in", FAB, ":", sorted(p.name for p in FAB.rglob("*") if p.is_file())[:40])
+
+
+def render():
+    """Layer plots of the routed board for the documents: KiCad PDF plot, rasterised by pdftoppm, cropped to the board."""
+    for layers, name in (("F.Cu,F.SilkS,Edge.Cuts", "top"), ("B.Cu,B.SilkS,Edge.Cuts", "bottom"), ("In2.Cu,Edge.Cuts", "in2")):
+        pdf = B / f"render_{name}.pdf"
+        run("pcb", "export", "pdf", "--layers", layers, "--erd", "--ev", "-o", str(pdf), str(PCB))
+        png = B / f"render_{name}"
+        subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", str(pdf), str(png)], check=True)
+        subprocess.run(["convert", str(png) + ".png", "-trim", "+repage", "-bordercolor", "white", "-border", "16",
+                        str(png) + ".png"], check=True)
+        pdf.unlink()
 
 
 if __name__ == "__main__":
