@@ -5,3 +5,6 @@ report/*.aux
 report/*.log
 report/*.out
 node_modules/
+cad/fe/work/
+cad/fe/field_*.json
+shots/

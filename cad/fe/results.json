@@ -1,0 +1,214 @@
+{
+ "solver": "CalculiX 2.24",
+ "mesher": "gmsh",
+ "element": "C3D10 (10-node quadratic tetrahedron)",
+ "verification": {
+  "case": "alumina cantilever 200 x 31 x 2.5 mm, 1 N tip load",
+  "tip_analytic_mm": 0.1785527462946818,
+  "f1_analytic_hz": 98.33968322850819,
+  "meshes": [
+   {
+    "size_mm": 5.0,
+    "nodes": 4540,
+    "tip_mm": 0.1769519863013699,
+    "tip_err_pct": -0.8965193907855107,
+    "f1_hz": 98.90872,
+    "f1_err_pct": 0.5786440964727912,
+    "solve_s": 0.8
+   },
+   {
+    "size_mm": 2.5,
+    "nodes": 15998,
+    "tip_mm": 0.17708296992481204,
+    "tip_err_pct": -0.8231608868362383,
+    "f1_hz": 98.86024,
+    "f1_err_pct": 0.5293455850190254,
+    "solve_s": 4.4
+   },
+   {
+    "size_mm": 1.6,
+    "nodes": 36797,
+    "tip_mm": 0.17710921052631576,
+    "tip_err_pct": -0.8084646124589034,
+    "f1_hz": 98.85054,
+    "f1_err_pct": 0.5194818151943226,
+    "solve_s": 10.5
+   }
+  ]
+ },
+ "blade_static": [
+  {
+   "size_mm": 4.0,
+   "nodes": 35817,
+   "elements": 17444,
+   "solve_s": 9.7,
+   "LC1 gravity": {
+    "tip_sag_mm": 0.158563,
+    "max_principal_MPa": 6.460723131765785,
+    "max_von_mises_MPa": 6.576148423109596,
+    "max_disp_mm": 0.15856721215376685
+   },
+   "LC2 gravity + radial a": {
+    "tip_sag_mm": 0.158352,
+    "max_principal_MPa": 6.4489780580600975,
+    "max_von_mises_MPa": 6.57337335360152,
+    "max_disp_mm": 0.15835622411343364
+   },
+   "LC3 gravity + Z a": {
+    "tip_sag_mm": 0.166647,
+    "max_principal_MPa": 6.790106987801574,
+    "max_von_mises_MPa": 6.91142122912794,
+    "max_disp_mm": 0.16665142692340243
+   }
+  },
+  {
+   "size_mm": 2.5,
+   "nodes": 89678,
+   "elements": 44781,
+   "solve_s": 29.2,
+   "LC1 gravity": {
+    "tip_sag_mm": 0.158633,
+    "max_principal_MPa": 7.86371788466691,
+    "max_von_mises_MPa": 7.68428142239703,
+    "max_disp_mm": 0.1586372067807326
+   },
+   "LC2 gravity + radial a": {
+    "tip_sag_mm": 0.158422,
+    "max_principal_MPa": 7.849936975822427,
+    "max_von_mises_MPa": 7.67084755453142,
+    "max_disp_mm": 0.1584262188432919
+   },
+   "LC3 gravity + Z a": {
+    "tip_sag_mm": 0.166721,
+    "max_principal_MPa": 8.264631019112969,
+    "max_von_mises_MPa": 8.076047058435627,
+    "max_disp_mm": 0.16672542129120474
+   }
+  },
+  {
+   "size_mm": 1.8,
+   "nodes": 166470,
+   "elements": 83031,
+   "solve_s": 69.6,
+   "LC1 gravity": {
+    "tip_sag_mm": 0.1589,
+    "max_principal_MPa": 8.39123639191229,
+    "max_von_mises_MPa": 8.813087817595934,
+    "max_disp_mm": 0.15890128730576233
+   },
+   "LC2 gravity + radial a": {
+    "tip_sag_mm": 0.158689,
+    "max_principal_MPa": 8.377510381517324,
+    "max_von_mises_MPa": 8.809010507535303,
+    "max_disp_mm": 0.15869027305435426
+   },
+   "LC3 gravity + Z a": {
+    "tip_sag_mm": 0.167001,
+    "max_principal_MPa": 8.819053918431745,
+    "max_von_mises_MPa": 9.262404655264888,
+    "max_disp_mm": 0.16700235293875895
+   }
+  }
+ ],
+ "blade_modes": [
+  {
+   "size_mm": 4.0,
+   "nodes": 35817,
+   "freq_hz": [
+    46.17177,
+    46.28616,
+    264.576,
+    265.1032,
+    506.4608,
+    507.93
+   ],
+   "dominant_direction": [
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)"
+   ],
+   "solve_s": 10.3
+  },
+  {
+   "size_mm": 2.5,
+   "nodes": 89678,
+   "freq_hz": [
+    46.51697,
+    46.65737,
+    264.9338,
+    266.4678,
+    508.4714,
+    510.4802
+   ],
+   "dominant_direction": [
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)"
+   ],
+   "solve_s": 22.6
+  }
+ ],
+ "arm_modes": [
+  {
+   "size_mm": 8.0,
+   "nodes": 44235,
+   "elements": 22085,
+   "freq_hz": [
+    35.78469,
+    45.26598,
+    78.3282,
+    120.3453,
+    195.167,
+    250.2256
+   ],
+   "dominant_direction": [
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "y (tangential, in-plane)",
+    "z (vertical)",
+    "z (vertical)"
+   ],
+   "solve_s": 32.2,
+   "pose": "full extension, wafer centre at r_st",
+   "joints": "rigid (bearings, belts and drive compliance not modelled)"
+  },
+  {
+   "size_mm": 6.0,
+   "nodes": 75011,
+   "elements": 37582,
+   "freq_hz": [
+    35.64211,
+    45.00562,
+    78.09064,
+    120.293,
+    194.1975,
+    249.0971
+   ],
+   "dominant_direction": [
+    "z (vertical)",
+    "z (vertical)",
+    "z (vertical)",
+    "y (tangential, in-plane)",
+    "z (vertical)",
+    "z (vertical)"
+   ],
+   "solve_s": 27.1,
+   "pose": "full extension, wafer centre at r_st",
+   "joints": "rigid (bearings, belts and drive compliance not modelled)"
+  }
+ ],
+ "elapsed_s": 260.5,
+ "loads": {
+  "wafer_mass_kg": 0.12756,
+  "a_radial_m_s2": 2.44,
+  "a_z_m_s2": 0.5,
+  "g_m_s2": 9.80665
+ }
+}

@@ -9,7 +9,7 @@ const OUT = path.join(ROOT, "docs");
 const TMP = fs.mkdtempSync(path.join(require("os").tmpdir(), "demo-"));
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, recordVideo: { dir: TMP, size: { width: 1600, height: 900 } } });
   const page = await ctx.newPage();
   await page.goto("file://" + path.join(OUT, "index.html"));
@@ -29,8 +29,8 @@ const TMP = fs.mkdtempSync(path.join(require("os").tmpdir(), "demo-"));
   await wait(7);
   // 2. 3D view
   await page.selectOption("#viewsel", "3d");
-  await cap("3D view, orthographic like MATLAB view(3); drag to rotate");
-  const box = await page.locator("#view").boundingBox();
+  await cap("3D view of the FreeCAD model (WebGL, orthographic like MATLAB view(3)); drag to rotate");
+  const box = await page.locator("#view3d_ov").boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   for (let i = 0; i < 40; i++) { await page.mouse.move(box.x + box.width / 2 + i * 6, box.y + box.height / 2 - i * 1.2); await wait(0.05); }
@@ -70,6 +70,15 @@ const TMP = fs.mkdtempSync(path.join(require("os").tmpdir(), "demo-"));
   await page.click('#tabs button[data-tab="p-flt"]');
   await wait(4);
   for (const i of ["2", "3"]) { await page.selectOption("#flt-case", i); await wait(3.5); }
+  await cap("CAD & FE: FreeCAD assembly, design table with sources, interference checks, CalculiX results, drawings");
+  await page.click('#tabs button[data-tab="p-cad"]');
+  await wait(2);
+  const cb = await page.locator("#cad-ov").boundingBox();
+  await page.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await page.mouse.down();
+  for (let i = 0; i < 50; i++) { await page.mouse.move(cb.x + cb.width / 2 - i * 5, cb.y + cb.height / 2 + i * 0.8); await wait(0.04); }
+  await page.mouse.up();
+  await wait(2);
+  for (const top of [1800, 3600, 5600]) { await page.evaluate((t) => document.getElementById("cad-info").scrollTo({ top: t, behavior: "smooth" }), top); await wait(2.2); }
   await cap("Technical report generated live: summary, configuration with sources, methods, verification");
   await page.click('#tabs button[data-tab="p-rep"]');
   await wait(6);

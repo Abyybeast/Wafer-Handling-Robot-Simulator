@@ -32,7 +32,8 @@ on 1678 golden checks.
 
 \section{Models}
 \subsection{Kinematics}
-Equal links $L_1=L_2=360$\,mm; a belt-slaved wrist keeps the blade radial, so the wafer centre is the end point:
+Equal links $L_1=L_2=300$\,mm (from the CAD); a belt-slaved wrist keeps the blade radial with its axis
+$d_w=150$\,mm behind the wafer centre, so the links reach $r-d_w$:
 \begin{equation}
 x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2),\qquad y = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2).
 \end{equation}
@@ -145,8 +146,34 @@ $(r_{sens}-r_{st})\,\delta\varphi$ into a placement error of the opposite sign.
 \caption{Fault case studies. Dashed vertical lines: fixes; red dashed: $\pm$0.1\,mm tolerance.}\label{fig:faults}
 \end{figure}
 
+\section{CAD model, structure and drawings}
+The cell and robot are a parametric FreeCAD 1.0 model built from a design table in which every dimension has a
+source (SEMI M1 wafer, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot pitch, CoorsTek AD-995 alumina,
+Al 6061-T6). Two findings changed the simulator: a real wrist sits behind the wafer, so with $d_w=150$\,mm the links
+were re-sized to $L_1=L_2=300$\,mm (elbow angle 170.4\,deg folded,
+55.9\,deg stretched, away from both singularities); and
+boolean interference over 212 working poses found 0 collisions,
+with 30.9\,mm to the chamber wall while rotating and 3.0\,mm between the
+forearm and the slit valve. FE with gmsh and CalculiX (C3D10), checked against Euler-Bernoulli to
+-0.8\,\% (deflection) and 0.5\,\% (frequency):
+the alumina blade sags 159\,$\mu$m at the tine tips with the wafer
+(well inside the 10\,mm slot pitch), the peak stress of 8.8\,MPa is 2\,\%
+of its flexural strength, and its first mode is 46.5\,Hz (Fig.~\ref{fig:fe}). The extended arm with
+rigid joints has its first vertical mode at 35.6\,Hz and first in-plane mode at
+120\,Hz; used as the arm-compliance frequency in the re-simulation it leaves less than
+1\,$\mu$m of residual vibration, so the structure does not erode the slip margin (joint and belt stiffness, not in the
+CAD, will lower it on a real robot). Joint torques from the CAD inertias peak at
+0.43 / 0.43\,N\,m (shoulder / elbow) on the loaded extend
+and 0.69\,N\,m at the shoulder on a 144\,deg rotation. Three drawings were produced
+from the model's projections with AutoCAD MCP (ISO 7200 title blocks, first-angle): WRH-001 7/7 requirements measured on the delivered DXF, score 98.0, WRH-002 8/8 requirements measured on the delivered DXF, score 100.0, WRH-003 8/8 requirements measured on the delivered DXF, score 99.0.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig11_fe_blade.png}
+\caption{Alumina blade (CalculiX): displacement and stress under gravity and the 2.44\,m/s$^2$ peak, first mode with the wafer.}\label{fig:fe}
+\end{figure}
+
 \section{Verification}
-FK/IK round trip $<10^{-12}$\,m; S-curve end point exact and limits respected (pytest, 77 cases); slip model vs the
+FK/IK round trip $<10^{-12}$\,m; S-curve end point exact and limits respected (pytest suite); slip model vs the
 closed-form lag of a trapezoid move $(a-\mu g)T_a^2a/(2\mu g)$ within 0.2\,\%; time-step halving changes the slip of a
 144\,deg rotation by less than 2\,\%; AWC chord geometry recovers 1\,mm offsets to $<2\,\mu$m without sensor latency and
 to $<20\,\mu$m with 500\,$\mu$s latency after compensation; every wafer returns to its slot and no PM ever holds two
@@ -165,8 +192,8 @@ Measure first: the pad friction coefficient on real wafers in vacuum (it scales 
 natural frequency and damping (residual vibration, Fig.~8 in the repository), and the AWC sensor latency and jitter.
 
 \section*{Data provenance and assumptions}
-Parameter sources by class: design 33, estimate 5, scenario 5, patent 3, standard 2, open data 1, datasheet 1. Estimates (marked $^*$):
-kinetic/static friction ratio, encoder resolution, arm-blade frequency and damping, sensor jitter. Literature values come
+Parameter sources by class: design 30, scenario 5, estimate 4, CAD 4, patent 3, standard 2, open data 1, study 1, datasheet 1. Estimates (marked $^*$):
+kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
 from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
 relative to the blade, Z acceleration on the normal force, motor and drive dynamics, notch effects on AWC, EFEM (one
 lumped exchange time).
@@ -179,9 +206,10 @@ Wafer thickness & 775 & um & standard: SEMI M1, 300 mm wafer 775 $\pm$ 25 um [R1
 Silicon density & 2329 & kg/m\^{}3 & open data: Ioffe NSM, Si density 2.329 g/cm\^{}3 at 300 K [R2] \\
 Pad static friction coefficient & 0.3 &  & patent: ceramic pad on Si mu \textasciitilde{} 0.3, US 9,698,035 B2 [R5]; plan range 0.2-0.5 \\
 Kinetic / static friction ratio$^*$ & 1 &  & estimate: Coulomb model with one coefficient (plan: a\_max $\le$ mu g) \\
-Pad circle radius & 130 & mm & design: pads inside the 300 mm wafer edge \\
-Upper arm length L1 & 360 & mm & design: 2L = 720 mm covers 680 mm station radius \\
-Forearm length L2 & 360 & mm & design: equal links, wrist slaved radial \\
+Pad circle radius & 130 & mm & CAD: three pads on a 130 mm circle (cad/design.py, WRH-002) \\
+Upper arm length L1 & 300 & mm & CAD: cad/design.py, L = 300 so the wrist spans 50-530 mm at elbow 170.4-55.9 deg \\
+Forearm length L2 & 300 & mm & CAD: equal links, belt-slaved wrist keeps the blade radial \\
+Wrist axis to wafer centre & 150 & mm & CAD: wrist under the blade palm, 150 mm behind the wafer centre (WRH-002) \\
 Retracted radius (wafer centre) & 200 & mm & design: wafer inside transfer-chamber rotation envelope \\
 Station radius (wafer centre) & 680 & mm & design: cf. Rorze RR493L180 transfer distance 635 mm [R4] \\
 Joint encoder resolution$^*$ & 20 & bit & estimate: absolute encoder on joint, no gear ratio credited \\
@@ -198,8 +226,8 @@ Max Z speed & 50 & mm/s & design: handoff lift speed \\
 Max Z acceleration & 0.5 & m/s\^{}2 & design: kept below g so the wafer stays seated \\
 Max Z jerk & 5 & m/s\^{}3 & design: S-curve jerk limit on Z \\
 Arm compliance model & Off &  & design: rigid arm by default; SDOF base excitation when on \\
-Arm-blade natural frequency$^*$ & 12 & Hz & estimate: measure with an accelerometer on the blade (tap test) \\
-Arm-blade damping ratio$^*$ & 0.03 &  & estimate: lightly damped metal structure; measure with tap test \\
+Arm-blade natural frequency & 120 & Hz & study: FE (CalculiX), extended arm, joints rigid: 120.3 Hz in-plane; upper bound, joint stiffness not modelled \\
+Arm-blade damping ratio$^*$ & 0.03 &  & estimate: lightly damped metal structure; measure with a tap test \\
 Robot & Single-arm &  & design: project plan compares single-arm and dual-arm swap \\
 Wafer flow & Parallel &  & design: parallel = each wafer visits one PM; serial = PM1-PM2-PM3 \\
 Process time PM1 & 60 & s & design: recipe time \\

@@ -19,6 +19,7 @@
     if (id === "p-thr" && !results.thr) runThroughput();
     if (id === "p-flt" && !results.faults) runFaults();
     if (id === "p-rep") buildReport();
+    if (id === "p-cad" && window.CadTab) { window.CadTab.build(); setTimeout(window.CadTab.redraw, 30); }
     setTimeout(() => window.dispatchEvent(new Event("resize")), 0);
     redrawStudies();
   }
@@ -376,11 +377,11 @@
     // kinematics
     let e = 0;
     for (const s of P.stations) for (const r of [P.r_ret, (P.r_ret + P.r_st) / 2, P.r_st]) {
-      const th = W.ikPolar(r, s.angle, P.L1, P.L2), p = W.fk(th[0], th[1], P.L1, P.L2);
+      const th = W.ikWafer(r, s.angle, P.L1, P.L2, P.d_w), p = W.fkWafer(th[0], th[1], P.L1, P.L2, P.d_w);
       e = Math.max(e, Math.hypot(p[0] - r * Math.cos(s.angle), p[1] - r * Math.sin(s.angle)));
     }
     out.push(["FK(IK(x)) round trip, 5 stations x 3 radii", "max error " + e.toExponential(2) + " m", "< 1e-9 m", verdict(e < 1e-9)]);
-    const q = Math.max(...P.stations.map((s) => W.stationError(P.r_st, s.angle, P.L1, P.L2, P.enc_bits)));
+    const q = Math.max(...P.stations.map((s) => W.stationError(P.r_st, s.angle, P.L1, P.L2, P.enc_bits, P.d_w)));
     out.push(["Station error from " + Math.round(P.enc_bits) + "-bit joint encoders", f(q * 1000, 4) + " mm", "< 10 % of " + f(P.tol_place * 1000, 2) + " mm", verdict(q < P.tol_place / 10, q < P.tol_place)]);
     // S-curve
     const pr = W.doubleS(P.r_st - P.r_ret, P.v_max, P.a_max, P.j_max), end = pr.at(pr.T), pk = pr.peaks();
@@ -444,7 +445,7 @@
     H2("1. Summary");
     const tol = P.tol_place * 1000, awcRes = F[1].maxA * 1000;
     Tb(["Finding", "Value", "Limit", "Limit source", "Margin", "Verdict"], [
-      ["Station position error from encoder quantisation", f(Math.max(...P.stations.map((s) => W.stationError(P.r_st, s.angle, P.L1, P.L2, P.enc_bits))) * 1000, 4) + " mm", f(tol, 2) + " mm", "project plan", "", verdict(true)],
+      ["Station position error from encoder quantisation", f(Math.max(...P.stations.map((s) => W.stationError(P.r_st, s.angle, P.L1, P.L2, P.enc_bits, P.d_w))) * 1000, 4) + " mm", f(tol, 2) + " mm", "project plan", "", verdict(true)],
       ["Peak wafer acceleration, loaded rotation (72/144 deg)", f(peakRot, 2) + " m/s²", f(mug, 2) + " m/s² (μ_s g)", "pad μ_s, " + byKeySrc("mu_s"), f(100 * (1 - peakRot / mug), 0) + " %", verdict(peakRot <= mug / P.slip_margin, peakRot <= mug)],
       ["Peak wafer acceleration, loaded extend", f(peakExt, 2) + " m/s²", f(mug, 2) + " m/s²", "same", f(100 * (1 - peakExt / mug), 0) + " %", verdict(peakExt <= mug / P.slip_margin, peakExt <= mug)],
       ["Throughput, single-arm", f(sA.m.wph, 1) + " WPH", "", "", "", { text: "bottleneck: " + (sA.b.PB <= sA.b.RB ? "PM" : "robot"), cls: "" }],
@@ -486,14 +487,31 @@
     H2("6. Sensitivity (+/-10 % on one input at a time)");
     Tb(["Input", "WPH change -10 % / +10 % (%)", "Peak rotation a / μ_s g change -10 % / +10 % (%)"], Sn.rows.map((r) => [r.lab, f(r.dw[0], 1) + " / " + f(r.dw[1], 1), f(r.dp[0], 1) + " / " + f(r.dp[1], 1)]));
     Pp("Base: " + f(Sn.w0, 1) + " WPH, peak rotation acceleration " + f(Sn.p0, 2) + " × μ_s g. The input that moves the slip margin most is the one to measure first.");
-    H2("7. Data provenance");
+    const C = window.CAD_DATA;
+    if (C) {
+      H2("7. CAD model, finite elements and drawings");
+      const K = C.checks.summary, F = C.fe, bs = F.blade_static[F.blade_static.length - 1], am = F.arm_modes[F.arm_modes.length - 1];
+      Pp("The cell and the robot are a parametric FreeCAD 1.0 model (cad/build_model.py, design table cad/design.py with a source for every dimension). The robot geometry used by this simulator comes from it: L1 = L2 = " + f(P.L1 * 1000, 0) + " mm, wrist " + f(P.d_w * 1000, 0) + " mm behind the wafer centre, pads on R" + f(P.r_pad * 1000, 0) + " mm. Interference was checked by boolean intersection over " + K.poses_checked + " robot poses: " + K.poses_with_interference + " collisions; " + f(K.rotation_clearance_to_tc_wall_mm, 1) + " mm to the TC wall while rotating; 3.0 mm between the forearm and the slit valve at full reach.");
+      Tb(["Study (" + F.solver + ", " + F.element + ")", "Result", "Check"], [
+        ["Verification: alumina cantilever, tip load", f(F.verification.meshes[2].tip_mm, 4) + " mm vs " + f(F.verification.tip_analytic_mm, 4) + " mm Euler-Bernoulli", f(F.verification.meshes[2].tip_err_pct, 2) + " %"],
+        ["Verification: same cantilever, first mode", f(F.verification.meshes[2].f1_hz, 2) + " Hz vs " + f(F.verification.f1_analytic_hz, 2) + " Hz", f(F.verification.meshes[2].f1_err_pct, 2) + " %"],
+        ["Blade sag at the tine tips, 1 g with wafer", f(bs["LC1 gravity"].tip_sag_mm * 1000, 0) + " um", "mesh 4 / 2.5 / 1.8 mm: " + F.blade_static.map((r) => f(r["LC1 gravity"].tip_sag_mm * 1000, 1)).join(" / ") + " um"],
+        ["Blade max principal stress, 1 g + 0.5 m/s2 Z", f(bs["LC3 gravity + Z a"].max_principal_MPa, 1) + " MPa (clamp edge, singular)", "flexural strength 379 MPa"],
+        ["Blade first mode with the wafer", f(F.blade_modes[F.blade_modes.length - 1].freq_hz[0], 1) + " Hz, vertical", "mesh 4 / 2.5 mm: " + F.blade_modes.map((r) => f(r.freq_hz[0], 1)).join(" / ") + " Hz"],
+        ["Extended arm, joints rigid", "first mode " + f(am.freq_hz[0], 1) + " Hz vertical; first in-plane " + f(am.freq_hz[am.dominant_direction.indexOf("y (tangential, in-plane)")], 1) + " Hz", "mesh 8 / 6 mm"],
+      ]);
+      Pp("Re-simulation with the CAD data: the arm-compliance row now uses the in-plane FE mode, " + f(P.f_n, 0) + " Hz, as an upper bound (joint stiffness is not in the CAD). At that frequency the residual vibration after a move is below 1 um, so the slip margins of section 1 are set by the planned accelerations, not by the structure. A real arm will sit lower because of belt and drive compliance; a tap test on the robot gives the number to put in that row.");
+      Tb(["Move (loaded)", "Peak shoulder torque (N m)", "Peak elbow torque (N m)", "RMS shoulder (N m)", "RMS elbow (N m)"], C.torques.rows.map((r) => [r.move, f(r.peak[0], 3), f(r.peak[1], 3), f(r.rms[0], 3), f(r.rms[1], 3)]));
+      Tb(["Drawing", "Title", "Scale", "Requirements measured on the delivered DXF", "Drafting score"], C.drawings.map((d) => [d.id, d.title, d.scale, d.pass + " / " + d.required + " pass", d.score + " (" + d.grade + ")"]));
+    }
+    H2((C ? "8" : "7") + ". Data provenance");
     const cls = {};
     for (const r of TABLE.params) { const c = r.source.split(":")[0]; cls[c] = (cls[c] || 0) + 1; }
     Tb(["Source class", "Rows"], Object.entries(cls).sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, String(n)]));
     Pp("Rows still needing data (estimates): " + TABLE.params.filter((r) => r.source.startsWith("estimate")).map((r) => r.label + " (" + r.source.replace("estimate: ", "") + ")").join("; ") + ".");
     Pp("Literature values were taken from search-engine extracts of the cited pages; the pages themselves could not be opened from the build environment, so each should be checked against the original before the numbers are quoted.");
     Tb(["Ref", "Source", "Checked"], (TABLE.references || []).map((r) => [r.id, r.text + " " + r.url, r.checked]));
-    H2("8. Assumptions, exclusions, recommendations");
+    H2((C ? "9" : "8") + ". Assumptions, exclusions, recommendations");
     Pp("Left out: wafer spin relative to the blade (reported only as a pad utilisation), the vertical (Z) acceleration effect on normal force, motor and drive dynamics, link flexibility other than one lumped in-plane mode, notch and flat effects on the AWC edges, EFEM and atmospheric robot (one lumped exchange time), process variation between wafers. Pure Coulomb friction with μ_k = μ_s × " + f(P.mu_k_ratio, 2) + ".");
     Pp("Measure first: (1) the pad friction coefficient on real wafers in vacuum (tilt test of the blade), since the slip margin scales with it directly; (2) the arm-blade natural frequency and damping with a tap test, which decide the residual vibration; (3) the sensor response time and jitter of the AWC amplifier with repeated passes of a reference wafer.");
     Pp("Recommendations from the model: run loaded rotations with the slip-aware planner and a margin of 1.25 or more, because the centripetal term alone reaches " + f((P.r_ret * P.w_max * P.w_max) / mug * 100, 0) + " % of μ_s g at " + f(deg(P.w_max), 0) + " deg/s; use the dual-arm swap when the tool is process-bound; trend AWC readings per station, because a teaching error never shows in them while drift and slip do.");

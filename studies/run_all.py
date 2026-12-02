@@ -59,32 +59,33 @@ def fig_kinematics():
     r_min, r_max = kin.workspace_grid(P["L1"], P["L2"])
     th = np.linspace(0, 2 * np.pi, 400)
     a.fill(np.r_[r_max * np.cos(th), r_min * np.cos(th[::-1])] * 1000, np.r_[r_max * np.sin(th), r_min * np.sin(th[::-1])] * 1000,
-           color="#dbe9f6", label="reachable, |theta2| <= 165 deg")
+           color="#dbe9f6", label="wrist reach, |theta2| <= 165 deg")
     for s, c in zip(P["stations"], MATLAB):
         for r, ls in ((P["r_st"], "-"), (P["r_ret"], ":")):
-            t1, t2 = kin.ik_polar(r, s["angle"], P["L1"], P["L2"])
+            t1, t2 = kin.ik_wafer(r, s["angle"], P["L1"], P["L2"], P["d_w"])
             ex, ey = kin.elbow(t1, P["L1"])
-            x, y = kin.fk(t1, t2, P["L1"], P["L2"])
-            a.plot([0, ex * 1000, x * 1000], [0, ey * 1000, y * 1000], ls, color=c, lw=2 if ls == "-" else 1)
+            wx, wy = kin.fk(t1, t2, P["L1"], P["L2"])
+            x, y = kin.fk_wafer(t1, t2, P["L1"], P["L2"], P["d_w"])
+            a.plot([0, ex * 1000, wx * 1000, x * 1000], [0, ey * 1000, wy * 1000, y * 1000], ls, color=c, lw=2 if ls == "-" else 1)
         a.plot(*(np.array([np.cos(s["angle"]), np.sin(s["angle"])]) * P["r_st"] * 1000), "o", color=c, label=s["name"])
     a.set_aspect("equal"); a.set_xlabel("x (mm)"); a.set_ylabel("y (mm)")
-    a.set_title("Workspace and arm poses at the 5 stations (solid) and retracted (dotted)")
-    a.legend(loc="lower left", ncol=2)
+    a.set_title("Arm at the 5 stations (solid) and retracted (dotted)")
+    a.legend(loc="upper left", ncol=2, fontsize=6.5, bbox_to_anchor=(0.0, -0.13))
     # extension: joint angles vs radius
     b = ax[1]
     r = np.linspace(P["r_ret"], P["r_st"], 200)
-    t1 = np.array([kin.ik_polar(x, 0.0, P["L1"], P["L2"]) for x in r])
+    t1 = np.array([kin.ik_wafer(x, 0.0, P["L1"], P["L2"], P["d_w"]) for x in r])
     man = [kin.manipulability(t2, P["L1"], P["L2"]) for t2 in t1[:, 1]]
     b.plot(r * 1000, np.degrees(t1[:, 0]), label="theta1 shoulder")
     b.plot(r * 1000, np.degrees(t1[:, 1]), label="theta2 elbow")
     b2 = b.twinx(); b2.plot(r * 1000, np.array(man) * 1e4, color=MATLAB[2], ls="--", label="manipulability"); b2.set_ylabel("manipulability sqrt(det JJ^T) (cm^2)")
     b2.grid(False)
-    b.set_xlabel("wafer-centre radius r (mm)"); b.set_ylabel("joint angle (deg)"); b.set_title("Radial extension along phi = 0")
+    b.set_xlabel("wafer-centre radius r (mm)"); b.set_ylabel("joint angle (deg)"); b.set_title("Radial extension, L1 = L2 = 300, d_w = 150 mm")
     h1, l1 = b.get_legend_handles_labels(); h2, l2 = b2.get_legend_handles_labels(); b.legend(h1 + h2, l1 + l2, loc="center left")
     save(fig, "fig1_kinematics.png")
-    err = {s["name"]: kin.station_error(P["r_st"], s["angle"], P["L1"], P["L2"], P["enc_bits"]) * 1000 for s in P["stations"]}
+    err = {s["name"]: kin.station_error(P["r_st"], s["angle"], P["L1"], P["L2"], P["enc_bits"], P["d_w"]) * 1000 for s in P["stations"]}
     R["kinematics"] = {"station_error_mm": err, "encoder_bits": P["enc_bits"], "r_min_mm": r_min * 1000, "r_max_mm": r_max * 1000,
-                       "max_fk_ik_error_m": max(math.hypot(*np.subtract(kin.fk(*kin.ik_polar(P["r_st"], s["angle"], P["L1"], P["L2"]), P["L1"], P["L2"]),
+                       "max_fk_ik_error_m": max(math.hypot(*np.subtract(kin.fk_wafer(*kin.ik_wafer(P["r_st"], s["angle"], P["L1"], P["L2"], P["d_w"]), P["L1"], P["L2"], P["d_w"]),
                                                                        (P["r_st"] * math.cos(s["angle"]), P["r_st"] * math.sin(s["angle"])))) for s in P["stations"])}
 
 
@@ -374,11 +375,39 @@ def fig_awc():
     R["awc"] = {"sigma_mm": sig, "max_err_mm": {str(k): v for k, v in rows.items()}, "awc_off_mm": off_}
 
 
+def fig_torques():
+    """Joint torques from the FreeCAD mass properties along the loaded moves of the default recipe."""
+    from wafer_sim import dynamics as dyn
+    P = params.load()
+    fig, ax = plt.subplots(2, 1, figsize=(7.2, 5.0), sharex=False)
+    rows = []
+    for (kind, d, name), a in zip((("ext", P["r_st"] - P["r_ret"], "extend 480 mm"), ("rot", math.radians(144), "rotate 144 deg")), ax):
+        res = dyn.move_torques(P, kind, d)
+        a.plot(res["t"], res["tau"][:, 0], label="shoulder theta1")
+        a.plot(res["t"], res["tau"][:, 1], label="elbow theta2")
+        a.set_ylabel("torque (N m)"); a.set_title(f"{name}, loaded: peak {res['peak'][0]:.2f} / {res['peak'][1]:.2f} N m (shoulder / elbow)")
+        a.legend(loc="upper right")
+        rows.append({"move": name, "T": res["T"], "peak": res["peak"].tolist(), "rms": res["rms"].tolist(), "speed": res["peak_speed"].tolist()})
+    res = dyn.move_torques(P, "rot", math.pi)
+    rows.append({"move": "rotate 180 deg", "T": res["T"], "peak": res["peak"].tolist(), "rms": res["rms"].tolist(), "speed": res["peak_speed"].tolist()})
+    ax[-1].set_xlabel("t (s)")
+    fig.tight_layout()
+    save(fig, "fig10_torques.png")
+    B = dyn.bodies()
+    R["torques"] = {"rows": rows, "payload_kg": B["payload"][0], "bodies": {k: {"m": v[0], "com_m": v[1].tolist(), "Izz": v[2]} for k, v in B.items()}}
+
+
 def main():
     print("running studies ...")
     fig_kinematics(); fig_scurve(); fig_slip(); fig_wph_accel()
     tools = fig_wph_proc(); fig_gantt(tools)
-    fig_faults(); fig_vibration(); fig_awc()
+    fig_faults(); fig_vibration(); fig_awc(); fig_torques()
+    fe = ROOT / "cad" / "fe" / "results.json"
+    if fe.exists():
+        R["fe"] = json.loads(fe.read_text())
+    ck = ROOT / "cad" / "checks.json"
+    if ck.exists():
+        R["cad_checks"] = json.loads(ck.read_text())["summary"]
     (ROOT / "report" / "results.json").write_text(json.dumps(R, indent=1, default=float))
     print("wrote report/results.json")
 

@@ -12,7 +12,7 @@
     for (const k of kids) if (k !== null && k !== undefined) e.append(k.nodeType ? k : document.createTextNode(String(k)));
     return e;
   };
-  const RESET_KEYS = new Set(["robot", "flow", "n_wafers", "ll_cap", "seed", "L1", "L2", "r_ret", "r_st", "wafer_d", "prepos"]);
+  const RESET_KEYS = new Set(["robot", "flow", "n_wafers", "ll_cap", "seed", "L1", "L2", "d_w", "r_ret", "r_st", "wafer_d", "prepos"]);
   const ROWS = TABLE.params;
   const byKey = Object.fromEntries(ROWS.map((r) => [r.key, r]));
 
@@ -138,7 +138,7 @@
     while (S.sampleT <= t && n++ < 4000) {
       const ts = S.sampleT;
       const pose = tool.poseAt(ts);
-      const r = Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, pose.r[0]));
+      const r = Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, pose.r[0] - P.d_w));   // wrist radius
       const th = W.ikPolar(r, pose.phi, P.L1, P.L2, 1);
       let t1 = (th[0] * 180) / Math.PI;
       if (S.theta1Prev !== null) t1 += 360 * Math.round((S.theta1Prev - t1) / 360);
@@ -201,7 +201,11 @@
 
   function drawView() {
     const st = View.scene(S.tool, S.simT, S.mag);
-    if (S.view === "3d") View.draw3d($("#view"), st); else View.drawTop($("#view"), st);
+    const gl3d = S.view === "3d" && S.cad3d;
+    $("#view").hidden = gl3d; $("#view3d").hidden = !gl3d; $("#view3d_ov").hidden = !gl3d;
+    if (gl3d) S.cad3d.draw({ items: Cad3D.items(st, window.CAD_DATA.mesh._meta), title: "3D view of the FreeCAD model (orthographic), az = " + View.cam.az.toFixed(1) + " deg, el = " + View.cam.el.toFixed(1) + " deg",
+      labels: st.P.stations.map((s) => ({ p: [1.0 * Math.cos(s.angle), 1.0 * Math.sin(s.angle), 0.45], text: s.name })) });
+    else if (S.view === "3d") View.draw3d($("#view"), st); else View.drawTop($("#view"), st);
     const m = liveMetrics();
     const seg = st.pose.seg;
     let act = "idle";
@@ -322,7 +326,7 @@
     const head = "t_s,phi_deg,theta1_deg,theta2_deg,rA_mm,rB_mm,zA_mm,wafer_acc_m_s2,mu_g_m_s2";
     const rows = [];
     for (let t = 0; t <= S.simT + 1e-9; t += 0.02) {
-      const p = tool.poseAt(t), P = tool.P, th = W.ikPolar(Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, p.r[0])), p.phi, P.L1, P.L2, 1);
+      const p = tool.poseAt(t), P = tool.P, th = W.ikPolar(Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, p.r[0] - P.d_w)), p.phi, P.L1, P.L2, 1);
       rows.push([t.toFixed(3), ((p.phi * 180) / Math.PI).toFixed(4), ((th[0] * 180) / Math.PI).toFixed(4), ((th[1] * 180) / Math.PI).toFixed(4), (p.r[0] * 1000).toFixed(3), p.r[1] !== undefined ? (p.r[1] * 1000).toFixed(3) : "", (p.z[0] * 1000).toFixed(3), p.acc.toFixed(5), (tool.muNow(t) * P.g).toFixed(4)].join(","));
     }
     const pl = ["t_s,wafer,station,err_r_mm,err_t_mm,awc_r_mm,awc_t_mm,mu"].concat(tool.places.filter((p) => p.t <= S.simT).map((p) => [p.t.toFixed(3), p.wafer + 1, p.station, (p.err[0] * 1000).toFixed(5), (p.err[1] * 1000).toFixed(5), p.awc ? (p.awc[0] * 1000).toFixed(5) : "", p.awc ? (p.awc[1] * 1000).toFixed(5) : "", p.mu.toFixed(3)].join(",")));
@@ -412,6 +416,10 @@
     $("#csv").onclick = exportCSV;
     for (const b of document.querySelectorAll("#view3dbar button")) b.onclick = () => View.setView(b.dataset.v);
     View.attach3d($("#view"), () => {});
+    if (window.CAD_DATA && window.Cad3D) {
+      try { S.cad3d = Cad3D.create($("#view3d"), $("#view3d_ov"), window.CAD_DATA.mesh); } catch (e) { S.cad3d = null; }
+      if (S.cad3d) View.attach3d($("#view3d_ov"), () => {});
+    }
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
       if (e.code === "Space") { e.preventDefault(); $("#estop").click(); }

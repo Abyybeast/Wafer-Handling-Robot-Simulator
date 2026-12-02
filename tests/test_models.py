@@ -16,7 +16,7 @@ def P():
 # -- parameters ----------------------------------------------------------------------------------------------
 def test_every_row_has_a_classified_source():
     classes = ("design:", "datasheet:", "standard:", "open data:", "derived:", "estimate:", "scenario:",
-               "patent:", "vendor:", "paper:", "no data:", "project placeholder")
+               "patent:", "vendor:", "paper:", "no data:", "project placeholder", "CAD:", "study:")
     for r in params.rows():
         assert r["source"].startswith(classes), r["key"]
         if r.get("kind") != "select":
@@ -31,12 +31,19 @@ def test_wafer_mass(P):
 
 
 # -- kinematics ----------------------------------------------------------------------------------------------
-@pytest.mark.parametrize("r", [0.15, 0.2, 0.45, 0.68, 0.71])
+@pytest.mark.parametrize("r", [0.2, 0.3, 0.45, 0.68])
 @pytest.mark.parametrize("phi", np.radians([0, 18, 90, 162, 234, 306, -170]))
 def test_fk_ik_roundtrip(P, r, phi):
-    t1, t2 = kin.ik_polar(r, phi, P["L1"], P["L2"])
-    x, y = kin.fk(t1, t2, P["L1"], P["L2"])
+    t1, t2 = kin.ik_wafer(r, phi, P["L1"], P["L2"], P["d_w"])
+    x, y = kin.fk_wafer(t1, t2, P["L1"], P["L2"], P["d_w"])
     assert math.hypot(x - r * math.cos(phi), y - r * math.sin(phi)) < 1e-12
+
+
+def test_elbow_stays_off_the_singularities(P):
+    """The CAD sizing keeps the elbow angle between 40 and 172 deg over the whole stroke."""
+    for r in np.linspace(P["r_ret"], P["r_st"], 50):
+        _, t2 = kin.ik_wafer(r, 0.0, P["L1"], P["L2"], P["d_w"])
+        assert 40 < abs(math.degrees(t2)) < 172
 
 
 def test_ik_outside_workspace(P):
@@ -46,7 +53,7 @@ def test_ik_outside_workspace(P):
 
 def test_station_error_below_tolerance(P):
     for s in P["stations"]:
-        e = kin.station_error(P["r_st"], s["angle"], P["L1"], P["L2"], P["enc_bits"])
+        e = kin.station_error(P["r_st"], s["angle"], P["L1"], P["L2"], P["enc_bits"], P["d_w"])
         assert e < P["tol_place"] / 10          # encoder quantisation uses < 10 % of the 0.1 mm budget
 
 
@@ -207,3 +214,19 @@ def test_rng_reference_values():
     u = [r.uniform() for _ in range(3)]
     # mulberry32(1) reference values
     assert u == pytest.approx([0.6270739405881613, 0.002735721180215478, 0.5274470399599522], abs=1e-15)
+
+
+# -- dynamics from the CAD mass properties ----------------------------------------------------------------------
+def test_dynamics_rigid_rotation_and_energy(P):
+    """Rotation at fixed elbow: tau1 = (sum m |p|^2 + I) alpha. Rest-to-rest move: net work of the joints = 0."""
+    from wafer_sim import dynamics as dyn
+    B = dyn.bodies()
+    q = np.array(kin.ik_wafer(P["r_ret"], 0.3, P["L1"], P["L2"], P["d_w"]))
+    pos = dyn.com_positions(q, P["L1"], P["L2"], B)
+    Izz = sum(B[k][0] * float(pos[i] @ pos[i]) + B[k][2] for i, k in enumerate(("upper_arm", "forearm", "payload")))
+    tau = dyn.torques(q, np.zeros(2), np.array([4.0, 0.0]), P["L1"], P["L2"], B)
+    assert tau[0] == pytest.approx(Izz * 4.0, rel=1e-6)
+    res = dyn.move_torques(P, "ext", P["r_st"] - P["r_ret"])
+    work = np.trapezoid(np.sum(res["tau"] * res["qd"], axis=1), res["t"])
+    peak_power = np.max(np.abs(np.sum(res["tau"] * res["qd"], axis=1)))
+    assert abs(work) < 0.01 * peak_power * res["T"]

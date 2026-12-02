@@ -76,13 +76,19 @@
     return [t1, t2];
   }
   function ikPolar(r, phi, L1, L2, elbow) { return ik(r * Math.cos(phi), r * Math.sin(phi), L1, L2, elbow); }
-  function stationError(r, phi, L1, L2, bits) {
-    const s = ikPolar(r, phi, L1, L2);
+  /** IK for a wafer centre at radius r on the ray phi with the wrist dw behind it (FreeCAD model). */
+  function ikWafer(r, phi, L1, L2, dw, elbow) { return ikPolar(r - (dw || 0), phi, L1, L2, elbow); }
+  function fkWafer(t1, t2, L1, L2, dw) {
+    const w = fk(t1, t2, L1, L2), a = Math.atan2(w[1], w[0]);
+    return [w[0] + (dw || 0) * Math.cos(a), w[1] + (dw || 0) * Math.sin(a)];
+  }
+  function stationError(r, phi, L1, L2, bits, dw) {
+    const s = ikWafer(r, phi, L1, L2, dw);
     const q = (2 * PI) / Math.pow(2, Math.round(bits));
     const x0 = r * Math.cos(phi), y0 = r * Math.sin(phi);
     let worst = 0;
     for (const d1 of [-0.5 * q, 0.5 * q]) for (const d2 of [-0.5 * q, 0.5 * q]) {
-      const p = fk(s[0] + d1, s[1] + d2, L1, L2);
+      const p = fkWafer(s[0] + d1, s[1] + d2, L1, L2, dw);
       worst = Math.max(worst, Math.hypot(p[0] - x0, p[1] - y0));
     }
     return worst;
@@ -735,7 +741,7 @@
     return 0.5 * (lo + hi);
   }
 
-  const api = { load, derive, Rng, fk, ik, ikPolar, stationError, Profile, doubleS, trapezoid, makeProfile, wrap,
+  const api = { load, derive, Rng, fk, ik, ikPolar, ikWafer, fkWafer, stationError, Profile, doubleS, trapezoid, makeProfile, wrap,
     planRotate, planExtend, planZ, waferAccelRot, aSafe, simulateSlip, kinematicsRot, kinematicsExt, sdofResponse,
     moveRot, moveExt, ClusterTool, SLIP_DT };
   root.WaferSim = api;

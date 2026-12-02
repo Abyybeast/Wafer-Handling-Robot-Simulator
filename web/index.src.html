@@ -8,12 +8,13 @@
 </head>
 <body>
 <div id="fig">
-  <div id="title"><b>Wafer Handling Robot Simulator</b><span>300 mm vacuum cluster tool: 1 transfer chamber, 3 PM, 2 load locks; 2-link arm with slaved wrist, L1 = L2 = 360 mm; S-curve moves; Coulomb wafer slip; auto wafer centering</span></div>
+  <div id="title"><b>Wafer Handling Robot Simulator</b><span>300 mm vacuum cluster tool: 1 transfer chamber, 3 PM, 2 load locks; 2-link arm with slaved wrist, L1 = L2 = 300 mm, wrist 150 mm behind the wafer (FreeCAD model); S-curve moves; Coulomb wafer slip; auto wafer centering</span></div>
   <div id="tabs">
     <button data-tab="p-int" class="on">Interactive</button>
     <button data-tab="p-mot">Motion &amp; slip</button>
     <button data-tab="p-thr">Throughput</button>
     <button data-tab="p-flt">Faults</button>
+    <button data-tab="p-cad">CAD &amp; FE</button>
     <button data-tab="p-rep">Report</button>
   </div>
   <div>
@@ -41,6 +42,9 @@
       <button id="flt-run">Run all four cases</button>
       <label>Case <select id="flt-case"></select></label>
     </div>
+    <div class="toolbar" data-for="p-cad" hidden>
+      <span class="note">FreeCAD model, CalculiX FE and the three 2D drawings. Drag the view to rotate, wheel to zoom.</span>
+    </div>
     <div class="toolbar" data-for="p-rep" hidden>
       <button id="rep-run">Update report</button><button id="rep-md">Export Markdown</button><button id="rep-print">Print</button>
       <span class="note">Numbers are computed in this page from the current parameters.</span>
@@ -49,7 +53,7 @@
   <div id="main">
     <div class="page on" id="p-int">
       <div class="panel" id="int-panel"></div>
-      <div class="box" id="viewbox"><canvas id="view"></canvas><div class="hud" id="hud"></div>
+      <div class="box" id="viewbox"><canvas id="view"></canvas><canvas id="view3d" hidden></canvas><canvas id="view3d_ov" hidden></canvas><div class="hud" id="hud"></div>
         <div class="viewbar" id="view3dbar" hidden><button data-v="iso">view(3)</button><button data-v="top">Top</button><button data-v="side">Side</button></div></div>
       <div id="rightcol"><div class="box"><canvas id="plots"></canvas></div><div class="box"><canvas id="gantt"></canvas></div></div>
     </div>
@@ -82,6 +86,11 @@
         <div class="box"><canvas id="flt-extra"></canvas></div>
         <div class="box wide htmlbox" id="flt-table" style="min-height:160px"></div>
       </div>
+    </div>
+    <div class="page" id="p-cad">
+      <div class="box" id="cadbox"><canvas id="cad-gl"></canvas><canvas id="cad-ov"></canvas>
+        <div class="viewbar" id="cad-bar"><button data-v="iso">view(3)</button><button data-v="top">Top</button><button data-v="side">Side</button></div></div>
+      <div class="box htmlbox" id="cad-info"></div>
     </div>
     <div class="page" id="p-rep"><div id="report"></div></div>
   </div>

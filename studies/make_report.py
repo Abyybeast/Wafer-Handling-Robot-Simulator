@@ -52,6 +52,16 @@ lost_at = amax[lost02.index(True)] if True in lost02 else None
 gain = 100 * (awD / sA["wph"] - 1)
 vib = R["vibration"]
 awc = R["awc"]
+FE = R.get("fe", {})
+CK = R.get("cad_checks", {})
+TQ = R.get("torques", {"rows": []})
+DR = []
+for sid in ("WRH-001", "WRH-002", "WRH-003"):
+    acc = ROOT / "cad" / "drawings" / sid / "acceptance.json"
+    man = ROOT / "cad" / "drawings" / sid / "manifest.json"
+    if acc.exists() and man.exists():
+        a_ = json.loads(acc.read_text()); m_ = json.loads(man.read_text())
+        DR.append((sid, a_["counts"]["pass"], a_["counts"]["required"], m_["score"]["score"]))
 
 rows = []
 for r in T["params"]:
@@ -98,7 +108,8 @@ on 1678 golden checks.
 
 \section{{Models}}
 \subsection{{Kinematics}}
-Equal links $L_1=L_2={f(P['L1'] * 1000, 0)}$\,mm; a belt-slaved wrist keeps the blade radial, so the wafer centre is the end point:
+Equal links $L_1=L_2={f(P['L1'] * 1000, 0)}$\,mm (from the CAD); a belt-slaved wrist keeps the blade radial with its axis
+$d_w={f(P['d_w'] * 1000, 0)}$\,mm behind the wafer centre, so the links reach $r-d_w$:
 \begin{{equation}}
 x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2),\qquad y = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2).
 \end{{equation}}
@@ -211,8 +222,34 @@ $(r_{{sens}}-r_{{st}})\,\delta\varphi$ into a placement error of the opposite si
 \caption{{Fault case studies. Dashed vertical lines: fixes; red dashed: $\pm$0.1\,mm tolerance.}}\label{{fig:faults}}
 \end{{figure}}
 
+\section{{CAD model, structure and drawings}}
+The cell and robot are a parametric FreeCAD 1.0 model built from a design table in which every dimension has a
+source (SEMI M1 wafer, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot pitch, CoorsTek AD-995 alumina,
+Al 6061-T6). Two findings changed the simulator: a real wrist sits behind the wafer, so with $d_w=150$\,mm the links
+were re-sized to $L_1=L_2=300$\,mm (elbow angle {f((CK.get('l_derivation') or dict()).get('theta2_folded_deg', 170.4), 1)}\,deg folded,
+{f((CK.get('l_derivation') or dict()).get('theta2_stretched_deg', 55.9), 1)}\,deg stretched, away from both singularities); and
+boolean interference over {CK.get('poses_checked', 212)} working poses found {CK.get('poses_with_interference', 0)} collisions,
+with {f(CK.get('rotation_clearance_to_tc_wall_mm', 30.9), 1)}\,mm to the chamber wall while rotating and 3.0\,mm between the
+forearm and the slit valve. FE with gmsh and CalculiX (C3D10), checked against Euler-Bernoulli to
+{f(FE['verification']['meshes'][-1]['tip_err_pct'], 1)}\,\% (deflection) and {f(FE['verification']['meshes'][-1]['f1_err_pct'], 1)}\,\% (frequency):
+the alumina blade sags {f(FE['blade_static'][-1]['LC1 gravity']['tip_sag_mm'] * 1000, 0)}\,$\mu$m at the tine tips with the wafer
+(well inside the 10\,mm slot pitch), the peak stress of {f(FE['blade_static'][-1]['LC3 gravity + Z a']['max_principal_MPa'], 1)}\,MPa is 2\,\%
+of its flexural strength, and its first mode is {f(FE['blade_modes'][-1]['freq_hz'][0], 1)}\,Hz (Fig.~\ref{{fig:fe}}). The extended arm with
+rigid joints has its first vertical mode at {f(FE['arm_modes'][-1]['freq_hz'][0], 1)}\,Hz and first in-plane mode at
+{f(FE['arm_modes'][-1]['freq_hz'][3], 0)}\,Hz; used as the arm-compliance frequency in the re-simulation it leaves less than
+1\,$\mu$m of residual vibration, so the structure does not erode the slip margin (joint and belt stiffness, not in the
+CAD, will lower it on a real robot). Joint torques from the CAD inertias peak at
+{f(TQ['rows'][0]['peak'][0], 2) if TQ['rows'] else '-'} / {f(TQ['rows'][0]['peak'][1], 2) if TQ['rows'] else '-'}\,N\,m (shoulder / elbow) on the loaded extend
+and {f(TQ['rows'][1]['peak'][0], 2) if len(TQ['rows']) > 1 else '-'}\,N\,m at the shoulder on a 144\,deg rotation. Three drawings were produced
+from the model's projections with AutoCAD MCP (ISO 7200 title blocks, first-angle): {", ".join(f"{d[0]} {d[1]}/{d[2]} requirements measured on the delivered DXF, score {d[3]}" for d in DR)}.
+
+\begin{{figure}}[t]\centering
+\includegraphics[width=\linewidth]{{figures/fig11_fe_blade.png}}
+\caption{{Alumina blade (CalculiX): displacement and stress under gravity and the 2.44\,m/s$^2$ peak, first mode with the wafer.}}\label{{fig:fe}}
+\end{{figure}}
+
 \section{{Verification}}
-FK/IK round trip $<10^{{-12}}$\,m; S-curve end point exact and limits respected (pytest, 77 cases); slip model vs the
+FK/IK round trip $<10^{{-12}}$\,m; S-curve end point exact and limits respected (pytest suite); slip model vs the
 closed-form lag of a trapezoid move $(a-\mu g)T_a^2a/(2\mu g)$ within 0.2\,\%; time-step halving changes the slip of a
 144\,deg rotation by less than 2\,\%; AWC chord geometry recovers 1\,mm offsets to $<2\,\mu$m without sensor latency and
 to $<20\,\mu$m with 500\,$\mu$s latency after compensation; every wafer returns to its slot and no PM ever holds two
@@ -232,7 +269,7 @@ natural frequency and damping (residual vibration, Fig.~8 in the repository), an
 
 \section*{{Data provenance and assumptions}}
 Parameter sources by class: {", ".join(f"{k} {v}" for k, v in sorted(classes.items(), key=lambda x: -x[1]))}. Estimates (marked $^*$):
-kinetic/static friction ratio, encoder resolution, arm-blade frequency and damping, sensor jitter. Literature values come
+kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
 from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
 relative to the blade, Z acceleration on the normal force, motor and drive dynamics, notch effects on AWC, EFEM (one
 lumped exchange time).

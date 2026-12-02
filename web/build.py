@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 OUT = ROOT / "docs" / "index.html"
-JS = ["physics.js", "plot.js", "view.js", "app.js", "studies.js"]
+JS = ["physics.js", "plot.js", "view.js", "cad3d.js", "app.js", "studies.js", "cadtab.js"]
 
 
 def parity() -> str:
@@ -30,14 +30,55 @@ def parity() -> str:
     return f"{m.group(1)}/{m.group(2)} golden checks passed at build"
 
 
+def b64png(path: Path, width: int | None = None) -> str:
+    import base64
+    import io
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    if width and im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def cad_data():
+    """FreeCAD meshes, mass properties, checks, FE results, torques and drawings for the CAD & FE tab."""
+    cad = ROOT / "cad"
+    if not (cad / "mesh" / "parts.json").exists():
+        return None
+    sys.path.insert(0, str(cad))
+    import design
+    res = json.loads((ROOT / "report" / "results.json").read_text())
+    drawings = []
+    titles = {"WRH-001": ("Cluster tool layout", "1:10"), "WRH-002": ("End effector blade", "1:1"), "WRH-003": ("Arm links", "1:2")}
+    for sid, (title, scale) in titles.items():
+        man = cad / "drawings" / sid / "manifest.json"
+        if not man.exists():
+            continue
+        m = json.loads(man.read_text())
+        acc = json.loads((cad / "drawings" / sid / "acceptance.json").read_text())
+        sheet = cad / "drawings" / sid / f"{sid}_sheet.png"
+        drawings.append({"id": sid, "title": title, "scale": scale, "required": acc["counts"]["required"], "pass": acc["counts"]["pass"],
+                         "score": m.get("score", {}).get("score"), "grade": m.get("score", {}).get("grade"),
+                         "img": b64png(sheet, 1400) if sheet.exists() else None})
+    return {"mesh": json.loads((cad / "mesh" / "parts.json").read_text()),
+            "mass": json.loads((cad / "mass_properties.json").read_text()),
+            "checks": json.loads((cad / "checks.json").read_text()),
+            "fe": json.loads((cad / "fe" / "results.json").read_text()),
+            "design": design.table_rows(), "torques": res["torques"], "drawings": drawings,
+            "images": {"fe": [b64png(WEB / "fe_blade.png", 1400), b64png(WEB / "fe_arm.png", 1100)]}}
+
+
 def main():
     par = parity()
     html = (WEB / "index.src.html").read_text(encoding="utf-8")
     css = (WEB / "app.css").read_text(encoding="utf-8")
     table = json.loads((ROOT / "wafer_sim" / "data" / "params.json").read_text(encoding="utf-8"))
     js = "\n".join((WEB / f).read_text(encoding="utf-8") for f in JS)
+    cdat = cad_data()
     init = f'\nwindow.PARITY = {json.dumps(par)};\nInteractiveApp.build();\nStudies.build();\n'
-    html = html.replace("/*CSS*/", css).replace("/*PARAMS*/", json.dumps(table, separators=(",", ":")))
+    html = html.replace("/*CSS*/", css).replace("/*PARAMS*/", json.dumps(table, separators=(",", ":")) + ";\nwindow.CAD_DATA = " + json.dumps(cdat, separators=(",", ":")))
     html = html.replace("<script>/*JS*/</script>", "<script>\n" + js.replace("</script", "<\\/script") + init + "</script>")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")

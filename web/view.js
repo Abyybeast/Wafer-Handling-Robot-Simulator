@@ -5,8 +5,9 @@
   const PI = Math.PI;
   const C = { tc: "#e9edf2", wall: "#9aa5b1", pm: "#dfe6ee", ll: "#e6e1d6", chuck: "#b8c2cc", armA: "#0072BD", armB: "#D95319",
     blade: "#6e7b88", new: "#c7d3e0", proc: "#f3b26b", done: "#9fcf86", mid: "#9dc3e6", lost: "#c00000", sensor: "#c00000" };
-  const GEOM = { tcApothem: 0.42, valveT: 0.03, valveW: 0.36, pmIn: 0.45, pmOut: 0.95, pmW: 0.56, llIn: 0.45, llOut: 0.86, llW: 0.42,
-    baseR: 0.12, link1W: 0.075, link2W: 0.065, zPlane: 0.20 };
+  // dimensions of the FreeCAD model (cad/design.py), m
+  const GEOM = { tcApothem: 0.38, tcWall: 0.03, valveT: 0.05, valveW: 0.46, pmIn: 0.46, pmOut: 0.94, pmW: 0.52, llIn: 0.46, llOut: 0.90, llW: 0.48,
+    baseR: 0.09, link1W: 0.09, link2W: 0.07, zPlane: 0.20, slitW: 0.336 };
 
   // ------------------------------------------------------------ scene state at time t
   function scene(tool, t, mag) {
@@ -14,11 +15,14 @@
     const st = {};
     st.pose = pose; st.t = t; st.P = P; st.tool = tool;
     st.arms = [];
+    const dw = P.d_w || 0;
     for (let b = 0; b < tool.nb; b++) {
-      const dir = pose.phi + b * PI, r = Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, pose.r[b]));
-      const s = WaferSim.ikPolar(r, dir, P.L1, P.L2, b === 0 ? 1 : -1) || [dir, 0];
+      const dir = pose.phi + b * PI;
+      const rw = Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, pose.r[b] - dw));   // wrist radius (CAD)
+      const s = WaferSim.ikPolar(rw, dir, P.L1, P.L2, b === 0 ? 1 : -1) || [dir, 0];
       const el = [P.L1 * Math.cos(s[0]), P.L1 * Math.sin(s[0])];
-      st.arms.push({ b, dir, r, th: s, elbow: el, wrist: [r * Math.cos(dir), r * Math.sin(dir)], z: pose.z[b] });
+      st.arms.push({ b, dir, r: pose.r[b], th: s, elbow: el, wristPt: [rw * Math.cos(dir), rw * Math.sin(dir)],
+        wrist: [pose.r[b] * Math.cos(dir), pose.r[b] * Math.sin(dir)], z: pose.z[b] });
     }
     // wafers
     st.wafers = [];
@@ -94,13 +98,14 @@
     const text = (str, x, y, col, align, bold) => { ctx.font = (bold ? "bold " : "") + "10px Helvetica, Arial"; ctx.fillStyle = col || "#262626"; ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(str, X(x), Y(y)); };
     // transfer chamber (regular pentagon whose facets face the stations)
     const angs = P.stations.map((q) => q.angle);
-    const Rv = GEOM.tcApothem / Math.cos(PI / 5);
-    const tcPts = angs.slice().sort((a, b) => a - b).map((a) => [Rv * Math.cos(a + PI / 5), Rv * Math.sin(a + PI / 5)]);
-    poly(tcPts, C.tc, C.wall, 1.5);
+    const pent = (ap) => { const Rv = ap / Math.cos(PI / 5); return angs.slice().sort((a, b) => a - b).map((a) => [Rv * Math.cos(a + PI / 5), Rv * Math.sin(a + PI / 5)]); };
+    poly(pent(GEOM.tcApothem + GEOM.tcWall), "#c9d1da", C.wall, 1.5);
+    poly(pent(GEOM.tcApothem), C.tc, C.wall, 1);
     // stations
     for (const pm of st.pms) {
       poly(rectStation(GEOM.pmIn, GEOM.pmOut, GEOM.pmW, pm.angle), C.pm, C.wall, 1.5);
-      circ(P.r_st * Math.cos(pm.angle), P.r_st * Math.sin(pm.angle), 0.16, C.chuck, "#8c99a6");
+      circ(P.r_st * Math.cos(pm.angle), P.r_st * Math.sin(pm.angle), 0.20, "#eef2f6", "#8c99a6");
+      circ(P.r_st * Math.cos(pm.angle), P.r_st * Math.sin(pm.angle), 0.149, C.chuck, "#8c99a6");
     }
     for (const ll of st.lls) {
       poly(rectStation(GEOM.llIn, GEOM.llOut, GEOM.llW, ll.angle), ll.phase === "vacuum" ? C.ll : "#f1e6c8", C.wall, 1.5);
@@ -112,7 +117,7 @@
     // slit valves
     P.stations.forEach((q, i) => {
       const open = st.valves[i] || 0;
-      const pts = rectStation(GEOM.tcApothem - 0.002, GEOM.tcApothem + GEOM.valveT, GEOM.valveW * (1 - 0.0 * open), q.angle);
+      const pts = rectStation(GEOM.tcApothem + GEOM.tcWall, GEOM.tcApothem + GEOM.tcWall + GEOM.valveT, GEOM.slitW, q.angle);
       poly(pts, open > 0.99 ? null : "rgba(90,100,110," + (0.85 - 0.75 * open).toFixed(2) + ")", "#5a646e", 1);
     });
     // AWC sensors
@@ -130,7 +135,8 @@
       const top = st.wafers.filter((w) => w.loc[0] === "LL" && w.loc[1] === ll.idx);
       if (top.length) { const wf = top[top.length - 1]; circ(wf.x, wf.y, P.R_w, wf.color, "#5f6b77", 1); }
     }
-    // robot
+    // robot: swing envelope of the retracted wafer (WRH-001), hub
+    ctx.setLineDash([6, 4]); circ(0, 0, P.r_ret + P.R_w, null, "#0072BD", 0.8); ctx.setLineDash([]);
     circ(0, 0, GEOM.baseR, "#cfd6dd", "#7d8894", 1.2);
     st.arms.forEach((a, k) => {
       const col = k === 0 ? C.armA : C.armB;
@@ -138,12 +144,13 @@
       ctx.strokeStyle = col; ctx.lineWidth = GEOM.link1W * 1000 * (ax.X(1) - ax.X(0));
       ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(a.elbow[0]), Y(a.elbow[1])); ctx.stroke();
       ctx.strokeStyle = k === 0 ? "#4DA3DB" : "#E8915F"; ctx.lineWidth = GEOM.link2W * 1000 * (ax.X(1) - ax.X(0));
-      ctx.beginPath(); ctx.moveTo(X(a.elbow[0]), Y(a.elbow[1])); ctx.lineTo(X(a.wrist[0] - 0.1 * Math.cos(a.dir)), Y(a.wrist[1] - 0.1 * Math.sin(a.dir))); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(a.elbow[0]), Y(a.elbow[1])); ctx.lineTo(X(a.wristPt[0]), Y(a.wristPt[1])); ctx.stroke();
       ctx.lineCap = "butt";
-      // blade: fork plate along the radial direction
-      const bl = rotPts([[-0.12, -0.035], [0.05, -0.035], [0.05, -0.09], [0.13, -0.09], [0.13, -0.05], [0.09, -0.05], [0.09, 0.05], [0.13, 0.05], [0.13, 0.09], [0.05, 0.09], [0.05, 0.035], [-0.12, 0.035]], a.dir)
-        .map(([u, v]) => [u + a.wrist[0], v + a.wrist[1]]);
+      // blade outline from the CAD (WRH-002), wrist frame: palm -40..55 mm, tines to 240 mm, width 256, gap 194
+      const bl = rotPts([[-0.040, -0.128], [0.240, -0.128], [0.240, -0.097], [0.055, -0.097], [0.055, 0.097], [0.240, 0.097], [0.240, 0.128], [-0.040, 0.128]], a.dir)
+        .map(([u, v]) => [u + a.wristPt[0], v + a.wristPt[1]]);
       poly(bl, C.blade, "#3b4650", 1);
+      circ(a.wristPt[0], a.wristPt[1], 0.025, "#cfd6dd", "#3b4650", 1);
       circ(a.elbow[0], a.elbow[1], 0.03, "#fff", col, 2);
       text(k === 0 ? "A" : "B", a.elbow[0], a.elbow[1], col, "center", true);
     });

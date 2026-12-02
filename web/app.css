@@ -136,3 +136,11 @@ kbd { font: 11px Consolas, monospace; padding: 0 3px; border: 1px solid #bdbdbd;
 }
 .toolbar label { max-width: 100%; min-width: 0; }
 #seq { max-width: min(430px, calc(100vw - 120px)); }
+
+#viewbox > #view3d_ov, #cadbox > #cad-ov { cursor: grab; }
+#viewbox > #view3d { pointer-events: none; }
+#cadbox > #cad-gl { pointer-events: none; }
+#p-cad { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px; padding: 6px; min-height: 0; }
+#p-cad .htmlbox { overflow: auto; }
+@media (max-width: 1280px) { #p-cad { grid-template-columns: minmax(0, 1fr); grid-template-rows: 60vh auto; overflow: auto; } }
+@media (max-width: 700px) { #p-cad.on { display: flex; flex-direction: column; } #p-cad #cadbox { height: 60vh; } }

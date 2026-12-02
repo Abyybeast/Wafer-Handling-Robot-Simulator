@@ -107,7 +107,7 @@
     150
    ],
    "step": 1,
-   "source": "design: pads inside the 300 mm wafer edge"
+   "source": "CAD: three pads on a 130 mm circle (cad/design.py, WRH-002)"
   },
   {
    "group": "Robot geometry",
@@ -115,17 +115,17 @@
    "label": "Upper arm length L1",
    "unit": "mm",
    "scale": 0.001,
-   "value": 360,
+   "value": 300,
    "rec": [
-    300,
-    450
+    250,
+    400
    ],
    "phys": [
     100,
     800
    ],
    "step": 1,
-   "source": "design: 2L = 720 mm covers 680 mm station radius"
+   "source": "CAD: cad/design.py, L = 300 so the wrist spans 50-530 mm at elbow 170.4-55.9 deg"
   },
   {
    "group": "Robot geometry",
@@ -133,17 +133,35 @@
    "label": "Forearm length L2",
    "unit": "mm",
    "scale": 0.001,
-   "value": 360,
+   "value": 300,
    "rec": [
-    300,
-    450
+    250,
+    400
    ],
    "phys": [
     100,
     800
    ],
    "step": 1,
-   "source": "design: equal links, wrist slaved radial"
+   "source": "CAD: equal links, belt-slaved wrist keeps the blade radial"
+  },
+  {
+   "group": "Robot geometry",
+   "key": "d_w",
+   "label": "Wrist axis to wafer centre",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 150,
+   "rec": [
+    100,
+    200
+   ],
+   "phys": [
+    0,
+    400
+   ],
+   "step": 1,
+   "source": "CAD: wrist under the blade palm, 150 mm behind the wafer centre (WRH-002)"
   },
   {
    "group": "Robot geometry",
@@ -421,17 +439,17 @@
    "label": "Arm-blade natural frequency",
    "unit": "Hz",
    "scale": 1,
-   "value": 12,
+   "value": 120,
    "rec": [
     5,
-    40
+    200
    ],
    "phys": [
     0.5,
     500
    ],
    "step": 0.5,
-   "source": "estimate: measure with an accelerometer on the blade (tap test)"
+   "source": "study: FE (CalculiX), extended arm, joints rigid: 120.3 Hz in-plane; upper bound, joint stiffness not modelled"
   },
   {
    "group": "Arm compliance",
@@ -449,7 +467,7 @@
     1.0
    ],
    "step": 0.005,
-   "source": "estimate: lightly damped metal structure; measure with tap test"
+   "source": "estimate: lightly damped metal structure; measure with a tap test"
   },
   {
    "group": "Process",
