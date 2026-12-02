@@ -63,6 +63,9 @@ class Grid:
         self.nx, self.ny = int(round(W / STEP)) + 1, int(round(H / STEP)) + 1
         self.fixed = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]     # pads, stubs (never ripped)
         self.wire = [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]      # routed copper
+        # cells inside the copper itself (not dilated): targets for joining a net
+        self.core = {id(self.fixed): [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)],
+                     id(self.wire): [np.full((self.ny, self.nx), -1, np.int32) for _ in range(2)]}
         X, Y = np.meshgrid(np.arange(self.nx) * STEP, np.arange(self.ny) * STEP)
         self.X, self.Y = X, Y
         m = 0.5 + 0.1
@@ -79,15 +82,16 @@ class Grid:
         return i0, i1, j0, j1
 
     def paint_box(self, arr, layers, net, x0, y0, x1, y1):
-        i0, i1, j0, j1 = self.box(x0 - HALF_DIAG, y0 - HALF_DIAG, x1 + HALF_DIAG, y1 + HALF_DIAG)
-        if i1 < i0 or j1 < j0:
-            i, j = self.ij((x0 + x1) / 2, (y0 + y1) / 2)
-            i0 = i1 = i
-            j0 = j1 = j
-        for L in layers:
-            arr[L][i0:i1 + 1, j0:j1 + 1] = net
+        for grow, tgt in ((HALF_DIAG, arr), (0.0, self.core[id(arr)])):
+            i0, i1, j0, j1 = self.box(x0 - grow, y0 - grow, x1 + grow, y1 + grow)
+            if i1 < i0 or j1 < j0:
+                i, j = self.ij((x0 + x1) / 2, (y0 + y1) / 2)
+                i0 = i1 = i
+                j0 = j1 = j
+            for L in layers:
+                tgt[L][i0:i1 + 1, j0:j1 + 1] = net
 
-    def paint_seg(self, arr, L, net, x0, y0, x1, y1, w):
+    def paint_seg(self, arr, L, net, x0, y0, x1, y1, w, core=True):
         r = w / 2 + HALF_DIAG
         i0, i1, j0, j1 = self.box(min(x0, x1) - r, min(y0, y1) - r, max(x0, x1) + r, max(y0, y1) + r)
         if i1 < i0 or j1 < j0:
@@ -100,6 +104,9 @@ class Grid:
         d2 = (X - (x0 + t * dx)) ** 2 + (Y - (y0 + t * dy)) ** 2
         sub = arr[L][i0:i1 + 1, j0:j1 + 1]
         sub[d2 <= r * r] = net
+        if core:
+            c = self.core[id(arr)][L][i0:i1 + 1, j0:j1 + 1]
+            c[d2 <= (w / 2) ** 2 + 1e-9] = net
 
 
 def pad_layers(pad):
@@ -164,8 +171,10 @@ class Router:
             self.holes[i, j] = False
         self.wires.pop(net, None)
         k = self.nid[net]
+        cw = self.G.core[id(self.G.wire)]
         for L in (0, 1):
             self.G.wire[L][self.G.wire[L] == k] = -1
+            cw[L][cw[L] == k] = -1
         for n2, w in self.wires.items():          # repaint the others where they shared cells
             for (L, x0, y0, x1, y1, wd) in w["t"]:
                 self.G.paint_seg(self.G.wire, L, self.nid[n2], x0, y0, x1, y1, wd)
@@ -220,7 +229,10 @@ class Router:
                 w = W_STUB if sig else wpad
                 ex, ey = (px + d * (half + L_out), py) if along_x else (px, py + d * (half + L_out))
                 self.add_fixed(0, net, px, py, ex, ey, w)
-                self.stub_end[key] = (0, ex, ey)
+                gx, gy = round(ex / STEP) * STEP, round(ey / STEP) * STEP     # end on a grid point: the search starts there
+                if math.hypot(gx - ex, gy - ey) > 1e-6:
+                    self.add_fixed(0, net, ex, ey, gx, gy, w)
+                self.stub_end[key] = (0, gx, gy)
 
     # ------------------------------------------------------------------------------------------------ search
     def free(self, net, w, soft=False):
@@ -253,11 +265,12 @@ class Router:
         return out
 
     def net_cells(self, net):
-        """All copper of a net as grid cells (pads, stubs, wires, vias): targets for tree growth."""
+        """All copper of a net as grid cells (pads, stubs, wires, vias), inside the copper: targets for tree growth."""
         k = self.nid[net]
+        cf, cw = self.G.core[id(self.G.fixed)], self.G.core[id(self.G.wire)]
         out = set()
         for L in range(2):
-            ii, jj = np.nonzero((self.G.fixed[L] == k) | (self.G.wire[L] == k))
+            ii, jj = np.nonzero((cf[L] == k) | (cw[L] == k))
             out |= {(L, int(i), int(j)) for i, j in zip(ii, jj)}
         return out
 
@@ -410,8 +423,9 @@ class Router:
         i0, i1, j0, j1 = self.G.box(mm(bb.GetLeft()) - 1.0, mm(bb.GetTop()) - 1.0, mm(bb.GetRight()) + 1.0, mm(bb.GetBottom()) + 1.0)
         k = self.nid[pad.GetNetname()]
         out = set()
+        cf = self.G.core[id(self.G.fixed)]
         for L in range(2):
-            ii, jj = np.nonzero(self.G.fixed[L][i0:i1 + 1, j0:j1 + 1] == k)
+            ii, jj = np.nonzero(cf[L][i0:i1 + 1, j0:j1 + 1] == k)
             out |= {(L, int(i) + i0, int(j) + j0) for i, j in zip(ii, jj)}
         return out
 
