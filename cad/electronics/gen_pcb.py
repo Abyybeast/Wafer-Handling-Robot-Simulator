@@ -82,7 +82,9 @@ def groups(parts):
 
 def load(fp_id):
     lib, name = fp_id.split(":")
-    return pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
+    fp = pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
+    fp.SetFPID(pcbnew.LIB_ID(lib, name))          # library link, so DRC can compare the footprint with its library
+    return fp
 
 
 def crt(fp):

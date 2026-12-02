@@ -43,7 +43,8 @@ PLANES = {"GND": pcbnew.In1_Cu, "+24V": pcbnew.In2_Cu}
 POWER = {"M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1", "Z_B2", "BRAKE_N", "SPARE_OUT",
          "SH1_A", "SH1_B", "SH2_A", "SH2_B", "SH3_AB", "SH3_CD", "+24V_IN", "+24V"}
 MID = {"+12V", "+5V", "U8_SW", "U9_SW", "U10_SW", "+3V3"}
-W_POWER, W_MID, W_SIG, W_NECK, W_STUB = 0.8, 0.5, 0.2, 0.4, 0.15
+W_POWER, W_MID, W_SIG, W_STUB = 0.8, 0.5, 0.2, 0.15
+W_NECK = float(os.environ.get("ROUTE_NECK", "0.25"))   # within 3 mm of a 0.635 mm pitch pin: fits between the neighbours
 NECK_R = 3.0
 MAX_RIP = int(os.environ.get("ROUTE_MAX_RIP", "4"))           # rip-ups per net
 BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no more rip-ups: finish best effort
