@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wafer Handling Robot Simulator</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="fig">
+  <div id="title"><b>Wafer Handling Robot Simulator</b><span>300 mm vacuum cluster tool: 1 transfer chamber, 3 PM, 2 load locks; 2-link arm with slaved wrist, L1 = L2 = 360 mm; S-curve moves; Coulomb wafer slip; auto wafer centering</span></div>
+  <div id="tabs">
+    <button data-tab="p-int" class="on">Interactive</button>
+    <button data-tab="p-mot">Motion &amp; slip</button>
+    <button data-tab="p-thr">Throughput</button>
+    <button data-tab="p-flt">Faults</button>
+    <button data-tab="p-rep">Report</button>
+  </div>
+  <div>
+    <div class="toolbar" data-for="p-int">
+      <button id="run">Run</button><button id="reset">Reset</button><button id="estop" class="stop" title="Space">Stop</button>
+      <label>Speed <select id="speed"><option value="1">x1</option><option value="2">x2</option><option value="5" selected>x5</option><option value="10">x10</option><option value="30">x30</option><option value="100">x100</option></select></label>
+      <span class="sep"></span>
+      <label>View <select id="viewsel"><option value="top">Top view</option><option value="3d">3D view</option></select></label>
+      <label>Wafer offsets <select id="mag"><option value="1">x1 (true)</option><option value="20">x20</option><option value="100">x100</option></select></label>
+      <span class="sep"></span>
+      <label>Test sequence <select id="seq"></select></label><button id="seqrun">Start sequence</button>
+      <span class="sep"></span>
+      <button id="csv">Export CSV</button>
+    </div>
+    <div class="toolbar" data-for="p-mot" hidden>
+      <button id="mot-run">Compute</button>
+      <label>Move <select id="mot-move"><option value="ext">Extend 480 mm (loaded)</option><option value="rot72">Rotate 72 deg (loaded)</option><option value="rot144" selected>Rotate 144 deg (loaded)</option><option value="rot180">Rotate 180 deg (loaded)</option></select></label>
+      <span class="note">Uses the parameters set on the Interactive tab.</span>
+    </div>
+    <div class="toolbar" data-for="p-thr" hidden>
+      <button id="thr-run">Compute</button>
+      <span class="note">Parallel flow, both robot types; other parameters from the Interactive tab.</span>
+    </div>
+    <div class="toolbar" data-for="p-flt" hidden>
+      <button id="flt-run">Run all four cases</button>
+      <label>Case <select id="flt-case"></select></label>
+    </div>
+    <div class="toolbar" data-for="p-rep" hidden>
+      <button id="rep-run">Update report</button><button id="rep-md">Export Markdown</button><button id="rep-print">Print</button>
+      <span class="note">Numbers are computed in this page from the current parameters.</span>
+    </div>
+  </div>
+  <div id="main">
+    <div class="page on" id="p-int">
+      <div class="panel" id="int-panel"></div>
+      <div class="box" id="viewbox"><canvas id="view"></canvas><div class="hud" id="hud"></div>
+        <div class="viewbar" id="view3dbar" hidden><button data-v="iso">view(3)</button><button data-v="top">Top</button><button data-v="side">Side</button></div></div>
+      <div id="rightcol"><div class="box"><canvas id="plots"></canvas></div><div class="box"><canvas id="gantt"></canvas></div></div>
+    </div>
+    <div class="page study" id="p-mot">
+      <div class="panel" id="mot-panel"></div>
+      <div class="plots">
+        <div class="box"><canvas id="mot-prof"></canvas></div>
+        <div class="box"><canvas id="mot-sweep"></canvas></div>
+        <div class="box"><canvas id="mot-slip"></canvas></div>
+        <div class="box"><canvas id="mot-vib"></canvas></div>
+        <div class="box wide htmlbox" id="mot-table" style="min-height:120px"></div>
+      </div>
+    </div>
+    <div class="page study" id="p-thr">
+      <div class="panel" id="thr-panel"></div>
+      <div class="plots">
+        <div class="box"><canvas id="thr-acc"></canvas></div>
+        <div class="box"><canvas id="thr-proc"></canvas></div>
+        <div class="box"><canvas id="thr-util"></canvas></div>
+        <div class="box"><canvas id="thr-gantt"></canvas></div>
+        <div class="box wide htmlbox" id="thr-table" style="min-height:120px"></div>
+      </div>
+    </div>
+    <div class="page study" id="p-flt">
+      <div class="panel" id="flt-panel"></div>
+      <div class="plots">
+        <div class="box"><canvas id="flt-err-r"></canvas></div>
+        <div class="box"><canvas id="flt-err-t"></canvas></div>
+        <div class="box"><canvas id="flt-awc"></canvas></div>
+        <div class="box"><canvas id="flt-extra"></canvas></div>
+        <div class="box wide htmlbox" id="flt-table" style="min-height:160px"></div>
+      </div>
+    </div>
+    <div class="page" id="p-rep"><div id="report"></div></div>
+  </div>
+  <div id="status"><span id="st-t"></span><span id="st-rt"></span><span id="st-wph"></span><span id="st-ru"></span><span id="st-mu"></span><span id="st-err"></span><span id="msg"></span>
+    <small id="st-note"></small></div>
+</div>
+<script>window.PARAM_TABLE = /*PARAMS*/;</script>
+<script>/*JS*/</script>
+</body>
+</html>

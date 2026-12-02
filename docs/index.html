@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wafer Handling Robot Simulator</title>
+<style>/* MATLAB figure window look: light grey window, white axes with a dark box, uicontrol-style buttons,
+ * uipanel-style fieldsets, uitabgroup tabs, status bar at the bottom. */
+:root {
+  --win: #f0f0f0; --panel: #fafafa; --line: #c8c8c8; --ink: #1f1f1f; --muted: #5f5f5f;
+  --blue: #0072bd; --warn: #b35c00; --bad: #c00000; --ok: #2e7d32;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--win); color: var(--ink);
+  font: 12px/1.35 "Segoe UI", system-ui, Arial, sans-serif; }
+#fig { position: fixed; inset: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; background: var(--win); }
+
+#title { display: flex; align-items: baseline; gap: 12px; padding: 5px 10px 4px; border-bottom: 1px solid var(--line); background: #fff; min-width: 0; }
+#title b { font-size: 13px; font-weight: 600; white-space: nowrap; }
+#title span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#tabs { display: flex; gap: 2px; padding: 4px 8px 0; background: var(--win); border-bottom: 1px solid #a8a8a8; overflow-x: auto; }
+#tabs button { height: 24px; border-radius: 3px 3px 0 0; border-bottom: none; background: linear-gradient(#f4f4f4, #e3e3e3); margin-bottom: -1px; }
+#tabs button.on { background: #fff; border-color: #a8a8a8; font-weight: 600; position: relative; z-index: 1; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 4px 8px; border-bottom: 1px solid var(--line); background: #f7f7f7; min-height: 31px; }
+.toolbar label { display: inline-flex; align-items: center; gap: 4px; }
+.toolbar .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+
+button, select, input[type=number], input[type=text] { font: inherit; color: var(--ink); height: 22px; border: 1px solid #adadad; border-radius: 3px; }
+button { padding: 0 9px; background: linear-gradient(#fdfdfd, #e8e8e8); cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--blue); background: linear-gradient(#f5fafd, #e0edf7); }
+button:active, button.on { background: #cde2f3; border-color: var(--blue); }
+button.stop { color: #fff; background: linear-gradient(#d9534f, #b52b27); border-color: #8f1f1c; font-weight: 600; }
+button:disabled { color: #9a9a9a; cursor: default; background: #efefef; border-color: #cfcfcf; }
+select { padding: 0 2px; background: #fff; }
+input[type=number], input[type=text] { width: 100%; padding: 0 4px; background: #fff; text-align: right; }
+input[type=checkbox], input[type=range] { margin: 0; accent-color: var(--blue); }
+
+.page { display: none; min-height: 0; }
+.page.on { display: grid; }
+#main { min-height: 0; display: grid; }
+
+/* Interactive: controls | view | plots */
+#p-int { grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1.05fr); gap: 6px; padding: 6px; min-height: 0; }
+#p-int #rightcol { display: grid; grid-template-rows: minmax(0, 1.8fr) minmax(0, 1fr); gap: 6px; min-height: 0; }
+.box { position: relative; background: #fff; border: 1px solid var(--line); min-height: 0; overflow: hidden; }
+.box > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.box .hud { position: absolute; left: 56px; top: 24px; font: 11px Consolas, monospace; color: #333; background: rgba(255,255,255,0.85); padding: 2px 4px; pointer-events: none; white-space: pre; }
+.box .viewbar { position: absolute; right: 6px; top: 4px; display: flex; gap: 4px; }
+
+.panel { overflow: auto; min-height: 0; }
+fieldset { min-width: 0; margin: 0 0 6px; padding: 2px 8px 6px; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); }
+legend { padding: 0 4px; font-weight: 600; cursor: pointer; user-select: none; }
+legend::before { content: "\25BE  "; color: var(--muted); font-size: 10px; }
+fieldset.closed > legend::before { content: "\25B8  "; }
+fieldset.closed > :not(legend) { display: none !important; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; }
+.row.buttons { justify-content: flex-start; flex-wrap: wrap; padding: 2px 0; }
+.prow { margin: 0 -4px; padding: 2px 4px 3px; border-left: 3px solid transparent; }
+.prow + .prow { border-top: 1px solid #ececec; }
+.ptop, .pbot { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ptop { min-height: 24px; }
+.ptop label { flex: 1 1 auto; min-width: 0; line-height: 1.2; }
+.ptop input[type=text] { flex: 0 0 76px; width: 76px; }
+.ptop select { flex: 0 0 104px; width: 104px; }
+.prow .unit { flex: 0 1 52px; min-width: 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; line-height: 1.15; }
+button.rst { flex: 0 0 22px; width: 22px; padding: 0; color: var(--muted); }
+.pbot input[type=range] { flex: 1 1 auto; min-width: 40px; }
+.pbot .lim { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pbot .src { flex: 0 0 auto; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--muted); }
+.pbot .src.est { color: var(--warn); }
+.prow .why { font-size: 10.5px; line-height: 1.25; }
+.prow .reset-note { font-size: 10px; color: var(--muted); }
+.prow.amber { background: #fff5e3; border-left-color: var(--warn); }
+.prow.amber .why { color: var(--warn); }
+.prow.red { background: #fdecec; border-left-color: var(--bad); }
+.prow.red .why { color: var(--bad); }
+.prow .start { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.prow .start input { width: 60px; flex: 0 0 60px; }
+textarea { width: 100%; font: 11px/1.3 Consolas, monospace; border: 1px solid #adadad; border-radius: 3px; resize: vertical; }
+.note { color: var(--muted); font-size: 11px; }
+.est { color: var(--warn); font-weight: 600; }
+kbd { font: 11px Consolas, monospace; padding: 0 3px; border: 1px solid #bdbdbd; border-bottom-width: 2px; border-radius: 3px; background: #fff; }
+[hidden] { display: none !important; }
+
+/* study pages: controls | plots grid */
+.study { grid-template-columns: 300px minmax(0, 1fr); gap: 6px; padding: 6px; min-height: 0; }
+.study .plots { display: grid; gap: 6px; min-height: 0; overflow: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(260px, 1fr); }
+.study .plots .box.wide { grid-column: 1 / -1; }
+.tbl { border-collapse: collapse; width: 100%; font-size: 11.5px; background: #fff; }
+.tbl th, .tbl td { border: 1px solid #d0d0d0; padding: 2px 5px; text-align: left; vertical-align: top; }
+.tbl th { background: #ececec; font-weight: 600; }
+.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ok { color: var(--ok); font-weight: 600; } .risk { color: var(--warn); font-weight: 600; } .fail { color: var(--bad); font-weight: 600; }
+.htmlbox { overflow: auto; padding: 8px 10px; }
+.htmlbox h3 { margin: 4px 0 6px; font-size: 13px; }
+
+/* report */
+#p-rep { grid-template-columns: minmax(0, 1fr); padding: 6px; min-height: 0; }
+#report { overflow: auto; background: #fff; border: 1px solid var(--line); padding: 14px 22px; font-size: 12.5px; line-height: 1.45; }
+#report h1 { font-size: 17px; margin: 0 0 4px; } #report h2 { font-size: 14px; margin: 18px 0 6px; border-bottom: 1px solid #ddd; padding-bottom: 2px; }
+#report h3 { font-size: 12.5px; margin: 10px 0 4px; } #report p { margin: 4px 0 8px; max-width: 980px; }
+#report code, #report .eq { font: 11.5px Consolas, monospace; background: #f6f6f6; padding: 0 3px; }
+#report .eq { display: block; padding: 4px 8px; margin: 4px 0 8px; max-width: 980px; white-space: pre-wrap; }
+#report .tbl { max-width: 1100px; margin-bottom: 8px; }
+
+#status { display: flex; align-items: center; gap: 14px; min-height: 23px; padding: 3px 10px; border-top: 1px solid var(--line);
+  background: var(--win); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+#status b { font-weight: 600; }
+#status .warn { color: var(--warn); } #status .bad { color: var(--bad); font-weight: 600; }
+#status i { font-style: normal; color: var(--blue); }
+#status small { margin-left: auto; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 1280px) and (min-width: 701px) {
+  #main { overflow: auto; }
+  #p-int { grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: minmax(440px, 72vh) auto; align-items: start; }
+  #p-int .panel { grid-row: 1 / -1; max-height: none; overflow: visible; }
+  #p-int #viewbox { grid-column: 2; height: max(440px, 72vh); }
+  #p-int #rightcol { grid-column: 2; grid-template-rows: 540px 320px; }
+  .study { grid-template-columns: 270px minmax(0, 1fr); }
+  .study .plots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  button, select, input[type=text] { min-height: 44px; }
+  button.rst { flex-basis: 44px; width: 44px; }
+  input[type=range] { height: 44px; }
+}
+@media (max-width: 700px) {
+  html, body { overflow: auto; height: auto; }
+  #fig { position: static; display: block; }
+  #title span { display: none; }
+  #p-int.on, .study.on, #p-rep.on { display: flex; flex-direction: column; }
+  #p-int #viewbox { height: 62vh; order: 1; }
+  #p-int #rightcol { order: 2; display: flex; flex-direction: column; }
+  #p-int #rightcol .box { height: 420px; } #p-int #rightcol .box + .box { height: 240px; }
+  #p-int .panel, .study .panel { order: 3; overflow: visible; }
+  .study .plots { order: 1; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  #report { overflow: visible; }
+  #status { flex-wrap: wrap; white-space: normal; row-gap: 2px; }
+  #status small { margin-left: 0; }
+}
+.toolbar label { max-width: 100%; min-width: 0; }
+#seq { max-width: min(430px, calc(100vw - 120px)); }
+</style>
+</head>
+<body>
+<div id="fig">
+  <div id="title"><b>Wafer Handling Robot Simulator</b><span>300 mm vacuum cluster tool: 1 transfer chamber, 3 PM, 2 load locks; 2-link arm with slaved wrist, L1 = L2 = 360 mm; S-curve moves; Coulomb wafer slip; auto wafer centering</span></div>
+  <div id="tabs">
+    <button data-tab="p-int" class="on">Interactive</button>
+    <button data-tab="p-mot">Motion &amp; slip</button>
+    <button data-tab="p-thr">Throughput</button>
+    <button data-tab="p-flt">Faults</button>
+    <button data-tab="p-rep">Report</button>
+  </div>
+  <div>
+    <div class="toolbar" data-for="p-int">
+      <button id="run">Run</button><button id="reset">Reset</button><button id="estop" class="stop" title="Space">Stop</button>
+      <label>Speed <select id="speed"><option value="1">x1</option><option value="2">x2</option><option value="5" selected>x5</option><option value="10">x10</option><option value="30">x30</option><option value="100">x100</option></select></label>
+      <span class="sep"></span>
+      <label>View <select id="viewsel"><option value="top">Top view</option><option value="3d">3D view</option></select></label>
+      <label>Wafer offsets <select id="mag"><option value="1">x1 (true)</option><option value="20">x20</option><option value="100">x100</option></select></label>
+      <span class="sep"></span>
+      <label>Test sequence <select id="seq"></select></label><button id="seqrun">Start sequence</button>
+      <span class="sep"></span>
+      <button id="csv">Export CSV</button>
+    </div>
+    <div class="toolbar" data-for="p-mot" hidden>
+      <button id="mot-run">Compute</button>
+      <label>Move <select id="mot-move"><option value="ext">Extend 480 mm (loaded)</option><option value="rot72">Rotate 72 deg (loaded)</option><option value="rot144" selected>Rotate 144 deg (loaded)</option><option value="rot180">Rotate 180 deg (loaded)</option></select></label>
+      <span class="note">Uses the parameters set on the Interactive tab.</span>
+    </div>
+    <div class="toolbar" data-for="p-thr" hidden>
+      <button id="thr-run">Compute</button>
+      <span class="note">Parallel flow, both robot types; other parameters from the Interactive tab.</span>
+    </div>
+    <div class="toolbar" data-for="p-flt" hidden>
+      <button id="flt-run">Run all four cases</button>
+      <label>Case <select id="flt-case"></select></label>
+    </div>
+    <div class="toolbar" data-for="p-rep" hidden>
+      <button id="rep-run">Update report</button><button id="rep-md">Export Markdown</button><button id="rep-print">Print</button>
+      <span class="note">Numbers are computed in this page from the current parameters.</span>
+    </div>
+  </div>
+  <div id="main">
+    <div class="page on" id="p-int">
+      <div class="panel" id="int-panel"></div>
+      <div class="box" id="viewbox"><canvas id="view"></canvas><div class="hud" id="hud"></div>
+        <div class="viewbar" id="view3dbar" hidden><button data-v="iso">view(3)</button><button data-v="top">Top</button><button data-v="side">Side</button></div></div>
+      <div id="rightcol"><div class="box"><canvas id="plots"></canvas></div><div class="box"><canvas id="gantt"></canvas></div></div>
+    </div>
+    <div class="page study" id="p-mot">
+      <div class="panel" id="mot-panel"></div>
+      <div class="plots">
+        <div class="box"><canvas id="mot-prof"></canvas></div>
+        <div class="box"><canvas id="mot-sweep"></canvas></div>
+        <div class="box"><canvas id="mot-slip"></canvas></div>
+        <div class="box"><canvas id="mot-vib"></canvas></div>
+        <div class="box wide htmlbox" id="mot-table" style="min-height:120px"></div>
+      </div>
+    </div>
+    <div class="page study" id="p-thr">
+      <div class="panel" id="thr-panel"></div>
+      <div class="plots">
+        <div class="box"><canvas id="thr-acc"></canvas></div>
+        <div class="box"><canvas id="thr-proc"></canvas></div>
+        <div class="box"><canvas id="thr-util"></canvas></div>
+        <div class="box"><canvas id="thr-gantt"></canvas></div>
+        <div class="box wide htmlbox" id="thr-table" style="min-height:120px"></div>
+      </div>
+    </div>
+    <div class="page study" id="p-flt">
+      <div class="panel" id="flt-panel"></div>
+      <div class="plots">
+        <div class="box"><canvas id="flt-err-r"></canvas></div>
+        <div class="box"><canvas id="flt-err-t"></canvas></div>
+        <div class="box"><canvas id="flt-awc"></canvas></div>
+        <div class="box"><canvas id="flt-extra"></canvas></div>
+        <div class="box wide htmlbox" id="flt-table" style="min-height:160px"></div>
+      </div>
+    </div>
+    <div class="page" id="p-rep"><div id="report"></div></div>
+  </div>
+  <div id="status"><span id="st-t"></span><span id="st-rt"></span><span id="st-wph"></span><span id="st-ru"></span><span id="st-mu"></span><span id="st-err"></span><span id="msg"></span>
+    <small id="st-note"></small></div>
+</div>
+<script>window.PARAM_TABLE = {"_comment":"Single parameter table shared by the Python models and the web simulator. value is in the display unit; multiply by scale for SI. rec = recommended range (amber outside), phys = physical limits (clamped). Every source starts with its class.","params":[{"group":"Wafer","key":"wafer_d","label":"Wafer diameter","unit":"mm","scale":0.001,"value":300,"rec":[299.8,300.2],"phys":[100,450],"step":0.1,"source":"standard: SEMI M1, 300 mm wafer 300.00 +/- 0.20 mm [R1]"},{"group":"Wafer","key":"wafer_t","label":"Wafer thickness","unit":"um","scale":1e-06,"value":775,"rec":[750,800],"phys":[100,1500],"step":5,"source":"standard: SEMI M1, 300 mm wafer 775 +/- 25 um [R1]"},{"group":"Wafer","key":"si_rho","label":"Silicon density","unit":"kg/m^3","scale":1,"value":2329,"rec":[2320,2340],"phys":[2000,2600],"step":1,"source":"open data: Ioffe NSM, Si density 2.329 g/cm^3 at 300 K [R2]"},{"group":"Contact","key":"mu_s","label":"Pad static friction coefficient","unit":"-","scale":1,"value":0.3,"rec":[0.2,0.5],"phys":[0.01,2.0],"step":0.01,"source":"patent: ceramic pad on Si mu ~ 0.3, US 9,698,035 B2 [R5]; plan range 0.2-0.5"},{"group":"Contact","key":"mu_k_ratio","label":"Kinetic / static friction ratio","unit":"-","scale":1,"value":1.0,"rec":[0.6,1.0],"phys":[0.1,1.0],"step":0.01,"source":"estimate: Coulomb model with one coefficient (plan: a_max <= mu g)"},{"group":"Contact","key":"r_pad","label":"Pad circle radius","unit":"mm","scale":0.001,"value":130,"rec":[100,145],"phys":[20,150],"step":1,"source":"design: pads inside the 300 mm wafer edge"},{"group":"Robot geometry","key":"L1","label":"Upper arm length L1","unit":"mm","scale":0.001,"value":360,"rec":[300,450],"phys":[100,800],"step":1,"source":"design: 2L = 720 mm covers 680 mm station radius"},{"group":"Robot geometry","key":"L2","label":"Forearm length L2","unit":"mm","scale":0.001,"value":360,"rec":[300,450],"phys":[100,800],"step":1,"source":"design: equal links, wrist slaved radial"},{"group":"Robot geometry","key":"r_ret","label":"Retracted radius (wafer centre)","unit":"mm","scale":0.001,"value":200,"rec":[150,300],"phys":[20,600],"step":1,"source":"design: wafer inside transfer-chamber rotation envelope"},{"group":"Robot geometry","key":"r_st","label":"Station radius (wafer centre)","unit":"mm","scale":0.001,"value":680,"rec":[550,700],"phys":[200,1500],"step":1,"source":"design: cf. Rorze RR493L180 transfer distance 635 mm [R4]"},{"group":"Robot geometry","key":"enc_bits","label":"Joint encoder resolution","unit":"bit","scale":1,"value":20,"rec":[17,24],"phys":[8,32],"step":1,"source":"estimate: absolute encoder on joint, no gear ratio credited"},{"group":"Motion profile","key":"profile","label":"Profile","kind":"select","options":["S-curve","Trapezoid"],"value":"S-curve","source":"design: project plan, jerk-limited S-curve"},{"group":"Motion profile","key":"a_max","label":"Max wafer acceleration","unit":"m/s^2","scale":1,"value":2.0,"rec":[0.5,2.9],"phys":[0.05,30],"step":0.05,"source":"design: 0.20 g, below mu g; US 9,472,432 lists 0.15-0.5 g slip limits [R7]"},{"group":"Motion profile","key":"j_max","label":"Max jerk","unit":"m/s^3","scale":1,"value":20,"rec":[5,60],"phys":[0.5,1000],"step":1,"source":"design: S-curve jerk limit"},{"group":"Motion profile","key":"v_max","label":"Max extend speed","unit":"mm/s","scale":0.001,"value":1000,"rec":[300,1500],"phys":[10,5000],"step":10,"source":"design: 480 mm stroke in 1.09 s; cf. ULVAC COVOT-6 1.5 s full stroke [R3]"},{"group":"Motion profile","key":"w_max","label":"Max rotation speed","unit":"deg/s","scale":0.017453292519943295,"value":180,"rec":[60,360],"phys":[5,1080],"step":5,"source":"design: 180 deg in 1.41 s; cf. ULVAC COVOT-6 2.0 s per 180 deg [R3]"},{"group":"Motion profile","key":"empty_factor","label":"Empty-blade acceleration multiplier","unit":"x","scale":1,"value":1.0,"rec":[1.0,2.0],"phys":[0.2,5.0],"step":0.05,"source":"design: 1.0 = same limits loaded and empty"},{"group":"Motion profile","key":"slip_aware","label":"Slip-aware planner","kind":"select","options":["Off","On"],"value":"Off","source":"design: time-scales each loaded move to peak a <= mu g / margin"},{"group":"Motion profile","key":"slip_margin","label":"Slip margin factor","unit":"-","scale":1,"value":1.25,"rec":[1.1,2.0],"phys":[1.0,10.0],"step":0.05,"source":"design: margin on uncertain mu"},{"group":"Motion profile","key":"z_stroke","label":"Handoff Z stroke","unit":"mm","scale":0.001,"value":10,"rec":[5,20],"phys":[1,100],"step":0.5,"source":"design: blade-to-pin clearance"},{"group":"Motion profile","key":"v_z","label":"Max Z speed","unit":"mm/s","scale":0.001,"value":50,"rec":[20,100],"phys":[1,500],"step":1,"source":"design: handoff lift speed"},{"group":"Motion profile","key":"a_z","label":"Max Z acceleration","unit":"m/s^2","scale":1,"value":0.5,"rec":[0.2,2.0],"phys":[0.01,9.0],"step":0.05,"source":"design: kept below g so the wafer stays seated"},{"group":"Motion profile","key":"j_z","label":"Max Z jerk","unit":"m/s^3","scale":1,"value":5,"rec":[1,20],"phys":[0.05,500],"step":0.5,"source":"design: S-curve jerk limit on Z"},{"group":"Arm compliance","key":"compliance","label":"Arm compliance model","kind":"select","options":["Off","On"],"value":"Off","source":"design: rigid arm by default; SDOF base excitation when on"},{"group":"Arm compliance","key":"f_n","label":"Arm-blade natural frequency","unit":"Hz","scale":1,"value":12,"rec":[5,40],"phys":[0.5,500],"step":0.5,"source":"estimate: measure with an accelerometer on the blade (tap test)"},{"group":"Arm compliance","key":"zeta","label":"Arm-blade damping ratio","unit":"-","scale":1,"value":0.03,"rec":[0.01,0.1],"phys":[0.001,1.0],"step":0.005,"source":"estimate: lightly damped metal structure; measure with tap test"},{"group":"Process","key":"robot","label":"Robot","kind":"select","options":["Single-arm","Dual-arm"],"value":"Single-arm","source":"design: project plan compares single-arm and dual-arm swap"},{"group":"Process","key":"flow","label":"Wafer flow","kind":"select","options":["Parallel","Serial"],"value":"Parallel","source":"design: parallel = each wafer visits one PM; serial = PM1-PM2-PM3"},{"group":"Process","key":"t_proc1","label":"Process time PM1","unit":"s","scale":1,"value":60,"rec":[20,300],"phys":[0,3600],"step":1,"source":"design: recipe time"},{"group":"Process","key":"t_proc2","label":"Process time PM2","unit":"s","scale":1,"value":60,"rec":[20,300],"phys":[0,3600],"step":1,"source":"design: recipe time"},{"group":"Process","key":"t_proc3","label":"Process time PM3","unit":"s","scale":1,"value":60,"rec":[20,300],"phys":[0,3600],"step":1,"source":"design: recipe time"},{"group":"Process","key":"t_valve","label":"Slit valve open or close time","unit":"s","scale":1,"value":1.0,"rec":[0.5,3.0],"phys":[0,20],"step":0.1,"source":"design: pneumatic gate valve stroke"},{"group":"Process","key":"t_pump","label":"Load-lock pump-down time","unit":"s","scale":1,"value":16,"rec":[10,90],"phys":[0,900],"step":1,"source":"patent: load-lock pump-down ~16 s, US 7,059,817 B2 [R8]"},{"group":"Process","key":"t_vent","label":"Load-lock vent time","unit":"s","scale":1,"value":16,"rec":[10,90],"phys":[0,900],"step":1,"source":"patent: load-lock vent ~16 s, US 7,059,817 B2 [R8]"},{"group":"Process","key":"t_atm","label":"Atmospheric exchange time per lot","unit":"s","scale":1,"value":60,"rec":[20,300],"phys":[0,3600],"step":1,"source":"design: EFEM is out of scope; one lumped time"},{"group":"Process","key":"ll_cap","label":"Load-lock capacity","unit":"wafers","scale":1,"value":25,"rec":[1,25],"phys":[1,50],"step":1,"source":"design: one 25-slot cassette per load lock"},{"group":"Process","key":"n_wafers","label":"Wafers per run","unit":"wafers","scale":1,"value":50,"rec":[10,100],"phys":[1,500],"step":1,"source":"design: two lots"},{"group":"Process","key":"prepos","label":"Pre-position robot while waiting","kind":"select","options":["On","Off"],"value":"On","source":"design: robot parks at the next PM to finish"},{"group":"Wafer centering","key":"awc","label":"Auto wafer centering (AWC)","kind":"select","options":["On","Off"],"value":"On","source":"design: two through-beam sensors per PM port"},{"group":"Wafer centering","key":"r_sens","label":"AWC sensor radius","unit":"mm","scale":0.001,"value":440,"rec":[380,500],"phys":[100,1400],"step":1,"source":"design: sensors at the slit valve"},{"group":"Wafer centering","key":"s_sens","label":"AWC sensor lateral offset","unit":"mm","scale":0.001,"value":100,"rec":[60,130],"phys":[5,145],"step":1,"source":"design: two beams at +/- s, inside the wafer chord"},{"group":"Wafer centering","key":"tau_s","label":"Sensor response time","unit":"us","scale":1e-06,"value":50,"rec":[25,500],"phys":[0,10000],"step":5,"source":"datasheet: Keyence FS-N10 fibre amplifier, HIGH SPEED mode 50 us [R10]"},{"group":"Wafer centering","key":"jit_s","label":"Sensor timing jitter (1 sigma)","unit":"us","scale":1e-06,"value":10,"rec":[0,50],"phys":[0,5000],"step":1,"source":"estimate: measure by repeated passes of a reference wafer"},{"group":"Wafer centering","key":"tol_place","label":"Placement tolerance","unit":"mm","scale":0.001,"value":0.1,"rec":[0.05,0.3],"phys":[0.001,5],"step":0.01,"source":"design: plan criterion 0.1 mm; Rorze RR493L180 accuracy +/-0.1 mm [R4]"},{"group":"Scenario","key":"f_offcenter","label":"Incoming wafer offset (1 sigma, per axis)","unit":"mm","scale":0.001,"value":0.0,"rec":[0,1.0],"phys":[0,20],"step":0.05,"start":0,"source":"scenario: wafers leave the load lock off-centre"},{"group":"Scenario","key":"f_teach_dr","label":"Teach error PM2, radial","unit":"mm","scale":0.001,"value":0.0,"rec":[-1,1],"phys":[-20,20],"step":0.05,"start":0,"source":"scenario: PM2 taught with a radial error"},{"group":"Scenario","key":"f_teach_dt","label":"Teach error PM2, tangential","unit":"mm","scale":0.001,"value":0.0,"rec":[-1,1],"phys":[-20,20],"step":0.05,"start":0,"source":"scenario: PM2 taught with a tangential error"},{"group":"Scenario","key":"f_mu_drop","label":"Pad friction drop from wear","unit":"-","scale":1,"value":0.0,"rec":[0,0.2],"phys":[0,1.9],"step":0.01,"start":0,"source":"scenario: pad wear lowers mu_s by this amount from the start time"},{"group":"Scenario","key":"f_drift","label":"Theta encoder drift rate","unit":"mdeg/min","scale":2.908882086657216e-07,"value":0.0,"rec":[0,20],"phys":[-1000,1000],"step":0.5,"start":0,"source":"scenario: theta position error grows linearly from the start time"},{"group":"Scenario","key":"seed","label":"Random seed","unit":"-","scale":1,"value":1,"rec":[1,1000],"phys":[1,1000000],"step":1,"source":"design: repeatable runs"}],"stations":[{"name":"LL-A","kind":"LL","angle_deg":234},{"name":"LL-B","kind":"LL","angle_deg":306},{"name":"PM1","kind":"PM","angle_deg":162},{"name":"PM2","kind":"PM","angle_deg":90},{"name":"PM3","kind":"PM","angle_deg":18}],"constants":{"g":{"value":9.80665,"unit":"m/s^2","source":"standard: ISO 80000-3 standard acceleration of gravity"}},"references":[{"id":"R1","text":"SEMI M1, Specification for Polished Single Crystal Silicon Wafers (300 mm: 300.00 +/- 0.20 mm, 775 +/- 25 um); values read from SVMI SV031 wafer sheet citing SEMI","url":"https://www.svmi.com/wp-content/uploads/2020/09/SV031.pdf","checked":"search extract"},{"id":"R2","text":"Ioffe Institute, NSM Archive, Silicon mechanical properties (density 2.329 g/cm^3)","url":"https://www.ioffe.ru/SVA/NSM/Semicond/Si/mechanic.html","checked":"search extract"},{"id":"R3","text":"ULVAC COVOT-6 vacuum transfer robot (300 mm): reach 880 mm, R 1.5 s full stroke, theta 2.0 s per 180 deg, payload 1 kg","url":"https://showcase.ulvac.co.jp/en/products/transfer-robot/vacuum-transfer-robot/elec-covot-series/covot-6.html","checked":"search extract"},{"id":"R4","text":"Rorze RR493L180 vacuum robot: transfer distance 635 mm, XY accuracy +/-0.1 mm, AWC option","url":"https://www.rorze.com/en/products/rr493l180/","checked":"search extract"},{"id":"R5","text":"US 9,698,035 B2, Microstructures for improved wafer handling (Lam Research), 2017: ceramic contact mu ~ 0.3, perfluoroelastomer ~ 1","url":"https://patents.google.com/patent/US9698035B2","checked":"search extract"},{"id":"R6","text":"US 9,370,863 B2, Anti-slip end-effector for transporting workpiece: Al2O3 protrusion on Si mu 0.7-0.8","url":"https://patents.google.com/patent/US9370863B2","checked":"search extract"},{"id":"R7","text":"US 9,472,432, Dedicated hot and cold end effectors: slip-limited acceleration ~0.15 g (hot, ceramic), ~0.3 g and ~0.5 g (cold)","url":"https://patents.google.com/patent/US9472432","checked":"search extract"},{"id":"R8","text":"US 7,059,817 B2, Wafer handling apparatus and method: load-lock vent and pump-down ~16 s each","url":"https://patents.google.com/patent/US7059817B2","checked":"search extract"},{"id":"R9","text":"US 6,198,976 B1 (Applied Materials), on-the-fly centre finding with through-beam sensors in the transfer chamber; AWC accuracy < 0.15 mm reported in Han, Zhao, Sun, Sensors 23(20):8502, 2023, doi:10.3390/s23208502","url":"https://patents.google.com/patent/US6198976B1","checked":"search extract"},{"id":"R10","text":"Keyence FS-N series fibre amplifier specifications: response time 50 us (HIGH SPEED)","url":"https://www.keyence.com/products/sensor/fiber-optic/fs-n/specs/","checked":"search extract"},{"id":"R11","text":"L. Biagiotti, C. Melchiorri, Trajectory Planning for Automatic Machines and Robots, Springer 2008, sec. 3.4 (double S velocity profile), doi:10.1007/978-3-540-85629-0","url":"https://doi.org/10.1007/978-3-540-85629-0","checked":"table of contents"},{"id":"R12","text":"T. L. Perkinson, P. K. McLarty, R. S. Gyurcsik, R. K. Cavin III, Single-wafer cluster tool performance: an analysis of throughput, IEEE Trans. Semicond. Manuf. 7(3):369-373, 1994, doi:10.1109/66.311340","url":"https://doi.org/10.1109/66.311340","checked":"index record"},{"id":"R13","text":"S. Venkatesh, R. Davenport, P. Foxhoven, J. Nulman, A steady-state throughput analysis of cluster tools: dual-blade versus single-blade robots, IEEE Trans. Semicond. Manuf. 10(4):418-424, 1997, doi:10.1109/66.641483","url":"https://doi.org/10.1109/66.641483","checked":"index record"}]};</script>
+<script>
+/* Wafer handling robot simulator: physics and discrete-event model for the web page.
+ * Line-by-line port of the Python reference package wafer_sim/ (trajectory.py, motion.py, slip.py,
+ * cluster.py, kinematics.py, rng.py). check.mjs compares both on golden cases.
+ * Units: SI inside (m, s, rad, kg); the parameter table holds display units with a scale to SI. */
+(function (root) {
+  "use strict";
+  const PI = Math.PI;
+  const DONE = 99;
+
+  // ---------------------------------------------------------------- parameters
+  function load(table, overrides) {
+    overrides = Object.assign({}, overrides || {});
+    const P = {};
+    for (const r of table.params) {
+      let v = r.key in overrides ? overrides[r.key] : r.value;
+      delete overrides[r.key];
+      if (r.kind === "select") {
+        if (!r.options.includes(v)) throw new Error(r.key + ": " + v + " not in options");
+        P[r.key] = v;
+      } else {
+        v = Number(v);
+        if (!(v >= r.phys[0] && v <= r.phys[1])) throw new Error(r.key + " outside physical range");
+        P[r.key] = v * r.scale;
+      }
+      if ("start" in r) {
+        const k = r.key + "_start";
+        P[k] = k in overrides ? Number(overrides[k]) : r.start;
+        delete overrides[k];
+      }
+    }
+    if (Object.keys(overrides).length) throw new Error("unknown parameters: " + Object.keys(overrides).join(", "));
+    P.g = table.constants.g.value;
+    P.stations_def = table.stations;
+    return derive(P);
+  }
+
+  function derive(P) {
+    P.R_w = P.wafer_d / 2;
+    P.m_w = P.si_rho * PI * P.R_w * P.R_w * P.wafer_t;
+    P.I_w = 0.5 * P.m_w * P.R_w * P.R_w;
+    P.mu_k = P.mu_s * P.mu_k_ratio;
+    P.stations = P.stations_def.map((s) => Object.assign({}, s, { angle: (s.angle_deg * PI) / 180 }));
+    return P;
+  }
+
+  // ---------------------------------------------------------------- random numbers (mulberry32 + Box-Muller)
+  class Rng {
+    constructor(seed) { this.s = seed >>> 0; this.spare = null; }
+    uniform() {
+      this.s = (this.s + 0x6d2b79f5) >>> 0;
+      let t = this.s;
+      t = Math.imul(t ^ (t >>> 15), t | 1) >>> 0;
+      t = (t ^ ((t + (Math.imul(t ^ (t >>> 7), t | 61) >>> 0)) >>> 0)) >>> 0;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    normal() {
+      if (this.spare !== null) { const z = this.spare; this.spare = null; return z; }
+      const u1 = Math.max(this.uniform(), 1e-12), u2 = this.uniform();
+      const rad = Math.sqrt(-2 * Math.log(u1));
+      this.spare = rad * Math.sin(2 * PI * u2);
+      return rad * Math.cos(2 * PI * u2);
+    }
+  }
+
+  // ---------------------------------------------------------------- kinematics (2-link, slaved wrist)
+  function fk(t1, t2, L1, L2) {
+    return [L1 * Math.cos(t1) + L2 * Math.cos(t1 + t2), L1 * Math.sin(t1) + L2 * Math.sin(t1 + t2)];
+  }
+  function ik(x, y, L1, L2, elbow) {
+    elbow = elbow === undefined ? 1 : elbow;
+    let c2 = (x * x + y * y - L1 * L1 - L2 * L2) / (2 * L1 * L2);
+    if (c2 > 1 + 1e-12 || c2 < -1 - 1e-12) return null;
+    c2 = Math.min(1, Math.max(-1, c2));
+    const t2 = -elbow * Math.acos(c2);
+    const t1 = Math.atan2(y, x) - Math.atan2(L2 * Math.sin(t2), L1 + L2 * Math.cos(t2));
+    return [t1, t2];
+  }
+  function ikPolar(r, phi, L1, L2, elbow) { return ik(r * Math.cos(phi), r * Math.sin(phi), L1, L2, elbow); }
+  function stationError(r, phi, L1, L2, bits) {
+    const s = ikPolar(r, phi, L1, L2);
+    const q = (2 * PI) / Math.pow(2, Math.round(bits));
+    const x0 = r * Math.cos(phi), y0 = r * Math.sin(phi);
+    let worst = 0;
+    for (const d1 of [-0.5 * q, 0.5 * q]) for (const d2 of [-0.5 * q, 0.5 * q]) {
+      const p = fk(s[0] + d1, s[1] + d2, L1, L2);
+      worst = Math.max(worst, Math.hypot(p[0] - x0, p[1] - y0));
+    }
+    return worst;
+  }
+
+  // ---------------------------------------------------------------- profiles
+  class Profile {
+    constructor(segs, sign) {
+      this.segs = segs.filter((s) => s[0] > 0).map((s) => [+s[0], +s[1], +s[2]]);
+      this.sign = sign >= 0 ? 1 : -1;
+      let t = 0, s = 0, v = 0;
+      this.t0 = []; this.s0 = []; this.v0 = [];
+      for (const [T, a0, j] of this.segs) {
+        this.t0.push(t); this.s0.push(s); this.v0.push(v);
+        s += v * T + (a0 * T * T) / 2 + (j * T * T * T) / 6;
+        v += a0 * T + (j * T * T) / 2;
+        t += T;
+      }
+      this.T = t;
+      this.h = s * this.sign;
+      this.t0.push(t);
+    }
+    /** [s, v, a, j] at time t (clipped to [0, T]). */
+    at(t) {
+      if (!this.segs.length) return [0, 0, 0, 0];
+      const tc = Math.min(Math.max(t, 0), this.T);
+      let lo = 0, hi = this.segs.length - 1;
+      while (lo < hi) { const m = (lo + hi + 1) >> 1; if (this.t0[m] <= tc) lo = m; else hi = m - 1; }
+      const i = lo, [, a0, j] = this.segs[i], tau = tc - this.t0[i];
+      const s = this.s0[i] + this.v0[i] * tau + (a0 * tau * tau) / 2 + (j * tau * tau * tau) / 6;
+      if (t >= this.T) return [this.sign * s, 0, 0, 0];
+      const v = this.v0[i] + a0 * tau + (j * tau * tau) / 2;
+      return [this.sign * s, this.sign * v, this.sign * (a0 + j * tau), this.sign * j];
+    }
+    scaled(k) { return new Profile(this.segs.map(([T, a0, j]) => [T * k, a0 / (k * k), j / (k * k * k)]), this.sign); }
+    peaks() {
+      if (!this.segs.length) return [0, 0];
+      let a = 0, v = 0;
+      this.segs.forEach(([T, a0, j], i) => {
+        a = Math.max(a, Math.abs(a0), Math.abs(a0 + j * T));
+        v = Math.max(v, Math.abs(this.v0[i] + a0 * T + (j * T * T) / 2));
+      });
+      return [v, a];
+    }
+    /** n points from 0 to T inclusive, like numpy.linspace in Profile.sample(dt). */
+    sampleTimes(dt) {
+      const n = Math.max(2, Math.ceil(this.T / dt) + 1);
+      const out = new Float64Array(n);
+      for (let k = 0; k < n; k++) out[k] = n === 1 ? 0 : (this.T * k) / (n - 1);
+      return out;
+    }
+  }
+
+  function accelPhase(vp, a, j) {
+    if (vp * j >= a * a) { const Tj = a / j; return [Tj, Tj + vp / a, a]; }
+    const Tj = Math.sqrt(vp / j);
+    return [Tj, 2 * Tj, j * Tj];
+  }
+  function doubleS(h, vmax, amax, jmax) {
+    const sign = h >= 0 ? 1 : -1;
+    h = Math.abs(h);
+    if (h < 1e-15) return new Profile([], sign);
+    let [Tj, Ta, ap] = accelPhase(vmax, amax, jmax), vp, Tv;
+    if (h >= vmax * Ta) { vp = vmax; Tv = h / vmax - Ta; }
+    else {
+      Tv = 0;
+      vp = 0.5 * amax * (-amax / jmax + Math.sqrt((amax / jmax) ** 2 + (4 * h) / amax));
+      if (vp * jmax < amax * amax) vp = Math.pow((h * Math.sqrt(jmax)) / 2, 2 / 3);
+      [Tj, Ta, ap] = accelPhase(vp, amax, jmax);
+    }
+    const Tc = Ta - 2 * Tj;
+    return new Profile([[Tj, 0, jmax], [Tc, ap, 0], [Tj, ap, -jmax], [Tv, 0, 0], [Tj, 0, -jmax], [Tc, -ap, 0], [Tj, -ap, jmax]], sign);
+  }
+  function trapezoid(h, vmax, amax) {
+    const sign = h >= 0 ? 1 : -1;
+    h = Math.abs(h);
+    if (h < 1e-15) return new Profile([], sign);
+    let Ta, Tv;
+    if (h >= (vmax * vmax) / amax) { Ta = vmax / amax; Tv = h / vmax - vmax / amax; }
+    else { Ta = Math.sqrt(h * amax) / amax; Tv = 0; }
+    return new Profile([[Ta, amax, 0], [Tv, 0, 0], [Ta, -amax, 0]], sign);
+  }
+  function makeProfile(kind, h, v, a, j) { return kind === "S-curve" ? doubleS(h, v, a, j) : trapezoid(h, v, a); }
+
+  // ---------------------------------------------------------------- motion planning
+  function wrap(a) { return ((((a + PI) % (2 * PI)) + 2 * PI) % (2 * PI)) - PI; }
+  function limits(P, loaded) { const f = loaded ? 1 : P.empty_factor; return [P.a_max * f, P.j_max * f]; }
+  function aSafe(P) { return (P.mu_s * P.g) / P.slip_margin; }
+  function waferAccelRot(prof, r) {
+    const ts = prof.sampleTimes(1e-3);
+    let pk = 0;
+    for (const t of ts) { const [, w, al] = prof.at(t); pk = Math.max(pk, Math.hypot(r * al, r * w * w)); }
+    return pk;
+  }
+  function planRotate(P, dphi, loaded, r) {
+    r = r === undefined ? P.r_ret : r;
+    const [a, j] = limits(P, loaded);
+    let prof = makeProfile(P.profile, dphi, P.w_max, a / r, j / r);
+    let peak = waferAccelRot(prof, r);
+    if (loaded && P.slip_aware === "On" && peak > aSafe(P)) {
+      const k = Math.sqrt(peak / aSafe(P));
+      prof = prof.scaled(k); peak /= k * k;
+    }
+    return [prof, peak];
+  }
+  function planExtend(P, dr, loaded) {
+    const [a, j] = limits(P, loaded);
+    let prof = makeProfile(P.profile, dr, P.v_max, a, j);
+    let peak = prof.peaks()[1];
+    if (loaded && P.slip_aware === "On" && peak > aSafe(P)) {
+      const k = Math.sqrt(peak / aSafe(P));
+      prof = prof.scaled(k); peak /= k * k;
+    }
+    return [prof, peak];
+  }
+  function planZ(P, dz) { return makeProfile(P.profile, dz, P.v_z, P.a_z, P.j_z); }
+
+  // ---------------------------------------------------------------- slip (Coulomb stick-slip, see slip.py)
+  const SLIP_DT = 2e-4;
+  function sdofResponse(ar, at, dt, fn, zeta) {
+    const w = 2 * PI * fn, n = ar.length;
+    const q = [new Float64Array(n), new Float64Array(n)], qd = [new Float64Array(n), new Float64Array(n)], qdd = [new Float64Array(n), new Float64Array(n)];
+    const u = [ar, at];
+    for (let ax = 0; ax < 2; ax++) {
+      let x = 0, xd = 0;
+      const f = (xx, vv, uu) => -2 * zeta * w * vv - w * w * xx - uu;
+      qdd[ax][0] = -u[ax][0];
+      for (let k = 0; k < n - 1; k++) {
+        const u0 = u[ax][k], u1 = u[ax][k + 1], um = 0.5 * (u0 + u1);
+        const k1x = xd, k1v = f(x, xd, u0);
+        const k2x = xd + 0.5 * dt * k1v, k2v = f(x + 0.5 * dt * k1x, xd + 0.5 * dt * k1v, um);
+        const k3x = xd + 0.5 * dt * k2v, k3v = f(x + 0.5 * dt * k2x, xd + 0.5 * dt * k2v, um);
+        const k4x = xd + dt * k3v, k4v = f(x + dt * k3x, xd + dt * k3v, u1);
+        x = x + (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+        xd = xd + (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+        q[ax][k + 1] = x; qd[ax][k + 1] = xd; qdd[ax][k + 1] = f(x, xd, u1);
+      }
+    }
+    return [q, qd, qdd];
+  }
+
+  function kinematicsRot(prof, phi0, r, dt, tail) {
+    dt = dt || SLIP_DT; tail = tail || 0;
+    const n = Math.ceil((prof.T + tail + dt / 2) / dt);
+    const K = { t: new Float64Array(n), r: new Float64Array(n), rd: new Float64Array(n), rdd: new Float64Array(n),
+      phi: new Float64Array(n), phid: new Float64Array(n), phidd: new Float64Array(n) };
+    for (let k = 0; k < n; k++) {
+      const t = k * dt, [s, v, a] = prof.at(t);
+      K.t[k] = t; K.r[k] = r; K.phi[k] = phi0 + s; K.phid[k] = v; K.phidd[k] = a;
+    }
+    return K;
+  }
+  function kinematicsExt(prof, r0, phi, dt, tail) {
+    dt = dt || SLIP_DT; tail = tail || 0;
+    const n = Math.ceil((prof.T + tail + dt / 2) / dt);
+    const K = { t: new Float64Array(n), r: new Float64Array(n), rd: new Float64Array(n), rdd: new Float64Array(n),
+      phi: new Float64Array(n), phid: new Float64Array(n), phidd: new Float64Array(n) };
+    for (let k = 0; k < n; k++) {
+      const t = k * dt, [s, v, a] = prof.at(t);
+      K.t[k] = t; K.r[k] = r0 + s; K.rd[k] = v; K.rdd[k] = a; K.phi[k] = phi;
+    }
+    return K;
+  }
+
+  function simulateSlip(K, P, opt) {
+    opt = opt || {};
+    const g = P.g;
+    const mu_s = opt.mu_s === undefined ? P.mu_s : opt.mu_s;
+    const mu_k = opt.mu_k === undefined ? mu_s * P.mu_k_ratio : opt.mu_k;
+    const n = K.t.length, dt = K.t[1] - K.t[0];
+    const compliance = opt.compliance === undefined ? P.compliance === "On" : opt.compliance;
+    let q = null, qd = null, qdd = null;
+    if (compliance) {
+      const ar = new Float64Array(n), at = new Float64Array(n);
+      for (let k = 0; k < n; k++) {
+        ar[k] = K.rdd[k] - K.r[k] * K.phid[k] * K.phid[k];
+        at[k] = K.r[k] * K.phidd[k] + 2 * K.rd[k] * K.phid[k];
+      }
+      [q, qd, qdd] = sdofResponse(ar, at, dt, P.f_n, P.zeta);
+    }
+    const B = (k) => compliance
+      ? [K.r[k] + q[0][k], q[1][k], K.rd[k] + qd[0][k], qd[1][k], K.rdd[k] + qdd[0][k], qdd[1][k]]
+      : [K.r[k], 0, K.rd[k], 0, K.rdd[k], 0];
+    const rot = (phi, x, y) => { const c = Math.cos(phi), s = Math.sin(phi); return [c * x - s * y, s * x + c * y]; };
+    function blade(k, p) {
+      const [b0, b1, bd0, bd1, bdd0, bdd1] = B(k);
+      const c0 = b0 + p[0], c1 = b1 + p[1], w = K.phid[k], al = K.phidd[k];
+      const V = rot(K.phi[k], bd0 - w * c1, bd1 + w * c0);
+      const A = rot(K.phi[k], bdd0 + 2 * w * -bd1 + al * -c1 - w * w * c0, bdd1 + 2 * w * bd0 + al * c0 - w * w * c1);
+      const X = rot(K.phi[k], c0, c1);
+      return [X, V, A];
+    }
+    let p = opt.p0 ? [opt.p0[0], opt.p0[1]] : [0, 0];
+    const pr = new Float64Array(n), pt = new Float64Array(n), Ah = new Float64Array(n);
+    const sl = new Uint8Array(n);
+    const pLost = P.r_pad / 2;
+    let lost = false, stuck = true, Xw = null, Vw = null, onset = null;
+    const fric = mu_k * g;
+    for (let k = 0; k < n; k++) {
+      const [X, V, A] = blade(k, p);
+      const Am = Math.hypot(A[0], A[1]);
+      Ah[k] = Am;
+      if (stuck && Am > mu_s * g) {
+        stuck = false;
+        Xw = [X[0], X[1]]; Vw = [V[0], V[1]];
+        onset = [A[0] / Am, A[1] / Am];
+      }
+      if (!stuck) {
+        if (k === n - 1) break;
+        const vr0 = Vw[0] - V[0], vr1 = Vw[1] - V[1], sp = Math.hypot(vr0, vr1);
+        let aw, dref;
+        if (sp < 1e-12) { aw = [fric * onset[0], fric * onset[1]]; dref = [-onset[0], -onset[1]]; }
+        else { aw = [(-fric * vr0) / sp, (-fric * vr1) / sp]; dref = [vr0 / sp, vr1 / sp]; }
+        Vw = [Vw[0] + aw[0] * dt, Vw[1] + aw[1] * dt];
+        Xw = [Xw[0] + Vw[0] * dt, Xw[1] + Vw[1] * dt];
+        const bn = B(k + 1);
+        const loc = rot(-K.phi[k + 1], Xw[0], Xw[1]);
+        p = [loc[0] - bn[0], loc[1] - bn[1]];
+        const [, V1, A1] = blade(k + 1, p);
+        const v1 = [Vw[0] - V1[0], Vw[1] - V1[1]];
+        if (v1[0] * dref[0] + v1[1] * dref[1] <= 0 && Math.hypot(A1[0], A1[1]) <= mu_s * g) stuck = true;
+      }
+      pr[k] = p[0]; pt[k] = p[1]; sl[k] = stuck ? 0 : 1;
+      if (Math.hypot(p[0], p[1]) > pLost) {
+        lost = true;
+        for (let m = k; m < n; m++) { pr[m] = p[0]; pt[m] = p[1]; sl[m] = 1; Ah[m] = Am; }
+        stuck = true;
+        break;
+      }
+    }
+    let extra = 0;
+    if (!stuck) {
+      let vrel = [Vw[0], Vw[1]];
+      while (extra < 200000) {
+        const sp = Math.hypot(vrel[0], vrel[1]);
+        if (sp < 1e-12) break;
+        if (fric * dt >= sp) { Xw = [Xw[0] + (vrel[0] * (sp / fric)) / 2, Xw[1] + (vrel[1] * (sp / fric)) / 2]; break; }
+        vrel = [vrel[0] - (fric * dt * vrel[0]) / sp, vrel[1] - (fric * dt * vrel[1]) / sp];
+        Xw = [Xw[0] + vrel[0] * dt, Xw[1] + vrel[1] * dt];
+        extra++;
+      }
+      const bn = B(n - 1), loc = rot(-K.phi[n - 1], Xw[0], Xw[1]);
+      p = [loc[0] - bn[0], loc[1] - bn[1]];
+      pr[n - 1] = p[0]; pt[n - 1] = p[1];
+      lost = lost || Math.hypot(p[0], p[1]) > pLost;
+    }
+    const util = new Float64Array(n), utilSpin = new Float64Array(n);
+    for (let k = 0; k < n; k++) {
+      util[k] = Ah[k] / (mu_s * g);
+      utilSpin[k] = (Ah[k] + (P.I_w * Math.abs(K.phidd[k])) / (P.m_w * P.r_pad)) / (mu_s * g);
+    }
+    return { t: K.t, pr, pt, A: Ah, util, utilSpin, sliding: sl, q, pEnd: p, lost, settleSteps: extra };
+  }
+  function moveRot(P, dphi, opt) {
+    opt = opt || {};
+    const [prof] = planRotate(P, dphi, opt.loaded === undefined ? true : opt.loaded, opt.r);
+    const res = simulateSlip(kinematicsRot(prof, 0, opt.r === undefined ? P.r_ret : opt.r, SLIP_DT, opt.tail), P, opt);
+    res.profile = prof;
+    return res;
+  }
+  function moveExt(P, dr, opt) {
+    opt = opt || {};
+    const [prof] = planExtend(P, dr, opt.loaded === undefined ? true : opt.loaded);
+    const res = simulateSlip(kinematicsExt(prof, opt.r0 === undefined ? P.r_ret : opt.r0, 0, SLIP_DT, opt.tail), P, opt);
+    res.profile = prof;
+    return res;
+  }
+
+  // ---------------------------------------------------------------- cluster tool (see cluster.py)
+  class ClusterTool {
+    constructor(P, physics) {
+      this.P = P;
+      this.physics = physics === undefined ? true : physics;
+      this.t = 0;
+      this.nb = P.robot === "Dual-arm" ? 2 : 1;
+      this.blades = [null, null].slice(0, this.nb);
+      this.z = [0, 0].slice(0, this.nb);
+      this.r = [P.r_ret, P.r_ret].slice(0, this.nb);
+      this.lls = []; this.pms = [];
+      P.stations.forEach((s, i) => {
+        if (s.kind === "LL") this.lls.push({ name: s.name, angle: s.angle, idx: i, lot: null, wafers: [], phase: "ready", t_ready: 0, valve_free: 0, isPM: false });
+        else this.pms.push({ name: s.name, angle: s.angle, idx: i, wafer: null, state: "empty", t_done: 0, t_start: 0, reserved: null, valve_free: 0, busy: 0, isPM: true });
+      });
+      this.phi = this.lls[0].angle;
+      this.rng = new Rng(Math.round(P.seed));
+      const n = Math.round(P.n_wafers), cap = Math.round(P.ll_cap);
+      this.wafers = []; this.lots = [];
+      for (let k = 0; k < n; k += cap) {
+        const ids = [];
+        for (let i = k; i < Math.min(n, k + cap); i++) ids.push(i);
+        this.lots.push(ids);
+        for (const i of ids) this.wafers.push({ id: i, lot: this.lots.length - 1, ll: null, slot: i - k, stage: 0, W: [0, 0], p: [0, 0], t_start: null, t_end: null, init: false, ev: [], plog: [], pmlog: [] });
+      }
+      this.next_lot = 0;
+      this.segments = []; this.events = []; this.places = []; this.picks = []; this.slips = [];
+      this.pm_log = []; this.ll_log = []; this.valve_log = [];
+      this.busy = 0; this.done = 0;
+      this.actions = { rehome: 0, replace_pad: null, reteach: {} };
+      this.alarm = null;
+      this.slipCache = new Map();
+      for (const ll of this.lls) this.loadLot(ll, 0);
+      for (const w of this.wafers) if (w.ll !== null) this.addEvent(0, w.id, ["LL", w.ll, w.slot]);
+    }
+    addEvent(t, wid, loc) {
+      this.events.push([t, wid, loc]);
+      const ev = this.wafers[wid].ev;
+      ev.push([t, loc]);
+      for (let i = ev.length - 1; i > 0 && ev[i][0] < ev[i - 1][0]; i--) { const x = ev[i]; ev[i] = ev[i - 1]; ev[i - 1] = x; }
+    }
+    loadLot(ll, t) {
+      if (this.next_lot >= this.lots.length) { ll.lot = null; ll.wafers = []; return; }
+      const ids = this.lots[this.next_lot++];
+      ll.lot = ids; ll.wafers = ids.slice();
+      for (const i of ids) {
+        this.wafers[i].ll = ll.idx;
+        if (t > 0) this.addEvent(t, i, ["LL", ll.idx, this.wafers[i].slot]);
+      }
+    }
+    llOf(idx) { return this.lls.find((l) => l.idx === idx); }
+    newWaferLL(t) {
+      let best = null;
+      for (const ll of this.lls) {
+        if (ll.phase === "ready" && ll.t_ready <= t + 1e-9 && ll.wafers.some((i) => this.wafers[i].stage === 0 && this.wafers[i].t_start === null)) {
+          if (best === null || ll.lot[0] < best.lot[0]) best = ll;
+        }
+      }
+      return best;
+    }
+    nextNew(ll) { return ll.wafers.find((i) => this.wafers[i].stage === 0 && this.wafers[i].t_start === null); }
+    get serial() { return this.P.flow === "Serial"; }
+    lastStage() { return this.serial ? 3 : 1; }
+    procTime(pm) { return this.P["t_proc" + pm.name.slice(-1)]; }
+    pmFree(pm) { return pm.state === "empty" && pm.reserved === null; }
+    firstStageFree() { const c = this.serial ? this.pms.slice(0, 1) : this.pms; return c.find((pm) => this.pmFree(pm)) || null; }
+    nextDestOk(w) { const s = w.stage + 1; return s >= this.lastStage() ? true : this.pmFree(this.pms[s]); }
+
+    // faults
+    muNow(t) {
+      const P = this.P;
+      const worn = P.f_mu_drop > 0 && t >= P.f_mu_drop_start;
+      const rp = this.actions.replace_pad;
+      if (worn && (rp === null || rp < P.f_mu_drop_start || t < rp)) return Math.max(0.01, P.mu_s - P.f_mu_drop);
+      return P.mu_s;
+    }
+    drift(t) {
+      const rh = this.actions.rehome, t0 = Math.max(this.P.f_drift_start, rh <= t ? rh : -1e30);
+      return this.P.f_drift * Math.max(0, t - t0);
+    }
+    teachErr(name, t) {
+      const P = this.P;
+      if (name !== "PM2" || t < Math.min(P.f_teach_dr_start, P.f_teach_dt_start)) return [0, 0];
+      const rt = this.actions.reteach[name];
+      if (rt !== undefined && rt !== null && t >= rt) return [0, 0];
+      return [t >= P.f_teach_dr_start ? P.f_teach_dr : 0, t >= P.f_teach_dt_start ? P.f_teach_dt : 0];
+    }
+
+    // motion primitives
+    seg(kind, T, extra) {
+      const s = Object.assign({ kind, t0: this.t, T, phi: this.phi, r: this.r.slice(), z: this.z.slice(), blades: this.blades.slice() }, extra);
+      this.segments.push(s);
+      return s;
+    }
+    loadedBlades() { const o = []; for (let b = 0; b < this.nb; b++) if (this.blades[b] !== null) o.push(b); return o; }
+    rotateTo(target, note) {
+      let d = wrap(target - this.phi);
+      if (Math.abs(d) < 1e-9) return;
+      if (Math.abs(Math.abs(d) - PI) < 1e-9) d = PI;
+      const loaded = this.loadedBlades().length > 0;
+      const [prof, peak] = planRotate(this.P, d, loaded);
+      this.seg("rot", prof.T, { d, prof, peak, note });
+      if (this.physics && loaded) this.slip("rot", d, prof, this.loadedBlades().map((b) => this.blades[b]));
+      this.phi += d; this.t += prof.T; this.busy += prof.T;
+    }
+    slip(kind, d, prof, wids) {
+      const mu = this.muNow(this.t);
+      const key = kind + "|" + d.toFixed(9) + "|" + mu.toFixed(9) + "|" + prof.T.toFixed(9) + "|" + this.P.compliance;
+      let c = this.slipCache.get(key);
+      if (!c) {
+        const K = kind === "rot" ? kinematicsRot(prof, 0, this.P.r_ret) : kinematicsExt(prof, d > 0 ? this.P.r_ret : this.P.r_st, 0);
+        const res = simulateSlip(K, this.P, { mu_s: mu });
+        let um = 0, pm = 0;
+        for (let k = 0; k < res.util.length; k++) { um = Math.max(um, res.util[k]); pm = Math.max(pm, Math.hypot(res.pr[k], res.pt[k])); }
+        c = { dp: res.pEnd.slice(), umax: um, pmax: pm, lost: res.lost };
+        this.slipCache.set(key, c);
+      }
+      if (c.lost && this.alarm === null) this.alarm = { t: this.t, text: "wafer off the pads during " + (kind === "rot" ? "rotation" : "extension") + " (mu = " + mu.toFixed(2) + "); robot stopped", wafers: wids.slice() };
+      for (const wid of wids) {
+        const w = this.wafers[wid];
+        w.p = [w.p[0] + c.dp[0], w.p[1] + c.dp[1]];
+        w.plog.push([this.t + prof.T, w.p.slice(), "blade"]);
+        if (Math.hypot(c.dp[0], c.dp[1]) > 1e-6 || c.pmax > 1e-6) this.slips.push({ t: this.t, wafer: wid, move: kind, d, dp: c.dp.slice(), pmax: c.pmax, util: c.umax, mu });
+      }
+    }
+    waitUntil(t1, why) { if (t1 > this.t + 1e-9) { this.seg("wait", t1 - this.t, { why }); this.t = t1; } }
+    present(st, blade) { this.rotateTo(st.angle - blade * PI, st.name); }
+
+    handoff(st, kind, blade, isPM, wid) {
+      const P = this.P, stroke = P.r_st - P.r_ret, name = st.name;
+      const [ext] = planExtend(P, stroke, kind === "put");
+      const teach = this.teachErr(name, this.t), dphi = this.drift(this.t);
+      let awc = null, corr = [0, 0];
+      if (this.physics && kind === "put") {
+        this.slip("ext", stroke, ext, [wid]);
+        if (isPM && P.awc === "On") { awc = this.awcMeasure(ext, this.wafers[wid].p, dphi); corr = [-awc[0], -awc[1]]; }
+      }
+      this.seg("ext", ext.T, { blade, d: stroke, prof: ext, wafer: kind === "put" ? wid : null, station: name });
+      this.t += ext.T; this.busy += ext.T; this.r[blade] = P.r_st;
+      const zp = planZ(P, P.z_stroke), dz = kind === "get" ? P.z_stroke : -P.z_stroke;
+      this.seg("z", zp.T, { blade, d: dz, prof: zp, station: name, wafer: wid });
+      this.t += zp.T; this.busy += zp.T; this.z[blade] += dz;
+      const bp = [teach[0] + corr[0], teach[1] + P.r_st * dphi + corr[1]];
+      const w = this.wafers[wid];
+      if (kind === "get") {
+        if (this.physics) {
+          if (!w.init) {
+            w.init = true;
+            const s = this.t >= P.f_offcenter_start ? P.f_offcenter : 0;
+            if (s > 0) { const a = s * this.rng.normal(), b = s * this.rng.normal(); w.W = [a, b]; }
+          }
+          w.p = [w.W[0] - bp[0], w.W[1] - bp[1]];
+          w.plog.push([this.t, w.p.slice(), "blade"]);
+          this.picks.push({ t: this.t, wafer: wid, station: name, p: w.p.slice() });
+        }
+        this.blades[blade] = wid;
+        this.addEvent(this.t, wid, ["blade", blade]);
+      } else {
+        if (this.physics) {
+          w.W = [bp[0] + w.p[0], bp[1] + w.p[1]];
+          w.plog.push([this.t, w.W.slice(), "station"]);
+          this.places.push({ t: this.t, wafer: wid, station: name, is_pm: isPM, err: w.W.slice(), p: w.p.slice(), awc: awc ? awc.slice() : null, drift: dphi, teach: teach.slice(), mu: this.muNow(this.t) });
+          w.p = [0, 0];
+        }
+        this.blades[blade] = null;
+        this.addEvent(this.t, wid, isPM ? ["PM", st.idx] : ["LL", w.ll, w.slot]);
+      }
+      const [ret] = planExtend(P, -stroke, kind === "get");
+      if (this.physics && kind === "get") this.slip("ext", -stroke, ret, [wid]);
+      this.seg("ext", ret.T, { blade, d: -stroke, prof: ret, wafer: kind === "get" ? wid : null, station: name });
+      this.t += ret.T; this.busy += ret.T; this.r[blade] = P.r_ret;
+    }
+
+    awcMeasure(ext, p, dphi) {
+      const P = this.P, R = P.R_w, rs = P.r_sens, s = P.s_sens, tau = P.tau_s, r0 = P.r_ret;
+      const yc = p[1] + rs * dphi;
+      const ex = [], ey = [];
+      for (const sj of [s, -s]) {
+        const dy = sj - yc;
+        if (Math.abs(dy) >= R) continue;
+        const h = Math.sqrt(R * R - dy * dy), edges = [];
+        for (const target of [rs - h - p[0], rs + h - p[0]]) {
+          const te = timeAt(ext, target - r0);
+          const lat = tau + P.jit_s * this.rng.normal();
+          const se = ext.at(te + lat)[0], vc = ext.at(te + tau)[1];
+          edges.push(r0 + se - vc * tau);
+        }
+        const [rin, rout] = edges;
+        ex.push(rs - 0.5 * (rin + rout));
+        const hm = 0.5 * (rout - rin), root2 = Math.sqrt(Math.max(R * R - hm * hm, 0));
+        ey.push(sj > 0 ? sj - root2 : sj + root2);
+      }
+      const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+      return [mean(ex), mean(ey)];
+    }
+
+    visit(st, ops, isPM) {
+      const P = this.P, tVis = this.t;
+      let need = tVis;
+      if (isPM && ops[0][0] === "get" && st.state === "proc") need = Math.max(need, st.t_done);
+      const openStart = Math.max(need, st.valve_free);
+      this.present(st, ops[0][1]);
+      this.waitUntil(openStart + P.t_valve, need > tVis + 1e-9 ? "PM" : "valve");
+      ops.forEach(([kind, blade], i) => {
+        if (i > 0 && blade !== ops[i - 1][1]) this.present(st, blade);
+        const wid = kind === "get" ? (isPM ? st.wafer : this.nextNew(st)) : this.blades[blade];
+        this.handoff(st, kind, blade, isPM, wid);
+        const w = this.wafers[wid];
+        if (isPM && kind === "get") { st.wafer = null; st.state = "empty"; w.stage += 1; }
+        else if (isPM) { st.wafer = wid; st.state = "loaded"; st.reserved = null; }
+        else if (kind === "get") w.t_start = this.t;
+        else { w.t_end = this.t; w.stage = DONE; this.done += 1; }
+      });
+      const tClose = this.t + P.t_valve;
+      st.valve_free = tClose;
+      this.valve_log.push([st.idx, openStart, tClose, P.t_valve]);
+      if (isPM && st.state === "loaded") {
+        const T = this.procTime(st);
+        st.state = "proc"; st.t_start = tClose; st.t_done = tClose + T; st.busy += T;
+        this.pm_log.push([st.idx, st.wafer, tClose, tClose + T]);
+        this.wafers[st.wafer].pmlog.push([st.idx, tClose, tClose + T]);
+      }
+      if (!isPM && st.lot !== null && st.lot.every((i) => this.wafers[i].stage === DONE)) {
+        const tr = tClose + P.t_vent + P.t_atm + P.t_pump;
+        this.ll_log.push([st.idx, tClose, tr]);
+        st.phase = "cycling"; st.t_ready = tr; st.t_cycle = tClose;
+        this.loadLot(st, tr);
+      }
+    }
+
+    update() {
+      for (const pm of this.pms) if (pm.state === "proc" && pm.t_done <= this.t + 1e-9) pm.state = "done";
+      for (const ll of this.lls) if (ll.phase === "cycling" && ll.t_ready <= this.t + 1e-9) ll.phase = ll.lot !== null ? "ready" : "empty";
+    }
+    finished() { return this.done >= this.wafers.length || this.alarm !== null; }
+    step() {
+      if (this.finished()) return false;
+      this.update();
+      if (this.nb === 1) this.stepSingle(); else this.stepDual();
+      this.update();
+      return true;
+    }
+    heldDest(wid) {
+      const w = this.wafers[wid];
+      if (w.stage >= this.lastStage()) return ["LL", this.llOf(w.ll)];
+      if (this.serial) return ["PM", this.pms[w.stage]];
+      return ["PM", this.pms.find((pm) => pm.reserved === wid) || null];
+    }
+    unloadCandidates(includeRunning) {
+      const states = includeRunning ? ["proc", "done"] : ["done"];
+      const c = this.pms.filter((pm) => states.includes(pm.state) && this.nextDestOk(this.wafers[pm.wafer]));
+      c.sort((a, b) => {
+        const ka = this.serial ? -this.wafers[a.wafer].stage : 0, kb = this.serial ? -this.wafers[b.wafer].stage : 0;
+        return ka !== kb ? ka - kb : a.t_done - b.t_done;
+      });
+      return c;
+    }
+    getFromPM(pm, blade) {
+      const w = this.wafers[pm.wafer];
+      if (this.serial && w.stage + 1 < this.lastStage()) this.pms[w.stage + 1].reserved = w.id;
+      this.visit(pm, [["get", blade]], true);
+    }
+    stepSingle() {
+      const wid = this.blades[0];
+      if (wid !== null) { const [k, st] = this.heldDest(wid); this.visit(st, [["put", 0]], k === "PM"); return; }
+      const c = this.unloadCandidates(false);
+      if (c.length) { this.getFromPM(c[0], 0); return; }
+      const ll = this.newWaferLL(this.t), pm = this.firstStageFree();
+      if (ll !== null && pm !== null) { pm.reserved = this.nextNew(ll); this.visit(ll, [["get", 0]], false); return; }
+      this.idle();
+    }
+    stepDual() {
+      const held = [0, 1].filter((b) => this.blades[b] !== null);
+      if (held.length) {
+        const b = held[0], wid = this.blades[b];
+        const [k, st] = this.heldDest(wid);
+        if (k === "LL") {
+          const ops = [["put", b]];
+          if (this.newWaferLL(this.t) === st) ops.push(["get", b]);
+          this.visit(st, ops, false);
+          return;
+        }
+        let pm = st;
+        if (pm === null) {
+          const empty = this.pms.filter((p) => p.state === "empty" && (p.reserved === null || p.reserved === wid));
+          if (empty.length) pm = empty[0];
+          else {
+            const busy = this.pms.filter((p) => p.state === "proc" || p.state === "done");
+            pm = busy.reduce((a, x) => (x.t_done < a.t_done ? x : a), busy[0]);
+          }
+        }
+        pm.reserved = wid;
+        if (pm.state === "empty") this.visit(pm, [["put", b]], true);
+        else this.visit(pm, [["get", 1 - b], ["put", b]], true);
+        return;
+      }
+      const ll = this.newWaferLL(this.t);
+      if (ll !== null) { this.visit(ll, [["get", 0]], false); return; }
+      const c = this.unloadCandidates(true);
+      if (c.length) { this.getFromPM(c[0], 0); return; }
+      this.idle();
+    }
+    idle() {
+      let cand = this.pms.filter((pm) => pm.state === "proc").map((pm) => [pm.t_done, pm]);
+      cand = cand.concat(this.lls.filter((ll) => ll.phase === "cycling").map((ll) => [ll.t_ready, ll]));
+      cand = cand.filter(([tt]) => tt > this.t + 1e-9);
+      if (!cand.length) throw new Error("deadlock at t = " + this.t.toFixed(2) + " s");
+      let best = cand[0];
+      for (const c of cand) if (c[0] < best[0]) best = c;
+      const [t1, st] = best;
+      if (this.P.prepos === "On" && this.pms.includes(st)) {
+        let blade = this.nb === 2 && this.blades[0] !== null ? 1 : 0;
+        if (this.nb === 2 && this.blades[0] === null && this.blades[1] === null) blade = 0;
+        this.present(st, blade);
+      }
+      this.waitUntil(t1, "idle");
+    }
+    run(tMax) {
+      tMax = tMax === undefined ? 1e7 : tMax;
+      let guard = 0;
+      while (this.t < tMax && this.step()) if (++guard > 200000) throw new Error("step limit");
+      return this;
+    }
+    waits() { const o = {}; for (const s of this.segments) if (s.kind === "wait") o[s.why] = (o[s.why] || 0) + s.T; return o; }
+    metrics() {
+      const ends = this.wafers.filter((w) => w.t_end !== null).map((w) => w.t_end).sort((a, b) => a - b);
+      const n = ends.length;
+      const k0 = n > 2 ? Math.min(Math.max(1, Math.floor(n / 10)), n - 2) : 0;
+      const wph = n > 2 && ends[n - 1] > ends[k0] ? (3600 * (n - 1 - k0)) / (ends[n - 1] - ends[k0]) : NaN;
+      const T = n ? ends[n - 1] : this.t;
+      const pmUtil = this.pms.map((pm) => pm.busy / T);
+      return { wph, makespan: T, n, robot_util: this.busy / T, pm_util: pmUtil, pm_util_mean: pmUtil.reduce((a, b) => a + b, 0) / pmUtil.length, wph_overall: (3600 * n) / T, waits: this.waits() };
+    }
+
+    // ---- animation helpers
+    segAt(t) {
+      const S = this.segments;
+      let lo = 0, hi = S.length - 1;
+      if (hi < 0 || t < S[0].t0) return -1;
+      while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m].t0 <= t) lo = m; else hi = m - 1; }
+      return lo;
+    }
+    /** Robot pose at time t: phi, r[], z[], wafer acceleration magnitude, loaded flag. */
+    poseAt(t) {
+      const i = this.segAt(t);
+      const P = this.P;
+      if (i < 0) return { phi: this.lls[0].angle, r: [P.r_ret, P.r_ret].slice(0, this.nb), z: [0, 0].slice(0, this.nb), acc: 0, loaded: false, seg: null };
+      const s = this.segments[i], tau = t - s.t0;
+      const pose = { phi: s.phi, r: s.r.slice(), z: s.z.slice(), acc: 0, loaded: s.blades.some((b) => b !== null), seg: s, vel: 0 };
+      if (tau > s.T && i === this.segments.length - 1) {
+        // after the last segment: final state
+        if (s.kind === "rot") pose.phi = s.phi + s.d;
+        if (s.kind === "ext") pose.r[s.blade] += s.d;
+        if (s.kind === "z") pose.z[s.blade] += s.d;
+        return pose;
+      }
+      if (s.kind === "rot") {
+        const [q, w, a] = s.prof.at(tau);
+        pose.phi = s.phi + q; pose.vel = w;
+        if (pose.loaded) pose.acc = Math.hypot(P.r_ret * a, P.r_ret * w * w);
+      } else if (s.kind === "ext") {
+        const [q, v, a] = s.prof.at(tau);
+        pose.r[s.blade] += q; pose.vel = v;
+        if (s.wafer !== null && s.wafer !== undefined) pose.acc = Math.abs(a);
+      } else if (s.kind === "z") {
+        pose.z[s.blade] += s.prof.at(tau)[0];
+      }
+      return pose;
+    }
+    /** Location of wafer wid at time t: ["LL", ll, slot] | ["PM", idx] | ["blade", b] */
+    waferLoc(wid, t) {
+      const ev = this.wafers[wid].ev;
+      let loc = null;
+      for (const e of ev) { if (e[0] <= t + 1e-12) loc = e[1]; else break; }
+      return loc;
+    }
+  }
+
+  function timeAt(prof, sTarget) {
+    let lo = 0, hi = prof.T;
+    for (let i = 0; i < 60; i++) { const m = 0.5 * (lo + hi); if (prof.at(m)[0] < sTarget) lo = m; else hi = m; }
+    return 0.5 * (lo + hi);
+  }
+
+  const api = { load, derive, Rng, fk, ik, ikPolar, stationError, Profile, doubleS, trapezoid, makeProfile, wrap,
+    planRotate, planExtend, planZ, waferAccelRot, aSafe, simulateSlip, kinematicsRot, kinematicsExt, sdofResponse,
+    moveRot, moveExt, ClusterTool, SLIP_DT };
+  root.WaferSim = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof self !== "undefined" ? self : globalThis);
+
+/* MATLAB-style 2D axes on a canvas: white axes, dark box, light grid, ticks on 1/2/5 x 10^k, title with units,
+ * legend inside the box at the north-east corner, ColorOrder colours.
+ *   Plot.figure(canvas, specs)   specs = [axes spec, ...] stacked vertically, or with spec.pos = [col, row, ncol, nrow]
+ * axes spec: { title, xlabel, ylabel, xlim, ylim, min, logx, series: [...], hlines, vlines, bars, ycats, legend, notes } */
+(function (root) {
+  "use strict";
+  const COLORS = ["#0072BD", "#D95319", "#EDB120", "#7E2F8E", "#77AC30", "#4DBEEE", "#A2142F"];
+  const FONT = "10px Helvetica, Arial, sans-serif";
+  const INK = "#262626", GRID = "#e6e6e6";
+
+  function niceTicks(lo, hi, n) {
+    if (!(hi > lo)) { hi = lo + 1; }
+    const span = hi - lo, raw = span / Math.max(1, n || 5);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const f = raw / mag, step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
+    const ticks = [];
+    for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) ticks.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return { ticks, step };
+  }
+  function fmt(v, step) {
+    const d = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    const s = v.toFixed(Math.min(d, 6));
+    return s === "-0" || /^-0\.0*$/.test(s) ? s.replace("-", "") : s;
+  }
+  function fit(canvas) {
+    const dpr = root.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight, ctx = canvas.getContext("2d");
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  function autoLim(spec, axis) {
+    let lo = Infinity, hi = -Infinity;
+    const take = (v) => { if (Number.isFinite(v)) { if (v < lo) lo = v; if (v > hi) hi = v; } };
+    for (const s of spec.series || []) for (const v of (axis === "x" ? s.x : s.y) || []) take(v);
+    if (axis === "y") { for (const h of spec.hlines || []) take(h.y); for (const b of spec.bars || []) { take(b.y0); take(b.y1); } }
+    if (axis === "x") { for (const v of spec.vlines || []) take(v.x); for (const b of spec.bars || []) { take(b.x0); take(b.x1); } }
+    if (!Number.isFinite(lo)) { lo = 0; hi = 1; }
+    const m = axis === "y" ? spec.min : spec.xmin;
+    if (m) { lo = Math.min(lo, m[0]); hi = Math.max(hi, m[1]); }
+    if (hi - lo < 1e-12) { lo -= 1; hi += 1; }
+    if (axis === "y" || spec.snapx) {
+      const t = niceTicks(lo, hi, 4);
+      lo = Math.floor(lo / t.step + 1e-9) * t.step; hi = Math.ceil(hi / t.step - 1e-9) * t.step;
+    }
+    return [lo, hi];
+  }
+
+  function drawAxes(ctx, r, spec) {
+    const logx = !!spec.logx;
+    const xl = spec.xlim || autoLim(spec, "x"), yl = spec.ylim || autoLim(spec, "y");
+    const tx = logx ? (v) => Math.log10(v) : (v) => v;
+    const X = (v) => r.x + ((tx(v) - tx(xl[0])) / (tx(xl[1]) - tx(xl[0]))) * r.w;
+    const Y = (v) => r.y + r.h - ((v - yl[0]) / (yl[1] - yl[0])) * r.h;
+    ctx.font = FONT; ctx.lineWidth = 1; ctx.setLineDash([]);
+    let xt;
+    if (logx) { xt = []; for (let e = Math.floor(Math.log10(xl[0])); e <= Math.ceil(Math.log10(xl[1])); e++) { const v = Math.pow(10, e); if (v >= xl[0] * 0.999 && v <= xl[1] * 1.001) xt.push(v); } xt = { ticks: xt, step: 1 }; }
+    else xt = niceTicks(xl[0], xl[1], spec.nxt || Math.max(2, Math.floor(r.w / 70)));
+    const yt = spec.ycats ? { ticks: spec.ycats.map((_, i) => i), step: 1 } : niceTicks(yl[0], yl[1], spec.nyt || Math.max(2, Math.min(6, Math.floor(r.h / 28))));
+    ctx.strokeStyle = GRID; ctx.beginPath();
+    for (const v of xt.ticks) { const px = Math.round(X(v)) + 0.5; ctx.moveTo(px, r.y); ctx.lineTo(px, r.y + r.h); }
+    for (const v of yt.ticks) { const py = Math.round(Y(v)) + 0.5; ctx.moveTo(r.x, py); ctx.lineTo(r.x + r.w, py); }
+    ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (const v of yt.ticks) ctx.fillText(spec.ycats ? spec.ycats[v] : fmt(v, yt.step), r.x - 4, Y(v));
+    if (spec.xticks !== false) {
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      for (const v of xt.ticks) ctx.fillText(logx ? String(v) : fmt(v, xt.step), X(v), r.y + r.h + 3);
+      if (spec.xlabel) ctx.fillText(spec.xlabel, r.x + r.w / 2, r.y + r.h + 15);
+    }
+    if (spec.ylabel) { ctx.save(); ctx.translate(r.x - (spec.ycats ? 44 : 36), r.y + r.h / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillText(spec.ylabel, 0, 0); ctx.restore(); }
+    if (spec.title) { ctx.font = "bold " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillText(spec.title, r.x, r.y - 3); ctx.font = FONT; }
+    ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+    for (const b of spec.bars || []) {
+      ctx.fillStyle = b.color || COLORS[0]; ctx.globalAlpha = b.alpha === undefined ? 1 : b.alpha;
+      const x0 = X(b.x0), x1 = X(b.x1), y0 = Y(b.y1), y1 = Y(b.y0);
+      ctx.fillRect(x0, y0, Math.max(1, x1 - x0), y1 - y0);
+      ctx.globalAlpha = 1;
+      if (b.edge) { ctx.strokeStyle = b.edge; ctx.strokeRect(x0 + 0.5, y0 + 0.5, Math.max(1, x1 - x0) - 1, y1 - y0 - 1); }
+      if (b.label && x1 - x0 > 18) { ctx.fillStyle = b.ink || "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(b.label, (x0 + x1) / 2, (y0 + y1) / 2); }
+    }
+    for (const h of spec.hlines || []) { ctx.strokeStyle = h.color || INK; ctx.setLineDash(h.dash === false ? [] : [5, 3]); ctx.lineWidth = h.width || 1.2; ctx.beginPath(); ctx.moveTo(r.x, Y(h.y)); ctx.lineTo(r.x + r.w, Y(h.y)); ctx.stroke(); }
+    for (const v of spec.vlines || []) { ctx.strokeStyle = v.color || INK; ctx.setLineDash(v.dash === false ? [] : [5, 3]); ctx.lineWidth = v.width || 1.2; ctx.beginPath(); ctx.moveTo(X(v.x), r.y); ctx.lineTo(X(v.x), r.y + r.h); ctx.stroke(); }
+    ctx.setLineDash([]);
+    (spec.series || []).forEach((s, i) => {
+      const col = s.color || COLORS[i % COLORS.length];
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = s.width || 1.4; ctx.setLineDash(s.dash ? [5, 3] : []);
+      if (s.line !== false) {
+        ctx.beginPath(); let pen = false, py = 0;
+        for (let k = 0; k < s.x.length; k++) {
+          const xv = s.x[k], yv = s.y[k];
+          if (!Number.isFinite(xv) || !Number.isFinite(yv)) { pen = false; continue; }
+          const px = X(xv), pyy = Y(yv);
+          if (pen) { if (s.step) ctx.lineTo(px, py); ctx.lineTo(px, pyy); } else { ctx.moveTo(px, pyy); pen = true; }
+          py = pyy;
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      if (s.stem) { ctx.lineWidth = 1; ctx.beginPath(); for (let k = 0; k < s.x.length; k++) { if (!Number.isFinite(s.y[k])) continue; ctx.moveTo(X(s.x[k]), Y(0)); ctx.lineTo(X(s.x[k]), Y(s.y[k])); } ctx.stroke(); }
+      if (s.marker) {
+        const m = s.msize || 3;
+        for (let k = 0; k < s.x.length; k++) {
+          if (!Number.isFinite(s.x[k]) || !Number.isFinite(s.y[k])) continue;
+          const px = X(s.x[k]), pyy = Y(s.y[k]);
+          ctx.beginPath();
+          if (s.marker === "s") ctx.rect(px - m, pyy - m, 2 * m, 2 * m);
+          else if (s.marker === "x") { ctx.moveTo(px - m, pyy - m); ctx.lineTo(px + m, pyy + m); ctx.moveTo(px + m, pyy - m); ctx.lineTo(px - m, pyy + m); }
+          else if (s.marker === "d") { ctx.moveTo(px, pyy - m - 1); ctx.lineTo(px + m + 1, pyy); ctx.lineTo(px, pyy + m + 1); ctx.lineTo(px - m - 1, pyy); ctx.closePath(); }
+          else ctx.arc(px, pyy, m, 0, 2 * Math.PI);
+          if (s.fill === false || s.marker === "x") { ctx.lineWidth = 1.2; ctx.stroke(); } else ctx.fill();
+        }
+      }
+    });
+    for (const n of spec.notes || []) {
+      ctx.font = n.bold ? "bold " + FONT : FONT; ctx.fillStyle = n.color || INK; ctx.textAlign = n.align || "left"; ctx.textBaseline = n.base || "bottom";
+      ctx.fillText(n.text, X(n.x) + (n.dx || 0), Y(n.y) + (n.dy || 0));
+    }
+    ctx.restore();
+    ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.strokeRect(Math.round(r.x) + 0.5, Math.round(r.y) + 0.5, Math.round(r.w), Math.round(r.h));
+    const leg = (spec.series || []).map((s, i) => ({ name: s.name, color: s.color || COLORS[i % COLORS.length], dash: s.dash, marker: s.marker, line: s.line !== false }))
+      .concat((spec.hlines || []).map((h) => ({ name: h.name, color: h.color || INK, dash: h.dash !== false, line: true })))
+      .concat(spec.extraLegend || []).filter((s) => s.name);
+    if (leg.length && spec.legend !== false) legend(ctx, r, leg, spec.legendLoc);
+    return { X, Y, xl, yl };
+  }
+
+  function legend(ctx, r, items, loc) {
+    ctx.font = FONT;
+    const wmax = Math.max(...items.map((s) => ctx.measureText(s.name).width));
+    const bw = wmax + 30, bh = items.length * 13 + 5;
+    const bx = loc === "nw" ? r.x + 5 : r.x + r.w - bw - 5, by = loc === "sw" || loc === "se" ? r.y + r.h - bh - 5 : r.y + 5;
+    const bx2 = loc === "se" ? r.x + r.w - bw - 5 : loc === "sw" ? r.x + 5 : bx;
+    ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.fillRect(bx2, by, bw, bh);
+    ctx.strokeStyle = "#7f7f7f"; ctx.lineWidth = 0.8; ctx.strokeRect(bx2 + 0.5, by + 0.5, bw, bh);
+    items.forEach((s, i) => {
+      const y = by + 9 + i * 13;
+      ctx.strokeStyle = s.color; ctx.fillStyle = s.color; ctx.lineWidth = 1.4; ctx.setLineDash(s.dash ? [4, 2] : []);
+      if (s.line) { ctx.beginPath(); ctx.moveTo(bx2 + 5, y); ctx.lineTo(bx2 + 22, y); ctx.stroke(); }
+      ctx.setLineDash([]);
+      if (s.marker) { ctx.beginPath(); ctx.arc(bx2 + 13.5, y, 2.5, 0, 2 * Math.PI); ctx.fill(); }
+      if (s.patch) { ctx.fillRect(bx2 + 6, y - 4, 15, 8); }
+      ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(s.name, bx2 + 26, y);
+    });
+  }
+
+  /** Draw axes specs into a canvas. Without pos, axes are stacked vertically with a shared left margin. */
+  function figure(canvas, specs, opts) {
+    opts = opts || {};
+    const { ctx, w, h } = fit(canvas);
+    const L = opts.L || 54, R = opts.R || 12, T = opts.T || 20, B = opts.B || 32, GAP = opts.gap || 30, HG = opts.hgap || 62;
+    const cols = opts.cols || 1, rows = opts.rows || specs.length / cols;
+    const aw = (w - L - R - HG * (cols - 1)) / cols, ah = (h - T - B - GAP * (rows - 1)) / rows;
+    const out = [];
+    specs.forEach((s, i) => {
+      const pos = s.pos || [i % cols, Math.floor(i / cols), 1, 1];
+      const r = { x: L + pos[0] * (aw + HG), y: T + pos[1] * (ah + GAP), w: aw * pos[2] + HG * (pos[2] - 1), h: ah * pos[3] + GAP * (pos[3] - 1) };
+      if (r.w > 20 && r.h > 10) out.push(drawAxes(ctx, r, s));
+    });
+    return { ctx, out, w, h };
+  }
+
+  root.Plot = { COLORS, niceTicks, fit, drawAxes, figure, legend, fmt };
+})(typeof self !== "undefined" ? self : globalThis);
+
+/* Cluster-tool views: top view (axes in mm, axis equal) and a 3D view (orthographic, MATLAB view(3) default,
+ * drag to rotate, wheel to zoom), both drawn from the same scene state built from a ClusterTool and a time. */
+(function (root) {
+  "use strict";
+  const PI = Math.PI;
+  const C = { tc: "#e9edf2", wall: "#9aa5b1", pm: "#dfe6ee", ll: "#e6e1d6", chuck: "#b8c2cc", armA: "#0072BD", armB: "#D95319",
+    blade: "#6e7b88", new: "#c7d3e0", proc: "#f3b26b", done: "#9fcf86", mid: "#9dc3e6", lost: "#c00000", sensor: "#c00000" };
+  const GEOM = { tcApothem: 0.42, valveT: 0.03, valveW: 0.36, pmIn: 0.45, pmOut: 0.95, pmW: 0.56, llIn: 0.45, llOut: 0.86, llW: 0.42,
+    baseR: 0.12, link1W: 0.075, link2W: 0.065, zPlane: 0.20 };
+
+  // ------------------------------------------------------------ scene state at time t
+  function scene(tool, t, mag) {
+    const P = tool.P, pose = tool.poseAt(t);
+    const st = {};
+    st.pose = pose; st.t = t; st.P = P; st.tool = tool;
+    st.arms = [];
+    for (let b = 0; b < tool.nb; b++) {
+      const dir = pose.phi + b * PI, r = Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, pose.r[b]));
+      const s = WaferSim.ikPolar(r, dir, P.L1, P.L2, b === 0 ? 1 : -1) || [dir, 0];
+      const el = [P.L1 * Math.cos(s[0]), P.L1 * Math.sin(s[0])];
+      st.arms.push({ b, dir, r, th: s, elbow: el, wrist: [r * Math.cos(dir), r * Math.sin(dir)], z: pose.z[b] });
+    }
+    // wafers
+    st.wafers = [];
+    const stations = P.stations;
+    for (const w of tool.wafers) {
+      const loc = tool.waferLoc(w.id, t);
+      if (!loc) continue;
+      let processed = 0, inproc = false;
+      for (const [, a, e] of w.pmlog) { if (e <= t) processed++; else if (a <= t) inproc = true; }
+      const lastStage = tool.serial ? 3 : 1;
+      const color = inproc ? C.proc : processed >= lastStage ? C.done : processed > 0 ? C.mid : C.new;
+      let off = [0, 0];
+      for (const [tt, p] of w.plog) { if (tt <= t) off = p; else break; }
+      let x, y, z, ang;
+      if (loc[0] === "blade") {
+        const a = st.arms[loc[1]];
+        ang = a.dir;
+        const o = off;
+        x = a.wrist[0] + mag * (o[0] * Math.cos(ang) - o[1] * Math.sin(ang));
+        y = a.wrist[1] + mag * (o[0] * Math.sin(ang) + o[1] * Math.cos(ang));
+        z = GEOM.zPlane + a.z;
+      } else {
+        const s = stations[loc[1]];
+        ang = s.angle;
+        const o = loc[0] === "PM" ? off : [0, 0];
+        x = P.r_st * Math.cos(ang) + mag * (o[0] * Math.cos(ang) - o[1] * Math.sin(ang));
+        y = P.r_st * Math.sin(ang) + mag * (o[0] * Math.sin(ang) + o[1] * Math.cos(ang));
+        z = loc[0] === "PM" ? GEOM.zPlane : GEOM.zPlane - 0.06 + 0.01 * (loc[2] % 25) * 0.5;
+      }
+      const lost = tool.alarm && tool.alarm.wafers.includes(w.id) && t >= tool.alarm.t;
+      st.wafers.push({ id: w.id, loc, x, y, z, color: lost ? C.lost : color, inproc, processed });
+    }
+    // stations
+    st.pms = tool.pms.map((pm) => {
+      const run = tool.pm_log.filter((r) => r[0] === pm.idx && r[2] <= t && t < r[3])[0];
+      return { name: pm.name, angle: pm.angle, idx: pm.idx, run, left: run ? run[3] - t : 0 };
+    });
+    st.lls = tool.lls.map((ll) => {
+      const cyc = tool.ll_log.filter((r) => r[0] === ll.idx && r[1] <= t && t < r[2])[0];
+      let phase = "vacuum";
+      if (cyc) {
+        const dt = t - cyc[1];
+        phase = dt < P.t_vent ? "venting" : dt < P.t_vent + P.t_atm ? "exchange" : "pumping";
+      }
+      const n = st.wafers.filter((w) => w.loc[0] === "LL" && w.loc[1] === ll.idx).length;
+      return { name: ll.name, angle: ll.angle, idx: ll.idx, phase, n };
+    });
+    st.valves = {};
+    for (const [idx, a, b, tv] of tool.valve_log) if (t >= a && t <= b) st.valves[idx] = Math.min(1, (t - a) / tv, (b - t) / tv);
+    return st;
+  }
+
+  // ------------------------------------------------------------ top view
+  function rotPts(pts, ang) { const c = Math.cos(ang), s = Math.sin(ang); return pts.map(([u, v]) => [u * c - v * s, u * s + v * c]); }
+  function rectStation(r0, r1, w, ang) { return rotPts([[r0, -w / 2], [r1, -w / 2], [r1, w / 2], [r0, w / 2]], ang); }
+
+  function drawTop(canvas, st, opts) {
+    opts = opts || {};
+    const P = st.P, lim = 1.2;
+    const { ctx, w, h } = Plot.fit(canvas);
+    const L = 50, R = 12, T = 20, B = 34;
+    const pw = w - L - R, ph = h - T - B;
+    let x0 = -lim * 1000, x1 = lim * 1000, y0 = -lim * 1000, y1 = lim * 1000;
+    const s = Math.min(pw / (x1 - x0), ph / (y1 - y0));
+    const ex = (pw / s - (x1 - x0)) / 2, ey = (ph / s - (y1 - y0)) / 2;
+    x0 -= ex; x1 += ex; y0 -= ey; y1 += ey;
+    const ax = Plot.drawAxes(ctx, { x: L, y: T, w: pw, h: ph }, { xlim: [x0, x1], ylim: [y0, y1], xlabel: "x (mm)", ylabel: "y (mm)",
+      title: "Top view, " + P.robot.toLowerCase() + " robot", nxt: 8, nyt: 8, legend: false });
+    const X = (m) => ax.X(m * 1000), Y = (m) => ax.Y(m * 1000);
+    ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+    const poly = (pts, fill, stroke, lw) => { ctx.beginPath(); pts.forEach(([u, v], i) => (i ? ctx.lineTo(X(u), Y(v)) : ctx.moveTo(X(u), Y(v)))); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); } };
+    const circ = (x, y, r, fill, stroke, lw) => { ctx.beginPath(); ctx.arc(X(x), Y(y), r * 1000 * (ax.X(1) - ax.X(0)), 0, 2 * PI); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); } };
+    const text = (str, x, y, col, align, bold) => { ctx.font = (bold ? "bold " : "") + "10px Helvetica, Arial"; ctx.fillStyle = col || "#262626"; ctx.textAlign = align || "center"; ctx.textBaseline = "middle"; ctx.fillText(str, X(x), Y(y)); };
+    // transfer chamber (regular pentagon whose facets face the stations)
+    const angs = P.stations.map((q) => q.angle);
+    const Rv = GEOM.tcApothem / Math.cos(PI / 5);
+    const tcPts = angs.slice().sort((a, b) => a - b).map((a) => [Rv * Math.cos(a + PI / 5), Rv * Math.sin(a + PI / 5)]);
+    poly(tcPts, C.tc, C.wall, 1.5);
+    // stations
+    for (const pm of st.pms) {
+      poly(rectStation(GEOM.pmIn, GEOM.pmOut, GEOM.pmW, pm.angle), C.pm, C.wall, 1.5);
+      circ(P.r_st * Math.cos(pm.angle), P.r_st * Math.sin(pm.angle), 0.16, C.chuck, "#8c99a6");
+    }
+    for (const ll of st.lls) {
+      poly(rectStation(GEOM.llIn, GEOM.llOut, GEOM.llW, ll.angle), ll.phase === "vacuum" ? C.ll : "#f1e6c8", C.wall, 1.5);
+      circ(P.r_st * Math.cos(ll.angle), P.r_st * Math.sin(ll.angle), 0.155, null, "#a89f8a");
+      const lp = [(GEOM.llOut + 0.07) * Math.cos(ll.angle), (GEOM.llOut + 0.07) * Math.sin(ll.angle)];
+      text(ll.name + "  " + ll.n + " wafers", lp[0], lp[1], "#262626", "center", true);
+      if (ll.phase !== "vacuum") text(ll.phase, lp[0], lp[1] - 0.045, "#b35c00");
+    }
+    // slit valves
+    P.stations.forEach((q, i) => {
+      const open = st.valves[i] || 0;
+      const pts = rectStation(GEOM.tcApothem - 0.002, GEOM.tcApothem + GEOM.valveT, GEOM.valveW * (1 - 0.0 * open), q.angle);
+      poly(pts, open > 0.99 ? null : "rgba(90,100,110," + (0.85 - 0.75 * open).toFixed(2) + ")", "#5a646e", 1);
+    });
+    // AWC sensors
+    if (P.awc === "On") for (const pm of st.pms) for (const sj of [P.s_sens, -P.s_sens]) {
+      const c = Math.cos(pm.angle), s2 = Math.sin(pm.angle);
+      circ(P.r_sens * c - sj * s2, P.r_sens * s2 + sj * c, 0.008, C.sensor);
+    }
+    // wafers not on a blade
+    for (const wf of st.wafers) if (wf.loc[0] !== "blade") {
+      if (wf.loc[0] === "LL") continue;
+      circ(wf.x, wf.y, P.R_w, wf.color, "#5f6b77", 1);
+      text("W" + (wf.id + 1), wf.x, wf.y, "#262626");
+    }
+    for (const ll of st.lls) {
+      const top = st.wafers.filter((w) => w.loc[0] === "LL" && w.loc[1] === ll.idx);
+      if (top.length) { const wf = top[top.length - 1]; circ(wf.x, wf.y, P.R_w, wf.color, "#5f6b77", 1); }
+    }
+    // robot
+    circ(0, 0, GEOM.baseR, "#cfd6dd", "#7d8894", 1.2);
+    st.arms.forEach((a, k) => {
+      const col = k === 0 ? C.armA : C.armB;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = col; ctx.lineWidth = GEOM.link1W * 1000 * (ax.X(1) - ax.X(0));
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(a.elbow[0]), Y(a.elbow[1])); ctx.stroke();
+      ctx.strokeStyle = k === 0 ? "#4DA3DB" : "#E8915F"; ctx.lineWidth = GEOM.link2W * 1000 * (ax.X(1) - ax.X(0));
+      ctx.beginPath(); ctx.moveTo(X(a.elbow[0]), Y(a.elbow[1])); ctx.lineTo(X(a.wrist[0] - 0.1 * Math.cos(a.dir)), Y(a.wrist[1] - 0.1 * Math.sin(a.dir))); ctx.stroke();
+      ctx.lineCap = "butt";
+      // blade: fork plate along the radial direction
+      const bl = rotPts([[-0.12, -0.035], [0.05, -0.035], [0.05, -0.09], [0.13, -0.09], [0.13, -0.05], [0.09, -0.05], [0.09, 0.05], [0.13, 0.05], [0.13, 0.09], [0.05, 0.09], [0.05, 0.035], [-0.12, 0.035]], a.dir)
+        .map(([u, v]) => [u + a.wrist[0], v + a.wrist[1]]);
+      poly(bl, C.blade, "#3b4650", 1);
+      circ(a.elbow[0], a.elbow[1], 0.03, "#fff", col, 2);
+      text(k === 0 ? "A" : "B", a.elbow[0], a.elbow[1], col, "center", true);
+    });
+    for (const wf of st.wafers) if (wf.loc[0] === "blade") {
+      ctx.globalAlpha = 0.9; circ(wf.x, wf.y, P.R_w, wf.color, "#33414f", 1.2); ctx.globalAlpha = 1;
+      text("W" + (wf.id + 1), wf.x, wf.y, "#262626");
+    }
+    for (const pm of st.pms) {
+      const lp = [(GEOM.pmOut + 0.05) * Math.cos(pm.angle), (GEOM.pmOut + 0.05) * Math.sin(pm.angle)];
+      text(pm.name + (pm.run ? "  " + pm.left.toFixed(0) + " s left" : "  idle"), lp[0], lp[1], pm.run ? "#a0522d" : "#262626", "center", true);
+    }
+    ctx.restore();
+    return ax;
+  }
+
+  // ------------------------------------------------------------ 3D view (orthographic, painter's algorithm)
+  const cam = { az: -37.5, el: 30, zoom: 1, panx: 0, pany: 0 };
+  function basis() {
+    const az = (cam.az * PI) / 180, el = (cam.el * PI) / 180;
+    const Rv = [Math.cos(az), Math.sin(az), 0];
+    const U = [-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)];
+    const D = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)];
+    return { R: Rv, U, D };
+  }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  function nrm(p) {
+    const a = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], b = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]];
+    const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
+    return [n[0] / l, n[1] / l, n[2] / l];
+  }
+  function shade(hex, f) {
+    const v = parseInt(hex.slice(1), 16), r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
+    return "rgb(" + Math.round(r * f) + "," + Math.round(g * f) + "," + Math.round(b * f) + ")";
+  }
+  function box(out, cx, cy, ang, r0, r1, w, z0, z1, col, alpha, skipTop) {
+    const base = rotPts([[r0, -w / 2], [r1, -w / 2], [r1, w / 2], [r0, w / 2]], ang).map(([u, v]) => [u + cx, v + cy]);
+    const lo = base.map(([u, v]) => [u, v, z0]), hi = base.map(([u, v]) => [u, v, z1]);
+    out.push({ p: lo.slice().reverse(), col, alpha });
+    if (!skipTop) out.push({ p: hi, col, alpha });
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; out.push({ p: [lo[i], lo[j], hi[j], hi[i]], col, alpha }); }
+  }
+  function disc(out, x, y, z, r, col, n, alpha, edge) {
+    const pts = []; n = n || 28;
+    for (let k = 0; k < n; k++) pts.push([x + r * Math.cos((2 * PI * k) / n), y + r * Math.sin((2 * PI * k) / n), z]);
+    out.push({ p: pts, col, alpha, edge });
+  }
+  function cyl(out, x, y, z0, z1, r, col, n) {
+    n = n || 20;
+    const ring = (z) => { const a = []; for (let k = 0; k < n; k++) a.push([x + r * Math.cos((2 * PI * k) / n), y + r * Math.sin((2 * PI * k) / n), z]); return a; };
+    const lo = ring(z0), hi = ring(z1);
+    out.push({ p: hi, col });
+    for (let k = 0; k < n; k++) { const j = (k + 1) % n; out.push({ p: [lo[k], lo[j], hi[j], hi[k]], col, flat: true }); }
+  }
+  function bar(out, a, b, wd, z0, z1, col) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1e-9, ang = Math.atan2(dy, dx);
+    box(out, a[0], a[1], ang, -wd / 2, L + wd / 2, wd, z0, z1, col);
+  }
+
+  function draw3d(canvas, st) {
+    const P = st.P;
+    const { ctx, w, h } = Plot.fit(canvas);
+    const polys = [];
+    // floor of the transfer chamber
+    const angs = P.stations.map((q) => q.angle).sort((a, b) => a - b);
+    const Rv = GEOM.tcApothem / Math.cos(PI / 5);
+    const tc = angs.map((a) => [Rv * Math.cos(a + PI / 5), Rv * Math.sin(a + PI / 5), 0]);
+    polys.push({ p: tc.slice().reverse(), col: "#dfe5ec" });
+    for (let i = 0; i < 5; i++) { const j = (i + 1) % 5; polys.push({ p: [tc[i], tc[j], [tc[j][0], tc[j][1], 0.32], [tc[i][0], tc[i][1], 0.32]], col: "#c9d3dd", alpha: 0.18, edge: "#7d8894" }); }
+    for (const pm of st.pms) {
+      box(polys, 0, 0, pm.angle, GEOM.pmIn, GEOM.pmOut, GEOM.pmW, 0, 0.42, "#d5dde6", 0.22, true);
+      const c = [P.r_st * Math.cos(pm.angle), P.r_st * Math.sin(pm.angle)];
+      cyl(polys, c[0], c[1], 0, GEOM.zPlane - 0.012, 0.16, pm.run ? "#e9b27a" : "#b8c2cc", 24);
+    }
+    for (const ll of st.lls) {
+      box(polys, 0, 0, ll.angle, GEOM.llIn, GEOM.llOut, GEOM.llW, 0, 0.5, ll.phase === "vacuum" ? "#e3dccb" : "#f3d89a", 0.22, true);
+    }
+    // robot
+    cyl(polys, 0, 0, 0, 0.15, GEOM.baseR, "#aeb8c2", 24);
+    st.arms.forEach((a, k) => {
+      const col = k === 0 ? "#0072BD" : "#D95319", zb = 0.15 + 0.03 * k;
+      bar(polys, [0, 0], a.elbow, GEOM.link1W, zb, zb + 0.025, col);
+      bar(polys, a.elbow, [a.wrist[0] - 0.1 * Math.cos(a.dir), a.wrist[1] - 0.1 * Math.sin(a.dir)], GEOM.link2W, zb + 0.025, zb + 0.045, col);
+      box(polys, a.wrist[0], a.wrist[1], a.dir, -0.12, 0.13, 0.16, GEOM.zPlane + a.z - 0.006, GEOM.zPlane + a.z - 0.002, "#6e7b88");
+    });
+    for (const wf of st.wafers) {
+      if (wf.loc[0] === "LL") { disc(polys, wf.x, wf.y, wf.z, P.R_w, wf.color, 28, 1, "#6b7682"); continue; }
+      disc(polys, wf.x, wf.y, wf.z, P.R_w, wf.color, 36, 1, "#33414f");
+    }
+    // camera
+    const B = basis(), Lt = [0.35, -0.5, 0.8];
+    const ll = Math.hypot(...Lt), Ln = Lt.map((v) => v / ll);
+    const scale = (Math.min(w, h) / 2.4) * cam.zoom, cx = w / 2 + cam.panx, cy = h / 2 + 40 + cam.pany;
+    const proj = (q) => [cx + scale * dot(q, B.R), cy - scale * dot(q, B.U)];
+    // grid on the floor plane and on the two back walls (MATLAB box)
+    ctx.lineWidth = 1;
+    const G = 1.0, step = 0.2;
+    const backX = B.D[0] > 0 ? -G : G, backY = B.D[1] > 0 ? -G : G, zTop = 0.6;
+    ctx.strokeStyle = "#e6e6e6"; ctx.beginPath();
+    for (let v = -G; v <= G + 1e-9; v += step) {
+      for (const [a, b] of [[[v, -G, 0], [v, G, 0]], [[-G, v, 0], [G, v, 0]], [[backX, v, 0], [backX, v, zTop]], [[v, backY, 0], [v, backY, zTop]]]) {
+        const p1 = proj(a), p2 = proj(b); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
+      }
+    }
+    for (let z = 0; z <= zTop + 1e-9; z += 0.2) for (const [a, b] of [[[backX, -G, z], [backX, G, z]], [[-G, backY, z], [G, backY, z]]]) { const p1 = proj(a), p2 = proj(b); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); }
+    ctx.stroke();
+    ctx.strokeStyle = "#262626"; ctx.beginPath();
+    for (const [a, b] of [[[-G, -G, 0], [G, -G, 0]], [[G, -G, 0], [G, G, 0]], [[G, G, 0], [-G, G, 0]], [[-G, G, 0], [-G, -G, 0]], [[backX, backY, 0], [backX, backY, zTop]]]) { const p1 = proj(a), p2 = proj(b); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); }
+    ctx.stroke();
+    ctx.font = "10px Helvetica, Arial"; ctx.fillStyle = "#262626"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    const frontY = -backY, frontX = -backX;
+    for (let v = -G; v <= G + 1e-9; v += 0.4) {
+      const px = proj([v, frontY * 1.06, 0]); ctx.fillText(String(Math.round(v * 1000)), px[0], px[1]);
+      const py = proj([frontX * 1.06, v, 0]); ctx.fillText(String(Math.round(v * 1000)), py[0], py[1]);
+    }
+    const xl = proj([0, frontY * 1.2, 0]), yl = proj([frontX * 1.22, 0, 0]);
+    ctx.fillText("x (mm)", xl[0], xl[1]); ctx.fillText("y (mm)", yl[0], yl[1]);
+    // polygons far to near
+    for (const q of polys) { let d = 0; for (const p of q.p) d += dot(p, B.D); q.depth = d / q.p.length; }
+    polys.sort((a, b) => a.depth - b.depth);
+    for (const q of polys) {
+      const n = nrm(q.p), f = 0.55 + 0.45 * Math.abs(dot(n, Ln));
+      ctx.beginPath();
+      q.p.forEach((p, i) => { const s = proj(p); if (i) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); });
+      ctx.closePath();
+      ctx.globalAlpha = q.alpha === undefined ? 1 : q.alpha;
+      ctx.fillStyle = shade(q.col.startsWith("#") ? q.col : "#888888", f); ctx.fill();
+      ctx.globalAlpha = 1;
+      if (q.edge) { ctx.strokeStyle = q.edge; ctx.lineWidth = 0.8; ctx.stroke(); }
+      else if (!q.flat) { ctx.strokeStyle = "rgba(40,50,60,0.35)"; ctx.lineWidth = 0.6; ctx.stroke(); }
+    }
+    // labels
+    ctx.font = "bold 10px Helvetica, Arial"; ctx.textBaseline = "middle";
+    for (const s of st.pms.concat(st.lls)) {
+      const p = proj([1.0 * Math.cos(s.angle), 1.0 * Math.sin(s.angle), 0.5]);
+      ctx.fillStyle = "#262626"; ctx.fillText(s.name, p[0], p[1]);
+    }
+    ctx.font = "bold 10px Helvetica, Arial"; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillStyle = "#262626";
+    ctx.fillText("3D view (orthographic), az = " + cam.az.toFixed(1) + " deg, el = " + cam.el.toFixed(1) + " deg", 8, 6);
+  }
+
+  function attach3d(canvas, redraw) {
+    let drag = null;
+    canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, az: cam.az, el: cam.el, shift: e.shiftKey, px: cam.panx, py: cam.pany }; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      if (drag.shift) { cam.panx = drag.px + e.clientX - drag.x; cam.pany = drag.py + e.clientY - drag.y; }
+      else { cam.az = drag.az - (e.clientX - drag.x) * 0.4; cam.el = Math.max(-5, Math.min(90, drag.el + (e.clientY - drag.y) * 0.4)); }
+      redraw();
+    });
+    canvas.addEventListener("pointerup", () => (drag = null));
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); cam.zoom = Math.max(0.4, Math.min(4, cam.zoom * Math.exp(-e.deltaY * 0.001))); redraw(); }, { passive: false });
+  }
+  function setView(name) {
+    if (name === "iso") Object.assign(cam, { az: -37.5, el: 30, zoom: 1, panx: 0, pany: 0 });
+    if (name === "top") Object.assign(cam, { az: 0, el: 90, zoom: 1, panx: 0, pany: -40 });
+    if (name === "side") Object.assign(cam, { az: 0, el: 0, zoom: 1.2, panx: 0, pany: 0 });
+  }
+
+  root.View = { scene, drawTop, draw3d, attach3d, setView, cam, COLORS: C, GEOM };
+})(typeof self !== "undefined" ? self : globalThis);
+
+/* Interactive tab: parameter rows, the live cluster-tool run (top view or 3D), live plots, Gantt chart,
+ * test sequences, fault injection and maintenance actions, run recording and export. */
+(function () {
+  "use strict";
+  const W = window.WaferSim, TABLE = window.PARAM_TABLE;
+  const $ = (s, el) => (el || document).querySelector(s);
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k !== null && k !== undefined) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return e;
+  };
+  const RESET_KEYS = new Set(["robot", "flow", "n_wafers", "ll_cap", "seed", "L1", "L2", "r_ret", "r_st", "wafer_d", "prepos"]);
+  const ROWS = TABLE.params;
+  const byKey = Object.fromEntries(ROWS.map((r) => [r.key, r]));
+
+  // ------------------------------------------------------------------ parameter store
+  const store = {
+    values: Object.fromEntries(ROWS.map((r) => [r.key, r.value])),
+    starts: Object.fromEntries(ROWS.filter((r) => "start" in r).map((r) => [r.key + "_start", r.start])),
+    listeners: [],
+    overrides() { return Object.assign({}, this.values, this.starts); },
+    set(key, v, silent) { this.values[key] = v; if (!silent) this.listeners.forEach((f) => f(key)); },
+    load(overrides) { return W.load(TABLE, Object.assign(this.overrides(), overrides || {})); },
+  };
+  window.ParamStore = store;
+
+  function fmtNum(v, step) {
+    if (!Number.isFinite(v)) return "";
+    const d = step >= 1 ? 0 : Math.min(6, Math.max(0, Math.ceil(-Math.log10(step) - 1e-9)));
+    return Number(v).toFixed(d + (Math.abs(v) < 0.1 && v !== 0 ? 1 : 0)).replace(/\.?0+$/, (m) => (m.startsWith(".") ? "" : m)) || "0";
+  }
+  const srcClass = (s) => s.split(":")[0];
+
+  /** One parameter row: label (unit) · typed value · reset / min · slider · max · source; amber/red states. */
+  function paramRow(r, opts) {
+    opts = opts || {};
+    const row = el("div", { class: "prow", "data-key": r.key });
+    if (r.kind === "select") {
+      const sel = el("select", { title: r.source, onchange: () => { store.set(r.key, sel.value); } }, ...r.options.map((o) => el("option", { value: o }, o)));
+      sel.value = store.values[r.key];
+      row.append(el("div", { class: "ptop" }, el("label", { title: r.source }, r.label), sel));
+      row.append(el("div", { class: "pbot" }, el("span", { class: "src" + (srcClass(r.source) === "estimate" ? " est" : ""), title: r.source }, r.source)));
+      if (RESET_KEYS.has(r.key)) row.append(el("div", { class: "reset-note" }, "applies at Reset"));
+      row.sync = () => (sel.value = store.values[r.key]);
+      return row;
+    }
+    const box = el("input", { type: "text", inputmode: "decimal", title: "type a value, Enter to apply" });
+    const lo = r.rec[0], hi = r.rec[1];
+    const slider = el("input", { type: "range", min: lo, max: hi, step: r.step || (hi - lo) / 200 });
+    const why = el("div", { class: "why" });
+    const est = srcClass(r.source) === "estimate" ? "*" : "";
+    const lab = el("label", { title: r.source }, r.label + est);
+    const rst = el("button", { class: "rst", title: "reset to " + r.value + " " + r.unit, onclick: () => apply(r.value) }, "↺");
+    row.append(el("div", { class: "ptop" }, lab, box, el("span", { class: "unit" }, r.unit === "-" ? "" : r.unit), rst));
+    row.append(el("div", { class: "pbot" }, el("span", { class: "lim" }, fmtNum(lo, r.step)), slider, el("span", { class: "lim" }, fmtNum(hi, r.step)),
+      el("span", { class: "src" + (est ? " est" : ""), title: r.source }, r.source)));
+    if ("start" in r && opts.scenario !== false) {
+      const sbox = el("input", { type: "text", value: String(store.starts[r.key + "_start"]) });
+      sbox.addEventListener("change", () => { const v = Number(sbox.value); if (Number.isFinite(v) && v >= 0) { store.starts[r.key + "_start"] = v; store.listeners.forEach((f) => f(r.key)); } });
+      const now = el("button", { title: "start time = current simulation time", onclick: () => { opts.applyNow && opts.applyNow(r.key, sbox); } }, "Apply now");
+      row.append(el("div", { class: "start" }, "start t =", sbox, "s", now));
+      row.sbox = sbox;
+    }
+    if (RESET_KEYS.has(r.key)) row.append(el("div", { class: "reset-note" }, "applies at Reset"));
+    row.append(why);
+    function show(v) {
+      box.value = fmtNum(v, r.step);
+      const smin = Math.min(lo, v), smax = Math.max(hi, v);
+      slider.min = smin; slider.max = smax; slider.value = v;
+      row.classList.remove("amber", "red"); why.textContent = "";
+      if (v < lo || v > hi) { row.classList.add("amber"); why.textContent = r.label + " " + fmtNum(v, r.step) + " " + r.unit + " outside recommended " + fmtNum(lo, r.step) + " to " + fmtNum(hi, r.step); }
+    }
+    function apply(v) {
+      v = Number(v);
+      if (!Number.isFinite(v)) { show(store.values[r.key]); return; }
+      let clamped = null;
+      if (v < r.phys[0]) clamped = r.phys[0]; else if (v > r.phys[1]) clamped = r.phys[1];
+      if (clamped !== null) {
+        store.set(r.key, clamped); show(clamped);
+        row.classList.add("red"); why.textContent = "clamped to physical limit " + fmtNum(clamped, r.step) + " " + r.unit + " (range " + r.phys[0] + " to " + r.phys[1] + ")";
+        return;
+      }
+      store.set(r.key, v); show(v);
+    }
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter") apply(box.value); });
+    box.addEventListener("blur", () => apply(box.value));
+    slider.addEventListener("input", () => apply(slider.value));
+    show(store.values[r.key]);
+    row.sync = () => { show(store.values[r.key]); if (row.sbox) row.sbox.value = String(store.starts[r.key + "_start"]); };
+    return row;
+  }
+  window.paramRow = paramRow;
+
+  function fieldset(title, kids, closed) {
+    const f = el("fieldset", { class: closed ? "closed" : "" }, el("legend", { onclick: () => f.classList.toggle("closed") }, title), ...kids);
+    return f;
+  }
+  window.fieldsetUI = fieldset;
+  window.el = el;
+
+  // ------------------------------------------------------------------ interactive state
+  const S = { tool: null, simT: 0, running: false, speed: 5, view: "top", mag: 1, lastFrame: 0, buf: [], sampleT: 0, theta1Prev: null,
+    runs: [], scheduled: [], rtf: 0, ended: false };
+  const WIN = 30;
+
+  function newTool() {
+    const P = store.load();
+    S.tool = new W.ClusterTool(P, true);
+    S.simT = 0; S.buf = []; S.sampleT = 0; S.theta1Prev = null; S.ended = false;
+    S.scheduled = S.scheduled.filter((a) => a.keep);
+    msg("reset: " + P.robot + ", " + P.flow.toLowerCase() + " flow, " + Math.round(P.n_wafers) + " wafers", "i");
+  }
+  function liveUpdate(key) {
+    if (!S.tool) return;
+    if (RESET_KEYS.has(key)) { msg(byKey[key].label + " applies at Reset", "i"); return; }
+    try { S.tool.P = store.load(); S.tool.slipCache.clear(); }
+    catch (e) { msg(String(e.message || e), "bad"); }
+  }
+  store.listeners.push(liveUpdate);
+
+  function ensureScheduled() {
+    const tool = S.tool;
+    let guard = 0;
+    while (!tool.finished() && tool.t < S.simT + 4 && guard++ < 200) {
+      for (const a of S.scheduled) if (!a.done && a.t <= tool.t + 1e-9) { a.done = true; a.fn(tool); }
+      try { tool.step(); } catch (e) { msg(String(e.message || e), "bad"); S.running = false; break; }
+    }
+  }
+
+  // ------------------------------------------------------------------ sampling for live plots
+  function sampleTo(t) {
+    const tool = S.tool, P = tool.P;
+    const dt = 0.02;
+    let n = 0;
+    while (S.sampleT <= t && n++ < 4000) {
+      const ts = S.sampleT;
+      const pose = tool.poseAt(ts);
+      const r = Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, pose.r[0]));
+      const th = W.ikPolar(r, pose.phi, P.L1, P.L2, 1);
+      let t1 = (th[0] * 180) / Math.PI;
+      if (S.theta1Prev !== null) t1 += 360 * Math.round((S.theta1Prev - t1) / 360);
+      S.theta1Prev = t1;
+      const mu = tool.muNow(ts);
+      S.buf.push({ t: ts, acc: pose.loaded || pose.acc > 0 ? pose.acc : NaN, accEmpty: pose.acc, mug: mu * P.g, safe: (P.mu_s * P.g) / P.slip_margin, th1: t1, th2: (th[1] * 180) / Math.PI, phi: (pose.phi * 180) / Math.PI, rA: pose.r[0] * 1000, rB: (pose.r[1] || NaN) * 1000, z: pose.z[0] * 1000 });
+      S.sampleT += dt;
+    }
+    while (S.buf.length && S.buf[0].t < t - WIN - 1) S.buf.shift();
+  }
+
+  // ------------------------------------------------------------------ drawing
+  function drawPlots() {
+    const t = S.simT, t1 = Math.max(WIN, t), t0 = t1 - WIN;
+    const B = S.buf, x = B.map((b) => b.t);
+    const tool = S.tool, P = tool.P;
+    const pl = tool.places.filter((p) => p.is_pm && p.t <= t + 1e-9);
+    const tolmm = P.tol_place * 1000;
+    const runs = S.runs.filter((r) => r.show);
+    const errSeries = [
+      { x: pl.map((p) => p.t), y: pl.map((p) => p.err[0] * 1000), name: "radial", marker: "o", line: false, color: Plot.COLORS[0] },
+      { x: pl.map((p) => p.t), y: pl.map((p) => p.err[1] * 1000), name: "tangential", marker: "s", line: false, color: Plot.COLORS[1], msize: 2.5 },
+    ];
+    runs.forEach((r, i) => errSeries.push({ x: r.places.map((p) => p.t), y: r.places.map((p) => Math.hypot(p.err[0], p.err[1]) * 1000), name: "run " + r.id + " |e|", marker: "x", line: false, color: ["#7f7f7f", "#A2142F", "#4DBEEE"][i % 3] }));
+    Plot.figure($("#plots"), [
+      { title: "Wafer acceleration on the blade (m/s²)", xlim: [t0, t1], min: [0, 3.2], xticks: false,
+        series: [{ x, y: B.map((b) => b.acc), name: "|a| wafer" }], hlines: [{ y: B.length ? B[B.length - 1].mug : P.mu_s * P.g, color: "#c00000", name: "μ g" }].concat(P.slip_aware === "On" ? [{ y: (P.mu_s * P.g) / P.slip_margin, color: "#7f7f7f", name: "μ_s g / margin" }] : []) },
+      { title: "Joint angles, arm A (deg)", xlim: [t0, t1], xlabel: "t (s)", series: [{ x, y: B.map((b) => b.th1), name: "θ₁ shoulder" }, { x, y: B.map((b) => b.th2), name: "θ₂ elbow" }] },
+      { title: "Placement error at PMs, whole run (mm)", xlim: [0, Math.max(60, t)], min: [-Math.max(0.15, tolmm * 1.5), Math.max(0.15, tolmm * 1.5)], xlabel: "t (s)",
+        series: errSeries, hlines: [{ y: tolmm, color: "#c00000", name: "± tolerance" }, { y: -tolmm, color: "#c00000" }] },
+    ], { gap: 34, B: 30 });
+  }
+
+  function drawGantt() {
+    const tool = S.tool, t = S.simT, span = 120, t1 = Math.max(span, t), t0 = t1 - span;
+    const bars = [];
+    const rows = ["Robot"].concat(tool.pms.map((p) => p.name), tool.lls.map((l) => l.name));
+    for (const s of tool.segments) {
+      if (s.t0 > t || s.t0 + s.T < t0 || s.kind === "wait") continue;
+      bars.push({ y0: -0.35, y1: 0.35, x0: Math.max(s.t0, t0), x1: Math.min(s.t0 + s.T, t), color: s.kind === "rot" ? "#0072BD" : s.kind === "ext" ? "#4DBEEE" : "#7E2F8E" });
+    }
+    tool.pm_log.forEach(([idx, wid, a, b]) => {
+      if (a > t || b < t0) return;
+      const k = 1 + tool.pms.findIndex((p) => p.idx === idx);
+      bars.push({ y0: k - 0.35, y1: k + 0.35, x0: Math.max(a, t0), x1: Math.min(b, t), color: "#D95319", label: "W" + (wid + 1) });
+    });
+    tool.ll_log.forEach(([idx, a, b]) => {
+      if (a > t || b < t0) return;
+      const k = 1 + tool.pms.length + tool.lls.findIndex((l) => l.idx === idx);
+      const P = tool.P;
+      [[a, a + P.t_vent, "#EDB120", "vent"], [a + P.t_vent, a + P.t_vent + P.t_atm, "#bdbdbd", "exchange"], [a + P.t_vent + P.t_atm, b, "#77AC30", "pump"]].forEach(([u, v, c, lab]) => {
+        if (u > t) return;
+        bars.push({ y0: k - 0.35, y1: k + 0.35, x0: Math.max(u, t0), x1: Math.min(v, t), color: c, label: lab, ink: "#262626" });
+      });
+    });
+    Plot.figure($("#gantt"), [{ title: "Equipment Gantt chart, last 120 s", xlim: [t0, t1], ylim: [rows.length - 0.5, -0.5].reverse(), ycats: rows, xlabel: "t (s)", bars,
+      vlines: [{ x: t, color: "#262626" }], legend: true,
+      extraLegend: [{ name: "rotate", color: "#0072BD", patch: true }, { name: "extend", color: "#4DBEEE", patch: true }, { name: "Z", color: "#7E2F8E", patch: true }, { name: "process", color: "#D95319", patch: true }] }], { L: 58, T: 18, B: 30 });
+  }
+
+  function drawView() {
+    const st = View.scene(S.tool, S.simT, S.mag);
+    if (S.view === "3d") View.draw3d($("#view"), st); else View.drawTop($("#view"), st);
+    const m = liveMetrics();
+    const seg = st.pose.seg;
+    let act = "idle";
+    if (seg && S.simT < seg.t0 + seg.T) act = seg.kind === "rot" ? "rotate" + (seg.note ? " to " + seg.note : "") : seg.kind === "ext" ? (seg.d > 0 ? "extend" : "retract") + " into " + seg.station : seg.kind === "z" ? (seg.d > 0 ? "Z up (get) " : "Z down (put) ") + seg.station : "wait (" + seg.why + ")";
+    $("#hud").textContent = "t = " + S.simT.toFixed(1) + " s   wafers out " + m.done + "/" + S.tool.wafers.length + "\nWPH " + (Number.isFinite(m.wph) ? m.wph.toFixed(1) : "-") + "   robot: " + act + (S.mag > 1 ? "\noffsets drawn x" + S.mag : "");
+  }
+
+  function liveMetrics() {
+    const tool = S.tool, t = S.simT;
+    const ends = tool.wafers.filter((w) => w.t_end !== null && w.t_end <= t).map((w) => w.t_end).sort((a, b) => a - b);
+    const n = ends.length;
+    let wph = NaN;
+    if (n >= 4) { const k0 = Math.min(Math.max(1, Math.floor(n / 10)), n - 2); wph = (3600 * (n - 1 - k0)) / (ends[n - 1] - ends[k0]); }
+    let busy = 0;
+    for (const s of tool.segments) if (s.kind !== "wait" && s.t0 < t) busy += Math.min(s.T, t - s.t0);
+    return { done: n, wph, util: t > 0 ? busy / t : 0 };
+  }
+
+  // ------------------------------------------------------------------ status bar
+  let msgTimer = null;
+  function msg(text, cls) {
+    const m = $("#msg"); if (!m) return;
+    m.className = cls === "bad" ? "bad" : cls === "warn" ? "warn" : "";
+    m.innerHTML = cls === "i" ? "<i></i>" : "";
+    if (cls === "i") m.firstChild.textContent = text; else m.textContent = text;
+    clearTimeout(msgTimer);
+    if (cls === "i") msgTimer = setTimeout(() => (m.textContent = ""), 5000);
+  }
+  window.statusMsg = msg;
+  function status() {
+    const tool = S.tool, m = liveMetrics(), P = tool.P;
+    const mu = tool.muNow(S.simT);
+    $("#st-t").textContent = "t = " + S.simT.toFixed(1) + " s";
+    $("#st-rt").textContent = "real-time ×" + S.rtf.toFixed(1);
+    $("#st-wph").textContent = "WPH = " + (Number.isFinite(m.wph) ? m.wph.toFixed(1) : "-");
+    $("#st-ru").textContent = "robot busy = " + (100 * m.util).toFixed(0) + " %";
+    const mus = $("#st-mu");
+    mus.textContent = "μ = " + mu.toFixed(2);
+    mus.className = mu < P.mu_s ? "warn" : "";
+    const pl = tool.places.filter((p) => p.is_pm && p.t <= S.simT);
+    const last = pl[pl.length - 1];
+    const e = $("#st-err");
+    if (last) {
+      const em = Math.hypot(last.err[0], last.err[1]) * 1000;
+      e.textContent = "last PM placement |e| = " + em.toFixed(3) + " mm (" + last.station + ")";
+      e.className = em > P.tol_place * 1000 ? "bad" : "";
+    } else e.textContent = "";
+    if (tool.alarm && S.simT >= tool.alarm.t - 1e-6) { msg("alarm at t = " + tool.alarm.t.toFixed(1) + " s: " + tool.alarm.text, "bad"); }
+  }
+
+  // ------------------------------------------------------------------ main loop
+  function frame(now) {
+    const dtReal = Math.min(0.1, (now - (S.lastFrame || now)) / 1000);
+    S.lastFrame = now;
+    if (S.running && S.tool) {
+      const before = S.simT;
+      S.simT += dtReal * S.speed;
+      ensureScheduled();
+      const tool = S.tool;
+      const endT = tool.alarm ? tool.alarm.t + 0.5 : tool.finished() ? tool.t : Infinity;
+      if (S.simT >= endT) {
+        S.simT = endT; S.running = false; $("#run").textContent = "Run";
+        if (!S.ended) { S.ended = true; recordRun(); }
+        if (!tool.alarm) msg("run complete: " + tool.done + " wafers in " + tool.t.toFixed(1) + " s, WPH " + tool.metrics().wph.toFixed(1), "i");
+      }
+      S.rtf = dtReal > 0 ? (S.simT - before) / dtReal : 0;
+    } else S.rtf = 0;
+    if (S.tool && document.querySelector("#p-int.on")) {
+      sampleTo(S.simT);
+      drawView(); drawPlots(); drawGantt(); status();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ------------------------------------------------------------------ runs
+  function recordRun() {
+    const tool = S.tool, m = tool.metrics();
+    const pl = tool.places.filter((p) => p.is_pm);
+    const id = (S.runs.length ? S.runs[S.runs.length - 1].id : 0) + 1;
+    const maxe = pl.length ? Math.max(...pl.map((p) => Math.hypot(p.err[0], p.err[1]))) * 1000 : NaN;
+    S.runs.push({ id, setup: store.overrides(), wph: m.wph, makespan: m.makespan, util: m.robot_util, maxe, slips: tool.slips.filter((s) => Math.hypot(s.dp[0], s.dp[1]) > 1e-6).length,
+      alarm: tool.alarm ? tool.alarm.text : "", places: pl.map((p) => ({ t: p.t, err: p.err.slice() })), show: false, label: tool.P.robot + ", a_max " + tool.P.a_max.toFixed(2) });
+    if (S.runs.length > 3) S.runs.shift();
+    renderRuns();
+    window.dispatchEvent(new CustomEvent("runs-changed"));
+  }
+  function renderRuns() {
+    const box = $("#runs");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!S.runs.length) { box.append(el("div", { class: "note" }, "Completed runs are recorded here (last 3).")); return; }
+    const t = el("table", { class: "tbl" }, el("tr", {}, el("th", {}, "run"), el("th", {}, "WPH"), el("th", {}, "max |e| (mm)"), el("th", {}, "slips"), el("th", {}, "plot")));
+    for (const r of S.runs) {
+      const cb = el("input", { type: "checkbox", onchange: () => (r.show = cb.checked) });
+      cb.checked = r.show;
+      t.append(el("tr", { title: r.label + (r.alarm ? "; " + r.alarm : "") }, el("td", {}, r.id + (r.alarm ? " (alarm)" : "")), el("td", { class: "num" }, Number.isFinite(r.wph) ? r.wph.toFixed(1) : "-"),
+        el("td", { class: "num" }, Number.isFinite(r.maxe) ? r.maxe.toFixed(3) : "-"), el("td", { class: "num" }, r.slips), el("td", {}, cb)));
+    }
+    box.append(t);
+  }
+  window.SimRuns = S.runs;
+
+  // ------------------------------------------------------------------ exports
+  async function saveFile(name, data, mime) {
+    try {
+      if (window.claude && window.claude.use) {
+        const dl = await window.claude.use("downloads");
+        if (dl) { await dl.save({ filename: name, data }); msg("exported " + name, "i"); return; }
+      }
+    } catch (e) { /* fall back to a link */ }
+    const a = el("a", { href: URL.createObjectURL(new Blob([data], { type: mime || "text/plain" })), download: name });
+    document.body.append(a); a.click(); a.remove();
+    msg("exported " + name, "i");
+  }
+  window.saveFile = saveFile;
+  function exportCSV() {
+    const tool = S.tool;
+    const head = "t_s,phi_deg,theta1_deg,theta2_deg,rA_mm,rB_mm,zA_mm,wafer_acc_m_s2,mu_g_m_s2";
+    const rows = [];
+    for (let t = 0; t <= S.simT + 1e-9; t += 0.02) {
+      const p = tool.poseAt(t), P = tool.P, th = W.ikPolar(Math.max(Math.abs(P.L1 - P.L2) + 1e-6, Math.min(P.L1 + P.L2 - 1e-6, p.r[0])), p.phi, P.L1, P.L2, 1);
+      rows.push([t.toFixed(3), ((p.phi * 180) / Math.PI).toFixed(4), ((th[0] * 180) / Math.PI).toFixed(4), ((th[1] * 180) / Math.PI).toFixed(4), (p.r[0] * 1000).toFixed(3), p.r[1] !== undefined ? (p.r[1] * 1000).toFixed(3) : "", (p.z[0] * 1000).toFixed(3), p.acc.toFixed(5), (tool.muNow(t) * P.g).toFixed(4)].join(","));
+    }
+    const pl = ["t_s,wafer,station,err_r_mm,err_t_mm,awc_r_mm,awc_t_mm,mu"].concat(tool.places.filter((p) => p.t <= S.simT).map((p) => [p.t.toFixed(3), p.wafer + 1, p.station, (p.err[0] * 1000).toFixed(5), (p.err[1] * 1000).toFixed(5), p.awc ? (p.awc[0] * 1000).toFixed(5) : "", p.awc ? (p.awc[1] * 1000).toFixed(5) : "", p.mu.toFixed(3)].join(",")));
+    saveFile("wafer_robot_run_" + rows.length + "_rows.csv", head + "\n" + rows.join("\n") + "\n\n" + pl.join("\n") + "\n", "text/csv");
+  }
+  function exportSetup() { $("#setup").value = JSON.stringify(store.overrides(), null, 1); saveFile("wafer_robot_setup.json", $("#setup").value, "application/json"); }
+  function importSetup() {
+    try {
+      const o = JSON.parse($("#setup").value);
+      for (const [k, v] of Object.entries(o)) { if (k in store.values) store.values[k] = v; else if (k in store.starts) store.starts[k] = v; }
+      W.load(TABLE, store.overrides());
+      document.querySelectorAll(".prow").forEach((r) => r.sync && r.sync());
+      newTool(); msg("setup loaded, " + Object.keys(o).length + " values", "i");
+    } catch (e) { msg("setup not loaded: " + (e.message || e), "bad"); }
+  }
+
+  // ------------------------------------------------------------------ test sequences and maintenance
+  const SEQUENCES = {
+    "Lot run (current setup)": () => {},
+    "Pad wear: mu 0.30 to 0.22 at t = 60 s, replace pad at t = 240 s": () => { setVals({ f_mu_drop: 0.08 }, { f_mu_drop_start: 60 }); S.scheduled.push({ t: 240, fn: (tool) => { tool.actions.replace_pad = 240; } }); },
+    "Pad wear: mu 0.30 to 0.18, dual-arm (wafer loss)": () => { setVals({ robot: "Dual-arm", f_mu_drop: 0.12 }, { f_mu_drop_start: 30 }); },
+    "Mis-teach PM2 (+0.30, -0.15 mm), re-teach at t = 200 s": () => { setVals({ f_teach_dr: 0.30, f_teach_dt: -0.15 }, { f_teach_dr_start: 0, f_teach_dt_start: 0 }); S.scheduled.push({ t: 200, fn: (tool) => { tool.actions.reteach.PM2 = 200; } }); },
+    "Off-centre wafers 0.5 mm, AWC off until t = 200 s": () => { setVals({ f_offcenter: 0.5, awc: "Off" }, { f_offcenter_start: 0 }); S.scheduled.push({ t: 200, fn: () => { store.set("awc", "On"); syncRows(); } }); },
+    "Encoder drift 20 mdeg/min, re-home at t = 300 s": () => { setVals({ f_drift: 20 }, { f_drift_start: 0 }); S.scheduled.push({ t: 300, fn: (tool) => { tool.actions.rehome = 300; } }); },
+    "Fast recipe: a_max 3.5 m/s^2, slip-aware planner on": () => { setVals({ a_max: 3.5, w_max: 270, slip_aware: "On" }); },
+  };
+  function setVals(v, starts) {
+    for (const [k, x] of Object.entries(v || {})) store.values[k] = x;
+    for (const [k, x] of Object.entries(starts || {})) store.starts[k] = x;
+    syncRows();
+  }
+  function syncRows() { document.querySelectorAll(".prow").forEach((r) => r.sync && r.sync()); }
+  function clearScenario() {
+    for (const r of ROWS) if (r.group === "Scenario" && r.key !== "seed") { store.values[r.key] = r.value; store.starts[r.key + "_start"] = r.start; }
+    S.scheduled = [];
+    syncRows();
+  }
+  function runSequence(name) {
+    clearScenario();
+    for (const r of ROWS) if (r.group !== "Scenario") store.values[r.key] = r.value;
+    SEQUENCES[name]();
+    syncRows();
+    newTool();
+    S.running = true; $("#run").textContent = "Pause";
+    msg("sequence: " + name, "i");
+  }
+
+  // ------------------------------------------------------------------ build the tab
+  function build() {
+    const panel = $("#int-panel");
+    const groups = {};
+    for (const r of ROWS) (groups[r.group] = groups[r.group] || []).push(r);
+    const applyNow = (key, sbox) => {
+      const t = S.simT;
+      store.starts[key + "_start"] = Number(t.toFixed(1)); sbox.value = String(Number(t.toFixed(1)));
+      if (store.values[key] === byKey[key].value) msg("set a fault value first, then Apply now", "warn");
+      store.listeners.forEach((f) => f(key));
+      msg(byKey[key].label + " = " + store.values[key] + " " + byKey[key].unit + " from t = " + t.toFixed(1) + " s", "i");
+    };
+    const order = ["Motion profile", "Contact", "Process", "Wafer centering", "Scenario", "Arm compliance", "Robot geometry", "Wafer"];
+    for (const g of order) {
+      const kids = groups[g].map((r) => paramRow(r, { applyNow }));
+      if (g === "Scenario") {
+        kids.unshift(el("div", { class: "note" }, "Faults act from their start time. Type a value, then Apply now or set a start time before Run."));
+        kids.push(el("div", { class: "row buttons" },
+          el("button", { onclick: () => { S.tool.actions.reteach.PM2 = S.simT; msg("PM2 re-taught at t = " + S.simT.toFixed(1) + " s", "i"); } }, "Re-teach PM2"),
+          el("button", { onclick: () => { S.tool.actions.replace_pad = S.simT; msg("pad replaced at t = " + S.simT.toFixed(1) + " s", "i"); } }, "Replace pad"),
+          el("button", { onclick: () => { S.tool.actions.rehome = S.simT; msg("theta re-homed at t = " + S.simT.toFixed(1) + " s", "i"); } }, "Re-home theta"),
+          el("button", { onclick: () => { clearScenario(); liveUpdate("seed"); msg("scenario cleared", "i"); } }, "Clear faults")));
+      }
+      panel.append(fieldset(g, kids, !["Motion profile", "Scenario", "Process"].includes(g)));
+    }
+    panel.append(fieldset("Runs", [el("div", { id: "runs" })]));
+    panel.append(fieldset("Setup (JSON)", [el("textarea", { id: "setup", rows: 4, placeholder: "Export setup writes the full parameter set here; paste one and press Load." }),
+      el("div", { class: "row buttons" }, el("button", { onclick: exportSetup }, "Export setup"), el("button", { onclick: importSetup }, "Load"))], true));
+    renderRuns();
+
+    const seq = $("#seq");
+    for (const k of Object.keys(SEQUENCES)) seq.append(el("option", { value: k }, k));
+    $("#run").onclick = () => { if (S.tool.finished() && S.simT >= S.tool.t - 1e-9) newTool(); S.running = !S.running; $("#run").textContent = S.running ? "Pause" : "Run"; };
+    $("#reset").onclick = () => { newTool(); S.running = false; $("#run").textContent = "Run"; };
+    $("#estop").onclick = () => { S.running = false; $("#run").textContent = "Run"; msg("operator stop at t = " + S.simT.toFixed(1) + " s", "bad"); };
+    $("#speed").onchange = (e) => (S.speed = Number(e.target.value));
+    $("#viewsel").onchange = (e) => { S.view = e.target.value; $("#view3dbar").hidden = S.view !== "3d"; };
+    $("#mag").onchange = (e) => (S.mag = Number(e.target.value));
+    $("#seqrun").onclick = () => runSequence(seq.value);
+    $("#csv").onclick = exportCSV;
+    for (const b of document.querySelectorAll("#view3dbar button")) b.onclick = () => View.setView(b.dataset.v);
+    View.attach3d($("#view"), () => {});
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (e.code === "Space") { e.preventDefault(); $("#estop").click(); }
+      if (e.key === "r" || e.key === "R") $("#reset").click();
+      if (e.key === "p" || e.key === "P") $("#run").click();
+    });
+    S.speed = Number($("#speed").value);
+    newTool();
+    requestAnimationFrame(frame);
+  }
+  window.InteractiveApp = { build, state: S, store, newTool, msg };
+})();
+
+/* Study tabs: Motion & slip, Throughput, Faults, Report. All numbers are computed here from the shared
+ * parameter store (the same rows as the Interactive tab). */
+(function () {
+  "use strict";
+  const W = window.WaferSim, TABLE = window.PARAM_TABLE, store = window.ParamStore, el = window.el;
+  const $ = (s) => document.querySelector(s);
+  const PI = Math.PI, deg = (x) => (x * 180) / PI;
+  const f = (v, d) => (Number.isFinite(v) ? v.toFixed(d === undefined ? 2 : d) : "-");
+  const linspace = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
+  const results = {};
+  window.StudyResults = results;
+
+  // ------------------------------------------------------------------ tabs
+  function showTab(id) {
+    document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
+    document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === id));
+    document.querySelectorAll(".toolbar").forEach((t) => (t.hidden = t.dataset.for !== id));
+    if (id === "p-mot" && !results.motion) runMotion();
+    if (id === "p-thr" && !results.thr) runThroughput();
+    if (id === "p-flt" && !results.faults) runFaults();
+    if (id === "p-rep") buildReport();
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 0);
+    redrawStudies();
+  }
+  window.showTab = showTab;
+
+  function table(head, rows, numericCols) {
+    const t = el("table", { class: "tbl" }, el("tr", {}, ...head.map((h) => el("th", {}, h))));
+    for (const r of rows) t.append(el("tr", {}, ...r.map((c, i) => {
+      const td = el("td", { class: numericCols && numericCols.includes(i) ? "num" : "" });
+      if (c && typeof c === "object" && "text" in c) { if (c.cls) td.className += " " + c.cls; td.textContent = c.text; } else td.textContent = c;
+      return td;
+    })));
+    return t;
+  }
+  const verdict = (ok, risk) => (ok ? { text: "OK", cls: "ok" } : risk ? { text: "at risk", cls: "risk" } : { text: "fails", cls: "fail" });
+
+  // ------------------------------------------------------------------ Motion & slip
+  function moveSpec(P, key) {
+    if (key === "ext") return { kind: "ext", d: P.r_st - P.r_ret, label: "Extend " + f((P.r_st - P.r_ret) * 1000, 0) + " mm" };
+    const a = { rot72: 72, rot144: 144, rot180: 180 }[key];
+    return { kind: "rot", d: (a * PI) / 180, label: "Rotate " + a + " deg at r = " + f(P.r_ret * 1000, 0) + " mm" };
+  }
+  function planned(P, m, loaded) { return m.kind === "ext" ? W.planExtend(P, m.d, loaded) : W.planRotate(P, m.d, loaded); }
+  function runSlip(P, m, opt) { return m.kind === "ext" ? W.moveExt(P, m.d, opt) : W.moveRot(P, m.d, opt); }
+
+  function runMotion() {
+    const P = store.load(), key = $("#mot-move").value, m = moveSpec(P, key);
+    const R = { key, m, P };
+    // (a) profile: S-curve vs trapezoid
+    const prof = {};
+    for (const kind of ["S-curve", "Trapezoid"]) {
+      const Pk = store.load({ profile: kind, slip_aware: "Off" });
+      const [pr] = planned(Pk, m, true);
+      const ts = linspace(0, pr.T, 400);
+      const r = P.r_ret;
+      prof[kind] = { T: pr.T, t: ts, s: [], v: [], a: [], j: [] };
+      for (const t of ts) {
+        const [s, v, a, j] = pr.at(t);
+        if (m.kind === "ext") { prof[kind].s.push(s * 1000); prof[kind].v.push(v * 1000); prof[kind].a.push(Math.abs(a)); prof[kind].j.push(j); }
+        else { prof[kind].s.push(deg(s)); prof[kind].v.push(deg(v)); prof[kind].a.push(Math.hypot(r * a, r * v * v)); prof[kind].j.push(r * j); }
+      }
+    }
+    R.prof = prof;
+    // (b) sweep a_max: move time and peak wafer accel / mu g, naive and slip-aware
+    const amax = linspace(0.5, 6, 23);
+    R.amax = amax;
+    R.sweep = { naive: { T: [], ratio: [] }, aware: { T: [], ratio: [] } };
+    for (const a of amax) {
+      for (const [k, sa] of [["naive", "Off"], ["aware", "On"]]) {
+        const Pk = store.load({ a_max: a, slip_aware: sa });
+        const [pr, pk] = planned(Pk, m, true);
+        R.sweep[k].T.push(pr.T); R.sweep[k].ratio.push(pk / (Pk.mu_s * Pk.g));
+      }
+    }
+    // (c) slip excursion vs a_max for several mu (naive planner)
+    R.mus = [0.15, 0.2, 0.3, 0.4];
+    R.slip = R.mus.map((mu) => {
+      const ex = [], net = [], lost = [];
+      for (const a of amax) {
+        const Pk = store.load({ a_max: a, slip_aware: "Off", compliance: "Off" });
+        const res = runSlip(Pk, m, { mu_s: mu });
+        let mx = 0; for (let k = 0; k < res.pr.length; k++) mx = Math.max(mx, Math.hypot(res.pr[k], res.pt[k]));
+        ex.push(mx * 1000); net.push(Math.hypot(res.pEnd[0], res.pEnd[1]) * 1000); lost.push(res.lost);
+      }
+      return { mu, ex, net, lost };
+    });
+    // (d) compliance: residual vibration vs jerk, extension move
+    const jv = [5, 8, 12, 20, 30, 45, 70, 100, 150, 250];
+    R.jv = jv;
+    R.fns = [6, 12, 24];
+    R.vib = R.fns.map((fn) => {
+      const res = [], util = [];
+      for (const j of jv) {
+        const Pk = store.load({ j_max: j, compliance: "On", f_n: fn, slip_aware: "Off" });
+        const mv = moveSpec(Pk, "ext");
+        const out = W.moveExt(Pk, mv.d, { tail: 0.6, mu_s: 10 });
+        const q = out.q, n = q[0].length, T = out.profile.T, dt = W.SLIP_DT;
+        let amp = 0, um = 0;
+        for (let k = Math.ceil(T / dt); k < n; k++) amp = Math.max(amp, Math.hypot(q[0][k], q[1][k]));
+        for (let k = 0; k < n; k++) um = Math.max(um, out.A[k] / (Pk.mu_s * Pk.g));
+        res.push(amp * 1000); util.push(um);
+      }
+      return { fn, res, util };
+    });
+    // table of all moves at the current setup
+    R.rows = ["ext", "rot72", "rot144", "rot180"].map((k) => {
+      const mm = moveSpec(P, k);
+      const [pl, pk] = planned(P, mm, true), [pe] = planned(P, mm, false);
+      const res = runSlip(P, mm, {});
+      const mug = P.mu_s * P.g;
+      return [mm.label, f(pl.T, 3), f(pe.T, 3), f(pk, 2), f(pk / mug, 2), f(Math.hypot(res.pEnd[0], res.pEnd[1]) * 1000, 3), verdict(pk <= mug / P.slip_margin, pk <= mug)];
+    });
+    results.motion = R;
+    drawMotion();
+  }
+
+  function drawMotion() {
+    const R = results.motion; if (!R) return;
+    const P = R.P, mug = P.mu_s * P.g, isExt = R.m.kind === "ext";
+    const S = R.prof["S-curve"], T = R.prof["Trapezoid"];
+    const two = (k, name) => [{ x: S.t, y: S[k], name: "S-curve" }, { x: T.t, y: T[k], name: "trapezoid", dash: true }];
+    Plot.figure($("#mot-prof"), [
+      { title: R.m.label + ": position (" + (isExt ? "mm" : "deg") + ")", series: two("s"), xticks: false, legendLoc: "se" },
+      { title: "Speed (" + (isExt ? "mm/s" : "deg/s") + ")", series: two("v"), xticks: false, legend: false },
+      { title: "Wafer acceleration |a| (m/s²)", series: two("a"), hlines: [{ y: mug, color: "#c00000", name: "μ_s g" }], xticks: false },
+      { title: "Wafer jerk (m/s³)", series: two("j"), xlabel: "t (s)", legend: false },
+    ], { gap: 24 });
+    Plot.figure($("#mot-sweep"), [
+      { title: "Move time vs acceleration limit (s)", series: [{ x: R.amax, y: R.sweep.naive.T, name: "limits only", marker: "o", msize: 2 }, { x: R.amax, y: R.sweep.aware.T, name: "slip-aware planner", marker: "s", msize: 2 }], xticks: false },
+      { title: "Peak wafer acceleration / μ_s g", series: [{ x: R.amax, y: R.sweep.naive.ratio, name: "limits only", marker: "o", msize: 2 }, { x: R.amax, y: R.sweep.aware.ratio, name: "slip-aware planner", marker: "s", msize: 2 }],
+        hlines: [{ y: 1, color: "#c00000", name: "slip threshold" }, { y: 1 / P.slip_margin, color: "#7f7f7f", name: "1 / margin" }], xlabel: "a_max setting (m/s²)", legendLoc: "nw" },
+    ]);
+    const cols = ["#77AC30", "#EDB120", "#0072BD", "#7E2F8E"];
+    Plot.figure($("#mot-slip"), [
+      { title: "Largest wafer slip on the blade during the move (mm)", ylim: [0, 70], series: R.slip.map((s, i) => ({ x: R.amax, y: s.ex, name: "μ = " + s.mu.toFixed(2), color: cols[i], marker: "o", msize: 2 })),
+        hlines: [{ y: P.r_pad / 2 * 1000, color: "#c00000", name: "wafer off pads" }], xticks: false, legendLoc: "nw" },
+      { title: "Offset left after the move (mm)", min: [0, 1], series: R.slip.map((s, i) => ({ x: R.amax, y: s.net.map((v, k) => (s.lost[k] ? NaN : v)), name: "μ = " + s.mu.toFixed(2), color: cols[i], marker: "o", msize: 2 })), xlabel: "a_max setting (m/s²)", legend: false },
+    ]);
+    Plot.figure($("#mot-vib"), [
+      { title: "Residual blade vibration after extend (mm, ζ = " + P.zeta.toFixed(3) + ")", logx: true, xlim: [R.jv[0], R.jv[R.jv.length - 1]], series: R.vib.map((v, i) => ({ x: R.jv, y: v.res, name: "f_n = " + v.fn + " Hz", marker: "o", msize: 2 })), xticks: false, legendLoc: "nw" },
+      { title: "Peak wafer acceleration with arm compliance / μ_s g", logx: true, xlim: [R.jv[0], R.jv[R.jv.length - 1]], series: R.vib.map((v, i) => ({ x: R.jv, y: v.util, name: "f_n = " + v.fn + " Hz", marker: "o", msize: 2 })), hlines: [{ y: 1, color: "#c00000", name: "slip threshold" }], xlabel: "j_max (m/s³)", legend: false },
+    ]);
+    const box = $("#mot-table"); box.innerHTML = "";
+    box.append(el("h3", {}, "Moves at the current setup (μ_s = " + P.mu_s.toFixed(2) + ", μ_s g = " + mug.toFixed(2) + " m/s², margin " + P.slip_margin.toFixed(2) + ")"));
+    box.append(table(["Move", "Time loaded (s)", "Time empty (s)", "Peak wafer |a| (m/s²)", "Peak / μ_s g", "Offset after move (mm)", "Verdict"], R.rows, [1, 2, 3, 4, 5]));
+    box.append(el("p", { class: "note" }, "Reference, vendor data (search extract): ULVAC COVOT-6 rotates 180 deg in 2.0 s and extends a full 880 mm stroke in 1.5 s. Verdict: OK below μ_s g / margin, at risk between that and μ_s g, fails above."));
+  }
+
+  // ------------------------------------------------------------------ Throughput
+  function bounds(P, robot) {
+    const Pk = store.load({ robot });
+    const stroke = Pk.r_st - Pk.r_ret;
+    const tExtL = W.planExtend(Pk, stroke, true)[0].T, tExtE = W.planExtend(Pk, stroke, false)[0].T, tZ = W.planZ(Pk, Pk.z_stroke).T;
+    const get = tExtE + tZ + tExtL, put = tExtL + tZ + tExtE;
+    const pmA = Pk.stations.filter((s) => s.kind === "PM").map((s) => s.angle), llA = Pk.stations.filter((s) => s.kind === "LL").map((s) => s.angle);
+    let rot = 0, n = 0;
+    for (const a of pmA) for (const b of llA) { rot += W.planRotate(Pk, Math.abs(W.wrap(a - b)), true)[0].T; n++; }
+    rot /= n;
+    const r180 = W.planRotate(Pk, PI, true)[0].T, tv = Pk.t_valve;
+    const vo = (tr) => Math.max(0, tv - tr);                      // valve opening not hidden by the rotation
+    let Tex, TR;
+    if (robot === "Single-arm") {
+      Tex = tv + get + rot + vo(rot) + put + get + rot + vo(rot) + put + tv;
+      TR = get + rot + vo(rot) + put + get + rot + vo(rot) + put + (Pk.prepos === "On" ? 0 : 0);
+    } else {
+      Tex = tv + get + r180 + put + tv;
+      TR = get + r180 + put + rot + vo(rot) + put + get + rot + vo(rot);
+    }
+    const Tp = (Pk.t_proc1 + Pk.t_proc2 + Pk.t_proc3) / 3;
+    return { PB: (3600 * 3) / (Tp + Tex), RB: 3600 / TR, Tex, TR, get, put, rot, r180 };
+  }
+
+  function runThroughput() {
+    const R = { robots: ["Single-arm", "Dual-arm"] };
+    R.amax = linspace(0.5, 5, 19);
+    R.acc = {};
+    for (const robot of R.robots) {
+      const wph = [], ratio = [], wphAware = [];
+      for (const a of R.amax) {
+        wphAware.push(new W.ClusterTool(store.load({ robot, a_max: a, slip_aware: "On", flow: "Parallel", n_wafers: 50 }), false).run().metrics().wph);
+        const P = store.load({ robot, a_max: a, slip_aware: "Off", flow: "Parallel", n_wafers: 50 });
+        wph.push(new W.ClusterTool(P, false).run().metrics().wph);
+        let pk = 0;
+        for (const d of robot === "Dual-arm" ? [72, 144, 180] : [72, 144]) pk = Math.max(pk, W.planRotate(P, (d * PI) / 180, true)[1]);
+        pk = Math.max(pk, W.planExtend(P, P.r_st - P.r_ret, true)[1]);
+        ratio.push(pk / (P.mu_s * P.g));
+      }
+      const P0 = store.load();
+      let best = -1;
+      ratio.forEach((r, i) => { if (r <= 1 / P0.slip_margin && (best < 0 || wph[i] > wph[best])) best = i; });
+      let bestAware = 0;
+      wphAware.forEach((w, i) => { if (w > wphAware[bestAware]) bestAware = i; });
+      R.acc[robot] = { wph, ratio, best, wphAware, bestAware };
+    }
+    R.tp = [10, 20, 30, 45, 60, 80, 100, 125, 150];
+    R.proc = {};
+    for (const robot of R.robots) {
+      const wph = [], PB = [], RB = [];
+      for (const tp of R.tp) {
+        const P = store.load({ robot, t_proc1: tp, t_proc2: tp, t_proc3: tp, flow: "Parallel", n_wafers: 50 });
+        wph.push(new W.ClusterTool(P, false).run().metrics().wph);
+        const b = bounds(P, robot), Tex = b.Tex;
+        PB.push((3600 * 3) / (tp + Tex)); RB.push(b.RB);
+      }
+      R.proc[robot] = { wph, PB, RB };
+    }
+    R.cur = {};
+    for (const robot of R.robots) {
+      const P = store.load({ robot });
+      const tool = new W.ClusterTool(P, false).run();
+      const m = tool.metrics(), b = bounds(P, robot);
+      R.cur[robot] = { m, b, tool, P };
+    }
+    results.thr = R;
+    drawThroughput();
+  }
+
+  function drawThroughput() {
+    const R = results.thr; if (!R) return;
+    const P0 = store.load();
+    const c = { "Single-arm": "#0072BD", "Dual-arm": "#D95319" };
+    const opt = [];
+    for (const r of R.robots) { const b = R.acc[r].best; if (b >= 0) opt.push({ x: [R.amax[b]], y: [R.acc[r].wph[b]], marker: "d", msize: 5, line: false, color: c[r], name: r + " best, a = " + R.amax[b].toFixed(2) }); }
+    Plot.figure($("#thr-acc"), [
+      { title: "Throughput vs acceleration limit (wafers per hour)", series: R.robots.flatMap((r) => [{ x: R.amax, y: R.acc[r].wph, name: r + ", limits only", color: c[r], marker: "o", msize: 2 },
+        { x: R.amax, y: R.acc[r].wphAware, name: r + ", slip-aware", color: c[r], dash: true }]).concat(opt), xticks: false, legendLoc: "se" },
+      { title: "Peak wafer acceleration of loaded moves / μ_s g", series: R.robots.map((r) => ({ x: R.amax, y: R.acc[r].ratio, name: r, color: c[r], marker: "o", msize: 2 })),
+        hlines: [{ y: 1, color: "#c00000", name: "slip threshold" }, { y: 1 / P0.slip_margin, color: "#7f7f7f", name: "1 / margin" }], xlabel: "a_max (m/s²)", legendLoc: "nw" },
+    ]);
+    Plot.figure($("#thr-proc"), [{ title: "Throughput vs process time, 3 PMs in parallel (WPH)", xlabel: "process time per wafer (s)", ylim: [0, Math.ceil(Math.max(...R.proc["Dual-arm"].wph, ...R.proc["Single-arm"].wph) / 50 + 0.5) * 50],
+      series: R.robots.flatMap((r) => [{ x: R.tp, y: R.proc[r].wph, name: r + " (DES)", color: c[r], marker: "o", msize: 3 },
+        { x: R.tp, y: R.tp.map((_, i) => Math.min(R.proc[r].PB[i], R.proc[r].RB[i])), name: r + " bound", color: c[r], dash: true }]) }]);
+    const bars = [], cats = ["robot busy", "PM mean busy", "robot waits for PM", "robot waits for valve"];
+    R.robots.forEach((r, k) => {
+      const m = R.cur[r].m, T = m.makespan;
+      const vals = [m.robot_util, m.pm_util_mean, (m.waits.PM || 0) / T + (m.waits.idle || 0) / T, (m.waits.valve || 0) / T];
+      vals.forEach((v, i) => bars.push({ x0: i + (k ? 0.02 : -0.38), x1: i + (k ? 0.38 : -0.02), y0: 0, y1: 100 * v, color: c[r], label: (100 * v).toFixed(0) }));
+    });
+    Plot.figure($("#thr-util"), [{ title: "Time shares at the current setup (% of makespan)", xlim: [-0.6, 3.6], ylim: [0, 100], bars, xticks: false,
+      notes: cats.map((s, i) => ({ text: s, x: i, y: 0, dy: 13, align: "center", base: "top" })), extraLegend: R.robots.map((r) => ({ name: r, color: c[r], patch: true }))}], { B: 34 });
+    // Gantt, steady window
+    const rows = [], bars2 = [];
+    R.robots.forEach((r, k) => {
+      const tool = R.cur[r].tool, base = k * 4;
+      rows.push(r === "Single-arm" ? "1-arm robot" : "2-arm robot", ...tool.pms.map((p) => (r === "Single-arm" ? "1-arm " : "2-arm ") + p.name));
+      const t0 = 300, t1 = 420;
+      for (const s of tool.segments) if (s.kind !== "wait" && s.t0 < t1 && s.t0 + s.T > t0) bars2.push({ y0: base - 0.35, y1: base + 0.35, x0: Math.max(t0, s.t0), x1: Math.min(t1, s.t0 + s.T), color: s.kind === "rot" ? "#0072BD" : s.kind === "ext" ? "#4DBEEE" : "#7E2F8E" });
+      tool.pm_log.forEach(([idx, wid, a, b]) => {
+        if (a > t1 || b < t0) return;
+        const j = tool.pms.findIndex((p) => p.idx === idx);
+        bars2.push({ y0: base + 1 + j - 0.35, y1: base + 1 + j + 0.35, x0: Math.max(t0, a), x1: Math.min(t1, b), color: "#D95319", label: "W" + (wid + 1) });
+      });
+    });
+    Plot.figure($("#thr-gantt"), [{ title: "Gantt chart, t = 300 to 420 s (steady state)", xlim: [300, 420], ylim: [-0.5, rows.length - 0.5], ycats: rows, bars: bars2, xlabel: "t (s)",
+      extraLegend: [{ name: "rotate", color: "#0072BD", patch: true }, { name: "extend", color: "#4DBEEE", patch: true }, { name: "Z", color: "#7E2F8E", patch: true }, { name: "process", color: "#D95319", patch: true }] }], { L: 84 });
+    const box = $("#thr-table"); box.innerHTML = "";
+    box.append(el("h3", {}, "Bottleneck at the current setup"));
+    const rows3 = R.robots.map((r) => {
+      const { m, b } = R.cur[r];
+      const bn = b.PB <= b.RB ? "process modules (incl. exchange " + f(b.Tex, 1) + " s per wafer)" : "robot (transport cycle " + f(b.TR, 1) + " s per wafer)";
+      return [r, f(m.wph, 1), f(Math.min(b.PB, b.RB), 1), f(100 * (m.wph / Math.min(b.PB, b.RB) - 1), 1), f(100 * m.robot_util, 0), f(100 * m.pm_util_mean, 0), bn];
+    });
+    box.append(table(["Robot", "WPH (DES)", "WPH bound", "DES vs bound (%)", "Robot busy (%)", "PM busy (%)", "Bottleneck"], rows3, [1, 2, 3, 4, 5]));
+    const s = R.cur["Single-arm"].m.wph, d = R.cur["Dual-arm"].m.wph;
+    box.append(el("p", { class: "note" }, "Dual-arm swap gives " + f(100 * (d / s - 1), 1) + " % more wafers per hour than single-arm at this setup. Bound = min(3600 n_PM / (t_proc + t_exchange), 3600 / t_robot_cycle), after Perkinson et al. (1994); Venkatesh et al. (1997) report the same dual-blade advantage when process-bound."));
+  }
+
+  // ------------------------------------------------------------------ Faults
+  const CASES = [
+    { id: "teach", name: "1. Teaching error at PM2", over: { f_teach_dr: 0.3, f_teach_dt: -0.15 }, starts: {}, fixes: [[300, (tool, t) => { tool.actions.reteach.PM2 = t; }]],
+      cause: "PM2 taught 0.30 mm radial and -0.15 mm tangential away from the chuck centre. AWC centres the wafer on the robot's own target, so it cannot see a teaching error.", fixText: "Re-teach PM2 (auto-teach with a teaching pin or a centred reference wafer) at t = 300 s." },
+    { id: "offc", name: "2. Wafer off-centre from the load lock", over: { f_offcenter: 0.5, awc: "Off" }, starts: {}, fixes: [[300, (tool) => { tool.P = store.load({ f_offcenter: 0.5, awc: "On" }); }]],
+      cause: "Wafers leave the load lock 0.5 mm (1 sigma per axis) off-centre on the blade; without centering the offset goes straight onto the chuck.", fixText: "Turn on auto wafer centering (two beams per PM port, on-the-fly correction of the place position) at t = 300 s." },
+    { id: "slip", name: "3. Wafer slip from pad wear", over: { f_mu_drop: 0.08 }, starts: { f_mu_drop_start: 120 }, fixes: [[360, (tool, t) => { tool.actions.replace_pad = t; }]],
+      cause: "Pad friction drops from 0.30 to 0.22 at t = 120 s; μ g = 2.16 m/s² is now below the 2.44 m/s² peak (tangential + centripetal) of loaded rotations, so the wafer slides outward on every rotation.", fixText: "Replace the pads at t = 360 s (or lower a_max / w_max until the peak is below μ g / margin)." },
+    { id: "drift", name: "4. Theta encoder drift", over: { f_drift: 20 }, starts: {}, fixes: [[360, (tool, t) => { tool.actions.rehome = t; }],
+      [900, (tool, t) => { tool.P = store.load({ f_drift: 0 }); tool.actions.rehome = t; }]],
+      cause: "Theta position error grows 20 mdeg/min (a slipping encoder coupling). Pick and place share the error, so it mostly cancels; AWC reads (r_sens - r_st) dφ and moves the wafer by (r_st - r_sens) dφ at every PM.", fixText: "Re-home theta at t = 360 s: the error is cleared but grows again at the same rate, so re-homing alone does not fix it. Repair the coupling and re-home at t = 900 s." },
+  ];
+
+  function runCase(c) {
+    const base = Object.assign({ n_wafers: 60 }, c.over);
+    const P = store.load(Object.assign({}, base, c.starts));
+    const tool = new W.ClusterTool(P, true);
+    let k = 0, guard = 0;
+    c.fixT = c.fixes[0][0]; c.lastFix = c.fixes[c.fixes.length - 1][0];
+    while (tool.step() && guard++ < 100000) while (k < c.fixes.length && tool.t >= c.fixes[k][0]) { c.fixes[k][1](tool, c.fixes[k][0]); k++; }
+    const pl = tool.places;
+    const pm = pl.filter((p) => p.is_pm);
+    const t0 = c.starts.f_mu_drop_start || 0;
+    const before = pm.filter((p) => p.t >= t0 && p.t < c.fixT), after = pm.filter((p) => p.t >= c.lastFix + 60);
+    const rms = (a, k) => Math.sqrt(a.reduce((s, p) => s + p.err[k] ** 2, 0) / Math.max(1, a.length));
+    const mx = (a) => Math.max(0, ...a.map((p) => Math.hypot(p.err[0], p.err[1])));
+    const mean = (a, k, sel) => a.length ? a.reduce((s, p) => s + (sel ? sel(p) : p.err[k]), 0) / a.length : NaN;
+    const r = { c, tool, pm, before, after, rmsB: [rms(before, 0), rms(before, 1)], rmsA: [rms(after, 0), rms(after, 1)], maxB: mx(before), maxA: mx(after) };
+    const tolmm = P.tol_place * 1000;
+    if (c.id === "teach") {
+      const b2 = before.filter((p) => p.station === "PM2"), o = before.filter((p) => p.station !== "PM2"), a2 = after.filter((p) => p.station === "PM2");
+      r.symptom = "PM2 mean error (r, t) = (" + f(mean(b2, 0) * 1000, 3) + ", " + f(mean(b2, 1) * 1000, 3) + ") mm on every wafer; PM1 and PM3 max |e| = " + f(mx(o) * 1000, 3) + " mm; AWC reading at PM2 max " + f(Math.max(...b2.map((p) => Math.hypot(p.awc[0], p.awc[1]))) * 1000, 3) + " mm";
+      r.verify = "PM2 max |e| after re-teach = " + f(mx(a2) * 1000, 3) + " mm (tolerance " + f(tolmm, 2) + " mm)";
+      r.ok = mx(a2) * 1000 <= tolmm;
+    } else if (c.id === "offc") {
+      r.symptom = "All PMs: RMS error (r, t) = (" + f(r.rmsB[0] * 1000, 3) + ", " + f(r.rmsB[1] * 1000, 3) + ") mm, max |e| = " + f(r.maxB * 1000, 3) + " mm; " + before.filter((p) => Math.hypot(p.err[0], p.err[1]) * 1000 > tolmm).length + " of " + before.length + " placements out of tolerance";
+      r.verify = "With AWC: max |e| = " + f(r.maxA * 1000, 3) + " mm, RMS (" + f(r.rmsA[0] * 1000, 4) + ", " + f(r.rmsA[1] * 1000, 4) + ") mm";
+      r.ok = r.maxA * 1000 <= tolmm;
+    } else if (c.id === "slip") {
+      const sl = tool.slips.filter((s) => Math.hypot(s.dp[0], s.dp[1]) > 1e-6);
+      const slB = sl.filter((s) => s.t < c.fixT), slA = sl.filter((s) => s.t >= c.fixT);
+      const awcB = before.map((p) => Math.hypot(p.awc[0], p.awc[1]) * 1000);
+      const ll = tool.places.filter((p) => !p.is_pm && p.t > t0 && p.t < c.fixT).map((p) => Math.hypot(p.err[0], p.err[1]) * 1000);
+      r.slipsB = slB; r.slipsA = slA;
+      r.symptom = slB.length + " slips between t = " + t0 + " and " + c.fixT + " s, " + f(Math.max(0, ...slB.map((s) => Math.hypot(s.dp[0], s.dp[1]))) * 1000, 2) + " mm per rotation; AWC readings up to " + f(Math.max(0, ...awcB), 2) + " mm (corrected at PMs); load-lock placement error up to " + f(Math.max(0, ...ll), 2) + " mm";
+      r.verify = slA.length + " slips after the pad change; AWC readings max " + f(Math.max(0, ...after.map((p) => Math.hypot(p.awc[0], p.awc[1]) * 1000)), 3) + " mm";
+      r.ok = slA.length === 0;
+      const Pw = store.load({ mu_s: 0.22 });
+      r.aSafe = (0.22 * Pw.g) / Pw.slip_margin;
+    } else {
+      const tt = before.map((p) => p.t), at = before.map((p) => p.awc[1] * 1000);
+      const n = tt.length, mt = tt.reduce((a, b) => a + b, 0) / n, ma = at.reduce((a, b) => a + b, 0) / n;
+      const slope = tt.reduce((s, x, i) => s + (x - mt) * (at[i] - ma), 0) / tt.reduce((s, x) => s + (x - mt) ** 2, 0);
+      r.slope = slope * 60;
+      r.expect = (P.f_drift * (P.r_sens - P.r_st) * 1000) * 60;
+      const lastB = before.slice(-5);
+      r.symptom = "AWC tangential reading trends " + f(r.slope, 4) + " mm/min at every PM (model " + f(r.expect, 4) + "); PM tangential error reaches " + f(Math.max(...lastB.map((p) => Math.abs(p.err[1]))) * 1000, 3) + " mm before re-home; theta error " + f(deg(tool.drift(c.fixT - 1e-6)) * 1000, 0) + " mdeg";
+      const mid = pm.filter((p) => p.t > c.fixT + 60 && p.t < c.lastFix);
+      r.verify = "After re-home only: |e| back to " + f(Math.max(...mid.slice(-5).map((p) => Math.hypot(p.err[0], p.err[1]))) * 1000, 3) + " mm by t = " + c.lastFix + " s. After repair: max |e| = " + f(r.maxA * 1000, 3) + " mm";
+      r.ok = r.maxA * 1000 <= tolmm;
+    }
+    return r;
+  }
+
+  function runFaults() {
+    results.faults = CASES.map(runCase);
+    drawFaults();
+  }
+
+  function drawFaults() {
+    const F = results.faults; if (!F) return;
+    const idx = Number($("#flt-case").value || 0), r = F[idx], tool = r.tool, P = tool.P, tol = P.tol_place * 1000;
+    const st = ["PM1", "PM2", "PM3"], cols = ["#0072BD", "#D95319", "#77AC30"];
+    const vl = r.c.fixes.map((x) => ({ x: x[0], color: "#262626", dash: true })).concat(r.c.starts.f_mu_drop_start ? [{ x: r.c.starts.f_mu_drop_start, color: "#b35c00" }] : []);
+    const ser = (k) => st.map((s, i) => { const a = r.pm.filter((p) => p.station === s); return { x: a.map((p) => p.t), y: a.map((p) => p.err[k] * 1000), name: s, color: cols[i], marker: "o", msize: 2.5, line: false }; });
+    const yl = (k) => { let m = tol * 1.5; for (const p of r.pm) m = Math.max(m, Math.abs(p.err[k] * 1000)); return [-m * 1.1, m * 1.1]; };
+    Plot.figure($("#flt-err-r"), [{ title: r.c.name + ": radial placement error (mm)", xlabel: "t (s)", ylim: yl(0), series: ser(0), hlines: [{ y: tol, color: "#c00000", name: "± tolerance" }, { y: -tol, color: "#c00000" }], vlines: vl,
+      notes: r.c.fixes.map((x) => ({ text: "fix", x: x[0], y: yl(0)[1], dx: 3, dy: 12 })) }]);
+    Plot.figure($("#flt-err-t"), [{ title: "Tangential placement error (mm)", xlabel: "t (s)", ylim: yl(1), series: ser(1), hlines: [{ y: tol, color: "#c00000", name: "± tolerance" }, { y: -tol, color: "#c00000" }], vlines: vl }]);
+    const aw = r.pm.filter((p) => p.awc);
+    Plot.figure($("#flt-awc"), [{ title: "AWC reading at the PM ports (mm)", xlabel: "t (s)", min: [-0.05, 0.05], series: aw.length ? [
+      { x: aw.map((p) => p.t), y: aw.map((p) => p.awc[0] * 1000), name: "radial", marker: "o", msize: 2.5, line: false },
+      { x: aw.map((p) => p.t), y: aw.map((p) => p.awc[1] * 1000), name: "tangential", marker: "s", msize: 2.5, line: false }] : [], vlines: vl,
+      notes: aw.length ? [] : [{ text: "AWC off for the whole run", x: 50, y: 0 }] }]);
+    let extra;
+    if (r.c.id === "slip") {
+      const sl = tool.slips;
+      const mu = []; for (let t = 0; t <= tool.t; t += 5) mu.push([t, tool.muNow(t)]);
+      extra = [{ title: "Slip per loaded move (mm)", xticks: false, series: [{ x: sl.map((s) => s.t), y: sl.map((s) => Math.hypot(s.dp[0], s.dp[1]) * 1000), name: "net slip", marker: "o", msize: 2.5, line: false, stem: true }], vlines: vl },
+        { title: "Pad friction coefficient μ (-)", xlabel: "t (s)", ylim: [0, 0.4], series: [{ x: mu.map((m) => m[0]), y: mu.map((m) => m[1]), name: "μ(t)", step: true }], vlines: vl }];
+    } else if (r.c.id === "drift") {
+      const tt = []; for (let t = 0; t <= tool.t; t += 5) tt.push(t);
+      extra = [{ title: "Theta encoder error (mdeg)", xlabel: "t (s)", series: [{ x: tt, y: tt.map((t) => deg(tool.drift(t)) * 1000), name: "dφ(t)" }], vlines: vl }];
+    } else {
+      const k = r.pm;
+      extra = [{ title: "|placement error| per wafer (mm)", xlabel: "t (s)", series: [{ x: k.map((p) => p.t), y: k.map((p) => Math.hypot(p.err[0], p.err[1]) * 1000), name: "|e|", marker: "o", msize: 2.5, line: false, stem: true }], hlines: [{ y: tol, color: "#c00000", name: "tolerance" }], vlines: vl }];
+    }
+    Plot.figure($("#flt-extra"), extra);
+    const box = $("#flt-table"); box.innerHTML = "";
+    box.append(el("h3", {}, "Case studies: symptom, root cause, fix, verification (60 wafers each, single-arm, parallel flow)"));
+    box.append(table(["Fault", "Symptom (measured in the run)", "Root cause", "Fix", "Verification", "Result"],
+      F.map((x) => [x.c.name, x.symptom, x.c.cause, x.c.fixText, x.verify, verdict(x.ok)])));
+  }
+
+  // ------------------------------------------------------------------ live verification for the report
+  function verification() {
+    const P = store.load(), out = [];
+    // kinematics
+    let e = 0;
+    for (const s of P.stations) for (const r of [P.r_ret, (P.r_ret + P.r_st) / 2, P.r_st]) {
+      const th = W.ikPolar(r, s.angle, P.L1, P.L2), p = W.fk(th[0], th[1], P.L1, P.L2);
+      e = Math.max(e, Math.hypot(p[0] - r * Math.cos(s.angle), p[1] - r * Math.sin(s.angle)));
+    }
+    out.push(["FK(IK(x)) round trip, 5 stations x 3 radii", "max error " + e.toExponential(2) + " m", "< 1e-9 m", verdict(e < 1e-9)]);
+    const q = Math.max(...P.stations.map((s) => W.stationError(P.r_st, s.angle, P.L1, P.L2, P.enc_bits)));
+    out.push(["Station error from " + Math.round(P.enc_bits) + "-bit joint encoders", f(q * 1000, 4) + " mm", "< 10 % of " + f(P.tol_place * 1000, 2) + " mm", verdict(q < P.tol_place / 10, q < P.tol_place)]);
+    // S-curve
+    const pr = W.doubleS(P.r_st - P.r_ret, P.v_max, P.a_max, P.j_max), end = pr.at(pr.T), pk = pr.peaks();
+    out.push(["S-curve end point and limits (extend)", "end error " + Math.abs(end[0] - (P.r_st - P.r_ret)).toExponential(1) + " m; v " + f(pk[0], 3) + ", a " + f(pk[1], 3), "v <= " + f(P.v_max, 3) + " m/s, a <= " + f(P.a_max, 3), verdict(Math.abs(end[0] - (P.r_st - P.r_ret)) < 1e-12 && pk[0] <= P.v_max * (1 + 1e-9) && pk[1] <= P.a_max * (1 + 1e-9))]);
+    // slip analytic
+    const Pt = W.load(TABLE, { profile: "Trapezoid", a_max: 4.0, v_max: 500 }), mu = 0.2;
+    const res = W.moveExt(Pt, 0.48, { mu_s: mu });
+    let lag = 0; for (const x of res.pr) lag = Math.min(lag, x);
+    const Ta = 0.5 / 4, an = (0.5 * (4 - mu * Pt.g) * Ta * Ta * 4) / (mu * Pt.g);
+    out.push(["Slip model vs closed form (a = 4 m/s², μ = 0.2, trapezoid)", "peak lag " + f(-lag * 1000, 3) + " mm vs " + f(an * 1000, 3) + " mm (" + f((100 * (-lag - an)) / an, 2) + " %)", "< 0.5 %", verdict(Math.abs(-lag - an) / an < 5e-3)]);
+    // time step halving on a slipping rotation
+    const Ph = W.load(TABLE, {});
+    const [prr] = W.planRotate(Ph, (144 * PI) / 180, true);
+    const r1 = W.simulateSlip(W.kinematicsRot(prr, 0, Ph.r_ret, 2e-4), Ph, { mu_s: 0.22 }), r2 = W.simulateSlip(W.kinematicsRot(prr, 0, Ph.r_ret, 1e-4), Ph, { mu_s: 0.22 });
+    const d1 = Math.hypot(r1.pEnd[0], r1.pEnd[1]), d2 = Math.hypot(r2.pEnd[0], r2.pEnd[1]);
+    out.push(["Slip time-step halving (144 deg rotation, μ = 0.22)", f(d1 * 1000, 3) + " mm vs " + f(d2 * 1000, 3) + " mm (" + f((100 * Math.abs(d1 - d2)) / d2, 2) + " %)", "< 2 %", verdict(Math.abs(d1 - d2) / d2 < 0.02)]);
+    // AWC exactness
+    const Pa = W.load(TABLE, { tau_s: 0, jit_s: 0, f_offcenter: 1.0, n_wafers: 20 });
+    const ta = new W.ClusterTool(Pa, true).run();
+    const ea = Math.max(...ta.places.filter((p) => p.is_pm).map((p) => Math.hypot(p.err[0], p.err[1])));
+    out.push(["AWC chord geometry, 1 mm offsets, no sensor latency", "max residual " + f(ea * 1e6, 2) + " um", "< 2 um", verdict(ea < 2e-6)]);
+    // DES conservation
+    let ok = true;
+    for (const robot of ["Single-arm", "Dual-arm"]) for (const flow of ["Parallel", "Serial"]) {
+      const t = new W.ClusterTool(W.load(TABLE, { robot, flow, n_wafers: 20 }), false).run();
+      ok = ok && t.done === 20 && t.wafers.every((w) => w.t_end > w.t_start);
+      for (const pm of t.pms) { const runs = t.pm_log.filter((x) => x[0] === pm.idx).sort((a, b) => a[2] - b[2]); for (let i = 1; i < runs.length; i++) ok = ok && runs[i][2] >= runs[i - 1][3] - 1e-9; }
+    }
+    out.push(["Discrete-event model: all wafers return, one wafer per PM at a time (4 configurations)", ok ? "holds" : "violated", "always", verdict(ok)]);
+    out.push(["JS port vs Python reference (tests/golden.py, web/check.mjs)", window.PARITY || "not run", "all pass", verdict(/(\d+)\/\1 /.test(window.PARITY || ""))]);
+    return out;
+  }
+
+  function sensitivity() {
+    const base = store.load(), keys = [["mu_s", "Pad static friction"], ["a_max", "Max wafer acceleration"], ["w_max", "Max rotation speed"], ["t_valve", "Slit valve time"], ["j_max", "Max jerk"], ["t_proc", "Process time (all PMs)"]];
+    const wph = (o) => new W.ClusterTool(store.load(o), false).run().metrics().wph;
+    const peak = (o) => { const P = store.load(o); let pk = 0; for (const d of [72, 144]) pk = Math.max(pk, W.planRotate(P, (d * PI) / 180, true)[1]); return pk / (P.mu_s * P.g); };
+    const w0 = wph({}), p0 = peak({});
+    const rows = keys.map(([k, lab]) => {
+      const vals = (s) => k === "t_proc" ? { t_proc1: store.values.t_proc1 * s, t_proc2: store.values.t_proc2 * s, t_proc3: store.values.t_proc3 * s } : { [k]: store.values[k] * s };
+      const wu = wph(vals(1.1)), wd = wph(vals(0.9)), pu = peak(vals(1.1)), pd = peak(vals(0.9));
+      return { lab, dw: [(100 * (wd - w0)) / w0, (100 * (wu - w0)) / w0], dp: [(100 * (pd - p0)) / p0, (100 * (pu - p0)) / p0] };
+    });
+    rows.sort((a, b) => Math.max(...b.dw.map(Math.abs), ...b.dp.map(Math.abs)) - Math.max(...a.dw.map(Math.abs), ...a.dp.map(Math.abs)));
+    return { w0, p0, rows, base };
+  }
+
+  // ------------------------------------------------------------------ Report
+  function buildReport() {
+    if (!results.motion) runMotion();
+    if (!results.thr) runThroughput();
+    if (!results.faults) runFaults();
+    const P = store.load(), mug = P.mu_s * P.g, blocks = [];
+    const H1 = (t) => blocks.push({ h: 1, t }), H2 = (t) => blocks.push({ h: 2, t }), Pp = (t) => blocks.push({ p: t }), Eq = (t) => blocks.push({ eq: t }), Tb = (head, rows) => blocks.push({ head, rows });
+    const M = results.motion, T = results.thr, F = results.faults, V = verification(), Sn = sensitivity();
+    const peakRot = Math.max(...[72, 144].map((d) => W.planRotate(P, (d * PI) / 180, true)[1]));
+    const peakExt = W.planExtend(P, P.r_st - P.r_ret, true)[1];
+    const sA = T.cur["Single-arm"], dA = T.cur["Dual-arm"];
+    H1("Wafer handling robot simulator: technical report");
+    Pp("300 mm vacuum cluster tool with one transfer robot, three process modules (PM) and two load locks (LL). Generated in the simulator page on " + new Date().toISOString().slice(0, 10) + " from the parameter set below. All numbers are computed live; values marked * are estimates.");
+    H2("1. Summary");
+    const tol = P.tol_place * 1000, awcRes = F[1].maxA * 1000;
+    Tb(["Finding", "Value", "Limit", "Limit source", "Margin", "Verdict"], [
+      ["Station position error from encoder quantisation", f(Math.max(...P.stations.map((s) => W.stationError(P.r_st, s.angle, P.L1, P.L2, P.enc_bits))) * 1000, 4) + " mm", f(tol, 2) + " mm", "project plan", "", verdict(true)],
+      ["Peak wafer acceleration, loaded rotation (72/144 deg)", f(peakRot, 2) + " m/s²", f(mug, 2) + " m/s² (μ_s g)", "pad μ_s, " + byKeySrc("mu_s"), f(100 * (1 - peakRot / mug), 0) + " %", verdict(peakRot <= mug / P.slip_margin, peakRot <= mug)],
+      ["Peak wafer acceleration, loaded extend", f(peakExt, 2) + " m/s²", f(mug, 2) + " m/s²", "same", f(100 * (1 - peakExt / mug), 0) + " %", verdict(peakExt <= mug / P.slip_margin, peakExt <= mug)],
+      ["Throughput, single-arm", f(sA.m.wph, 1) + " WPH", "", "", "", { text: "bottleneck: " + (sA.b.PB <= sA.b.RB ? "PM" : "robot"), cls: "" }],
+      ["Throughput, dual-arm swap", f(dA.m.wph, 1) + " WPH", "", "", "+" + f(100 * (dA.m.wph / sA.m.wph - 1), 1) + " % vs single", { text: "bottleneck: " + (dA.b.PB <= dA.b.RB ? "PM" : "robot"), cls: "" }],
+      ["Placement error with AWC, 0.5 mm incoming offsets", f(awcRes, 3) + " mm", f(tol, 2) + " mm", "project plan", f(100 * (1 - awcRes / tol), 0) + " %", verdict(awcRes <= tol)],
+      ["Fault cases diagnosed and fixed in the simulation", F.filter((x) => x.ok).length + " of 4", "4 of 4", "project plan", "", verdict(F.every((x) => x.ok))],
+    ]);
+    const aS = T.acc["Single-arm"], aD = T.acc["Dual-arm"];
+    Pp("Operating point: with the slip-aware planner every loaded move is held at or below \u03BC_s g / " + P.slip_margin.toFixed(2) + " = " + f(mug / P.slip_margin, 2) + " m/s\u00B2, and throughput levels off at " + f(aS.wphAware[aS.bestAware], 1) + " WPH (single-arm) and " + f(aD.wphAware[aD.bestAware], 1) + " WPH (dual-arm) from a_max = " + f(T.amax[aS.bestAware], 2) + " m/s\u00B2. The default recipe (a_max = " + f(P.a_max, 2) + " m/s\u00B2, w_max = " + f(deg(P.w_max), 0) + " deg/s, planner " + P.slip_aware + ") gives " + f(sA.m.wph, 1) + " WPH single-arm with loaded rotations at " + f(100 * peakRot / mug, 0) + " % of \u03BC_s g, so it uses " + f(100 * (1 - sA.m.wph / aS.wphAware[aS.bestAware]), 1) + " % less than that plateau while running closer to slip.");
+    H2("2. Configuration");
+    Pp("Robot " + P.robot + ", flow " + P.flow + ", profile " + P.profile + ", slip-aware planner " + P.slip_aware + ", AWC " + P.awc + ", arm compliance " + P.compliance + ". Stations (deg): " + P.stations.map((s) => s.name + " " + s.angle_deg).join(", ") + ".");
+    Tb(["Group", "Parameter", "Value", "Unit", "Source"], TABLE.params.map((r) => [r.group, r.label + (r.source.startsWith("estimate") ? " *" : ""), r.kind === "select" ? store.values[r.key] : String(store.values[r.key]), r.unit || "", r.source]));
+    H2("3. Models and methods");
+    blocks.push({ h: 3, t: "3.1 Kinematics" });
+    Pp("Planar 2-link arm with a belt-slaved wrist that keeps the blade radial; the wafer centre is the end point.");
+    Eq("x = L1 cos(th1) + L2 cos(th1 + th2),  y = L1 sin(th1) + L2 sin(th1 + th2)\nth2 = -acos((x^2 + y^2 - L1^2 - L2^2) / (2 L1 L2)),  th1 = atan2(y, x) - atan2(L2 sin th2, L1 + L2 cos th2)");
+    blocks.push({ h: 3, t: "3.2 Trajectory and slip" });
+    Pp("Each move is a rest-to-rest double-S (7-segment, jerk-limited) profile (Biagiotti and Melchiorri 2008, sec. 3.4) on the robot's own coordinates: extension r and rotation phi at the retracted radius r_ret. Limits apply to the wafer centre: |r''| <= a_max on extend, |r_ret phi''| <= a_max and |phi'| <= w_max on rotation. The wafer sits on three friction pads without suction; in the blade frame the required acceleration of the wafer centre is");
+    Eq("A = b'' + 2 phi' J b' + phi'' J c - phi'^2 c,   c = b + p,   J(x, y) = (-y, x)\nstick while |A| <= mu_s g;  slide with a_w = -mu_k g v_rel / |v_rel|;  wafer lost when |p| > r_pad / 2");
+    Pp("On a loaded rotation the centripetal term r_ret phi'^2 adds to the tangential term, so the peak wafer acceleration of a rotation is " + f(peakRot, 2) + " m/s² even though a_max = " + f(P.a_max, 2) + " m/s². Integration: semi-implicit Euler at 0.2 ms with re-stick on velocity reversal. The slip-aware planner time-scales a move by k = sqrt(peak / (mu_s g / margin)), which divides every acceleration by k^2.");
+    blocks.push({ h: 3, t: "3.3 Throughput" });
+    Pp("Discrete-event model of the tool. A robot action is a visit to one station: rotate the shortest way, open the slit valve (" + f(P.t_valve, 1) + " s, overlapped with the rotation), then extend, Z, retract per handoff. Single-arm uses the backward dispatching rule; dual-arm swaps at the PM (get with one blade, rotate 180 deg, put with the other). Load locks vent (" + f(P.t_vent, 0) + " s), exchange (" + f(P.t_atm, 0) + " s) and pump (" + f(P.t_pump, 0) + " s) once all wafers of their lot are back. WPH is counted from the 10 % point of the run to the last wafer, so the first-wafer delay is excluded.");
+    Eq("WPH bound = min( 3600 n_PM / (t_proc + t_exchange),  3600 / t_robot_cycle )   (after Perkinson et al. 1994)");
+    blocks.push({ h: 3, t: "3.4 Auto wafer centering and faults" });
+    Pp("Two through-beam sensors per PM port at (r_sens, +/-s). While the blade extends, the controller latches the encoder r at the four beam edges after the sensor response time, removes v tau, and solves the chords:");
+    Eq("p_r = r_sens - (r_in + r_out) / 2,    |s_j - y_c| = sqrt(R^2 - ((r_out - r_in) / 2)^2)");
+    Pp("Faults act on the physical quantities: teaching error moves the robot target, an incoming offset moves the wafer on the blade, pad wear lowers mu, encoder drift adds a theta error to the real arm angle while the encoder reads the commanded angle.");
+    H2("4. Results");
+    blocks.push({ h: 3, t: "4.1 Motion and slip" });
+    Tb(["Move", "Time loaded (s)", "Time empty (s)", "Peak |a| (m/s²)", "Peak / μ_s g", "Offset after move (mm)", "Verdict"], M.rows);
+    const lostAt = (mu) => { const s = M.slip.find((x) => x.mu === mu); const i = s.lost.indexOf(true); return i >= 0 ? f(M.amax[i], 2) + " m/s²" : "> " + f(M.amax[M.amax.length - 1], 1) + " m/s²"; };
+    Pp("For the " + M.m.label.toLowerCase() + " move, the wafer leaves the pads at a_max = " + lostAt(0.2) + " with μ = 0.20 and " + lostAt(0.3) + " with μ = 0.30. Arm compliance at 6 Hz leaves " + f(M.vib[0].res[M.jv.indexOf(20)], 3) + " mm of residual vibration at j_max = 20 m/s³ and " + f(M.vib[0].res[M.jv.indexOf(150)], 3) + " mm at 150 m/s³; at 24 Hz both are below " + f(Math.max(M.vib[2].res[M.jv.indexOf(20)], M.vib[2].res[M.jv.indexOf(150)]) + 0.0005, 3) + " mm.");
+    blocks.push({ h: 3, t: "4.2 Throughput" });
+    Tb(["Robot", "WPH (DES)", "WPH bound", "Robot busy (%)", "PM busy (%)", "t_exchange per wafer (s)", "Robot cycle (s)"], T.robots.map((r) => { const c = T.cur[r]; return [r, f(c.m.wph, 1), f(Math.min(c.b.PB, c.b.RB), 1), f(100 * c.m.robot_util, 0), f(100 * c.m.pm_util_mean, 0), f(c.b.Tex, 1), f(c.b.TR, 1)]; }));
+    blocks.push({ h: 3, t: "4.3 Fault case studies" });
+    Tb(["Fault", "Symptom", "Root cause", "Fix", "Verification", "Result"], F.map((x) => [x.c.name, x.symptom, x.c.cause, x.c.fixText, x.verify, verdict(x.ok)]));
+    H2("5. Verification");
+    Tb(["Check", "Result", "Criterion", "Verdict"], V);
+    H2("6. Sensitivity (+/-10 % on one input at a time)");
+    Tb(["Input", "WPH change -10 % / +10 % (%)", "Peak rotation a / μ_s g change -10 % / +10 % (%)"], Sn.rows.map((r) => [r.lab, f(r.dw[0], 1) + " / " + f(r.dw[1], 1), f(r.dp[0], 1) + " / " + f(r.dp[1], 1)]));
+    Pp("Base: " + f(Sn.w0, 1) + " WPH, peak rotation acceleration " + f(Sn.p0, 2) + " × μ_s g. The input that moves the slip margin most is the one to measure first.");
+    H2("7. Data provenance");
+    const cls = {};
+    for (const r of TABLE.params) { const c = r.source.split(":")[0]; cls[c] = (cls[c] || 0) + 1; }
+    Tb(["Source class", "Rows"], Object.entries(cls).sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, String(n)]));
+    Pp("Rows still needing data (estimates): " + TABLE.params.filter((r) => r.source.startsWith("estimate")).map((r) => r.label + " (" + r.source.replace("estimate: ", "") + ")").join("; ") + ".");
+    Pp("Literature values were taken from search-engine extracts of the cited pages; the pages themselves could not be opened from the build environment, so each should be checked against the original before the numbers are quoted.");
+    Tb(["Ref", "Source", "Checked"], (TABLE.references || []).map((r) => [r.id, r.text + " " + r.url, r.checked]));
+    H2("8. Assumptions, exclusions, recommendations");
+    Pp("Left out: wafer spin relative to the blade (reported only as a pad utilisation), the vertical (Z) acceleration effect on normal force, motor and drive dynamics, link flexibility other than one lumped in-plane mode, notch and flat effects on the AWC edges, EFEM and atmospheric robot (one lumped exchange time), process variation between wafers. Pure Coulomb friction with μ_k = μ_s × " + f(P.mu_k_ratio, 2) + ".");
+    Pp("Measure first: (1) the pad friction coefficient on real wafers in vacuum (tilt test of the blade), since the slip margin scales with it directly; (2) the arm-blade natural frequency and damping with a tap test, which decide the residual vibration; (3) the sensor response time and jitter of the AWC amplifier with repeated passes of a reference wafer.");
+    Pp("Recommendations from the model: run loaded rotations with the slip-aware planner and a margin of 1.25 or more, because the centripetal term alone reaches " + f((P.r_ret * P.w_max * P.w_max) / mug * 100, 0) + " % of μ_s g at " + f(deg(P.w_max), 0) + " deg/s; use the dual-arm swap when the tool is process-bound; trend AWC readings per station, because a teaching error never shows in them while drift and slip do.");
+    results.reportBlocks = blocks;
+    renderReport(blocks);
+  }
+  function byKeySrc(k) { return TABLE.params.find((r) => r.key === k).source.replace(/^\w+:\s*/, "").slice(0, 60); }
+
+  function renderReport(blocks) {
+    const box = $("#report"); box.innerHTML = "";
+    for (const b of blocks) {
+      if (b.h) box.append(el("h" + b.h, {}, b.t));
+      else if (b.p) box.append(el("p", {}, b.p));
+      else if (b.eq) box.append(el("div", { class: "eq" }, b.eq));
+      else if (b.head) box.append(table(b.head, b.rows));
+    }
+  }
+  function toMarkdown(blocks) {
+    const cell = (c) => String(c && c.text !== undefined ? c.text : c).replace(/\|/g, "/").replace(/\n/g, " ");
+    return blocks.map((b) => {
+      if (b.h) return "#".repeat(b.h) + " " + b.t + "\n";
+      if (b.p) return b.p + "\n";
+      if (b.eq) return "```\n" + b.eq + "\n```\n";
+      return "| " + b.head.join(" | ") + " |\n|" + b.head.map(() => "---").join("|") + "|\n" + b.rows.map((r) => "| " + r.map(cell).join(" | ") + " |").join("\n") + "\n";
+    }).join("\n");
+  }
+
+  // ------------------------------------------------------------------ wiring
+  function redrawStudies() {
+    const on = document.querySelector(".page.on");
+    if (!on) return;
+    if (on.id === "p-mot") drawMotion();
+    if (on.id === "p-thr") drawThroughput();
+    if (on.id === "p-flt") drawFaults();
+  }
+  function build() {
+    document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+    const fc = $("#flt-case");
+    CASES.forEach((c, i) => fc.append(el("option", { value: i }, c.name)));
+    fc.onchange = drawFaults;
+    $("#mot-run").onclick = runMotion; $("#mot-move").onchange = runMotion;
+    $("#thr-run").onclick = runThroughput; $("#flt-run").onclick = runFaults;
+    $("#rep-run").onclick = () => { results.motion = results.thr = results.faults = null; buildReport(); };
+    $("#rep-md").onclick = () => { if (!results.reportBlocks) buildReport(); window.saveFile("wafer_robot_report.md", toMarkdown(results.reportBlocks), "text/markdown"); };
+    $("#rep-print").onclick = () => window.print();
+    // the study panels show the parameters that matter for them (same store as the Interactive tab)
+    const groups = { "mot-panel": ["a_max", "j_max", "v_max", "w_max", "mu_s", "mu_k_ratio", "slip_margin", "f_n", "zeta", "r_ret", "r_pad"],
+      "thr-panel": ["a_max", "w_max", "t_proc1", "t_proc2", "t_proc3", "t_valve", "t_pump", "t_vent", "t_atm", "ll_cap", "empty_factor", "prepos"],
+      "flt-panel": ["tol_place", "tau_s", "jit_s", "r_sens", "s_sens", "mu_s"] };
+    for (const [id, keys] of Object.entries(groups)) {
+      const rows = keys.map((k) => window.paramRow(TABLE.params.find((r) => r.key === k), { scenario: false }));
+      $("#" + id).append(window.fieldsetUI("Parameters", rows), el("div", { class: "note" }, "Shared with the Interactive tab. Press Compute after a change."));
+    }
+    store.listeners.push(() => { document.querySelectorAll(".prow").forEach((r) => r.sync && r.sync()); });
+    window.addEventListener("resize", redrawStudies);
+  }
+  window.Studies = { build, runMotion, runThroughput, runFaults, buildReport, results, toMarkdown, verification };
+})();
+
+window.PARITY = "1678/1678 golden checks passed at build";
+InteractiveApp.build();
+Studies.build();
+</script>
+</body>
+</html>

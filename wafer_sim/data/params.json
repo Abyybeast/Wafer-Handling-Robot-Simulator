@@ -1,0 +1,982 @@
+{
+ "_comment": "Single parameter table shared by the Python models and the web simulator. value is in the display unit; multiply by scale for SI. rec = recommended range (amber outside), phys = physical limits (clamped). Every source starts with its class.",
+ "params": [
+  {
+   "group": "Wafer",
+   "key": "wafer_d",
+   "label": "Wafer diameter",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 300,
+   "rec": [
+    299.8,
+    300.2
+   ],
+   "phys": [
+    100,
+    450
+   ],
+   "step": 0.1,
+   "source": "standard: SEMI M1, 300 mm wafer 300.00 +/- 0.20 mm [R1]"
+  },
+  {
+   "group": "Wafer",
+   "key": "wafer_t",
+   "label": "Wafer thickness",
+   "unit": "um",
+   "scale": 1e-06,
+   "value": 775,
+   "rec": [
+    750,
+    800
+   ],
+   "phys": [
+    100,
+    1500
+   ],
+   "step": 5,
+   "source": "standard: SEMI M1, 300 mm wafer 775 +/- 25 um [R1]"
+  },
+  {
+   "group": "Wafer",
+   "key": "si_rho",
+   "label": "Silicon density",
+   "unit": "kg/m^3",
+   "scale": 1,
+   "value": 2329,
+   "rec": [
+    2320,
+    2340
+   ],
+   "phys": [
+    2000,
+    2600
+   ],
+   "step": 1,
+   "source": "open data: Ioffe NSM, Si density 2.329 g/cm^3 at 300 K [R2]"
+  },
+  {
+   "group": "Contact",
+   "key": "mu_s",
+   "label": "Pad static friction coefficient",
+   "unit": "-",
+   "scale": 1,
+   "value": 0.3,
+   "rec": [
+    0.2,
+    0.5
+   ],
+   "phys": [
+    0.01,
+    2.0
+   ],
+   "step": 0.01,
+   "source": "patent: ceramic pad on Si mu ~ 0.3, US 9,698,035 B2 [R5]; plan range 0.2-0.5"
+  },
+  {
+   "group": "Contact",
+   "key": "mu_k_ratio",
+   "label": "Kinetic / static friction ratio",
+   "unit": "-",
+   "scale": 1,
+   "value": 1.0,
+   "rec": [
+    0.6,
+    1.0
+   ],
+   "phys": [
+    0.1,
+    1.0
+   ],
+   "step": 0.01,
+   "source": "estimate: Coulomb model with one coefficient (plan: a_max <= mu g)"
+  },
+  {
+   "group": "Contact",
+   "key": "r_pad",
+   "label": "Pad circle radius",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 130,
+   "rec": [
+    100,
+    145
+   ],
+   "phys": [
+    20,
+    150
+   ],
+   "step": 1,
+   "source": "design: pads inside the 300 mm wafer edge"
+  },
+  {
+   "group": "Robot geometry",
+   "key": "L1",
+   "label": "Upper arm length L1",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 360,
+   "rec": [
+    300,
+    450
+   ],
+   "phys": [
+    100,
+    800
+   ],
+   "step": 1,
+   "source": "design: 2L = 720 mm covers 680 mm station radius"
+  },
+  {
+   "group": "Robot geometry",
+   "key": "L2",
+   "label": "Forearm length L2",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 360,
+   "rec": [
+    300,
+    450
+   ],
+   "phys": [
+    100,
+    800
+   ],
+   "step": 1,
+   "source": "design: equal links, wrist slaved radial"
+  },
+  {
+   "group": "Robot geometry",
+   "key": "r_ret",
+   "label": "Retracted radius (wafer centre)",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 200,
+   "rec": [
+    150,
+    300
+   ],
+   "phys": [
+    20,
+    600
+   ],
+   "step": 1,
+   "source": "design: wafer inside transfer-chamber rotation envelope"
+  },
+  {
+   "group": "Robot geometry",
+   "key": "r_st",
+   "label": "Station radius (wafer centre)",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 680,
+   "rec": [
+    550,
+    700
+   ],
+   "phys": [
+    200,
+    1500
+   ],
+   "step": 1,
+   "source": "design: cf. Rorze RR493L180 transfer distance 635 mm [R4]"
+  },
+  {
+   "group": "Robot geometry",
+   "key": "enc_bits",
+   "label": "Joint encoder resolution",
+   "unit": "bit",
+   "scale": 1,
+   "value": 20,
+   "rec": [
+    17,
+    24
+   ],
+   "phys": [
+    8,
+    32
+   ],
+   "step": 1,
+   "source": "estimate: absolute encoder on joint, no gear ratio credited"
+  },
+  {
+   "group": "Motion profile",
+   "key": "profile",
+   "label": "Profile",
+   "kind": "select",
+   "options": [
+    "S-curve",
+    "Trapezoid"
+   ],
+   "value": "S-curve",
+   "source": "design: project plan, jerk-limited S-curve"
+  },
+  {
+   "group": "Motion profile",
+   "key": "a_max",
+   "label": "Max wafer acceleration",
+   "unit": "m/s^2",
+   "scale": 1,
+   "value": 2.0,
+   "rec": [
+    0.5,
+    2.9
+   ],
+   "phys": [
+    0.05,
+    30
+   ],
+   "step": 0.05,
+   "source": "design: 0.20 g, below mu g; US 9,472,432 lists 0.15-0.5 g slip limits [R7]"
+  },
+  {
+   "group": "Motion profile",
+   "key": "j_max",
+   "label": "Max jerk",
+   "unit": "m/s^3",
+   "scale": 1,
+   "value": 20,
+   "rec": [
+    5,
+    60
+   ],
+   "phys": [
+    0.5,
+    1000
+   ],
+   "step": 1,
+   "source": "design: S-curve jerk limit"
+  },
+  {
+   "group": "Motion profile",
+   "key": "v_max",
+   "label": "Max extend speed",
+   "unit": "mm/s",
+   "scale": 0.001,
+   "value": 1000,
+   "rec": [
+    300,
+    1500
+   ],
+   "phys": [
+    10,
+    5000
+   ],
+   "step": 10,
+   "source": "design: 480 mm stroke in 1.09 s; cf. ULVAC COVOT-6 1.5 s full stroke [R3]"
+  },
+  {
+   "group": "Motion profile",
+   "key": "w_max",
+   "label": "Max rotation speed",
+   "unit": "deg/s",
+   "scale": 0.017453292519943295,
+   "value": 180,
+   "rec": [
+    60,
+    360
+   ],
+   "phys": [
+    5,
+    1080
+   ],
+   "step": 5,
+   "source": "design: 180 deg in 1.41 s; cf. ULVAC COVOT-6 2.0 s per 180 deg [R3]"
+  },
+  {
+   "group": "Motion profile",
+   "key": "empty_factor",
+   "label": "Empty-blade acceleration multiplier",
+   "unit": "x",
+   "scale": 1,
+   "value": 1.0,
+   "rec": [
+    1.0,
+    2.0
+   ],
+   "phys": [
+    0.2,
+    5.0
+   ],
+   "step": 0.05,
+   "source": "design: 1.0 = same limits loaded and empty"
+  },
+  {
+   "group": "Motion profile",
+   "key": "slip_aware",
+   "label": "Slip-aware planner",
+   "kind": "select",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "value": "Off",
+   "source": "design: time-scales each loaded move to peak a <= mu g / margin"
+  },
+  {
+   "group": "Motion profile",
+   "key": "slip_margin",
+   "label": "Slip margin factor",
+   "unit": "-",
+   "scale": 1,
+   "value": 1.25,
+   "rec": [
+    1.1,
+    2.0
+   ],
+   "phys": [
+    1.0,
+    10.0
+   ],
+   "step": 0.05,
+   "source": "design: margin on uncertain mu"
+  },
+  {
+   "group": "Motion profile",
+   "key": "z_stroke",
+   "label": "Handoff Z stroke",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 10,
+   "rec": [
+    5,
+    20
+   ],
+   "phys": [
+    1,
+    100
+   ],
+   "step": 0.5,
+   "source": "design: blade-to-pin clearance"
+  },
+  {
+   "group": "Motion profile",
+   "key": "v_z",
+   "label": "Max Z speed",
+   "unit": "mm/s",
+   "scale": 0.001,
+   "value": 50,
+   "rec": [
+    20,
+    100
+   ],
+   "phys": [
+    1,
+    500
+   ],
+   "step": 1,
+   "source": "design: handoff lift speed"
+  },
+  {
+   "group": "Motion profile",
+   "key": "a_z",
+   "label": "Max Z acceleration",
+   "unit": "m/s^2",
+   "scale": 1,
+   "value": 0.5,
+   "rec": [
+    0.2,
+    2.0
+   ],
+   "phys": [
+    0.01,
+    9.0
+   ],
+   "step": 0.05,
+   "source": "design: kept below g so the wafer stays seated"
+  },
+  {
+   "group": "Motion profile",
+   "key": "j_z",
+   "label": "Max Z jerk",
+   "unit": "m/s^3",
+   "scale": 1,
+   "value": 5,
+   "rec": [
+    1,
+    20
+   ],
+   "phys": [
+    0.05,
+    500
+   ],
+   "step": 0.5,
+   "source": "design: S-curve jerk limit on Z"
+  },
+  {
+   "group": "Arm compliance",
+   "key": "compliance",
+   "label": "Arm compliance model",
+   "kind": "select",
+   "options": [
+    "Off",
+    "On"
+   ],
+   "value": "Off",
+   "source": "design: rigid arm by default; SDOF base excitation when on"
+  },
+  {
+   "group": "Arm compliance",
+   "key": "f_n",
+   "label": "Arm-blade natural frequency",
+   "unit": "Hz",
+   "scale": 1,
+   "value": 12,
+   "rec": [
+    5,
+    40
+   ],
+   "phys": [
+    0.5,
+    500
+   ],
+   "step": 0.5,
+   "source": "estimate: measure with an accelerometer on the blade (tap test)"
+  },
+  {
+   "group": "Arm compliance",
+   "key": "zeta",
+   "label": "Arm-blade damping ratio",
+   "unit": "-",
+   "scale": 1,
+   "value": 0.03,
+   "rec": [
+    0.01,
+    0.1
+   ],
+   "phys": [
+    0.001,
+    1.0
+   ],
+   "step": 0.005,
+   "source": "estimate: lightly damped metal structure; measure with tap test"
+  },
+  {
+   "group": "Process",
+   "key": "robot",
+   "label": "Robot",
+   "kind": "select",
+   "options": [
+    "Single-arm",
+    "Dual-arm"
+   ],
+   "value": "Single-arm",
+   "source": "design: project plan compares single-arm and dual-arm swap"
+  },
+  {
+   "group": "Process",
+   "key": "flow",
+   "label": "Wafer flow",
+   "kind": "select",
+   "options": [
+    "Parallel",
+    "Serial"
+   ],
+   "value": "Parallel",
+   "source": "design: parallel = each wafer visits one PM; serial = PM1-PM2-PM3"
+  },
+  {
+   "group": "Process",
+   "key": "t_proc1",
+   "label": "Process time PM1",
+   "unit": "s",
+   "scale": 1,
+   "value": 60,
+   "rec": [
+    20,
+    300
+   ],
+   "phys": [
+    0,
+    3600
+   ],
+   "step": 1,
+   "source": "design: recipe time"
+  },
+  {
+   "group": "Process",
+   "key": "t_proc2",
+   "label": "Process time PM2",
+   "unit": "s",
+   "scale": 1,
+   "value": 60,
+   "rec": [
+    20,
+    300
+   ],
+   "phys": [
+    0,
+    3600
+   ],
+   "step": 1,
+   "source": "design: recipe time"
+  },
+  {
+   "group": "Process",
+   "key": "t_proc3",
+   "label": "Process time PM3",
+   "unit": "s",
+   "scale": 1,
+   "value": 60,
+   "rec": [
+    20,
+    300
+   ],
+   "phys": [
+    0,
+    3600
+   ],
+   "step": 1,
+   "source": "design: recipe time"
+  },
+  {
+   "group": "Process",
+   "key": "t_valve",
+   "label": "Slit valve open or close time",
+   "unit": "s",
+   "scale": 1,
+   "value": 1.0,
+   "rec": [
+    0.5,
+    3.0
+   ],
+   "phys": [
+    0,
+    20
+   ],
+   "step": 0.1,
+   "source": "design: pneumatic gate valve stroke"
+  },
+  {
+   "group": "Process",
+   "key": "t_pump",
+   "label": "Load-lock pump-down time",
+   "unit": "s",
+   "scale": 1,
+   "value": 16,
+   "rec": [
+    10,
+    90
+   ],
+   "phys": [
+    0,
+    900
+   ],
+   "step": 1,
+   "source": "patent: load-lock pump-down ~16 s, US 7,059,817 B2 [R8]"
+  },
+  {
+   "group": "Process",
+   "key": "t_vent",
+   "label": "Load-lock vent time",
+   "unit": "s",
+   "scale": 1,
+   "value": 16,
+   "rec": [
+    10,
+    90
+   ],
+   "phys": [
+    0,
+    900
+   ],
+   "step": 1,
+   "source": "patent: load-lock vent ~16 s, US 7,059,817 B2 [R8]"
+  },
+  {
+   "group": "Process",
+   "key": "t_atm",
+   "label": "Atmospheric exchange time per lot",
+   "unit": "s",
+   "scale": 1,
+   "value": 60,
+   "rec": [
+    20,
+    300
+   ],
+   "phys": [
+    0,
+    3600
+   ],
+   "step": 1,
+   "source": "design: EFEM is out of scope; one lumped time"
+  },
+  {
+   "group": "Process",
+   "key": "ll_cap",
+   "label": "Load-lock capacity",
+   "unit": "wafers",
+   "scale": 1,
+   "value": 25,
+   "rec": [
+    1,
+    25
+   ],
+   "phys": [
+    1,
+    50
+   ],
+   "step": 1,
+   "source": "design: one 25-slot cassette per load lock"
+  },
+  {
+   "group": "Process",
+   "key": "n_wafers",
+   "label": "Wafers per run",
+   "unit": "wafers",
+   "scale": 1,
+   "value": 50,
+   "rec": [
+    10,
+    100
+   ],
+   "phys": [
+    1,
+    500
+   ],
+   "step": 1,
+   "source": "design: two lots"
+  },
+  {
+   "group": "Process",
+   "key": "prepos",
+   "label": "Pre-position robot while waiting",
+   "kind": "select",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "value": "On",
+   "source": "design: robot parks at the next PM to finish"
+  },
+  {
+   "group": "Wafer centering",
+   "key": "awc",
+   "label": "Auto wafer centering (AWC)",
+   "kind": "select",
+   "options": [
+    "On",
+    "Off"
+   ],
+   "value": "On",
+   "source": "design: two through-beam sensors per PM port"
+  },
+  {
+   "group": "Wafer centering",
+   "key": "r_sens",
+   "label": "AWC sensor radius",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 440,
+   "rec": [
+    380,
+    500
+   ],
+   "phys": [
+    100,
+    1400
+   ],
+   "step": 1,
+   "source": "design: sensors at the slit valve"
+  },
+  {
+   "group": "Wafer centering",
+   "key": "s_sens",
+   "label": "AWC sensor lateral offset",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 100,
+   "rec": [
+    60,
+    130
+   ],
+   "phys": [
+    5,
+    145
+   ],
+   "step": 1,
+   "source": "design: two beams at +/- s, inside the wafer chord"
+  },
+  {
+   "group": "Wafer centering",
+   "key": "tau_s",
+   "label": "Sensor response time",
+   "unit": "us",
+   "scale": 1e-06,
+   "value": 50,
+   "rec": [
+    25,
+    500
+   ],
+   "phys": [
+    0,
+    10000
+   ],
+   "step": 5,
+   "source": "datasheet: Keyence FS-N10 fibre amplifier, HIGH SPEED mode 50 us [R10]"
+  },
+  {
+   "group": "Wafer centering",
+   "key": "jit_s",
+   "label": "Sensor timing jitter (1 sigma)",
+   "unit": "us",
+   "scale": 1e-06,
+   "value": 10,
+   "rec": [
+    0,
+    50
+   ],
+   "phys": [
+    0,
+    5000
+   ],
+   "step": 1,
+   "source": "estimate: measure by repeated passes of a reference wafer"
+  },
+  {
+   "group": "Wafer centering",
+   "key": "tol_place",
+   "label": "Placement tolerance",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 0.1,
+   "rec": [
+    0.05,
+    0.3
+   ],
+   "phys": [
+    0.001,
+    5
+   ],
+   "step": 0.01,
+   "source": "design: plan criterion 0.1 mm; Rorze RR493L180 accuracy +/-0.1 mm [R4]"
+  },
+  {
+   "group": "Scenario",
+   "key": "f_offcenter",
+   "label": "Incoming wafer offset (1 sigma, per axis)",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 0.0,
+   "rec": [
+    0,
+    1.0
+   ],
+   "phys": [
+    0,
+    20
+   ],
+   "step": 0.05,
+   "start": 0,
+   "source": "scenario: wafers leave the load lock off-centre"
+  },
+  {
+   "group": "Scenario",
+   "key": "f_teach_dr",
+   "label": "Teach error PM2, radial",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 0.0,
+   "rec": [
+    -1,
+    1
+   ],
+   "phys": [
+    -20,
+    20
+   ],
+   "step": 0.05,
+   "start": 0,
+   "source": "scenario: PM2 taught with a radial error"
+  },
+  {
+   "group": "Scenario",
+   "key": "f_teach_dt",
+   "label": "Teach error PM2, tangential",
+   "unit": "mm",
+   "scale": 0.001,
+   "value": 0.0,
+   "rec": [
+    -1,
+    1
+   ],
+   "phys": [
+    -20,
+    20
+   ],
+   "step": 0.05,
+   "start": 0,
+   "source": "scenario: PM2 taught with a tangential error"
+  },
+  {
+   "group": "Scenario",
+   "key": "f_mu_drop",
+   "label": "Pad friction drop from wear",
+   "unit": "-",
+   "scale": 1,
+   "value": 0.0,
+   "rec": [
+    0,
+    0.2
+   ],
+   "phys": [
+    0,
+    1.9
+   ],
+   "step": 0.01,
+   "start": 0,
+   "source": "scenario: pad wear lowers mu_s by this amount from the start time"
+  },
+  {
+   "group": "Scenario",
+   "key": "f_drift",
+   "label": "Theta encoder drift rate",
+   "unit": "mdeg/min",
+   "scale": 2.908882086657216e-07,
+   "value": 0.0,
+   "rec": [
+    0,
+    20
+   ],
+   "phys": [
+    -1000,
+    1000
+   ],
+   "step": 0.5,
+   "start": 0,
+   "source": "scenario: theta position error grows linearly from the start time"
+  },
+  {
+   "group": "Scenario",
+   "key": "seed",
+   "label": "Random seed",
+   "unit": "-",
+   "scale": 1,
+   "value": 1,
+   "rec": [
+    1,
+    1000
+   ],
+   "phys": [
+    1,
+    1000000
+   ],
+   "step": 1,
+   "source": "design: repeatable runs"
+  }
+ ],
+ "stations": [
+  {
+   "name": "LL-A",
+   "kind": "LL",
+   "angle_deg": 234
+  },
+  {
+   "name": "LL-B",
+   "kind": "LL",
+   "angle_deg": 306
+  },
+  {
+   "name": "PM1",
+   "kind": "PM",
+   "angle_deg": 162
+  },
+  {
+   "name": "PM2",
+   "kind": "PM",
+   "angle_deg": 90
+  },
+  {
+   "name": "PM3",
+   "kind": "PM",
+   "angle_deg": 18
+  }
+ ],
+ "constants": {
+  "g": {
+   "value": 9.80665,
+   "unit": "m/s^2",
+   "source": "standard: ISO 80000-3 standard acceleration of gravity"
+  }
+ },
+ "references": [
+  {
+   "id": "R1",
+   "text": "SEMI M1, Specification for Polished Single Crystal Silicon Wafers (300 mm: 300.00 +/- 0.20 mm, 775 +/- 25 um); values read from SVMI SV031 wafer sheet citing SEMI",
+   "url": "https://www.svmi.com/wp-content/uploads/2020/09/SV031.pdf",
+   "checked": "search extract"
+  },
+  {
+   "id": "R2",
+   "text": "Ioffe Institute, NSM Archive, Silicon mechanical properties (density 2.329 g/cm^3)",
+   "url": "https://www.ioffe.ru/SVA/NSM/Semicond/Si/mechanic.html",
+   "checked": "search extract"
+  },
+  {
+   "id": "R3",
+   "text": "ULVAC COVOT-6 vacuum transfer robot (300 mm): reach 880 mm, R 1.5 s full stroke, theta 2.0 s per 180 deg, payload 1 kg",
+   "url": "https://showcase.ulvac.co.jp/en/products/transfer-robot/vacuum-transfer-robot/elec-covot-series/covot-6.html",
+   "checked": "search extract"
+  },
+  {
+   "id": "R4",
+   "text": "Rorze RR493L180 vacuum robot: transfer distance 635 mm, XY accuracy +/-0.1 mm, AWC option",
+   "url": "https://www.rorze.com/en/products/rr493l180/",
+   "checked": "search extract"
+  },
+  {
+   "id": "R5",
+   "text": "US 9,698,035 B2, Microstructures for improved wafer handling (Lam Research), 2017: ceramic contact mu ~ 0.3, perfluoroelastomer ~ 1",
+   "url": "https://patents.google.com/patent/US9698035B2",
+   "checked": "search extract"
+  },
+  {
+   "id": "R6",
+   "text": "US 9,370,863 B2, Anti-slip end-effector for transporting workpiece: Al2O3 protrusion on Si mu 0.7-0.8",
+   "url": "https://patents.google.com/patent/US9370863B2",
+   "checked": "search extract"
+  },
+  {
+   "id": "R7",
+   "text": "US 9,472,432, Dedicated hot and cold end effectors: slip-limited acceleration ~0.15 g (hot, ceramic), ~0.3 g and ~0.5 g (cold)",
+   "url": "https://patents.google.com/patent/US9472432",
+   "checked": "search extract"
+  },
+  {
+   "id": "R8",
+   "text": "US 7,059,817 B2, Wafer handling apparatus and method: load-lock vent and pump-down ~16 s each",
+   "url": "https://patents.google.com/patent/US7059817B2",
+   "checked": "search extract"
+  },
+  {
+   "id": "R9",
+   "text": "US 6,198,976 B1 (Applied Materials), on-the-fly centre finding with through-beam sensors in the transfer chamber; AWC accuracy < 0.15 mm reported in Han, Zhao, Sun, Sensors 23(20):8502, 2023, doi:10.3390/s23208502",
+   "url": "https://patents.google.com/patent/US6198976B1",
+   "checked": "search extract"
+  },
+  {
+   "id": "R10",
+   "text": "Keyence FS-N series fibre amplifier specifications: response time 50 us (HIGH SPEED)",
+   "url": "https://www.keyence.com/products/sensor/fiber-optic/fs-n/specs/",
+   "checked": "search extract"
+  },
+  {
+   "id": "R11",
+   "text": "L. Biagiotti, C. Melchiorri, Trajectory Planning for Automatic Machines and Robots, Springer 2008, sec. 3.4 (double S velocity profile), doi:10.1007/978-3-540-85629-0",
+   "url": "https://doi.org/10.1007/978-3-540-85629-0",
+   "checked": "table of contents"
+  },
+  {
+   "id": "R12",
+   "text": "T. L. Perkinson, P. K. McLarty, R. S. Gyurcsik, R. K. Cavin III, Single-wafer cluster tool performance: an analysis of throughput, IEEE Trans. Semicond. Manuf. 7(3):369-373, 1994, doi:10.1109/66.311340",
+   "url": "https://doi.org/10.1109/66.311340",
+   "checked": "index record"
+  },
+  {
+   "id": "R13",
+   "text": "S. Venkatesh, R. Davenport, P. Foxhoven, J. Nulman, A steady-state throughput analysis of cluster tools: dual-blade versus single-blade robots, IEEE Trans. Semicond. Manuf. 10(4):418-424, 1997, doi:10.1109/66.641483",
+   "url": "https://doi.org/10.1109/66.641483",
+   "checked": "index record"
+  }
+ ]
+}
