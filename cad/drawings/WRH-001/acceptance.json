@@ -2,10 +2,10 @@
   "accepted": true,
   "artifact": {
     "dxf_version": "AC1032",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-001/drawing.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "73b83d8f617e72260b5662ea3efd634e5efde1975bc3efc3c52a7b768c524b74",
-    "size_bytes": 600417
+    "sha256": "e30d46eb7f9690e53aab816b6425cbba78a4a2ba806d099abf1f32d211658cdf",
+    "size_bytes": 706822
   },
   "blocking": [],
   "comparison": [
@@ -87,23 +87,23 @@
     "backend": "file",
     "document_id": null,
     "name": "drawing.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-001/drawing.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf",
     "revision": null
   },
   "evidence": {
-    "document_id": "23d65c7f84ba42279d98234ac736a827",
-    "measured_at": "2026-12-03T10:48:32.788078+00:00",
-    "revision": 6,
-    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-001/drawing.dxf"
+    "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
+    "measured_at": "2026-12-03T12:04:03.005066+00:00",
+    "revision": 1,
+    "source": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 2204,
+    "artifact_entities": 2233,
     "handles_stable": true,
-    "matched": 2204,
+    "matched": 2233,
     "share": 1.0,
-    "source_entities": 2204,
+    "source_entities": 2233,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -157,7 +157,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "264"
+            "267"
           ],
           "space": "Model"
         },
@@ -165,14 +165,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "297"
+            "29E"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "264",
-        "297"
+        "267",
+        "29E"
       ],
       "id": "G1",
       "kind": null,
@@ -214,7 +214,7 @@
             "block_path": [],
             "feature": null,
             "handles": [
-              "264"
+              "267"
             ],
             "space": "Model"
           },
@@ -222,7 +222,7 @@
             "block_path": [],
             "feature": null,
             "handles": [
-              "297"
+              "29E"
             ],
             "space": "Model"
           }
@@ -237,7 +237,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "264"
+            "267"
           ],
           "space": "Model"
         },
@@ -245,14 +245,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "297"
+            "29E"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "264",
-        "297"
+        "267",
+        "29E"
       ],
       "id": "G2",
       "kind": null,
@@ -294,7 +294,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "FF"
+            "10B"
           ],
           "space": "Model"
         },
@@ -302,14 +302,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "100"
+            "10C"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "100",
-        "FF"
+        "10B",
+        "10C"
       ],
       "id": "G3",
       "kind": null,
@@ -357,13 +357,13 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "75D"
+            "76D"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "75D"
+        "76D"
       ],
       "id": "G4",
       "kind": null,
@@ -411,7 +411,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "466"
+            "46E"
           ],
           "space": "Model"
         },
@@ -419,14 +419,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "464"
+            "46C"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "464",
-        "466"
+        "46C",
+        "46E"
       ],
       "id": "G5",
       "kind": null,
@@ -465,10 +465,10 @@
   "schema_version": 1,
   "source_document": {
     "backend": "ezdxf",
-    "document_id": "23d65c7f84ba42279d98234ac736a827",
+    "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
     "name": "WRH-001_final.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-001_final.dxf",
-    "revision": 6
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-001_final.dxf",
+    "revision": 1
   },
   "stale": false,
   "stale_reason": null,

@@ -80,7 +80,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), 20-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 37 | 0 |
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, 21-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 33 | 0 |
 | [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
 | [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
 | [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |

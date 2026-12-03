@@ -37,8 +37,8 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 In order of what a reviewer would notice first:
 
 1. ~~A gate or throttle valve between each process module and its turbopump~~: done, VAT series 653 DN100 pendulum
-   valve. Sheet WRH-001 has the new base (item 21, 0 overlaps); its AutoCAD MCP stamping and delivery are still to
-   run (`acceptance.json`, PDF and PNG in `cad/drawings/WRH-001/` are from before the valve).
+   valve; WRH-001 shows it (item 21) and is delivered again: requirements 5 / 5, critique 0 errors / 33 warnings,
+   0 overlaps.
 2. Fore-vacuum lines from the KF16 outlets to a roughing pump, and the roughing line of the load locks.
 3. Pressure gauges on the free ISO-KF ports.
 4. Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid.
@@ -85,6 +85,10 @@ git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handl
   `Mod/TechDraw/Resources/fonts/osifont-lgpl3fe.ttf` to a folder as `osifont.ttf`, list that folder in
   `support_dirs` of an `ezdxf.ini` named by `EZDXF_CONFIG_FILE`, rebuild the ezdxf font cache, and set
   `PYTHONIOENCODING=utf-8` (the report prints ⌀).
+- On Windows with AutoCAD installed the AutoCAD MCP plugin drives AutoCAD over COM. Its DXF export writes
+  group 42 = -1 into every dimension (11 extra `dim_group42_stale` warnings) and its `drawing_deliver` crashed
+  AutoCAD (RPC server unavailable). The sheets were stamped and delivered with the headless backend: start the
+  plugin's server with `AUTOCAD_MCP_BACKEND=ezdxf` (same tools, same results as the cloud runs).
 - `freecadcmd -c` on Windows shows no `print` output; redirect `sys.stdout` to a file inside the `-c` string.
 
 ## Message to paste into Claude Code
