@@ -126,10 +126,14 @@ def _drive_tex():
           f"KiCad's own netlist of it equals the source on every pin; {SCH.get('words', 0)} texts on the plotted schematic, "
           f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm six-layer board (GND plane on In1; signal layers In2 and In3; on In4 a +24\\,V "
           f"plane under the bridges, regulators and connectors and signal tracks in the rest; 2\\,oz outer copper carries the 3\\,A phase current, "
-          f"and the phase tracks stay on the outer layers) was routed by a grid router of our own, since Freerouting could not be run "
-          f"here: {RT.get('tracks', 0)} track segments and {RT.get('vias', 0)} vias, {len(RT.get('failed', []))} connections left open by "
-          f"the router. KiCad's DRC finds {_copper_viol()} clearance, short or hole violations, "
-          f"{DRC.get('by_kind', {}).get('track_dangling', 0)} dangling track ends and {DRC.get('unconnected', '-')} unconnected pads. ")
+          f"and the phase tracks stay on the outer layers) was routed in three steps: a grid router of our own laid the plane vias, the "
+          f"phase, bridge and supply tracks and the Kelvin sense lines; Freerouting 1.9.0 routed the signals and the logic supplies; "
+          f"the same grid search closed what Freerouting left open. The board has {RT.get('tracks', 0)} track segments and "
+          f"{RT.get('vias', 0)} vias. KiCad's DRC finds {_copper_viol()} clearance, short or hole violations, "
+          f"{DRC.get('by_kind', {}).get('track_dangling', 0)} dangling track ends and {DRC.get('unconnected', '-')} unconnected pads. "
+          f"At the DRV8412 each +24\\,V and shunt pin leaves through one 0.6/0.3\\,mm via and each motor output through a "
+          f"0.25\\,mm neck about 3\\,mm long; by the IPC-2221 formula these carry about 1.8\\,A and 1.5\\,A for a 10\\,K rise, "
+          f"against 0.75\\,A peak and 0.33\\,A rms in the simulated moves and the 3\\,A firmware limit. ")
     return t + el
 
 
@@ -318,8 +322,8 @@ screws lumped at the joints, has its first vertical mode at {f(FE['arm_modes'][-
 {f(AM['freq_hz'][next(i for i, d in enumerate(AM['dominant_direction']) if 'in-plane' in d)], 0)}\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
 from the CAD inertias peak at {f(TQ['rows'][0]['peak'][0], 2) if TQ['rows'] else '-'} / {f(TQ['rows'][0]['peak'][1], 2) if TQ['rows'] else '-'}\,N\,m (shoulder / elbow)
 on the loaded extend and {f(TQ['rows'][1]['peak'][0], 2) if len(TQ['rows']) > 1 else '-'}\,N\,m at the shoulder on a 144\,deg rotation.
-The {len(DR)} delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 and
-E03; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
+The {len(DR)} delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 to
+E04; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
 block), ISO 7573/6433 (parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection;
 every requirement was measured on the delivered DXF: {", ".join(f"{d[0]} {d[1]}/{d[2]}" for d in DR)}, with {sum(d[4] for d in DR)} critique
 errors. An overlap check of each delivered sheet (text boxes from the glyph outlines against every other text and every line)

@@ -1,0 +1,32 @@
+{
+ "title": {
+  "title": "PCB FABRICATION DRAWING",
+  "subtitle": "Axis controller board WRH-E01, 6 layers",
+  "drawing_no": "WRH-E02",
+  "scale": "2:1",
+  "material": "FR-4, 1.6, 6 layers",
+  "mass": "-",
+  "doctype": "Fabrication drawing",
+  "tolerances": "Outline \u00b10.15; holes see note 7",
+  "texture": "-",
+  "owner": "Wafer Handling Robot Simulator"
+ },
+ "keep_out": [
+  [
+   400.0,
+   254.0,
+   586.0,
+   412.0
+  ]
+ ],
+ "notes": [
+  "1  Dimensions in mm. Board outline and holes from the KiCad board wrh-e01.kicad_pcb (Gerber X2 and Excellon files in cad/electronics/wrh-e01/fab).",
+  "2  Base material FR-4, Tg 150 \u00b0C min (IPC-4101/126 or equivalent), 6 layers, overall 1.6 \u00b1 10 %. Dielectric thicknesses nominal; the fabricator may adjust them to its own stack-up within the overall tolerance.",
+  "3  Copper finished: outer 70 \u00b5m (2 oz), inner 35 \u00b5m (1 oz). Surface finish ENIG.",
+  "4  Solder mask LPI green both sides; legend white, top. Track widths used: 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.8; min. clearance 0.2.",
+  "5  Vias: power and plane nets \u23000.6 / \u23000.3 drill, signals \u23000.45 / \u23000.2 drill (aspect ratio 8:1), tented both sides; thermal vias of the DRV8412 exposed pads \u23000.2 drill (KiCad footprint, plugged). Vias inside SMD pads (decoupling capacitors, regulators, current shunts) filled and capped, IPC-4761 type VII. Minimum annular ring 0.12.",
+  "6  Fabrication and acceptance IPC-6012 class 2, IPC-A-600 class 2. 100 % electrical test against the netlist.",
+  "7  Drill symbols mark every hole of a size; plated holes tolerance \u00b10.08, non-plated \u00b10.05."
+ ],
+ "S": 1.0
+}

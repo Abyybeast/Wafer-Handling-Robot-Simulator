@@ -1,11 +1,12 @@
-"""PCB drawings of the axis controller board WRH-E01: fabrication drawing WRH-E02 and assembly drawing WRH-E03,
+"""PCB drawings of the axis controller board WRH-E01: fabrication drawing WRH-E02 and assembly drawings WRH-E03 (top)
+and WRH-E04 (bottom, seen from below),
 from the routed KiCad board (cad/electronics/export_geom.py -> wrh-e01/board_geom.json). The schematic sheet
 WRH-E01 is exported by KiCad itself (kicad-cli sch export dxf / pdf).
 
 Board coordinates (KiCad, y down) map to the sheet with y up. Drill symbols per hole size (IPC-D-350 practice),
 drill table, stack-up table, board and mounting-hole dimensions (ISO 129-1).
 
-Run:  python cad/drawings/pcb_sheets.py [WRH-E02 WRH-E03]
+Run:  python cad/drawings/pcb_sheets.py [WRH-E02 WRH-E03 WRH-E04]
 """
 from __future__ import annotations
 
@@ -102,7 +103,9 @@ def wrhe02():
     W, H = G["w"], G["h"]
     ox, oy = 60.0, 395.0
     P = mapper(sh, ox, oy, k)
-    sh.msp.add_lwpolyline([P(0, 0), P(W, 0), P(W, H), P(0, H)], close=True, dxfattribs={"layer": "GEOMETRY"})
+    corners = [P(0, 0), P(W, 0), P(W, H), P(0, H)]
+    for a, b in zip(corners, corners[1:] + corners[:1]):      # four lines: the width requirement binds to the edges
+        sh.line(a, b)
     sh.text("TOP SIDE", (P(W / 2, 0)[0], P(W / 2, 0)[1] + 4 * S), h=3.5, align="BOTTOM_CENTER", move=0)
     # holes: mounting holes drawn, every hole marked with the symbol of its size
     rows = []
@@ -146,30 +149,46 @@ def wrhe02():
                 "4  Solder mask LPI green both sides; legend white, top. Track widths used: " + tw + "; min. clearance 0.2.",
                 "5  Vias: power and plane nets " + DIAM + "0.6 / " + DIAM + "0.3 drill, signals " + DIAM + "0.45 / " + DIAM + "0.2 drill "
                 "(aspect ratio 8:1), tented both sides; thermal vias of the DRV8412 exposed pads " + DIAM + "0.2 drill (KiCad "
-                "footprint, plugged). Minimum annular ring 0.12.",
+                "footprint, plugged). Vias inside SMD pads (decoupling capacitors, regulators, current shunts) filled and "
+                "capped, IPC-4761 type VII. Minimum annular ring 0.12.",
                 "6  Fabrication and acceptance IPC-6012 class 2, IPC-A-600 class 2. 100 % electrical test against the netlist.",
                 "7  Drill symbols mark every hole of a size; plated holes tolerance ±0.08, non-plated ±0.05."]
     t = {"title": "PCB FABRICATION DRAWING", "subtitle": "Axis controller board WRH-E01, 6 layers", "drawing_no": "WRH-E02",
          "scale": "2:1", "material": "FR-4, 1.6, 6 layers", "mass": "-", "doctype": "Fabrication drawing",
          "tolerances": "Outline ±0.15; holes see note 7", "texture": "-", "owner": OWNER}
-    sh.require("F1", "distance", W, [{"kind": "predicate", "type": "line", "region": [P(0, H / 2)[0] - 0.1, P(0, H)[1] - 0.1, P(0, H / 2)[0] + 0.1, P(0, 0)[1] + 0.1]},
+    sh.require("F1", "distance", W * k, [{"kind": "predicate", "type": "line", "region": [P(0, H / 2)[0] - 0.1, P(0, H)[1] - 0.1, P(0, H / 2)[0] + 0.1, P(0, 0)[1] + 0.1]},
                                      {"kind": "predicate", "type": "line", "region": [P(W, H / 2)[0] - 0.1, P(W, H)[1] - 0.1, P(W, H / 2)[0] + 0.1, P(W, 0)[1] + 0.1]}],
-               "board width 170 (gen_pcb.W)")
+               f"board width {W:g} (gen_pcb.W), view drawn at {k:g}:1")
     return sh, {"title": t, "keep_out": [(400.0, yb - 2.0, 586.0, 412.0)]}
 
 
-# ================================================================================================ WRH-E03
-def wrhe03():
+# ================================================================================================ WRH-E03 / E04
+def assembly(side):
+    """Assembly drawing of one side. The bottom side is drawn as seen from below (mirrored left to right)."""
     S = 1.0
     k = 3.0
-    sh = Sheet("WRH-E03", "PCB ASSEMBLY DRAWING, TOP", "A1", S)
+    top = side == "F"
+    sid = "WRH-E03" if top else "WRH-E04"
+    title = "PCB ASSEMBLY DRAWING, " + ("TOP" if top else "BOTTOM")
+    sh = Sheet(sid, title, "A1", S)
     W, H = G["w"], G["h"]
     ox, oy = 40.0, 560.0
-    P = mapper(sh, ox, oy, k)
-    sh.msp.add_lwpolyline([P(0, 0), P(W, 0), P(W, H), P(0, H)], close=True, dxfattribs={"layer": "GEOMETRY"})
+    P0 = mapper(sh, ox, oy, k)
+
+    def P(x, y):
+        return P0(x, y) if top else P0(W - x, y)
+    corners = [P(0, 0), P(W, 0), P(W, H), P(0, H)]
+    for a, b in zip(corners, corners[1:] + corners[:1]):      # four lines: the width requirement binds to the edges
+        sh.line(a, b)
+    y_lo, y_hi = sorted((P(0, 0)[1], P(0, H)[1]))
+    sh.require("F1", "distance", W * k, [{"kind": "predicate", "type": "line", "region": [x - 0.1, y_lo - 0.1, x + 0.1, y_hi + 0.1]}
+                                         for x in sorted((P(0, 0)[0], P(W, 0)[0]))],
+               f"board width {W:g} (gen_pcb.W), view drawn at {k:g}:1")
+    if not top:
+        sh.text("VIEWED FROM THE BOTTOM SIDE", (P(W / 2, 0)[0], P(W / 2, 0)[1] + 4 * S), h=3.5, align="BOTTOM_CENTER", move=0)
     n = 0
     for f in G["footprints"]:
-        if f["side"] != "F":
+        if f["side"] != side:
             continue
         for pr in f["fab"]:
             if pr[0] == "L":
@@ -185,18 +204,37 @@ def wrhe03():
         h = 2.5
         sh.text(f["ref"], P(f["x"], f["y"]), h=h, layer="TEXT", align="MIDDLE_CENTER", move=8.0)
         n += 1
-    sh.notes = ["1  Assembly to IPC-A-610 class 2, soldering J-STD-001, lead-free SAC305. Moisture-sensitive parts handled to J-STD-033.",
-                "2  Parts, values and footprints: bill of materials cad/electronics/wrh-e01 (KiCad netlist / BOM export).",
-                "3  Pin 1 and polarity as marked on the fabrication outlines (narrow lines); designators placed beside small parts.",
-                "4  Exposed pads of U2, U3, U4 (DRV8412) soldered to the thermal vias; void area below 25 %.",
-                f"5  {n} parts on the top side, none on the bottom side.",
-                "6  Conformal coating not required (atmosphere side of the drive, in the electronics box WRH-016)."]
-    t = {"title": "PCB ASSEMBLY DRAWING, TOP", "subtitle": "Axis controller board WRH-E01", "drawing_no": "WRH-E03",
+    n_top = sum(f["side"] == "F" for f in G["footprints"])
+    n_bot = sum(f["side"] == "B" for f in G["footprints"])
+    sides = f"5  {n_top} parts on the top side (WRH-E03), {n_bot} on the bottom side (WRH-E04)."
+    if top:
+        sh.notes = ["1  Assembly to IPC-A-610 class 2, soldering J-STD-001, lead-free SAC305. Moisture-sensitive parts handled to J-STD-033.",
+                    "2  Parts, values and footprints: bill of materials cad/electronics/wrh-e01 (KiCad netlist / BOM export).",
+                    "3  Pin 1 and polarity as marked on the fabrication outlines (narrow lines); designators placed beside small parts.",
+                    "4  Exposed pads of U2, U3, U4 (DRV8412) soldered to the thermal vias; void area below 25 %.",
+                    sides,
+                    "6  Conformal coating not required (atmosphere side of the drive, in the electronics box WRH-016)."]
+    else:
+        sh.notes = ["1  Assembly to IPC-A-610 class 2, soldering J-STD-001, lead-free SAC305. Bottom side reflowed first.",
+                    "2  Parts, values and footprints: bill of materials cad/electronics/wrh-e01 (KiCad netlist / BOM export).",
+                    "3  View from below: left and right are mirrored against the top view WRH-E03.",
+                    "4  R23, R26, R29, R32, R35, R38: 10 mOhm 2512 current shunts. The current-sense via in each shunt pad is "
+                    "plugged and capped (IPC-4761 type VII) so solder does not wick into it.",
+                    sides]
+    t = {"title": title, "subtitle": "Axis controller board WRH-E01", "drawing_no": sid,
          "scale": "3:1", "material": "see BOM", "mass": "-", "doctype": "Assembly drawing", "tolerances": "-", "texture": "-", "owner": OWNER}
     return sh, {"title": t}
 
 
-SHEETS = {"WRH-E02": wrhe02, "WRH-E03": wrhe03}
+def wrhe03():
+    return assembly("F")
+
+
+def wrhe04():
+    return assembly("B")
+
+
+SHEETS = {"WRH-E02": wrhe02, "WRH-E03": wrhe03, "WRH-E04": wrhe04}
 
 
 def main(ids):

@@ -37,7 +37,7 @@ def test_drive_has_no_interference():
     assert ck["drive"]["interference"] == []
 
 
-@pytest.mark.parametrize("sid", [f"WRH-{i:03d}" for i in range(1, 17)] + ["WRH-E02", "WRH-E03"])
+@pytest.mark.parametrize("sid", [f"WRH-{i:03d}" for i in range(1, 17)] + ["WRH-E02", "WRH-E03", "WRH-E04"])
 def test_delivered_sheet_has_no_overlap_and_passes_requirements(sid):
     d = ROOT / "cad" / "drawings" / sid
     ov = json.loads((d / "overlap.json").read_text())
