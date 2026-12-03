@@ -1,0 +1,72 @@
+{
+  "critique": [],
+  "critique_summary": {
+    "error": 0,
+    "info": 0,
+    "warning": 0
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": null,
+    "counts": {
+      "reopened": {
+        "Model": 313
+      },
+      "source": {
+        "Model": 313
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 20.092605605047844,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 313,
+      "old_entities": 313,
+      "removed": 0,
+      "unchanged": 313
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "B",
+    "info": 0,
+    "invalidity_ratio": 0.0,
+    "score": 92.0,
+    "warnings": 1
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 0,
+          "sample_handles": [
+            "73",
+            "91",
+            "96",
+            "AA",
+            "B4"
+          ]
+        },
+        "message": "7 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

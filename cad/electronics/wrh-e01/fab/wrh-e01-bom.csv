@@ -1,0 +1,58 @@
+Qty,References,Value,Footprint,MPN
+3,C1 C2 C3,100u 63V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Panasonic EEU-FR1J101 or equivalent
+2,C14 C15,22u 16V,Capacitor_SMD:C_1210_3225Metric,
+2,C20 C21,22u 10V,Capacitor_SMD:C_1210_3225Metric,
+11,C23 C24 C25 C26 C27 C29 C30 C87 C88 C90 C94,100n,Capacitor_SMD:C_0402_1005Metric,
+1,C28,4.7u,Capacitor_SMD:C_0805_2012Metric,
+2,C31 C32,12p,Capacitor_SMD:C_0402_1005Metric,
+12,C33 C34 C35 C36 C49 C50 C51 C52 C65 C66 C67 C68,100n 50V,Capacitor_SMD:C_0603_1608Metric,
+3,C37 C53 C69,22u 25V,Capacitor_SMD:C_0805_2012Metric,Murata GRM21BR61E226ME44
+12,C38 C39 C40 C41 C54 C55 C56 C57 C70 C71 C72 C73,1u 25V,Capacitor_SMD:C_0603_1608Metric,
+3,C4 C10 C16,4.7u 100V,Capacitor_SMD:C_1210_3225Metric,
+6,C43 C44 C59 C60 C75 C76,2.2u 100V,Capacitor_SMD:C_1210_3225Metric,
+15,C5 C11 C17 C45 C46 C47 C48 C61 C62 C63 C64 C77 C78 C79 C80,100n 100V,Capacitor_SMD:C_0603_1608Metric,
+6,C6 C12 C18 C42 C58 C74,100n,Capacitor_SMD:C_0603_1608Metric,
+4,C7 C13 C19 C22,1u,Capacitor_SMD:C_0603_1608Metric,
+2,C8 C9,22u 25V,Capacitor_SMD:C_1210_3225Metric,
+6,C81 C82 C83 C84 C85 C86,1n,Capacitor_SMD:C_0402_1005Metric,
+1,C89,10u,Capacitor_SMD:C_0805_2012Metric,
+3,C91 C92 C93,10n,Capacitor_SMD:C_0402_1005Metric,
+1,D1,SMAJ33A,Diode_SMD:D_SMA,Littelfuse SMAJ33A
+2,D2 D5,green,LED_SMD:LED_0603_1608Metric,
+1,D3,red,LED_SMD:LED_0603_1608Metric,
+1,D4,yellow,LED_SMD:LED_0603_1608Metric,
+1,F1,5A slow,Fuse:Fuse_2920_7451Metric,Littelfuse 2920L (hold 5 A) or equivalent
+1,FB1,600R@100MHz,Inductor_SMD:L_0603_1608Metric,Murata BLM18PG601SN1
+4,H1 H2 H3 H4,M3,MountingHole:MountingHole_3.2mm_M3_Pad_Via,
+1,J1,24V IN,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Phoenix Contact MKDS 1,5/2-5,08"
+1,J10,SWD,Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD,Samtec FTSH-105-01-L-DV-K
+1,J11,Z SENSORS,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal","Phoenix Contact MC 1,5/5-G-3,81"
+1,J2,THETA1 MOTOR,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal","Phoenix Contact MC 1,5/4-G-3,81"
+1,J3,THETA2 MOTOR,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal","Phoenix Contact MC 1,5/4-G-3,81"
+1,J4,Z MOTOR + BRAKE,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.81_1x06_P3.81mm_Horizontal","Phoenix Contact MC 1,5/6-G-3,81"
+1,J5,SPARE OUT,"Connector_Phoenix_MC:PhoenixContact_MC_1,5_2-G-3.81_1x02_P3.81mm_Horizontal","Phoenix Contact MC 1,5/2-G-3,81"
+1,J6,ENCODER 1,Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,JST B6B-PH-K
+1,J7,ENCODER 2,Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,JST B6B-PH-K
+2,J8 J9,CAN,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST B3B-PH-K
+1,JP1,TERM,Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,
+1,L10,22u,Inductor_SMD:L_Bourns-SRN8040_8x8.15mm,Bourns SRN8040 series
+1,L8,47u,Inductor_SMD:L_Bourns-SRN8040_8x8.15mm,Bourns SRN8040 series
+1,L9,33u,Inductor_SMD:L_Bourns-SRN8040_8x8.15mm,Bourns SRN8040 series
+4,R1 R3 R5 R50,100k,Resistor_SMD:R_0603_1608Metric,
+1,R2,9.09k,Resistor_SMD:R_0603_1608Metric,
+6,R23 R26 R29 R32 R35 R38,0.01 1W,Resistor_SMD:R_2512_6332Metric,Vishay WSL2512R0100FEA
+13,R24 R27 R30 R33 R36 R39 R45 R47 R49 R52 R53 R54 R55,1k,Resistor_SMD:R_0402_1005Metric,
+6,R25 R28 R31 R34 R37 R40,63.4k,Resistor_SMD:R_0402_1005Metric,
+1,R4,24.9k,Resistor_SMD:R_0603_1608Metric,
+3,R41 R42 R43,120,Resistor_SMD:R_0603_1608Metric,
+1,R51,6.8k,Resistor_SMD:R_0603_1608Metric,
+1,R6,43.2k,Resistor_SMD:R_0603_1608Metric,
+13,R7 R10 R11 R12 R15 R16 R17 R20 R21 R22 R44 R46 R48,10k,Resistor_SMD:R_0402_1005Metric,
+3,R8 R13 R18,27k,Resistor_SMD:R_0603_1608Metric,
+3,R9 R14 R19,1,Resistor_SMD:R_0603_1608Metric,
+1,U1,STM32G474RET6,Package_QFP:LQFP-64_10x10mm_P0.5mm,ST STM32G474RET6
+3,U2 U3 U4,DRV8412,Package_SO:HTSSOP-44-1EP_6.1x14mm_P0.635mm_EP5.2x14mm_Mask4.31x8.26mm_ThermalVias,TI DRV8412DDWR
+2,U5 U6,ADM3491E,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,Analog Devices ADM3491EARZ
+1,U7,TCAN332G,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,TI TCAN332GD
+3,U8 U9 U10,LMR36510ADDA,Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias,TI LMR36510ADDAR
+1,Y1,8MHz,Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm,"ECS-80-12-30B or equivalent, CL 12 pF"

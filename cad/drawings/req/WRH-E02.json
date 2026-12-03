@@ -1,0 +1,40 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "F1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      59.9,
+      154.9,
+      60.1,
+      395.1
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      399.9,
+      154.9,
+      400.1,
+      395.1
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "board width 170 (gen_pcb.W), view drawn at 2:1"
+   },
+   "target": {
+    "nominal": 340.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

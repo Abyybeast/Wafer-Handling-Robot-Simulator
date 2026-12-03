@@ -246,7 +246,8 @@ def main():
     if not os.environ.get("FR_RAW"):
         text = edit_dsn(open(dsn).read(), set(nets))
         open(dsn, "w").write(text)
-    if os.path.exists(ses):
+    reuse = os.environ.get("FR_REUSE_SES") == "1" and os.path.exists(ses)   # import a finished session again
+    if os.path.exists(ses) and not reuse:
         os.remove(ses)
     t0 = time.time()
     legacy = os.path.basename(JAR).startswith("freerouting-1.")
@@ -258,19 +259,25 @@ def main():
         settings(os.path.join(WORK, "freerouting"))
         cmd = ["java", "-Xmx4g", f"-Djava.io.tmpdir={WORK}", "-jar", os.path.abspath(JAR), "-de", dsn, "-do", ses,
                "-mp", str(PASSES), "--gui.enabled=false"]
-    log = open(os.path.join(WORK, f"freerouting{TAG}.log"), "w")
+    log = open(os.path.join(WORK, f"freerouting{TAG}{'-import' if reuse else ''}.log"), "w")
     try:
-        subprocess.run(cmd, cwd=WORK, stdout=log, stderr=subprocess.STDOUT, timeout=TIMEOUT, check=False)
+        if not reuse:
+            subprocess.run(cmd, cwd=WORK, stdout=log, stderr=subprocess.STDOUT, timeout=TIMEOUT, check=False)
     except subprocess.TimeoutExpired:
         print("Freerouting timed out", flush=True)
     elapsed = time.time() - t0
+    if reuse:                                               # time of the run that wrote the session, from its log
+        txt = open(os.path.join(WORK, f"freerouting{TAG}.log")).read()
+        elapsed = sum(60 * float(m or 0) + float(sec) for m, sec in
+                      re.findall(r"was completed in (?:(\d+) minute\(s\) )?([\d.]+) seconds", txt))
     if not os.path.exists(ses):
         sys.exit("Freerouting wrote no session file; see " + log.name)
     # the session holds every wire Freerouting may move (all but the fixed ones): the earlier free copper of the nets it
     # routed goes, the session's goes in. route.py's copper is locked and stays.
-    for t in list(board.GetTracks()):
-        if not t.IsLocked() and not done_by_route_py(t.GetNetname()):
-            board.Remove(t)
+    # the removed items stay referenced until the board is saved: a PCB_VIA freed from Python crashes pcbnew
+    gone = [t for t in board.GetTracks() if not t.IsLocked() and not done_by_route_py(t.GetNetname())]
+    for t in gone:
+        board.Remove(t)
     nt, nv = add_session(board, ses, nets)
     if not any(z.GetNetname() == "GND" and z.GetLayer() == pcbnew.F_Cu for z in board.Zones()):
         ground_pour(board, nets["GND"])

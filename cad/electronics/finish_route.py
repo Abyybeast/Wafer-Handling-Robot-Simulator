@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -151,6 +152,48 @@ class Finisher(route.Router):
         return nt, nv
 
 
+def remove_dangling(b, work, rounds=3):
+    """Vias joined to copper on one layer only and tracks with a free end (KiCad's via_dangling / track_dangling):
+    leftovers of rip-up and of stub vias the search did not leave through. Found with KiCad's DRC, removed, again."""
+    import re
+    removed, gone = 0, []           # removed items stay referenced: freeing a PCB_VIA from Python breaks pcbnew's typing
+    rpt = os.path.join(work, "dangling.rpt")
+    tmp = os.path.join(work, "dangling.kicad_pcb")
+    for _ in range(rounds):
+        b.Save(tmp)                  # DRC in another process: after WriteDRCReport, pcbnew hands Python untyped objects
+        subprocess.run([sys.executable, "-c", "import pcbnew, sys; c = pcbnew.LoadBoard(sys.argv[1]); "
+                        "pcbnew.ZONE_FILLER(c).Fill(c.Zones()); "
+                        "pcbnew.WriteDRCReport(c, sys.argv[2], pcbnew.EDA_UNITS_MILLIMETRES, True)", tmp, rpt],
+                       check=True)
+        spots = []
+        for block in open(rpt).read().split("\n["):
+            kind = block.split("]", 1)[0]
+            if kind not in ("via_dangling", "track_dangling"):
+                continue
+            m = re.search(r"@\(([-\d.]+) mm, ([-\d.]+) mm\): (Via|Track) \[([^\]]*)\] on ([^,\s]+)(?:, length ([\d.]+) mm)?",
+                          block)
+            if m:
+                spots.append((float(m.group(1)), float(m.group(2)), m.group(3), m.group(4), m.group(5),
+                              float(m.group(6)) if m.group(6) else None))
+        if not spots:
+            break
+        for t in list(b.GetTracks()):
+            is_via = t.Type() == pcbnew.PCB_VIA_T
+            for (x, y, kind, net, layer, length) in spots:
+                if t.GetNetname() != net or (kind == "Via") != is_via:
+                    continue
+                if not is_via and (t.GetLayerName() != layer or abs(route.mm(t.GetLength()) - length) > 0.0006):
+                    continue                               # the dangling track itself, not a neighbour at its end
+                pts = [t.GetPosition()] if is_via else [t.GetStart(), t.GetEnd()]
+                if any(abs(route.mm(q.x) - x) < 0.002 and abs(route.mm(q.y) - y) < 0.002 for q in pts):
+                    b.Remove(t)
+                    gone.append(t)
+                    removed += 1
+                    break
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    return removed
+
+
 def main():
     src = os.path.join(gen_pcb.OUT, f"wrh-e01{TAG}.kicad_pcb")
     board = pcbnew.LoadBoard(src)
@@ -159,6 +202,11 @@ def main():
     done, left = f.finish()
     out = os.path.join(gen_pcb.OUT, f"wrh-e01{FIN}.kicad_pcb")
     nt, nv = f.write_new(out)
+    if not ONLY_POWER:                                     # the final board: no dangling vias or track ends
+        board = pcbnew.LoadBoard(out)
+        nd = remove_dangling(board, os.environ.get("TMPDIR", "/tmp"))
+        board.Save(out)
+        print(f"removed {nd} dangling vias and tracks", flush=True)
     rep_src = os.path.join(gen_pcb.OUT, f"route_report{TAG}.json")
     rep = json.load(open(rep_src)) if os.path.exists(rep_src) else {}
     rep.update(finished_by_route_py=len(done), finish_tracks=nt, finish_vias=nv)

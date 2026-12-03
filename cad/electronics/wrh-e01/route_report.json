@@ -1,0 +1,13 @@
+{
+ "freerouting_s": 195.8,
+ "passes_max": 25,
+ "tracks_added": 1032,
+ "vias_added": 140,
+ "finished_by_route_py": 3,
+ "finish_tracks": 9,
+ "finish_vias": 2,
+ "router": "route.py (power nets) + Freerouting 1.9.0 (signals)",
+ "tracks": 1568,
+ "vias": 403,
+ "failed": []
+}
