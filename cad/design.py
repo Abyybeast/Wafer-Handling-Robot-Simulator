@@ -263,6 +263,9 @@ PART_MATERIAL = {
 
 D = {k: v for (_, k, v, _, _) in ROWS}
 
+AUTHOR = "Afif Cahya Kautsar"          # every credit: title-block creator, legal owner and approver, DXF $LASTSAVEDBY,
+                                       # PDF Author, FreeCAD CreatedBy, STEP author, KiCad title-block company, report
+
 
 def stations():
     return [dict(s, angle=math.radians(s["angle_deg"])) for s in PARAMS["stations"]]

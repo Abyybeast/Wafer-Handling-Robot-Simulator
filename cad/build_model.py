@@ -17,6 +17,7 @@ Writes:
 """
 import json
 import math
+import re
 import os
 import sys
 import time
@@ -67,6 +68,7 @@ def world(r, tr=TR):
 
 # ------------------------------------------------------------------------------------------------ FreeCAD document
 doc = App.newDocument("WaferRobotCell")
+doc.CreatedBy = doc.LastModifiedBy = design.AUTHOR
 pose = doc.addObject("Spreadsheet::Sheet", "Pose")
 pose_rows = [("th_1", math.degrees(t1), "deg, upper arm angle (theta 1)"), ("th_2", math.degrees(t2), "deg, elbow angle (theta 2)"),
              ("L_1", D["L1"], "mm"), ("L_2", D["L2"], "mm"), ("d_w", D["d_w"], "mm, wrist to wafer centre"),
@@ -162,6 +164,19 @@ doc.saveAs(fcstd)
 # colours, transparency and visibility: cad/style_model.py (FreeCAD GUI), run after this script
 
 # ------------------------------------------------------------------------------------------------ STEP
+App.ParamGet("User parameter:BaseApp/Preferences/Mod/Part/STEP").SetString("Author", design.AUTHOR)   # read by Import.export
+STEP_AUTHOR = re.compile(r"(FILE_NAME\('[^']*','[^']*',\(\s*)'[^']*'")
+
+
+def step_author(path):
+    """Shape.exportStep writes the author 'FreeCAD' whatever the preference: put design.AUTHOR in the FILE_NAME header."""
+    with open(path, encoding="utf-8", newline="") as fh:
+        txt = fh.read()
+    head, sep, rest = txt.partition("ENDSEC;")
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(STEP_AUTHOR.sub(lambda m: m.group(1) + "'" + design.AUTHOR + "'", head, count=1) + sep + rest)
+
+
 Import.export([robot_part, cell_part], os.path.join(HERE, "step", "assembly.step"))
 groups = {}
 for r in ALL:
@@ -188,6 +203,10 @@ fe_info = {}
 for k, s in FE.items():
     s.exportStep(os.path.join(HERE, "step", "fe", k + ".step"))
     fe_info[k] = {"solids": len(s.Solids), "volume_mm3": s.Volume}
+for dp, _, fs in os.walk(os.path.join(HERE, "step")):
+    for f_ in fs:
+        if f_.endswith(".step"):
+            step_author(os.path.join(dp, f_))
 print("FE solids:", fe_info)
 
 # ------------------------------------------------------------------------------------------------ mass properties

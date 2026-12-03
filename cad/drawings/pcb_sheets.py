@@ -19,10 +19,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from sheetlib import CAD, Sheet  # noqa: E402
 from sheets import DIAM, finish_sheet  # noqa: E402
+import design  # noqa: E402  (on the path through sheetlib)
 
 G = json.loads((CAD / "electronics" / "wrh-e01" / "board_geom.json").read_text())
 REPORT = json.loads((CAD / "electronics" / "wrh-e01" / "route_report.json").read_text())
-OWNER = "Wafer Handling Robot Simulator"
+OWNER = design.AUTHOR
 
 
 def mapper(sh, ox, oy, k):

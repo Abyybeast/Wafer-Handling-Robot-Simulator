@@ -8,7 +8,7 @@
     (title "WRH-E01 AXIS CONTROLLER")
     (date "2026-12-02")
     (rev "A")
-    (company "Wafer Handling Robot Simulator")
+    (company "Afif Cahya Kautsar")
     (comment 1 "KBM-35 / KBM-25 drives, Z stepper and brake, BiSS-C encoders, CAN FD")
     (comment 2 "Generated from cad/electronics/netlist.py; netlist checked against the source (verify.py)")
   )

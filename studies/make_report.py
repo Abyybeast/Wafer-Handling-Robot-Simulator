@@ -154,10 +154,11 @@ tex = rf"""\documentclass[10pt,a4paper]{{article}}
 \usepackage[margin=18mm]{{geometry}}
 \usepackage{{graphicx,booktabs,amsmath,longtable,array,xcolor,url,caption}}
 \usepackage[hidelinks]{{hyperref}}
+\hypersetup{{pdfauthor={{Afif Cahya Kautsar}}}}
 \captionsetup{{font=small,labelfont=bf}}
 \setlength{{\parskip}}{{3pt}}\setlength{{\parindent}}{{0pt}}
 \title{{\vspace{{-12mm}}Wafer Handling Robot Simulator:\\ Motion, Slip, Throughput and Troubleshooting of a Vacuum Transfer Robot}}
-\author{{Technical report, portfolio project (equipment engineering)}}
+\author{{Afif Cahya Kautsar\\ \small Technical report, portfolio project (equipment engineering)}}
 \date{{December 2026}}
 \begin{{document}}
 \maketitle

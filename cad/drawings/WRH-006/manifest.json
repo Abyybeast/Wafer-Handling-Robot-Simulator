@@ -18,15 +18,15 @@
     "markdown": {
       "filename": "acceptance.md",
       "format": "md",
-      "sha256": "b894d86e28f5c93dfa0c2adade6f8cf6c6d3393eaacacd88e22a67e7fe23e7a0",
-      "size_bytes": 466,
+      "sha256": "116eaaf307a8c5096c3a4064a558413a0526ac0068611164f1eda15df5392732",
+      "size_bytes": 477,
       "status": "created"
     },
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "2c795ac7fbdf8a24630a1be4f8f7eee12dc9ab6b264b03de96b120d19491d945",
-      "size_bytes": 3813,
+      "sha256": "1c92213f82f90bd809fe9a34d7e191cd30c545b78001fa85912f5405d5790450",
+      "size_bytes": 3891,
       "status": "created"
     },
     "requirements_digest": "sha256:74a1ed4da3ec68c625583cf23f59754528933b29e482c63ffbe18529bac686f4",
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "cb1bf30113d1789608cf25f9198650ee0813811d3237caedc29d53fcc0918faa",
-      "size_bytes": 630977,
+      "sha256": "d4cb8e75d87ea42effa930ee4c1f9ceb9e235c41bfb0fd2d5c9c39aeb3214c13",
+      "size_bytes": 740297,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "4feb45e842985b4374073220b41ba7c471d7d328919df38ff11b1c93b057b478",
-      "size_bytes": 1098861,
+      "sha256": "2883da77c7c117438ce7888260b51ef664a1214f3924ef8e3c4b3c99cc74c21f",
+      "size_bytes": 1255936,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "2144507d677b483ae776fc5528af6374a1dda2f4d6fbefae62c682c56bd81bdd",
-      "size_bytes": 91608,
+      "sha256": "aba1d032a530c60a0e6ea9bc7499d9eefef058b8d5aef85364b7c1dc90beb985",
+      "size_bytes": 81795,
       "status": "created"
     }
   ],
@@ -3650,10 +3650,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "645",
-        "651"
+        "63F",
+        "64B"
       ],
-      "message": "Lines 645 and 651 have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 63F and 64B have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3671,10 +3671,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "645",
-        "64E"
+        "63F",
+        "648"
       ],
-      "message": "Lines 645 and 64E have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 63F and 648 have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3692,10 +3692,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "64E",
-        "682"
+        "648",
+        "67C"
       ],
-      "message": "Lines 64E and 682 have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 648 and 67C have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3713,10 +3713,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "651",
-        "681"
+        "64B",
+        "67B"
       ],
-      "message": "Lines 651 and 681 have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 64B and 67B have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3734,10 +3734,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "659",
-        "68C"
+        "653",
+        "686"
       ],
-      "message": "Lines 659 and 68C have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 653 and 686 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3755,10 +3755,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "659",
-        "69D"
+        "653",
+        "697"
       ],
-      "message": "Lines 659 and 69D have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 653 and 697 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3776,10 +3776,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "689",
-        "69F"
+        "683",
+        "699"
       ],
-      "message": "Lines 689 and 69F have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 683 and 699 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3797,10 +3797,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "68A",
-        "6A0"
+        "684",
+        "69A"
       ],
-      "message": "Lines 68A and 6A0 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 684 and 69A have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3818,10 +3818,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "68B",
-        "6A1"
+        "685",
+        "69B"
       ],
-      "message": "Lines 68B and 6A1 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 685 and 69B have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3839,10 +3839,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "68C",
-        "69D"
+        "686",
+        "697"
       ],
-      "message": "Lines 68C and 69D have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 686 and 697 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3860,10 +3860,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "68D",
-        "69E"
+        "687",
+        "698"
       ],
-      "message": "Lines 68D and 69E have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 687 and 698 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3881,10 +3881,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "68E",
-        "698"
+        "688",
+        "692"
       ],
-      "message": "Lines 68E and 698 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 688 and 692 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3902,10 +3902,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "68F",
-        "699"
+        "689",
+        "693"
       ],
-      "message": "Lines 68F and 699 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 689 and 693 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3923,10 +3923,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "690",
-        "69B"
+        "68A",
+        "695"
       ],
-      "message": "Lines 690 and 69B have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 68A and 695 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3944,10 +3944,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "691",
-        "69A"
+        "68B",
+        "694"
       ],
-      "message": "Lines 691 and 69A have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 68B and 694 have endpoints 0.424 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3965,10 +3965,10 @@
       },
       "focus": "untrimmed_corner",
       "handles": [
-        "7CA",
-        "7CE"
+        "7C4",
+        "7C8"
       ],
-      "message": "Lines 7CA and 7CE have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "message": "Lines 7C4 and 7C8 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
       "severity": "warning"
     },
     {
@@ -3979,7 +3979,7 @@
         "displayed_text": "(606)",
         "displayed_value": 606.0,
         "geometric_value": null,
-        "handle": "70E",
+        "handle": "708",
         "layer": "DIM",
         "measurement": 606.0,
         "reason": "a measured point lies on no feature",
@@ -3989,9 +3989,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "70E"
+        "708"
       ],
-      "message": "Dimension 70E (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 708 (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     }
   ],
@@ -4002,9 +4002,9 @@
   },
   "document": {
     "backend": "ezdxf",
-    "document_id": "e4e8335482e04edcaddf2d444784e2a5",
+    "document_id": "1511e5897b0541d8a0b04129cab059c5",
     "name": "WRH-006_final.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-006_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-006_final.dxf",
     "revision": 2
   },
   "dxf_export": {
@@ -4012,7 +4012,7 @@
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-02T21:47:55.444627+00:00",
+  "generated_at": "2026-12-03T14:28:28.971263+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -4025,10 +4025,10 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 2544
+        "Model": 2538
       },
       "source": {
-        "Model": 2544
+        "Model": 2538
       }
     },
     "differences": [],
@@ -4039,10 +4039,10 @@
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 2544,
-      "old_entities": 2544,
+      "new_entities": 2538,
+      "old_entities": 2538,
       "removed": 0,
-      "unchanged": 2544
+      "unchanged": 2538
     },
     "tolerance": 1e-06
   },
@@ -4073,13 +4073,13 @@
     ],
     "not_checked": [],
     "reason": null,
-    "records": 2544,
+    "records": 2538,
     "spaces": [
       "Model",
       "Layout1"
     ]
   },
-  "report_hash": "2c795ac7fbdf8a24630a1be4f8f7eee12dc9ab6b264b03de96b120d19491d945",
+  "report_hash": "1c92213f82f90bd809fe9a34d7e191cd30c545b78001fa85912f5405d5790450",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -4097,26 +4097,26 @@
   },
   "source_document": {
     "name": "WRH-006_final.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-006_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-006_final.dxf",
     "saved": true
   },
   "spec_hash": null,
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 832.45,
-    "export_dxf_ms": 111.91,
-    "export_pdf_ms": 3263.23,
-    "export_png_ms": 3149.8,
-    "source_ms": 456.85,
-    "total_ms": 12402.84,
-    "validation_ms": 4438.95
+    "acceptance_ms": 1413.89,
+    "export_dxf_ms": 281.61,
+    "export_pdf_ms": 9820.65,
+    "export_png_ms": 7206.19,
+    "source_ms": 1299.28,
+    "total_ms": 29866.23,
+    "validation_ms": 9270.0
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "916e2f6fc7076b9baadab9344e460a78e4969cda71b251b49624cdbd256db1dd",
-    "size_bytes": 85777,
+    "sha256": "c1e5a9c5a35e5e433e65455dc0e8b7693ef17d5694fce277cae36f45aae9be7c",
+    "size_bytes": 89547,
     "status": "created"
   },
   "validator": {
@@ -4126,11 +4126,11 @@
         "detail": {
           "real_dim_count": 3,
           "sample_handles": [
-            "995",
-            "99A",
-            "9CD",
-            "9D2",
-            "9FA"
+            "98F",
+            "994",
+            "9C7",
+            "9CC",
+            "9F4"
           ]
         },
         "message": "20 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",

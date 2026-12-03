@@ -18,15 +18,15 @@
     "markdown": {
       "filename": "acceptance.md",
       "format": "md",
-      "sha256": "9a4a97141c076609a970a5143b146606bbc671448c94429e3532eb5a7ef76843",
-      "size_bytes": 459,
+      "sha256": "a2b7dd003e57ba24bb225c81aff2dcc7321cbbd0eae21c38b5340329b6164d44",
+      "size_bytes": 470,
       "status": "created"
     },
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "f9bfc80aea8af5450b5473f03353ef1b1f94d441c497e00dea538bc1546951c3",
-      "size_bytes": 3804,
+      "sha256": "2b1510a0e1cb675c33d62fefaace023986e3b903b1923192554a24f3432ca86d",
+      "size_bytes": 3882,
       "status": "created"
     },
     "requirements_digest": "sha256:8ac3062766b6e1b06a9d80c20a42a9c678f9103abb247f9d0775fde7ffd405e9",
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "f36ad305c4bde400a8de30edf4007e3128d7078118443c353149072ccf16cc54",
-      "size_bytes": 180239,
+      "sha256": "143dd833883048b0f7f4c234aa5d0cf3406b129a50241367ee9a877b6be92969",
+      "size_bytes": 213708,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "9aaea3f1037d4c496001f9ebfcb83a69acbb1aeffe61b892630040c7a5b1d816",
-      "size_bytes": 471147,
+      "sha256": "9547eeb1508167a2874f331d003b050d52644857cffc84790aa468b9cbf7c8ac",
+      "size_bytes": 467431,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "6dcdaeb6466aab64be65976cc67b1c8184a73cb4b4f54f5471f9bc9c3756b4e3",
-      "size_bytes": 31414,
+      "sha256": "9cc2183807fc29f4d7859fda5459b90f4e0c210eb91efb4e339cc89af425aa35",
+      "size_bytes": 28632,
       "status": "created"
     }
   ],
@@ -301,17 +301,17 @@
   },
   "document": {
     "backend": "ezdxf",
-    "document_id": "73159e2933f84c7f939305fce2a16551",
+    "document_id": "7d233b92672943bf92ff387d5a031608",
     "name": "WRH-E03_final.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-E03_final.dxf",
-    "revision": 3
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-E03_final.dxf",
+    "revision": 2
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-03T09:27:13.931415+00:00",
+  "generated_at": "2026-12-03T14:38:45.030426+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -378,7 +378,7 @@
       "Layout1"
     ]
   },
-  "report_hash": "f9bfc80aea8af5450b5473f03353ef1b1f94d441c497e00dea538bc1546951c3",
+  "report_hash": "2b1510a0e1cb675c33d62fefaace023986e3b903b1923192554a24f3432ca86d",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -396,26 +396,26 @@
   },
   "source_document": {
     "name": "WRH-E03_final.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-E03_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-E03_final.dxf",
     "saved": true
   },
   "spec_hash": null,
   "status": "success",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 178.85,
-    "export_dxf_ms": 38.74,
-    "export_pdf_ms": 1141.76,
-    "export_png_ms": 911.47,
-    "source_ms": 115.73,
-    "total_ms": 3724.44,
-    "validation_ms": 1303.02
+    "acceptance_ms": 394.29,
+    "export_dxf_ms": 71.53,
+    "export_pdf_ms": 3589.44,
+    "export_png_ms": 1471.93,
+    "source_ms": 222.8,
+    "total_ms": 8154.88,
+    "validation_ms": 2231.11
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "22b817eae3a2a587024bf1e3bfc3795712461bef0a24abe5b5784592809eaeb9",
-    "size_bytes": 1760,
+    "sha256": "5a55a62d6b2f289134a6796539f6ffd095fba2b52a3bdf94432ec5bbf8fc85c1",
+    "size_bytes": 1831,
     "status": "created"
   },
   "validator": {

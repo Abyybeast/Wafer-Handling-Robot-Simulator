@@ -12,6 +12,7 @@ import copy
 import json
 import math
 import os
+import sys
 import uuid
 
 from kiutils.items.common import Effects, Font, Justify, Position, Property
@@ -22,6 +23,8 @@ from kiutils.symbol import SymbolLib
 import netlist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from design import AUTHOR  # noqa: E402  (cad/design.py: the one name for every credit field)
 OUT = os.path.join(HERE, "wrh-e01")
 LIBDIR = "/usr/share/kicad/symbols"
 G = 1.27                      # schematic grid
@@ -205,7 +208,7 @@ def write():
     from kiutils.items.common import TitleBlock
     sch.titleBlock = TitleBlock()
     sch.titleBlock.title = "WRH-E01 AXIS CONTROLLER"
-    sch.titleBlock.company = "Wafer Handling Robot Simulator"
+    sch.titleBlock.company = AUTHOR
     sch.titleBlock.revision = "A"
     sch.titleBlock.date = "2026-12-02"
     sch.titleBlock.comments = {1: "KBM-35 / KBM-25 drives, Z stepper and brake, BiSS-C encoders, CAN FD",

@@ -21,6 +21,8 @@ from ezdxf.addons.drawing.matplotlib import MatplotlibBackend  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from sheet_index import SHEETS  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from design import AUTHOR  # noqa: E402
 
 SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594), "A0": (1189, 841)}
 BLUE = "#123f6b"          # Prussian blue paper
@@ -57,8 +59,9 @@ def render(sid, src="delivered", style="blueprint", box=None, dpi=None, out=None
     if out is None:
         d = HERE / sid
         d.mkdir(exist_ok=True)
-        fig.savefig(d / f"{sid}_{style}.pdf", facecolor=fig.get_facecolor())
-        fig.savefig(d / f"{sid}_{style}.png", dpi=dpi or {"A3": 150, "A2": 150, "A1": 110, "A0": 80}[info["size"]], facecolor=fig.get_facecolor())
+        fig.savefig(d / f"{sid}_{style}.pdf", facecolor=fig.get_facecolor(), metadata={"Author": AUTHOR})
+        fig.savefig(d / f"{sid}_{style}.png", dpi=dpi or {"A3": 150, "A2": 150, "A1": 110, "A0": 80}[info["size"]], facecolor=fig.get_facecolor(),
+                    metadata={"Author": AUTHOR})
         out = d / f"{sid}_{style}.png"
     else:
         fig.savefig(out, dpi=dpi or 200, facecolor=fig.get_facecolor())

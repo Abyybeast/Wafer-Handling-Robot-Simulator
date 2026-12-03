@@ -27,7 +27,7 @@ REQ.mkdir(exist_ok=True)
 META = VIEWS["_meta"]
 MP = json.loads((CAD / "mass_properties.json").read_text())
 MASS = {c["id"]: c["mass_kg"] for g, v in MP.items() if not g.startswith("_") for c in v["components"]}
-OWNER = "Wafer Handling Robot Simulator"
+OWNER = design.AUTHOR
 DIAM = "⌀"
 DEPTH = "↧"
 

@@ -73,6 +73,7 @@ def main():
     doc = App.openDocument(path)
     Gui.ActiveDocument = Gui.getDocument(doc.Name)
     n = style(doc)
+    doc.CreatedBy = doc.LastModifiedBy = design.AUTHOR
     v = Gui.ActiveDocument.activeView()
     v.viewIsometric()
     v.fitAll()

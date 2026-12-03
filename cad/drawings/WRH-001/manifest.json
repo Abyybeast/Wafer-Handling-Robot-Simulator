@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "10dd4c85bff78994217b131c3c03cea141821f8ad6f140a9ecab082ee32f35cd",
+      "sha256": "08bb0129b508c51c95d00c17d2e711ddfefd9b063aa095a71bde731ff70aa182",
       "size_bytes": 12288,
       "status": "created"
     },
@@ -38,27 +38,29 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "af1969e85da628e1af6b00b1c1192f2edf86a1af51b2c6696817b1c230d09025",
-      "size_bytes": 932437,
+      "sha256": "d3d8f9bd8c7aa58d2c4e387b13bc8e98532af1ff571642c8f553a696305762b9",
+      "size_bytes": 932440,
       "status": "created"
     },
     {
+      "error": "[Errno 22] Invalid argument: 'D:\\\\Wafer Handling\\\\cad\\\\drawings\\\\WRH-001\\\\drawing.pdf'",
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "e62ebbc35e7bb567ac16a381b2bbc879aba0dc8d6ec34727bcba5ef4fa73def2",
-      "size_bytes": 1222514,
-      "status": "created"
+      "sha256": "16b09d495e3a9a8e963c5f3860ce994f05fefbb71a1674d344a3a603300f8044",
+      "size_bytes": 1220445,
+      "status": "failed"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "4eb1aa92ec0a8f165ab5038baff0b87f1dbb5d418bde5ed299d4ea2544fcf170",
-      "size_bytes": 143477,
+      "sha256": "ef820dabd4db755b2b83eb36fc017a8a8e14528857c79ea1f56a1714ab7534db",
+      "size_bytes": 143452,
       "status": "created"
     }
   ],
   "backend": "ezdxf",
   "blocking": [
+    "export: pdf failed",
     "score: 0.0 < min_score 90.0"
   ],
   "build": {
@@ -1115,14 +1117,14 @@
     "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
     "name": "WRH-001_final.dxf",
     "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-001_final.dxf",
-    "revision": 6
+    "revision": 8
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-03T14:01:39.621703+00:00",
+  "generated_at": "2026-12-03T14:22:24.508199+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -1189,7 +1191,7 @@
       "Layout1"
     ]
   },
-  "report_hash": "10dd4c85bff78994217b131c3c03cea141821f8ad6f140a9ecab082ee32f35cd",
+  "report_hash": "08bb0129b508c51c95d00c17d2e711ddfefd9b063aa095a71bde731ff70aa182",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -1211,16 +1213,16 @@
     "saved": true
   },
   "spec_hash": null,
-  "status": "failed_validation",
+  "status": "failed_export",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 1079.61,
-    "export_dxf_ms": 236.62,
-    "export_pdf_ms": 6901.25,
-    "export_png_ms": 4517.57,
-    "source_ms": 800.88,
-    "total_ms": 19696.14,
-    "validation_ms": 5815.52
+    "acceptance_ms": 1970.68,
+    "export_dxf_ms": 332.49,
+    "export_pdf_ms": 8741.31,
+    "export_png_ms": 7031.72,
+    "source_ms": 1198.23,
+    "total_ms": 28842.58,
+    "validation_ms": 9124.6
   },
   "validation_artifact": {
     "filename": "validation.json",

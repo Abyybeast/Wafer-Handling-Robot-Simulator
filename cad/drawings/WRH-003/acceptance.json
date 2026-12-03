@@ -2,10 +2,10 @@
   "accepted": true,
   "artifact": {
     "dxf_version": "AC1032",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-003/drawing.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-003\\drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "d60c7907c94ebffbe65f113db9e2af7203a5eb013bc2232c57b7ba50aa266b7e",
-    "size_bytes": 154276
+    "sha256": "c32d58976f2a6df04599b8f9bbbd2d4ec5563f3c9538be968e54d69722398499",
+    "size_bytes": 183133
   },
   "blocking": [],
   "comparison": [
@@ -87,14 +87,14 @@
     "backend": "file",
     "document_id": null,
     "name": "drawing.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-003/drawing.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-003\\drawing.dxf",
     "revision": null
   },
   "evidence": {
-    "document_id": "4486fd4a95784efc8db059d5c71fb6f8",
-    "measured_at": "2026-12-02T19:54:52.437024+00:00",
-    "revision": 5,
-    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-003/drawing.dxf"
+    "document_id": "3b3fc11991004383ba7e184c2f02b54d",
+    "measured_at": "2026-12-03T14:24:37.473235+00:00",
+    "revision": 2,
+    "source": "D:\\Wafer Handling\\cad\\drawings\\WRH-003\\drawing.dxf"
   },
   "findings": [],
   "legacy": null,
@@ -646,10 +646,10 @@
   "schema_version": 1,
   "source_document": {
     "backend": "ezdxf",
-    "document_id": "4486fd4a95784efc8db059d5c71fb6f8",
+    "document_id": "3b3fc11991004383ba7e184c2f02b54d",
     "name": "WRH-003_final.dxf",
-    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-003_final.dxf",
-    "revision": 5
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-003_final.dxf",
+    "revision": 2
   },
   "stale": false,
   "stale_reason": null,

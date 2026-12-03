@@ -40,6 +40,13 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 - Colours and visibility are written by `cad/style_model.py`, which runs in the FreeCAD GUI. FreeCAD 1.0 does not
   read a hand-written `GuiDocument.xml`; the earlier files opened with every part hidden or grey. Run it after every
   `build_model.py`.
+- Credits: every credit field carries `design.AUTHOR` (Afif Cahya Kautsar). That covers the title-block Created by,
+  Legal owner and Approved by, the DXF `$LASTSAVEDBY`, the Author metadata of the sheet and blueprint PDF/PNG, FreeCAD
+  CreatedBy, the STEP FILE_NAME author, the KiCad title-block company, and the report author. Not yet regenerated:
+  `cad/electronics/wrh-e01/wrh-e01.pdf` and `wrh-e01_blueprint.pdf` still print the old company until `fab.py` runs
+  under KiCad 7. The company field was set by hand in the `.kicad_sch` and the netlist and BOM XML, because
+  `gen_sch.py` writes new UUIDs on every run. The `drawing.pdf` that `drawing_deliver` writes has no Author: its sha256
+  is in `manifest.json`, so it is not patched afterwards.
 
 ## Estimates still in the model (replace with vendor data when you have it)
 

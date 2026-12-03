@@ -9,7 +9,7 @@
   "doctype": "Assembly drawing",
   "tolerances": "-",
   "texture": "-",
-  "owner": "Wafer Handling Robot Simulator"
+  "owner": "Afif Cahya Kautsar"
  },
  "notes": [
   "1  Assembly to IPC-A-610 class 2, soldering J-STD-001, lead-free SAC305. Bottom side reflowed first.",

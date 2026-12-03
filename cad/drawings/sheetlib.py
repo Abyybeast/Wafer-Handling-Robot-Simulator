@@ -115,6 +115,7 @@ class Sheet:
         self.W, self.H = SIZES[size]
         doc = ezdxf.new("R2018", setup=["linetypes"], units=4)
         doc.header["$MEASUREMENT"] = 1
+        doc.header["$LASTSAVEDBY"] = design.AUTHOR
         doc.header["$LUNITS"] = 2
         doc.header["$INSUNITS"] = 4
         doc.header["$LTSCALE"] = S
@@ -647,8 +648,8 @@ def title_block(sh, f):
     cell(160, 180, 10, 24, "Lang.", "en")
     cell(0, 50, 24, 34, "Document type", f.get("doctype", "Detail drawing"), 2.5)
     cell(50, 92, 24, 34, "Document status", f.get("status", "Issued for study"), 2.5)
-    cell(92, 136, 24, 34, "Created by", f.get("creator", "cad/drawings/sheets.py"), 1.8)
-    cell(136, 180, 24, 34, "Approved by", f.get("approver", "not approved"), 2.5)
+    cell(92, 136, 24, 34, "Created by", f.get("creator", design.AUTHOR), 2.5)
+    cell(136, 180, 24, 34, "Approved by", f.get("approver", design.AUTHOR), 2.5)
     cell(0, 70, 34, 46, "MATERIAL", f.get("material", ""), 2.5)
     cell(70, 98, 34, 46, "Mass", f.get("mass", ""), 2.5)
     cell(98, 122, 34, 46, "SCALE", f["scale"], 3.5)

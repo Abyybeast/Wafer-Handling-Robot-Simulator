@@ -19,6 +19,8 @@ HERE = Path(__file__).resolve().parent
 SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594), "A0": (1189, 841)}
 sys.path.insert(0, str(HERE))
 from sheet_index import SHEETS as _IDX  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from design import AUTHOR  # noqa: E402
 SHEETS = {k: (v["size"], v["S"]) for k, v in _IDX.items()}
 
 
@@ -40,8 +42,8 @@ def plot(sid):
     ax.axis("off")
     out = HERE / sid
     out.mkdir(exist_ok=True)
-    fig.savefig(out / f"{sid}_sheet.pdf")
-    fig.savefig(out / f"{sid}_sheet.png", dpi={"A3": 150, "A2": 150, "A1": 110, "A0": 80}[size])
+    fig.savefig(out / f"{sid}_sheet.pdf", metadata={"Author": AUTHOR})
+    fig.savefig(out / f"{sid}_sheet.png", dpi={"A3": 150, "A2": 150, "A1": 110, "A0": 80}[size], metadata={"Author": AUTHOR})
     plt.close(fig)
     print(sid, "->", out / f"{sid}_sheet.pdf")
 
