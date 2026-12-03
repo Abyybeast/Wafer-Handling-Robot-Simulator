@@ -69,6 +69,11 @@ DRV = R.get("drive", {})
 EL = ROOT / "cad" / "electronics" / "wrh-e01"
 RT = json.loads((EL / "route_report.json").read_text()) if (EL / "route_report.json").exists() else {}
 DRC = json.loads((EL / "drc.json").read_text()) if (EL / "drc.json").exists() else {}
+
+
+def _copper_viol():
+    k = DRC.get("by_kind", {})
+    return sum(v for n, v in k.items() if n not in ("track_dangling", "unconnected_items", "lib_footprint_issues", "lib_footprint_mismatch"))
 SCH = json.loads((EL / "wrh-e01.overlap.json").read_text()) if (EL / "wrh-e01.overlap.json").exists() else {}
 OVL = 0
 for sid in _SHEETS:
@@ -119,10 +124,12 @@ def _drive_tex():
           f"datasheet allows 10\\,m$\\Omega$ or 100\\,mV at most on the low side) through the internal amplifiers at gain 32, "
           f"$\\pm$5.2\\,A full scale; each DRV8412 has its own analog ground, joined to GND through 1\\,$\\Omega$ as its datasheet asks. The schematic is generated from a netlist written in code and "
           f"KiCad's own netlist of it equals the source on every pin; {SCH.get('words', 0)} texts on the plotted schematic, "
-          f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm four-layer board (GND plane on In1; on In2 a +24\\,V "
-          f"plane under the bridges, regulators and connectors and signal tracks in the rest; 2\\,oz outer copper for 3\\,A phase current) was routed by a grid router of our own, since Freerouting could not be run "
+          f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm six-layer board (GND plane on In1; signal layers In2 and In3; on In4 a +24\\,V "
+          f"plane under the bridges, regulators and connectors and signal tracks in the rest; 2\\,oz outer copper carries the 3\\,A phase current, "
+          f"and the phase tracks stay on the outer layers) was routed by a grid router of our own, since Freerouting could not be run "
           f"here: {RT.get('tracks', 0)} track segments and {RT.get('vias', 0)} vias, {len(RT.get('failed', []))} connections left open by "
-          f"the router; KiCad's DRC reports {DRC.get('violations', '-')} violations and {DRC.get('unconnected', '-')} unconnected pads. ")
+          f"the router. KiCad's DRC finds {_copper_viol()} clearance, short or hole violations, "
+          f"{DRC.get('by_kind', {}).get('track_dangling', 0)} dangling track ends and {DRC.get('unconnected', '-')} unconnected pads. ")
     return t + el
 
 

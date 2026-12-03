@@ -90,9 +90,9 @@
     if (C.elec) {
       const E = C.elec;
       box.append(el("h3", {}, "8. Axis controller board WRH-E01"));
-      box.append(el("p", {}, "4 layers, " + E.board.w + " x " + E.board.h + " mm, " + E.board.parts + " parts. Router (own code): " + (E.route ? E.route.tracks + " track segments, " + E.route.vias + " vias, " + E.route.failed + " connections open" : "-") + ". KiCad DRC: " + (E.drc ? E.drc.violations + " violations, " + E.drc.unconnected + " unconnected pads" : "not run") + ". Schematic: " + (E.sch ? E.sch.words + " texts, " + E.sch.findings.length + " overlapping" : "-") + "."));
+      box.append(el("p", {}, (E.board.layers || 6) + " layers, " + E.board.w + " x " + E.board.h + " mm, " + E.board.parts + " parts. Router (own code): " + (E.route ? E.route.tracks + " track segments, " + E.route.vias + " vias, " + E.route.failed + " connections open" : "-") + ". KiCad DRC: " + (E.drc ? E.drc.violations + " violations, " + E.drc.unconnected + " unconnected pads" : "not run") + ". Schematic: " + (E.sch ? E.sch.words + " texts, " + E.sch.findings.length + " overlapping" : "-") + "."));
       if (E.img) box.append(el("img", { src: E.img, alt: "schematic", style: "max-width:100%;border:1px solid #ccc;margin:6px 0" }));
-      const cap = ["Top copper (F.Cu) with the outer GND pour", "Bottom copper (B.Cu)", "Inner layer In2: +24 V plane and signal tracks"];
+      const cap = ["Top copper (F.Cu) with the outer GND pour", "Bottom copper (B.Cu) with the outer GND pour", "Inner layer In2: signal tracks", "Inner layer In3: signal tracks", "Inner layer In4: +24 V plane and signal tracks"];
       (E.pcb || []).forEach((src, i) => {
         box.append(el("p", { class: "note" }, cap[i] || ""));
         box.append(el("img", { src, alt: cap[i] || "board", style: "max-width:100%;border:1px solid #ccc;margin:2px 0 8px" }));

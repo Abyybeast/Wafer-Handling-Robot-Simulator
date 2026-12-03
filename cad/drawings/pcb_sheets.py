@@ -130,23 +130,27 @@ def wrhe02():
     yb = table(sh, 404.0, 400.0, [("Symbol", 22), ("Drill", 20), ("Plated", 16), ("Qty", 14), ("Use", 108)],
                [[r[0], r[1], r[2], r[3], r[4]] for r in rows], title="DRILL TABLE (finished hole sizes)")
     stack = [["L1", "F.Cu, signal + GND pour", "70 µm (2 oz)", "-"], ["", "Prepreg", "-", "0.2"],
-             ["L2", "In1.Cu, GND plane", "35 µm (1 oz)", "-"], ["", "Core FR-4", "-", "1.0"],
-             ["L3", "In2.Cu, +24 V plane / signal", "35 µm (1 oz)", "-"], ["", "Prepreg", "-", "0.2"],
-             ["L4", "B.Cu, signal + GND pour", "70 µm (2 oz)", "-"]]
+             ["L2", "In1.Cu, GND plane", "35 µm (1 oz)", "-"], ["", "Core FR-4", "-", "0.25"],
+             ["L3", "In2.Cu, signal", "35 µm (1 oz)", "-"], ["", "Prepreg", "-", "0.4"],
+             ["L4", "In3.Cu, signal", "35 µm (1 oz)", "-"], ["", "Core FR-4", "-", "0.25"],
+             ["L5", "In4.Cu, +24 V plane / signal", "35 µm (1 oz)", "-"], ["", "Prepreg", "-", "0.2"],
+             ["L6", "B.Cu, signal + GND pour", "70 µm (2 oz)", "-"]]
     yb = table(sh, 404.0, yb - 12.0, [("Layer", 14), ("Function", 74), ("Copper", 50), ("Dielectric", 42)], stack,
                title="STACK-UP, 1.6 ± 0.16 OVERALL")
     tw = ", ".join(f"{w:g}" for w in G.get("track_widths", []))
     sh.notes = ["1  Dimensions in mm. Board outline and holes from the KiCad board wrh-e01.kicad_pcb (Gerber X2 and Excellon files "
                 "in cad/electronics/wrh-e01/fab).",
-                "2  Base material FR-4, Tg 150 °C min (IPC-4101/126 or equivalent), 4 layers, overall 1.6 ± 10 %.",
+                "2  Base material FR-4, Tg 150 °C min (IPC-4101/126 or equivalent), 6 layers, overall 1.6 ± 10 %. Dielectric "
+                "thicknesses nominal; the fabricator may adjust them to its own stack-up within the overall tolerance.",
                 "3  Copper finished: outer 70 µm (2 oz), inner 35 µm (1 oz). Surface finish ENIG.",
                 "4  Solder mask LPI green both sides; legend white, top. Track widths used: " + tw + "; min. clearance 0.2.",
-                "5  Vias " + DIAM + "0.6 / " + DIAM + "0.3 drill, tented both sides; thermal vias of the DRV8412 exposed pads " + DIAM + "0.2 drill "
-                "(KiCad footprint, plugged). Minimum annular ring 0.15.",
+                "5  Vias: power and plane nets " + DIAM + "0.6 / " + DIAM + "0.3 drill, signals " + DIAM + "0.45 / " + DIAM + "0.2 drill "
+                "(aspect ratio 8:1), tented both sides; thermal vias of the DRV8412 exposed pads " + DIAM + "0.2 drill (KiCad "
+                "footprint, plugged). Minimum annular ring 0.12.",
                 "6  Fabrication and acceptance IPC-6012 class 2, IPC-A-600 class 2. 100 % electrical test against the netlist.",
                 "7  Drill symbols mark every hole of a size; plated holes tolerance ±0.08, non-plated ±0.05."]
-    t = {"title": "PCB FABRICATION DRAWING", "subtitle": "Axis controller board WRH-E01, 4 layers", "drawing_no": "WRH-E02",
-         "scale": "2:1", "material": "FR-4, 1.6, 4 layers", "mass": "-", "doctype": "Fabrication drawing",
+    t = {"title": "PCB FABRICATION DRAWING", "subtitle": "Axis controller board WRH-E01, 6 layers", "drawing_no": "WRH-E02",
+         "scale": "2:1", "material": "FR-4, 1.6, 6 layers", "mass": "-", "doctype": "Fabrication drawing",
          "tolerances": "Outline ±0.15; holes see note 7", "texture": "-", "owner": OWNER}
     sh.require("F1", "distance", W, [{"kind": "predicate", "type": "line", "region": [P(0, H / 2)[0] - 0.1, P(0, H)[1] - 0.1, P(0, H / 2)[0] + 0.1, P(0, 0)[1] + 0.1]},
                                      {"kind": "predicate", "type": "line", "region": [P(W, H / 2)[0] - 0.1, P(W, H)[1] - 0.1, P(W, H / 2)[0] + 0.1, P(W, 0)[1] + 0.1]}],

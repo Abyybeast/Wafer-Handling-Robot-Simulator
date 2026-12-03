@@ -89,6 +89,42 @@ collar).
 | Z screw torque, worst case (vented, Z high) | 0.32 N m | stepper holding 1.26 N m, brake 2.0 N m |
 | Z screw force under vacuum, Z low | -237 N (the bellows lifts the carriage, the screw pulls down) | |
 
+### Controller board WRH-E01
+
+The board in the electronics box under the housing (item 45 of WRH-006) is 170 x 120 mm, six layers, 186 parts.
+The netlist is written in code ([`netlist.py`](cad/electronics/netlist.py)) with a source for every part; KiCad 7
+draws the schematic from it, and the netlist KiCad reads back equals the source on every pin
+([`verify.json`](cad/electronics/wrh-e01/verify.json)).
+
+- STM32G474RET6: TIM1 and TIM8 drive the two frameless motors, TIM2 the Z stepper, TIM15 the brake. The six
+  internal amplifiers (gain 32) read 10 mOhm low-side shunts, +-5.2 A full scale. SPI1 and SPI3 are the BiSS-C
+  masters (MA clock 2 MHz), FDCAN1 goes to the host.
+- Three DRV8412, four half bridges each with cycle-by-cycle current limit: theta-1 motor and Z brake, theta-2
+  motor and a spare output, Z stepper. Each has its own analog ground joined to GND through 1 Ohm, 22 uF on VDD
+  and 100 nF at every PVDD pin (TI SLES242H).
+- Two ADM3491E RS-485 transceivers for the AksIM-2 encoders, a TCAN332G CAN FD transceiver, and three LMR36510
+  buck converters (12 V, 5 V, 3.3 V) from the 24 V input behind a 5 A fuse and an SMAJ33A TVS.
+
+Stack-up: F.Cu and B.Cu (2 oz) carry signals and a GND pour, In1 is a GND plane, In2 and In3 are signal layers,
+and In4 is a +24 V plane under the bridges, the regulators and the connectors and a fifth signal layer in the rest.
+The 0.8 mm motor and bridge tracks stay on the 2 oz outer layers. A four-layer version left 41 to 46 connections
+open around the MCU and the DRV8412 pins, so the board went to six layers. Freerouting could not be run here, so
+the board is routed by our own grid router ([`route.py`](cad/electronics/route.py)): A* on a 0.1 mm grid over five
+layers, clearance from an exact distance transform with a rasterisation margin, rip-up and reroute.
+Routing is not finished: the latest full run (six layers, proximity placement) still leaves 29 connections open,
+most of them at the MCU pins, so no routed board is committed yet.
+
+Reading the datasheets changed the design. The DRV8412 allows at most 10 mOhm or 100 mV on a low-side shunt (the
+first version had 50 mOhm, 150 mV at 3 A). The plain TCAN332 is a 1 Mbps part, so the CAN FD transceiver is now
+the TCAN332G. The DRV8412 mode pins, VREG capacitor and OC_ADJ resistor now go to the analog ground.
+
+Not confirmed from a datasheet: the ADM3491E pinout and rating (KiCad symbol; analog.com refuses scripted
+downloads) and the SMAJ33A clamp voltage (Littelfuse page summary; the Diodes SMBJ33A datasheet gives the same
+53.3 V). On the MCU, OPAMP4 and OPAMP6 take their input on each other's output pad, which works only in the
+internal-output mode (ST DS12288 section 3.18.4); confirm in the reference manual RM0440 before release.
+
+![Board, top copper](cad/electronics/wrh-e01/render_top.png)
+
 ### Drawings
 
 The 2D drawings are projections of the 3D model (hidden-line removal in FreeCAD), drawn to ISO 128 (lines,
@@ -229,6 +265,10 @@ this model are marked `design`. Five values are estimates and are flagged in the
 (kinetic/static friction ratio, encoder resolution, arm-blade frequency and damping, sensor jitter). The
 literature values were read from search-engine extracts; check them against the original documents before
 quoting them.
+
+The board parts were checked against their datasheets: ST DS12288 Rev 6 (STM32G474), TI SLES242H (DRV8412),
+SLLSEQ7F (TCAN332G), SNVSBD7B (LMR36510), Diodes DS19002 (SMBJ clamp voltages) and Renishaw L-9517-9665-01-B
+(BiSS C timing and cable length).
 
 Measure first on real hardware: the pad friction coefficient on wafers in vacuum (every slip margin scales
 with it), the arm-blade natural frequency and damping (tap test), and the AWC sensor latency and jitter.

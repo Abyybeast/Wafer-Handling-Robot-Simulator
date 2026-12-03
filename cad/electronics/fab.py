@@ -2,7 +2,7 @@
 """Fabrication and assembly outputs of the routed board with kicad-cli (KiCad 7):
 Gerber X2 (copper, mask, paste, silkscreen, outline), Excellon drill files with a drill map, component positions,
 STEP model with the KiCad 3D library parts, schematic PDF (standard and blueprint theme), BOM (KiCad XML) and a CSV BOM,
-layer plots of the routed board (render_top/bottom/in2.png).
+layer plots of the routed board (render_top/bottom/in2/in3/in4.png).
 
 Run:  python3 cad/electronics/fab.py   -> cad/electronics/wrh-e01/fab/
 """
@@ -18,7 +18,7 @@ B = HERE / "wrh-e01"
 FAB = B / "fab"
 PCB = B / "wrh-e01.kicad_pcb"
 SCH = B / "wrh-e01.kicad_sch"
-LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+LAYERS = "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 
 
 def run(*args):
@@ -62,7 +62,8 @@ def main():
 
 def render():
     """Layer plots of the routed board for the documents: KiCad PDF plot, rasterised by pdftoppm, cropped to the board."""
-    for layers, name in (("F.Cu,F.SilkS,Edge.Cuts", "top"), ("B.Cu,B.SilkS,Edge.Cuts", "bottom"), ("In2.Cu,Edge.Cuts", "in2")):
+    for layers, name in (("F.Cu,F.SilkS,Edge.Cuts", "top"), ("B.Cu,B.SilkS,Edge.Cuts", "bottom"),
+                         ("In2.Cu,Edge.Cuts", "in2"), ("In3.Cu,Edge.Cuts", "in3"), ("In4.Cu,Edge.Cuts", "in4")):
         pdf = B / f"render_{name}.pdf"
         run("pcb", "export", "pdf", "--layers", layers, "--erd", "--ev", "-o", str(pdf), str(PCB))
         png = B / f"render_{name}"
