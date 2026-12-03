@@ -89,6 +89,26 @@ def left_to_freerouting(net):
     return POWER_ONLY and net not in PLANES and (width_of(net) <= W_SIG or net in LATE)
 
 
+def seg_dist(a, b):
+    """Shortest distance between segments a and b, each (x0, y0, x1, y1)."""
+    def pt(px, py, s):
+        x0, y0, x1, y1 = s
+        dx, dy = x1 - x0, y1 - y0
+        L2 = dx * dx + dy * dy
+        t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / L2))
+        return math.hypot(px - (x0 + t * dx), py - (y0 + t * dy))
+
+    def cross(s1, s2):
+        (ax, ay, bx, by), (cx, cy, dx, dy) = s1, s2
+        o = lambda px, py, qx, qy, rx, ry: (qx - px) * (ry - py) - (qy - py) * (rx - px)
+        d1, d2 = o(ax, ay, bx, by, cx, cy), o(ax, ay, bx, by, dx, dy)
+        d3, d4 = o(cx, cy, dx, dy, ax, ay), o(cx, cy, dx, dy, bx, by)
+        return d1 * d2 < 0 and d3 * d4 < 0
+    if cross(a, b):
+        return 0.0
+    return min(pt(a[0], a[1], b), pt(a[2], a[3], b), pt(b[0], b[1], a), pt(b[2], b[3], a))
+
+
 def via_size(net):
     """(diameter, drill) of the vias of a net."""
     return (SVIA_D, SVIA_DRILL) if width_of(net) <= W_SIG and net not in PLANES else (VIA_D, VIA_DRILL)
@@ -304,7 +324,41 @@ class Router:
         return o
 
     # ------------------------------------------------------------------------------------------------ stubs
+    def inward_clear(self, net, seg, w):
+        """An inward stub (pad to via) keeps 0.2 mm + 0.05 mm from the stubs and vias of other nets laid so far, and its
+        via keeps the hole spacing (0.25 mm between 0.3 mm drills) from every other via. At the package corners the
+        stubs of two sides meet."""
+        vd = VIA_D
+        x1, y1 = seg[2], seg[3]
+        for n2, (bx0, by0, bx1, by1) in self.padboxes:     # the via passes every layer: pads of other nets (the
+            if n2 != net:                                  # decoupling capacitors under the MCU on the bottom side)
+                ddx = max(bx0 - x1, 0.0, x1 - bx1)
+                ddy = max(by0 - y1, 0.0, y1 - by1)
+                if math.hypot(ddx, ddy) < vd / 2 + CLR:
+                    return False
+        for n2, s2, w2 in self.inward:
+            vx, vy = s2[2], s2[3]
+            gap = math.hypot(x1 - vx, y1 - vy)
+            if gap < vd + 0.25 + 0.05:                     # hole to hole (0.55) and, for other nets, copper to copper
+                if n2 != net or gap < VIA_DRILL + 0.25 + 0.05:
+                    return False
+            if n2 == net:
+                continue
+            if seg_dist(seg, s2) < (w + w2) / 2 + CLR:     # stub to stub
+                return False
+            if seg_dist(seg, (vx, vy, vx, vy)) < w / 2 + vd / 2 + CLR:      # my stub to its via
+                return False
+            if seg_dist(s2, (x1, y1, x1, y1)) < w2 / 2 + vd / 2 + CLR:      # its stub to my via
+                return False
+        return True
+
     def stubs(self):
+        self.inward = []                                   # (net, (x0, y0, x1, y1), width) of the inward stubs
+        self.padboxes = []
+        for fp in self.b.GetFootprints():
+            for p in fp.Pads():
+                bb = p.GetBoundingBox()
+                self.padboxes.append((p.GetNetname(), (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))))
         for fp in self.b.GetFootprints():
             pads = [p for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.GetNetname()]
             if len(pads) < 6:
@@ -313,6 +367,10 @@ class Router:
             ep_net = ep[0].GetNetname() if ep else None
             cx, cy = mm(fp.GetPosition().x), mm(fp.GetPosition().y)
             pts = [(mm(p.GetPosition().x), mm(p.GetPosition().y)) for p in pads if not is_ep(p)]
+            inw = INWARD.get(fp.GetReference(), ())
+            # supply pins first: they go inward to the via of their decoupling capacitor under the package; a ground
+            # pin beside them (VSS next to VDD, 0.5 mm apart) goes inward only where that leaves room, else outward
+            pads = sorted(pads, key=lambda q: 0 if q.GetNetname() in inw and q.GetNetname() not in PLANES else 1)
             for p in pads:
                 if is_ep(p):
                     continue
@@ -341,15 +399,23 @@ class Router:
                     continue
                 if net in INWARD.get(fp.GetReference(), ()):      # inward to a via under the package
                     idx = round((py if along_x else px) / near)
-                    L_in = 0.55 + (0.9 if idx % 2 else 0.0)
-                    ex, ey = (px - d * (half + L_in), py) if along_x else (px, py - d * (half + L_in))
-                    self.add_fixed(0, net, px, py, ex, ey, min(wpad, 0.3))
-                    self.add_fixed_via(net, ex, ey)
-                    if net in PLANES:
-                        self.tied.add(key)
+                    w_in = min(wpad, 0.3)
+                    lengths = (1.45, 0.55, 1.0, 1.9, 2.35) if idx % 2 else (0.55, 1.45, 1.0, 1.9, 2.35)
+                    for L_in in lengths:                          # the first length clear of the other inward stubs
+                        ex, ey = (px - d * (half + L_in), py) if along_x else (px, py - d * (half + L_in))
+                        if self.inward_clear(net, (px, py, ex, ey), w_in):
+                            break
                     else:
-                        self.via_end[key] = (ex, ey)
-                    continue
+                        ex = None                                 # no room (package corner): leave outward instead
+                    if ex is not None:
+                        self.inward.append((net, (px, py, ex, ey), w_in))
+                        self.add_fixed(0, net, px, py, ex, ey, w_in)
+                        self.add_fixed_via(net, ex, ey)
+                        if net in PLANES:
+                            self.tied.add(key)
+                        else:
+                            self.via_end[key] = (ex, ey)
+                        continue
                 sig = width_of(net) == W_SIG and net not in PLANES
                 if left_to_freerouting(net):                     # Freerouting makes its own fan-out
                     continue

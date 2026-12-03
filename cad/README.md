@@ -58,7 +58,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | Sheet plots | `python cad/drawings/plot_sheets.py` | `drawings/WRH-0nn/WRH-0nn_sheet.pdf/.png` (A0 to A2 sheet at true scale) |
 | Overlap check | `python cad/drawings/overlap.py [ids] --src delivered` | `drawings/WRH-0nn/overlap.json`: text on text and lines through text, from the glyph outlines |
 | Blueprint renders | `python cad/drawings/blueprint.py [ids]` | `drawings/WRH-0nn/WRH-0nn_blueprint.pdf/.png` (white on Prussian blue; the DXF stays black on white) |
-| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`, `route.py`, `drc.py`, `export_geom.py`; `python3 electronics/fab.py`, `electronics/sch_check.py` | KiCad 7 schematic and board, netlist check, own router, KiCad DRC, Gerber / drill / position / BOM / STEP |
+| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`; `ROUTE_ONLY=power route.py` (planes, motor and supply tracks); `FREEROUTING_JAR=.../freerouting-1.9.0.jar freeroute.py` (signals, Freerouting under `xvfb-run`); `drc.py`, `export_geom.py`; `python3 electronics/fab.py`, `electronics/sch_check.py` | KiCad 7 schematic and board, netlist check, routed board, KiCad DRC, Gerber / drill / position / BOM / STEP |
 | Board drawings | `python cad/drawings/pcb_sheets.py` | `drawings/src/WRH-E02/E03_base.dxf` (fabrication and assembly drawings) |
 
 ## Drawings
