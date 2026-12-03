@@ -14,9 +14,9 @@ reference package with tests, a technical report and a demo video.
 | Demo video (2 min) | [`docs/demo.mp4`](docs/demo.mp4) |
 | Figures and numbers | [`report/figures/`](report/figures), [`report/results.json`](report/results.json) |
 | FreeCAD 3D model | [`cad/WaferRobotCell.FCStd`](cad/WaferRobotCell.FCStd), STEP per part in [`cad/step/`](cad/step) |
-| 2D CAD drawings, ISO (DXF, PDF) | 16 sheets: cell and arm [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) to [WRH-005](cad/drawings/WRH-005/WRH-005_sheet.pdf), drive unit [WRH-006](cad/drawings/WRH-006/WRH-006_sheet.pdf) and its parts WRH-007 to WRH-016 (table below) |
-| Blueprint renders (white on Prussian blue) | `cad/drawings/WRH-0nn/WRH-0nn_blueprint.png` / `.pdf`, schematic [`wrh-e01_blueprint.pdf`](cad/electronics/wrh-e01/wrh-e01_blueprint.pdf) |
-| Controller board WRH-E01 (KiCad 7) | schematic [`wrh-e01.pdf`](cad/electronics/wrh-e01/wrh-e01.pdf), board [`wrh-e01.kicad_pcb`](cad/electronics/wrh-e01/wrh-e01.kicad_pcb), Gerber / drill / BOM / STEP in [`fab/`](cad/electronics/wrh-e01/fab), drawings [WRH-E02 fabrication](cad/drawings/WRH-E02/WRH-E02_sheet.pdf), [WRH-E03 assembly top](cad/drawings/WRH-E03/WRH-E03_sheet.pdf), [WRH-E04 assembly bottom](cad/drawings/WRH-E04/WRH-E04_sheet.pdf) |
+| 2D CAD drawings, ISO (DXF, PDF) | 16 sheets: cell and arm [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) to [WRH-005](drawings/WRH-005/WRH-005_sheet.pdf), drive unit [WRH-006](drawings/WRH-006/WRH-006_sheet.pdf) and its parts WRH-007 to WRH-016 (table below) |
+| Blueprint renders (white on Prussian blue) | `drawings/WRH-0nn/WRH-0nn_blueprint.png` / `.pdf`, schematic [`wrh-e01_blueprint.pdf`](pcb/wrh-e01/wrh-e01_blueprint.pdf) |
+| Controller board WRH-E01 (KiCad 7) | schematic [`wrh-e01.pdf`](pcb/wrh-e01/wrh-e01.pdf), board [`wrh-e01.kicad_pcb`](pcb/wrh-e01/wrh-e01.kicad_pcb), Gerber / drill / BOM / STEP in [`fab/`](pcb/wrh-e01/fab), drawings [WRH-E02 fabrication](drawings/WRH-E02/WRH-E02_sheet.pdf), [WRH-E03 assembly top](drawings/WRH-E03/WRH-E03_sheet.pdf), [WRH-E04 assembly bottom](drawings/WRH-E04/WRH-E04_sheet.pdf) |
 
 ## Results at the default recipe
 
@@ -93,9 +93,9 @@ collar).
 ### Controller board WRH-E01
 
 The board in the electronics box under the housing (item 45 of WRH-006) is 170 x 120 mm, six layers, 186 parts.
-The netlist is written in code ([`netlist.py`](cad/electronics/netlist.py)) with a source for every part; KiCad 7
+The netlist is written in code ([`netlist.py`](pcb/netlist.py)) with a source for every part; KiCad 7
 draws the schematic from it, and the netlist KiCad reads back equals the source on every pin
-([`verify.json`](cad/electronics/wrh-e01/verify.json)).
+([`verify.json`](pcb/wrh-e01/verify.json)).
 
 - STM32G474RET6: TIM1 and TIM8 drive the two frameless motors, TIM2 the Z stepper, TIM15 the brake. The six
   internal amplifiers (gain 32) read 10 mOhm low-side shunts, +-5.2 A full scale. SPI1 and SPI3 are the BiSS-C
@@ -111,16 +111,16 @@ and In4 is a +24 V plane under the bridges, the regulators and the connectors an
 The 0.8 mm motor and bridge tracks stay on the 2 oz outer layers. A four-layer version left 41 to 46 connections
 open around the MCU and the DRV8412 pins, so the board went to six layers.
 
-Routing runs in three passes. Our grid router ([`route.py`](cad/electronics/route.py), A* on a 0.1 mm grid with
+Routing runs in three passes. Our grid router ([`route.py`](pcb/route.py), A* on a 0.1 mm grid with
 rip-up and reroute) lays the planes, the 0.8 mm motor and shunt tracks and the bootstrap nets, and locks them.
-Freerouting 1.9.0 ([`freeroute.py`](cad/electronics/freeroute.py)) routes the signals and the logic supplies around
-that copper in 196 s. [`finish_route.py`](cad/electronics/finish_route.py) closes what Freerouting left (3
+Freerouting 1.9.0 ([`freeroute.py`](pcb/freeroute.py)) routes the signals and the logic supplies around
+that copper in 196 s. [`finish_route.py`](pcb/finish_route.py) closes what Freerouting left (3
 connections) and removes dangling vias and track ends. At the DRV8412 the pins 27 to 32 (+24 V, M_U, SH_A, SH_B,
 M_V, +24 V) share 2.5 mm, so the +24 V and shunt pins drop to vias in two staggered rows and each motor output
 leaves on a 0.25 mm neck past one via at a time, then widens to 0.8 mm after about 3 mm.
-[`kelvin_fix.py`](cad/electronics/kelvin_fix.py) moves the one sense tap that landed on the current track (SH1_B)
+[`kelvin_fix.py`](pcb/kelvin_fix.py) moves the one sense tap that landed on the current track (SH1_B)
 onto its shunt pad. The routed board has 1568 track segments (5.2 m) and 403 vias; KiCad's DRC reports 0
-violations and 0 unconnected pads ([`drc.json`](cad/electronics/wrh-e01/drc.json)).
+violations and 0 unconnected pads ([`drc.json`](pcb/wrh-e01/drc.json)).
 
 Limits of this layout: each shunt and +24 V pin of the DRV8412 goes through a single 0.6/0.3 mm via, and the
 motor outputs through a 0.25 mm neck. By the IPC-2221 formula for outer conductors a 0.3 mm via barrel (25 um plating) carries about
@@ -137,7 +137,7 @@ downloads) and the SMAJ33A clamp voltage (Littelfuse page summary; the Diodes SM
 53.3 V). On the MCU, OPAMP4 and OPAMP6 take their input on each other's output pad, which works only in the
 internal-output mode (ST DS12288 section 3.18.4); confirm in the reference manual RM0440 before release.
 
-![Board, top copper](cad/electronics/wrh-e01/render_top.png)
+![Board, top copper](pcb/wrh-e01/render_top.png)
 
 ### Drawings
 
@@ -149,28 +149,28 @@ dimensioned from their axisymmetric profile in the model (every diameter, every 
 fits from the feature notes) and hole patterns are found as equal circles on a pitch circle and called out with the
 ISO 129-1 symbols. Datums, feature control frames and texture symbols were placed and every sheet delivered with
 **AutoCAD MCP**; each requirement was measured on the delivered DXF. An overlap checker
-([`cad/drawings/overlap.py`](cad/drawings/overlap.py)) takes the outline of every glyph and reports text on text and
+([`drawings/overlap.py`](drawings/overlap.py)) takes the outline of every glyph and reports text on text and
 lines through text; a declutter pass moves dimensions, leaders and labels to free space before delivery. Every sheet
-is also rendered in blueprint style ([`cad/drawings/blueprint.py`](cad/drawings/blueprint.py)).
+is also rendered in blueprint style ([`drawings/blueprint.py`](drawings/blueprint.py)).
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
-| [WRH-002](cad/drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
-| [WRH-003](cad/drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
-| [WRH-004](cad/drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
-| [WRH-005](cad/drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
-| [WRH-006](cad/drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 176 | 0 |
-| [WRH-007](cad/drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
-| [WRH-008](cad/drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
-| [WRH-009](cad/drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
-| [WRH-010](cad/drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
-| [WRH-011](cad/drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
-| [WRH-012](cad/drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
-| [WRH-013](cad/drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
-| [WRH-014](cad/drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
-| [WRH-015](cad/drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
-| [WRH-016](cad/drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
+| [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
+| [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
+| [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
+| [WRH-005](drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
+| [WRH-006](drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 176 | 0 |
+| [WRH-007](drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
+| [WRH-008](drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
+| [WRH-009](drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-010](drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
+| [WRH-011](drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-012](drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
+| [WRH-013](drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-014](drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
+| [WRH-015](drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
+| [WRH-016](drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
 
 The critique warnings are line ends closer than 0.5 mm flagged as possible untrimmed corners: model geometry under
 0.3 mm on paper (steps, fillets, the 0.2 mm bands, the 0.2 mm seal teeth) and the dimensions of enlarged details,
@@ -192,14 +192,14 @@ python cad/fe/fe.py
 ```
 
 ```bash
-python cad/drawings/sheets.py
+python drawings/sheets.py
 ```
 
 ```bash
-python cad/drawings/drive_sheets.py
+python drawings/drive_sheets.py
 ```
 
-The GD&T / texture stamping and the delivery of the sheets run through AutoCAD MCP (`cad/drawings/mcp_steps.py`
+The GD&T / texture stamping and the delivery of the sheets run through AutoCAD MCP (`drawings/mcp_steps.py`
 prints the batches); the full pipeline, with the controller board, is in [`cad/README.md`](cad/README.md).
 
 ## Run it
@@ -293,17 +293,15 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 
 ## Repository layout
 
-```
-wafer_sim/          Python reference package (params, kinematics, trajectory, motion, slip, cluster, dynamics, rng)
-cad/                FreeCAD model (design.py, geometry.py, build_model.py), STEP, meshes, BOM, mass properties, checks, projections
-cad/fe/             gmsh + CalculiX studies (fe.py, plot_fe.py, results.json)
-cad/drawings/       2D drawings WRH-001..016, WRH-E02..E04: sheet scripts, DXF, PDF, PNG, blueprint renders, acceptance and overlap reports
-cad/electronics/    controller board WRH-E01: netlist in code, KiCad schematic and board, own router, DRC, fabrication outputs
-wafer_sim/data/     params.json, the single parameter table with sources and references
-tests/              pytest suite and the golden cases shared with the web page
-studies/            run_all.py (figures, results.json), make_report.py (report.tex, report.pdf)
-web/                page sources: physics.js, plot.js, view.js, app.js, studies.js, app.css, build.py, check.mjs
-docs/               built simulator page (index.html), demo.mp4, demo.gif
-report/             technical report, figures, results.json
-tools/              record_demo.js (video and GIF)
-```
+| Folder | What it holds | Open first |
+|---|---|---|
+| `wafer_sim/` | Core of the project: the Python reference models (kinematics, S-curve trajectory, slip, cluster-tool throughput, dynamics) and `data/params.json`, the one parameter table with sources | `wafer_sim/params.py` |
+| `cad/` | 3D design: the FreeCAD model of the cell, robot and drive unit (`WaferRobotCell.FCStd`), the design table `design.py`, the solids `geometry.py` and `drive.py`, STEP files in `step/`, web meshes, BOM, mass properties, `checks.json`, FE studies in `fe/` | `cad/WaferRobotCell.FCStd`, `cad/README.md` |
+| `drawings/` | 2D CAD: the ISO sheets WRH-001 to WRH-016 and WRH-E02 to WRH-E04, one folder per sheet with DXF, PDF, PNG, blueprint render, acceptance and overlap reports; sheet scripts beside them | `drawings/WRH-001/WRH-001_sheet.pdf` |
+| `pcb/` | PCB: the axis controller board WRH-E01. Netlist in code, KiCad 7 schematic and routed six-layer board in `wrh-e01/`, DRC, Gerbers, drill files, BOM and pick-and-place in `wrh-e01/fab/` | `pcb/wrh-e01/wrh-e01.kicad_pcb` |
+| `web/`, `docs/` | Interactive simulator: page sources in `web/`, the built one-file page `docs/index.html`, demo video | `docs/index.html` |
+| `sim/` | Provisional physics-sim lab: the simulator plus an Electronics tab (DC IR drop on the routed board) and a beam cross-check of the FE case | `sim/lab.html` |
+| `studies/`, `report/` | Batch studies (`run_all.py`), the technical report and its figures | `report/report.pdf` |
+| `tests/` | pytest suite and the golden cases shared with the web page | |
+| `tools/` | `record_demo.js` (video and GIF) | |
+

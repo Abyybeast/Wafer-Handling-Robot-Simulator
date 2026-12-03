@@ -103,37 +103,37 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | Web meshes | run by `build_model.py` ([`export_web_mesh.py`](export_web_mesh.py)) | `mesh/parts.json` (one sub-mesh per material, 1.8 MB) |
 | Projections | `freecadcmd cad/make_projections.py` | `proj/views.json`: every view of the five sheets as HLR visible and hidden edges, section faces and hatch regions (plan section at z = 121, sections, details) |
 | FE | `python cad/fe/fe.py` then `python cad/fe/plot_fe.py` | `fe/results.json`, `fe/*.json` fields, report figures 11 and 12 |
-| Sheet bases | `python cad/drawings/sheets.py` | `drawings/src/WRH-00x_base.dxf` (views, sections, hatching, dimensions, parts list, balloons, title block), `src/WRH-00x_mcp.json` (GD&T and texture placements), `req/WRH-00x.json` (requirements to measure) |
-| GD&T and surface texture | AutoCAD MCP `cad_batch` with the steps printed by `python cad/drawings/mcp_steps.py WRH-00x` | `drawings/src/WRH-00x_mcp.dxf` (`datum_feature`, `gd_frame`, `surface_texture`) |
-| Finish | `python cad/drawings/finish.py WRH-001 ... WRH-005` | `drawings/src/WRH-00x_final.dxf` (symbol font for the GD&T glyphs) |
-| Delivery | AutoCAD MCP `drawing_deliver` with `mcp_steps.deliver_steps(id)` | `drawings/WRH-00x/` (DXF, PDF, PNG, `acceptance.json`, `manifest.json`, `validation.json`) |
-| Drive sheet bases | `python cad/drawings/drive_sheets.py` | `drawings/src/WRH-006..016_base.dxf`: turned parts dimensioned from their profile in `proj/views.json` (`_drive.profiles`), hole patterns from the end views |
-| Sheet plots | `python cad/drawings/plot_sheets.py` | `drawings/WRH-0nn/WRH-0nn_sheet.pdf/.png` (A0 to A2 sheet at true scale) |
-| Overlap check | `python cad/drawings/overlap.py [ids] --src delivered` | `drawings/WRH-0nn/overlap.json`: text on text and lines through text, from the glyph outlines |
-| Blueprint renders | `python cad/drawings/blueprint.py [ids]` | `drawings/WRH-0nn/WRH-0nn_blueprint.pdf/.png` (white on Prussian blue; the DXF stays black on white) |
-| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`; `ROUTE_ONLY=power ROUTE_TAG=-pw13 route.py` (planes, motor and supply tracks), `FIN_ONLY=power ROUTE_TAG=-pw13 FIN_TAG=-pw13f finish_route.py`; `FREEROUTING_JAR=.../freerouting-1.9.0.jar FR_SRC=-pw13f ROUTE_TAG=-fr13 freeroute.py` (signals; Freerouting 1.9.0 under `xvfb-run` on Linux, in its own window on Windows); `ROUTE_TAG=-fr13 FIN_TAG=-fr13f finish_route.py` (open connections, dangling copper); `kelvin_fix.py` (SH1_B sense tap); `bash electronics/finalize_board.sh -fr13k` (DRC, fab outputs with `kicad-cli`, schematic check, geometry, board drawings) | KiCad 7 schematic and board, netlist check, routed board, KiCad DRC, Gerber / drill / position / BOM / STEP |
-| Board drawings | `python cad/drawings/pcb_sheets.py` | `drawings/src/WRH-E02/E03/E04_base.dxf` (fabrication drawing, assembly top, assembly bottom) |
+| Sheet bases | `python ../drawings/sheets.py` | `../drawings/src/WRH-00x_base.dxf` (views, sections, hatching, dimensions, parts list, balloons, title block), `src/WRH-00x_mcp.json` (GD&T and texture placements), `req/WRH-00x.json` (requirements to measure) |
+| GD&T and surface texture | AutoCAD MCP `cad_batch` with the steps printed by `python ../drawings/mcp_steps.py WRH-00x` | `../drawings/src/WRH-00x_mcp.dxf` (`datum_feature`, `gd_frame`, `surface_texture`) |
+| Finish | `python ../drawings/finish.py WRH-001 ... WRH-005` | `../drawings/src/WRH-00x_final.dxf` (symbol font for the GD&T glyphs) |
+| Delivery | AutoCAD MCP `drawing_deliver` with `mcp_steps.deliver_steps(id)` | `../drawings/WRH-00x/` (DXF, PDF, PNG, `acceptance.json`, `manifest.json`, `validation.json`) |
+| Drive sheet bases | `python ../drawings/drive_sheets.py` | `../drawings/src/WRH-006..016_base.dxf`: turned parts dimensioned from their profile in `proj/views.json` (`_drive.profiles`), hole patterns from the end views |
+| Sheet plots | `python ../drawings/plot_sheets.py` | `../drawings/WRH-0nn/WRH-0nn_sheet.pdf/.png` (A0 to A2 sheet at true scale) |
+| Overlap check | `python ../drawings/overlap.py [ids] --src delivered` | `../drawings/WRH-0nn/overlap.json`: text on text and lines through text, from the glyph outlines |
+| Blueprint renders | `python ../drawings/blueprint.py [ids]` | `../drawings/WRH-0nn/WRH-0nn_blueprint.pdf/.png` (white on Prussian blue; the DXF stays black on white) |
+| Board | `/usr/bin/python3 ../pcb/gen_sch.py`, `verify.py`, `gen_pcb.py`; `ROUTE_ONLY=power ROUTE_TAG=-pw13 route.py` (planes, motor and supply tracks), `FIN_ONLY=power ROUTE_TAG=-pw13 FIN_TAG=-pw13f finish_route.py`; `FREEROUTING_JAR=.../freerouting-1.9.0.jar FR_SRC=-pw13f ROUTE_TAG=-fr13 freeroute.py` (signals; Freerouting 1.9.0 under `xvfb-run` on Linux, in its own window on Windows); `ROUTE_TAG=-fr13 FIN_TAG=-fr13f finish_route.py` (open connections, dangling copper); `kelvin_fix.py` (SH1_B sense tap); `bash electronics/finalize_board.sh -fr13k` (DRC, fab outputs with `kicad-cli`, schematic check, geometry, board drawings) | KiCad 7 schematic and board, netlist check, routed board, KiCad DRC, Gerber / drill / position / BOM / STEP |
+| Board drawings | `python ../drawings/pcb_sheets.py` | `../drawings/src/WRH-E02/E03/E04_base.dxf` (fabrication drawing, assembly top, assembly bottom) |
 
 ## Drawings
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
-| [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
-| [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
-| [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
-| [WRH-005](drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
-| [WRH-006](drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 176 | 0 |
-| [WRH-007](drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
-| [WRH-008](drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
-| [WRH-009](drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
-| [WRH-010](drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
-| [WRH-011](drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
-| [WRH-012](drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
-| [WRH-013](drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
-| [WRH-014](drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
-| [WRH-015](drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
-| [WRH-016](drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
+| [WRH-001](../drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
+| [WRH-002](../drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
+| [WRH-003](../drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
+| [WRH-004](../drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
+| [WRH-005](../drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
+| [WRH-006](../drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 176 | 0 |
+| [WRH-007](../drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
+| [WRH-008](../drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
+| [WRH-009](../drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-010](../drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
+| [WRH-011](../drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-012](../drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
+| [WRH-013](../drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-014](../drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
+| [WRH-015](../drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
+| [WRH-016](../drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
 
 Standards applied: ISO 5457 (sheet, frame, centring marks, grid), ISO 7200 (title block), ISO 5456-2 (first angle,
 symbol in the title block), ISO 128-20/24 (line types and widths 0.5 / 0.25), ISO 128-44/50 (sections, cutting
@@ -161,7 +161,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
   and first mode) at three mesh sizes, then the blade clamped under its clamp bar (three load cases, three meshes)
   and the extended arm (two meshes). The blade peak stress sits at the clamp edge, a fixed-boundary singularity, so it
   grows with refinement; displacements and frequencies converge.
-- `drawings/WRH-00x/acceptance.json`: every requirement (station spacing, slit opening, swing envelope, blade
+- `../drawings/WRH-00x/acceptance.json`: every requirement (station spacing, slit opening, swing envelope, blade
   outline and pads, joint distances, bearing seats, link heights) measured on the delivered DXF, not on the
   dimension text. `manifest.json` carries the drafting critique; `rules/rules_WRH-00x.json` the drawing-number rule
   used by the design review.
@@ -180,7 +180,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 Motor windings and magnets (stators and rotors are annuli with catalogue masses), the knife edges of the CF flanges
 (noted on the drawings), the ferrofluid, cabling, the components on the controller board (a plate in the FreeCAD
-model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM, the gate plate and pocket inside the
+model; the KiCad STEP in `../pcb/wrh-e01/fab/` has them), the EFEM, the gate plate and pocket inside the
 pendulum valves (envelopes with the catalogue mass), the claw clamps and centring rings of the ISO-K and ISO-F
 pump joints, the ISO-KF clamps and centring rings of the fore-vacuum and roughing lines, the dry pumps' exhaust lines,
 and the inside of the dry pumps and angle valves (envelopes with the catalogue mass), the gauge cables, the vent valves of the load locks, and the hoist and slings for the lids (the eye bolts are modelled; the sling check is in `checks.json`, `lid_lifting`).

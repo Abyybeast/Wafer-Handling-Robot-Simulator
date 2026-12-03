@@ -43,7 +43,7 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 - Credits: every credit field carries `design.AUTHOR` (Afif Cahya Kautsar). That covers the title-block Created by,
   Legal owner and Approved by, the DXF `$LASTSAVEDBY`, the Author metadata of the sheet and blueprint PDF/PNG, FreeCAD
   CreatedBy, the STEP FILE_NAME author, the KiCad title-block company, and the report author. Not yet regenerated:
-  `cad/electronics/wrh-e01/wrh-e01.pdf` and `wrh-e01_blueprint.pdf` still print the old company until `fab.py` runs
+  `pcb/wrh-e01/wrh-e01.pdf` and `wrh-e01_blueprint.pdf` still print the old company until `fab.py` runs
   under KiCad 7. The company field was set by hand in the `.kicad_sch` and the netlist and BOM XML, because
   `gen_sch.py` writes new UUIDs on every run. The `drawing.pdf` that `drawing_deliver` writes has no Author: its sha256
   is in `manifest.json`, so it is not patched afterwards.
@@ -99,7 +99,7 @@ git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handl
      `STYLE_NO_QUIT=1` to keep it open and look at the model);
    - projections for the drawings: `freecadcmd.exe -c "exec(open('cad/make_projections.py').read())"`.
 3. gmsh 4.15 and CalculiX 2.24 for `cad/fe/fe.py`; set `GMSH` and `CCX` to their executables.
-4. KiCad: under WSL2 Ubuntu 24.04, `sudo apt install kicad` gives 7.0.11, which the scripts in `cad/electronics`
+4. KiCad: under WSL2 Ubuntu 24.04, `sudo apt install kicad` gives 7.0.11, which the scripts in `pcb`
    were written for. Freerouting 1.9.0 jar with Java 17+, path in `FREEROUTING_JAR`.
 5. AutoCAD MCP Pro plugin in Claude Code for the GD&T stamping and sheet delivery (`cad_batch`, `drawing_deliver`).
 6. Node 18+ and Playwright with Chromium for `web/check.mjs`.
@@ -113,7 +113,7 @@ git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handl
 - In the FreeCAD GUI, `import PartGui` before opening the document, and filter on `TypeId == "Part::Feature"`:
   `App::Part` containers also carry a `Material` property.
 - A GUI script that raises keeps FreeCAD open; end scripts with `os._exit(0)`.
-- Drawings must keep 0 overlaps (`python cad/drawings/overlap.py WRH-001 --src delivered`) and pass their
+- Drawings must keep 0 overlaps (`python drawings/overlap.py WRH-001 --src delivered`) and pass their
   requirements in `acceptance.json` after any geometry change shown on them.
 - On Windows ezdxf does not find the ISO 3098 font the sheets name (`osifont.ttf`) and falls back to a wider font,
   which gives false overlap findings (7 on the committed WRH-001). Copy FreeCAD's

@@ -57,16 +57,16 @@ FE = R.get("fe", {})
 CK = R.get("cad_checks", {})
 TQ = R.get("torques", {"rows": []})
 DR = []
-sys.path.insert(0, str(ROOT / "cad" / "drawings"))
+sys.path.insert(0, str(ROOT / "drawings"))
 from sheet_index import SHEETS as _SHEETS  # noqa: E402
 for sid in _SHEETS:
-    acc = ROOT / "cad" / "drawings" / sid / "acceptance.json"
-    man = ROOT / "cad" / "drawings" / sid / "manifest.json"
+    acc = ROOT / "drawings" / sid / "acceptance.json"
+    man = ROOT / "drawings" / sid / "manifest.json"
     if acc.exists() and man.exists():
         a_ = json.loads(acc.read_text()); m_ = json.loads(man.read_text())
         DR.append((sid, a_["counts"]["pass"], a_["counts"]["required"], m_["score"]["score"], m_["score"].get("errors", 0)))
 DRV = R.get("drive", {})
-EL = ROOT / "cad" / "electronics" / "wrh-e01"
+EL = ROOT / "pcb" / "wrh-e01"
 RT = json.loads((EL / "route_report.json").read_text()) if (EL / "route_report.json").exists() else {}
 DRC = json.loads((EL / "drc.json").read_text()) if (EL / "drc.json").exists() else {}
 
@@ -77,7 +77,7 @@ def _copper_viol():
 SCH = json.loads((EL / "wrh-e01.overlap.json").read_text()) if (EL / "wrh-e01.overlap.json").exists() else {}
 OVL = 0
 for sid in _SHEETS:
-    _o = ROOT / "cad" / "drawings" / sid / "overlap.json"
+    _o = ROOT / "drawings" / sid / "overlap.json"
     if _o.exists():
         OVL += len(json.loads(_o.read_text()).get("findings", []))
 CKF = {}

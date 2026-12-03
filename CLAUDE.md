@@ -16,7 +16,7 @@ model of the cell, robot and drive unit, CalculiX FE studies, ISO drawings, and 
 - Drawings follow ISO: 128 (lines, views, sections), 129-1 (dimensions), 3098 (lettering), 5456-2 (first angle),
   5457 / 7200 (sheet and title block), 1101 / 5459 (GD&T, datums), 2768 and 8015 (general tolerances),
   21920-1 (surface texture), 6410-1 (threads). They must have zero text or graphic overlaps:
-  `python cad/drawings/overlap.py <id> --src delivered` must report 0 findings. Each sheet also has a blueprint
+  `python drawings/overlap.py <id> --src delivered` must report 0 findings. Each sheet also has a blueprint
   render (white on Prussian blue).
 - Prose in README, reports and drawing notes is plain and specific: numbers, names and mechanisms, no filler.
 
@@ -27,8 +27,8 @@ model of the cell, robot and drive unit, CalculiX FE studies, ISO drawings, and 
 | Python | 3.11+ with `pip install -r requirements.txt` | models, tests, studies, drawings (ezdxf) |
 | FreeCAD | 1.0 (`freecadcmd`) | `cad/build_model.py`, `cad/make_projections.py`, web meshes |
 | gmsh, CalculiX | 4.15, 2.24 (env `GMSH`, `CCX`) | `cad/fe/fe.py` |
-| KiCad | 7.0.11, Python `pcbnew` | `cad/electronics/*.py` (not tested on KiCad 8/9; the pcbnew API changed there) |
-| Freerouting | 1.9.0 jar, Java 17+ (env `FREEROUTING_JAR`) | signal routing in `cad/electronics/freeroute.py` |
+| KiCad | 7.0.11, Python `pcbnew` | `pcb/*.py` (not tested on KiCad 8/9; the pcbnew API changed there) |
+| Freerouting | 1.9.0 jar, Java 17+ (env `FREEROUTING_JAR`) | signal routing in `pcb/freeroute.py` |
 | AutoCAD MCP Pro | plugin (`cad_batch`, `drawing_deliver`) | GD&T stamping and delivery of the sheets (`acceptance.json`) |
 | Node + Playwright | Chromium | `web/check.mjs` (JS vs Python parity), `tools/record_demo.js` |
 
@@ -56,7 +56,7 @@ Run that from the repository root. Run the KiCad scripts under WSL2 Ubuntu 24.04
 - `python -m pytest` passes (98 tests on 2026-12-03).
 - `cad/checks.json`: no interference, all shapes valid.
 - Every delivered sheet: requirements pass in `acceptance.json`, 0 critique errors, 0 overlaps.
-- Board: `cad/electronics/wrh-e01/drc.json` shows 0 violations and 0 unconnected.
+- Board: `pcb/wrh-e01/drc.json` shows 0 violations and 0 unconnected.
 
 ## Git
 
