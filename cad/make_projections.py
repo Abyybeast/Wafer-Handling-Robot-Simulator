@@ -333,9 +333,10 @@ for s in G.ST:
         w = G.Rec(f"{s['name']}/wafer_pins", "Wafer on the lift pins", "pm_wafer", "Silicon", G.rotz(G.mv(G.wafer(), D["r_st"], 0, D["pin_z1"]), s["angle_deg"]))
         ga.append((w, w.shape))
 robot_ids = {r.id for r in robot}
-views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids, c_rmin=40.0,
+pumps = {r.id for r, _ in ga if r.group == "pumps"}     # purchased envelopes, drawn in view (not hatched)
+views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids | pumps, c_rmin=40.0,
                              c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub",)})
-views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids, c_rmin=40.0,
+views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids | pumps, c_rmin=40.0,
                               c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub", "drive_housing")})
 # -- WRH-005 arm assembly, links in line
 st = straight_pose()

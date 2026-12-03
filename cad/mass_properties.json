@@ -420,37 +420,37 @@
   "material": "Al6061-T6",
   "mass_by_material_kg": {
    "SS304": 1.215585,
-   "Al6061-T6": 9.261314,
+   "Al6061-T6": 9.261739,
    "SS430": 0.144784,
    "NdFeB": 0.072241,
    "Steel-52100": 6.408528,
    "FR4": 0.006647
   },
-  "volume_cm3": 4826.3555599850215,
-  "mass_kg": 17.109090553080435,
+  "volume_cm3": 4826.512950007055,
+  "mass_kg": 17.109515506139925,
   "com_mm": [
-   -5.658480060466047e-15,
-   0.01338780612790565,
-   -275.46831526380726
+   -5.6064281477281155e-15,
+   0.013387473611817078,
+   -275.47201066698136
   ],
   "inertia_com_kg_m2": [
    [
-    0.18505612151605028,
-    2.4647335276120055e-18,
-    -6.938893903907228e-18
+    0.1850656012081126,
+    2.4714568516308365e-18,
+    -6.7220534694101275e-18
    ],
    [
-    2.4647335276120055e-18,
-    0.1863258814185994,
-    1.7585391485425203e-06
+    2.4714568516308365e-18,
+    0.18633536111058552,
+    1.757692704666973e-06
    ],
    [
-    -6.938893903907228e-18,
-    1.7585391485425203e-06,
-    0.06115214023570894
+    -6.7220534694101275e-18,
+    1.757692704666973e-06,
+    0.06115228088316358
    ]
   ],
-  "Izz_about_origin_kg_m2": 0.0611521433022286,
+  "Izz_about_origin_kg_m2": 0.06115228394960708,
   "components": [
    {
     "id": "bellows_flange_low",
@@ -528,7 +528,7 @@
     "id": "carriage_cap",
     "label": "Z carriage, bearing cap",
     "material": "Al6061-T6",
-    "mass_kg": 0.824072
+    "mass_kg": 0.824497
    },
    {
     "id": "cap_screw1",
@@ -2114,39 +2114,41 @@
  "pm_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 350.983758
+   "Al6061-T6": 358.815555,
+   "Glass-BF33": 0.756621,
+   "SS304": 0.079938
   },
-  "volume_cm3": 129993.98450895344,
-  "mass_kg": 350.9837581741743,
+  "volume_cm3": 133243.93376317964,
+  "mass_kg": 359.65211444021423,
   "com_mm": [
-   -0.061553961254093015,
-   374.4883444431003,
-   151.03704321595356
+   -0.060071646579895076,
+   376.36550080632986,
+   151.8838051958167
   ],
   "inertia_com_kg_m2": [
    [
-    33.07535904575579,
-    -0.013673363739832745,
-    -0.0014513685204468052
+    34.185721959215485,
+    -0.013714216570774004,
+    -0.00146961187091102
    ],
    [
-    -0.013673363739832745,
-    116.86345296087009,
-    0.05159318643607071
+    -0.013714216570774004,
+    120.95441886581274,
+    0.026279959387467015
    ],
    [
-    -0.0014513685204468052,
-    0.05159318643607071,
-    136.51892066956339
+    -0.00146961187091102,
+    0.026279959387467015,
+    141.36864651169967
    ]
   ],
-  "Izz_about_origin_kg_m2": 185.74141778448956,
+  "Izz_about_origin_kg_m2": 192.31372594651413,
   "components": [
    {
     "id": "PM1/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
-    "mass_kg": 93.992212
+    "mass_kg": 96.253026
    },
    {
     "id": "PM1/pm_lid",
@@ -2161,10 +2163,58 @@
     "mass_kg": 3.044658
    },
    {
+    "id": "PM1/pm_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "PM1/pm_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "PM1/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
     "id": "PM2/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
-    "mass_kg": 93.992212
+    "mass_kg": 96.253026
    },
    {
     "id": "PM2/pm_lid",
@@ -2179,10 +2229,58 @@
     "mass_kg": 3.044658
    },
    {
+    "id": "PM2/pm_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "PM2/pm_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "PM2/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
     "id": "PM3/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
-    "mass_kg": 93.992212
+    "mass_kg": 96.253026
    },
    {
     "id": "PM3/pm_lid",
@@ -2195,6 +2293,54 @@
     "label": "Showerhead",
     "material": "Al6061-T6",
     "mass_kg": 3.044658
+   },
+   {
+    "id": "PM3/pm_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "PM3/pm_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "PM3/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
    }
   ]
  },
@@ -2340,34 +2486,35 @@
  "ll_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 192.458848,
-   "SS304": 72.096168
+   "Al6061-T6": 191.834712,
+   "SS304": 72.14946,
+   "Glass-BF33": 0.504414
   },
-  "volume_cm3": 80293.07504705589,
-  "mass_kg": 264.5550136578682,
+  "volume_cm3": 80294.76976437865,
+  "mass_kg": 264.4885849143924,
   "com_mm": [
-   0.12378600069455714,
-   -561.9175423839907,
-   7.94675900264366
+   0.12381709068845542,
+   -561.9205025429511,
+   7.919270996609475
   ],
   "inertia_com_kg_m2": [
    [
-    21.13182981519183,
-    -0.007109757853488219,
-    -0.0016059043735299205
+    21.13658400825703,
+    -0.00710985479338812,
+    -0.0016068045564445353
    ],
    [
-    -0.007109757853488219,
-    65.50724913072176,
-    0.32544497144421136
+    -0.00710985479338812,
+    65.50140021075848,
+    0.3255306801944382
    ],
    [
-    -0.0016059043735299205,
-    0.32544497144421136,
-    54.92772991001889
+    -0.0016068045564445353,
+    0.3255306801944382,
+    54.919632945197534
    ]
   ],
-  "Izz_about_origin_kg_m2": 138.4613299132021,
+  "Izz_about_origin_kg_m2": 138.43313787022453,
   "components": [
    {
     "id": "LL-A/ll_chamber",
@@ -2379,7 +2526,7 @@
     "id": "LL-A/ll_lid",
     "label": "Load lock lid",
     "material": "Al6061-T6",
-    "mass_kg": 17.091556
+    "mass_kg": 16.429703
    },
    {
     "id": "LL-A/ll_door",
@@ -2394,6 +2541,54 @@
     "mass_kg": 36.048084
    },
    {
+    "id": "LL-A/ll_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "LL-A/ll_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "LL-A/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
     "id": "LL-B/ll_chamber",
     "label": "Load lock body",
     "material": "Al6061-T6",
@@ -2403,7 +2598,7 @@
     "id": "LL-B/ll_lid",
     "label": "Load lock lid",
     "material": "Al6061-T6",
-    "mass_kg": 17.091556
+    "mass_kg": 16.429703
    },
    {
     "id": "LL-B/ll_door",
@@ -2416,6 +2611,54 @@
     "label": "Cassette elevator (platform, shaft, bellows housing, actuator)",
     "material": "SS304",
     "mass_kg": 36.048084
+   },
+   {
+    "id": "LL-B/ll_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "LL-B/ll_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "LL-B/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
    }
   ]
  },
@@ -2461,6 +2704,283 @@
     "label": "Wafer cassette 25 slots, 10 mm pitch",
     "material": "Al6061-T6",
     "mass_kg": 8.425262
+   }
+  ]
+ },
+ "support": {
+  "material": "Steel-S235",
+  "mass_by_material_kg": {
+   "Steel-S235": 295.750825,
+   "SS304": 8.716025
+  },
+  "volume_cm3": 38764.76865336052,
+  "mass_kg": 304.4668595787199,
+  "com_mm": [
+   1.8875189420547878e-13,
+   2.8596456161915125,
+   -543.5063325078847
+  ],
+  "inertia_com_kg_m2": [
+   [
+    84.78224251477381,
+    2.6451063561694355e-14,
+    -9.511835763476029e-14
+   ],
+   [
+    2.6451063561694355e-14,
+    84.77827327372958,
+    -2.438996478631624
+   ],
+   [
+    -9.511835763476029e-14,
+    -2.438996478631624,
+    125.82141476129001
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 125.82390456127558,
+  "components": [
+   {
+    "id": "tc_frame",
+    "label": "Transfer chamber frame, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 87.475881
+   },
+   {
+    "id": "tc_foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot5",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/stand",
+    "label": "Load lock stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "LL-A/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/stand",
+    "label": "Load lock stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "LL-B/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/stand",
+    "label": "Process module stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 42.342272
+   },
+   {
+    "id": "PM1/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/stand",
+    "label": "Process module stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 42.342272
+   },
+   {
+    "id": "PM2/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/stand",
+    "label": "Process module stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 42.342272
+   },
+   {
+    "id": "PM3/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   }
+  ]
+ },
+ "pumps": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 24.8
+  },
+  "volume_cm3": 12784.802929202699,
+  "mass_kg": 24.8,
+  "com_mm": [
+   50.78377856527216,
+   212.56577570451452,
+   -250.0698016013384
+  ],
+  "inertia_com_kg_m2": [
+   [
+    2.9822051961818783,
+    0.5948154688014821,
+    0.009527549412110297
+   ],
+   [
+    0.5948154688014821,
+    5.363026407369109,
+    0.08603726569512787
+   ],
+   [
+    0.009527549412110297,
+    0.08603726569512787,
+    8.15640115760299
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 9.340928546525458,
+  "components": [
+   {
+    "id": "tc_turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "PM1/turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "PM2/turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "PM3/turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
    }
   ]
  },

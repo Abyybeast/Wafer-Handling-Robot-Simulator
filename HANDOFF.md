@@ -1,0 +1,95 @@
+# Handoff: continuing the FreeCAD design on a local machine
+
+State on 2026-12-03, branch `claude/tender-gates-grjttd`. Read `CLAUDE.md` first (conventions, toolchain, order of
+work, checks), then `cad/README.md` (model, pipeline, drawing set).
+
+## Where the model stands
+
+- `cad/WaferRobotCell.FCStd`: 426 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+  `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
+- `cad/checks.json`: 426 valid shapes; 0 interferences among 1716 touching part pairs (191 screw-in-thread overlaps
+  excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
+- Added in the last pass, so the cell no longer floats in space:
+  - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
+    80 × 80 × 4, S235JRH (304 kg in total), on 25 M16 levelling feet; floor 900 mm below the transfer-chamber floor;
+  - four turbopumps on ISO 1609 DN100 ISO-K ports (one under the transfer chamber, one under each process module);
+  - five viewports (BF33 glass Ø120 × 10, clamp ring, 6 × M5): in the load-lock lids and in the process-module walls;
+  - top and bottom flange bands on the process-module walls.
+- Colours and visibility are written by `cad/style_model.py`, which runs in the FreeCAD GUI. FreeCAD 1.0 does not
+  read a hand-written `GuiDocument.xml`; the earlier files opened with every part hidden or grey. Run it after every
+  `build_model.py`.
+
+## Estimates still in the model (replace with vendor data when you have it)
+
+| Item | Now | What to get |
+|---|---|---|
+| Turbopump envelope | Ø140 × 150 body, 120 × 120 × 50 drive box, KF16 outlet (`design.py`: `turbo_d`, `turbo_h`, `turbo_drive`, all estimates) | the vendor STEP or dimensioned drawing of the chosen 300 l/s class pump with DN100 ISO-K inlet (for example Pfeiffer HiPace 300, Edwards nEXT300, Leybold TURBOVAC 350i). The vendor sites were blocked from the cloud session. |
+| Turbopump mass | 6.2 kg (`turbo_m`, read from a search-result summary of the Pfeiffer HiPace 300 leaflet, not from the PDF) | the datasheet value for the chosen pump |
+| Floor height | 900 mm below the transfer-chamber floor (design choice, leaves 264 mm under the drive) | the wafer-handling height of the EFEM you dock to (SEMI E15.1 load ports hand off at 900 mm above the floor), then move `floor_z` |
+
+## What the FreeCAD model does not have yet
+
+In order of what a reviewer would notice first:
+
+1. A gate or throttle valve between each process module and its turbopump (real tools put a pendulum valve there;
+   the pump now sits straight on the port).
+2. Fore-vacuum lines from the KF16 outlets to a roughing pump, and the roughing line of the load locks.
+3. Pressure gauges on the free ISO-KF ports.
+4. Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid.
+5. Gas lines to the process-module lid inlets, and the gas box.
+6. An EFEM in front of the load-lock doors.
+7. Cable routing from the drive's electronics box.
+
+Each new part follows the same steps: a row in `cad/design.py` with its source, the solid in `cad/geometry.py`
+(return a record with id, name, group, material, shape and, for a standard part, its standard string), a group in
+`STATIC_GROUPS` of `cad/build_model.py` if it is new, then the order of work in `CLAUDE.md`.
+
+## Setup on Windows
+
+```bash
+git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator "D:\Wafer Handling"
+```
+
+1. Python 3.11+: `pip install -r requirements.txt`, then `python -m pytest` (98 tests).
+2. FreeCAD 1.0 from freecad.org. From the repository root:
+   - model: `"C:\Program Files\FreeCAD 1.0\bin\freecadcmd.exe" -c "exec(open('cad/build_model.py').read())"`
+     (about 9 minutes);
+   - colours: `"C:\Program Files\FreeCAD 1.0\bin\freecad.exe" cad\style_model.py` (closes itself; set
+     `STYLE_NO_QUIT=1` to keep it open and look at the model);
+   - projections for the drawings: `freecadcmd.exe -c "exec(open('cad/make_projections.py').read())"`.
+3. gmsh 4.15 and CalculiX 2.24 for `cad/fe/fe.py`; set `GMSH` and `CCX` to their executables.
+4. KiCad: under WSL2 Ubuntu 24.04, `sudo apt install kicad` gives 7.0.11, which the scripts in `cad/electronics`
+   were written for. Freerouting 1.9.0 jar with Java 17+, path in `FREEROUTING_JAR`.
+5. AutoCAD MCP Pro plugin in Claude Code for the GD&T stamping and sheet delivery (`cad_batch`, `drawing_deliver`).
+6. Node 18+ and Playwright with Chromium for `web/check.mjs`.
+
+## Pitfalls met so far
+
+- `Shape.translate()` and `Shape.rotate()` move the shape in place. The helpers `mv`, `rotz` and `to_x` in
+  `geometry.py` copy first; use them.
+- A chamfer or fillet must take its edges from the same solid it is applied to; select edges by position
+  (for example `e.BoundBox.ZMax == z`) after the solid is built.
+- In the FreeCAD GUI, `import PartGui` before opening the document, and filter on `TypeId == "Part::Feature"`:
+  `App::Part` containers also carry a `Material` property.
+- A GUI script that raises keeps FreeCAD open; end scripts with `os._exit(0)`.
+- Drawings must keep 0 overlaps (`python cad/drawings/overlap.py WRH-001 --src delivered`) and pass their
+  requirements in `acceptance.json` after any geometry change shown on them.
+
+## Message to paste into Claude Code
+
+```text
+Lanjutkan desain FreeCAD proyek ini. Baca dulu CLAUDE.md, HANDOFF.md dan cad/README.md.
+Kerjakan daftar "What the FreeCAD model does not have yet" di HANDOFF.md, mulai dari nomor 1
+(gate/throttle valve antara process module dan turbopump). Setiap dimensi baru masuk ke cad/design.py
+dengan sumbernya (standar, datasheet, katalog vendor, atau design choice dengan alasan); estimasi diberi label
+estimate. Setelah setiap perubahan geometri: jalankan cad/build_model.py, cek cad/checks.json (0 interference,
+semua shape valid), jalankan cad/style_model.py, lalu cad/make_projections.py dan pipeline gambar untuk sheet yang
+menampilkan part itu (overlap 0, requirements pass). Semua file dalam bahasa Inggris, bicara denganku dalam bahasa
+Indonesia. Commit per langkah dengan angka yang membuktikannya.
+
+(English: Continue the FreeCAD design of this project. Read CLAUDE.md, HANDOFF.md and cad/README.md first. Work
+through "What the FreeCAD model does not have yet" in HANDOFF.md, starting with item 1. Every new dimension goes
+into cad/design.py with its source; label estimates. After each geometry change run build_model.py, check
+checks.json, run style_model.py, then make_projections.py and the drawing pipeline for the sheets that show the
+part. Files in English, talk to me in Indonesian. Commit each step with the numbers that prove it.)
+```

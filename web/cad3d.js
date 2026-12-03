@@ -44,7 +44,7 @@
       meshes[name] = { pb, nb, count: n, color: m.color };
     }
     // MATLAB axes box: floor grid and two back walls, rebuilt when the camera changes side
-    const G = 1.0, zTop = 0.6, step = 0.2;
+    const G = 1.0, zTop = 0.6, step = 0.2, ZF = -0.9;   // ZF: shop floor, floor_z in cad/design.py (900 mm under the TC floor)
     const gridBuf = gl.createBuffer(), boxBuf = gl.createBuffer();
     const cam = root.View ? root.View.cam : { az: -37.5, el: 30, zoom: 1, panx: 0, pany: 0 };
 
@@ -57,9 +57,9 @@
       const az = (cam.az * Math.PI) / 180, el = (cam.el * Math.PI) / 180;
       const R = [Math.cos(az), Math.sin(az), 0], U = [-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)];
       const Dv = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)];
-      const half = 1.25 / cam.zoom, aspect = W / H;
+      const half = 1.6 / cam.zoom, aspect = W / H;
       const sx = 1 / (half * Math.max(aspect, 1e-3)), sy = 1 / half, sz = 1 / 4;
-      const px = cam.panx / (W / 2), py = -cam.pany / (H / 2) - 0.15;
+      const px = cam.panx / (W / 2), py = -cam.pany / (H / 2) + 0.13 * sy;   // centres the box (floor ZF to zTop) at the default elevation
       // view: rows R, U, D ; ortho scale; depth toward the viewer
       const V = mat([R[0] * sx, U[0] * sy, -Dv[0] * sz, 0, R[1] * sx, U[1] * sy, -Dv[1] * sz, 0, R[2] * sx, U[2] * sy, -Dv[2] * sz, 0, px, py, 0, 1]);
       const proj = (q) => { const x = q[0] * R[0] + q[1] * R[1] + q[2] * R[2], y = q[0] * U[0] + q[1] * U[1] + q[2] * U[2]; return [W / 2 + (x * sx + px) * W / 2, H / 2 - (y * sy + py) * H / 2]; };
@@ -67,12 +67,12 @@
       const backX = Dv[0] > 0 ? -G : G, backY = Dv[1] > 0 ? -G : G;
       const gl_lines = [];
       for (let v = -G; v <= G + 1e-9; v += step) {
-        gl_lines.push(v, -G, -0.33, v, G, -0.33, -G, v, -0.33, G, v, -0.33);
-        gl_lines.push(backX, v, -0.33, backX, v, zTop, v, backY, -0.33, v, backY, zTop);
+        gl_lines.push(v, -G, ZF, v, G, ZF, -G, v, ZF, G, v, ZF);
+        gl_lines.push(backX, v, ZF, backX, v, zTop, v, backY, ZF, v, backY, zTop);
       }
-      for (let z = -0.2; z <= zTop + 1e-9; z += 0.2) gl_lines.push(backX, -G, z, backX, G, z, -G, backY, z, G, backY, z);
+      for (let z = -0.8; z <= zTop + 1e-9; z += 0.2) gl_lines.push(backX, -G, z, backX, G, z, -G, backY, z, G, backY, z);
       lines(gl_lines, [0.9, 0.9, 0.9, 1], V);
-      lines([-G, -G, -0.33, G, -G, -0.33, G, -G, -0.33, G, G, -0.33, G, G, -0.33, -G, G, -0.33, -G, G, -0.33, -G, -G, -0.33, backX, backY, -0.33, backX, backY, zTop], [0.15, 0.15, 0.15, 1], V);
+      lines([-G, -G, ZF, G, -G, ZF, G, -G, ZF, G, G, ZF, G, G, ZF, -G, G, ZF, -G, G, ZF, -G, -G, ZF, backX, backY, ZF, backX, backY, zTop], [0.15, 0.15, 0.15, 1], V);
       // solids
       gl.useProgram(prog);
       gl.uniformMatrix4fv(gl.getUniformLocation(prog, "VP"), false, V);
@@ -93,12 +93,12 @@
         ctx.font = "10px Helvetica, Arial"; ctx.fillStyle = "#262626"; ctx.textAlign = "center"; ctx.textBaseline = "top";
         const fy = -backY, fx = -backX;
         for (let v = -G; v <= G + 1e-9; v += 0.4) {
-          const a = proj([v, fy * 1.07, -0.33]); ctx.fillText(String(Math.round(v * 1000)), a[0], a[1]);
-          const b = proj([fx * 1.07, v, -0.33]); ctx.fillText(String(Math.round(v * 1000)), b[0], b[1]);
+          const a = proj([v, fy * 1.07, ZF]); ctx.fillText(String(Math.round(v * 1000)), a[0], a[1]);
+          const b = proj([fx * 1.07, v, ZF]); ctx.fillText(String(Math.round(v * 1000)), b[0], b[1]);
         }
-        for (let z = -0.2; z <= zTop + 1e-9; z += 0.2) { const c = proj([fx, backY, z]); ctx.textAlign = "right"; ctx.fillText(String(Math.round(z * 1000)), c[0] - 4, c[1] - 5); }
+        for (let z = -0.8; z <= zTop + 1e-9; z += 0.2) { const c = proj([fx, backY, z]); ctx.textAlign = "right"; ctx.fillText(String(Math.round(z * 1000)), c[0] - 4, c[1] - 5); }
         ctx.textAlign = "center";
-        const xl = proj([0, fy * 1.22, -0.33]), yl = proj([fx * 1.24, 0, -0.33]);
+        const xl = proj([0, fy * 1.22, ZF]), yl = proj([fx * 1.24, 0, ZF]);
         ctx.fillText("x (mm)", xl[0], xl[1]); ctx.fillText("y (mm)", yl[0], yl[1]);
         ctx.font = "bold 10px Helvetica, Arial"; ctx.textAlign = "left";
         ctx.fillText(state.title || "", 8, 6);
@@ -144,7 +144,7 @@
     const P = st.P, out = [];
     out.push({ mesh: "transfer_chamber", alpha: 0.2 }, { mesh: "slit_valve", alpha: 0.45 }, { mesh: "pm_body", alpha: 0.13 },
       { mesh: "pm_chuck" }, { mesh: "pm_pins" }, { mesh: "ll_body", alpha: 0.13 }, { mesh: "ll_cassette" }, { mesh: "drive", alpha: 0.35 }, { mesh: "hub" },
-      { mesh: "bellows" });
+      { mesh: "bellows" }, { mesh: "support" }, { mesh: "pumps" });
     const zoff = (b) => st.pose.z[b] || 0;
     // drive internals below the floor (arm A drive): Z carriage lifts, theta-1 / theta-2 shafts turn with their links
     if (meta.subs && st.arms.length) {

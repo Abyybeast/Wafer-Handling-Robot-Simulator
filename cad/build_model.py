@@ -3,7 +3,7 @@
 Run headless:  /opt/freecad/bin/freecadcmd -c "exec(open('cad/build_model.py').read())"     (FreeCAD 1.0)
 Writes:
   cad/WaferRobotCell.FCStd     document: Robot (App::Part links driven by the Pose spreadsheet), Cell (chambers,
-                               valves, stations), DesignTable; colours per material in GuiDocument.xml
+                               valves, stations), DesignTable; colours per material: run cad/style_model.py next
   cad/step/assembly.step       whole cell at the default pose
   cad/step/<group>.step        mesh/mass groups (robot groups in their local frames)
   cad/step/parts/<id>.step     machined robot parts in their own frames
@@ -20,7 +20,6 @@ import math
 import os
 import sys
 import time
-import zipfile
 
 import FreeCAD as App
 import Import
@@ -56,7 +55,7 @@ for r in ALL:
     validity[r.id] = ok
 print("invalid shapes:", [k for k, v in validity.items() if not v])
 
-STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette")
+STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps")
 ROBOT_GROUPS = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
 default_phi = G.ST[2]["angle_deg"]                       # PM1, half extended: a readable default pose
 TR, (t1, t2) = G.pose_transforms(default_phi, 0.5 * (D["r_ret"] + D["r_st"]))
@@ -147,6 +146,10 @@ for r in ALL:
     o.addProperty("App::PropertyString", "SimGroup", "Engineering").SimGroup = r.group
     if r.group in GROUP_CONT:
         cont[GROUP_CONT[r.group]].addObject(o)
+    elif r.group == "support":
+        subgroup("Support", "Support frame, stands and levelling feet").addObject(o)
+    elif r.group == "pumps":
+        subgroup("Pumps", "Turbopumps (envelopes)").addObject(o)
     elif r.station:
         subgroup(r.station, f"Station {r.station}").addObject(o)
     else:
@@ -156,34 +159,7 @@ doc.recompute()
 fcstd = os.path.join(HERE, "WaferRobotCell.FCStd")
 doc.saveAs(fcstd)
 
-
-def packed(hexcol, ):
-    r, g, b = (int(hexcol[i:i + 2], 16) for i in (1, 3, 5))
-    return (r << 24) | (g << 16) | (b << 8)
-
-
-vp = []
-for rid, o in objs.items():
-    rec = next(r for r in ALL if r.id == rid)
-    col = MAT[rec.material]["color"]
-    if rec.group in ("upper_arm", "forearm") and rec.material == "Al6061-T6":
-        col = "#5b8fc7" if rec.group == "upper_arm" else "#86b5e0"
-    transp = 60 if rec.material == "Glass-BF33" else 0
-    vp.append(f'''        <ViewProvider name="{o.Name}" expanded="0">
-            <Properties Count="2" TransientCount="0">
-                <Property name="ShapeColor" type="App::PropertyColor" status="1">
-                    <PropertyColor value="{packed(col)}"/>
-                </Property>
-                <Property name="Transparency" type="App::PropertyPercent" status="1">
-                    <Integer value="{transp}"/>
-                </Property>
-            </Properties>
-        </ViewProvider>''')
-gui = ('<?xml version=\'1.0\' encoding=\'utf-8\'?>\n<Document SchemaVersion="1" HasExpansion="0">\n'
-       f'    <ViewProviderData Count="{len(vp)}">\n' + "\n".join(vp) + "\n    </ViewProviderData>\n</Document>\n")
-with zipfile.ZipFile(fcstd, "a") as z:
-    if "GuiDocument.xml" not in z.namelist():
-        z.writestr("GuiDocument.xml", gui)
+# colours, transparency and visibility: cad/style_model.py (FreeCAD GUI), run after this script
 
 # ------------------------------------------------------------------------------------------------ STEP
 Import.export([robot_part, cell_part], os.path.join(HERE, "step", "assembly.step"))
@@ -220,8 +196,9 @@ def mass_props(recs, frame_note=""):
     sol = []
     for r in recs:
         rho = MAT[r.material]["rho"] * 1e-9                         # kg/mm^3
-        if r.id in drive.MASS:                                       # purchased parts: catalogue mass, solid as drawn
-            rho = drive.MASS[r.id] / (r.shape.Volume * 1e-9) * 1e-9
+        cat = drive.MASS.get(r.id, G.CAT_MASS.get(r.id.split("/")[-1]))
+        if cat is not None:                                          # purchased parts: catalogue mass, solid as drawn
+            rho = cat / (r.shape.Volume * 1e-9) * 1e-9
         m_r = 0.0
         for s in r.shape.Solids:
             m = s.Volume * rho

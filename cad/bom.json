@@ -385,6 +385,27 @@
   "qty": 2
  },
  {
+  "group": "ll_body",
+  "designation": "Sight glass 120 x 10",
+  "standard": "",
+  "material": "Glass-BF33",
+  "qty": 2
+ },
+ {
+  "group": "ll_body",
+  "designation": "Socket head cap screw M5 x 16",
+  "standard": "ISO 4762 - M5 x 16 - A2-70",
+  "material": "SS304",
+  "qty": 12
+ },
+ {
+  "group": "ll_body",
+  "designation": "Viewport clamp ring",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
   "group": "ll_cassette",
   "designation": "Wafer cassette 25 slots, 10 mm pitch",
   "standard": "",
@@ -420,6 +441,27 @@
   "qty": 3
  },
  {
+  "group": "pm_body",
+  "designation": "Sight glass 120 x 10",
+  "standard": "",
+  "material": "Glass-BF33",
+  "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Socket head cap screw M5 x 16",
+  "standard": "ISO 4762 - M5 x 16 - A2-70",
+  "material": "SS304",
+  "qty": 18
+ },
+ {
+  "group": "pm_body",
+  "designation": "Viewport clamp ring",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
   "group": "pm_chuck",
   "designation": "Chuck base and stem",
   "standard": "",
@@ -446,6 +488,13 @@
   "standard": "",
   "material": "SS304",
   "qty": 3
+ },
+ {
+  "group": "pumps",
+  "designation": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 4
  },
  {
   "group": "slit_valve",
@@ -481,6 +530,34 @@
   "standard": "ISO 4762 - M6 x 60 - A2-70",
   "material": "SS304",
   "qty": 40
+ },
+ {
+  "group": "support",
+  "designation": "Levelling foot M16, pad 60",
+  "standard": "",
+  "material": "SS304",
+  "qty": 25
+ },
+ {
+  "group": "support",
+  "designation": "Load lock stand, welded SHS 80 x 80 x 4",
+  "standard": "",
+  "material": "Steel-S235",
+  "qty": 2
+ },
+ {
+  "group": "support",
+  "designation": "Process module stand, welded SHS 80 x 80 x 4",
+  "standard": "",
+  "material": "Steel-S235",
+  "qty": 3
+ },
+ {
+  "group": "support",
+  "designation": "Transfer chamber frame, welded SHS 80 x 80 x 4",
+  "standard": "EN 10219-2 - 80 x 80 x 4 - S235JRH",
+  "material": "Steel-S235",
+  "qty": 1
  },
  {
   "group": "theta1",

@@ -655,10 +655,18 @@ def pm_parts():
              cyl(20.0, 90.0, rc, Ri - 10.0, 150.0, V(0, 1, 0))]
     for (y, dz) in VALVE_TAP:
         tools.append(cyl(CLR[6] / 2, 80.2, r0 - 0.1, y, ZC + dz, V(1, 0, 0)))
-    body = cut(body, tools)
+    flat = box(rc - Ro - 20.0, r0, -Ro - 20.0, Ro + 20.0, z0 - 1.0, z1 + 1.0)            # the TC side stays flat for the valve
+    bands = [cut(ann(Ro + 12.0, Ro - 1.0, 25.0, rc, 0, z1 - 25.0), [flat]), cut(ann(Ro + 8.0, Ro - 1.0, 20.0, rc, 0, z0), [flat])]
+    xv, zv = rc + Ro + 15.0, 190.0                                                       # viewport face and centre
+    boss = box(rc + Ro - 25.0, xv, -95.0, 95.0, zv - 95.0, zv + 95.0)
+    v_tools, v_glass, v_ring, v_screws = viewport_local(xv - (rc + Ri - 10.0))
+    body = fuse([body, boss] + bands)
+    body = cut(body, tools + [to_x(t, xv, 0, zv) for t in v_tools])
     weld = fuse([ann(57.0, 51.0, 80.0, pump_xy[0], pump_xy[1], z0 - 80.0), ann(65.0, 51.0, 12.0, pump_xy[0], pump_xy[1], z0 - 92.0),
                  ann(24.0, 20.0, 50.0, rc, Ro - 5.0, 150.0, V(0, 1, 0)), ann(27.5, 20.0, 8.0, rc, Ro + 45.0, 150.0, V(0, 1, 0))])
     body = fuse([body, weld])
+    pump = turbo(pump_xy[0], pump_xy[1], z0 - 92.0, (0.0, -1.0))
+    st_frame, st_feet = stand((rc - 150.0, rc + 150.0), (-150.0, 150.0), z0)
     lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)]),
                 ann(9.0, 7.0, 40.0, rc, 0, z1 + 30.0), ann(15.0, 7.0, 6.0, rc, 0, z1 + 70.0)])
     holes = []
@@ -685,7 +693,13 @@ def pm_parts():
             ("pm_base", "Chuck base and stem", "pm_chuck", "Al6061-T6", base),
             ("pm_puck", "Electrostatic chuck puck 298", "pm_chuck", "Alumina-99.5", puck),
             ("pm_ring", "Edge ring 302 / 340", "pm_chuck", "Alumina-99.5", ring),
-            ("pm_lift", "Lift pins (3) with hoop and rod", "pm_pins", "SS304", lift)]
+            ("pm_lift", "Lift pins (3) with hoop and rod", "pm_pins", "SS304", lift),
+            ("pm_glass", "Sight glass 120 x 10", "pm_body", "Glass-BF33", to_x(v_glass, xv, 0, zv)),
+            ("pm_vring", "Viewport clamp ring", "pm_body", "Al6061-T6", to_x(v_ring, xv, 0, zv)),
+            ("turbo", "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)", "pumps", "Al6061-T6", pump),
+            ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
+           [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
+           [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)]
 
 
 def ll_parts():
@@ -705,6 +719,9 @@ def ll_parts():
     body = cut(body, tools)
     body = fuse([body, ann(24.0, 20.0, 60.0, rc + 120.0, 140.0, zb_ - 60.0), ann(27.5, 20.0, 8.0, rc + 120.0, 140.0, zb_ - 68.0)])
     lid = ext(rrect((r0 + r1) / 2, 0, r1 - r0, w, 15.0), zt - lid_t, lid_t)
+    v_tools, v_glass, v_ring, v_screws = viewport_local(lid_t)
+    lid = cut(lid, [mv(t, rc, 0, zt) for t in v_tools])
+    st_frame, st_feet = stand((r0 + 60.0, r1 - 30.0), (-180.0, 180.0), zb_)
     door = slot_x(r1, r1 + 25, 440.0, 420.0, 15.0, 120.0)
     handles = [fuse([box(r1 + 25, r1 + 55, y - 6, y + 6, 70.0, 82.0), box(r1 + 25, r1 + 55, y - 6, y + 6, 158.0, 170.0), box(r1 + 43, r1 + 55, y - 6, y + 6, 70.0, 170.0)]) for y in (-150.0, 150.0)]
     hinges = [cyl(10.0, 60.0, r1 + 12.0, 225.0, z) for z in (-40.0, 220.0)]
@@ -732,11 +749,121 @@ def ll_parts():
             ("ll_lid", "Load lock lid", "ll_body", "Al6061-T6", lid),
             ("ll_door", "Atmospheric door with handles and hinges", "ll_body", "Al6061-T6", door),
             ("ll_elevator", "Cassette elevator (platform, shaft, bellows housing, actuator)", "ll_body", "SS304", elev),
-            ("ll_cassette", "Wafer cassette 25 slots, 10 mm pitch", "ll_cassette", "Al6061-T6", cassette)], wafers
+            ("ll_cassette", "Wafer cassette 25 slots, 10 mm pitch", "ll_cassette", "Al6061-T6", cassette),
+            ("ll_glass", "Sight glass 120 x 10", "ll_body", "Glass-BF33", mv(v_glass, rc, 0, zt)),
+            ("ll_vring", "Viewport clamp ring", "ll_body", "Al6061-T6", mv(v_ring, rc, 0, zt)),
+            ("stand", "Load lock stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
+           [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "ll_body", "SS304", mv(sc, rc, 0, zt), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
+           [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)], wafers
+
+
+# ------------------------------------------------------------------------------------------------ chamber details, support, pumps
+SHS, SHS_T = 80.0, 4.0                       # EN 10219-2 square hollow section 80 x 80 x 4 (design table: shs)
+FOOT_H = 60.0                                # floor to the leg end plate (design table: foot)
+PLATE = (100.0, 8.0)                         # leg end plate 100 x 100 x 8, welded (design)
+Z_FLOOR = D["floor_z"]
+Z_LEG0 = Z_FLOOR + FOOT_H
+Z_LOW = Z_FLOOR + D["frame_low"]             # underside of the lower ring and cross members
+CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"]}    # purchased parts: catalogue mass, solid as drawn
+
+
+def viewport_local(depth):
+    """Viewport on a flat face at z = 0, axis +z outward: cutting tools for the wall (bore R45 through `depth`,
+    seat R61 x 10, 6 x M5 tapped on PCD 146), the 120 x 10 sight glass, the clamp ring R85 / R45 x 8 and its screws."""
+    pcd = [(73.0 * math.cos(math.radians(30 + 60 * i)), 73.0 * math.sin(math.radians(30 + 60 * i))) for i in range(6)]
+    tools = [cyl(45.0, depth + 0.2, 0, 0, -depth - 0.1), cyl(61.0, 10.1, 0, 0, -10.0)]
+    tools += [cyl(TAP[5] / 2, 12.0, x, y, -12.0) for x, y in pcd]
+    glass = cyl(60.0, 10.0, 0, 0, -10.0)
+    ring = cut(ann(85.0, 45.0, 8.0), [cyl(CLR[5] / 2, 8.2, x, y, -0.1) for x, y in pcd])
+    screws = [place(shcs(5, 16), x, y, 8.0) for x, y in pcd]
+    return tools, glass, ring, screws
+
+
+def to_x(shape, x, y, z):
+    """Local +z turned to +x (a face looking outward along x), then moved to (x, y, z)."""
+    s = shape.copy()
+    s.rotate(O, V(0, 1, 0), 90)
+    s.translate(V(x, y, z))
+    return s
+
+
+def shs_leg(x, y, z1, a=0.0):
+    """Vertical leg: SHS 80 x 80 x 4 from the end plate (bottom at Z_LEG0) to z1, turned a deg about its axis."""
+    w, t = PLATE
+    leg = fuse([box(x - w / 2, x + w / 2, y - w / 2, y + w / 2, Z_LEG0, Z_LEG0 + t),
+                cut(box(x - SHS / 2, x + SHS / 2, y - SHS / 2, y + SHS / 2, Z_LEG0 + t, z1),
+                    [box(x - SHS / 2 + SHS_T, x + SHS / 2 - SHS_T, y - SHS / 2 + SHS_T, y + SHS / 2 - SHS_T, Z_LEG0 + t - 0.1, z1 + 0.1)])])
+    return rotz(leg, a, x, y) if a else leg
+
+
+def shs_beam(p0, p1, z0):
+    """Horizontal SHS 80 x 80 x 4 between two points (x, y), underside at z0, ends capped."""
+    (x0, y0), (x1, y1) = p0, p1
+    L = math.hypot(x1 - x0, y1 - y0)
+    b = cut(box(0.0, L, -SHS / 2, SHS / 2, z0, z0 + SHS), [box(SHS_T, L - SHS_T, -SHS / 2 + SHS_T, SHS / 2 - SHS_T, z0 + SHS_T, z0 + SHS - SHS_T)])
+    b.rotate(O, Z, math.degrees(math.atan2(y1 - y0, x1 - x0)))
+    b.translate(V(x0, y0, 0))
+    return b
+
+
+def pent_ring(ap, z0):
+    """Welded pentagonal ring of SHS 80 x 80 x 4, tube centre on apothem ap, underside at z0 (mitred corners)."""
+    h, t, w = SHS, SHS_T, SHS / 2
+    solid = ext(pent(ap + w), z0, h).cut(ext(pent(ap - w), z0 - 1.0, h + 2.0))
+    hollow = ext(pent(ap + w - t), z0 + t, h - 2 * t).cut(ext(pent(ap - w + t), z0, h))
+    return solid.cut(hollow)
+
+
+def foot(x, y):
+    """Levelling foot: pad 60 x 12 on the floor, M16 stud up to the leg end plate (design table: foot)."""
+    return fuse([cyl(30.0, 12.0, x, y, Z_FLOOR), cyl(8.0, FOOT_H - 12.0, x, y, Z_FLOOR + 12.0)])
+
+
+def turbo(x, y, ztop, out_dir=(1.0, 0.0)):
+    """Turbopump envelope on a DN100 ISO-K port whose flange face is at ztop: collar flange 130 x 12, body,
+    drive electronics under it, fore-vacuum outlet KF16 to the side (dimensions: design table, pumping)."""
+    r, hb = D["turbo_d"] / 2, D["turbo_h"]
+    z_b = ztop - 12.0 - hb
+    dx, dy = out_dir
+    d = V(dx, dy, 0)
+    zo = z_b + 30.0
+    shell = cyl(r, hb, x, y, z_b)
+    shell = shell.makeChamfer(4.0, [e for e in shell.Edges if abs(e.BoundBox.ZMax - z_b) < 1e-6])   # bottom edge
+    body = fuse([cyl(65.0, 12.0, x, y, ztop - 12.0), shell,
+                 box(x - 60.0, x + 60.0, y - 60.0, y + 60.0, z_b - 50.0, z_b),
+                 cyl(8.0, 40.0, x + dx * (r - 5.0), y + dy * (r - 5.0), zo, d),
+                 cyl(15.0, 6.0, x + dx * (r + 35.0), y + dy * (r + 35.0), zo, d)])
+    return body
+
+
+def tc_support():
+    """Welded TC frame (pentagonal rings top and bottom, 5 legs at the corners), feet and the TC turbopump."""
+    ap, fl = D["frame_ap"], D["tc_floor"]
+    rv = ap / math.cos(math.pi / len(ANG))
+    va = [a + 180.0 / len(ANG) for a in sorted(ANG)]
+    legs = [shs_leg(rv * math.cos(math.radians(a)), rv * math.sin(math.radians(a)), -fl, a) for a in va]
+    frame = fuse([pent_ring(ap, -fl - SHS), pent_ring(ap, Z_LOW)] + legs)
+    feet = [foot(rv * math.cos(math.radians(a)), rv * math.sin(math.radians(a))) for a in va]
+    px, py = 250.0 * math.cos(math.radians(270)), 250.0 * math.sin(math.radians(270))
+    pump = turbo(px, py, -fl - 92.0, (1.0, 0.0))
+    R = [Rec("tc_frame", "Transfer chamber frame, welded SHS 80 x 80 x 4", "support", "Steel-S235", frame, std="EN 10219-2 - 80 x 80 x 4 - S235JRH")]
+    R += [Rec(f"tc_foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(feet)]
+    R.append(Rec("tc_turbo", "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)", "pumps", "Al6061-T6", pump))
+    return R
+
+
+def stand(xs, ys, ztop):
+    """Four-leg stand (SHS 80 x 80 x 4) at the corners xs x ys, tops at ztop, lower rectangle on Z_LOW, and its feet."""
+    pts = [(x, y) for x in xs for y in ys]
+    legs = [shs_leg(x, y, ztop) for x, y in pts]
+    (xa, xb), (ya, yb) = xs, ys
+    low = [shs_beam((xa, ya), (xb, ya), Z_LOW), shs_beam((xa, yb), (xb, yb), Z_LOW),
+           shs_beam((xa, ya + SHS / 2), (xa, yb - SHS / 2), Z_LOW), shs_beam((xb, ya + SHS / 2), (xb, yb - SHS / 2), Z_LOW)]
+    return fuse(legs + low), [foot(x, y) for x, y in pts]
 
 
 def cell_records():
-    R = tc_parts()
+    R = tc_parts() + tc_support()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()
@@ -745,11 +872,11 @@ def cell_records():
         for (pid, label, mat, shp, std) in valve:
             R.append(Rec(f"{nm}/{pid}", label, "slit_valve", mat, rotz(shp, a), station=nm, std=std))
         if s["kind"] == "PM":
-            for (pid, label, grp, mat, shp) in pm:
-                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm))
+            for (pid, label, grp, mat, shp, *std) in pm:
+                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm, std=std[0] if std else ""))
         else:
-            for (pid, label, grp, mat, shp) in ll:
-                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm))
+            for (pid, label, grp, mat, shp, *std) in ll:
+                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm, std=std[0] if std else ""))
             for k, w in enumerate(waf):
                 R.append(Rec(f"{nm}/wafer{k + 1:02d}", "Wafer 300 mm (SEMI M1)", "ll_wafers", "Silicon", rotz(w, a), station=nm))
     return R

@@ -15,7 +15,7 @@ import design  # noqa: E402
 import geometry as G  # noqa: E402
 
 D, MAT = design.D, design.MATERIALS
-STATIC = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette")
+STATIC = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps")
 ROBOT = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads")
 DRIVE = ("drive", "bellows", "drive_z", "theta1", "theta2")         # below the floor: coarser mesh, no fasteners
 FAST = ("ISO 4762", "ISO 10642", "ISO 8734")

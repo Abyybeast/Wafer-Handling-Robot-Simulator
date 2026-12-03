@@ -41,7 +41,7 @@
     box.append(el("h3", {}, "1. Design table (cad/design.py): every dimension with its source"));
     box.append(tbl(["Group", "Key", "Value", "Unit", "Source"], D.map((r) => [r.group, r.key, String(r.value), r.unit, r.source])));
     box.append(el("h3", {}, "2. Parts from the CAD: material, mass and inertia"));
-    const parts = ["upper_arm", "forearm", "wrist", "blade", "pads", "wafer", "hub", "drive", "transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "ll_body", "ll_cassette"];
+    const parts = ["upper_arm", "forearm", "wrist", "blade", "pads", "wafer", "hub", "drive", "transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "ll_body", "ll_cassette", "support", "pumps"];
     box.append(tbl(["Part", "Material", "Volume (cm3)", "Mass (kg)", "Izz about CoM (kg m2)"], parts.filter((k) => M[k]).map((k) => [k, M[k].material, f(M[k].volume_cm3, 1), f(M[k].mass_kg, 4), M[k].inertia_com_kg_m2[2][2].toExponential(3)]), [2, 3, 4]));
     box.append(el("h3", {}, "3. Interference and clearance over the working poses (FreeCAD booleans)"));
     const sc = K.slit_and_pin_clearance;

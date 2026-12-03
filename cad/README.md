@@ -30,9 +30,16 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   teeth at 0.1 mm gap, NdFeB rings), frameless KBM-35 / KBM-25 stators and rotors on hubs, AksIM-2 readheads and
   rings, slot sensor, electronics box with the controller board WRH-E01 on spacers. Catalogue masses override the
   simplified purchased solids (`drive.MASS`).
-- **Cell** (151 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
+- **Cell** (226 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
   (body, gate, bonnet, actuator), two load locks with 25-slot cassettes on an elevator, three process modules with
-  chuck, edge ring and lift pins.
+  chuck, edge ring and lift pins, top and bottom flange bands on the process-module walls.
+- **Support and pumping** (in the cell count): the transfer chamber stands on a welded frame of EN 10219-2 SHS
+  80 × 80 × 4 (S235JRH, two pentagonal rings and five legs), each module on its own four-leg stand, all on M16
+  levelling feet with 60 mm pads; the floor is 900 mm below the transfer-chamber floor, which leaves 264 mm under the
+  drive unit. A turbopump hangs on an ISO 1609 DN100 ISO-K port under the transfer chamber and under each process
+  module. The pumps are envelopes (Ø140 × 150 body, 120 × 120 × 50 drive, KF16 outlet): their sizes are estimates, the
+  6.2 kg mass is the vendor figure for a 300 l/s class pump (`design.py`, pumping). Five viewports (Ø120 × 10 BF33
+  glass, clamp ring, 6 × M5 on PCD 146) sit in the load-lock lids and the process-module walls.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -46,7 +53,8 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 
 | Step | Command | Output |
 |---|---|---|
-| 3D model | `freecadcmd cad/build_model.py` | `WaferRobotCell.FCStd` (+ `_Pose` copy), `step/assembly.step`, `step/<group>.step`, `step/parts/*.step`, `step/fe/*.step`, `bom.json`, `features.json`, `mass_properties.json`, `checks.json` |
+| 3D model | `freecadcmd cad/build_model.py` | `WaferRobotCell.FCStd`, `step/assembly.step`, `step/<group>.step`, `step/parts/*.step`, `step/fe/*.step`, `bom.json`, `features.json`, `mass_properties.json`, `checks.json` |
+| Colours and visibility | `xvfb-run -a freecad cad/style_model.py` (Linux) or `freecad.exe cad\\style_model.py` (Windows), after `build_model.py` | material colours, see-through lid and glass, "Flat Lines" display, written by FreeCAD itself into `WaferRobotCell.FCStd` (FreeCAD 1.0 ignores a hand-written `GuiDocument.xml`, which left every part hidden). `STYLE_SHOTS=<dir>` also saves four views as PNG |
 | Web meshes | run by `build_model.py` ([`export_web_mesh.py`](export_web_mesh.py)) | `mesh/parts.json` (one sub-mesh per material, 1.8 MB) |
 | Projections | `freecadcmd cad/make_projections.py` | `proj/views.json`: every view of the five sheets as HLR visible and hidden edges, section faces and hatch regions (plan section at z = 121, sections, details) |
 | FE | `python cad/fe/fe.py` then `python cad/fe/plot_fe.py` | `fe/results.json`, `fe/*.json` fields, report figures 11 and 12 |
@@ -65,7 +73,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | A2, 1:10 | 5 / 5 pass | 0 / 26 | 0 |
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), 20-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 37 | 0 |
 | [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
 | [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
 | [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
@@ -93,7 +101,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1405 pairs); thread
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1716 pairs); thread
     engagement of screws in tapped holes is excluded; no interference.
   - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
     bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the

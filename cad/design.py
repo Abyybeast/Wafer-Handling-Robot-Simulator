@@ -142,6 +142,25 @@ ROWS = [
     ("load lock", "n_slots", 25, "-", "standard: 25-wafer 300 mm carrier"),
     ("load lock", "ll_handoff", 3.0, "mm", "design: elevator sets the target wafer 3 mm above the pads; the wafer below is 2.7 mm under the blade"),
     ("load lock", "ll_door", "380 x 360", "mm", "design: atmospheric door opening on the outer face, cassette loading"),
+    ("load lock", "ll_view", "120 x 10", "mm", "design: lid viewport over the cassette, same sight glass and clamp ring as the TC lid"),
+    # -- chamber details -----------------------------------------------------------------------------------------
+    ("process module", "pm_flange", "R272 x 25 / R268 x 20", "mm", "design: lid-seal flange at the top of the shell and base flange at the bottom (welded shell construction)"),
+    ("process module", "pm_view", "120 x 10, centre z = 190", "mm", "design: side viewport on a 35 mm spot-faced boss opposite the slit, same sight glass as the TC lid"),
+    # -- support frame -------------------------------------------------------------------------------------------
+    ("support", "floor_z", -900.0, "mm", "design: fab floor 900 mm under the TC floor; the drive unit reaches 636 mm down, so 264 mm remain for its cable exit and the feet"),
+    ("support", "shs", "80 x 80 x 4", "mm", "standard: EN 10219-2 cold-formed square hollow section 80 x 80 x 4, steel S235JRH (EN 10219-1)"),
+    ("support", "frame_ap", 340.0, "mm", "design: apothem of the welded pentagonal ring under the TC floor (tube centre); inside the slit-valve actuators (r >= 420), outside the drive flange (R130) and the TC pump flange"),
+    ("support", "frame_low", 80.0, "mm", "design: lower ring and cross members 80 mm above the floor, top of the feet"),
+    ("support", "foot", "M16, pad 60, h 60", "mm", "design: levelling foot, M16 stud, 60 mm pad, 60 mm from floor to the leg end plate"),
+    ("support", "stand_pm", "4 legs at +/-150 mm", "mm", "design: PM stand legs on the diagonals, clear of the pump (y = -125) and the lift rod"),
+    ("support", "stand_ll", "legs at x = r0 + 60, r1 - 30; y = +/-180", "mm", "design: load-lock stand legs, clear of the elevator drive and the KF40 port"),
+    # -- pumping ---------------------------------------------------------------------------------------------------
+    ("pumping", "iso_k_100", "130 / 102", "mm", "standard: ISO 1609 DN100 ISO-K flange, outer diameter 130, bore 102 (Inficon ISO-K welding flange datasheet)"),
+    ("pumping", "kf16", 30.0, "mm", "standard: ISO 2861 KF16 flange outer diameter 30"),
+    ("pumping", "turbo_d", 140.0, "mm", "estimate: body diameter of a DN100 ISO-K turbopump in the 250-300 l/s class (HiPace 300 type); the vendor drawing could not be read here"),
+    ("pumping", "turbo_h", 150.0, "mm", "estimate: body height below the inlet flange, same pump class"),
+    ("pumping", "turbo_drive", "120 x 120 x 50", "mm", "estimate: envelope of the mounted drive electronics (TC 110 type) under the body"),
+    ("pumping", "turbo_m", 6.2, "kg", "vendor: Pfeiffer HiPace 300 with TC 110, 6.2 kg (product leaflet, figure read from a web search summary, not from the PDF)"),
 ]
 
 MATERIALS = {
@@ -164,6 +183,8 @@ MATERIALS = {
               "source": "estimate: sintered NdFeB about 7.5 g/cm^3 (typical supplier value); seal magnets and encoder rings"},
     "FR4": {"rho": 1850.0, "E": 22e9, "nu": 0.12, "color": "#2f6b3a",
             "source": "estimate: FR-4 laminate about 1.85 g/cm^3; readheads and the controller board"},
+    "Steel-S235": {"rho": 7850.0, "E": 210e9, "nu": 0.30, "color": "#3c4a5a",
+                   "source": "standard: S235JRH (EN 10219-1), rho 7.85 g/cm^3 (EN 1991-1-1), E 210 GPa (EN 1993-1-1); support frame, painted"},
 }
 
 PART_MATERIAL = {

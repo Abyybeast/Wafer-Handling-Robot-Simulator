@@ -45,7 +45,8 @@ Run that from the repository root. Run the KiCad scripts under WSL2 Ubuntu 24.04
 
 1. Edit `cad/design.py` (dimension and source) and `cad/geometry.py` or `cad/drive.py` (solids).
 2. `freecadcmd cad/build_model.py`, then read `cad/checks.json`: every shape valid, no interference over the 212
-   working poses, clearances as listed.
+   working poses, clearances as listed. Then `freecad cad/style_model.py` (GUI, `xvfb-run -a` on Linux) to write the
+   colours and visibility into the FCStd; without it every part opens hidden in FreeCAD 1.0.
 3. `freecadcmd cad/make_projections.py`, then the sheet pipeline in `cad/README.md` for every sheet that shows the part.
 4. `python cad/fe/fe.py` if the arm, forearm or blade changed.
 5. `python -m pytest`, `python studies/run_all.py`, `python studies/make_report.py`, `python web/build.py`.

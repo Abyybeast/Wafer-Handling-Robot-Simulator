@@ -469,7 +469,12 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (7, 3, "Electrostatic chuck " + DIAM + "298, edge ring", "-", "Alumina 99.5 % / Al"), (8, 3, "Lift pin assembly, 3 pins", "-", "SS 304"),
             (9, 2, "Load lock body", "-", "Al 6061-T6"), (10, 2, "Load lock lid", "-", "Al 6061-T6"), (11, 2, "Atmospheric door", "-", "Al 6061-T6"),
             (12, 2, "Cassette elevator", "-", "SS 304"), (13, 2, "Wafer cassette, 25 slots, pitch 10", "SEMI E1.9 pitch", "Al 6061-T6"),
-            (14, 1, "Transfer robot", "WRH-005", "see WRH-005"), (15, 53, "Wafer " + DIAM + "300", "SEMI M1", "Silicon")]
+            (14, 1, "Transfer robot", "WRH-005", "see WRH-005"), (15, 53, "Wafer " + DIAM + "300", "SEMI M1", "Silicon"),
+            (16, 1, "Transfer chamber frame, welded", "EN 10219-2 80 × 80 × 4", "S235JRH"),
+            (17, 5, "Module stand, welded (3 PM, 2 LL)", "EN 10219-2 80 × 80 × 4", "S235JRH"),
+            (18, 25, "Levelling foot M16, pad " + DIAM + "60", "-", "SS 304"),
+            (19, 4, "Turbopump DN100 ISO-K (envelope)", "ISO 1609", "Al"),
+            (20, 5, "Viewport " + DIAM + "120 × 10, clamp ring", "6 × M5, PCD 146", "BF33 / Al 6061-T6")]
 
 
 def rot(x, y, deg):
@@ -483,7 +488,7 @@ def wrh001():
     rst = D["r_st"]
     ang = {s_["name"]: s_["angle_deg"] for s_ in design.stations()}
     PL = sh.view("ga_plan", 1400.0, 2500.0, mark_min_r=40.0)
-    PA = sh.view("ga_sec_a", 3710.0, 3300.0, mark_min_r=40.0)
+    PA = sh.view("ga_sec_a", 3710.0, 3450.0, mark_min_r=40.0)
     sh.label("B-B", PL(-760, 980))
     sh.label("A-A", PA(0, 470))
     # axes and the robot swing envelope (r_ret + wafer radius)
@@ -522,24 +527,29 @@ def wrh001():
         r_ = math.hypot(*t)
         c = (t[0] / r_ * 1070.0, t[1] / r_ * 1070.0)
         balloon(sh, n, PL(*c), PL(*t))
-    sec_items = [(2, (300, 215)), (5, (rst + 120, 335)), (6, (rst - 100, 305)), (10, (-550, 365)), (8, (rst + 80, 60)), (12, (-550, -300))]
-    xs_top = {2: 220, 5: 820, 6: 560, 10: -560, 8: 960, 12: -820}
-    for n, t in sec_items:
-        y_b = 470 if n not in (12, 8) else -470 if n == 12 else 470
-        balloon(sh, n, PA(xs_top[n], y_b), PA(*t))
+    # section balloons: a row above the view and a row below the feet (z = -900), leaders clear of the feet
+    sec_top = [(10, -560, (-550, 365)), (2, 220, (300, 215)), (6, 560, (rst - 100, 305)), (5, 820, (rst + 120, 335)),
+               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240))]
+    sec_low = [(12, -760, (-550, -300)), (16, -520, (-420, -560)), (19, -250, (-250, -300)), (17, 680, (830, -500)),
+               (18, 960, (845, -893))]
+    for rows, y_b in ((sec_top, 470), (sec_low, -1040)):
+        for n, xb, t in rows:
+            balloon(sh, n, PA(xb, y_b), PA(*t))
     sh.notes = ["1  Plan B-B cut at z = 121 (through the slits, above the wafer on the blade); section A-A on the plane x = 0 through PM2 and the robot axis. "
                 "Robot in PM2 at Z high with a wafer; wafers on the lift pins in PM1 and PM3. Fasteners not shown.",
                 "2  z = 0 on the transfer-chamber floor; transfer plane z = 110 (wafer underside on the pads), Z stroke 10.",
                 "3  Station radius 680, 5 stations at 72 deg; robot swing envelope R350 (wafer edge at the retracted radius).",
                 "4  Interference over 212 working poses and the clearances: cad/checks.json. Robot details: WRH-005.",
-                "5  Material Al 6061-T6 unless stated in the parts list. Vacuum seals: O-rings 5.33 (ISO 3601), grooves 7.2 × 4.0."]
+                "5  Material Al 6061-T6 unless stated in the parts list. Vacuum seals: O-rings 5.33 (ISO 3601), grooves 7.2 × 4.0.",
+                "6  Floor 900 below the TC floor. Frames and stands welded from EN 10219-2 80 × 80 × 4, S235JRH, painted. "
+                "Turbopumps drawn as envelopes on ISO 1609 DN100 ISO-K ports; envelope sizes are estimates (cad/design.py, pumping)."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
-                                           "upper_arm", "forearm", "wrist", "blade", "pads"))
+                                           "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps"))
     mcp = {"title": {"title": "CLUSTER TOOL GENERAL ARRANGEMENT", "subtitle": "1 transfer chamber, 3 process modules, 2 load locks",
                      "drawing_no": "WRH-001", "scale": "1:10", "material": "see parts list", "mass": f"{m_tot:.0f} kg", "doctype": "General arrangement",
                      "tolerances": "ISO 2768-m, tolerancing ISO 8015", "texture": "see part drawings"},
-           "parts": parts, "notes_width": 74}
+           "parts": parts, "notes_width": 74, "notes_at": (270.0, 135.0)}
     R = sh.require
     pm1, pm3 = rot(rst, 0, ang["PM1"]), rot(rst, 0, ang["PM3"])
     ring = lambda c: {"kind": "predicate", "type": "circle", "region": region(PL, c[0] - 171, c[1] - 171, c[0] + 171, c[1] + 171, 1.0),

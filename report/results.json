@@ -1362,8 +1362,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 351,
+  "parts": 426,
   "robot_parts": 200,
-  "elapsed_s": 611.9
+  "elapsed_s": 533.0
  }
 }
