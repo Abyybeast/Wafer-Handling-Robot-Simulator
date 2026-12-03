@@ -1,0 +1,2468 @@
+{
+ "drive": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 10.746149,
+   "SS304": 2.566441,
+   "Steel-52100": 0.566396,
+   "FR4": 0.060289
+  },
+  "volume_cm3": 4405.971529479924,
+  "mass_kg": 13.939278106634765,
+  "com_mm": [
+   -0.01793404656406244,
+   5.961595201247903,
+   -321.3149923864688
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.6431544027388224,
+    3.225691856667112e-05,
+    -1.0168981121492804e-05
+   ],
+   [
+    3.225691856667112e-05,
+    0.6411919964464117,
+    0.0024937701227194984
+   ],
+   [
+    -1.0168981121492804e-05,
+    0.0024937701227194984,
+    0.11617253385857733
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.11666794889110083,
+  "components": [
+   {
+    "id": "drive_housing",
+    "label": "Drive housing",
+    "material": "Al6061-T6",
+    "mass_kg": 7.616886
+   },
+   {
+    "id": "drive_bolt1",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt2",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt3",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt4",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt5",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt6",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt7",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "drive_bolt8",
+    "label": "Socket head cap screw M8 x 25",
+    "material": "SS304",
+    "mass_kg": 0.017336
+   },
+   {
+    "id": "bottom_plate",
+    "label": "Bottom plate with screw support",
+    "material": "Al6061-T6",
+    "mass_kg": 2.325042
+   },
+   {
+    "id": "bp_screw1",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw2",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw3",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw4",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw5",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw6",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw7",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bp_screw8",
+    "label": "Socket head cap screw M6 x 25",
+    "material": "SS304",
+    "mass_kg": 0.00879
+   },
+   {
+    "id": "bearing_cover",
+    "label": "Bearing cover",
+    "material": "Al6061-T6",
+    "mass_kg": 0.012376
+   },
+   {
+    "id": "bc_screw1",
+    "label": "Socket head cap screw M3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000939
+   },
+   {
+    "id": "bc_screw2",
+    "label": "Socket head cap screw M3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000939
+   },
+   {
+    "id": "bc_screw3",
+    "label": "Socket head cap screw M3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000939
+   },
+   {
+    "id": "brg_6000_1",
+    "label": "Deep groove ball bearing 6000",
+    "material": "Steel-52100",
+    "mass_kg": 0.026145
+   },
+   {
+    "id": "brg_6000_2",
+    "label": "Deep groove ball bearing 6000",
+    "material": "Steel-52100",
+    "mass_kg": 0.026145
+   },
+   {
+    "id": "ball_screw",
+    "label": "Ball screw d 12, lead 5",
+    "material": "Steel-52100",
+    "mass_kg": 0.066934
+   },
+   {
+    "id": "coupling",
+    "label": "Jaw coupling 25 x 30, bores 8 / 10",
+    "material": "Al6061-T6",
+    "mass_kg": 0.035587
+   },
+   {
+    "id": "standoff1",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "standoff2",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "standoff3",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "standoff4",
+    "label": "Motor standoff 10 x 40",
+    "material": "Al6061-T6",
+    "mass_kg": 0.007734
+   },
+   {
+    "id": "z_motor",
+    "label": "Z stepper motor with 24 V brake",
+    "material": "SS304",
+    "mass_kg": 2.299073
+   },
+   {
+    "id": "rail_a",
+    "label": "Guide rail MGN12, 320 long",
+    "material": "Steel-52100",
+    "mass_kg": 0.223586
+   },
+   {
+    "id": "rail_b",
+    "label": "Guide rail MGN12, 320 long",
+    "material": "Steel-52100",
+    "mass_kg": 0.223586
+   },
+   {
+    "id": "home_sensor",
+    "label": "Slot sensor (Z home)",
+    "material": "SS304",
+    "mass_kg": 0.046207
+   },
+   {
+    "id": "ebox",
+    "label": "Electronics box",
+    "material": "Al6061-T6",
+    "mass_kg": 0.493426
+   },
+   {
+    "id": "ebox_lid",
+    "label": "Electronics box lid",
+    "material": "Al6061-T6",
+    "mass_kg": 0.205004
+   },
+   {
+    "id": "lid_screw1",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "lid_screw2",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "lid_screw3",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "lid_screw4",
+    "label": "Socket head cap screw M3 x 6",
+    "material": "SS304",
+    "mass_kg": 0.000826
+   },
+   {
+    "id": "pcb_spacer1",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb_spacer2",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb_spacer3",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb_spacer4",
+    "label": "Hex spacer M3 x 10, female-female",
+    "material": "SS304",
+    "mass_kg": 0.001508
+   },
+   {
+    "id": "pcb",
+    "label": "Axis controller board WRH-E01, 4 layers 1.6",
+    "material": "FR4",
+    "mass_kg": 0.060289
+   },
+   {
+    "id": "box_standoff1",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   },
+   {
+    "id": "box_standoff2",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   },
+   {
+    "id": "box_standoff3",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   },
+   {
+    "id": "box_standoff4",
+    "label": "Box standoff 12",
+    "material": "Al6061-T6",
+    "mass_kg": 0.006723
+   }
+  ]
+ },
+ "bellows": {
+  "material": "SS304",
+  "mass_by_material_kg": {
+   "SS304": 1.60319
+  },
+  "volume_cm3": 200.39860521533748,
+  "mass_kg": 1.6031888417226994,
+  "com_mm": [
+   -9.141121459718158e-15,
+   1.1772656425394599e-15,
+   -66.50221429167465
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.0021690619317571024,
+    -2.371692252312041e-20,
+    -3.3373098121819433e-19
+   ],
+   [
+    -2.371692252312041e-20,
+    0.00216906193175707,
+    7.623296525288703e-21
+   ],
+   [
+    -3.3373098121819433e-19,
+    7.623296525288703e-21,
+    0.003087694451255581
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.003087694451255581,
+  "components": [
+   {
+    "id": "bellows",
+    "label": "Edge-welded bellows DN63CF",
+    "material": "SS304",
+    "mass_kg": 1.448414
+   },
+   {
+    "id": "cf_bolt_top1",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top2",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top3",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top4",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top5",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top6",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top7",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_top8",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   }
+  ]
+ },
+ "drive_z": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "SS304": 1.215585,
+   "Al6061-T6": 9.261314,
+   "SS430": 0.144784,
+   "NdFeB": 0.072241,
+   "Steel-52100": 6.408528,
+   "FR4": 0.006647
+  },
+  "volume_cm3": 4826.3555599850215,
+  "mass_kg": 17.109090553080435,
+  "com_mm": [
+   -5.658480060466047e-15,
+   0.01338780612790565,
+   -275.46831526380726
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.18505612151605028,
+    2.4647335276120055e-18,
+    -6.938893903907228e-18
+   ],
+   [
+    2.4647335276120055e-18,
+    0.1863258814185994,
+    1.7585391485425203e-06
+   ],
+   [
+    -6.938893903907228e-18,
+    1.7585391485425203e-06,
+    0.06115214023570894
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.0611521433022286,
+  "components": [
+   {
+    "id": "bellows_flange_low",
+    "label": "Bellows lower flange DN63CF",
+    "material": "SS304",
+    "mass_kg": 0.895481
+   },
+   {
+    "id": "cf_bolt_low1",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low2",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low3",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low4",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low5",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low6",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low7",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "cf_bolt_low8",
+    "label": "Socket head cap screw M8 x 30",
+    "material": "SS304",
+    "mass_kg": 0.019347
+   },
+   {
+    "id": "carriage_upper",
+    "label": "Z carriage, upper body",
+    "material": "Al6061-T6",
+    "mass_kg": 3.087912
+   },
+   {
+    "id": "carriage_mid",
+    "label": "Z carriage, theta-1 bearing plate",
+    "material": "Al6061-T6",
+    "mass_kg": 1.267328
+   },
+   {
+    "id": "carriage_low",
+    "label": "Z carriage, lower body",
+    "material": "Al6061-T6",
+    "mass_kg": 4.082002
+   },
+   {
+    "id": "carriage_cap",
+    "label": "Z carriage, bearing cap",
+    "material": "Al6061-T6",
+    "mass_kg": 0.824072
+   },
+   {
+    "id": "cap_screw1",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw2",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw3",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw4",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw5",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "cap_screw6",
+    "label": "Socket head cap screw M5 x 20",
+    "material": "SS304",
+    "mass_kg": 0.005069
+   },
+   {
+    "id": "car_screw_up1",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up2",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up3",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up4",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up5",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up6",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up7",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_up8",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo1",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo2",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo3",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo4",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo5",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo6",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo7",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "car_screw_lo8",
+    "label": "Socket head cap screw M5 x 35",
+    "material": "SS304",
+    "mass_kg": 0.007426
+   },
+   {
+    "id": "nut_screw1",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw2",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw3",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw4",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw5",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "nut_screw6",
+    "label": "Socket head cap screw M4 x 16",
+    "material": "SS304",
+    "mass_kg": 0.002683
+   },
+   {
+    "id": "seal1_pole_a",
+    "label": "Outer seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.072392
+   },
+   {
+    "id": "seal1_magnet",
+    "label": "Outer seal magnet ring",
+    "material": "NdFeB",
+    "mass_kg": 0.072241
+   },
+   {
+    "id": "seal1_pole_b",
+    "label": "Outer seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.072392
+   },
+   {
+    "id": "brg_6012",
+    "label": "Deep groove ball bearing 6012",
+    "material": "Steel-52100",
+    "mass_kg": 0.578445
+   },
+   {
+    "id": "circlip_95",
+    "label": "Retaining ring for bores 95 x 3",
+    "material": "Steel-52100",
+    "mass_kg": 0.039313
+   },
+   {
+    "id": "brg_61812",
+    "label": "Deep groove ball bearing 61812",
+    "material": "Steel-52100",
+    "mass_kg": 0.14221
+   },
+   {
+    "id": "brg_6006",
+    "label": "Deep groove ball bearing 6006",
+    "material": "Steel-52100",
+    "mass_kg": 0.161317
+   },
+   {
+    "id": "stator1",
+    "label": "Theta-1 motor stator",
+    "material": "Steel-52100",
+    "mass_kg": 3.678976
+   },
+   {
+    "id": "stator2",
+    "label": "Theta-2 motor stator",
+    "material": "Steel-52100",
+    "mass_kg": 1.532908
+   },
+   {
+    "id": "readhead1",
+    "label": "Theta-1 encoder readhead",
+    "material": "FR4",
+    "mass_kg": 0.003092
+   },
+   {
+    "id": "readhead2",
+    "label": "Theta-2 encoder readhead",
+    "material": "FR4",
+    "mass_kg": 0.003555
+   },
+   {
+    "id": "ball_nut",
+    "label": "Ball nut with flange",
+    "material": "Steel-52100",
+    "mass_kg": 0.131245
+   },
+   {
+    "id": "block_a",
+    "label": "Guide block MGN12H",
+    "material": "Steel-52100",
+    "mass_kg": 0.072057
+   },
+   {
+    "id": "block_b",
+    "label": "Guide block MGN12H",
+    "material": "Steel-52100",
+    "mass_kg": 0.072057
+   }
+  ]
+ },
+ "theta1": {
+  "material": "SS630",
+  "mass_by_material_kg": {
+   "SS630": 4.03115,
+   "Al6061-T6": 0.158993,
+   "Steel-52100": 1.001024,
+   "NdFeB": 0.052089,
+   "SS430": 0.04618,
+   "SS304": 0.158865
+  },
+  "volume_cm3": 756.482807839952,
+  "mass_kg": 5.448299922348193,
+  "com_mm": [
+   -2.7025554895929844e-15,
+   -1.6492975301710249e-15,
+   -147.68525713080504
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.06142613375411745,
+    1.7575933655526732e-19,
+    -8.978549240895584e-20
+   ],
+   [
+    1.7575933655526732e-19,
+    0.06142613375411737,
+    -2.0159384144652348e-19
+   ],
+   [
+    -8.978549240895584e-20,
+    -2.0159384144652348e-19,
+    0.00478392824703842
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.00478392824703842,
+  "components": [
+   {
+    "id": "shaft1",
+    "label": "Theta-1 hollow shaft",
+    "material": "SS630",
+    "mass_kg": 4.03115
+   },
+   {
+    "id": "spacer1",
+    "label": "Theta-1 spacer 60 / 68",
+    "material": "Al6061-T6",
+    "mass_kg": 0.044233
+   },
+   {
+    "id": "rotor1_hub",
+    "label": "Theta-1 rotor hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.073077
+   },
+   {
+    "id": "rotor1",
+    "label": "Theta-1 motor rotor",
+    "material": "Steel-52100",
+    "mass_kg": 1.001024
+   },
+   {
+    "id": "enc1_hub",
+    "label": "Theta-1 encoder hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.018333
+   },
+   {
+    "id": "enc1_ring",
+    "label": "Theta-1 encoder ring",
+    "material": "NdFeB",
+    "mass_kg": 0.027143
+   },
+   {
+    "id": "spacer1b",
+    "label": "Theta-1 spacer 60 / 64",
+    "material": "Al6061-T6",
+    "mass_kg": 0.02335
+   },
+   {
+    "id": "seal2_pole_a",
+    "label": "Inner seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.02309
+   },
+   {
+    "id": "seal2_magnet",
+    "label": "Inner seal magnet ring",
+    "material": "NdFeB",
+    "mass_kg": 0.024946
+   },
+   {
+    "id": "seal2_pole_b",
+    "label": "Inner seal pole piece",
+    "material": "SS430",
+    "mass_kg": 0.02309
+   },
+   {
+    "id": "sleeve_61806_1",
+    "label": "Bearing sleeve 44 / 42",
+    "material": "SS304",
+    "mass_kg": 0.007565
+   },
+   {
+    "id": "sleeve_61806_2",
+    "label": "Bearing sleeve 44 / 42",
+    "material": "SS304",
+    "mass_kg": 0.007565
+   },
+   {
+    "id": "shaft1_clamp",
+    "label": "Theta-1 end clamp",
+    "material": "SS304",
+    "mass_kg": 0.132296
+   },
+   {
+    "id": "clamp1_screw1",
+    "label": "Socket head cap screw M5 x 12",
+    "material": "SS304",
+    "mass_kg": 0.003813
+   },
+   {
+    "id": "clamp1_screw2",
+    "label": "Socket head cap screw M5 x 12",
+    "material": "SS304",
+    "mass_kg": 0.003813
+   },
+   {
+    "id": "clamp1_screw3",
+    "label": "Socket head cap screw M5 x 12",
+    "material": "SS304",
+    "mass_kg": 0.003813
+   }
+  ]
+ },
+ "theta2": {
+  "material": "SS630",
+  "mass_by_material_kg": {
+   "SS630": 2.64999,
+   "Steel-52100": 0.323868,
+   "Al6061-T6": 0.139876,
+   "SS304": 0.12528,
+   "NdFeB": 0.014667
+  },
+  "volume_cm3": 500.43049714080774,
+  "mass_kg": 3.2536831147713765,
+  "com_mm": [
+   -5.843399195942211e-16,
+   1.386207838453444e-17,
+   -203.76775253040563
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.06695831349066024,
+    1.0971723644903359e-20,
+    -5.874173489208573e-19
+   ],
+   [
+    1.0971723644903359e-20,
+    0.06695831349066021,
+    7.411538288475128e-21
+   ],
+   [
+    -5.874173489208573e-19,
+    7.411538288475128e-21,
+    0.0006857518678762806
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.0006857518678762806,
+  "components": [
+   {
+    "id": "shaft2",
+    "label": "Theta-2 shaft",
+    "material": "SS630",
+    "mass_kg": 2.64999
+   },
+   {
+    "id": "brg_61806_d1",
+    "label": "Deep groove ball bearing 61806",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "brg_61806_d2",
+    "label": "Deep groove ball bearing 61806",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "rotor2_hub",
+    "label": "Theta-2 rotor hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.12278
+   },
+   {
+    "id": "rotor2",
+    "label": "Theta-2 motor rotor",
+    "material": "Steel-52100",
+    "mass_kg": 0.257092
+   },
+   {
+    "id": "collar2",
+    "label": "Split clamp collar 30 x 45 x 10",
+    "material": "SS304",
+    "mass_kg": 0.070686
+   },
+   {
+    "id": "enc2_hub",
+    "label": "Theta-2 encoder hub",
+    "material": "Al6061-T6",
+    "mass_kg": 0.012144
+   },
+   {
+    "id": "enc2_ring",
+    "label": "Theta-2 encoder ring",
+    "material": "NdFeB",
+    "mass_kg": 0.014667
+   },
+   {
+    "id": "spacer2",
+    "label": "Theta-2 spacer 30 / 33.6",
+    "material": "Al6061-T6",
+    "mass_kg": 0.004952
+   },
+   {
+    "id": "shaft2_clamp",
+    "label": "Theta-2 end clamp",
+    "material": "SS304",
+    "mass_kg": 0.048357
+   },
+   {
+    "id": "clamp2_screw1",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "clamp2_screw2",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "clamp2_screw3",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   }
+  ]
+ },
+ "hub": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 2.216243,
+   "SS304": 0.079884
+  },
+  "volume_cm3": 830.816219278655,
+  "mass_kg": 2.296127139022888,
+  "com_mm": [
+   -5.9956460038229235e-15,
+   3.5780468087330346e-15,
+   19.067912374937375
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.005550346087333336,
+    -2.0328790734103208e-20,
+    9.190307477709159e-20
+   ],
+   [
+    -2.0328790734103208e-20,
+    0.005550346087333237,
+    -5.505714157152952e-20
+   ],
+   [
+    9.190307477709159e-20,
+    -5.505714157152952e-20,
+    0.010540266961550353
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.010540266961550353,
+  "components": [
+   {
+    "id": "hub",
+    "label": "Drive cap",
+    "material": "Al6061-T6",
+    "mass_kg": 2.216243
+   },
+   {
+    "id": "hub_screw1",
+    "label": "Socket head cap screw M6 x 45",
+    "material": "SS304",
+    "mass_kg": 0.013314
+   },
+   {
+    "id": "hub_screw2",
+    "label": "Socket head cap screw M6 x 45",
+    "material": "SS304",
+    "mass_kg": 0.013314
+   },
+   {
+    "id": "hub_screw3",
+    "label": "Socket head cap screw M6 x 45",
+    "material": "SS304",
+    "mass_kg": 0.013314
+   },
+   {
+    "id": "hub_screw4",
+    "label": "Socket head cap screw M6 x 45",
+    "material": "SS304",
+    "mass_kg": 0.013314
+   },
+   {
+    "id": "hub_screw5",
+    "label": "Socket head cap screw M6 x 45",
+    "material": "SS304",
+    "mass_kg": 0.013314
+   },
+   {
+    "id": "hub_screw6",
+    "label": "Socket head cap screw M6 x 45",
+    "material": "SS304",
+    "mass_kg": 0.013314
+   }
+  ]
+ },
+ "upper_arm": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 0.898277,
+   "SS304": 0.165533,
+   "Steel-52100": 0.100164
+  },
+  "volume_cm3": 366.21184243174787,
+  "mass_kg": 1.1639757749716737,
+  "com_mm": [
+   166.96237433379798,
+   5.08335485623554e-15,
+   61.810230262181086
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.000856767379843227,
+    1.042488454513524e-18,
+    -4.6633693136877415e-05
+   ],
+   [
+    1.042488454513524e-18,
+    0.017332961199746498,
+    1.0321404031363388e-19
+   ],
+   [
+    -4.6633693136877415e-05,
+    1.0321404031363388e-19,
+    0.017874881766657802
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.050322376151104464,
+  "components": [
+   {
+    "id": "ua_housing",
+    "label": "Upper arm housing",
+    "material": "Al6061-T6",
+    "mass_kg": 0.590804
+   },
+   {
+    "id": "ua_cover",
+    "label": "Upper arm cover",
+    "material": "Al6061-T6",
+    "mass_kg": 0.247596
+   },
+   {
+    "id": "ua_csk1",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk2",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk3",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk4",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk5",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk6",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk7",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_csk8",
+    "label": "Countersunk screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001373
+   },
+   {
+    "id": "ua_shcs1",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "ua_shcs2",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "ua_shcs3",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "ua_shcs4",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "ua_shcs5",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "ua_shcs6",
+    "label": "Socket head cap screw M4 x 10",
+    "material": "SS304",
+    "mass_kg": 0.002079
+   },
+   {
+    "id": "brg_B1",
+    "label": "Bearing 61806 (B1)",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "brg_B2a",
+    "label": "Bearing 61806 (B2a)",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "brg_B2b",
+    "label": "Bearing 61806 (B2b)",
+    "material": "Steel-52100",
+    "mass_kg": 0.033388
+   },
+   {
+    "id": "P1",
+    "label": "Pulley P1 (theta-2 shaft)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.027576
+   },
+   {
+    "id": "P2",
+    "label": "Pulley P2 (forearm spigot)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.027576
+   },
+   {
+    "id": "band1",
+    "label": "Steel band 6 x 0.2, P1-P2",
+    "material": "SS304",
+    "mass_kg": 0.007274
+   },
+   {
+    "id": "post",
+    "label": "Elbow post (fixed to the upper arm)",
+    "material": "SS304",
+    "mass_kg": 0.131645
+   },
+   {
+    "id": "post_shcs1",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "post_shcs2",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "post_shcs3",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "P3",
+    "label": "Pulley P3 (on the post)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.004725
+   }
+  ],
+  "fe_solid_mass_kg": 0.8383992652290767
+ },
+ "forearm": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 0.512673,
+   "SS304": 0.009379,
+   "Steel-52100": 0.048228
+  },
+  "volume_cm3": 197.22618144403847,
+  "mass_kg": 0.570279116546626,
+  "com_mm": [
+   149.25856919577112,
+   -8.738026742730324e-16,
+   89.82698271023656
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.00029041188086782456,
+    1.5643116546323259e-19,
+    -0.0001060916093440392
+   ],
+   [
+    1.5643116546323259e-19,
+    0.007164000578741781,
+    -2.4001508845337834e-20
+   ],
+   [
+    -0.0001060916093440392,
+    -2.4001508845337834e-20,
+    0.007354305572456565
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.020059052437180015,
+  "components": [
+   {
+    "id": "fa_housing",
+    "label": "Forearm housing",
+    "material": "Al6061-T6",
+    "mass_kg": 0.324209
+   },
+   {
+    "id": "fa_cover",
+    "label": "Forearm cover",
+    "material": "Al6061-T6",
+    "mass_kg": 0.188464
+   },
+   {
+    "id": "fa_csk1",
+    "label": "Countersunk screw M4 x 8",
+    "material": "SS304",
+    "mass_kg": 0.001172
+   },
+   {
+    "id": "fa_csk2",
+    "label": "Countersunk screw M4 x 8",
+    "material": "SS304",
+    "mass_kg": 0.001172
+   },
+   {
+    "id": "fa_csk3",
+    "label": "Countersunk screw M4 x 8",
+    "material": "SS304",
+    "mass_kg": 0.001172
+   },
+   {
+    "id": "fa_csk4",
+    "label": "Countersunk screw M4 x 8",
+    "material": "SS304",
+    "mass_kg": 0.001172
+   },
+   {
+    "id": "fa_csk5",
+    "label": "Countersunk screw M4 x 8",
+    "material": "SS304",
+    "mass_kg": 0.001172
+   },
+   {
+    "id": "brg_B3a",
+    "label": "Bearing 61804 (B3a)",
+    "material": "Steel-52100",
+    "mass_kg": 0.024114
+   },
+   {
+    "id": "brg_B3b",
+    "label": "Bearing 61804 (B3b)",
+    "material": "Steel-52100",
+    "mass_kg": 0.024114
+   },
+   {
+    "id": "band2",
+    "label": "Steel band 3 x 0.2, P3-P4",
+    "material": "SS304",
+    "mass_kg": 0.003519
+   }
+  ],
+  "fe_solid_mass_kg": 0.5126724661823836
+ },
+ "wrist": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 0.073222,
+   "SS304": 0.068105
+  },
+  "volume_cm3": 35.63228805209768,
+  "mass_kg": 0.14132670201979045,
+  "com_mm": [
+   -1.2543684038605602e-15,
+   1.227456277677723e-16,
+   103.51265935597412
+  ],
+  "inertia_com_kg_m2": [
+   [
+    3.9783268991690665e-05,
+    1.0323214044661785e-21,
+    2.6176774531426585e-21
+   ],
+   [
+    1.0323214044661785e-21,
+    3.477340048476209e-05,
+    2.6469779601696886e-22
+   ],
+   [
+    2.6176774531426585e-21,
+    2.6469779601696886e-22,
+    5.480561995418613e-05
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 5.480561995418613e-05,
+  "components": [
+   {
+    "id": "wrist_hub",
+    "label": "Wrist shaft with blade flange",
+    "material": "Al6061-T6",
+    "mass_kg": 0.049775
+   },
+   {
+    "id": "P4",
+    "label": "Pulley P4 (wrist shaft)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.023447
+   },
+   {
+    "id": "clamp",
+    "label": "Blade clamp bar",
+    "material": "SS304",
+    "mass_kg": 0.062993
+   },
+   {
+    "id": "clamp_shcs1",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "clamp_shcs2",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "clamp_shcs3",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "clamp_shcs4",
+    "label": "Socket head cap screw M3 x 10",
+    "material": "SS304",
+    "mass_kg": 0.001052
+   },
+   {
+    "id": "dowel1",
+    "label": "Dowel pin 3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000452
+   },
+   {
+    "id": "dowel2",
+    "label": "Dowel pin 3 x 8",
+    "material": "SS304",
+    "mass_kg": 0.000452
+   }
+  ],
+  "fe_solid_mass_kg": 0.0497745614814235
+ },
+ "blade": {
+  "material": "Alumina-99.5",
+  "mass_by_material_kg": {
+   "Alumina-99.5": 0.435261
+  },
+  "volume_cm3": 111.60538092919717,
+  "mass_kg": 0.43526098562386895,
+  "com_mm": [
+   70.26230009435247,
+   1.2517135486126623e-13,
+   107.74932442125044
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.003188928597486258,
+    -2.5644574455320215e-18,
+    3.5209238533186916e-08
+   ],
+   [
+    -2.5644574455320215e-18,
+    0.0028128301164604104,
+    8.800074641788476e-22
+   ],
+   [
+    3.5209238533186916e-08,
+    8.800074641788476e-22,
+    0.006001306020726
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.008150098456485393,
+  "components": [
+   {
+    "id": "blade",
+    "label": "End effector blade",
+    "material": "Alumina-99.5",
+    "mass_kg": 0.435261
+   }
+  ],
+  "fe_solid_mass_kg": 0.43578709582782776
+ },
+ "pads": {
+  "material": "Alumina-99.5",
+  "mass_by_material_kg": {
+   "Alumina-99.5": 0.000876
+  },
+  "volume_cm3": 0.22476281333329026,
+  "mass_kg": 0.0008765749719998319,
+  "com_mm": [
+   190.0,
+   0.0,
+   109.24565201092076
+  ],
+  "inertia_com_kg_m2": [
+   [
+    7.410706703422497e-06,
+    8.470329472543003e-22,
+    -1.3620592653751372e-21
+   ],
+   [
+    8.470329472543003e-22,
+    7.410706703422497e-06,
+    -9.080454664339448e-22
+   ],
+   [
+    -1.3620592653751372e-21,
+    -9.080454664339448e-22,
+    1.4821087868402559e-05
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 4.646544435759649e-05,
+  "components": [
+   {
+    "id": "pad1",
+    "label": "Contact pad 8 x 1.5",
+    "material": "Alumina-99.5",
+    "mass_kg": 0.000292
+   },
+   {
+    "id": "pad2",
+    "label": "Contact pad 8 x 1.5",
+    "material": "Alumina-99.5",
+    "mass_kg": 0.000292
+   },
+   {
+    "id": "pad3",
+    "label": "Contact pad 8 x 1.5",
+    "material": "Alumina-99.5",
+    "mass_kg": 0.000292
+   }
+  ]
+ },
+ "wafer": {
+  "material": "Silicon",
+  "mass_by_material_kg": {
+   "Silicon": 0.127584
+  },
+  "volume_cm3": 54.780748610651514,
+  "mass_kg": 0.12758436351420738,
+  "com_mm": [
+   1.321161936811776e-14,
+   0.002112687748851725,
+   110.3875
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.0007176382186543124,
+    4.910533085673829e-20,
+    1.56670620568955e-20
+   ],
+   [
+    4.910533085673829e-20,
+    0.0007176785608662723,
+    -4.7858659918631475e-20
+   ],
+   [
+    1.56670620568955e-20,
+    -4.7858659918631475e-20,
+    0.0014353040077941953
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.0014353040083636616,
+  "components": [
+   {
+    "id": "wafer",
+    "label": "Wafer 300 mm (SEMI M1)",
+    "material": "Silicon",
+    "mass_kg": 0.127584
+   }
+  ]
+ },
+ "transfer_chamber": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 136.613949,
+   "Glass-BF33": 0.252207,
+   "SS304": 0.026646
+  },
+  "volume_cm3": 50714.18690674416,
+  "mass_kg": 136.89280240808566,
+  "com_mm": [
+   -0.03934264121638533,
+   0.043131541233796485,
+   100.41766755229033
+  ],
+  "inertia_com_kg_m2": [
+   [
+    10.007264203289534,
+    0.0007661124302559173,
+    -7.15349058758154e-05
+   ],
+   [
+    0.0007661124302559173,
+    10.011091549871738,
+    -0.008795762599976234
+   ],
+   [
+    -7.15349058758154e-05,
+    -0.008795762599976234,
+    17.08609695904872
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 17.08609742560311,
+  "components": [
+   {
+    "id": "tc_body",
+    "label": "Transfer chamber body",
+    "material": "Al6061-T6",
+    "mass_kg": 87.467439
+   },
+   {
+    "id": "tc_lid",
+    "label": "Transfer chamber lid",
+    "material": "Al6061-T6",
+    "mass_kg": 48.796725
+   },
+   {
+    "id": "tc_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "tc_ring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "tc_vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   }
+  ]
+ },
+ "slit_valve": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 34.92572,
+   "SS304": 0.66828
+  },
+  "volume_cm3": 13018.987668416792,
+  "mass_kg": 35.59400139960786,
+  "com_mm": [
+   -8.526452606558485e-14,
+   1.4682366736022863e-13,
+   57.09978568746703
+  ],
+  "inertia_com_kg_m2": [
+   [
+    3.8352518490515504,
+    -5.778797579347739e-17,
+    6.105413483808997e-17
+   ],
+   [
+    -5.778797579347739e-17,
+    3.835251849051551,
+    1.863709653184692e-16
+   ],
+   [
+    6.105413483808997e-17,
+    1.863709653184692e-16,
+    7.334883496720704
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 7.334883496720704,
+  "components": [
+   {
+    "id": "LL-A/valve_body",
+    "label": "Slit valve body (SMC XGTP class)",
+    "material": "Al6061-T6",
+    "mass_kg": 3.787876
+   },
+   {
+    "id": "LL-A/valve_gate",
+    "label": "Slit valve gate (open)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.911088
+   },
+   {
+    "id": "LL-A/valve_bonnet",
+    "label": "Slit valve bonnet",
+    "material": "Al6061-T6",
+    "mass_kg": 0.992667
+   },
+   {
+    "id": "LL-A/valve_actuator",
+    "label": "Slit valve actuator",
+    "material": "Al6061-T6",
+    "mass_kg": 1.293513
+   },
+   {
+    "id": "LL-A/valve_screw1",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw2",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw3",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw4",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw5",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw6",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw7",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-A/valve_screw8",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_body",
+    "label": "Slit valve body (SMC XGTP class)",
+    "material": "Al6061-T6",
+    "mass_kg": 3.787876
+   },
+   {
+    "id": "LL-B/valve_gate",
+    "label": "Slit valve gate (open)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.911088
+   },
+   {
+    "id": "LL-B/valve_bonnet",
+    "label": "Slit valve bonnet",
+    "material": "Al6061-T6",
+    "mass_kg": 0.992667
+   },
+   {
+    "id": "LL-B/valve_actuator",
+    "label": "Slit valve actuator",
+    "material": "Al6061-T6",
+    "mass_kg": 1.293513
+   },
+   {
+    "id": "LL-B/valve_screw1",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw2",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw3",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw4",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw5",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw6",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw7",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "LL-B/valve_screw8",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_body",
+    "label": "Slit valve body (SMC XGTP class)",
+    "material": "Al6061-T6",
+    "mass_kg": 3.787876
+   },
+   {
+    "id": "PM1/valve_gate",
+    "label": "Slit valve gate (open)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.911088
+   },
+   {
+    "id": "PM1/valve_bonnet",
+    "label": "Slit valve bonnet",
+    "material": "Al6061-T6",
+    "mass_kg": 0.992667
+   },
+   {
+    "id": "PM1/valve_actuator",
+    "label": "Slit valve actuator",
+    "material": "Al6061-T6",
+    "mass_kg": 1.293513
+   },
+   {
+    "id": "PM1/valve_screw1",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw2",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw3",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw4",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw5",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw6",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw7",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM1/valve_screw8",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_body",
+    "label": "Slit valve body (SMC XGTP class)",
+    "material": "Al6061-T6",
+    "mass_kg": 3.787876
+   },
+   {
+    "id": "PM2/valve_gate",
+    "label": "Slit valve gate (open)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.911088
+   },
+   {
+    "id": "PM2/valve_bonnet",
+    "label": "Slit valve bonnet",
+    "material": "Al6061-T6",
+    "mass_kg": 0.992667
+   },
+   {
+    "id": "PM2/valve_actuator",
+    "label": "Slit valve actuator",
+    "material": "Al6061-T6",
+    "mass_kg": 1.293513
+   },
+   {
+    "id": "PM2/valve_screw1",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw2",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw3",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw4",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw5",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw6",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw7",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM2/valve_screw8",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_body",
+    "label": "Slit valve body (SMC XGTP class)",
+    "material": "Al6061-T6",
+    "mass_kg": 3.787876
+   },
+   {
+    "id": "PM3/valve_gate",
+    "label": "Slit valve gate (open)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.911088
+   },
+   {
+    "id": "PM3/valve_bonnet",
+    "label": "Slit valve bonnet",
+    "material": "Al6061-T6",
+    "mass_kg": 0.992667
+   },
+   {
+    "id": "PM3/valve_actuator",
+    "label": "Slit valve actuator",
+    "material": "Al6061-T6",
+    "mass_kg": 1.293513
+   },
+   {
+    "id": "PM3/valve_screw1",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw2",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw3",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw4",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw5",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw6",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw7",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   },
+   {
+    "id": "PM3/valve_screw8",
+    "label": "Socket head cap screw M6 x 60",
+    "material": "SS304",
+    "mass_kg": 0.016707
+   }
+  ]
+ },
+ "pm_body": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 350.983758
+  },
+  "volume_cm3": 129993.98450895344,
+  "mass_kg": 350.9837581741743,
+  "com_mm": [
+   -0.061553961254093015,
+   374.4883444431003,
+   151.03704321595356
+  ],
+  "inertia_com_kg_m2": [
+   [
+    33.07535904575579,
+    -0.013673363739832745,
+    -0.0014513685204468052
+   ],
+   [
+    -0.013673363739832745,
+    116.86345296087009,
+    0.05159318643607071
+   ],
+   [
+    -0.0014513685204468052,
+    0.05159318643607071,
+    136.51892066956339
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 185.74141778448956,
+  "components": [
+   {
+    "id": "PM1/pm_chamber",
+    "label": "Process chamber body",
+    "material": "Al6061-T6",
+    "mass_kg": 93.992212
+   },
+   {
+    "id": "PM1/pm_lid",
+    "label": "Process chamber lid with gas inlet",
+    "material": "Al6061-T6",
+    "mass_kg": 19.957716
+   },
+   {
+    "id": "PM1/pm_shower",
+    "label": "Showerhead",
+    "material": "Al6061-T6",
+    "mass_kg": 3.044658
+   },
+   {
+    "id": "PM2/pm_chamber",
+    "label": "Process chamber body",
+    "material": "Al6061-T6",
+    "mass_kg": 93.992212
+   },
+   {
+    "id": "PM2/pm_lid",
+    "label": "Process chamber lid with gas inlet",
+    "material": "Al6061-T6",
+    "mass_kg": 19.957716
+   },
+   {
+    "id": "PM2/pm_shower",
+    "label": "Showerhead",
+    "material": "Al6061-T6",
+    "mass_kg": 3.044658
+   },
+   {
+    "id": "PM3/pm_chamber",
+    "label": "Process chamber body",
+    "material": "Al6061-T6",
+    "mass_kg": 93.992212
+   },
+   {
+    "id": "PM3/pm_lid",
+    "label": "Process chamber lid with gas inlet",
+    "material": "Al6061-T6",
+    "mass_kg": 19.957716
+   },
+   {
+    "id": "PM3/pm_shower",
+    "label": "Showerhead",
+    "material": "Al6061-T6",
+    "mass_kg": 3.044658
+   }
+  ]
+ },
+ "pm_chuck": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 28.439253,
+   "Alumina-99.5": 11.737275
+  },
+  "volume_cm3": 13542.614248276896,
+  "mass_kg": 40.17652782740128,
+  "com_mm": [
+   3.678587897715313e-14,
+   366.7543707833095,
+   35.85755232048328
+  ],
+  "inertia_com_kg_m2": [
+   [
+    2.2846239187918473,
+    9.853229343548264e-16,
+    6.938893903907228e-18
+   ],
+   [
+    9.853229343548264e-16,
+    11.515920728054985,
+    -6.852157730108388e-17
+   ],
+   [
+    6.938893903907228e-18,
+    -6.852157730108388e-17,
+    13.660254228346016
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 19.06434950856019,
+  "components": [
+   {
+    "id": "PM1/pm_base",
+    "label": "Chuck base and stem",
+    "material": "Al6061-T6",
+    "mass_kg": 9.479751
+   },
+   {
+    "id": "PM1/pm_puck",
+    "label": "Electrostatic chuck puck 298",
+    "material": "Alumina-99.5",
+    "mass_kg": 2.716805
+   },
+   {
+    "id": "PM1/pm_ring",
+    "label": "Edge ring 302 / 340",
+    "material": "Alumina-99.5",
+    "mass_kg": 1.19562
+   },
+   {
+    "id": "PM2/pm_base",
+    "label": "Chuck base and stem",
+    "material": "Al6061-T6",
+    "mass_kg": 9.479751
+   },
+   {
+    "id": "PM2/pm_puck",
+    "label": "Electrostatic chuck puck 298",
+    "material": "Alumina-99.5",
+    "mass_kg": 2.716805
+   },
+   {
+    "id": "PM2/pm_ring",
+    "label": "Edge ring 302 / 340",
+    "material": "Alumina-99.5",
+    "mass_kg": 1.19562
+   },
+   {
+    "id": "PM3/pm_base",
+    "label": "Chuck base and stem",
+    "material": "Al6061-T6",
+    "mass_kg": 9.479751
+   },
+   {
+    "id": "PM3/pm_puck",
+    "label": "Electrostatic chuck puck 298",
+    "material": "Alumina-99.5",
+    "mass_kg": 2.716805
+   },
+   {
+    "id": "PM3/pm_ring",
+    "label": "Edge ring 302 / 340",
+    "material": "Alumina-99.5",
+    "mass_kg": 1.19562
+   }
+  ]
+ },
+ "pm_pins": {
+  "material": "SS304",
+  "mass_by_material_kg": {
+   "SS304": 2.431743
+  },
+  "volume_cm3": 303.9679387907341,
+  "mass_kg": 2.431743510325873,
+  "com_mm": [
+   -6.047847840487734,
+   370.24609736203314,
+   -19.672144363140255
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.13294532828835526,
+    -0.009489743182918176,
+    -0.0009975317068962222
+   ],
+   [
+    -0.009489743182918176,
+    0.7020034576482159,
+    0.0005759251995017169
+   ],
+   [
+    -0.0009975317068962222,
+    0.0005759251995017169,
+    0.8281052445413222
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 1.161542872749228,
+  "components": [
+   {
+    "id": "PM1/pm_lift",
+    "label": "Lift pins (3) with hoop and rod",
+    "material": "SS304",
+    "mass_kg": 0.810581
+   },
+   {
+    "id": "PM2/pm_lift",
+    "label": "Lift pins (3) with hoop and rod",
+    "material": "SS304",
+    "mass_kg": 0.810581
+   },
+   {
+    "id": "PM3/pm_lift",
+    "label": "Lift pins (3) with hoop and rod",
+    "material": "SS304",
+    "mass_kg": 0.810581
+   }
+  ]
+ },
+ "ll_body": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 192.458848,
+   "SS304": 72.096168
+  },
+  "volume_cm3": 80293.07504705589,
+  "mass_kg": 264.5550136578682,
+  "com_mm": [
+   0.12378600069455714,
+   -561.9175423839907,
+   7.94675900264366
+  ],
+  "inertia_com_kg_m2": [
+   [
+    21.13182981519183,
+    -0.007109757853488219,
+    -0.0016059043735299205
+   ],
+   [
+    -0.007109757853488219,
+    65.50724913072176,
+    0.32544497144421136
+   ],
+   [
+    -0.0016059043735299205,
+    0.32544497144421136,
+    54.92772991001889
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 138.4613299132021,
+  "components": [
+   {
+    "id": "LL-A/ll_chamber",
+    "label": "Load lock body",
+    "material": "Al6061-T6",
+    "mass_kg": 66.489263
+   },
+   {
+    "id": "LL-A/ll_lid",
+    "label": "Load lock lid",
+    "material": "Al6061-T6",
+    "mass_kg": 17.091556
+   },
+   {
+    "id": "LL-A/ll_door",
+    "label": "Atmospheric door with handles and hinges",
+    "material": "Al6061-T6",
+    "mass_kg": 12.648605
+   },
+   {
+    "id": "LL-A/ll_elevator",
+    "label": "Cassette elevator (platform, shaft, bellows housing, actuator)",
+    "material": "SS304",
+    "mass_kg": 36.048084
+   },
+   {
+    "id": "LL-B/ll_chamber",
+    "label": "Load lock body",
+    "material": "Al6061-T6",
+    "mass_kg": 66.489263
+   },
+   {
+    "id": "LL-B/ll_lid",
+    "label": "Load lock lid",
+    "material": "Al6061-T6",
+    "mass_kg": 17.091556
+   },
+   {
+    "id": "LL-B/ll_door",
+    "label": "Atmospheric door with handles and hinges",
+    "material": "Al6061-T6",
+    "mass_kg": 12.648605
+   },
+   {
+    "id": "LL-B/ll_elevator",
+    "label": "Cassette elevator (platform, shaft, bellows housing, actuator)",
+    "material": "SS304",
+    "mass_kg": 36.048084
+   }
+  ]
+ },
+ "ll_cassette": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 16.850524
+  },
+  "volume_cm3": 6240.934517542508,
+  "mass_kg": 16.850523197364772,
+  "com_mm": [
+   6.746783847008106e-13,
+   -560.184181971019,
+   120.17018780792135
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.3729307500761995,
+    -3.5457747848965937e-15,
+    5.537833646512835e-16
+   ],
+   [
+    -3.5457747848965937e-15,
+    3.236173130922784,
+    -0.00036761246221926266
+   ],
+   [
+    5.537833646512835e-16,
+    -0.00036761246221926266,
+    3.2383361895565823
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 8.526136825954662,
+  "components": [
+   {
+    "id": "LL-A/ll_cassette",
+    "label": "Wafer cassette 25 slots, 10 mm pitch",
+    "material": "Al6061-T6",
+    "mass_kg": 8.425262
+   },
+   {
+    "id": "LL-B/ll_cassette",
+    "label": "Wafer cassette 25 slots, 10 mm pitch",
+    "material": "Al6061-T6",
+    "mass_kg": 8.425262
+   }
+  ]
+ },
+ "_frames": "robot groups in local frames: upper_arm origin at the shoulder, forearm at the elbow, wrist/blade/pads at the wrist (x toward the wafer), wafer at its centre; z absolute. fe_solid_mass_kg: the part of the group meshed in the FE study (the rest is lumped at the joints)"
+}

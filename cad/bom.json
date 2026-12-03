@@ -1,0 +1,807 @@
+[
+ {
+  "group": "bellows",
+  "designation": "Edge-welded bellows DN63CF",
+  "standard": "VACOM EWB63R-20",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "bellows",
+  "designation": "Socket head cap screw M8 x 30",
+  "standard": "ISO 4762 - M8 x 30 - A2-70",
+  "material": "SS304",
+  "qty": 8
+ },
+ {
+  "group": "blade",
+  "designation": "End effector blade",
+  "standard": "",
+  "material": "Alumina-99.5",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Axis controller board WRH-E01, 4 layers 1.6",
+  "standard": "",
+  "material": "FR4",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Ball screw d 12, lead 5",
+  "standard": "HIWIN R12-05",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Bearing cover",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Bottom plate with screw support",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Box standoff 12",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 4
+ },
+ {
+  "group": "drive",
+  "designation": "Deep groove ball bearing 6000",
+  "standard": "ISO 15 - 6000",
+  "material": "Steel-52100",
+  "qty": 2
+ },
+ {
+  "group": "drive",
+  "designation": "Drive housing",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Electronics box",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Electronics box lid",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Guide rail MGN12, 320 long",
+  "standard": "HIWIN MGN12R320",
+  "material": "Steel-52100",
+  "qty": 2
+ },
+ {
+  "group": "drive",
+  "designation": "Hex spacer M3 x 10, female-female",
+  "standard": "",
+  "material": "SS304",
+  "qty": 4
+ },
+ {
+  "group": "drive",
+  "designation": "Jaw coupling 25 x 30, bores 8 / 10",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Motor standoff 10 x 40",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 4
+ },
+ {
+  "group": "drive",
+  "designation": "Slot sensor (Z home)",
+  "standard": "Omron EE-SX672",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "drive",
+  "designation": "Socket head cap screw M3 x 6",
+  "standard": "ISO 4762 - M3 x 6 - A2-70",
+  "material": "SS304",
+  "qty": 4
+ },
+ {
+  "group": "drive",
+  "designation": "Socket head cap screw M3 x 8",
+  "standard": "ISO 4762 - M3 x 8 - A2-70",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "drive",
+  "designation": "Socket head cap screw M6 x 25",
+  "standard": "ISO 4762 - M6 x 25 - A2-70",
+  "material": "SS304",
+  "qty": 8
+ },
+ {
+  "group": "drive",
+  "designation": "Socket head cap screw M8 x 25",
+  "standard": "ISO 4762 - M8 x 25 - A2-70",
+  "material": "SS304",
+  "qty": 8
+ },
+ {
+  "group": "drive",
+  "designation": "Z stepper motor with 24 V brake",
+  "standard": "StepperOnline 23HS22-2804D-B200",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Ball nut with flange",
+  "standard": "HIWIN R12-05K4-FSCDIN",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Bellows lower flange DN63CF",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Deep groove ball bearing 6006",
+  "standard": "ISO 15 - 6006",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Deep groove ball bearing 6012",
+  "standard": "ISO 15 - 6012",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Deep groove ball bearing 61812",
+  "standard": "ISO 15 - 61812",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Guide block MGN12H",
+  "standard": "HIWIN MGN12H",
+  "material": "Steel-52100",
+  "qty": 2
+ },
+ {
+  "group": "drive_z",
+  "designation": "Outer seal magnet ring",
+  "standard": "",
+  "material": "NdFeB",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Outer seal pole piece",
+  "standard": "",
+  "material": "SS430",
+  "qty": 2
+ },
+ {
+  "group": "drive_z",
+  "designation": "Retaining ring for bores 95 x 3",
+  "standard": "DIN 472 - 95 x 3",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Socket head cap screw M4 x 16",
+  "standard": "ISO 4762 - M4 x 16 - A2-70",
+  "material": "SS304",
+  "qty": 6
+ },
+ {
+  "group": "drive_z",
+  "designation": "Socket head cap screw M5 x 20",
+  "standard": "ISO 4762 - M5 x 20 - A2-70",
+  "material": "SS304",
+  "qty": 6
+ },
+ {
+  "group": "drive_z",
+  "designation": "Socket head cap screw M5 x 35",
+  "standard": "ISO 4762 - M5 x 35 - A2-70",
+  "material": "SS304",
+  "qty": 16
+ },
+ {
+  "group": "drive_z",
+  "designation": "Socket head cap screw M8 x 30",
+  "standard": "ISO 4762 - M8 x 30 - A2-70",
+  "material": "SS304",
+  "qty": 8
+ },
+ {
+  "group": "drive_z",
+  "designation": "Theta-1 encoder readhead",
+  "standard": "RLS AksIM-2 MB080",
+  "material": "FR4",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Theta-1 motor stator",
+  "standard": "Kollmorgen KBM-35X01-A",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Theta-2 encoder readhead",
+  "standard": "RLS AksIM-2 MB049",
+  "material": "FR4",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Theta-2 motor stator",
+  "standard": "Kollmorgen KBM-25X01-A",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Z carriage, bearing cap",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Z carriage, lower body",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Z carriage, theta-1 bearing plate",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "drive_z",
+  "designation": "Z carriage, upper body",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "forearm",
+  "designation": "Bearing 61804 (B3a)",
+  "standard": "ISO 15 - 61804",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "forearm",
+  "designation": "Bearing 61804 (B3b)",
+  "standard": "ISO 15 - 61804",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "forearm",
+  "designation": "Countersunk screw M4 x 8",
+  "standard": "ISO 10642 - M4 x 8 - A2-70",
+  "material": "SS304",
+  "qty": 5
+ },
+ {
+  "group": "forearm",
+  "designation": "Forearm cover",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "forearm",
+  "designation": "Forearm housing",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "forearm",
+  "designation": "Steel band 3 x 0.2, P3-P4",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "hub",
+  "designation": "Drive cap",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "hub",
+  "designation": "Socket head cap screw M6 x 45",
+  "standard": "ISO 4762 - M6 x 45 - A2-70",
+  "material": "SS304",
+  "qty": 6
+ },
+ {
+  "group": "ll_body",
+  "designation": "Atmospheric door with handles and hinges",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "ll_body",
+  "designation": "Cassette elevator (platform, shaft, bellows housing, actuator)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 2
+ },
+ {
+  "group": "ll_body",
+  "designation": "Load lock body",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "ll_body",
+  "designation": "Load lock lid",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "ll_cassette",
+  "designation": "Wafer cassette 25 slots, 10 mm pitch",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "pads",
+  "designation": "Contact pad 8 x 1.5",
+  "standard": "",
+  "material": "Alumina-99.5",
+  "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Process chamber body",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Process chamber lid with gas inlet",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Showerhead",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pm_chuck",
+  "designation": "Chuck base and stem",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pm_chuck",
+  "designation": "Edge ring 302 / 340",
+  "standard": "",
+  "material": "Alumina-99.5",
+  "qty": 3
+ },
+ {
+  "group": "pm_chuck",
+  "designation": "Electrostatic chuck puck 298",
+  "standard": "",
+  "material": "Alumina-99.5",
+  "qty": 3
+ },
+ {
+  "group": "pm_pins",
+  "designation": "Lift pins (3) with hoop and rod",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "slit_valve",
+  "designation": "Slit valve actuator",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 5
+ },
+ {
+  "group": "slit_valve",
+  "designation": "Slit valve body (SMC XGTP class)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 5
+ },
+ {
+  "group": "slit_valve",
+  "designation": "Slit valve bonnet",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 5
+ },
+ {
+  "group": "slit_valve",
+  "designation": "Slit valve gate (open)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 5
+ },
+ {
+  "group": "slit_valve",
+  "designation": "Socket head cap screw M6 x 60",
+  "standard": "ISO 4762 - M6 x 60 - A2-70",
+  "material": "SS304",
+  "qty": 40
+ },
+ {
+  "group": "theta1",
+  "designation": "Bearing sleeve 44 / 42",
+  "standard": "",
+  "material": "SS304",
+  "qty": 2
+ },
+ {
+  "group": "theta1",
+  "designation": "Inner seal magnet ring",
+  "standard": "",
+  "material": "NdFeB",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Inner seal pole piece",
+  "standard": "",
+  "material": "SS430",
+  "qty": 2
+ },
+ {
+  "group": "theta1",
+  "designation": "Socket head cap screw M5 x 12",
+  "standard": "ISO 4762 - M5 x 12 - A2-70",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 encoder hub",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 encoder ring",
+  "standard": "RLS MRA080",
+  "material": "NdFeB",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 end clamp",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 hollow shaft",
+  "standard": "",
+  "material": "SS630",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 motor rotor",
+  "standard": "Kollmorgen KBM-35X01-A",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 rotor hub",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 spacer 60 / 64",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "theta1",
+  "designation": "Theta-1 spacer 60 / 68",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Deep groove ball bearing 61806",
+  "standard": "ISO 15 - 61806",
+  "material": "Steel-52100",
+  "qty": 2
+ },
+ {
+  "group": "theta2",
+  "designation": "Socket head cap screw M4 x 10",
+  "standard": "ISO 4762 - M4 x 10 - A2-70",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "theta2",
+  "designation": "Split clamp collar 30 x 45 x 10",
+  "standard": "purchased",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 encoder hub",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 encoder ring",
+  "standard": "RLS MRA049",
+  "material": "NdFeB",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 end clamp",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 motor rotor",
+  "standard": "Kollmorgen KBM-25X01-A",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 rotor hub",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 shaft",
+  "standard": "",
+  "material": "SS630",
+  "qty": 1
+ },
+ {
+  "group": "theta2",
+  "designation": "Theta-2 spacer 30 / 33.6",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Sight glass 120 x 10",
+  "standard": "",
+  "material": "Glass-BF33",
+  "qty": 1
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Socket head cap screw M5 x 16",
+  "standard": "ISO 4762 - M5 x 16 - A2-70",
+  "material": "SS304",
+  "qty": 6
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Transfer chamber body",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Transfer chamber lid",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Viewport clamp ring",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Bearing 61806 (B1)",
+  "standard": "ISO 15 - 61806",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Bearing 61806 (B2a)",
+  "standard": "ISO 15 - 61806",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Bearing 61806 (B2b)",
+  "standard": "ISO 15 - 61806",
+  "material": "Steel-52100",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Countersunk screw M4 x 10",
+  "standard": "ISO 10642 - M4 x 10 - A2-70",
+  "material": "SS304",
+  "qty": 8
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Elbow post (fixed to the upper arm)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Pulley P1 (theta-2 shaft)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Pulley P2 (forearm spigot)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Pulley P3 (on the post)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Socket head cap screw M3 x 10",
+  "standard": "ISO 4762 - M3 x 10 - A2-70",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Socket head cap screw M4 x 10",
+  "standard": "ISO 4762 - M4 x 10 - A2-70",
+  "material": "SS304",
+  "qty": 6
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Steel band 6 x 0.2, P1-P2",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Upper arm cover",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "upper_arm",
+  "designation": "Upper arm housing",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "wafer",
+  "designation": "Wafer 300 mm (SEMI M1)",
+  "standard": "",
+  "material": "Silicon",
+  "qty": 1
+ },
+ {
+  "group": "wrist",
+  "designation": "Blade clamp bar",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "wrist",
+  "designation": "Dowel pin 3 x 8",
+  "standard": "ISO 8734 - 3 x 8 - A - St",
+  "material": "SS304",
+  "qty": 2
+ },
+ {
+  "group": "wrist",
+  "designation": "Pulley P4 (wrist shaft)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "wrist",
+  "designation": "Socket head cap screw M3 x 10",
+  "standard": "ISO 4762 - M3 x 10 - A2-70",
+  "material": "SS304",
+  "qty": 4
+ },
+ {
+  "group": "wrist",
+  "designation": "Wrist shaft with blade flange",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ }
+]

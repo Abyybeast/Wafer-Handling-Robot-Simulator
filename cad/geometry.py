@@ -1,0 +1,782 @@
+"""Geometry of the cluster-tool cell and its transfer robot (FreeCAD Part), version 2: machined parts with their
+holes, seals, fasteners, bearings and belt drive. Every dimension comes from cad/design.py or is a named constant
+here with its reason; standard parts follow the standards listed in the design table.
+
+Frames
+  cell parts          absolute: z = 0 on the TC floor, robot axis at x = y = 0
+  station parts       built in a station frame (x radial, y tangential), then rotated to the station angle
+  robot parts         local frames, z absolute: upper arm (shoulder at the origin, elbow at x = L1), forearm (elbow
+                      at the origin, wrist at x = L2), wrist group (wrist axis at the origin, x toward the wafer)
+
+build() returns a list of Part records: id, label, group (the mesh/mass group used by the simulator), material,
+shape, station (or None), std (standard designation of a purchased part, or ""), and FEATURES (holes and threads
+per part, in the part's own frame) for the drawings.
+"""
+from __future__ import annotations
+
+import math
+import os
+import sys
+
+import Part
+from FreeCAD import Vector as V
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import design  # noqa: E402
+
+D = design.D
+Z = V(0, 0, 1)
+O = V(0, 0, 0)
+
+# ------------------------------------------------------------------------------------------------ standard parts
+SHCS = {3: (5.5, 3.0, 2.5), 4: (7.0, 4.0, 3.0), 5: (8.5, 5.0, 4.0), 6: (10.0, 6.0, 5.0), 8: (13.0, 8.0, 6.0)}  # ISO 4762 dk, k, s
+CSK4 = (8.96, 2.48, 2.5)                       # ISO 10642 M4: dk (theoretical), k, hex key
+CLR = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9.0}  # ISO 273 medium
+PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25}  # ISO 261 coarse
+TAP = {m: round(m - p, 1) for m, p in PITCH.items()}  # tap drill d - P
+BRG = {"61806": (30.0, 42.0, 7.0), "61804": (20.0, 32.0, 7.0)}  # ISO 15 d, D, B
+ORING_W, ORING_D = 7.2, 4.0                    # groove for a 5.33 mm cross-section (25 % squeeze, design)
+
+
+def cbore(m):
+    dk, k, _ = SHCS[m]
+    return dk + 1.0, k + 0.4
+
+
+# ------------------------------------------------------------------------------------------------ primitives
+def cyl(r, h, x=0.0, y=0.0, z=0.0, d=Z):
+    return Part.makeCylinder(r, h, V(x, y, z), d)
+
+
+def ann(ro, ri, h, x=0.0, y=0.0, z=0.0, d=Z):
+    d = V(d)
+    d.normalize()
+    p = V(x, y, z)
+    return Part.makeCylinder(ro, h, p, d).cut(Part.makeCylinder(ri, h + 0.2, p - d * 0.1, d))
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
+
+
+def pface(pts, z=0.0):
+    vs = [V(x, y, z) for (x, y) in pts]
+    return Part.Face(Part.makePolygon(vs + [vs[0]]))
+
+
+def round_convex(face, r):
+    return face.makeOffset2D(-r, join=0).makeOffset2D(r, join=0)
+
+
+def round_concave(face, r):
+    return face.makeOffset2D(r, join=0).makeOffset2D(-r, join=0)
+
+
+def rrect(cx, cy, w, h, r, z=0.0):
+    f = pface([(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)], z)
+    return round_convex(f, r) if r > 0 else f
+
+
+def ext(face, z0, h):
+    f = face.copy()
+    f.translate(V(0, 0, z0 - f.BoundBox.ZMin))
+    return f.extrude(V(0, 0, h))
+
+
+def ring_face(face, d_in, d_out):
+    """Groove ring between offsets d_in and d_out of a face outline."""
+    return face.makeOffset2D(d_out, join=0).cut(face.makeOffset2D(d_in, join=0))
+
+
+def tapered(L, R0, R1):
+    """Plan outline of a link: circles R0 at (0, 0) and R1 at (L, 0) joined by their outer tangents."""
+    cg = (R0 - R1) / L
+    sg = math.sqrt(1.0 - cg * cg)
+    t0u, t1u = V(R0 * cg, R0 * sg, 0), V(L + R1 * cg, R1 * sg, 0)
+    t0d, t1d = V(R0 * cg, -R0 * sg, 0), V(L + R1 * cg, -R1 * sg, 0)
+    edges = [Part.Arc(t0u, V(-R0, 0, 0), t0d).toShape(), Part.LineSegment(t0d, t1d).toShape(),
+             Part.Arc(t1d, V(L + R1, 0, 0), t1u).toShape(), Part.LineSegment(t1u, t0u).toShape()]
+    return Part.Face(Part.Wire(edges))
+
+
+def edge_y(L, R0, R1, x):
+    """Half-width of the tapered outline at x (on the straight part)."""
+    cg = (R0 - R1) / L
+    sg = math.sqrt(1.0 - cg * cg)
+    x0, y0, x1, y1 = R0 * cg, R0 * sg, L + R1 * cg, R1 * sg
+    return y0 + (x - x0) * (y1 - y0) / (x1 - x0), (cg, sg)
+
+
+def slot_x(x0, x1, w, h, r, zc, yc=0.0):
+    """Prism along x from x0 to x1 with a rounded w (y) x h (z) section centred at (yc, zc)."""
+    f = rrect(0, 0, h, w, r)                 # built in x-y: x stands for z, y for y
+    s = f.extrude(V(0, 0, x1 - x0))          # along z
+    s.rotate(O, V(0, 1, 0), 90)              # z -> x, x -> -z
+    s.translate(V(x0, yc, zc))
+    return s
+
+
+def rotz(shape, deg, x=0.0, y=0.0):
+    s = shape.copy()
+    s.rotate(V(x, y, 0), Z, deg)
+    return s
+
+
+def mv(shape, x=0.0, y=0.0, z=0.0):
+    s = shape.copy()
+    s.translate(V(x, y, z))
+    return s
+
+
+def fuse(shapes):
+    shapes = [s for s in shapes if s is not None]
+    out = shapes[0]
+    if len(shapes) > 1:
+        out = out.fuse(shapes[1:])
+    return out.removeSplitter()
+
+
+def cut(base, tools):
+    tools = [t for t in tools if t is not None]
+    if not tools:
+        return base
+    return base.cut(Part.makeCompound(tools) if len(tools) > 1 else tools[0]).removeSplitter()
+
+
+# ------------------------------------------------------------------------------------------------ fasteners
+def shcs(m, L):
+    """ISO 4762 socket head cap screw: head bearing face at z = 0, head up (0..k), shank down (-L..0)."""
+    dk, k, s = SHCS[m]
+    head = cyl(dk / 2, k, z=0)
+    pts = [V(s / math.sqrt(3) * math.cos(math.radians(60 * i)), s / math.sqrt(3) * math.sin(math.radians(60 * i)), 0) for i in range(6)]
+    hexf = Part.Face(Part.makePolygon(pts + [pts[0]]))
+    sock = ext(hexf, k - 0.6 * k, 0.6 * k + 0.1)
+    head = head.cut(sock)
+    shank = cyl(m / 2, L, z=-L)
+    try:
+        head = head.makeChamfer(min(0.3, k * 0.1), [e for e in head.Edges if abs(e.BoundBox.ZMax - k) < 1e-6 and e.Curve.__class__.__name__ == "Circle" and abs(e.Curve.Radius - dk / 2) < 1e-6])
+    except Exception:  # noqa: BLE001
+        pass
+    return fuse([head, shank])
+
+
+def csk4(L):
+    """ISO 10642 M4 countersunk socket screw, head top at z = 0, overall length L (head included)."""
+    dk, k, s = CSK4
+    cone = Part.makeCone(4.0 / 2, dk / 2, k, V(0, 0, -k))
+    pts = [V(s / math.sqrt(3) * math.cos(math.radians(60 * i)), s / math.sqrt(3) * math.sin(math.radians(60 * i)), 0) for i in range(6)]
+    sock = ext(Part.Face(Part.makePolygon(pts + [pts[0]])), -1.6, 1.7)
+    shank = cyl(2.0, L - k, z=-L)
+    return fuse([cone.cut(sock), shank])
+
+
+def place(shape, x, y, z, flip=False):
+    s = shape.copy()
+    if flip:
+        s.rotate(O, V(1, 0, 0), 180)
+    s.translate(V(x, y, z))
+    return s
+
+
+def csk_hole(x, y, ztop, m=4):
+    """Clearance + 90 deg countersink for an ISO 10642 screw, cutting tool."""
+    dk = CSK4[0] + 0.2
+    h = (dk - CLR[m]) / 2
+    return fuse([Part.makeCone(CLR[m] / 2, dk / 2, h, V(x, y, ztop - h)), cyl(dk / 2, 1.0, x, y, ztop),
+                 cyl(CLR[m] / 2, 30, x, y, ztop - 30)])
+
+
+def bearing(code, z0, x=0.0, y=0.0):
+    """Deep groove ball bearing as outer and inner ring (simplified, ISO 8826-1 in the drawings)."""
+    d, Dd, B = BRG[code]
+    mid = (d + Dd) / 4
+    gap = 0.6
+    outer = ann(Dd / 2, mid + gap / 2, B, x, y, z0)
+    inner = ann(mid - gap / 2, d / 2, B, x, y, z0)
+    return outer, inner
+
+
+def pulley(od, w, bore, z0, lip=1.0, lip_h=0.5, x=0.0, y=0.0):
+    core = ann(od / 2, bore / 2, w, x, y, z0)
+    lips = [ann(od / 2 + lip / 2 + 0.5, bore / 2, lip_h, x, y, z0), ann(od / 2 + lip / 2 + 0.5, bore / 2, lip_h, x, y, z0 + w - lip_h)]
+    return fuse([core] + lips)
+
+
+def band(L, ra, rb, t, z0, w):
+    return ext(tapered(L, ra + t, rb + t), z0, w).cut(ext(tapered(L, ra, rb), z0 - 0.1, w + 0.2))
+
+
+# ------------------------------------------------------------------------------------------------ records
+class Rec:
+    __slots__ = ("id", "label", "group", "material", "shape", "station", "std", "qty_key")
+
+    def __init__(self, id, label, group, material, shape, station=None, std="", qty_key=None):
+        self.id, self.label, self.group, self.material, self.shape = id, label, group, material, shape
+        self.station, self.std, self.qty_key = station, std, qty_key or label
+
+
+FEATURES = {}          # part key -> list of hole/thread features in the part frame
+
+
+def feat(part, kind, x, y, z, d, depth, note, axis=(0, 0, -1), n=1):
+    FEATURES.setdefault(part, []).append({"kind": kind, "x": round(x, 4), "y": round(y, 4), "z": round(z, 4), "d": d,
+                                          "depth": depth, "axis": list(axis), "note": note, "n": n})
+
+
+# ------------------------------------------------------------------------------------------------ robot: links
+UA = dict(L=D["L1"], R0=D["ua_w"] / 2, R1=D["ua_w1"] / 2, t=D["ua_t"], z0=D["ua_z0"], h=D["ua_h"], tc=3.0)
+FA = dict(L=D["L2"], R0=D["fa_w"] / 2, R1=D["fa_w1"] / 2, t=D["fa_t"], z0=D["fa_z0"], h=D["fa_h"], tc=3.0)
+Z_SH_FL = (40.0, D["ua_z0"])                  # theta-1 shaft flange
+Z_BELT1 = (60.0, 68.0)                         # pulleys P1, P2 in the upper arm (band 61..67)
+Z_BELT2 = (89.5, 93.5)                         # pulleys P3, P4 in the forearm (band 90..93)
+Z_BL = D["z_tp"] - D["pad_h"] - D["bl_t"]      # blade underside 106.5
+Z_WR = (Z_BL - D["wr_t"], Z_BL)                # wrist flange 101.5..106.5
+
+
+def ua_cover_screws():
+    L, R0, R1 = UA["L"], UA["R0"], UA["R1"]
+    pts = []
+    for x in (20.0, 105.0, 195.0, 280.0):          # on the line 6 mm inside the side edge, at round x
+        ye, (cg, sg) = edge_y(L, R0, R1, x)
+        cx, cy = x, ye - 6.0 / sg
+        pts += [(cx, cy), (cx, -cy)]
+    return pts
+
+
+def fa_cover_screws():
+    L, R0, R1 = FA["L"], FA["R0"], FA["R1"]
+    pts = [(-R0 + 6.0, 0.0)]
+    for x in (30.0, 150.0):
+        ye, (cg, sg) = edge_y(L, R0, R1, x)
+        cx, cy = x, ye - 6.0 / sg
+        pts += [(cx, cy), (cx, -cy)]
+    return pts
+
+
+SH_PCD, SH_N = 68.0, 6                          # upper arm to theta-1 shaft flange, M4
+POST_PCD, POST_N = 49.0, 3                      # elbow post flange, M3
+
+
+def upper_arm_housing():
+    L, R0, R1, t, z0 = UA["L"], UA["R0"], UA["R1"], UA["t"], UA["z0"]
+    ztray = z0 + UA["h"] - UA["tc"]            # 75
+    out = tapered(L, R0, R1)
+    full = ext(out, z0, ztray - z0)
+    body = full.cut(ext(out.makeOffset2D(-t, join=0), z0 + t, ztray - z0))
+    bosses = [cyl(27.0, 7.0, 0, 0, z0 + t), cyl(28.0, 7.0, L, 0, z0 + t)]
+    bosses += [cyl(5.5, ztray - z0 - t, x, y, z0 + t) for (x, y) in ua_cover_screws()]
+    body = fuse([body] + bosses).common(full).removeSplitter()
+    d, Dd, B = BRG["61806"]
+    tools = [cyl(16.0, t + 0.2, 0, 0, z0 - 0.1), cyl(Dd / 2, B + 0.1, 0, 0, z0 + t),          # shoulder: shaft 2 + B1 seat
+             cyl(8.25, t + 0.2, L, 0, z0 - 0.1), cyl(Dd / 2, B + 0.1, L, 0, z0 + t)]           # elbow: post + B2a seat
+    feat("upper_arm", "bore", 0, 0, z0 + t, Dd, B, "B1 seat 42 H7, 61806")
+    feat("upper_arm", "bore", L, 0, z0 + t, Dd, B, "B2a seat 42 H7, 61806")
+    feat("upper_arm", "hole", 0, 0, z0, 32.0, t, "shaft passage")
+    feat("upper_arm", "hole", L, 0, z0, 16.5, t, "post bore")
+    for i in range(SH_N):
+        a = math.radians(30 + 60 * i)
+        x, y = SH_PCD / 2 * math.cos(a), SH_PCD / 2 * math.sin(a)
+        tools.append(cyl(CLR[4] / 2, t + 0.2, x, y, z0 - 0.1))
+        feat("upper_arm", "clear", x, y, z0 + t, CLR[4], t, "M4 clearance", axis=(0, 0, -1))
+    for i in range(POST_N):
+        a = math.radians(90 + 120 * i)
+        x, y = L + POST_PCD / 2 * math.cos(a), POST_PCD / 2 * math.sin(a)
+        tools.append(cyl(TAP[3] / 2, 10.0, x, y, z0 - 0.1))
+        feat("upper_arm", "tapped", x, y, z0, 3, 10.0, "M3-6H, thread depth 8", axis=(0, 0, 1))
+    for (x, y) in ua_cover_screws():
+        tools.append(cyl(TAP[4] / 2, 10.1, x, y, ztray - 10.0))
+        feat("upper_arm", "tapped", x, y, ztray, 4, 10.0, "M4-6H, thread depth 8")
+    return cut(body, tools)
+
+
+def upper_arm_cover():
+    L, R0, R1, z0 = UA["L"], UA["R0"], UA["R1"], UA["z0"]
+    zc0 = z0 + UA["h"] - UA["tc"]
+    zc1 = z0 + UA["h"]
+    out = tapered(L, R0, R1)
+    plate = ext(out, zc0, UA["tc"])
+    boss = ann(28.0, 21.0, 6.0, L, 0, zc0 - 6.0)
+    body = fuse([plate, boss])
+    tools = [cyl(21.0, 8.1, L, 0, zc0 - 6.1), cyl(18.0, 4.0, L, 0, zc1 - 2.0)]
+    for (x, y) in ua_cover_screws():
+        tools.append(csk_hole(x, y, zc1))
+        feat("ua_cover", "csk", x, y, zc1, CLR[4], UA["tc"], "4.5 x 90 deg csk 9.2 (ISO 10642 M4)")
+    feat("ua_cover", "bore", L, 0, zc0 - 6.0, 42.0, 7.0, "B2b seat 42 H7")
+    feat("ua_cover", "hole", L, 0, zc1, 36.0, 1.0, "lip")
+    return cut(body, tools)
+
+
+def forearm_housing():
+    L, R0, R1, t, z0 = FA["L"], FA["R0"], FA["R1"], FA["t"], FA["z0"]
+    ztray = z0 + FA["h"] - FA["tc"]            # 98
+    out = tapered(L, R0, R1)
+    full = ext(out, z0, ztray - z0)
+    body = full.cut(ext(out.makeOffset2D(-t, join=0), z0 + t, ztray - z0))
+    bosses = [ann(20.0, 16.0, 5.0, L, 0, z0 + t)]
+    bosses += [cyl(5.5, ztray - z0 - t, x, y, z0 + t) for (x, y) in fa_cover_screws()]
+    body = fuse([body] + bosses).common(full).removeSplitter()
+    spig_z0 = 52.5
+    spigot = ann(15.0, 10.0, z0 - spig_z0 + t, 0, 0, spig_z0)
+    body = fuse([body, spigot])
+    d, Dd, B = BRG["61804"]
+    tools = [cyl(10.0, z0 - spig_z0 + t + 0.4, 0, 0, spig_z0 - 0.2),                # spigot bore through the floor
+             cyl(13.0, 1.2, L, 0, z0 - 0.1), cyl(Dd / 2, B + 0.1, L, 0, z0 + 1.0)]   # wrist: lip 26, B3a seat 32
+    feat("forearm", "bore", L, 0, z0 + 1.0, Dd, B, "B3a seat 32 H7, 61804")
+    feat("forearm", "hole", L, 0, z0, 26.0, 1.0, "lip")
+    feat("forearm", "shaft", 0, 0, spig_z0, 30.0, z0 - spig_z0, "spigot 30 k5 for 61806")
+    for (x, y) in fa_cover_screws():
+        tools.append(cyl(TAP[4] / 2, 8.1, x, y, ztray - 8.0))
+        feat("forearm", "tapped", x, y, ztray, 4, 8.0, "M4-6H, thread depth 6")
+    return cut(body, tools)
+
+
+def forearm_cover():
+    L, R0, R1, z0 = FA["L"], FA["R0"], FA["R1"], FA["z0"]
+    zc0 = z0 + FA["h"] - FA["tc"]
+    zc1 = z0 + FA["h"]
+    out = tapered(L, R0, R1)
+    body = fuse([ext(out, zc0, FA["tc"]), ann(20.0, 16.0, 4.0, L, 0, zc0 - 4.0)])
+    tools = [cyl(16.0, 8.0, L, 0, zc0 - 4.1)]
+    for (x, y) in fa_cover_screws():
+        tools.append(csk_hole(x, y, zc1))
+        feat("fa_cover", "csk", x, y, zc1, CLR[4], FA["tc"], "4.5 x 90 deg csk 9.2 (ISO 10642 M4)")
+    feat("fa_cover", "bore", L, 0, zc0 - 4.0, 32.0, 7.0, "B3b seat 32 H7")
+    return cut(body, tools)
+
+
+# ------------------------------------------------------------------------------------------------ robot: wrist, blade
+WR_SCREWS = [(-12.0, 17.0), (-12.0, -17.0), (12.0, 17.0), (12.0, -17.0)]
+WR_DOWELS = [(0.0, 22.0), (0.0, -22.0)]
+PAD_ANG = (180.0, 60.0, -60.0)
+
+
+def pad_xy():
+    dw = D["d_w"]
+    return [(dw + D["r_pad"] * math.cos(math.radians(a)), D["r_pad"] * math.sin(math.radians(a))) for a in PAD_ANG]
+
+
+def wrist_flange_face():
+    return Part.Face(Part.Wire(Part.makeCircle(D["wr_d"] / 2)))
+
+
+def wrist_hub():
+    z0, z1 = Z_WR
+    shaft = cyl(10.0, z0 - 81.5, 0, 0, 81.5)
+    flange = ext(wrist_flange_face(), z0, z1 - z0)
+    body = fuse([shaft, flange])
+    tools = []
+    for (x, y) in WR_SCREWS:
+        tools.append(cyl(TAP[3] / 2, z1 - z0 + 0.2, x, y, z0 - 0.1))
+        feat("wrist", "tapped", x, y, z1, 3, z1 - z0, "M3-6H through")
+    for (x, y) in WR_DOWELS:
+        tools.append(cyl(1.5, z1 - z0 - 0.4 + 0.1, x, y, z0 + 0.4))
+        feat("wrist", "dowel", x, y, z1, 3.0, z1 - z0 - 0.4, "3 H7 for ISO 8734 dowel")
+    return cut(body, tools)
+
+
+def blade_face():
+    dw = D["d_w"]
+    x0, x1, xt = D["bl_x0"] + dw, D["bl_x1"] + dw, D["bl_xt"] + dw
+    yo, yi = D["bl_w"] / 2, D["bl_gap"] / 2
+    f = pface([(x0, -yo), (xt, -yo), (xt, -yi), (x1, -yi), (x1, yi), (xt, yi), (xt, yo), (x0, yo)])
+    f = round_concave(f, D["bl_r_in"])
+    return round_convex(f, D["bl_r_out"])
+
+
+def blade(chamfer=True, pockets=True):
+    t = D["bl_t"]
+    plate = ext(blade_face(), Z_BL, t)
+    if chamfer:
+        try:
+            es = [e for e in plate.Edges if e.BoundBox.ZLength < 1e-6]
+            plate = plate.makeChamfer(D["bl_chamfer"], es)
+        except Exception as exc:  # noqa: BLE001
+            print("blade chamfer skipped:", exc)
+    tools = []
+    for (x, y) in WR_SCREWS:
+        tools.append(cyl(CLR[3] / 2, t + 0.2, x, y, Z_BL - 0.1))
+        feat("blade", "clear", x, y, Z_BL + t, CLR[3], t, "3.4 through (M3)")
+    for (x, y) in WR_DOWELS:
+        tools.append(cyl(1.5, t + 0.2, x, y, Z_BL - 0.1))
+        feat("blade", "dowel", x, y, Z_BL + t, 3.0, t, "3 H7 through")
+    if pockets:
+        for (x, y) in pad_xy():
+            tools.append(cyl(D["pad_d"] / 2, 0.6, x, y, Z_BL + t - 0.5))
+            feat("blade", "pocket", x, y, Z_BL + t, D["pad_d"], 0.5, "pad pocket 8 H8 x 0.5")
+    return cut(plate, tools)
+
+
+def pads():
+    out = []
+    for (x, y) in pad_xy():
+        p = cyl(D["pad_d"] / 2, D["pad_h"] + 0.5, x, y, Z_BL + D["bl_t"] - 0.5)
+        try:
+            p = p.makeFillet(0.3, [e for e in p.Edges if e.BoundBox.ZMin > Z_BL + D["bl_t"] + D["pad_h"] - 0.6])
+        except Exception:  # noqa: BLE001
+            pass
+        out.append(p)
+    return out
+
+
+def clamp_bar():
+    z0 = Z_BL + D["bl_t"]
+    body = ext(rrect(0.0, 0.0, 48.0, 56.0, 3.0), z0, 3.0)
+    tools = [cyl(CLR[3] / 2, 3.2, x, y, z0 - 0.1) for (x, y) in WR_SCREWS]
+    tools += [cyl(1.75, 3.2, x, y, z0 - 0.1) for (x, y) in WR_DOWELS]
+    for (x, y) in WR_SCREWS:
+        feat("clamp", "clear", x, y, z0 + 3.0, CLR[3], 3.0, "3.4 through")
+    for (x, y) in WR_DOWELS:
+        feat("clamp", "clear", x, y, z0 + 3.0, 3.5, 3.0, "3.5 dowel relief")
+    return cut(body, tools)
+
+
+def wafer():
+    R = D["wafer_d"] / 2
+    w = cyl(R, D["wafer_t"], 0, 0, 0)
+    dn = D["notch_depth"]
+    half = math.radians(D["notch_angle"] / 2)
+    ya = -(R - dn)                              # notch apex on -y
+    ext_r = 3.0
+    pts = [(0.0, ya), (ext_r * math.tan(half) + dn * math.tan(half), ya - dn - ext_r), (-(ext_r + dn) * math.tan(half), ya - dn - ext_r)]
+    notch = ext(pface(pts), -0.1, D["wafer_t"] + 0.2)
+    return w.cut(notch)
+
+
+# ------------------------------------------------------------------------------------------------ robot: drive and hub
+HUB_PCD, HUB_N = 160.0, 6
+DRV_PCD, DRV_N = 236.0, 8
+
+
+def hub_part():
+    h = D["hub_h"]
+    body = ann(D["hub_d"] / 2, 32.0, h)
+    try:
+        body = body.makeChamfer(1.5, [e for e in body.Edges if abs(e.BoundBox.ZMin - h) < 1e-6 and abs(e.Curve.Radius - D["hub_d"] / 2) < 1e-6])
+    except Exception:  # noqa: BLE001
+        pass
+    tools = [ann(76.2, 69.0, ORING_D + 0.1, z=-0.1)]
+    cb_d, cb_h = cbore(6)
+    for i in range(HUB_N):
+        a = math.radians(60 * i)
+        x, y = HUB_PCD / 2 * math.cos(a), HUB_PCD / 2 * math.sin(a)
+        tools += [cyl(CLR[6] / 2, h + 0.2, x, y, -0.1), cyl(cb_d / 2, cb_h + 0.1, x, y, h - cb_h)]
+        feat("hub", "cbore", x, y, h, CLR[6], h, "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)")
+    feat("hub", "groove", 0, 0, 0, 152.4, ORING_D, "O-ring groove 138 / 152.4 x 4")
+    return cut(body, tools)
+
+
+# ------------------------------------------------------------------------------------------------ robot assembly lists
+def robot_records():
+    """Robot parts in local frames (see module docstring)."""
+    L1, L2 = D["L1"], D["L2"]
+    R = []
+    import drive                                        # drive internals: housing, Z carriage, seals, motors, encoders
+    R += drive.records()
+    R.append(Rec("hub", "Drive cap", "hub", "Al6061-T6", hub_part()))
+    cb_h = cbore(6)[1]
+    for i in range(HUB_N):
+        a = math.radians(60 * i)
+        R.append(Rec(f"hub_screw{i + 1}", "Socket head cap screw M6 x 45", "hub", "SS304",
+                     place(shcs(6, 45), HUB_PCD / 2 * math.cos(a), HUB_PCD / 2 * math.sin(a), D["hub_h"] - cb_h), std="ISO 4762 - M6 x 45 - A2-70"))
+    # upper arm (link 1)
+    z0 = UA["z0"]
+    R += [Rec("ua_housing", "Upper arm housing", "upper_arm", "Al6061-T6", upper_arm_housing()),
+          Rec("ua_cover", "Upper arm cover", "upper_arm", "Al6061-T6", upper_arm_cover())]
+    for i, (x, y) in enumerate(ua_cover_screws()):
+        R.append(Rec(f"ua_csk{i + 1}", "Countersunk screw M4 x 10", "upper_arm", "SS304", place(csk4(10), x, y, z0 + UA["h"]), std="ISO 10642 - M4 x 10 - A2-70"))
+    for i in range(SH_N):
+        a = math.radians(30 + 60 * i)
+        R.append(Rec(f"ua_shcs{i + 1}", "Socket head cap screw M4 x 10", "upper_arm", "SS304",
+                     place(shcs(4, 10), SH_PCD / 2 * math.cos(a), SH_PCD / 2 * math.sin(a), z0 + UA["t"]), std="ISO 4762 - M4 x 10 - A2-70"))
+    for tag, x, zb in (("B1", 0.0, z0 + UA["t"]), ("B2a", L1, z0 + UA["t"]), ("B2b", L1, z0 + UA["h"] - UA["tc"] - 5.0)):
+        o, i_ = bearing("61806", zb, x)
+        R.append(Rec(f"brg_{tag}", f"Bearing 61806 ({tag})", "upper_arm", "Steel-52100", fuse([o, i_]) if False else Part.makeCompound([o, i_]), std="ISO 15 - 61806"))
+    R.append(Rec("P1", "Pulley P1 (theta-2 shaft)", "upper_arm", "Al6061-T6", pulley(D["pulley_p1"], Z_BELT1[1] - Z_BELT1[0], 30.0, Z_BELT1[0])))
+    R.append(Rec("P2", "Pulley P2 (forearm spigot)", "upper_arm", "Al6061-T6", pulley(D["pulley_p1"], Z_BELT1[1] - Z_BELT1[0], 30.0, Z_BELT1[0], x=L1)))
+    R.append(Rec("band1", "Steel band 6 x 0.2, P1-P2", "upper_arm", "SS304",
+                 band(L1, D["pulley_p1"] / 2, D["pulley_p1"] / 2, D["band_t"], Z_BELT1[0] + 1.0, Z_BELT1[1] - Z_BELT1[0] - 2.0)))
+    post = fuse([cyl(28.0, 3.0, L1, 0, z0 - 3.0), cyl(8.0, Z_BELT2[1] - z0, L1, 0, z0)])
+    post = cut(post, [cyl(CLR[3] / 2, 3.2, L1 + POST_PCD / 2 * math.cos(math.radians(90 + 120 * i)), POST_PCD / 2 * math.sin(math.radians(90 + 120 * i)), z0 - 3.1) for i in range(POST_N)])
+    R.append(Rec("post", "Elbow post (fixed to the upper arm)", "upper_arm", "SS304", post))
+    for i in range(POST_N):
+        a = math.radians(90 + 120 * i)
+        R.append(Rec(f"post_shcs{i + 1}", "Socket head cap screw M3 x 10", "upper_arm", "SS304",
+                     place(shcs(3, 10), L1 + POST_PCD / 2 * math.cos(a), POST_PCD / 2 * math.sin(a), z0 - 3.0, flip=True), std="ISO 4762 - M3 x 10 - A2-70"))
+    R.append(Rec("P3", "Pulley P3 (on the post)", "upper_arm", "Al6061-T6", pulley(D["pulley_p3"], Z_BELT2[1] - Z_BELT2[0], 16.0, Z_BELT2[0], x=L1)))
+    # forearm (link 2), frame at the elbow
+    R += [Rec("fa_housing", "Forearm housing", "forearm", "Al6061-T6", forearm_housing()),
+          Rec("fa_cover", "Forearm cover", "forearm", "Al6061-T6", forearm_cover())]
+    zf = FA["z0"] + FA["h"]
+    for i, (x, y) in enumerate(fa_cover_screws()):
+        R.append(Rec(f"fa_csk{i + 1}", "Countersunk screw M4 x 8", "forearm", "SS304", place(csk4(8), x, y, zf), std="ISO 10642 - M4 x 8 - A2-70"))
+    for tag, zb in (("B3a", FA["z0"] + 1.0), ("B3b", zf - 7.0)):
+        o, i_ = bearing("61804", zb, L2)
+        R.append(Rec(f"brg_{tag}", f"Bearing 61804 ({tag})", "forearm", "Steel-52100", Part.makeCompound([o, i_]), std="ISO 15 - 61804"))
+    R.append(Rec("band2", "Steel band 3 x 0.2, P3-P4", "forearm", "SS304",
+                 band(L2, D["pulley_p3"] / 2, D["pulley_p4"] / 2, D["band_t"], Z_BELT2[0] + 0.5, Z_BELT2[1] - Z_BELT2[0] - 1.0)))
+    # wrist group, frame at the wrist
+    R.append(Rec("wrist_hub", "Wrist shaft with blade flange", "wrist", "Al6061-T6", wrist_hub()))
+    R.append(Rec("P4", "Pulley P4 (wrist shaft)", "wrist", "Al6061-T6", pulley(D["pulley_p4"], Z_BELT2[1] - Z_BELT2[0], 20.0, Z_BELT2[0], lip=0.0, lip_h=0.5)))
+    R.append(Rec("clamp", "Blade clamp bar", "wrist", "SS304", clamp_bar()))
+    for i, (x, y) in enumerate(WR_SCREWS):
+        R.append(Rec(f"clamp_shcs{i + 1}", "Socket head cap screw M3 x 10", "wrist", "SS304", place(shcs(3, 10), x, y, Z_BL + D["bl_t"] + 3.0), std="ISO 4762 - M3 x 10 - A2-70"))
+    for i, (x, y) in enumerate(WR_DOWELS):
+        R.append(Rec(f"dowel{i + 1}", "Dowel pin 3 x 8", "wrist", "SS304", cyl(1.5, 8.0, x, y, Z_WR[0] + 0.5), std="ISO 8734 - 3 x 8 - A - St"))
+    R.append(Rec("blade", "End effector blade", "blade", "Alumina-99.5", blade()))
+    for i, p in enumerate(pads()):
+        R.append(Rec(f"pad{i + 1}", "Contact pad 8 x 1.5", "pads", "Alumina-99.5", p))
+    R.append(Rec("wafer", "Wafer 300 mm (SEMI M1)", "wafer", "Silicon", mv(wafer(), 0, 0, D["z_tp"])))
+    return R
+
+
+# ------------------------------------------------------------------------------------------------ cell
+ST = design.stations()
+ANG = [s["angle_deg"] for s in ST]
+AP_IN, AP_OUT = D["tc_apothem"], D["tc_apothem"] + D["tc_wall"]
+ZC = D["slit_z0"] + D["slit_h"] / 2            # slit centre height 103
+VALVE_THRU = [(105.0, 45.0), (-105.0, 45.0), (105.0, -45.0), (-105.0, -45.0), (210.0, 35.0), (-210.0, 35.0), (210.0, -35.0), (-210.0, -35.0)]
+VALVE_TAP = [(150.0, 45.0), (-150.0, 45.0), (150.0, -45.0), (-150.0, -45.0)]
+
+
+def pent(apothem, z=0.0):
+    n = len(ANG)
+    Rv = apothem / math.cos(math.pi / n)
+    pts = [(Rv * math.cos(math.radians(t + 180 / n)), Rv * math.sin(math.radians(t + 180 / n))) for t in sorted(ANG)]
+    return pface(pts, z)
+
+
+def tc_parts():
+    out_f = round_convex(pent(AP_OUT), D["tc_r_out"])
+    in_f = round_convex(pent(AP_IN), D["tc_r_in"])
+    h, fl = D["tc_h"], D["tc_floor"]
+    body = ext(out_f, -fl, h + fl).cut(ext(in_f, 0.0, h + 1.0))
+    tools = [ext(ring_face(in_f, 15.0 - ORING_W / 2, 15.0 + ORING_W / 2), h - ORING_D, ORING_D + 0.1)]
+    for a in ANG:                                                         # ports and valve interfaces
+        port = [slot_x(AP_IN - 5, AP_OUT + 5, D["slit_w"], D["slit_h"], 6.0, ZC)]
+        g_out = rrect(0, 0, 2 * (37 + ORING_W / 2), 2 * (180 + ORING_W / 2), 15 + ORING_W / 2)    # x stands for z
+        g_in = rrect(0, 0, 2 * (37 - ORING_W / 2), 2 * (180 - ORING_W / 2), 15 - ORING_W / 2)
+        g = g_out.cut(g_in).extrude(V(0, 0, ORING_D + 0.1))
+        g.rotate(O, V(0, 1, 0), 90)
+        g.translate(V(AP_OUT - ORING_D, 0, ZC))
+        port.append(g)
+        for (y, dz) in VALVE_THRU:
+            port.append(cyl(TAP[6] / 2, 19.0, AP_OUT - 18.0, y, ZC + dz, V(1, 0, 0)))
+        tools += [rotz(p, a) for p in port]
+    feat("tc", "tapped", AP_OUT, 0, ZC, 6, 18.0, "8 x M6-6H, thread depth 15 per port", axis=(-1, 0, 0))
+    tools.append(cyl(65.0, fl + 0.2, z=-fl - 0.1))                    # drive bore 130
+    for i in range(HUB_N):
+        a = math.radians(60 * i)
+        tools.append(cyl(TAP[6] / 2, 15.0, HUB_PCD / 2 * math.cos(a), HUB_PCD / 2 * math.sin(a), -15.0))
+    for i in range(DRV_N):
+        a = math.radians(22.5 + 45 * i)
+        tools.append(cyl(TAP[8] / 2, 22.0, DRV_PCD / 2 * math.cos(a), DRV_PCD / 2 * math.sin(a), -fl - 0.1))
+    px, py = 250.0 * math.cos(math.radians(270)), 250.0 * math.sin(math.radians(270))
+    tools.append(cyl(51.0, fl + 0.2, px, py, -fl - 0.1))
+    body = cut(body, tools)
+    weld = fuse([ann(57.0, 51.0, 80.0, px, py, -fl - 80.0), ann(65.0, 51.0, 12.0, px, py, -fl - 92.0)])
+    body = fuse([body, weld])
+    # lid with viewport and KF ports
+    lid_t = D["tc_lid"]
+    lid = ext(out_f, h, lid_t)
+    va = math.radians(54.0)
+    vx, vy = 230.0 * math.cos(va), 230.0 * math.sin(va)
+    kf = [(250.0, 198.0, 26.0, 22.0, 40.0, 50.0), (250.0, 270.0, 18.0, 14.0, 30.0, 40.0)]     # r, ang, tube OD/ID, collar OD, height
+    ltools = [cyl(45.0, lid_t + 0.2, vx, vy, h - 0.1), cyl(61.0, 10.1, vx, vy, h + lid_t - 10.0)]
+    for i in range(6):
+        a = math.radians(30 + 60 * i)
+        ltools.append(cyl(TAP[5] / 2, 12.0, vx + 73.0 * math.cos(a), vy + 73.0 * math.sin(a), h + lid_t - 12.0))
+    stubs = []
+    for (r, ang, od, idd, cod, ht) in kf:
+        x, y = r * math.cos(math.radians(ang)), r * math.sin(math.radians(ang))
+        ltools.append(cyl(idd / 2, lid_t + 0.2, x, y, h - 0.1))
+        stubs.append(fuse([ann(od / 2, idd / 2, ht, x, y, h + lid_t), ann(cod / 2, idd / 2, 6.0, x, y, h + lid_t + ht)]))
+    lid = cut(lid, ltools)
+    lid = fuse([lid] + stubs)
+    glass = cyl(60.0, 10.0, vx, vy, h + lid_t - 10.0)
+    ring = cut(ann(85.0, 45.0, 8.0, vx, vy, h + lid_t), [cyl(CLR[5] / 2, 8.2, vx + 73.0 * math.cos(math.radians(30 + 60 * i)), vy + 73.0 * math.sin(math.radians(30 + 60 * i)), h + lid_t - 0.1) for i in range(6)])
+    screws = [place(shcs(5, 16), vx + 73.0 * math.cos(math.radians(30 + 60 * i)), vy + 73.0 * math.sin(math.radians(30 + 60 * i)), h + lid_t + 8.0) for i in range(6)]
+    R = [Rec("tc_body", "Transfer chamber body", "transfer_chamber", "Al6061-T6", body),
+         Rec("tc_lid", "Transfer chamber lid", "transfer_chamber", "Al6061-T6", lid),
+         Rec("tc_glass", "Sight glass 120 x 10", "transfer_chamber", "Glass-BF33", glass),
+         Rec("tc_ring", "Viewport clamp ring", "transfer_chamber", "Al6061-T6", ring)]
+    R += [Rec(f"tc_vscrew{i + 1}", "Socket head cap screw M5 x 16", "transfer_chamber", "SS304", s, std="ISO 4762 - M5 x 16 - A2-70") for i, s in enumerate(screws)]
+    return R
+
+
+def slit_valve_parts():
+    """Slit valve in the station frame (x radial): body, gate (open), bonnet, actuator, screws."""
+    r0, r1 = AP_OUT, AP_OUT + D["valve_t"]
+    w, hh = D["valve_w"], D["valve_h"]
+    body = slot_x(r0, r1, w, hh, 10.0, ZC)
+    tools = [slot_x(r0 - 1, r1 + 1, D["slit_w"], D["slit_h"], 6.0, ZC),
+             box(r0 + 18, r0 + 32, -195, 195, ZC - hh / 2 - 0.1, ZC + 37)]
+    cb_d, cb_h = cbore(6)
+    for (y, dz) in VALVE_THRU:
+        tools += [cyl(CLR[6] / 2, r1 - r0 + 0.2, r0 - 0.1, y, ZC + dz, V(1, 0, 0)), cyl(cb_d / 2, cb_h + 0.1, r1 - cb_h, y, ZC + dz, V(1, 0, 0))]
+    for (y, dz) in VALVE_TAP:
+        tools.append(cyl(TAP[6] / 2, 12.1, r1 - 12.0, y, ZC + dz, V(1, 0, 0)))
+    body = cut(body, tools)
+    zb = ZC - hh / 2
+    bonnet = cut(box(r0 + 10, r0 + 40, -210, 210, zb - 50.0, zb), [box(r0 + 18, r0 + 32, -195, 195, zb - 48.0, zb + 0.1)])
+    gate = box(r0 + 19, r0 + 31, -190, 190, zb - 46.0, D["slit_z0"] - 2.0)
+    act = ext(rrect((r0 + 10 + r0 + 40) / 2, 0, 30.0, 160.0, 4.0), zb - 150.0, 100.0)
+    rod = cyl(6.0, 4.0, (r0 + 10 + r0 + 40) / 2, 0, zb - 50.0)
+    bonnet = cut(bonnet, [cyl(6.5, 2.2, (r0 + 10 + r0 + 40) / 2, 0, zb - 50.1)])
+    act = fuse([act, rod])
+    screws = []
+    for (y, dz) in VALVE_THRU:
+        s = shcs(6, 60)
+        s.rotate(O, V(0, 1, 0), 90)            # axis +z -> +x (head toward +x)
+        s.translate(V(r1 - cb_h, y, ZC + dz))
+        screws.append(s)
+    return [("valve_body", "Slit valve body (SMC XGTP class)", "Al6061-T6", body, ""),
+            ("valve_gate", "Slit valve gate (open)", "Al6061-T6", gate, ""),
+            ("valve_bonnet", "Slit valve bonnet", "Al6061-T6", bonnet, ""),
+            ("valve_actuator", "Slit valve actuator", "Al6061-T6", act, "")] + \
+           [(f"valve_screw{i + 1}", "Socket head cap screw M6 x 60", "SS304", s, "ISO 4762 - M6 x 60 - A2-70") for i, s in enumerate(screws)]
+
+
+def pm_parts():
+    """Process module in the station frame (x radial, chamber axis at x = r_st)."""
+    rc, Ri, Ro = D["r_st"], D["pm_d"] / 2, D["pm_w"] / 2
+    z0, z1 = D["pm_z0"], D["pm_z1"]
+    r0 = AP_OUT + D["valve_t"]
+    shell = cyl(Ro, z1 - z0, rc, 0, z0).cut(box(rc - Ro - 1, r0, -Ro - 1, Ro + 1, z0 - 1, z1 + 1))
+    block = box(r0, r0 + 80.0, -D["valve_w"] / 2, D["valve_w"] / 2, 30.0, 176.0)
+    body = fuse([shell, block])
+    pump_xy = (rc, -125.0)
+    rod_xy = (rc + 80.0 * math.cos(math.radians(60)), 80.0 * math.sin(math.radians(60)))
+    tools = [cyl(Ri, z1 - z0 - 40.0 + 0.1, rc, 0, z0 + 40.0),
+             slot_x(r0 - 1, rc, D["slit_w"], D["slit_h"], 6.0, ZC),
+             ann(Ri + 26.4 + ORING_W, Ri + 26.4, ORING_D + 0.1, rc, 0, z1 - ORING_D),
+             cyl(55.0, 40.2, rc, 0, z0 - 0.1), cyl(51.0, 40.2, pump_xy[0], pump_xy[1], z0 - 0.1),
+             cyl(7.0, 40.2, rod_xy[0], rod_xy[1], z0 - 0.1),
+             cyl(20.0, 90.0, rc, Ri - 10.0, 150.0, V(0, 1, 0))]
+    for (y, dz) in VALVE_TAP:
+        tools.append(cyl(CLR[6] / 2, 80.2, r0 - 0.1, y, ZC + dz, V(1, 0, 0)))
+    body = cut(body, tools)
+    weld = fuse([ann(57.0, 51.0, 80.0, pump_xy[0], pump_xy[1], z0 - 80.0), ann(65.0, 51.0, 12.0, pump_xy[0], pump_xy[1], z0 - 92.0),
+                 ann(24.0, 20.0, 50.0, rc, Ro - 5.0, 150.0, V(0, 1, 0)), ann(27.5, 20.0, 8.0, rc, Ro + 45.0, 150.0, V(0, 1, 0))])
+    body = fuse([body, weld])
+    lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)]),
+                ann(9.0, 7.0, 40.0, rc, 0, z1 + 30.0), ann(15.0, 7.0, 6.0, rc, 0, z1 + 70.0)])
+    holes = []
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            x, y = 40.0 * (i + 0.5 * (j % 2)), 40.0 * 0.866 * j
+            if math.hypot(x, y) < 160.0:
+                holes.append(cyl(1.5, 10.2, rc + x, y, z1 - 20.1))
+    shower = fuse([cut(cyl(180.0, 10.0, rc, 0, z1 - 20.0), holes), ann(185.0, 175.0, 10.0, rc, 0, z1 - 10.0)])
+    pin_holes = [cyl(3.0, 60.0, rc + D["pin_r"] * math.cos(math.radians(a)), D["pin_r"] * math.sin(math.radians(a)), 15.0) for a in (0, 120, 240)]
+    base = cut(fuse([cyl(150.0, 40.0, rc, 0, 20.0), ann(172.0, 149.0, 8.0, rc, 0, 44.0), ann(50.0, 40.0, 180.0, rc, 0, -160.0)]), pin_holes)
+    puck = cut(cyl(D["chuck_d"] / 2, 10.0, rc, 0, D["chuck_z1"] - 10.0), pin_holes)
+    ring = ann(170.0, 151.0, 16.0, rc, 0, 52.0)
+    pins = []
+    for a in (0, 120, 240):
+        x, y = rc + D["pin_r"] * math.cos(math.radians(a)), D["pin_r"] * math.sin(math.radians(a))
+        pins.append(fuse([cyl(D["pin_d"] / 2, D["pin_z1"] - 2.0 + 5.0, x, y, -5.0), Part.makeSphere(D["pin_d"] / 2, V(x, y, D["pin_z1"] - D["pin_d"] / 2))]))
+    hoop = ann(88.0, 72.0, 10.0, rc, 0, -15.0)
+    rod = cyl(6.0, 145.0, rod_xy[0], rod_xy[1], -160.0)
+    lift = fuse([hoop, rod] + pins)
+    return [("pm_chamber", "Process chamber body", "pm_body", "Al6061-T6", body),
+            ("pm_lid", "Process chamber lid with gas inlet", "pm_body", "Al6061-T6", lid),
+            ("pm_shower", "Showerhead", "pm_body", "Al6061-T6", shower),
+            ("pm_base", "Chuck base and stem", "pm_chuck", "Al6061-T6", base),
+            ("pm_puck", "Electrostatic chuck puck 298", "pm_chuck", "Alumina-99.5", puck),
+            ("pm_ring", "Edge ring 302 / 340", "pm_chuck", "Alumina-99.5", ring),
+            ("pm_lift", "Lift pins (3) with hoop and rod", "pm_pins", "SS304", lift)]
+
+
+def ll_parts():
+    rc = D["r_st"]
+    r0, r1 = AP_OUT + D["valve_t"], AP_OUT + D["valve_t"] + D["ll_depth"]
+    w, zb_, zt = D["ll_w"], D["ll_z0"], D["ll_z1"]
+    lid_t = 30.0
+    outer = ext(rrect((r0 + r1) / 2, 0, r1 - r0, w, 15.0), zb_, zt - lid_t - zb_)
+    cav_f = rrect((r0 + 20 + r1 - 30) / 2, 0, r1 - r0 - 50, w - 60, 20.0)
+    body = outer.cut(ext(cav_f, zb_ + 30, zt - lid_t - zb_))
+    tools = [slot_x(r0 - 1, r0 + 21, D["slit_w"], D["slit_h"], 6.0, ZC),
+             ext(ring_face(cav_f, 12.5 - ORING_W / 2, 12.5 + ORING_W / 2), zt - lid_t - ORING_D, ORING_D + 0.1),
+             slot_x(r1 - 31, r1 + 1, 380.0, 360.0, 10.0, 120.0),
+             cyl(22.0, 30.2, rc, 0, zb_ - 0.1), cyl(20.0, 30.2, rc + 120.0, 140.0, zb_ - 0.1)]
+    for (y, dz) in VALVE_TAP:
+        tools.append(cyl(CLR[6] / 2, 20.2, r0 - 0.1, y, ZC + dz, V(1, 0, 0)))
+    body = cut(body, tools)
+    body = fuse([body, ann(24.0, 20.0, 60.0, rc + 120.0, 140.0, zb_ - 60.0), ann(27.5, 20.0, 8.0, rc + 120.0, 140.0, zb_ - 68.0)])
+    lid = ext(rrect((r0 + r1) / 2, 0, r1 - r0, w, 15.0), zt - lid_t, lid_t)
+    door = slot_x(r1, r1 + 25, 440.0, 420.0, 15.0, 120.0)
+    handles = [fuse([box(r1 + 25, r1 + 55, y - 6, y + 6, 70.0, 82.0), box(r1 + 25, r1 + 55, y - 6, y + 6, 158.0, 170.0), box(r1 + 43, r1 + 55, y - 6, y + 6, 70.0, 170.0)]) for y in (-150.0, 150.0)]
+    hinges = [cyl(10.0, 60.0, r1 + 12.0, 225.0, z) for z in (-40.0, 220.0)]
+    door = fuse([door] + handles + hinges)
+    elev = fuse([box(rc - 125, rc + 125, -160, 160, -33.0, -23.0), cyl(20.0, 267.0, rc, 0, -300.0),
+                 ann(60.0, 22.0, 140.0, rc, 0, zb_ - 140.0), box(rc - 50, rc + 50, -50, 50, zb_ - 340.0, zb_ - 140.0)])
+    # cassette, slot 13 (k = 12) at the transfer plane
+    R, n, p = D["wafer_d"] / 2, int(D["n_slots"]), D["slot_pitch"]
+    zb = D["z_tp"] + D["ll_handoff"] - 12 * p - 6       # slot 13 (k = 12) at the handoff height
+    hgt = n * p + 12
+    parts = []
+    for s in (-1, 1):
+        parts.append(box(rc - 120, rc + 120, *sorted((s * 158.0, s * 170.0)), zb, zb + hgt))
+        for k in range(n):
+            zt_k = zb + 6 + k * p
+            parts.append(box(rc - 100, rc + 100, *sorted((s * 144.0, s * 158.0)), zt_k - 2.0, zt_k))
+        parts.append(box(rc + 141, rc + 151, *sorted((s * 54.0, s * 66.0)), zb, zb + hgt))
+    parts.append(cut(box(rc - 120, rc + 152, -170, 170, zb - 10, zb), [ext(rrect(rc, 0, 160.0, 200.0, 20.0), zb - 10.1, 10.2)]))
+    parts.append(cut(box(rc - 120, rc + 152, -170, 170, zb + hgt, zb + hgt + 10), [ext(rrect(rc, 0, 160.0, 200.0, 20.0), zb + hgt - 0.1, 10.2)]))
+    parts.append(fuse([box(rc - 100, rc + 100, -10, 10, zb + hgt + 30, zb + hgt + 40), box(rc - 100, rc - 85, -10, 10, zb + hgt + 10, zb + hgt + 30),
+                       box(rc + 85, rc + 100, -10, 10, zb + hgt + 10, zb + hgt + 30)]))
+    cassette = fuse(parts)
+    wafers = [mv(wafer(), rc, 0, zb + 6 + k * p) for k in range(n)]
+    return [("ll_chamber", "Load lock body", "ll_body", "Al6061-T6", body),
+            ("ll_lid", "Load lock lid", "ll_body", "Al6061-T6", lid),
+            ("ll_door", "Atmospheric door with handles and hinges", "ll_body", "Al6061-T6", door),
+            ("ll_elevator", "Cassette elevator (platform, shaft, bellows housing, actuator)", "ll_body", "SS304", elev),
+            ("ll_cassette", "Wafer cassette 25 slots, 10 mm pitch", "ll_cassette", "Al6061-T6", cassette)], wafers
+
+
+def cell_records():
+    R = tc_parts()
+    valve = slit_valve_parts()
+    pm = pm_parts()
+    ll, waf = ll_parts()
+    for s in ST:
+        a, nm = s["angle_deg"], s["name"]
+        for (pid, label, mat, shp, std) in valve:
+            R.append(Rec(f"{nm}/{pid}", label, "slit_valve", mat, rotz(shp, a), station=nm, std=std))
+        if s["kind"] == "PM":
+            for (pid, label, grp, mat, shp) in pm:
+                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm))
+        else:
+            for (pid, label, grp, mat, shp) in ll:
+                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm))
+            for k, w in enumerate(waf):
+                R.append(Rec(f"{nm}/wafer{k + 1:02d}", "Wafer 300 mm (SEMI M1)", "ll_wafers", "Silicon", rotz(w, a), station=nm))
+    return R
+
+
+# ------------------------------------------------------------------------------------------------ posing
+MOVING = ("upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
+DRIVE_MOVING = ("drive_z", "theta1", "theta2")         # below the floor, checked against the static drive
+
+
+def pose_transforms(phi_deg, r_wafer, dz=0.0, elbow=+1):
+    t1, t2 = design.ik_wrist(r_wafer, math.radians(phi_deg), elbow)
+    L1 = D["L1"]
+    ex, ey = L1 * math.cos(t1), L1 * math.sin(t1)
+    rw = r_wafer - D["d_w"]
+    wx, wy = rw * math.cos(math.radians(phi_deg)), rw * math.sin(math.radians(phi_deg))
+    cx, cy = r_wafer * math.cos(math.radians(phi_deg)), r_wafer * math.sin(math.radians(phi_deg))
+    return {"upper_arm": (math.degrees(t1), 0.0, 0.0, dz), "forearm": (math.degrees(t1 + t2), ex, ey, dz),
+            "wrist": (phi_deg, wx, wy, dz), "blade": (phi_deg, wx, wy, dz), "pads": (phi_deg, wx, wy, dz),
+            "wafer": (0.0, cx, cy, dz),
+            "drive_z": (0.0, 0.0, 0.0, dz), "theta1": (math.degrees(t1), 0.0, 0.0, dz),
+            "theta2": (math.degrees(t1 + t2), 0.0, 0.0, dz)}, (t1, t2)
+
+
+def posed(shape, tr):
+    ang, x, y, z = tr
+    s = shape.copy()
+    s.rotate(O, Z, ang)
+    s.translate(V(x, y, z))
+    return s

@@ -1,0 +1,40 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "P1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      61.95,
+      332.95,
+      62.05,
+      353.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      297.95,
+      332.95,
+      298.05,
+      353.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "bottom plate OD 236 (foot of the housing)"
+   },
+   "target": {
+    "nominal": 236.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

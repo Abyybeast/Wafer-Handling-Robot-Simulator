@@ -1,0 +1,295 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,longtable,array,xcolor,url,caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\title{\vspace{-12mm}Wafer Handling Robot Simulator:\\ Motion, Slip, Throughput and Troubleshooting of a Vacuum Transfer Robot}
+\author{Technical report, portfolio project (equipment engineering)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-6mm}
+\begin{abstract}\noindent
+A 300\,mm vacuum cluster tool (one transfer chamber, three process modules, two load locks) is modelled with a
+2-link transfer robot. The model covers arm kinematics, jerk-limited S-curve moves, Coulomb stick-slip of the
+wafer on a passive end effector, a discrete-event model of the tool for throughput (single-arm and dual-arm swap),
+auto wafer centering (AWC) and four fault scenarios. At the default recipe the single-arm robot delivers
+139.7\,WPH and the dual-arm swap 156.5\,WPH (+12.1\,\%); both are
+process-bound. A slip-aware planner that time-scales every loaded move to $\le \mu_s g/1.25$ gives 156.9\,WPH on the
+dual-arm robot, 12.3\,\% more than the single-arm baseline, without any loaded move above 80\,\% of the
+friction limit. All four faults are reproduced, diagnosed from their signatures and fixed in the simulation.
+\end{abstract}
+
+\section{Objective and scope}
+Transfer robots sit in almost every fab tool (etch, CVD, PVD, litho track). Wafer slip, mis-teach, off-centre wafers
+and throughput are daily topics for equipment engineers. The project builds a simulator that answers four questions
+with numbers: can the arm reach every station within 0.1\,mm; how fast can it move before the wafer slips; what limits
+wafers per hour (WPH); and how each fault shows up and is fixed. Version 1 is a 2D cluster tool with one robot;
+3D dynamics, multi-robot tools and optimal scheduling are out of scope. The interactive simulator (MATLAB-style web
+page) and the Python reference package share one parameter table; the JavaScript port reproduces the Python results
+on 1678 golden checks.
+
+\section{Models}
+\subsection{Kinematics}
+Equal links $L_1=L_2=300$\,mm (from the CAD); a belt-slaved wrist keeps the blade radial with its axis
+$d_w=190$\,mm behind the wafer centre, so the links reach $r-d_w$:
+\begin{equation}
+x = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2),\qquad y = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2).
+\end{equation}
+Retracted, the elbow folds to 178.1\,deg, so the wrist manipulability $L_1L_2|\sin\theta_2|$ is small there (Fig.~1); the robot only rotates and extends radially at that pose, and the radial rate $\partial r/\partial\theta_2=-L\sin(\theta_2/2)$ stays at or above 0.57\,$L$ over the whole stroke, the stretched end keeping 70.5\,deg from $\theta_2=0$.
+Five stations sit at $r_{st}=680$\,mm (cf.\ Rorze RR493L180, 635\,mm transfer distance \cite{R4}); the robot rotates at
+$r_{ret}=200$\,mm. With 20-bit joint encoders the worst position error from
+quantisation is 0.0031\,mm at every station, 3\,\% of the 0.1\,mm budget
+(Fig.~\ref{fig:kin}).
+
+\subsection{Trajectory and wafer slip}
+Moves are rest-to-rest double-S profiles (7 segments) \cite{R11} on the robot's own coordinates. Limits apply to the
+wafer centre: $|\ddot r|\le a_{max}$ when extending; $|r_{ret}\ddot\varphi|\le a_{max}$, $|\dot\varphi|\le\omega_{max}$
+when rotating. In vacuum the wafer is held only by pad friction ($\mu_s=0.30$, ceramic pad on Si \cite{R5}).
+In the blade frame the acceleration the pads must supply to the wafer centre is
+\begin{equation}
+\mathbf A = \ddot{\mathbf b} + 2\dot\varphi\,\mathbf J\dot{\mathbf b} + \ddot\varphi\,\mathbf J\mathbf c - \dot\varphi^2\mathbf c,\qquad
+\mathbf c=\mathbf b+\mathbf p,\quad \mathbf J(x,y)=(-y,x),
+\end{equation}
+the wafer sticks while $|\mathbf A|\le\mu_s g$ and otherwise slides with $\mathbf a_w=-\mu_k g\,\mathbf v_{rel}/|\mathbf v_{rel}|$
+(semi-implicit Euler, 0.2\,ms). It is lost when its centre leaves the circle inscribed in the three pads
+($|\mathbf p|>r_{pad}/2$). On a rotation the centripetal term $r_{ret}\dot\varphi^2$ adds to the tangential one, so
+the default recipe ($a_{max}=2.0$\,m/s$^2$, 180\,deg/s) peaks at
+2.44\,m/s$^2$, 83\,\% of $\mu_s g=2.94$\,m/s$^2$. The slip-aware planner time-scales a
+loaded move by $k=\sqrt{\mathrm{peak}/(\mu_s g/1.25)}$, which divides every acceleration by $k^2$.
+Optional arm compliance is one lightly damped in-plane mode excited by the commanded acceleration.
+
+\subsection{Cluster tool and throughput}
+A discrete-event model executes robot visits: rotate the shortest way while the slit valve opens
+(1.0\,s), then extend, Z and retract per handoff. The single-arm robot uses a backward dispatching rule;
+the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Load locks vent and pump
+in 16\,s each \cite{R8} once their 25 wafers are back. Throughput is bounded by
+\begin{equation}
+\mathrm{WPH} \le \min\!\left(\frac{3600\,n_{PM}}{t_{proc}+t_{exch}},\ \frac{3600}{t_{robot}}\right)
+\end{equation}
+after Perkinson et al.\ \cite{R12}, with $t_{exch}$ the time a PM waits for its next wafer.
+
+\subsection{Auto wafer centering and faults}
+Two through-beam sensors per PM port at $(r_{sens},\pm s)$ = (440, $\pm$100)\,mm
+\cite{R9} latch the encoder at the four beam edges after the sensor response time (50\,$\mu$s, Keyence FS-N \cite{R10}),
+subtract $v\tau$, and solve the chords: $p_r=r_{sens}-(r_{in}+r_{out})/2$,
+$|s_j-y_c|=\sqrt{R^2-((r_{out}-r_{in})/2)^2}$. The place position is corrected on the fly. Faults act on physical
+quantities: a teaching error moves the robot's target, an incoming offset moves the wafer on the blade, pad wear lowers
+$\mu$, and encoder drift adds an error to the real arm angle while the encoder reports the commanded one.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig1_kinematics.png}
+\caption{Workspace, arm poses at the stations, and joint angles along a radial extension.}\label{fig:kin}
+\end{figure}
+
+\section{Results}
+\subsection{Move time vs slip risk}
+The S-curve extend (480\,mm) takes 1.085\,s, 10.7\,\% longer than a
+trapezoid with the same speed and acceleration, in exchange for bounded jerk. Fig.~\ref{fig:slip} shows that loaded
+rotations reach the friction limit first: for 144\,deg the peak passes $\mu_s g$ at $a_{max}\approx2.75$\,m/s$^2$ while the
+extend stays below it up to $a_{max}=\mu_s g$. With a worn pad ($\mu=0.20$) the wafer leaves the pads on a 144\,deg rotation
+at $a_{{max}}$ = 2.00 m/s$^2$ and above, because the centripetal term alone
+is 1.97\,m/s$^2$ at 180\,deg/s. A symmetric profile on a straight extend leaves almost no net offset even when the wafer
+slips (it lags, then catches up); a rotation leaves a net outward offset that accumulates move after move.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig3_slip.png}
+\caption{Left: move time vs peak wafer acceleration normalised by $\mu_s g$ for an $a_{max}$ sweep. Right: largest
+slip during a loaded 144\,deg rotation for four pad friction coefficients.}\label{fig:slip}
+\end{figure}
+
+\subsection{Throughput and bottleneck}
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrrl}\toprule
+Robot & WPH & bound & robot busy & PM busy & $t_{exch}$ (s) & $t_{robot}$ (s) & bottleneck\\\midrule
+Single-arm & 139.7 & 145.1 & 51\,\% & 75\,\% & 14.4 & 12.4 & PM\\
+Dual-arm swap & 156.5 & 157.5 & 56\,\% & 84\,\% & 8.6 & 13.9 & PM\\\bottomrule
+\end{tabular}
+\caption{Default recipe: 3 PMs $\times$ 60\,s in parallel, 50 wafers, WPH counted after the first 10\,\% of the run.}\label{tab:thr}
+\end{table}
+With 60\,s recipes the tool is PM-bound (Table~\ref{tab:thr}): the PMs wait 14.4\,s per wafer for the
+single-arm robot (unload, load lock, reload) and 8.6\,s for the dual-arm swap, which is where the
++12.1\,\% comes from (the dual-blade advantage when process-bound reported by Venkatesh
+et al.\ \cite{R13}). Below about 30\,s of process time the robot becomes the bottleneck and the curves meet their robot
+bound (Fig.~\ref{fig:wph}, right). Raising $a_{max}$ helps little once process-bound: without a limit on slip the
+single-arm WPH tops out at 142.1, but only by running rotations up to 1.5\,$\mu_s g$. The best point inside the
+1.25 margin is 138.8\,WPH (1.75\,m/s$^2$);
+the slip-aware planner reaches 140.3\,WPH single-arm and 156.9\,WPH dual-arm because it slows only the moves that
+need it.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.52\linewidth]{figures/fig4_wph_accel.png}\hfill
+\includegraphics[width=0.46\linewidth]{figures/fig5_wph_proc.png}
+\caption{Left: WPH and peak wafer acceleration vs $a_{max}$, with the best point inside the slip margin. Right: WPH vs
+process time, discrete-event model and bound.}\label{fig:wph}
+\end{figure}
+
+\subsection{Fault case studies}
+\begin{table}[h]\centering\small
+\begin{tabular}{p{25mm}p{52mm}p{40mm}p{48mm}}\toprule
+Fault & Symptom (measured) & Root cause and fix & Verification\\\midrule
+Mis-teach PM2 & PM2 error (0.299, -0.153)\,mm on every wafer; other PMs and AWC readings $<$\,0.01\,mm & taught position off; AWC cannot see it. Re-teach PM2 & max $|e|$ 0.011\,mm after re-teach\\
+Off-centre wafers & max $|e|$ 1.26\,mm, random, all PMs (AWC off) & wafers offset 0.5\,mm on the blade. AWC on & max $|e|$ 0.015\,mm\\
+Pad wear ($\mu$ 0.30\,$\to$\,0.22) & 18 slips of 1.93\,mm on rotations; AWC readings up to 1.93\,mm; PM error hidden by AWC & peak 2.44\,m/s$^2$ $>\mu g$. Replace pad (or $a_{max}$, $\omega_{max}$ down) & 0 slips after the pad change\\
+Encoder drift 20\,mdeg/min & AWC tangential trend -0.083\,mm/min at all PMs; error 0.49\,mm & coupling slip. Re-home alone: back to 0.73\,mm; repair + re-home & max $|e|$ 0.011\,mm\\\bottomrule
+\end{tabular}
+\caption{Four faults, 60 wafers each, single-arm, parallel flow (Fig.~\ref{fig:faults}).}\label{tab:faults}
+\end{table}
+The signatures separate the faults: a constant vector at one station that AWC does not see is a teaching error;
+random errors at all stations that AWC removes are incoming offsets; AWC corrections that jump after a pad change in
+friction and grow with speed are slip; a linear tangential trend at every station is theta drift. Drift is mostly
+common-mode, because the wafer is picked and placed with the same angle error, and AWC then converts
+$(r_{sens}-r_{st})\,\delta\varphi$ into a placement error of the opposite sign.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig7_faults.png}
+\caption{Fault case studies. Dashed vertical lines: fixes; red dashed: $\pm$0.1\,mm tolerance.}\label{fig:faults}
+\end{figure}
+
+\section{CAD model, structure and drawings}
+The cell and robot are a FreeCAD 1.0 model of 351 parts (200 in the robot) built from a design table in
+which every dimension has a source: SEMI M1 wafer with its notch, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot
+pitch, ISO 15 bearings 61806/61804 at the joints, ISO 4762/10642 screws, ISO-KF and ISO-K ports, CoorsTek AD-995 alumina
+and Al 6061-T6. The arm is a belt-slaved two-link arm: steel bands over pulleys 1:1 in the upper arm and 1:2 in the forearm
+keep the blade radial. Two findings changed the simulator. First, a real wrist sits behind the wafer; with the wafer centre
+150\,mm in front of it the forearm end and the wrist flange would run under the wafers below in a 10\,mm pitch cassette, so
+$d_w$ was set to 190\,mm (forearm end 8.2\,mm outside them) with $L_1=L_2=300$\,mm
+(elbow 178.1\,deg folded, 70.5\,deg stretched).
+Boolean checks found no interference in the assembly (1405 touching pairs, thread engagement
+excluded) and none over 212 working poses including the wafers in the cassettes and on the lift pins;
+the tightest clearances are 2.7\,mm from the blade to the wafer below and
+2.2\,mm from the carried wafer to the wafer above in the load lock, and 3.0\,mm
+between the forearm and the slit. FE with gmsh and CalculiX (C3D10), checked against Euler-Bernoulli to
+-0.8\,\% (deflection) and 0.5\,\% (frequency):
+the alumina blade, clamped under the 48\,$\times$\,56\,mm clamp bar, sags 170\,$\mu$m at the
+tine tips with the wafer (well inside the slot pitch), its peak stress of 10.1\,MPa
+is 3\,\% of its flexural strength, and its first mode is
+45.4\,Hz (Fig.~\ref{fig:fe}). The extended arm, its bearings meshed as rigid steel rings and the pulleys, bands and
+screws lumped at the joints, has its first vertical mode at 25.0\,Hz and, second finding, its first in-plane mode at
+80\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
+from the CAD inertias peak at 0.46 / 0.57\,N\,m (shoulder / elbow)
+on the loaded extend and 0.86\,N\,m at the shoulder on a 144\,deg rotation.
+The 16 delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 and
+E03; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
+block), ISO 7573/6433 (parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection;
+every requirement was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, WRH-006 1/1, WRH-007 3/3, WRH-008 1/1, WRH-009 1/1, WRH-010 1/1, WRH-011 1/1, WRH-012 1/1, WRH-013 1/1, WRH-014 2/2, WRH-015 2/2, WRH-016 1/1, with 0 critique
+errors. An overlap check of each delivered sheet (text boxes from the glyph outlines against every other text and every line)
+finds 0 findings, and each sheet is also rendered white on Prussian blue (blueprint style).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig11_fe_blade.png}
+\caption{Alumina blade (CalculiX): displacement and stress under gravity and the 2.44\,m/s$^2$ peak, first mode with the wafer.}\label{fig:fe}
+\end{figure}
+
+\section{Drive unit and controller board}
+The drive (drawing WRH-006) hangs under the transfer-chamber floor. An edge-welded DN63CF bellows (VACOM EWB63R-20) seals the 10\,mm Z stroke, as in US 5,234,303; two magnetic-fluid seals of our own design, one from the theta-1 shaft to the carriage and one between the coaxial shafts (US 7,950,672), with 16 and 12 rectangular teeth 0.2\,mm wide at a 0.1\,mm gap, keep the motors, encoders and bearings on the atmosphere side. Frameless Kollmorgen KBM-35 and KBM-25 motors drive the shafts directly, RLS AksIM-2 absolute encoders (BiSS-C) read rings on the hubs, and a HIWIN R12-05 ball screw on two MGN12H guides lifts the carriage, driven by a NEMA~23 stepper with a 24\,V brake. Boolean checks of the - drive parts find [] interferences. Reading the model for assembly found faults that no interference check sees: the 6000 pair of the screw support and the 6006 of the theta-2 shaft sat in bores closed at both ends, the flange screws of the housing could not pass its foot, the 6012 had no axial stop downward, and the theta-2 hub stack had nothing closing it. The bores now open toward a cover and a new bearing cap, the foot has notches under the screws, a DIN~472 ring holds the 6012 and a split collar closes the stack.
+
+Motor loads (Fig.~\ref{fig:drive}): the arm torques from the CAD, mapped to the motor angles (motor~2 turns the forearm through the 1:1 band), plus rotor and shaft inertia (4.78 and 0.69\,g\,m$^2$) and seal drag give peak currents of 0.75 / 0.61\,A on the 480\,mm extend and 0.62 / 0.12\,A on a 180\,deg rotation (motor 1 / motor 2, rms 0.33 / 0.09\,A), against continuous ratings of 5.41 and 3.1\,A and the 3\,A limit of the board: the largest is 25\,\% of the board limit. On the Z axis the vacuum pushes the carriage up with 477\,N against a moving mass of 30.5\,kg, so under vacuum the screw pulls down: -237\,N at rest, a screw torque of 0.21\,N\,m; the largest case needs 0.32\,N\,m against 1.26\,N\,m holding torque and a 2\,N\,m brake (screw efficiency 0.9, an estimate).
+
+The controller board WRH-E01 carries an STM32G474 microcontroller, three DRV8412 dual full bridges (theta-1 and Z brake, theta-2, Z stepper), two ADM3491E RS-485 transceivers for the BiSS-C encoders, a TCAN332 CAN FD transceiver and three LMR36510 buck converters from the 24\,V input. The schematic is generated from a netlist written in code and KiCad's own netlist of it equals the source on every pin; 1604 texts on the plotted schematic, 0 overlapping. The 170\,$\times$\,120\,mm four-layer board (GND and +24\,V planes inside, 2\,oz outer copper for 3\,A phase current) was routed by a grid router of our own, since Freerouting could not be run here: 1224 track segments and 344 vias, 52 connections left open by the router; KiCad's DRC reports - violations and - unconnected pads. 
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig13_drive_currents.png}
+\caption{Motor currents along the loaded moves: arm dynamics from the CAD mapped to the coaxial motors, rotor and shaft
+inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the board.}\label{fig:drive}
+\end{figure}
+
+\section{Verification}
+FK/IK round trip $<10^{-12}$\,m; S-curve end point exact and limits respected (pytest suite); slip model vs the
+closed-form lag of a trapezoid move $(a-\mu g)T_a^2a/(2\mu g)$ within 0.2\,\%; time-step halving changes the slip of a
+144\,deg rotation by less than 2\,\%; AWC chord geometry recovers 1\,mm offsets to $<2\,\mu$m without sensor latency and
+to $<20\,\mu$m with 500\,$\mu$s latency after compensation; every wafer returns to its slot and no PM ever holds two
+wafers in all four robot/flow configurations; the JavaScript simulator matches the Python reference on 1678 golden checks.
+
+\section{Conclusions}
+\begin{itemize}\itemsep0pt
+\item Reach and resolution are not limiting: 0.003\,mm quantisation error against a 0.1\,mm budget.
+\item Slip is a rotation problem. The centripetal term makes loaded rotations the first moves to exceed $\mu_s g$; limit
+$\omega_{max}$ or use a slip-aware planner rather than only $a_{max}$.
+\item At 60\,s recipes the tool is PM-bound. The dual-arm swap cuts PM exchange time from 14.4 to
+8.6\,s and raises WPH by 12.1\,\%; faster arm motion adds at most 2\,\%.
+\item AWC trends per station are a diagnostic tool: mis-teach never shows in them, slip and drift do.
+\end{itemize}
+Measure first: the pad friction coefficient on real wafers in vacuum (it scales every slip margin), the arm-blade
+natural frequency and damping (residual vibration, Fig.~8 in the repository), and the AWC sensor latency and jitter.
+
+\section*{Data provenance and assumptions}
+Parameter sources by class: design 30, scenario 5, estimate 4, CAD 4, patent 3, standard 2, open data 1, study 1, datasheet 1. Estimates (marked $^*$):
+kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
+from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
+relative to the blade, Z acceleration on the normal force, motor electrical dynamics and current control, bearing and
+band friction, notch effects on AWC, EFEM (one lumped exchange time).
+
+{\small
+\begin{longtable}{p{45mm}rlp{88mm}}\toprule
+Parameter & Value & Unit & Source\\\midrule\endhead
+Wafer diameter & 300 & mm & standard: SEMI M1, 300 mm wafer 300.00 $\pm$ 0.20 mm [R1] \\
+Wafer thickness & 775 & um & standard: SEMI M1, 300 mm wafer 775 $\pm$ 25 um [R1] \\
+Silicon density & 2329 & kg/m\^{}3 & open data: Ioffe NSM, Si density 2.329 g/cm\^{}3 at 300 K [R2] \\
+Pad static friction coefficient & 0.3 &  & patent: ceramic pad on Si mu \textasciitilde{} 0.3, US 9,698,035 B2 [R5]; plan range 0.2-0.5 \\
+Kinetic / static friction ratio$^*$ & 1 &  & estimate: Coulomb model with one coefficient (plan: a\_max $\le$ mu g) \\
+Pad circle radius & 130 & mm & CAD: three pads on a 130 mm circle (cad/design.py, WRH-002) \\
+Upper arm length L1 & 300 & mm & CAD: cad/design.py, L = 300 so the wrist spans 10-490 mm at elbow 178.1-70.5 deg \\
+Forearm length L2 & 300 & mm & CAD: equal links, belt-slaved wrist keeps the blade radial \\
+Wrist axis to wafer centre & 190 & mm & CAD: wrist 40 mm behind the wafer edge so the forearm end clears the wafers below in the cassette (cad/design.py, WRH-005) \\
+Retracted radius (wafer centre) & 200 & mm & design: wafer inside transfer-chamber rotation envelope \\
+Station radius (wafer centre) & 680 & mm & design: cf. Rorze RR493L180 transfer distance 635 mm [R4] \\
+Joint encoder resolution$^*$ & 20 & bit & estimate: absolute encoder on joint, no gear ratio credited \\
+Profile & S-curve &  & design: project plan, jerk-limited S-curve \\
+Max wafer acceleration & 2 & m/s\^{}2 & design: 0.20 g, below mu g; US 9,472,432 lists 0.15-0.5 g slip limits [R7] \\
+Max jerk & 20 & m/s\^{}3 & design: S-curve jerk limit \\
+Max extend speed & 1000 & mm/s & design: 480 mm stroke in 1.09 s; cf. ULVAC COVOT-6 1.5 s full stroke [R3] \\
+Max rotation speed & 180 & deg/s & design: 180 deg in 1.41 s; cf. ULVAC COVOT-6 2.0 s per 180 deg [R3] \\
+Empty-blade acceleration multiplier & 1 & x & design: 1.0 = same limits loaded and empty \\
+Slip-aware planner & Off &  & design: time-scales each loaded move to peak a $\le$ mu g / margin \\
+Slip margin factor & 1.25 &  & design: margin on uncertain mu \\
+Handoff Z stroke & 10 & mm & design: blade-to-pin clearance \\
+Max Z speed & 50 & mm/s & design: handoff lift speed \\
+Max Z acceleration & 0.5 & m/s\^{}2 & design: kept below g so the wafer stays seated \\
+Max Z jerk & 5 & m/s\^{}3 & design: S-curve jerk limit on Z \\
+Arm compliance model & Off &  & design: rigid arm by default; SDOF base excitation when on \\
+Arm-blade natural frequency & 80 & Hz & study: FE (CalculiX C3D10, cad/fe/results.json), extended arm with the bearings as rigid steel rings: first in-plane mode 80.1 Hz (6 mm mesh); upper bound, bearing, band and drive compliance not modelled \\
+Arm-blade damping ratio$^*$ & 0.03 &  & estimate: lightly damped metal structure; measure with a tap test \\
+Robot & Single-arm &  & design: project plan compares single-arm and dual-arm swap \\
+Wafer flow & Parallel &  & design: parallel = each wafer visits one PM; serial = PM1-PM2-PM3 \\
+Process time PM1 & 60 & s & design: recipe time \\
+Process time PM2 & 60 & s & design: recipe time \\
+Process time PM3 & 60 & s & design: recipe time \\
+Slit valve open or close time & 1 & s & design: pneumatic gate valve stroke \\
+Load-lock pump-down time & 16 & s & patent: load-lock pump-down \textasciitilde{}16 s, US 7,059,817 B2 [R8] \\
+Load-lock vent time & 16 & s & patent: load-lock vent \textasciitilde{}16 s, US 7,059,817 B2 [R8] \\
+Atmospheric exchange time per lot & 60 & s & design: EFEM is out of scope; one lumped time \\
+Load-lock capacity & 25 & wafers & design: one 25-slot cassette per load lock \\
+Wafers per run & 50 & wafers & design: two lots \\
+Pre-position robot while waiting & On &  & design: robot parks at the next PM to finish \\
+Auto wafer centering (AWC) & On &  & design: two through-beam sensors per PM port \\
+AWC sensor radius & 440 & mm & design: sensors at the slit valve \\
+AWC sensor lateral offset & 100 & mm & design: two beams at $\pm$ s, inside the wafer chord \\
+Sensor response time & 50 & us & datasheet: Keyence FS-N10 fibre amplifier, HIGH SPEED mode 50 us [R10] \\
+Sensor timing jitter (1 sigma)$^*$ & 10 & us & estimate: measure by repeated passes of a reference wafer \\
+Placement tolerance & 0.1 & mm & design: plan criterion 0.1 mm; Rorze RR493L180 accuracy $\pm$0.1 mm [R4] \\
+Incoming wafer offset (1 sigma, per axis) & 0 & mm & scenario: wafers leave the load lock off-centre \\
+Teach error PM2, radial & 0 & mm & scenario: PM2 taught with a radial error \\
+Teach error PM2, tangential & 0 & mm & scenario: PM2 taught with a tangential error \\
+Pad friction drop from wear & 0 &  & scenario: pad wear lowers mu\_s by this amount from the start time \\
+Theta encoder drift rate & 0 & mdeg/min & scenario: theta position error grows linearly from the start time \\
+Random seed & 1 &  & design: repeatable runs \\
+\bottomrule\end{longtable}}
+
+{\small\begin{thebibliography}{99}\itemsep0pt
+\bibitem{R1} SEMI M1, Specification for Polished Single Crystal Silicon Wafers (300 mm: 300.00 $\pm$ 0.20 mm, 775 $\pm$ 25 um); values read from SVMI SV031 wafer sheet citing SEMI. \url{https://www.svmi.com/wp-content/uploads/2020/09/SV031.pdf} (checked: search extract).
+\bibitem{R2} Ioffe Institute, NSM Archive, Silicon mechanical properties (density 2.329 g/cm\^{}3). \url{https://www.ioffe.ru/SVA/NSM/Semicond/Si/mechanic.html} (checked: search extract).
+\bibitem{R3} ULVAC COVOT-6 vacuum transfer robot (300 mm): reach 880 mm, R 1.5 s full stroke, theta 2.0 s per 180 deg, payload 1 kg. \url{https://showcase.ulvac.co.jp/en/products/transfer-robot/vacuum-transfer-robot/elec-covot-series/covot-6.html} (checked: search extract).
+\bibitem{R4} Rorze RR493L180 vacuum robot: transfer distance 635 mm, XY accuracy $\pm$0.1 mm, AWC option. \url{https://www.rorze.com/en/products/rr493l180/} (checked: search extract).
+\bibitem{R5} US 9,698,035 B2, Microstructures for improved wafer handling (Lam Research), 2017: ceramic contact mu \textasciitilde{} 0.3, perfluoroelastomer \textasciitilde{} 1. \url{https://patents.google.com/patent/US9698035B2} (checked: search extract).
+\bibitem{R6} US 9,370,863 B2, Anti-slip end-effector for transporting workpiece: Al2O3 protrusion on Si mu 0.7-0.8. \url{https://patents.google.com/patent/US9370863B2} (checked: search extract).
+\bibitem{R7} US 9,472,432, Dedicated hot and cold end effectors: slip-limited acceleration \textasciitilde{}0.15 g (hot, ceramic), \textasciitilde{}0.3 g and \textasciitilde{}0.5 g (cold). \url{https://patents.google.com/patent/US9472432} (checked: search extract).
+\bibitem{R8} US 7,059,817 B2, Wafer handling apparatus and method: load-lock vent and pump-down \textasciitilde{}16 s each. \url{https://patents.google.com/patent/US7059817B2} (checked: search extract).
+\bibitem{R9} US 6,198,976 B1 (Applied Materials), on-the-fly centre finding with through-beam sensors in the transfer chamber; AWC accuracy < 0.15 mm reported in Han, Zhao, Sun, Sensors 23(20):8502, 2023, doi:10.3390/s23208502. \url{https://patents.google.com/patent/US6198976B1} (checked: search extract).
+\bibitem{R10} Keyence FS-N series fibre amplifier specifications: response time 50 us (HIGH SPEED). \url{https://www.keyence.com/products/sensor/fiber-optic/fs-n/specs/} (checked: search extract).
+\bibitem{R11} L. Biagiotti, C. Melchiorri, Trajectory Planning for Automatic Machines and Robots, Springer 2008, sec. 3.4 (double S velocity profile), doi:10.1007/978-3-540-85629-0. \url{https://doi.org/10.1007/978-3-540-85629-0} (checked: table of contents).
+\bibitem{R12} T. L. Perkinson, P. K. McLarty, R. S. Gyurcsik, R. K. Cavin III, Single-wafer cluster tool performance: an analysis of throughput, IEEE Trans. Semicond. Manuf. 7(3):369-373, 1994, doi:10.1109/66.311340. \url{https://doi.org/10.1109/66.311340} (checked: index record).
+\bibitem{R13} S. Venkatesh, R. Davenport, P. Foxhoven, J. Nulman, A steady-state throughput analysis of cluster tools: dual-blade versus single-blade robots, IEEE Trans. Semicond. Manuf. 10(4):418-424, 1997, doi:10.1109/66.641483. \url{https://doi.org/10.1109/66.641483} (checked: index record).
+\end{thebibliography}}
+\end{document}

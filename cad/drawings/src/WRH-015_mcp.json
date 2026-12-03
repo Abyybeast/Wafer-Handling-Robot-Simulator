@@ -1,0 +1,60 @@
+{
+ "title": {
+  "title": "MAGNETIC-FLUID SEAL PARTS",
+  "subtitle": "Drive unit WRH-006, items 21 to 24",
+  "drawing_no": "WRH-015",
+  "scale": "2:1, 20:1",
+  "material": "see parts list",
+  "mass": "see WRH-006",
+  "tolerances": "ISO 2768-f, tolerancing ISO 8015",
+  "texture": "Ra 0.8 general",
+  "doctype": "Collective drawing"
+ },
+ "parts": [
+  [
+   "24",
+   "1",
+   "Inner seal magnet ring (inner seal)",
+   "axially magnetised",
+   "NdFeB N42"
+  ],
+  [
+   "23",
+   "2",
+   "Inner seal pole piece (inner seal)",
+   "-",
+   "SS 430"
+  ],
+  [
+   "22",
+   "1",
+   "Outer seal magnet ring (outer seal)",
+   "axially magnetised",
+   "NdFeB N42"
+  ],
+  [
+   "21",
+   "4",
+   "Outer seal pole piece (outer seal)",
+   "-",
+   "SS 430"
+  ]
+ ],
+ "general_texture": {
+  "ra": 0.8,
+  "machining": "required",
+  "x": 178.0,
+  "y": 11.0
+ },
+ "keep_out": [],
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Seal gap 0.1 radial between tooth tips and shaft (WRH-012 / WRH-013, 17-4PH): tooth tip diameters are the shaft diameter + 0.2.",
+  "5  Teeth: rectangular, width 0.2, slot 0.4, height 0.8 (tooth = 2 \u00d7 gap, slot = 4 \u00d7 gap; J. Magnetics, Korean Magnetics Society, koreascience JAKO201713842135044).",
+  "6  Pole pieces ferritic 430, magnets sintered NdFeB N42 Ni-Cu-Ni, magnetised axially, both seals N facing up.",
+  "7  Ferrofluid: vacuum grade, low vapour pressure, filled after assembly (supplier to select)."
+ ],
+ "S": 0.5
+}

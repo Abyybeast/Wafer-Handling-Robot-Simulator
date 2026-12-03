@@ -1,0 +1,55 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 46.0,
+   "y": 315.0,
+   "flip": true
+  }
+ ],
+ "frames": [
+  {
+   "symbol": "circular_runout",
+   "tolerance": 0.01,
+   "x": 312.5,
+   "y": 345.0,
+   "leader_to": [
+    300.5,
+    315.0
+   ],
+   "datums": [
+    "A"
+   ]
+  }
+ ],
+ "general_texture": {
+  "ra": 1.6,
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
+ },
+ "title": {
+  "title": "THETA-2 SHAFT",
+  "subtitle": "Drive unit WRH-006, item 8",
+  "drawing_no": "WRH-013",
+  "scale": "1:1",
+  "material": "17-4PH H1150 (1.4542)",
+  "mass": "2.650 kg",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "Ra 3.2 general, Ra 0.8 / 1.6 where shown"
+ },
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Material 17-4PH (1.4542), condition H1150, magnetic: return path of the inner seal (WRH-015).",
+  "5  Shaft not sectioned (ISO 128-44); the end clamp thread shown hidden.",
+  "6  Zone Z1 (\u230030 k5, 6006 inner ring): 13.00 long, from -413.00 to -400.00 on the drive axis z.",
+  "7  Zone Z2 (\u230030 h6, encoder and rotor hubs): 58.53 long, from -389.80 to -331.27 on the drive axis z.",
+  "8  Zone Z3 (\u230030 k5, 61806 inner ring): 7.00 long, from -300.00 to -293.00 on the drive axis z.",
+  "9  Zone Z4 (\u230030 k5, 61806 inner ring): 7.00 long, from -175.00 to -168.00 on the drive axis z.",
+  "10  Zone Z5 (\u230030 g6, inner seal, Ra 0.4): 13.00 long, from -159.00 to -146.00 on the drive axis z.",
+  "11  Zone Z6 (\u230030 h6, pulley P1): 8.00 long, from 60.00 to 68.00 on the drive axis z."
+ ],
+ "S": 1.0
+}

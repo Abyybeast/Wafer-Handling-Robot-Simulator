@@ -1,0 +1,236 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-015/drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "4a2746334f0339cce1ccdfc3bbf861c319dad6220aea01abcfc66401ff79f52b",
+    "size_bytes": 157197
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 80.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 80.0
+      },
+      "changed": false,
+      "id": "M22"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 44.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 44.0
+      },
+      "changed": false,
+      "id": "M24"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 2,
+    "required": 2,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 2,
+    "ratio": 1.0,
+    "required": 2
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-015/drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "d9260ef5be224c5b87b1fa237bb0b0c3",
+    "measured_at": "2026-12-02T19:56:54.038348+00:00",
+    "revision": 0,
+    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-015/drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 523,
+    "handles_stable": true,
+    "matched": 523,
+    "share": 1.0,
+    "source_entities": 523,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "M22",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "M24",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:b7087bd7964eba0170fad32e8df6de16012971288d623d60c3a8fb9e1427fc69",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "246"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "247"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "246",
+        "247"
+      ],
+      "id": "M22",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 2.97e-07,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 80.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "item 22: magnet ring OD 80 = pole piece OD"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 80.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "281"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "282"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "281",
+        "282"
+      ],
+      "id": "M24",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 2.97e-07,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 44.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "item 24: magnet ring OD 44 = pole piece OD"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 44.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "d9260ef5be224c5b87b1fa237bb0b0c3",
+    "name": "WRH-015_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-015_final.dxf",
+    "revision": 0
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

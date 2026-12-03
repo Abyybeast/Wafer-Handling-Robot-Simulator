@@ -1,0 +1,292 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-014/drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "dbf530e285348f5e981fd4950ee7f10ecda5847ff02c7bb739a7bf1926db9315",
+    "size_bytes": 166732
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 3.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 3.0
+      },
+      "changed": false,
+      "id": "K17"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 3.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 3.0
+      },
+      "changed": false,
+      "id": "K18"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 2,
+    "required": 2,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 2,
+    "ratio": 1.0,
+    "required": 2
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-014/drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "dc92d96c2fb94d13b2bafb64ca018a9d",
+    "measured_at": "2026-12-02T19:56:50.646186+00:00",
+    "revision": 0,
+    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-014/drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 500,
+    "handles_stable": true,
+    "matched": 500,
+    "share": 1.0,
+    "source_entities": 500,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "K17",
+        "method": "fresh",
+        "reason": "counted afresh on the saved file (3): geometric predicate: 3 counted; the source document counted 3",
+        "status": "bound"
+      },
+      {
+        "id": "K18",
+        "method": "fresh",
+        "reason": "counted afresh on the saved file (3): geometric predicate: 3 counted; the source document counted 3",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:ca3c5b33d3f3a5fa244d6dd12346b9662bfa5af9c11cc1bc42dc47aa22150cd5",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "269"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "26A"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "26C"
+            ],
+            "space": "Model"
+          }
+        ],
+        "reason": "counted afresh on the saved file (3): geometric predicate: 3 counted; the source document counted 3",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "269"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "26A"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "26C"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "269",
+        "26A",
+        "26C"
+      ],
+      "id": "K17",
+      "kind": null,
+      "measured": {
+        "detail": {},
+        "method": "count",
+        "residual": 0.0,
+        "unit": "count",
+        "value": 3.0
+      },
+      "provenance": "explicit",
+      "quantity": "count",
+      "reason": "counted afresh on the saved file (3): geometric predicate: 3 counted; the source document counted 3",
+      "source": {
+        "document": "cad/design.py",
+        "label": "item 17: 3 clearance holes 5.5 (M5)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "exact": 3
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "2AE"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "2AF"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "2B0"
+            ],
+            "space": "Model"
+          }
+        ],
+        "reason": "counted afresh on the saved file (3): geometric predicate: 3 counted; the source document counted 3",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "2AE"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "2AF"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "2B0"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "2AE",
+        "2AF",
+        "2B0"
+      ],
+      "id": "K18",
+      "kind": null,
+      "measured": {
+        "detail": {},
+        "method": "count",
+        "residual": 0.0,
+        "unit": "count",
+        "value": 3.0
+      },
+      "provenance": "explicit",
+      "quantity": "count",
+      "reason": "counted afresh on the saved file (3): geometric predicate: 3 counted; the source document counted 3",
+      "source": {
+        "document": "cad/design.py",
+        "label": "item 18: 3 clearance holes 4.5 (M4)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "exact": 3
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "dc92d96c2fb94d13b2bafb64ca018a9d",
+    "name": "WRH-014_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-014_final.dxf",
+    "revision": 0
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

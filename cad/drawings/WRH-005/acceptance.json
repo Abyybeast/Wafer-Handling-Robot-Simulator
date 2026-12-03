@@ -1,0 +1,398 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-005/drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "b46137ef8c49f6c580c881b500c2abb5d3aae9f78fb12608bff84a3abc073c18",
+    "size_bytes": 488273
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 300.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 300.0
+      },
+      "changed": false,
+      "id": "E1"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 300.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 300.0
+      },
+      "changed": false,
+      "id": "E2"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 190.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 190.0
+      },
+      "changed": false,
+      "id": "E3"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 110.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 110.0
+      },
+      "changed": false,
+      "id": "E4"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 4,
+    "required": 4,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 4,
+    "ratio": 1.0,
+    "required": 4
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-005/drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "7800dcfd6c6e47a5a71028920557e63a",
+    "measured_at": "2026-12-02T19:55:05.635076+00:00",
+    "revision": 6,
+    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-005/drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 2266,
+    "handles_stable": true,
+    "matched": 2266,
+    "share": 1.0,
+    "source_entities": 2266,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "E1",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "E2",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "E3",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "E4",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:5ebb401f2566bd0445c776b5fb8dbed00e84142e855e756c9317c90259b6af2f",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "344"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "357"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "344",
+        "357"
+      ],
+      "id": "E1",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 300.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "L1 = 300 (shoulder to elbow axis)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 300.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "357"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "35E"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "357",
+        "35E"
+      ],
+      "id": "E2",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 300.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "L2 = 300 (elbow to wrist axis)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 300.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "35E"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "505"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "35E",
+        "505"
+      ],
+      "id": "E3",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 190.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "d_w = 190 (wrist axis to wafer centre)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 190.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "4FF"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "502"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "4FF",
+        "502"
+      ],
+      "id": "E4",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 110.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "z_tp = 110 (transfer plane above the chamber floor)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 110.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "7800dcfd6c6e47a5a71028920557e63a",
+    "name": "WRH-005_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-005_final.dxf",
+    "revision": 6
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

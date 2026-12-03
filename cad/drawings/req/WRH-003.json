@@ -1,0 +1,158 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "L1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      58.75,
+      133.75,
+      91.25,
+      166.25
+     ],
+     "radius_min": 15.99,
+     "radius_max": 16.01
+    },
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      353.75,
+      128.75,
+      396.25,
+      171.25
+     ],
+     "radius_min": 20.99,
+     "radius_max": 21.01
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "L1 = 300 (joint axis to joint axis)"
+   },
+   "target": {
+    "nominal": 300.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "L2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      90.95,
+      249.95,
+      366.8,
+      250.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      185.45,
+      276.95,
+      264.55,
+      277.05
+     ]
+    }
+   ],
+   "provenance": "derived",
+   "source": {
+    "document": "cad/design.py",
+    "label": "ua_h - cover 3 = 27 (tray height, section A-A)"
+   },
+   "target": {
+    "nominal": 27.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "L3",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      24.9,
+      99.9,
+      417.1,
+      200.1
+     ],
+     "radius_min": 1.64,
+     "radius_max": 1.66
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "8 cover screw holes M4 (drill 3.3)"
+   },
+   "target": {
+    "exact": 8
+   }
+  },
+  {
+   "id": "L4",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      34.9,
+      311.9,
+      115.1,
+      392.1
+     ],
+     "radius_min": 2.24,
+     "radius_max": 2.26
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "6 x 4.5 on PCD 68 (theta-1 shaft flange)"
+   },
+   "target": {
+    "exact": 6
+   }
+  },
+  {
+   "id": "L5",
+   "quantity": "diameter",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      53.75,
+      128.75,
+      96.25,
+      171.25
+     ],
+     "radius_min": 20.99,
+     "radius_max": 21.01
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "61806 bearing seat D = 42 (ISO 15)"
+   },
+   "target": {
+    "nominal": 42.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

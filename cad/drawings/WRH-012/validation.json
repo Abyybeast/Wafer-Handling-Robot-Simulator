@@ -1,0 +1,247 @@
+{
+  "critique": [
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          211.5,
+          321.0
+        ],
+        "p2": [
+          211.5,
+          321.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "50",
+        "F6"
+      ],
+      "message": "Lines 50 and F6 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          211.5,
+          259.0
+        ],
+        "p2": [
+          211.5,
+          258.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "51",
+        "F5"
+      ],
+      "message": "Lines 51 and F5 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          211.5,
+          321.0
+        ],
+        "p2": [
+          211.5,
+          321.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5C",
+        "F6"
+      ],
+      "message": "Lines 5C and F6 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          211.5,
+          259.0
+        ],
+        "p2": [
+          211.5,
+          258.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5D",
+        "F5"
+      ],
+      "message": "Lines 5D and F5 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.25,
+        "p1": [
+          110.0,
+          119.65
+        ],
+        "p2": [
+          110.0,
+          119.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "1A2",
+        "1A8"
+      ],
+      "message": "Lines 1A2 and 1A8 have endpoints 0.250 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "30°",
+        "displayed_value": 30.0,
+        "geometric_value": null,
+        "handle": "156",
+        "layer": "DIM",
+        "measurement": 29.99988518022166,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "156"
+      ],
+      "message": "Dimension 156 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "30°",
+        "displayed_value": 30.0,
+        "geometric_value": null,
+        "handle": "1BF",
+        "layer": "DIM",
+        "measurement": 29.999885180221685,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1BF"
+      ],
+      "message": "Dimension 1BF (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "90°",
+        "displayed_value": 90.0,
+        "geometric_value": null,
+        "handle": "109A",
+        "layer": "DIM",
+        "measurement": 90.0,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "109A"
+      ],
+      "message": "Dimension 109A (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 3,
+    "warning": 5
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 340
+      },
+      "source": {
+        "Model": 340
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 14.04992526670516,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 340,
+      "old_entities": 340,
+      "removed": 0,
+      "unchanged": 340
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "F",
+    "info": 3,
+    "invalidity_ratio": 0.0,
+    "score": 49.0,
+    "warnings": 6
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 18,
+          "sample_handles": [
+            "148",
+            "1B1",
+            "271",
+            "277",
+            "279"
+          ]
+        },
+        "message": "7 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

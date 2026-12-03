@@ -1,0 +1,58 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 130.0,
+   "y": 330.0,
+   "flip": true
+  }
+ ],
+ "general_texture": {
+  "ra": 3.2,
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
+ },
+ "title": {
+  "title": "Z CARRIAGE, THETA-1 BEARING PLATE",
+  "subtitle": "Drive unit WRH-006, item 5",
+  "drawing_no": "WRH-010",
+  "scale": "1:1",
+  "material": "Al 6061-T6 (EN AW-6061 T6)",
+  "mass": "1.267 kg",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "Ra 3.2 general, Ra 0.8 / 1.6 where shown"
+ },
+ "keep_out": [
+  [
+   228.5,
+   303.6166666666667,
+   239.165,
+   308.7833333333333
+  ]
+ ],
+ "frames": [
+  {
+   "symbol": "parallelism",
+   "tolerance": 0.02,
+   "x": 40.0,
+   "y": 275.0,
+   "leader_to": [
+    120.0,
+    300.0
+   ],
+   "datums": [
+    "A"
+   ]
+  }
+ ],
+ "textures": [],
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Material Al 6061-T6. Bore \u230078 H7 for the 61812 bearing (ISO 15).",
+  "5  Counterbores from both sides: 8\u00d7 from below to the upper body, 8\u00d7 from above to the lower body."
+ ],
+ "S": 1.0
+}

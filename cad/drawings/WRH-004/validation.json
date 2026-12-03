@@ -1,0 +1,306 @@
+{
+  "critique": [
+    {
+      "detail": {
+        "gap_mm": 0.3500000000000014,
+        "p1": [
+          52.65,
+          363.5
+        ],
+        "p2": [
+          53.0,
+          363.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "66",
+        "1CD"
+      ],
+      "message": "Lines 66 and 1CD have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.3500000000000014,
+        "p1": [
+          49.35,
+          363.5
+        ],
+        "p2": [
+          49.0,
+          363.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "67",
+        "1CC"
+      ],
+      "message": "Lines 67 and 1CC have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.3500000000000014,
+        "p1": [
+          49.35,
+          363.5
+        ],
+        "p2": [
+          49.0,
+          363.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6D",
+        "1CC"
+      ],
+      "message": "Lines 6D and 1CC have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.3500000000000014,
+        "p1": [
+          52.65,
+          363.5
+        ],
+        "p2": [
+          53.0,
+          363.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "70",
+        "1CD"
+      ],
+      "message": "Lines 70 and 1CD have endpoints 0.350 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          43.0,
+          195.0
+        ],
+        "p2": [
+          43.5,
+          195.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "AE",
+        "B6"
+      ],
+      "message": "Lines AE and B6 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          43.5,
+          195.0
+        ],
+        "p2": [
+          44.0,
+          195.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "B6",
+        "BF"
+      ],
+      "message": "Lines B6 and BF have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": 0.0,
+        "displayed_text": "6",
+        "displayed_value": 6.0,
+        "geometric_value": null,
+        "handle": "13C",
+        "layer": "DIM",
+        "measurement": 5.999999999999989,
+        "reason": "a measured point lies on no feature",
+        "repairable": false,
+        "space": "Model",
+        "status": "unknown"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "13C"
+      ],
+      "message": "Dimension 13C (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": -0.0,
+        "displayed_text": "3",
+        "displayed_value": 3.0,
+        "geometric_value": null,
+        "handle": "1FD",
+        "layer": "DIM",
+        "measurement": 3.000000000000057,
+        "reason": "a measured point lies on no feature",
+        "repairable": false,
+        "space": "Model",
+        "status": "unknown"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1FD"
+      ],
+      "message": "Dimension 1FD (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "7",
+        "displayed_value": 7.0,
+        "geometric_value": 14.0,
+        "handle": "230",
+        "layer": "DIM",
+        "measurement": 14.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "230"
+      ],
+      "message": "Dimension 230 (Model): DIMLFAC 0.5 makes it show '7' over 14 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "1",
+        "displayed_value": 1.0,
+        "geometric_value": 2.0,
+        "handle": "23F",
+        "layer": "DIM",
+        "measurement": 2.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "23F"
+      ],
+      "message": "Dimension 23F (Model): DIMLFAC 0.5 makes it show '1' over 2 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø40",
+        "displayed_value": 40.0,
+        "geometric_value": 80.0,
+        "handle": "250",
+        "layer": "DIM",
+        "measurement": 80.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "250"
+      ],
+      "message": "Dimension 250 (Model): DIMLFAC 0.5 makes it show 'Ø40' over 80 of geometry",
+      "severity": "warning"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 2,
+    "warning": 9
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 441
+      },
+      "source": {
+        "Model": 441
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 14.04992526670516,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 441,
+      "old_entities": 441,
+      "removed": 0,
+      "unchanged": 441
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "F",
+    "info": 2,
+    "invalidity_ratio": 0.0,
+    "score": 18.0,
+    "warnings": 10
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 21,
+          "sample_handles": [
+            "151",
+            "2F0",
+            "476"
+          ]
+        },
+        "message": "3 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

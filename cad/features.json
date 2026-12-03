@@ -1,0 +1,1853 @@
+{
+ "drive_housing": [
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": 0.0,
+   "d": 66.0,
+   "depth": 45.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "66 through flange and neck",
+   "n": 1
+  },
+  {
+   "kind": "groove",
+   "x": 0,
+   "y": 0,
+   "z": -30.0,
+   "d": 154.4,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "O-ring groove 140 / 154.4 x 4 (ISO 3601, 5.33)",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": 118.0,
+   "y": 0,
+   "z": -45.0,
+   "d": 9.0,
+   "depth": 15.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x 9 thru, cbore 14 x 8.4 from below, PCD 236 (ISO 4762 M8)",
+   "n": 8
+  },
+  {
+   "kind": "notch",
+   "x": 118.0,
+   "y": 0,
+   "z": -480.0,
+   "d": 16.0,
+   "depth": 16.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x R8 notches in the foot under the flange screws",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 46.04,
+   "y": 0,
+   "z": -45.0,
+   "d": 8,
+   "depth": 14.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x M8-6H x 14 on PCD 92.08, DN63CF knife edge (ISO 3669)",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 111.0,
+   "y": 0,
+   "z": -480.0,
+   "d": 6,
+   "depth": 12.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x M6-6H x 12 on PCD 222 (bottom plate)",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 96.0,
+   "y": 0,
+   "z": -460.0,
+   "d": 3,
+   "depth": 8.0,
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "note": "2 x 13 x M3-6H x 8, pitch 25 (MGN12 rail)",
+   "n": 26
+  },
+  {
+   "kind": "tapped",
+   "x": 70.0,
+   "y": 82.2,
+   "z": -455.0,
+   "d": 5,
+   "depth": 8.0,
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "note": "4 x M5-6H x 8 (electronics box standoffs)",
+   "n": 4
+  },
+  {
+   "kind": "tapped",
+   "x": 0,
+   "y": 108.0,
+   "z": -232.0,
+   "d": 3,
+   "depth": 8.0,
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "note": "M3-6H x 8 (home sensor)",
+   "n": 1
+  }
+ ],
+ "bottom_plate": [
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -500.0,
+   "d": 26,
+   "depth": 16,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "26 H7 x 16 from below for 2 x 6000",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": 111.0,
+   "y": 0,
+   "z": -500.0,
+   "d": 6.6,
+   "depth": 20.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x 6.6 thru, cbore 11 x 6.4 from below, PCD 222",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 23.55,
+   "y": 23.55,
+   "z": -500.0,
+   "d": 5,
+   "depth": 12.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "4 x M5-6H x 12 on 47.1 square (motor standoffs)",
+   "n": 4
+  },
+  {
+   "kind": "tapped",
+   "x": 0,
+   "y": 20.0,
+   "z": -500.0,
+   "d": 3,
+   "depth": 8.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "3 x M3-6H x 8 on PCD 40 (bearing cover)",
+   "n": 3
+  }
+ ],
+ "ebox": [
+  {
+   "kind": "tapped",
+   "x": -88.0,
+   "y": 160.0,
+   "z": -455.0,
+   "d": 3,
+   "depth": 10.0,
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "note": "4 x M3-6H x 10 (lid)",
+   "n": 4
+  },
+  {
+   "kind": "tapped",
+   "x": -81.0,
+   "y": 110.0,
+   "z": -306.0,
+   "d": 3,
+   "depth": 5.0,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "note": "4 x M3-6H thru (board standoffs)",
+   "n": 4
+  },
+  {
+   "kind": "hole",
+   "x": 95.0,
+   "y": 135.0,
+   "z": -362.0,
+   "d": 20.5,
+   "depth": 3.0,
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "note": "20.5 thru (M20 x 1.5 cable gland, EN 62444)",
+   "n": 1
+  }
+ ],
+ "carriage_upper": [
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -146.0,
+   "d": 80.0,
+   "depth": 16.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "80 H7 outer seal housing",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -162.0,
+   "d": 95.0,
+   "depth": 24.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "95 H7 for 6012 (locating bearing)",
+   "n": 1
+  },
+  {
+   "kind": "groove",
+   "x": 0,
+   "y": 0,
+   "z": -180.0,
+   "d": 99.5,
+   "depth": 3.15,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "groove 99.5 x 3.15 for the DIN 472 95 x 3 retaining ring",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -186.0,
+   "d": 140.0,
+   "depth": 89.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "140 H7 for the KBM-35 stator",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 46.04,
+   "y": 0,
+   "z": -136.0,
+   "d": 8,
+   "depth": 14.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "8 x M8-6H x 14 on PCD 92.08, DN63CF knife edge (ISO 3669)",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 75.0,
+   "y": 0,
+   "z": -275.0,
+   "d": 5,
+   "depth": 12.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x M5-6H x 12 on PCD 150 (to the bearing plate)",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 83.0,
+   "y": 10.0,
+   "z": -194.7,
+   "d": 3,
+   "depth": 6.0,
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "note": "2 x 4 x M3-6H x 6 on 20 x 20 (MGN12H block)",
+   "n": 8
+  }
+ ],
+ "carriage_mid": [
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -305.0,
+   "d": 78.0,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "78 H7 for 61812",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": 75.0,
+   "y": 0,
+   "z": -305.0,
+   "d": 5.5,
+   "depth": 30.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "8 x 5.5 thru, cbore 9.5 x 5.4 from below, PCD 150 at 22.5 deg",
+   "n": 8
+  },
+  {
+   "kind": "cbore",
+   "x": 75.0,
+   "y": 0,
+   "z": -275.0,
+   "d": 5.5,
+   "depth": 30.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "8 x 5.5 thru, cbore 9.5 x 5.4 from above, PCD 150 at 0 deg",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 38.5,
+   "y": 0,
+   "z": -275.0,
+   "d": 2.5,
+   "depth": 5.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "2 x M2.5-6H x 5 (readhead MB080)",
+   "n": 2
+  }
+ ],
+ "carriage_low": [
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -305.0,
+   "d": 110.0,
+   "depth": 87.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "110 H7 for the KBM-25 stator",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -425.0,
+   "d": 55.0,
+   "depth": 25.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "55 H7 for 6006",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 75.0,
+   "y": 0,
+   "z": -305.0,
+   "d": 5,
+   "depth": 12.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "8 x M5-6H x 12 on PCD 150",
+   "n": 8
+  },
+  {
+   "kind": "tapped",
+   "x": 65.0,
+   "y": 0,
+   "z": -425.0,
+   "d": 5,
+   "depth": 14.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "6 x M5-6H x 14 on PCD 130 (bearing cap)",
+   "n": 6
+  },
+  {
+   "kind": "tapped",
+   "x": 23.0,
+   "y": 0,
+   "z": -392.0,
+   "d": 2.5,
+   "depth": 5.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "2 x M2.5-6H x 5 (readhead MB049)",
+   "n": 2
+  }
+ ],
+ "carriage_cap": [
+  {
+   "kind": "cbore",
+   "x": 65.0,
+   "y": 0,
+   "z": -440.0,
+   "d": 5.5,
+   "depth": 15.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "6 x 5.5 thru, cbore 9.5 x 5.4 from below, PCD 130",
+   "n": 6
+  },
+  {
+   "kind": "tapped",
+   "x": 16.0,
+   "y": 0,
+   "z": -440.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "6 x M4-6H x 10 on PCD 32 (ball nut flange)",
+   "n": 6
+  },
+  {
+   "kind": "shaft",
+   "x": 0,
+   "y": 0,
+   "z": -425.0,
+   "d": 55.0,
+   "depth": 12.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "55 g6 spigot on the 6006 outer ring",
+   "n": 1
+  }
+ ],
+ "shaft1": [
+  {
+   "kind": "tapped",
+   "x": 26.0,
+   "y": 0,
+   "z": -305.0,
+   "d": 5,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "3 x M5-6H x 10 on PCD 52 (end clamp)",
+   "n": 3
+  },
+  {
+   "kind": "shaft",
+   "x": 0,
+   "y": 0,
+   "z": -162.0,
+   "d": 62.0,
+   "depth": 202.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "62 g6 under the seal; shoulder for 6012",
+   "n": 1
+  },
+  {
+   "kind": "shaft",
+   "x": 0,
+   "y": 0,
+   "z": -162.0,
+   "d": 60.0,
+   "depth": 143.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "60 k5 bearing seats, 60 h6 hub seats",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": -305.0,
+   "d": 44.0,
+   "depth": 353.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "44 H7 (theta-2 bearing sleeves, inner seal)",
+   "n": 1
+  }
+ ],
+ "shaft2": [
+  {
+   "kind": "tapped",
+   "x": 6.0,
+   "y": 0,
+   "z": -413.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "3 x M4-6H x 10 on PCD 12 (end clamp)",
+   "n": 3
+  },
+  {
+   "kind": "shaft",
+   "x": 0,
+   "y": 0,
+   "z": -413.0,
+   "d": 30.0,
+   "depth": 481.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "30 k5 bearing seats, 30 h6 hub seats, 30 g6 under the seal",
+   "n": 1
+  }
+ ],
+ "hub": [
+  {
+   "kind": "cbore",
+   "x": 80.0,
+   "y": 0.0,
+   "z": 38.0,
+   "d": 6.6,
+   "depth": 38.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": 40.0,
+   "y": 69.282,
+   "z": 38.0,
+   "d": 6.6,
+   "depth": 38.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": -40.0,
+   "y": 69.282,
+   "z": 38.0,
+   "d": 6.6,
+   "depth": 38.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": -80.0,
+   "y": 0.0,
+   "z": 38.0,
+   "d": 6.6,
+   "depth": 38.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": -40.0,
+   "y": -69.282,
+   "z": 38.0,
+   "d": 6.6,
+   "depth": 38.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)",
+   "n": 1
+  },
+  {
+   "kind": "cbore",
+   "x": 40.0,
+   "y": -69.282,
+   "z": 38.0,
+   "d": 6.6,
+   "depth": 38.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "6.6 thru, cbore 11 x 6.4 (ISO 4762 M6)",
+   "n": 1
+  },
+  {
+   "kind": "groove",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "d": 152.4,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "O-ring groove 138 / 152.4 x 4",
+   "n": 1
+  }
+ ],
+ "upper_arm": [
+  {
+   "kind": "bore",
+   "x": 0,
+   "y": 0,
+   "z": 52.0,
+   "d": 42.0,
+   "depth": 7.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "B1 seat 42 H7, 61806",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 300.0,
+   "y": 0,
+   "z": 52.0,
+   "d": 42.0,
+   "depth": 7.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "B2a seat 42 H7, 61806",
+   "n": 1
+  },
+  {
+   "kind": "hole",
+   "x": 0,
+   "y": 0,
+   "z": 48.0,
+   "d": 32.0,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "shaft passage",
+   "n": 1
+  },
+  {
+   "kind": "hole",
+   "x": 300.0,
+   "y": 0,
+   "z": 48.0,
+   "d": 16.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "post bore",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 29.4449,
+   "y": 17.0,
+   "z": 52.0,
+   "d": 4.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4 clearance",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 0.0,
+   "y": 34.0,
+   "z": 52.0,
+   "d": 4.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4 clearance",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -29.4449,
+   "y": 17.0,
+   "z": 52.0,
+   "d": 4.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4 clearance",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -29.4449,
+   "y": -17.0,
+   "z": 52.0,
+   "d": 4.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4 clearance",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -0.0,
+   "y": -34.0,
+   "z": 52.0,
+   "d": 4.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4 clearance",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 29.4449,
+   "y": -17.0,
+   "z": 52.0,
+   "d": 4.5,
+   "depth": 4.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4 clearance",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 300.0,
+   "y": 24.5,
+   "z": 48.0,
+   "d": 3,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "M3-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 278.7824,
+   "y": -12.25,
+   "z": 48.0,
+   "d": 3,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "M3-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 321.2176,
+   "y": -12.25,
+   "z": 48.0,
+   "d": 3,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "M3-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 20.0,
+   "y": 38.4804,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 20.0,
+   "y": -38.4804,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 105.0,
+   "y": 36.2129,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 105.0,
+   "y": -36.2129,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 195.0,
+   "y": 33.812,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 195.0,
+   "y": -33.812,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 280.0,
+   "y": 31.5446,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 280.0,
+   "y": -31.5446,
+   "z": 75.0,
+   "d": 4,
+   "depth": 10.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 8",
+   "n": 1
+  }
+ ],
+ "ua_cover": [
+  {
+   "kind": "csk",
+   "x": 20.0,
+   "y": 38.4804,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 20.0,
+   "y": -38.4804,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 105.0,
+   "y": 36.2129,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 105.0,
+   "y": -36.2129,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 195.0,
+   "y": 33.812,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 195.0,
+   "y": -33.812,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 280.0,
+   "y": 31.5446,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 280.0,
+   "y": -31.5446,
+   "z": 78.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 300.0,
+   "y": 0,
+   "z": 69.0,
+   "d": 42.0,
+   "depth": 7.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "B2b seat 42 H7",
+   "n": 1
+  },
+  {
+   "kind": "hole",
+   "x": 300.0,
+   "y": 0,
+   "z": 78.0,
+   "d": 36.0,
+   "depth": 1.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "lip",
+   "n": 1
+  }
+ ],
+ "forearm": [
+  {
+   "kind": "bore",
+   "x": 300.0,
+   "y": 0,
+   "z": 82.0,
+   "d": 32.0,
+   "depth": 7.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "B3a seat 32 H7, 61804",
+   "n": 1
+  },
+  {
+   "kind": "hole",
+   "x": 300.0,
+   "y": 0,
+   "z": 81.0,
+   "d": 26.0,
+   "depth": 1.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "lip",
+   "n": 1
+  },
+  {
+   "kind": "shaft",
+   "x": 0,
+   "y": 0,
+   "z": 52.5,
+   "d": 30.0,
+   "depth": 28.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "spigot 30 k5 for 61806",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": -29.0,
+   "y": 0.0,
+   "z": 98.0,
+   "d": 4,
+   "depth": 8.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 6",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 30.0,
+   "y": 28.7014,
+   "z": 98.0,
+   "d": 4,
+   "depth": 8.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 6",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 30.0,
+   "y": -28.7014,
+   "z": 98.0,
+   "d": 4,
+   "depth": 8.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 6",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 150.0,
+   "y": 27.5014,
+   "z": 98.0,
+   "d": 4,
+   "depth": 8.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 6",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 150.0,
+   "y": -27.5014,
+   "z": 98.0,
+   "d": 4,
+   "depth": 8.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M4-6H, thread depth 6",
+   "n": 1
+  }
+ ],
+ "fa_cover": [
+  {
+   "kind": "csk",
+   "x": -29.0,
+   "y": 0.0,
+   "z": 101.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 30.0,
+   "y": 28.7014,
+   "z": 101.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 30.0,
+   "y": -28.7014,
+   "z": 101.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 150.0,
+   "y": 27.5014,
+   "z": 101.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "csk",
+   "x": 150.0,
+   "y": -27.5014,
+   "z": 101.0,
+   "d": 4.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "4.5 x 90 deg csk 9.2 (ISO 10642 M4)",
+   "n": 1
+  },
+  {
+   "kind": "bore",
+   "x": 300.0,
+   "y": 0,
+   "z": 94.0,
+   "d": 32.0,
+   "depth": 7.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "B3b seat 32 H7",
+   "n": 1
+  }
+ ],
+ "wrist": [
+  {
+   "kind": "tapped",
+   "x": -12.0,
+   "y": 17.0,
+   "z": 106.5,
+   "d": 3,
+   "depth": 5.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M3-6H through",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": -12.0,
+   "y": -17.0,
+   "z": 106.5,
+   "d": 3,
+   "depth": 5.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M3-6H through",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 12.0,
+   "y": 17.0,
+   "z": 106.5,
+   "d": 3,
+   "depth": 5.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M3-6H through",
+   "n": 1
+  },
+  {
+   "kind": "tapped",
+   "x": 12.0,
+   "y": -17.0,
+   "z": 106.5,
+   "d": 3,
+   "depth": 5.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "M3-6H through",
+   "n": 1
+  },
+  {
+   "kind": "dowel",
+   "x": 0.0,
+   "y": 22.0,
+   "z": 106.5,
+   "d": 3.0,
+   "depth": 4.6,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3 H7 for ISO 8734 dowel",
+   "n": 1
+  },
+  {
+   "kind": "dowel",
+   "x": 0.0,
+   "y": -22.0,
+   "z": 106.5,
+   "d": 3.0,
+   "depth": 4.6,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3 H7 for ISO 8734 dowel",
+   "n": 1
+  }
+ ],
+ "clamp": [
+  {
+   "kind": "clear",
+   "x": -12.0,
+   "y": 17.0,
+   "z": 112.0,
+   "d": 3.4,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -12.0,
+   "y": -17.0,
+   "z": 112.0,
+   "d": 3.4,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 12.0,
+   "y": 17.0,
+   "z": 112.0,
+   "d": 3.4,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 12.0,
+   "y": -17.0,
+   "z": 112.0,
+   "d": 3.4,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 0.0,
+   "y": 22.0,
+   "z": 112.0,
+   "d": 3.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.5 dowel relief",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 0.0,
+   "y": -22.0,
+   "z": 112.0,
+   "d": 3.5,
+   "depth": 3.0,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.5 dowel relief",
+   "n": 1
+  }
+ ],
+ "blade": [
+  {
+   "kind": "clear",
+   "x": -12.0,
+   "y": 17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -12.0,
+   "y": -17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 12.0,
+   "y": 17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 12.0,
+   "y": -17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "dowel",
+   "x": 0.0,
+   "y": 22.0,
+   "z": 109.0,
+   "d": 3.0,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3 H7 through",
+   "n": 1
+  },
+  {
+   "kind": "dowel",
+   "x": 0.0,
+   "y": -22.0,
+   "z": 109.0,
+   "d": 3.0,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3 H7 through",
+   "n": 1
+  },
+  {
+   "kind": "pocket",
+   "x": 60.0,
+   "y": 0.0,
+   "z": 109.0,
+   "d": 8.0,
+   "depth": 0.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "pad pocket 8 H8 x 0.5",
+   "n": 1
+  },
+  {
+   "kind": "pocket",
+   "x": 255.0,
+   "y": 112.5833,
+   "z": 109.0,
+   "d": 8.0,
+   "depth": 0.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "pad pocket 8 H8 x 0.5",
+   "n": 1
+  },
+  {
+   "kind": "pocket",
+   "x": 255.0,
+   "y": -112.5833,
+   "z": 109.0,
+   "d": 8.0,
+   "depth": 0.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "pad pocket 8 H8 x 0.5",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -12.0,
+   "y": 17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": -12.0,
+   "y": -17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 12.0,
+   "y": 17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "clear",
+   "x": 12.0,
+   "y": -17.0,
+   "z": 109.0,
+   "d": 3.4,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3.4 through (M3)",
+   "n": 1
+  },
+  {
+   "kind": "dowel",
+   "x": 0.0,
+   "y": 22.0,
+   "z": 109.0,
+   "d": 3.0,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3 H7 through",
+   "n": 1
+  },
+  {
+   "kind": "dowel",
+   "x": 0.0,
+   "y": -22.0,
+   "z": 109.0,
+   "d": 3.0,
+   "depth": 2.5,
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "note": "3 H7 through",
+   "n": 1
+  }
+ ],
+ "tc": [
+  {
+   "kind": "tapped",
+   "x": 410.0,
+   "y": 0,
+   "z": 103.0,
+   "d": 6,
+   "depth": 18.0,
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "note": "8 x M6-6H, thread depth 15 per port",
+   "n": 1
+  }
+ ]
+}

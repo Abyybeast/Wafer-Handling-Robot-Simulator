@@ -1,0 +1,155 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-010/drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "fc1c349b430612606c390833bbc0fe756020b7d85485dc1c9173ee1b6d765338",
+    "size_bytes": 90544
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 30.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 30.0
+      },
+      "changed": false,
+      "id": "C1"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 1,
+    "required": 1,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 1,
+    "ratio": 1.0,
+    "required": 1
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-010/drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "96a5d393ca574f5b97e5c627f5a10e06",
+    "measured_at": "2026-12-02T19:56:36.134690+00:00",
+    "revision": 0,
+    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-010/drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 336,
+    "handles_stable": true,
+    "matched": 336,
+    "share": 1.0,
+    "source_entities": 336,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "C1",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:076f5f160cd8c0b787583fe66d5fe7d18e759a031099446870f927edea877a65",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "50"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "52"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "50",
+        "52"
+      ],
+      "id": "C1",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 5.94e-07,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 30.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "carriage_mid: height 30"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 30.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "96a5d393ca574f5b97e5c627f5a10e06",
+    "name": "WRH-010_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-010_final.dxf",
+    "revision": 0
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

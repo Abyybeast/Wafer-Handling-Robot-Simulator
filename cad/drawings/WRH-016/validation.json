@@ -1,0 +1,115 @@
+{
+  "critique": [
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 2.0,
+        "display_rounding": 0.0,
+        "displayed_text": "190",
+        "displayed_value": 190.0,
+        "geometric_value": 95.0,
+        "handle": "1CD",
+        "layer": "DIM",
+        "measurement": 95.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1CD"
+      ],
+      "message": "Dimension 1CD (Model): DIMLFAC 2 makes it show '190' over 95 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 2.0,
+        "display_rounding": -0.0,
+        "displayed_text": "200",
+        "displayed_value": 200.0,
+        "geometric_value": 100.0,
+        "handle": "1DC",
+        "layer": "DIM",
+        "measurement": 100.00000000000003,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1DC"
+      ],
+      "message": "Dimension 1DC (Model): DIMLFAC 2 makes it show '200' over 100 of geometry",
+      "severity": "warning"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 0,
+    "warning": 2
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 445
+      },
+      "source": {
+        "Model": 445
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 14.04992526670516,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 445,
+      "old_entities": 445,
+      "removed": 0,
+      "unchanged": 445
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "C",
+    "info": 0,
+    "invalidity_ratio": 0.0,
+    "score": 76.0,
+    "warnings": 3
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 12,
+          "sample_handles": [
+            "FF",
+            "1EE",
+            "2A8",
+            "2AE",
+            "2AF"
+          ]
+        },
+        "message": "7 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

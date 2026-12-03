@@ -1,0 +1,325 @@
+{
+  "critique": [
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø34",
+        "displayed_value": 34.0,
+        "geometric_value": 68.0,
+        "handle": "112",
+        "layer": "DIM",
+        "measurement": 68.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "112"
+      ],
+      "message": "Dimension 112 (Model): DIMLFAC 0.5 makes it show 'Ø34' over 68 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø30",
+        "displayed_value": 30.0,
+        "geometric_value": 60.0,
+        "handle": "121",
+        "layer": "DIM",
+        "measurement": 60.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "121"
+      ],
+      "message": "Dimension 121 (Model): DIMLFAC 0.5 makes it show 'Ø30' over 60 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "22.37",
+        "displayed_value": 22.37,
+        "geometric_value": 44.74000000000001,
+        "handle": "130",
+        "layer": "DIM",
+        "measurement": 44.73999999999995,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "130"
+      ],
+      "message": "Dimension 130 (Model): DIMLFAC 0.5 makes it show '22.37' over 44.74 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": -0.0,
+        "displayed_text": "Ø33.6",
+        "displayed_value": 33.6,
+        "geometric_value": 67.20000000000005,
+        "handle": "1C3",
+        "layer": "DIM",
+        "measurement": 67.20000000000005,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1C3"
+      ],
+      "message": "Dimension 1C3 (Model): DIMLFAC 0.5 makes it show 'Ø33.6' over 67.2 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø30",
+        "displayed_value": 30.0,
+        "geometric_value": 60.0,
+        "handle": "1D2",
+        "layer": "DIM",
+        "measurement": 60.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1D2"
+      ],
+      "message": "Dimension 1D2 (Model): DIMLFAC 0.5 makes it show 'Ø30' over 60 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "10.2",
+        "displayed_value": 10.2,
+        "geometric_value": 20.399999999999977,
+        "handle": "1E1",
+        "layer": "DIM",
+        "measurement": 20.399999999999977,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1E1"
+      ],
+      "message": "Dimension 1E1 (Model): DIMLFAC 0.5 makes it show '10.2' over 20.4 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø44",
+        "displayed_value": 44.0,
+        "geometric_value": 88.0,
+        "handle": "1FE",
+        "layer": "DIM",
+        "measurement": 88.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1FE"
+      ],
+      "message": "Dimension 1FE (Model): DIMLFAC 0.5 makes it show 'Ø44' over 88 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø42",
+        "displayed_value": 42.0,
+        "geometric_value": 84.0,
+        "handle": "20D",
+        "layer": "DIM",
+        "measurement": 84.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "20D"
+      ],
+      "message": "Dimension 20D (Model): DIMLFAC 0.5 makes it show 'Ø42' over 84 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "7",
+        "displayed_value": 7.0,
+        "geometric_value": 14.0,
+        "handle": "21C",
+        "layer": "DIM",
+        "measurement": 14.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "21C"
+      ],
+      "message": "Dimension 21C (Model): DIMLFAC 0.5 makes it show '7' over 14 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø40",
+        "displayed_value": 40.0,
+        "geometric_value": 80.0,
+        "handle": "28F",
+        "layer": "DIM",
+        "measurement": 80.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "28F"
+      ],
+      "message": "Dimension 28F (Model): DIMLFAC 0.5 makes it show 'Ø40' over 80 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "5",
+        "displayed_value": 5.0,
+        "geometric_value": 10.0,
+        "handle": "29E",
+        "layer": "DIM",
+        "measurement": 10.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "29E"
+      ],
+      "message": "Dimension 29E (Model): DIMLFAC 0.5 makes it show '5' over 10 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 1.6666666666666667,
+        "display_rounding": -0.0,
+        "displayed_text": "Ø52",
+        "displayed_value": 52.0,
+        "geometric_value": 31.2,
+        "handle": "60D",
+        "layer": "DIM",
+        "measurement": 31.20000000000002,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "60D"
+      ],
+      "message": "Dimension 60D (Model): DIMLFAC 1.66667 makes it show 'Ø52' over 31.2 of geometry",
+      "severity": "warning"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 0,
+    "warning": 12
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 500
+      },
+      "source": {
+        "Model": 500
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 20.092605605047844,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 500,
+      "old_entities": 500,
+      "removed": 0,
+      "unchanged": 500
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "F",
+    "info": 0,
+    "invalidity_ratio": 0.0,
+    "score": 0.0,
+    "warnings": 13
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 33,
+          "sample_handles": [
+            "279",
+            "2BD",
+            "3CD",
+            "3DD",
+            "405"
+          ]
+        },
+        "message": "5 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

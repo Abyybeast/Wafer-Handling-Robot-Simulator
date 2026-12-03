@@ -1,0 +1,131 @@
+{
+ "validity": {
+  "shapes": 351,
+  "invalid": []
+ },
+ "assembly_fit": {
+  "pairs_tested": 1405,
+  "thread_engagement": 161,
+  "interference": [],
+  "elapsed_s": 27.1
+ },
+ "poses": [],
+ "drive": {
+  "cases": 9,
+  "interference": [],
+  "clearance_mm": {
+   "bellows_convolutions_z_high": 26.0,
+   "ball_nut_to_boss_z_low": 3.0,
+   "screw_top_to_theta2_clamp_z_low": 10.0,
+   "screw_engagement_z_high_mm": 2.0,
+   "block_to_rail_end_z_high": 2.0,
+   "carriage_to_tube": 11.997,
+   "theta1_shaft_to_cap_bore": 1.0,
+   "flag_in_sensor_slot_x": 1.75
+  },
+  "bellows_length_mm": {
+   "z_low": 91.0,
+   "z_high": 81.0,
+   "catalogue_range": [
+    76.0,
+    96.0
+   ]
+  },
+  "z_axis": {
+   "z_low": {
+    "vacuum_N": 477.0,
+    "weight_N": -277.1,
+    "spring_N": 60.0,
+    "net_up_vacuum_N": 259.9,
+    "net_up_vented_N": -217.1
+   },
+   "z_high": {
+    "vacuum_N": 477.0,
+    "weight_N": -277.1,
+    "spring_N": -60.0,
+    "net_up_vacuum_N": 139.9,
+    "net_up_vented_N": -337.1
+   },
+   "moving_mass_kg": 28.25,
+   "max_screw_force_N": 337.1,
+   "motor_torque_needed_Nm": 0.298,
+   "motor_holding_Nm": 1.26,
+   "brake_Nm": 2.0,
+   "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
+  },
+  "elapsed_s": 38.3
+ },
+ "summary": {
+  "poses_checked": 212,
+  "poses_with_interference": 0,
+  "max_interference_mm3": 0.0,
+  "slit_and_pin_clearance": {
+   "LL-A": {
+    "wafer_to_valve_mm": 70.372,
+    "forearm_to_valve_mm": 3.0,
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_wafer_below_mm": 2.725,
+    "pads_to_target_wafer_mm": 3.0,
+    "forearm_to_wafer_below_mm": 8.246,
+    "wrist_group_to_wafers_mm": 12.0,
+    "carried_wafer_to_wafer_above_mm": 2.225
+   },
+   "LL-B": {
+    "wafer_to_valve_mm": 70.372,
+    "forearm_to_valve_mm": 3.0,
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_wafer_below_mm": 2.725,
+    "pads_to_target_wafer_mm": 3.0,
+    "forearm_to_wafer_below_mm": 8.246,
+    "wrist_group_to_wafers_mm": 12.0,
+    "carried_wafer_to_wafer_above_mm": 2.225
+   },
+   "PM1": {
+    "wafer_to_valve_mm": 70.372,
+    "forearm_to_valve_mm": 3.0,
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_pins_mm": 25.718,
+    "pads_to_wafer_on_pins_mm": 5.0
+   },
+   "PM2": {
+    "wafer_to_valve_mm": 70.375,
+    "forearm_to_valve_mm": 3.0,
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_pins_mm": 25.718,
+    "pads_to_wafer_on_pins_mm": 5.0
+   },
+   "PM3": {
+    "wafer_to_valve_mm": 70.372,
+    "forearm_to_valve_mm": 3.0,
+    "forearm_to_tc_wall_mm": 3.0,
+    "wrist_group_to_valve_mm": 8.485,
+    "wrist_group_to_chamber_mm": 3.0,
+    "blade_to_chamber_mm": 9.0,
+    "blade_to_pins_mm": 25.718,
+    "pads_to_wafer_on_pins_mm": 5.0
+   }
+  },
+  "rotation_clearance_to_tc_wall_mm": 30.858,
+  "l_derivation": {
+   "r_w_min": 10.0,
+   "r_w_max": 490.0,
+   "theta2_stretched_deg": 70.49501398410521,
+   "theta2_folded_deg": 178.09005225243018
+  },
+  "parts": 351,
+  "robot_parts": 200,
+  "elapsed_s": 611.9
+ }
+}

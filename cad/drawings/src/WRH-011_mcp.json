@@ -1,0 +1,88 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 130.0,
+   "y": 494.0,
+   "flip": true
+  }
+ ],
+ "general_texture": {
+  "ra": 3.2,
+  "machining": "required",
+  "x": 603.0,
+  "y": 22.0
+ },
+ "title": {
+  "title": "Z CARRIAGE, LOWER BODY AND BEARING CAP",
+  "subtitle": "Drive unit WRH-006, items 6 and 54",
+  "drawing_no": "WRH-011",
+  "scale": "1:1",
+  "material": "Al 6061-T6 (EN AW-6061 T6)",
+  "mass": "4.082 / 0.824 kg",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "Ra 3.2 general, Ra 0.8 / 1.6 where shown"
+ },
+ "keep_out": [
+  [
+   217.0,
+   386.9166666666667,
+   227.665,
+   392.0833333333333
+  ]
+ ],
+ "frames": [
+  {
+   "symbol": "circular_runout",
+   "tolerance": 0.01,
+   "x": 30.0,
+   "y": 449.0,
+   "leader_to": [
+    135.0,
+    419.0
+   ],
+   "datums": [
+    "B"
+   ]
+  },
+  {
+   "symbol": "concentricity",
+   "tolerance": 0.02,
+   "x": 30.0,
+   "y": 379.0,
+   "leader_to": [
+    162.5,
+    389.0
+   ],
+   "datums": [
+    "B"
+   ],
+   "diameter": true
+  }
+ ],
+ "textures": [],
+ "parts": [
+  [
+   "54",
+   "1",
+   "Z carriage, bearing cap",
+   "WRH-006 item 54",
+   "Al 6061-T6"
+  ],
+  [
+   "6",
+   "1",
+   "Z carriage, lower body",
+   "WRH-006 item 6",
+   "Al 6061-T6"
+  ]
+ ],
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-mK.",
+  "2  Remove burrs, edges 0.2 \u00d7 45\u00b0 unless otherwise stated. Threads ISO 261 coarse, tolerance 6H.",
+  "3  Clean for vacuum service (atmosphere side): no oil, particle-free packing.",
+  "4  Item 6: bore \u2300110 H7 for the KBM-25 stator, \u230055 H7 for the 6006 (theta-2 locating bearing), fitted from below; shoulder \u230044 on the outer ring only.",
+  "5  Item 54: spigot \u230055 g6 clamps the 6006 outer ring; ball nut HIWIN R12-05K4-FSCDIN on 6\u00d7 M4 (PCD 32) on the bottom face; 6\u00d7 ISO 4762 M5 \u00d7 20 to item 6."
+ ],
+ "S": 1.0
+}

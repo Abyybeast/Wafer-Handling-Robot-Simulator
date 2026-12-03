@@ -1,0 +1,301 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "B1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      44.95,
+      82.95,
+      45.05,
+      327.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      359.95,
+      82.95,
+      360.05,
+      102.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "bl_x0 = -225, bl_xt = 90 from the wafer centre: blade length 315"
+   },
+   "target": {
+    "nominal": 315.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "B2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      50.95,
+      76.95,
+      354.05,
+      77.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      50.95,
+      332.95,
+      354.05,
+      333.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "bl_w = 256"
+   },
+   "target": {
+    "nominal": 256.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "B3",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      184.95,
+      107.95,
+      354.05,
+      108.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      184.95,
+      301.95,
+      354.05,
+      302.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "bl_gap = 194"
+   },
+   "target": {
+    "nominal": 194.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "B4",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      44.0,
+      76.0,
+      361.0,
+      334.0
+     ],
+     "radius_min": 3.99,
+     "radius_max": 4.01
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "3 pad pockets, pad_d = 8"
+   },
+   "target": {
+    "exact": 3
+   }
+  },
+  {
+   "id": "B5",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      135.85,
+      200.85,
+      144.15,
+      209.15
+     ],
+     "radius_min": 3.99,
+     "radius_max": 4.01
+    },
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      330.84999999999997,
+      313.43330249197703,
+      339.15000000000003,
+      321.73330249197704
+     ],
+     "radius_min": 3.99,
+     "radius_max": 4.01
+    }
+   ],
+   "provenance": "derived",
+   "source": {
+    "document": "cad/design.py",
+    "label": "r_pad = 130, pads 120 deg apart: chord 2 r_pad sin 60 = 225.17"
+   },
+   "target": {
+    "nominal": 225.16660498395404,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "B6",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      74.0,
+      174.0,
+      86.0,
+      236.0
+     ],
+     "radius_min": 1.49,
+     "radius_max": 1.51
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "2 dowel holes 3 H7 (datums B, C)"
+   },
+   "target": {
+    "exact": 2
+   }
+  },
+  {
+   "id": "B7",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      59.0,
+      179.0,
+      101.0,
+      231.0
+     ],
+     "radius_min": 1.69,
+     "radius_max": 1.71
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "4 clamp holes 3.4 (M3)"
+   },
+   "target": {
+    "exact": 4
+   }
+  },
+  {
+   "id": "B8",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      50.95,
+      371.95,
+      354.05,
+      372.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      50.95,
+      374.45,
+      354.05,
+      374.55
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "bl_t = 2.5"
+   },
+   "target": {
+    "nominal": 2.5,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "B9",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      78.35000000000001,
+      225.35,
+      81.64999999999999,
+      228.65
+     ],
+     "radius_min": 1.49,
+     "radius_max": 1.51
+    },
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      135.85,
+      200.85,
+      144.15,
+      209.15
+     ],
+     "radius_min": 3.99,
+     "radius_max": 4.01
+    }
+   ],
+   "provenance": "derived",
+   "source": {
+    "document": "cad/design.py",
+    "label": "d_w - r_pad = 60 from the dowel line; dowel at y = 22: pad 1 to dowel B = 63.91"
+   },
+   "target": {
+    "nominal": 63.90618123468183,
+    "unit": "mm"
+   }
+  }
+ ]
+}

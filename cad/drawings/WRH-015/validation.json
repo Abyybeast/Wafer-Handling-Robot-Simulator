@@ -1,0 +1,3999 @@
+{
+  "critique": [
+    {
+      "detail": {
+        "space": "Model"
+      },
+      "focus": "dim_overlap",
+      "handles": [
+        "9C",
+        "AF"
+      ],
+      "message": "Dimensions 9C and AF are 3.75 mm apart — likely overlapping.",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "space": "Model"
+      },
+      "focus": "dim_overlap",
+      "handles": [
+        "199",
+        "1A8"
+      ],
+      "message": "Dimensions 199 and 1A8 are 3.75 mm apart — likely overlapping.",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          94.4,
+          175.0
+        ],
+        "p2": [
+          94.4,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "4F",
+        "64"
+      ],
+      "message": "Lines 4F and 64 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          94.4,
+          175.0
+        ],
+        "p2": [
+          94.4,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "4F",
+        "70"
+      ],
+      "message": "Lines 4F and 70 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          94.4,
+          175.0
+        ],
+        "p2": [
+          94.4,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "4F",
+        "76"
+      ],
+      "message": "Lines 4F and 76 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          30.6,
+          175.0
+        ],
+        "p2": [
+          30.6,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "50",
+        "55"
+      ],
+      "message": "Lines 50 and 55 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          30.6,
+          175.0
+        ],
+        "p2": [
+          30.6,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "50",
+        "65"
+      ],
+      "message": "Lines 50 and 65 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          30.6,
+          175.0
+        ],
+        "p2": [
+          30.6,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "50",
+        "73"
+      ],
+      "message": "Lines 50 and 73 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          30.6,
+          170.0
+        ],
+        "p2": [
+          30.6,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "51",
+        "5C"
+      ],
+      "message": "Lines 51 and 5C have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          30.6,
+          170.0
+        ],
+        "p2": [
+          30.6,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "51",
+        "6A"
+      ],
+      "message": "Lines 51 and 6A have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          30.6,
+          170.0
+        ],
+        "p2": [
+          30.6,
+          170.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "51",
+        "74"
+      ],
+      "message": "Lines 51 and 74 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          94.4,
+          170.0
+        ],
+        "p2": [
+          94.4,
+          170.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "52",
+        "5D"
+      ],
+      "message": "Lines 52 and 5D have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          94.4,
+          170.0
+        ],
+        "p2": [
+          94.4,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "52",
+        "6B"
+      ],
+      "message": "Lines 52 and 6B have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          94.4,
+          170.0
+        ],
+        "p2": [
+          94.4,
+          170.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "52",
+        "75"
+      ],
+      "message": "Lines 52 and 75 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          174.7
+        ],
+        "p2": [
+          30.6,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "55",
+        "65"
+      ],
+      "message": "Lines 55 and 65 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          30.6,
+          174.7
+        ],
+        "p2": [
+          30.6,
+          175.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "55",
+        "73"
+      ],
+      "message": "Lines 55 and 73 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          31.4,
+          174.7
+        ],
+        "p2": [
+          31.4,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "55",
+        "7B"
+      ],
+      "message": "Lines 55 and 7B have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          30.6,
+          174.1
+        ],
+        "p2": [
+          30.6,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "56",
+        "65"
+      ],
+      "message": "Lines 56 and 65 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          174.1
+        ],
+        "p2": [
+          30.6,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "56",
+        "66"
+      ],
+      "message": "Lines 56 and 66 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          174.1
+        ],
+        "p2": [
+          31.4,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "56",
+        "7B"
+      ],
+      "message": "Lines 56 and 7B have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          31.4,
+          174.1
+        ],
+        "p2": [
+          31.4,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "56",
+        "7C"
+      ],
+      "message": "Lines 56 and 7C have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          30.6,
+          173.5
+        ],
+        "p2": [
+          30.6,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "57",
+        "66"
+      ],
+      "message": "Lines 57 and 66 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          173.5
+        ],
+        "p2": [
+          30.6,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "57",
+        "67"
+      ],
+      "message": "Lines 57 and 67 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          173.5
+        ],
+        "p2": [
+          31.4,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "57",
+        "7C"
+      ],
+      "message": "Lines 57 and 7C have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          31.4,
+          173.5
+        ],
+        "p2": [
+          31.4,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "57",
+        "7D"
+      ],
+      "message": "Lines 57 and 7D have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          30.6,
+          172.9
+        ],
+        "p2": [
+          30.6,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "58",
+        "67"
+      ],
+      "message": "Lines 58 and 67 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          30.6,
+          172.9
+        ],
+        "p2": [
+          30.6,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "58",
+        "71"
+      ],
+      "message": "Lines 58 and 71 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          31.4,
+          172.9
+        ],
+        "p2": [
+          31.4,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "58",
+        "77"
+      ],
+      "message": "Lines 58 and 77 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          172.9
+        ],
+        "p2": [
+          31.4,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "58",
+        "7D"
+      ],
+      "message": "Lines 58 and 7D have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          30.6,
+          172.3
+        ],
+        "p2": [
+          30.6,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "59",
+        "68"
+      ],
+      "message": "Lines 59 and 68 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          30.6,
+          172.3
+        ],
+        "p2": [
+          30.6,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "59",
+        "71"
+      ],
+      "message": "Lines 59 and 71 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          31.4,
+          172.3
+        ],
+        "p2": [
+          31.4,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "59",
+        "77"
+      ],
+      "message": "Lines 59 and 77 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          31.4,
+          172.3
+        ],
+        "p2": [
+          31.4,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "59",
+        "78"
+      ],
+      "message": "Lines 59 and 78 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          30.6,
+          171.7
+        ],
+        "p2": [
+          30.6,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5A",
+        "68"
+      ],
+      "message": "Lines 5A and 68 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          171.7
+        ],
+        "p2": [
+          30.6,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5A",
+        "69"
+      ],
+      "message": "Lines 5A and 69 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          171.7
+        ],
+        "p2": [
+          31.4,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5A",
+        "78"
+      ],
+      "message": "Lines 5A and 78 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          31.4,
+          171.7
+        ],
+        "p2": [
+          31.4,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5A",
+        "7E"
+      ],
+      "message": "Lines 5A and 7E have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          30.6,
+          171.1
+        ],
+        "p2": [
+          30.6,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5B",
+        "69"
+      ],
+      "message": "Lines 5B and 69 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          171.1
+        ],
+        "p2": [
+          30.6,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5B",
+        "6A"
+      ],
+      "message": "Lines 5B and 6A have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          171.1
+        ],
+        "p2": [
+          31.4,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5B",
+        "7E"
+      ],
+      "message": "Lines 5B and 7E have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          31.4,
+          171.1
+        ],
+        "p2": [
+          31.4,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5B",
+        "7F"
+      ],
+      "message": "Lines 5B and 7F have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          30.6,
+          170.5
+        ],
+        "p2": [
+          30.6,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5C",
+        "6A"
+      ],
+      "message": "Lines 5C and 6A have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          30.6,
+          170.5
+        ],
+        "p2": [
+          30.6,
+          170.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5C",
+        "74"
+      ],
+      "message": "Lines 5C and 74 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          170.5
+        ],
+        "p2": [
+          31.4,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5C",
+        "7F"
+      ],
+      "message": "Lines 5C and 7F have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          31.4,
+          170.5
+        ],
+        "p2": [
+          31.4,
+          170.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5C",
+        "80"
+      ],
+      "message": "Lines 5C and 80 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          93.6,
+          170.3
+        ],
+        "p2": [
+          93.6,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5D",
+        "81"
+      ],
+      "message": "Lines 5D and 81 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          170.3
+        ],
+        "p2": [
+          94.4,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5D",
+        "6B"
+      ],
+      "message": "Lines 5D and 6B have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.30000000000001137,
+        "p1": [
+          94.4,
+          170.3
+        ],
+        "p2": [
+          94.4,
+          170.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5D",
+        "75"
+      ],
+      "message": "Lines 5D and 75 have endpoints 0.300 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          170.9
+        ],
+        "p2": [
+          93.6,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5E",
+        "81"
+      ],
+      "message": "Lines 5E and 81 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          93.6,
+          170.9
+        ],
+        "p2": [
+          93.6,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5E",
+        "82"
+      ],
+      "message": "Lines 5E and 82 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          94.4,
+          170.9
+        ],
+        "p2": [
+          94.4,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5E",
+        "6B"
+      ],
+      "message": "Lines 5E and 6B have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          170.9
+        ],
+        "p2": [
+          94.4,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5E",
+        "6C"
+      ],
+      "message": "Lines 5E and 6C have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          171.5
+        ],
+        "p2": [
+          93.6,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5F",
+        "82"
+      ],
+      "message": "Lines 5F and 82 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          93.6,
+          171.5
+        ],
+        "p2": [
+          93.6,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5F",
+        "83"
+      ],
+      "message": "Lines 5F and 83 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          94.4,
+          171.5
+        ],
+        "p2": [
+          94.4,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5F",
+        "6C"
+      ],
+      "message": "Lines 5F and 6C have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          171.5
+        ],
+        "p2": [
+          94.4,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "5F",
+        "6D"
+      ],
+      "message": "Lines 5F and 6D have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          93.6,
+          172.1
+        ],
+        "p2": [
+          93.6,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "60",
+        "79"
+      ],
+      "message": "Lines 60 and 79 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          172.1
+        ],
+        "p2": [
+          93.6,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "60",
+        "83"
+      ],
+      "message": "Lines 60 and 83 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          94.4,
+          172.1
+        ],
+        "p2": [
+          94.4,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "60",
+        "6D"
+      ],
+      "message": "Lines 60 and 6D have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          94.4,
+          172.1
+        ],
+        "p2": [
+          94.4,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "60",
+        "72"
+      ],
+      "message": "Lines 60 and 72 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          93.6,
+          172.7
+        ],
+        "p2": [
+          93.6,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "61",
+        "79"
+      ],
+      "message": "Lines 61 and 79 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          93.6,
+          172.7
+        ],
+        "p2": [
+          93.6,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "61",
+        "7A"
+      ],
+      "message": "Lines 61 and 7A have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          94.4,
+          172.7
+        ],
+        "p2": [
+          94.4,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "61",
+        "6E"
+      ],
+      "message": "Lines 61 and 6E have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          94.4,
+          172.7
+        ],
+        "p2": [
+          94.4,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "61",
+        "72"
+      ],
+      "message": "Lines 61 and 72 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          173.3
+        ],
+        "p2": [
+          93.6,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "62",
+        "7A"
+      ],
+      "message": "Lines 62 and 7A have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          93.6,
+          173.3
+        ],
+        "p2": [
+          93.6,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "62",
+        "84"
+      ],
+      "message": "Lines 62 and 84 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          94.4,
+          173.3
+        ],
+        "p2": [
+          94.4,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "62",
+        "6E"
+      ],
+      "message": "Lines 62 and 6E have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          173.3
+        ],
+        "p2": [
+          94.4,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "62",
+        "6F"
+      ],
+      "message": "Lines 62 and 6F have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          173.9
+        ],
+        "p2": [
+          93.6,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "63",
+        "84"
+      ],
+      "message": "Lines 63 and 84 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          93.6,
+          173.9
+        ],
+        "p2": [
+          93.6,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "63",
+        "85"
+      ],
+      "message": "Lines 63 and 85 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          94.4,
+          173.9
+        ],
+        "p2": [
+          94.4,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "63",
+        "6F"
+      ],
+      "message": "Lines 63 and 6F have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          173.9
+        ],
+        "p2": [
+          94.4,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "63",
+        "70"
+      ],
+      "message": "Lines 63 and 70 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          174.5
+        ],
+        "p2": [
+          93.6,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "64",
+        "85"
+      ],
+      "message": "Lines 64 and 85 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          93.6,
+          174.5
+        ],
+        "p2": [
+          93.6,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "64",
+        "86"
+      ],
+      "message": "Lines 64 and 86 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          94.4,
+          174.5
+        ],
+        "p2": [
+          94.4,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "64",
+        "70"
+      ],
+      "message": "Lines 64 and 70 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          174.5
+        ],
+        "p2": [
+          94.4,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "64",
+        "76"
+      ],
+      "message": "Lines 64 and 76 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          174.1
+        ],
+        "p2": [
+          30.6,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "65",
+        "66"
+      ],
+      "message": "Lines 65 and 66 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          174.5
+        ],
+        "p2": [
+          30.6,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "65",
+        "73"
+      ],
+      "message": "Lines 65 and 73 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          173.5
+        ],
+        "p2": [
+          30.6,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "66",
+        "67"
+      ],
+      "message": "Lines 66 and 67 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          30.6,
+          172.9
+        ],
+        "p2": [
+          30.6,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "67",
+        "71"
+      ],
+      "message": "Lines 67 and 71 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          171.7
+        ],
+        "p2": [
+          30.6,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "68",
+        "69"
+      ],
+      "message": "Lines 68 and 69 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          30.6,
+          172.1
+        ],
+        "p2": [
+          30.6,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "68",
+        "71"
+      ],
+      "message": "Lines 68 and 71 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          30.6,
+          171.1
+        ],
+        "p2": [
+          30.6,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "69",
+        "6A"
+      ],
+      "message": "Lines 69 and 6A have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          30.6,
+          170.5
+        ],
+        "p2": [
+          30.6,
+          170.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6A",
+        "74"
+      ],
+      "message": "Lines 6A and 74 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.5,
+        "p1": [
+          94.4,
+          170.5
+        ],
+        "p2": [
+          94.4,
+          170.0
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6B",
+        "75"
+      ],
+      "message": "Lines 6B and 75 have endpoints 0.500 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          170.9
+        ],
+        "p2": [
+          94.4,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6B",
+        "6C"
+      ],
+      "message": "Lines 6B and 6C have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          171.5
+        ],
+        "p2": [
+          94.4,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6C",
+        "6D"
+      ],
+      "message": "Lines 6C and 6D have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          94.4,
+          172.1
+        ],
+        "p2": [
+          94.4,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6D",
+        "72"
+      ],
+      "message": "Lines 6D and 72 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          94.4,
+          172.9
+        ],
+        "p2": [
+          94.4,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6E",
+        "72"
+      ],
+      "message": "Lines 6E and 72 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          173.3
+        ],
+        "p2": [
+          94.4,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6E",
+        "6F"
+      ],
+      "message": "Lines 6E and 6F have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          173.9
+        ],
+        "p2": [
+          94.4,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "6F",
+        "70"
+      ],
+      "message": "Lines 6F and 70 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          94.4,
+          174.5
+        ],
+        "p2": [
+          94.4,
+          174.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "70",
+        "76"
+      ],
+      "message": "Lines 70 and 76 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          31.4,
+          172.7
+        ],
+        "p2": [
+          31.4,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "77",
+        "78"
+      ],
+      "message": "Lines 77 and 78 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          172.9
+        ],
+        "p2": [
+          31.4,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "77",
+        "7D"
+      ],
+      "message": "Lines 77 and 7D have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          172.1
+        ],
+        "p2": [
+          31.4,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "78",
+        "7E"
+      ],
+      "message": "Lines 78 and 7E have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          172.1
+        ],
+        "p2": [
+          93.6,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "79",
+        "83"
+      ],
+      "message": "Lines 79 and 83 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          93.6,
+          172.3
+        ],
+        "p2": [
+          93.6,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "79",
+        "7A"
+      ],
+      "message": "Lines 79 and 7A have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          172.9
+        ],
+        "p2": [
+          93.6,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "7A",
+        "84"
+      ],
+      "message": "Lines 7A and 84 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          174.5
+        ],
+        "p2": [
+          31.4,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "7B",
+        "7C"
+      ],
+      "message": "Lines 7B and 7C have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          173.9
+        ],
+        "p2": [
+          31.4,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "7C",
+        "7D"
+      ],
+      "message": "Lines 7C and 7D have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          171.5
+        ],
+        "p2": [
+          31.4,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "7E",
+        "7F"
+      ],
+      "message": "Lines 7E and 7F have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          31.4,
+          170.9
+        ],
+        "p2": [
+          31.4,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "7F",
+        "80"
+      ],
+      "message": "Lines 7F and 80 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          170.5
+        ],
+        "p2": [
+          93.6,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "81",
+        "82"
+      ],
+      "message": "Lines 81 and 82 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          171.1
+        ],
+        "p2": [
+          93.6,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "82",
+        "83"
+      ],
+      "message": "Lines 82 and 83 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          173.5
+        ],
+        "p2": [
+          93.6,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "84",
+        "85"
+      ],
+      "message": "Lines 84 and 85 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          93.6,
+          174.1
+        ],
+        "p2": [
+          93.6,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "85",
+        "86"
+      ],
+      "message": "Lines 85 and 86 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          174.5
+        ],
+        "p2": [
+          180.9,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "15C",
+        "179"
+      ],
+      "message": "Lines 15C and 179 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          174.5
+        ],
+        "p2": [
+          149.1,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "15D",
+        "162"
+      ],
+      "message": "Lines 15D and 162 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          174.5
+        ],
+        "p2": [
+          149.1,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "15D",
+        "16E"
+      ],
+      "message": "Lines 15D and 16E have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          170.5
+        ],
+        "p2": [
+          149.1,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "15E",
+        "173"
+      ],
+      "message": "Lines 15E and 173 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          170.5
+        ],
+        "p2": [
+          180.9,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "15F",
+        "168"
+      ],
+      "message": "Lines 15F and 168 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          170.5
+        ],
+        "p2": [
+          180.9,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "15F",
+        "174"
+      ],
+      "message": "Lines 15F and 174 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          174.1
+        ],
+        "p2": [
+          149.1,
+          174.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "162",
+        "16E"
+      ],
+      "message": "Lines 162 and 16E have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          174.1
+        ],
+        "p2": [
+          149.1,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "162",
+        "16F"
+      ],
+      "message": "Lines 162 and 16F have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.9,
+          174.1
+        ],
+        "p2": [
+          149.9,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "162",
+        "180"
+      ],
+      "message": "Lines 162 and 180 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          173.5
+        ],
+        "p2": [
+          149.1,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "163",
+        "16F"
+      ],
+      "message": "Lines 163 and 16F have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          173.5
+        ],
+        "p2": [
+          149.1,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "163",
+        "170"
+      ],
+      "message": "Lines 163 and 170 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          173.5
+        ],
+        "p2": [
+          149.9,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "163",
+        "180"
+      ],
+      "message": "Lines 163 and 180 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.9,
+          173.5
+        ],
+        "p2": [
+          149.9,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "163",
+        "181"
+      ],
+      "message": "Lines 163 and 181 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          172.9
+        ],
+        "p2": [
+          149.1,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "164",
+        "170"
+      ],
+      "message": "Lines 164 and 170 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          149.1,
+          172.9
+        ],
+        "p2": [
+          149.1,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "164",
+        "17A"
+      ],
+      "message": "Lines 164 and 17A have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          149.9,
+          172.9
+        ],
+        "p2": [
+          149.9,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "164",
+        "17C"
+      ],
+      "message": "Lines 164 and 17C have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          172.9
+        ],
+        "p2": [
+          149.9,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "164",
+        "181"
+      ],
+      "message": "Lines 164 and 181 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          149.1,
+          172.3
+        ],
+        "p2": [
+          149.1,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "165",
+        "171"
+      ],
+      "message": "Lines 165 and 171 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          149.1,
+          172.3
+        ],
+        "p2": [
+          149.1,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "165",
+        "17A"
+      ],
+      "message": "Lines 165 and 17A have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          149.9,
+          172.3
+        ],
+        "p2": [
+          149.9,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "165",
+        "17C"
+      ],
+      "message": "Lines 165 and 17C have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          149.9,
+          172.3
+        ],
+        "p2": [
+          149.9,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "165",
+        "17D"
+      ],
+      "message": "Lines 165 and 17D have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          171.7
+        ],
+        "p2": [
+          149.1,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "166",
+        "171"
+      ],
+      "message": "Lines 166 and 171 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          171.7
+        ],
+        "p2": [
+          149.1,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "166",
+        "172"
+      ],
+      "message": "Lines 166 and 172 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          171.7
+        ],
+        "p2": [
+          149.9,
+          172.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "166",
+        "17D"
+      ],
+      "message": "Lines 166 and 17D have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.9,
+          171.7
+        ],
+        "p2": [
+          149.9,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "166",
+        "182"
+      ],
+      "message": "Lines 166 and 182 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.1,
+          171.1
+        ],
+        "p2": [
+          149.1,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "167",
+        "172"
+      ],
+      "message": "Lines 167 and 172 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          171.1
+        ],
+        "p2": [
+          149.1,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "167",
+        "173"
+      ],
+      "message": "Lines 167 and 173 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          171.1
+        ],
+        "p2": [
+          149.9,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "167",
+        "182"
+      ],
+      "message": "Lines 167 and 182 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.9,
+          171.1
+        ],
+        "p2": [
+          149.9,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "167",
+        "183"
+      ],
+      "message": "Lines 167 and 183 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.1,
+          170.9
+        ],
+        "p2": [
+          180.1,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "168",
+        "184"
+      ],
+      "message": "Lines 168 and 184 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          170.9
+        ],
+        "p2": [
+          180.9,
+          170.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "168",
+        "174"
+      ],
+      "message": "Lines 168 and 174 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          170.9
+        ],
+        "p2": [
+          180.9,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "168",
+        "175"
+      ],
+      "message": "Lines 168 and 175 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          171.5
+        ],
+        "p2": [
+          180.1,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "169",
+        "184"
+      ],
+      "message": "Lines 169 and 184 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.1,
+          171.5
+        ],
+        "p2": [
+          180.1,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "169",
+        "185"
+      ],
+      "message": "Lines 169 and 185 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          171.5
+        ],
+        "p2": [
+          180.9,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "169",
+        "175"
+      ],
+      "message": "Lines 169 and 175 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          171.5
+        ],
+        "p2": [
+          180.9,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "169",
+        "176"
+      ],
+      "message": "Lines 169 and 176 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          180.1,
+          172.1
+        ],
+        "p2": [
+          180.1,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16A",
+        "17E"
+      ],
+      "message": "Lines 16A and 17E have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          172.1
+        ],
+        "p2": [
+          180.1,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16A",
+        "185"
+      ],
+      "message": "Lines 16A and 185 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          172.1
+        ],
+        "p2": [
+          180.9,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16A",
+        "176"
+      ],
+      "message": "Lines 16A and 176 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          180.9,
+          172.1
+        ],
+        "p2": [
+          180.9,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16A",
+        "17B"
+      ],
+      "message": "Lines 16A and 17B have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          180.1,
+          172.7
+        ],
+        "p2": [
+          180.1,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16B",
+        "17E"
+      ],
+      "message": "Lines 16B and 17E have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          180.1,
+          172.7
+        ],
+        "p2": [
+          180.1,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16B",
+        "17F"
+      ],
+      "message": "Lines 16B and 17F have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          180.9,
+          172.7
+        ],
+        "p2": [
+          180.9,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16B",
+        "177"
+      ],
+      "message": "Lines 16B and 177 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          180.9,
+          172.7
+        ],
+        "p2": [
+          180.9,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16B",
+        "17B"
+      ],
+      "message": "Lines 16B and 17B have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          173.3
+        ],
+        "p2": [
+          180.1,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16C",
+        "17F"
+      ],
+      "message": "Lines 16C and 17F have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.1,
+          173.3
+        ],
+        "p2": [
+          180.1,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16C",
+        "186"
+      ],
+      "message": "Lines 16C and 186 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          173.3
+        ],
+        "p2": [
+          180.9,
+          172.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16C",
+        "177"
+      ],
+      "message": "Lines 16C and 177 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          173.3
+        ],
+        "p2": [
+          180.9,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16C",
+        "178"
+      ],
+      "message": "Lines 16C and 178 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          173.9
+        ],
+        "p2": [
+          180.1,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16D",
+        "186"
+      ],
+      "message": "Lines 16D and 186 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.1,
+          173.9
+        ],
+        "p2": [
+          180.1,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16D",
+        "187"
+      ],
+      "message": "Lines 16D and 187 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.9,
+          173.9
+        ],
+        "p2": [
+          180.9,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16D",
+        "178"
+      ],
+      "message": "Lines 16D and 178 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          173.9
+        ],
+        "p2": [
+          180.9,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16D",
+        "179"
+      ],
+      "message": "Lines 16D and 179 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          174.1
+        ],
+        "p2": [
+          149.1,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16E",
+        "16F"
+      ],
+      "message": "Lines 16E and 16F have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          173.5
+        ],
+        "p2": [
+          149.1,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "16F",
+        "170"
+      ],
+      "message": "Lines 16F and 170 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          149.1,
+          172.9
+        ],
+        "p2": [
+          149.1,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "170",
+        "17A"
+      ],
+      "message": "Lines 170 and 17A have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          171.7
+        ],
+        "p2": [
+          149.1,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "171",
+        "172"
+      ],
+      "message": "Lines 171 and 172 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          149.1,
+          172.1
+        ],
+        "p2": [
+          149.1,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "171",
+        "17A"
+      ],
+      "message": "Lines 171 and 17A have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          149.1,
+          171.1
+        ],
+        "p2": [
+          149.1,
+          170.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "172",
+        "173"
+      ],
+      "message": "Lines 172 and 173 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          170.9
+        ],
+        "p2": [
+          180.9,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "174",
+        "175"
+      ],
+      "message": "Lines 174 and 175 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          171.5
+        ],
+        "p2": [
+          180.9,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "175",
+        "176"
+      ],
+      "message": "Lines 175 and 176 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          180.9,
+          172.1
+        ],
+        "p2": [
+          180.9,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "176",
+        "17B"
+      ],
+      "message": "Lines 176 and 17B have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.20000000000001705,
+        "p1": [
+          180.9,
+          172.9
+        ],
+        "p2": [
+          180.9,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "177",
+        "17B"
+      ],
+      "message": "Lines 177 and 17B have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          173.3
+        ],
+        "p2": [
+          180.9,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "177",
+        "178"
+      ],
+      "message": "Lines 177 and 178 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.19999999999998863,
+        "p1": [
+          180.9,
+          173.9
+        ],
+        "p2": [
+          180.9,
+          174.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "178",
+        "179"
+      ],
+      "message": "Lines 178 and 179 have endpoints 0.200 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          149.9,
+          172.7
+        ],
+        "p2": [
+          149.9,
+          172.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "17C",
+        "17D"
+      ],
+      "message": "Lines 17C and 17D have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          172.9
+        ],
+        "p2": [
+          149.9,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "17C",
+        "181"
+      ],
+      "message": "Lines 17C and 181 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          172.1
+        ],
+        "p2": [
+          149.9,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "17D",
+        "182"
+      ],
+      "message": "Lines 17D and 182 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          172.1
+        ],
+        "p2": [
+          180.1,
+          171.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "17E",
+        "185"
+      ],
+      "message": "Lines 17E and 185 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.39999999999997726,
+        "p1": [
+          180.1,
+          172.3
+        ],
+        "p2": [
+          180.1,
+          172.7
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "17E",
+        "17F"
+      ],
+      "message": "Lines 17E and 17F have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          172.9
+        ],
+        "p2": [
+          180.1,
+          173.3
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "17F",
+        "186"
+      ],
+      "message": "Lines 17F and 186 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          173.9
+        ],
+        "p2": [
+          149.9,
+          173.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "180",
+        "181"
+      ],
+      "message": "Lines 180 and 181 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          149.9,
+          171.5
+        ],
+        "p2": [
+          149.9,
+          171.1
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "182",
+        "183"
+      ],
+      "message": "Lines 182 and 183 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          171.1
+        ],
+        "p2": [
+          180.1,
+          171.5
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "184",
+        "185"
+      ],
+      "message": "Lines 184 and 185 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "gap_mm": 0.4000000000000057,
+        "p1": [
+          180.1,
+          173.5
+        ],
+        "p2": [
+          180.1,
+          173.9
+        ],
+        "space": "Model"
+      },
+      "focus": "untrimmed_corner",
+      "handles": [
+        "186",
+        "187"
+      ],
+      "message": "Lines 186 and 187 have endpoints 0.400 mm apart — likely an untrimmed corner (use entity_trim or entity_fillet).",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.2",
+        "displayed_value": 0.2,
+        "geometric_value": 2.0,
+        "handle": "11B",
+        "layer": "DIM",
+        "measurement": 2.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "11B"
+      ],
+      "message": "Dimension 11B (Model): DIMLFAC 0.1 makes it show '0.2' over 2 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.4",
+        "displayed_value": 0.4,
+        "geometric_value": 4.0,
+        "handle": "12C",
+        "layer": "DIM",
+        "measurement": 4.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "12C"
+      ],
+      "message": "Dimension 12C (Model): DIMLFAC 0.1 makes it show '0.4' over 4 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": -0.0,
+        "displayed_text": "0.3",
+        "displayed_value": 0.3,
+        "geometric_value": 3.0000000000000004,
+        "handle": "13B",
+        "layer": "DIM",
+        "measurement": 3.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "13B"
+      ],
+      "message": "Dimension 13B (Model): DIMLFAC 0.1 makes it show '0.3' over 3 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.8",
+        "displayed_value": 0.8,
+        "geometric_value": 8.0,
+        "handle": "14C",
+        "layer": "DIM",
+        "measurement": 8.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "14C"
+      ],
+      "message": "Dimension 14C (Model): DIMLFAC 0.1 makes it show '0.8' over 8 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.2",
+        "displayed_value": 0.2,
+        "geometric_value": 2.0,
+        "handle": "203",
+        "layer": "DIM",
+        "measurement": 2.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "203"
+      ],
+      "message": "Dimension 203 (Model): DIMLFAC 0.1 makes it show '0.2' over 2 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.4",
+        "displayed_value": 0.4,
+        "geometric_value": 4.0,
+        "handle": "214",
+        "layer": "DIM",
+        "measurement": 4.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "214"
+      ],
+      "message": "Dimension 214 (Model): DIMLFAC 0.1 makes it show '0.4' over 4 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.4",
+        "displayed_value": 0.4,
+        "geometric_value": 4.000000000000001,
+        "handle": "223",
+        "layer": "DIM",
+        "measurement": 4.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "223"
+      ],
+      "message": "Dimension 223 (Model): DIMLFAC 0.1 makes it show '0.4' over 4 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.1,
+        "display_rounding": 0.0,
+        "displayed_text": "0.8",
+        "displayed_value": 0.8,
+        "geometric_value": 8.0,
+        "handle": "232",
+        "layer": "DIM",
+        "measurement": 8.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "232"
+      ],
+      "message": "Dimension 232 (Model): DIMLFAC 0.1 makes it show '0.8' over 8 of geometry",
+      "severity": "warning"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 0,
+    "warning": 188
+  },
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 523
+      },
+      "source": {
+        "Model": 523
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 7.02496263335258,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 523,
+      "old_entities": 523,
+      "removed": 0,
+      "unchanged": 523
+    },
+    "tolerance": 1e-06
+  },
+  "score": {
+    "errors": 0,
+    "grade": "F",
+    "info": 0,
+    "invalidity_ratio": 0.0,
+    "score": 0.0,
+    "warnings": 189
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 20,
+          "sample_handles": [
+            "36A"
+          ]
+        },
+        "message": "1 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  }
+}

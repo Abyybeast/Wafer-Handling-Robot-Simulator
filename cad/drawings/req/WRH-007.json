@@ -1,0 +1,101 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "H1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      239.95,
+      854.95,
+      240.05,
+      870.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      499.95,
+      854.95,
+      500.05,
+      870.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "drive_d = 260 (flange OD)"
+   },
+   "target": {
+    "nominal": 260.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "H2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      402.95,
+      899.95,
+      434.05,
+      900.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      471.95,
+      419.95,
+      478.55,
+      420.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "housing height 480 (floor to bottom plate)"
+   },
+   "target": {
+    "nominal": 480.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "H3",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      1034.0,
+      794.0,
+      1306.0,
+      1066.0
+     ],
+     "radius_min": 4.49,
+     "radius_max": 4.51
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "8 flange screw holes 9 (ISO 4762 M8, PCD 236)"
+   },
+   "target": {
+    "exact": 8
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "S1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      39.45,
+      284.95,
+      520.55,
+      285.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      39.45,
+      314.95,
+      520.55,
+      315.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "shaft2 diameter 30 (bearing bores 6006 / 61806)"
+   },
+   "target": {
+    "nominal": 30.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-007/drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "b0f193bde2925112dd802db4bf945fe7a985e174efbd2ec2dcd46c0f29560a9a",
+    "size_bytes": 382675
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 260.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 260.0
+      },
+      "changed": false,
+      "id": "H1"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 480.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 480.0
+      },
+      "changed": false,
+      "id": "H2"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 8.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 8.0
+      },
+      "changed": false,
+      "id": "H3"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 3,
+    "required": 3,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 3,
+    "ratio": 1.0,
+    "required": 3
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-007/drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "ca05cd8b96fd4878b117112873255d27",
+    "measured_at": "2026-12-02T19:55:27.209172+00:00",
+    "revision": 0,
+    "source": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/WRH-007/drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 1383,
+    "handles_stable": true,
+    "matched": 1383,
+    "share": 1.0,
+    "source_entities": 1383,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "H1",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "H2",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "H3",
+        "method": "fresh",
+        "reason": "counted afresh on the saved file (8): geometric predicate: 8 counted; the source document counted 8",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:3e1f00375b2a1205de81d6d1c3eebb5e072a53928244e6d8a0fae9315ba08357",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "7B"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "7A"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "7A",
+        "7B"
+      ],
+      "id": "H1",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 260.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "drive_d = 260 (flange OD)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 260.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "5A"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "BC"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "5A",
+        "BC"
+      ],
+      "id": "H2",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 480.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "housing height 480 (floor to bottom plate)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 480.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "240"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "241"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "243"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "244"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "245"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "246"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "247"
+            ],
+            "space": "Model"
+          },
+          {
+            "block_path": [],
+            "feature": null,
+            "handles": [
+              "248"
+            ],
+            "space": "Model"
+          }
+        ],
+        "reason": "counted afresh on the saved file (8): geometric predicate: 8 counted; the source document counted 8",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "240"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "241"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "243"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "244"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "245"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "246"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "247"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "248"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "240",
+        "241",
+        "243",
+        "244",
+        "245",
+        "246",
+        "247",
+        "248"
+      ],
+      "id": "H3",
+      "kind": null,
+      "measured": {
+        "detail": {},
+        "method": "count",
+        "residual": 0.0,
+        "unit": "count",
+        "value": 8.0
+      },
+      "provenance": "explicit",
+      "quantity": "count",
+      "reason": "counted afresh on the saved file (8): geometric predicate: 8 counted; the source document counted 8",
+      "source": {
+        "document": "cad/design.py",
+        "label": "8 flange screw holes 9 (ISO 4762 M8, PCD 236)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "exact": 8
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "ca05cd8b96fd4878b117112873255d27",
+    "name": "WRH-007_final.dxf",
+    "path": "/home/user/Wafer-Handling-Robot-Simulator/cad/drawings/src/WRH-007_final.dxf",
+    "revision": 0
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

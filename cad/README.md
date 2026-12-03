@@ -1,0 +1,130 @@
+# CAD, finite elements and drawings
+
+Everything here is generated from [`design.py`](design.py), the design table of the cell: one row per dimension
+with its source (standard, datasheet, vendor, patent, design choice with the reason, or derived with the formula),
+and [`geometry.py`](geometry.py), which turns the table into solids: every hole, seat, thread, seal groove,
+fastener, bearing and the belt drive, with the remaining constants named and explained where they are defined.
+
+## Tools
+
+FreeCAD 1.0, gmsh 4.15 and CalculiX 2.24 from conda-forge (Ubuntu 24.04 has no FreeCAD package):
+
+```bash
+micromamba create -y -p /opt/freecad -c conda-forge freecad=1.0 calculix gmsh python=3.11
+```
+
+The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/opt/freecad/bin/ccx`
+(override with the `GMSH` and `CCX` environment variables).
+
+## The model
+
+- **Robot** (200 parts): drive unit under the floor ([`drive.py`](drive.py), next item), hub, upper arm and forearm as machined Al 6061-T6 trays with
+  bolted covers, ISO 15 deep groove ball bearings 61806 (shoulder and elbow) and 61804 (wrist), a belt-slaved wrist
+  (steel bands 0.2 mm over pulleys 1:1 in the upper arm and 1:2 in the forearm, so the blade stays radial), wrist
+  shaft with blade flange, CoorsTek AD-995 alumina blade with three contact pads, clamp bar, ISO 4762 / ISO 10642
+  screws and ISO 8734 dowels.
+- **Drive unit** ([`drive.py`](drive.py), drawing WRH-006): housing bolted under the floor, DN63CF edge-welded bellows
+  for the Z stroke, Z carriage (upper body, theta-1 bearing plate, lower body, bearing cap) on two MGN12H guides,
+  ball screw R12-05 with its 6000 pair in the bottom plate, NEMA 23 brake stepper, theta-1 hollow shaft and theta-2
+  shaft (17-4PH, magnetic) in 6012 / 61812 and 6006 / 2 × 61806, two magnetic-fluid seals (430 pole pieces with 0.2 mm
+  teeth at 0.1 mm gap, NdFeB rings), frameless KBM-35 / KBM-25 stators and rotors on hubs, AksIM-2 readheads and
+  rings, slot sensor, electronics box with the controller board WRH-E01 on spacers. Catalogue masses override the
+  simplified purchased solids (`drive.MASS`).
+- **Cell** (151 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
+  (body, gate, bonnet, actuator), two load locks with 25-slot cassettes on an elevator, three process modules with
+  chuck, edge ring and lift pins.
+- **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
+  the arm can be posed in FreeCAD by editing two cells.
+
+The wrist sits 190 mm behind the wafer centre (`d_w`). With the 150 mm of the first model the forearm end and the
+wrist flange ran under the wafers below the target slot in a 10 mm pitch cassette; at 190 mm the forearm end stays
+8.2 mm outside them. The elbow runs from 70.5 deg at the stations (well off the stretched singularity) to 178.1 deg
+retracted, where the wrist stays 10 mm off the shoulder axis and radial motion is still well conditioned
+(dr/dθ2 = -L sin(θ2/2), never below 0.57 L); the links stack at different heights, so the arm can fold that far.
+
+## Pipeline
+
+| Step | Command | Output |
+|---|---|---|
+| 3D model | `freecadcmd cad/build_model.py` | `WaferRobotCell.FCStd` (+ `_Pose` copy), `step/assembly.step`, `step/<group>.step`, `step/parts/*.step`, `step/fe/*.step`, `bom.json`, `features.json`, `mass_properties.json`, `checks.json` |
+| Web meshes | run by `build_model.py` ([`export_web_mesh.py`](export_web_mesh.py)) | `mesh/parts.json` (one sub-mesh per material, 1.8 MB) |
+| Projections | `freecadcmd cad/make_projections.py` | `proj/views.json`: every view of the five sheets as HLR visible and hidden edges, section faces and hatch regions (plan section at z = 121, sections, details) |
+| FE | `python cad/fe/fe.py` then `python cad/fe/plot_fe.py` | `fe/results.json`, `fe/*.json` fields, report figures 11 and 12 |
+| Sheet bases | `python cad/drawings/sheets.py` | `drawings/src/WRH-00x_base.dxf` (views, sections, hatching, dimensions, parts list, balloons, title block), `src/WRH-00x_mcp.json` (GD&T and texture placements), `req/WRH-00x.json` (requirements to measure) |
+| GD&T and surface texture | AutoCAD MCP `cad_batch` with the steps printed by `python cad/drawings/mcp_steps.py WRH-00x` | `drawings/src/WRH-00x_mcp.dxf` (`datum_feature`, `gd_frame`, `surface_texture`) |
+| Finish | `python cad/drawings/finish.py WRH-001 ... WRH-005` | `drawings/src/WRH-00x_final.dxf` (symbol font for the GD&T glyphs) |
+| Delivery | AutoCAD MCP `drawing_deliver` with `mcp_steps.deliver_steps(id)` | `drawings/WRH-00x/` (DXF, PDF, PNG, `acceptance.json`, `manifest.json`, `validation.json`) |
+| Drive sheet bases | `python cad/drawings/drive_sheets.py` | `drawings/src/WRH-006..016_base.dxf`: turned parts dimensioned from their profile in `proj/views.json` (`_drive.profiles`), hole patterns from the end views |
+| Sheet plots | `python cad/drawings/plot_sheets.py` | `drawings/WRH-0nn/WRH-0nn_sheet.pdf/.png` (A0 to A2 sheet at true scale) |
+| Overlap check | `python cad/drawings/overlap.py [ids] --src delivered` | `drawings/WRH-0nn/overlap.json`: text on text and lines through text, from the glyph outlines |
+| Blueprint renders | `python cad/drawings/blueprint.py [ids]` | `drawings/WRH-0nn/WRH-0nn_blueprint.pdf/.png` (white on Prussian blue; the DXF stays black on white) |
+| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`, `route.py`, `drc.py`, `export_geom.py`; `python3 electronics/fab.py`, `electronics/sch_check.py` | KiCad 7 schematic and board, netlist check, own router, KiCad DRC, Gerber / drill / position / BOM / STEP |
+| Board drawings | `python cad/drawings/pcb_sheets.py` | `drawings/src/WRH-E02/E03_base.dxf` (fabrication and assembly drawings) |
+
+## Drawings
+
+| Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
+|---|---|---|---|---|---|
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2, parts list | A2, 1:10 | 5 / 5 pass | 0 / 26 | 0 |
+| [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
+| [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
+| [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
+| [WRH-005](drawings/WRH-005/WRH-005_sheet.pdf) | Transfer robot arm assembly: section A-A, plan, details C, D, E, parts list with balloons | A1, 1:2, 2:1 | 4 / 4 pass | 0 / 175 | 0 |
+| [WRH-006](drawings/WRH-006/WRH-006_sheet.pdf) | Drive unit assembly: section A-A on the axis, section B-B through the carriage, view C, 58-item parts list with balloons | A0, 1:2 | 1 / 1 pass | 0 / 176 | 0 |
+| [WRH-007](drawings/WRH-007/WRH-007_sheet.pdf) | Drive housing: section E-E, views F (above), H (below), G (cable window side) | A1, 1:2 | 3 / 3 pass | 0 / 4 | 0 |
+| [WRH-008](drawings/WRH-008/WRH-008_sheet.pdf) | Bottom plate (screw support) and bearing cover: sections, view from below | A2, 1:1, 2:1 | 1 / 1 pass | 0 / 5 | 0 |
+| [WRH-009](drawings/WRH-009/WRH-009_sheet.pdf) | Z carriage upper body: section E-E, views from above, below and the guide-block side | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-010](drawings/WRH-010/WRH-010_sheet.pdf) | Z carriage theta-1 bearing plate: section E-E, view from above | A2, 1:1 | 1 / 1 pass | 0 / 7 | 0 |
+| [WRH-011](drawings/WRH-011/WRH-011_sheet.pdf) | Z carriage lower body and bearing cap: sections, views from above and below | A1, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-012](drawings/WRH-012/WRH-012_sheet.pdf) | Theta-1 hollow shaft (17-4PH): section E-E, end views, fit zones | A2, 1:1 | 1 / 1 pass | 0 / 6 | 0 |
+| [WRH-013](drawings/WRH-013/WRH-013_sheet.pdf) | Theta-2 shaft (17-4PH): view, end view, fit zones Z1-Z6 | A2, 1:1 | 1 / 1 pass | 0 / 1 | 0 |
+| [WRH-014](drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
+| [WRH-015](drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
+| [WRH-016](drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
+
+Standards applied: ISO 5457 (sheet, frame, centring marks, grid), ISO 7200 (title block), ISO 5456-2 (first angle,
+symbol in the title block), ISO 128-20/24 (line types and widths 0.5 / 0.25), ISO 128-44/50 (sections, cutting
+planes, hatching), ISO 129-1 (dimensions, decimal point, theoretically exact dimensions framed), ISO 1101 and
+ISO 5459 (feature control frames, datums), ISO 21920-1 (surface texture, general requirement next to the title
+block), ISO 6410-1 (threads), ISO 8826-1 (bearings, simplified), ISO 7573 and ISO 6433 (parts list, balloons),
+ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency principle).
+
+## Checks
+
+- `checks.json`
+  - `validity`: every solid valid and closed.
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1405 pairs); thread
+    engagement of screws in tapped holes is excluded; no interference.
+  - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
+    bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the
+    rail end at Z high, 3.0 mm ball nut to the screw boss at Z low) and the Z-axis force budget (vacuum 477 N,
+    bellows spring, weight, screw torque against the stepper and brake).
+  - `poses`: 212 working poses (rotation at the retracted radius every 10 deg at Z low and high; extension into
+    every station every 40 mm with and without a wafer), the moving parts against chambers, valves, chucks, pins and
+    the wafers in the cassettes; no interference.
+  - `summary`: the clearances that remain, per station (blade to the wafer below 2.7 mm, carried wafer to the wafer
+    above 2.2 mm, forearm to the slit 3.0 mm, swing to the TC wall 30.9 mm).
+- `fe/results.json`: verification of the solver chain on an alumina cantilever against Euler-Bernoulli (deflection
+  and first mode) at three mesh sizes, then the blade clamped under its clamp bar (three load cases, three meshes)
+  and the extended arm (two meshes). The blade peak stress sits at the clamp edge, a fixed-boundary singularity, so it
+  grows with refinement; displacements and frequencies converge.
+- `drawings/WRH-00x/acceptance.json`: every requirement (station spacing, slit opening, swing envelope, blade
+  outline and pads, joint distances, bearing seats, link heights) measured on the delivered DXF, not on the
+  dimension text. `manifest.json` carries the drafting critique; `rules/rules_WRH-00x.json` the drawing-number rule
+  used by the design review.
+
+## FE simplifications
+
+- The arm links meet only through their bearings; the FE meshes each bearing as a solid steel ring (d to D, width
+  B) with an effective density that gives the CAD bearing mass, so the joints are rigid. Bearing, band and drive
+  compliance are not modelled: the arm frequencies are upper bounds. Pulleys, bands, the elbow post, screws and the
+  clamp are lumped masses at the elbow and the wrist.
+- The arm mesh uses straight-sided C3D10 elements (mid-side nodes on the chords): curved quadratic tets on the small
+  features of the detailed housings folded over (non-positive Jacobian).
+- The blade is meshed without its edge chamfers and pad pockets; the wafer is three point masses at the pads.
+
+## Not in the model
+
+Motor windings and magnets (stators and rotors are annuli with catalogue masses), the knife edges of the CF flanges
+(noted on the drawings), the ferrofluid, cabling, the components on the controller board (a plate in the FreeCAD
+model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM and the frame under the transfer chamber.

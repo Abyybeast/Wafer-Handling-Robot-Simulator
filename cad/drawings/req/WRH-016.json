@@ -1,0 +1,40 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "B1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      54.95,
+      154.95,
+      55.05,
+      355.05
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      244.95,
+      154.95,
+      245.05,
+      355.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "box width 190 (board 170 + 2 x 10)"
+   },
+   "target": {
+    "nominal": 190.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

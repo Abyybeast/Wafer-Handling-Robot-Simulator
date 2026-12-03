@@ -1,0 +1,41 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "D1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "layer": "PHANTOM",
+     "region": [
+      368.9,
+      1153.8000000000002,
+      531.1,
+      1154.1999999999998
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      619.95,
+      703.95,
+      707.75,
+      704.05
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "floor underside z = -30 to the housing foot z = -480"
+   },
+   "target": {
+    "nominal": 450.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

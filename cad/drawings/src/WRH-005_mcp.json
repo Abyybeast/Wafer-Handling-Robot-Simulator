@@ -1,0 +1,222 @@
+{
+ "title": {
+  "title": "TRANSFER ROBOT ARM ASSEMBLY",
+  "subtitle": "2-link arm, belt-slaved wrist, alumina blade",
+  "drawing_no": "WRH-005",
+  "scale": "1:2, 2:1",
+  "material": "see parts list",
+  "mass": "2.31 kg (arm)",
+  "doctype": "Assembly drawing",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "see part drawings"
+ },
+ "parts": [
+  [
+   "1",
+   "1",
+   "Upper arm housing",
+   "WRH-003",
+   "Al 6061-T6"
+  ],
+  [
+   "2",
+   "1",
+   "Upper arm cover",
+   "match-machined with 1",
+   "Al 6061-T6"
+  ],
+  [
+   "3",
+   "1",
+   "Forearm housing",
+   "WRH-004",
+   "Al 6061-T6"
+  ],
+  [
+   "4",
+   "1",
+   "Forearm cover",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "5",
+   "1",
+   "Wrist shaft with blade flange",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "6",
+   "1",
+   "End effector blade",
+   "WRH-002",
+   "Alumina 99.5 %"
+  ],
+  [
+   "7",
+   "1",
+   "Blade clamp bar 48 \u00d7 56 \u00d7 3",
+   "-",
+   "SS 304"
+  ],
+  [
+   "8",
+   "3",
+   "Contact pad \u23008 \u00d7 1.5",
+   "-",
+   "Alumina 99.5 %"
+  ],
+  [
+   "9",
+   "1",
+   "Elbow post",
+   "-",
+   "SS 304"
+  ],
+  [
+   "10",
+   "1",
+   "Pulley P1 \u230050",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "11",
+   "1",
+   "Pulley P2 \u230050",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "12",
+   "1",
+   "Pulley P3 \u230028",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "13",
+   "1",
+   "Pulley P4 \u230056",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "14",
+   "1",
+   "Steel band 6 \u00d7 0.2, P1-P2",
+   "-",
+   "SS 304"
+  ],
+  [
+   "15",
+   "1",
+   "Steel band 3 \u00d7 0.2, P3-P4",
+   "-",
+   "SS 304"
+  ],
+  [
+   "16",
+   "3",
+   "Deep groove ball bearing 61806",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "17",
+   "2",
+   "Deep groove ball bearing 61804",
+   "ISO 15",
+   "Bearing steel"
+  ],
+  [
+   "18",
+   "1",
+   "Drive cap",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "19",
+   "1",
+   "Theta-1 hollow shaft",
+   "WRH-012, item of 21",
+   "17-4PH"
+  ],
+  [
+   "20",
+   "1",
+   "Theta-2 shaft",
+   "WRH-013, item of 21",
+   "17-4PH"
+  ],
+  [
+   "21",
+   "1",
+   "Drive unit (Z, seals, motors)",
+   "WRH-006",
+   "see WRH-006"
+  ],
+  [
+   "22",
+   "7",
+   "Socket head cap screw M3 \u00d7 10",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "23",
+   "6",
+   "Socket head cap screw M4 \u00d7 10",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "24",
+   "8",
+   "Countersunk screw M4 \u00d7 10",
+   "ISO 10642",
+   "A2-70"
+  ],
+  [
+   "25",
+   "5",
+   "Countersunk screw M4 \u00d7 8",
+   "ISO 10642",
+   "A2-70"
+  ],
+  [
+   "26",
+   "6",
+   "Socket head cap screw M6 \u00d7 45",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "27",
+   "8",
+   "Socket head cap screw M8 \u00d7 25",
+   "ISO 4762",
+   "A2-70"
+  ],
+  [
+   "28",
+   "2",
+   "Dowel pin 3 \u00d7 8",
+   "ISO 8734",
+   "Steel, hardened"
+  ]
+ ],
+ "notes_width": 74,
+ "notes": [
+  "1  Links shown in line (theta1 = theta2 = 0), a drawing position outside the working range. Working poses, interference and clearances: cad/checks.json (212 poses, no interference).",
+  "2  Fasteners, dowels and solid shafts not sectioned (ISO 128-44). Bearings in simplified representation (ISO 8826-1).",
+  "3  Fits: bearing seats \u230042 H7 / \u230032 H7 in the housings, shafts \u230030 k5 / \u230020 k5.",
+  "4  P1:P2 = 1:1, P3:P4 = 1:2: the wrist turns -theta2/2 relative to the forearm and keeps the blade radial.",
+  "5  Stainless fasteners A2-70 (ISO 3506-1); no thread-locking compound inside the vacuum chamber.",
+  "6  Adjacent parts (transfer chamber floor, wafer \u2300300 SEMI M1) in long-dash double-dotted narrow lines (ISO 128).",
+  "7  Moving masses from the CAD: upper arm group 1.164 kg, forearm group 0.570 kg, wrist and blade 0.577 kg."
+ ],
+ "S": 2.0
+}

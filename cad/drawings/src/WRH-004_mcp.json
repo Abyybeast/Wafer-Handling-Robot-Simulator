@@ -1,0 +1,126 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 65.0,
+   "y": 308.5,
+   "below": true
+  },
+  {
+   "letter": "B",
+   "x": 245.0,
+   "y": 346.5,
+   "below": true
+  }
+ ],
+ "frames": [
+  {
+   "symbol": "cylindricity",
+   "tolerance": 0.005,
+   "x": 114.0,
+   "y": 314.0,
+   "leader_to": [
+    95.0,
+    321.5
+   ]
+  },
+  {
+   "symbol": "perpendicularity",
+   "tolerance": 0.01,
+   "datums": [
+    "A"
+   ],
+   "x": 208.0,
+   "y": 324.5,
+   "leader_to": [
+    204.0,
+    346.5
+   ]
+  },
+  {
+   "symbol": "position",
+   "tolerance": 0.02,
+   "diameter": true,
+   "datums": [
+    "A",
+    "B"
+   ],
+   "x": 410.0,
+   "y": 377.5,
+   "leader_to": [
+    396.0,
+    367.5
+   ]
+  },
+  {
+   "symbol": "parallelism",
+   "tolerance": 0.02,
+   "datums": [
+    "B"
+   ],
+   "x": 169.0,
+   "y": 375.5,
+   "leader_to": [
+    159.0,
+    363.5
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "x": 436.0,
+   "y": 268.0,
+   "ra": 0.8,
+   "machining": "required",
+   "leader_to": [
+    468.0,
+    229.0
+   ]
+  },
+  {
+   "x": 120.0,
+   "y": 327.5,
+   "ra": 0.4,
+   "machining": "required",
+   "leader_to": [
+    95.0,
+    335.5
+   ]
+  },
+  {
+   "x": 260.0,
+   "y": 363.5,
+   "ra": 1.6,
+   "machining": "required"
+  }
+ ],
+ "general_texture": {
+  "ra": 3.2,
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
+ },
+ "notes_at": [
+  418.0,
+  150.0
+ ],
+ "notes_width": 90,
+ "title": {
+  "title": "FOREARM HOUSING",
+  "subtitle": "Transfer robot, item 3 of WRH-005",
+  "drawing_no": "WRH-004",
+  "scale": "1:1, 2:1",
+  "material": "Al 6061-T6",
+  "mass": "0.324 kg",
+  "texture": "Ra 3.2 general, finer where shown"
+ },
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerances ISO 2768-m.",
+  "2  Material Al 6061-T6 (EN AW-6061 T6), stress relieved before finish machining.",
+  "3  Threads ISO 261 coarse, tolerance class 6H; representation ISO 6410-1.",
+  "4  Break sharp edges 0.2 max. Internal edges R0.5 max.",
+  "5  Clean for vacuum service: no anodizing, no lubricant, vented blind holes not required (covered).",
+  "6  Bearing seats for 61804 (ISO 15)."
+ ],
+ "S": 1.0
+}

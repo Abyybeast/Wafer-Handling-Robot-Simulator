@@ -1,0 +1,20 @@
+{
+ "pack": "wrh-WRH-002",
+ "title": "WRH drawing set, WRH-002",
+ "version": "1",
+ "extends": [
+  "mechanical"
+ ],
+ "override": {
+  "MECH-009": {
+   "params": {
+    "pattern": "\\bWRH-\\d{3}\\b"
+   }
+  },
+  "MECH-004": {
+   "params": {
+    "scale": 1
+   }
+  }
+ }
+}

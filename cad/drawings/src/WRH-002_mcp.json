@@ -1,0 +1,112 @@
+{
+ "datums": [
+  {
+   "letter": "A",
+   "x": 230.0,
+   "y": 372.0,
+   "below": true
+  },
+  {
+   "letter": "B",
+   "x": 146.0,
+   "y": 260.0
+  },
+  {
+   "letter": "C",
+   "x": 86.0,
+   "y": 146.0
+  }
+ ],
+ "frames": [
+  {
+   "symbol": "flatness",
+   "tolerance": 0.05,
+   "x": 110.74958999765713,
+   "y": 380.5,
+   "leader_to": [
+    140.0,
+    374.5
+   ]
+  },
+  {
+   "symbol": "parallelism",
+   "tolerance": 0.03,
+   "datums": [
+    "A"
+   ],
+   "x": 150.0,
+   "y": 380.5,
+   "leader_to": [
+    190.0,
+    374.5
+   ]
+  },
+  {
+   "symbol": "position",
+   "tolerance": 0.05,
+   "diameter": true,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "x": 203.0,
+   "y": 53.41669750802299
+  },
+  {
+   "symbol": "position",
+   "tolerance": 0.1,
+   "diameter": true,
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ],
+   "x": 64.0,
+   "y": 127.0
+  }
+ ],
+ "textures": [
+  {
+   "x": 280.0,
+   "y": 374.5,
+   "ra": 0.8,
+   "machining": "required",
+   "process": "ground"
+  },
+  {
+   "x": 487.5,
+   "y": 337.5,
+   "ra": 0.8,
+   "machining": "required",
+   "leader_to": [
+    487.5,
+    315.0
+   ]
+  }
+ ],
+ "general_texture": {
+  "ra": 1.6,
+  "machining": "required",
+  "x": 356.0,
+  "y": 22.0
+ },
+ "title": {
+  "title": "END EFFECTOR BLADE",
+  "subtitle": "Transfer robot, item 6 of WRH-005",
+  "drawing_no": "WRH-002",
+  "scale": "1:1, 5:1",
+  "material": "Alumina 99.5 % (AD-995)",
+  "mass": "0.435 kg",
+  "tolerances": "Unless otherwise stated \u00b10.1; ISO 8015",
+  "texture": "Ra 1.6 general, Ra 0.8 where shown"
+ },
+ "notes": [
+  "1  Dimensions in mm. Tolerancing ISO 8015. General tolerance unless otherwise stated \u00b10.1 (ground ceramic, design value).",
+  "2  Material alumina 99.5 % (CoorsTek AD-995 or equivalent), fired and diamond ground.",
+  "3  Edges chamfered 0.2 \u00d7 45\u00b0 all round; outer corners R6 unless otherwise stated.",
+  "4  No chips or cracks > 0.1 mm. Clean for vacuum service, particle-free packing.",
+  "5  Pads (3\u00d7 \u23008, WRH-005 item 8) pressed into the pockets, top 1.0 above the blade."
+ ],
+ "S": 1.0
+}
