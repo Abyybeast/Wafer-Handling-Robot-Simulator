@@ -301,6 +301,62 @@
   "qty": 1
  },
  {
+  "group": "efem",
+  "designation": "Atmospheric robot Tazmo MTE-D, home pose (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "EFEM enclosure, 2 mm sheet (envelope, estimate)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "EFEM port frame on the load-lock face, 500 x 470 x 25",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "efem",
+  "designation": "FOUP Entegris A300, 25 wafers (envelope)",
+  "standard": "",
+  "material": "PC",
+  "qty": 3
+ },
+ {
+  "group": "efem",
+  "designation": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "efem",
+  "designation": "Fan filter unit 1500 x 800 x 250 (envelope, estimate)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "Robot track, linear axis 1500 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "Track carriage 300 x 300 x 60 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
   "group": "forearm",
   "designation": "Bearing 61804 (B3a)",
   "standard": "ISO 15 - 61804",

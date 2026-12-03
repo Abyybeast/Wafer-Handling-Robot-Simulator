@@ -95,6 +95,21 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   (PM2 frame x_s 1000 ... 1300, y_s 200 ... 820, z -100 ... 400), 140 mm clear of the viewport ring edge and
   105.4 mm from the PM2 chamber. Gas sticks, valves, the exhaust collar and the facility supply are not modelled
   (`checks.json`, `gas_lines`).
+- **EFEM** (group `efem`, in the cell count, drawn on WRH-017 and left out of the WRH-001 views): every part is an
+  envelope. Three TDK TAS300 Type-E4 load ports (leaflet of July 2018: 472 wide, 493 in front of the BOLTS plane,
+  BOLTS opening 416 × 1189, horizontal datum plane 900 above the floor, which is z = 0 here) at an estimated 505 mm
+  pitch carry Entegris A300 FOUPs (426 × 355 × 338, 8.2 kg with 25 wafers). The enclosure is 1600 wide, 2 mm sheet,
+  1900 high with a fan filter unit envelope on top; its two rear walls lie on the outer door planes of the load
+  locks (r = 925) and a 25 mm frame closes each wall to the lock body, so the hinged doors and their handles stand
+  inside the EFEM. The load-lock axes diverge at 72 deg, so the robot (Tazmo MTE-D as a candidate: arm reach 480,
+  Z 330, independent wrist axis) rides a track at y = -1250. With 300 mm from the wrist to the wafer centre the wrist
+  is 457.2 mm from the track line at a load lock and 457.5 mm at a docked FOUP, 22.5 mm inside the reach; the track
+  needs 1152 mm of its 1200 mm stroke; a wafer turns about the wrist on R450 with 8 mm to the front and rear walls
+  (`checks.json`, `efem`). Smallest gaps to the cell: 5 mm enclosure to the load-lock stands, 7 mm port frame to
+  the door. Open points: the MTE-D table does not say whether its reach includes the end effector (if it does, the
+  590 mm ET-MTE is the next candidate); the FOUP wafer position follows SEMI E47.1 / E15.1, which were not read, and
+  is taken at the middle of the FOUP; the load-port mass is that of the drawn sheet envelope. Not modelled: a
+  powered load-lock door, the end effector, wafer mapping, an aligner, the enclosure frame, facility connections.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -128,7 +143,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](../drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
+| [WRH-001](../drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 42 | 0 |
 | [WRH-002](../drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
 | [WRH-003](../drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
 | [WRH-004](../drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
@@ -144,6 +159,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | [WRH-014](../drawings/WRH-014/WRH-014_sheet.pdf) | Hubs, spacers, end clamps, motor standoff (collective drawing, 1:1 / 2:1) | A1, 1:1, 2:1 | 2 / 2 pass | 0 / 13 | 0 |
 | [WRH-015](../drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
 | [WRH-016](../drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
+| [WRH-017](../drawings/WRH-017/WRH-017_sheet.pdf) | EFEM arrangement: enclosure, 3 load ports with FOUPs, track robot, fan filter unit, with the two load locks; plan B-B and section A-A | A2, 1:10 | 3 / 3 pass | 0 / 1 | 0 |
 
 Standards applied: ISO 5457 (sheet, frame, centring marks, grid), ISO 7200 (title block), ISO 5456-2 (first angle,
 symbol in the title block), ISO 128-20/24 (line types and widths 0.5 / 0.25), ISO 128-44/50 (sections, cutting
@@ -156,7 +172,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1833 pairs); thread
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1988 pairs); thread
     engagement of screws in tapped holes is excluded; no interference.
   - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
     bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the

@@ -56,7 +56,7 @@ for r in ALL:
     validity[r.id] = ok
 print("invalid shapes:", [k for k, v in validity.items() if not v])
 
-STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas")
+STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas", "efem")
 ROBOT_GROUPS = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
 default_phi = G.ST[2]["angle_deg"]                       # PM1, half extended: a readable default pose
 TR, (t1, t2) = G.pose_transforms(default_phi, 0.5 * (D["r_ret"] + D["r_st"]))
@@ -154,6 +154,8 @@ for r in ALL:
         subgroup("Pumps", "Pumps, valves, gauges (envelopes) and fore-vacuum / roughing lines").addObject(o)
     elif r.group == "gas" and not r.station:
         subgroup("Gas", "Gas box and process gas lines").addObject(o)
+    elif r.group == "efem":
+        subgroup("EFEM", "Equipment front end module: enclosure, load ports, FOUPs, track robot").addObject(o)
     elif r.station:
         subgroup(r.station, f"Station {r.station}").addObject(o)
     else:
@@ -483,6 +485,28 @@ gas["box_side_to_pm2_viewport_ring_edge_mm"] = round(D["gas_box_y"] - 60.0, 1)
 gas["runs_over_box_top_mm"] = round(zr - (zb + D["gas_box_h"]), 1)
 gas["box_shell_mass_kg"] = round(by_id["gas_box"].Volume * MAT["SS304"]["rho"] * 1e-9, 2)
 print("gas:", gas)
+# (2d-3) EFEM (design table: efem): wrist reach from the track line to each handoff against the robot's reach, the
+# track stroke, the room to turn a wafer about the wrist, and the smallest gaps from the EFEM to the rest of the cell
+ef_t = G.efem_wrist_targets()
+ef_reach = {k: round(abs(v[1] - D["efem_track_y"]), 1) for k, v in ef_t.items()}
+ef_depth = (D["efem_rear_y"] - D["efem_t"]) - (D["efem_bolts_y"] + D["efem_t"])
+ef_ids = [r.id for r in cell if r.group == "efem"]
+ef_near = []
+for a_ in ef_ids:
+    for r in cell:
+        if r.group != "efem" and by_id[a_].BoundBox.intersect(r.shape.BoundBox):
+            ef_near.append((round(by_id[a_].distToShape(r.shape)[0], 3), f"{a_} to {r.id}"))
+efem = {"wrist_reach_from_track_mm": ef_reach, "reach_limit_mm": D["efem_reach"],
+        "reach_margin_mm": round(D["efem_reach"] - max(ef_reach.values()), 1),
+        "track_stroke_needed_mm": round(max(v[0] for v in ef_t.values()) - min(v[0] for v in ef_t.values()), 1),
+        "track_stroke_available_mm": 1500.0 - 300.0,
+        "wafer_turn_radius_about_wrist_mm": D["efem_ee"] + D["wafer_d"] / 2, "interior_depth_mm": round(ef_depth, 1),
+        "turn_clearance_each_side_mm": round(ef_depth / 2 - (D["efem_ee"] + D["wafer_d"] / 2), 1),
+        "dock_table_z_mm": D["floor_z"] + D["efem_hdp"],
+        "smallest_gaps_mm": {k: v for v, k in sorted(ef_near)[:12]},
+        "mass_kg": {a_: None for a_ in ()}}
+del efem["mass_kg"]
+print("efem:", efem)
 # (2e) lid lifting (design table: lifting): mass and centre of mass of each lid as lifted, the vertical share of each eye
 # bolt from statics (sum F = W, sum F x = W x_c, sum F y = W y_c), the leg tension at the 45 deg sling limit against the
 # DIN 580 F3 rating, the NIOSH bound for a hand lift, and the gap from the TC sling legs (hook above the centre of mass,
@@ -601,7 +625,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "efem": efem, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

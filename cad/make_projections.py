@@ -327,7 +327,7 @@ views = {}
 t_all = time.time()
 # -- WRH-001 general arrangement: robot in PM2 at Z high with a wafer; wafers on the PM1/PM3 chucks
 tr_ga, _ = G.pose_transforms(90.0, D["r_st"], D["z_stroke"])
-ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER)]
+ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER) and r.group != "efem"]      # the EFEM has its own sheet, WRH-017
 ga += [(r, s) for r, s in posed_robot(tr_ga) if not any(f in r.std for f in FASTENER) and not r.id.startswith("brg_")]
 for s in G.ST:
     if s["kind"] == "PM" and s["name"] != "PM2":
@@ -343,6 +343,11 @@ views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_
                              c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub",)})
 views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids | pumps, c_rmin=40.0,
                               c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub", "drive_housing")})
+# -- WRH-017 EFEM arrangement: the EFEM with the two load locks it serves; plan cut at z = 121 as on WRH-001, section on x = 0
+ef = [(r, r.shape) for r in cell if (r.group == "efem" or (r.station or "").startswith("LL")) and not any(f in r.std for f in FASTENER)]
+ef_uns = {r.id for r, _ in ef if (r.group == "efem" and not r.id.startswith(("efem_enclosure", "efem_frame"))) or r.group == "pumps"}
+views["efem_plan"] = make_view("efem_plan", ef, "top", cut=121.0, unsectioned=ef_uns, c_rmin=40.0)
+views["efem_sec_a"] = make_view("efem_sec_a", ef, "right_x", cut=0.0, unsectioned=ef_uns, c_rmin=40.0)
 # -- WRH-005 arm assembly, links in line
 st = straight_pose()
 arm = posed_robot(st)

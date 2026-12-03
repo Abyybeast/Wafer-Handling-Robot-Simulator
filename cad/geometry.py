@@ -1222,8 +1222,92 @@ def gas_parts():
     return R
 
 
+# ------------------------------------------------------------------------------------------------ EFEM (design table: efem)
+EF_YB, EF_YR, EF_T, EF_Z1 = D["efem_bolts_y"], D["efem_track_y"], D["efem_t"], D["efem_z1"]
+EF_LP_X = [(i - (int(D["efem_lp_n"]) - 1) / 2) * D["efem_lp_pitch"] for i in range(int(D["efem_lp_n"]))]
+EF_PLATE = 10.0                                            # load-port mounting plate (estimate, see efem_lp)
+CAT_MASS.update({f"efem_foup{i + 1}": D["efem_foup_m"] for i in range(len(EF_LP_X))})
+CAT_MASS["efem_robot"] = D["efem_robot_m"]
+
+
+def shell_box(x0, x1, y0, y1, z0, z1, t):
+    return cut(box(x0, x1, y0, y1, z0, z1), [box(x0 + t, x1 - t, y0 + t, y1 - t, z0 + t, z1 - t)])
+
+
+def efem_outline():
+    """Outside plan outline of the enclosure, counter-clockwise: front wall on the BOLTS plane, side walls, the two
+    rear walls on the planes r = efem_port_r of the load-lock frames, and the rear centre wall."""
+    hw, yr, rp = D["efem_w"] / 2, D["efem_rear_y"], D["efem_port_r"]
+    a = math.radians(next(s["angle_deg"] for s in ST if s["name"] == "LL-B"))
+    c, s = math.cos(a), math.sin(a)                        # plane x c + y s = rp
+    xi, ys = (rp - yr * s) / c, (rp - hw * c) / s
+    return [(-hw, EF_YB), (hw, EF_YB), (hw, ys), (xi, yr), (-xi, yr), (-hw, ys)]
+
+
+def efem_wrist_targets():
+    """Wrist positions (cell frame, plan) with a wafer at each load-lock cassette centre and in each docked FOUP."""
+    out = {}
+    for s in ST:
+        if s["kind"] == "LL":
+            p = _st(s["angle_deg"], D["r_st"] + D["efem_ee"], 0.0, 0.0)
+            out[s["name"]] = (p.x, p.y)
+    yf = EF_YB - EF_PLATE - D["efem_foup_d"] / 2
+    for i, x in enumerate(EF_LP_X):
+        out[f"FOUP{i + 1}"] = (x, yf + D["efem_ee"])
+    return out
+
+
+def efem_parts():
+    """EFEM in front of the load locks: sheet enclosure, port frames on the lock faces, load ports with FOUPs,
+    track robot (home pose at x = 0) and fan filter unit. Cell frame, floor at Z_FLOOR."""
+    P = efem_outline()
+    n = len(P)
+    t, zf = EF_T, Z_FLOOR
+    walls = []
+    for i in range(n):
+        (x0, y0), (x1, y1) = P[i], P[(i + 1) % n]
+        L = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = -(y1 - y0) / L * t, (x1 - x0) / L * t     # inward normal of a counter-clockwise outline
+        q = [V(x0, y0, zf), V(x1, y1, zf), V(x1 + nx, y1 + ny, zf), V(x0 + nx, y0 + ny, zf)]
+        walls.append(Part.Face(Part.makePolygon(q + [q[0]])).extrude(V(0, 0, EF_Z1 - zf)))
+    top = Part.Face(Part.makePolygon([V(x, y, EF_Z1 - t) for x, y in P] + [V(P[0][0], P[0][1], EF_Z1 - t)])).extrude(V(0, 0, t))
+    rp = D["efem_port_r"]
+    holes = [box(x - D["efem_bolts_w"] / 2, x + D["efem_bolts_w"] / 2, EF_YB - 1.0, EF_YB + t + 1.0,
+                 zf + D["efem_bolts_z0"], zf + D["efem_bolts_z0"] + D["efem_bolts_h"]) for x in EF_LP_X]
+    R = []
+    for s in ST:
+        if s["kind"] != "LL":
+            continue
+        holes.append(rotz(box(rp - 5.0, rp + t + 5.0, -230.0, 242.0, -100.0, 340.0), s["angle_deg"]))
+        fr = cut(box(rp - 25.0, rp, -250.0, 250.0, -115.0, 355.0), [box(rp - 26.0, rp + 1.0, -230.0, 242.0, -100.0, 340.0)])
+        R.append(Rec(f"efem_frame_{s['name']}", "EFEM port frame on the load-lock face, 500 x 470 x 25", "efem", "Al6061-T6", rotz(fr, s["angle_deg"])))
+    R.insert(0, Rec("efem_enclosure", "EFEM enclosure, 2 mm sheet (envelope, estimate)", "efem", "SS304", cut(fuse(walls + [top]), holes)))
+    w, d, h = D["efem_lp_w"], D["efem_lp_d"], D["efem_lp_h"]
+    for i, x in enumerate(EF_LP_X):
+        yp = EF_YB - EF_PLATE
+        plate = cut(box(x - w / 2, x + w / 2, yp, EF_YB, zf, zf + h), [box(x - 190.0, x + 190.0, yp - 1.0, EF_YB + 1.0, 10.0, 330.0)])
+        lp = fuse([plate, shell_box(x - w / 2, x + w / 2, EF_YB - d, yp, -60.0, 0.0, 3.0),
+                   shell_box(x - w / 2, x + w / 2, EF_YB - 330.0, yp, zf, -60.0, 3.0),
+                   shell_box(x - 200.0, x + 200.0, EF_YB, EF_YB + D["efem_lp_back"], zf + 120.0, -20.0, 3.0)])
+        R.append(Rec(f"efem_lp{i + 1}", "FOUP load port TDK TAS300 Type-E4 (envelope)", "efem", "Al6061-T6", lp))
+        R.append(Rec(f"efem_foup{i + 1}", "FOUP Entegris A300, 25 wafers (envelope)", "efem", "PC",
+                     box(x - D["efem_foup_w"] / 2, x + D["efem_foup_w"] / 2, yp - D["efem_foup_d"], yp, 0.0, D["efem_foup_h"])))
+    yr = EF_YR
+    R.append(Rec("efem_track", "Robot track, linear axis 1500 (envelope, estimate)", "efem", "Al6061-T6", shell_box(-750.0, 750.0, yr - 100.0, yr + 100.0, zf, zf + 140.0, 5.0)))
+    R.append(Rec("efem_carriage", "Track carriage 300 x 300 x 60 (envelope, estimate)", "efem", "Al6061-T6", box(-150.0, 150.0, yr - 150.0, yr + 150.0, zf + 140.0, zf + 200.0)))
+    half = D["efem_reach"] / 2
+    robot = fuse([cyl(110.0, 40.0 - (zf + 200.0), 0.0, yr, zf + 200.0),
+                  box(-40.0, half + 40.0, yr - 40.0, yr + 40.0, 40.0, 65.0), cyl(20.0, 5.0, half, yr, 65.0),
+                  box(-40.0, half + 40.0, yr - 40.0, yr + 40.0, 70.0, 95.0), cyl(20.0, 5.0, 0.0, yr, 95.0),
+                  box(-30.0, D["efem_ee"] + 120.0, yr - 50.0, yr + 50.0, 100.0, 103.0)])
+    R.append(Rec("efem_robot", "Atmospheric robot Tazmo MTE-D, home pose (envelope)", "efem", "Al6061-T6", robot))
+    R.append(Rec("efem_ffu", "Fan filter unit 1500 x 800 x 250 (envelope, estimate)", "efem", "SS304",
+                 shell_box(-750.0, 750.0, EF_YB + 60.0, EF_YB + 860.0, EF_Z1, EF_Z1 + 250.0, 2.0)))
+    return R
+
+
 def cell_records():
-    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines() + gas_parts()
+    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines() + gas_parts() + efem_parts()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()

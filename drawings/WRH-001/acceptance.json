@@ -4,8 +4,8 @@
     "dxf_version": "AC1032",
     "path": "D:\\Wafer Handling\\drawings\\WRH-001\\drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "c8dbdf0e339ca9f35757a4601bc6a68dcff2067c21ee4d25c2717e303b9c2958",
-    "size_bytes": 987112
+    "sha256": "4e309f556cec280a26dd9aad5aed6414d1e18f358e4fa7b86898caae648dc9f6",
+    "size_bytes": 987674
   },
   "blocking": [],
   "comparison": [
@@ -92,18 +92,18 @@
   },
   "evidence": {
     "document_id": "f81ab4c8abb14272b452c765abed2461",
-    "measured_at": "2026-12-03T15:09:10.709988+00:00",
-    "revision": 1,
+    "measured_at": "2026-12-03T15:42:40.930753+00:00",
+    "revision": 3,
     "source": "D:\\Wafer Handling\\drawings\\WRH-001\\drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 2862,
+    "artifact_entities": 2864,
     "handles_stable": true,
-    "matched": 2862,
+    "matched": 2864,
     "share": 1.0,
-    "source_entities": 2862,
+    "source_entities": 2864,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -468,7 +468,7 @@
     "document_id": "f81ab4c8abb14272b452c765abed2461",
     "name": "WRH-001_final.dxf",
     "path": "D:\\Wafer Handling\\drawings\\src\\WRH-001_final.dxf",
-    "revision": 1
+    "revision": 3
   },
   "stale": false,
   "stale_reason": null,

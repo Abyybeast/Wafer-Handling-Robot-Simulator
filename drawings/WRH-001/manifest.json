@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "e174acc89efe3d89097dfa06686a50e6cd2f4af967701392a377bc862e0fe679",
+      "sha256": "c264fbe85ca8230a82cb1ddf8a01268cfa07f18e8271fe8a67bd0a48d1a7b7c5",
       "size_bytes": 12268,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "c8dbdf0e339ca9f35757a4601bc6a68dcff2067c21ee4d25c2717e303b9c2958",
-      "size_bytes": 987112,
+      "sha256": "4e309f556cec280a26dd9aad5aed6414d1e18f358e4fa7b86898caae648dc9f6",
+      "size_bytes": 987674,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "2fe367537987397e59ee46701c7fcb5894479c4e992daabc92fce7f734709c1e",
-      "size_bytes": 1342438,
+      "sha256": "d888ac8d7aba36758360ee5d443d44d90e7049f60ec2d34b9393463cc633cb09",
+      "size_bytes": 1367778,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "d8a3972310fdb26f5f2a8218854f2a3259fb968a4aaa1f14dd4fe5ba3e7bd794",
-      "size_bytes": 151188,
+      "sha256": "c0604ce6b49ec4980734c3e3b53ac620366d7eece16d9b6025c221c0385a8c48",
+      "size_bytes": 151697,
       "status": "created"
     }
   ],
@@ -1211,7 +1211,7 @@
         "displayed_text": "5× 72°",
         "displayed_value": 72.0,
         "geometric_value": null,
-        "handle": "1416",
+        "handle": "1418",
         "layer": "DIM",
         "measurement": 72.00000000000001,
         "reason": "dimension type 5 is not bound",
@@ -1221,9 +1221,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "1416"
+        "1418"
       ],
-      "message": "Dimension 1416 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "message": "Dimension 1418 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
     },
     {
@@ -1234,7 +1234,7 @@
         "displayed_text": "18°",
         "displayed_value": 18.0,
         "geometric_value": null,
-        "handle": "14C2",
+        "handle": "14C4",
         "layer": "DIM",
         "measurement": 17.999999999999982,
         "reason": "dimension type 5 is not bound",
@@ -1244,9 +1244,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "14C2"
+        "14C4"
       ],
-      "message": "Dimension 14C2 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "message": "Dimension 14C4 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
     },
     {
@@ -1257,7 +1257,7 @@
         "displayed_text": "Ø400",
         "displayed_value": 400.0,
         "geometric_value": null,
-        "handle": "1F41",
+        "handle": "1F43",
         "layer": "DIM",
         "measurement": 399.9999999999999,
         "reason": "3 coincident circles under the dimension",
@@ -1267,9 +1267,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "1F41"
+        "1F43"
       ],
-      "message": "Dimension 1F41 (Model): not checked against geometry (ambiguous: 3 coincident circles under the dimension) - never a pass",
+      "message": "Dimension 1F43 (Model): not checked against geometry (ambiguous: 3 coincident circles under the dimension) - never a pass",
       "severity": "info"
     }
   ],
@@ -1283,14 +1283,14 @@
     "document_id": "f81ab4c8abb14272b452c765abed2461",
     "name": "WRH-001_final.dxf",
     "path": "D:\\Wafer Handling\\drawings\\src\\WRH-001_final.dxf",
-    "revision": 1
+    "revision": 3
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-03T15:09:10.733906+00:00",
+  "generated_at": "2026-12-03T15:42:40.962350+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -1303,10 +1303,10 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 2862
+        "Model": 2864
       },
       "source": {
-        "Model": 2862
+        "Model": 2864
       }
     },
     "differences": [],
@@ -1317,10 +1317,10 @@
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 2862,
-      "old_entities": 2862,
+      "new_entities": 2864,
+      "old_entities": 2864,
       "removed": 0,
-      "unchanged": 2862
+      "unchanged": 2864
     },
     "tolerance": 1e-06
   },
@@ -1351,13 +1351,13 @@
     ],
     "not_checked": [],
     "reason": null,
-    "records": 2862,
+    "records": 2864,
     "spaces": [
       "Model",
       "Layout1"
     ]
   },
-  "report_hash": "e174acc89efe3d89097dfa06686a50e6cd2f4af967701392a377bc862e0fe679",
+  "report_hash": "c264fbe85ca8230a82cb1ddf8a01268cfa07f18e8271fe8a67bd0a48d1a7b7c5",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -1382,18 +1382,18 @@
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 1282.88,
-    "export_dxf_ms": 201.87,
-    "export_pdf_ms": 6577.43,
-    "export_png_ms": 4738.71,
-    "source_ms": 819.1,
-    "total_ms": 20200.56,
-    "validation_ms": 6197.72
+    "acceptance_ms": 2061.32,
+    "export_dxf_ms": 333.89,
+    "export_pdf_ms": 10727.74,
+    "export_png_ms": 8047.46,
+    "source_ms": 1305.27,
+    "total_ms": 33464.86,
+    "validation_ms": 10446.97
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "d5261e43287b3e08a070759b920160d04c6a6bc3b6fbb5a2d724a501d11ff6f7",
+    "sha256": "6dc6bd7af2e3f806eae2d7daa11222eb1b692345246f0a342f602f2515531c43",
     "size_bytes": 26180,
     "status": "created"
   },

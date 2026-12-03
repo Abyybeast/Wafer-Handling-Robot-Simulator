@@ -5,9 +5,9 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 
 ## Where the model stands
 
-- `cad/WaferRobotCell.FCStd`: 474 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+- `cad/WaferRobotCell.FCStd`: 487 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
   `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
-- `cad/checks.json`: 474 valid shapes; 0 interferences among 1833 touching part pairs (203 screw-in-thread overlaps
+- `cad/checks.json`: 487 valid shapes; 0 interferences among 1988 touching part pairs (203 screw-in-thread overlaps
   excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
 - Added in the last pass, so the cell no longer floats in space:
   - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
@@ -81,7 +81,12 @@ In order of what a reviewer would notice first:
    its own stand beside the PM2 viewport (lines 722 / 1044 / 1441 mm; the PM3 run of 1299 mm needs one clamp at the
    914 mm spacing, clamps not modelled); WRH-001 shows them (item 28, note 10) and is delivered again: requirements
    5 / 5, critique 0 errors / 42 warnings, 0 overlaps.
-6. An EFEM in front of the load-lock doors.
+6. ~~An EFEM in front of the load-lock doors~~: done as envelopes, 2 mm sheet enclosure on the two door planes, three
+   TDK TAS300 load ports with Entegris A300 FOUPs, a Tazmo MTE-D class robot on a 1500 mm track (wrist reach 457.5 of
+   480 mm, stroke 1152 of 1200 mm), fan filter unit; new sheet WRH-017: requirements 3 / 3, critique 0 errors /
+   1 warning, 0 overlaps. WRH-001 carries note 11 and is delivered again: 5 / 5, 0 errors / 42 warnings, 0 overlaps.
+   Open: confirm the robot reach definition with the vendor, read SEMI E47.1 / E15.1 for the FOUP wafer position,
+   replace the hinged load-lock doors by powered doors.
 7. Cable routing from the drive's electronics box.
 
 Each new part follows the same steps: a row in `cad/design.py` with its source, the solid in `cad/geometry.py`
@@ -94,7 +99,7 @@ Each new part follows the same steps: a row in `cad/design.py` with its source, 
 git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator "D:\Wafer Handling"
 ```
 
-1. Python 3.11+: `pip install -r requirements.txt`, then `python -m pytest` (98 tests).
+1. Python 3.11+: `pip install -r requirements.txt`, then `python -m pytest` (99 tests).
 2. FreeCAD 1.0 from freecad.org (a per-user install goes to `%LOCALAPPDATA%\Programs\FreeCAD 1.0\bin`, not
    `C:\Program Files`). From the repository root:
    - model: `"C:\Program Files\FreeCAD 1.0\bin\freecadcmd.exe" -c "exec(open('cad/build_model.py').read())"`

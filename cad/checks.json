@@ -1,13 +1,13 @@
 {
  "validity": {
-  "shapes": 474,
+  "shapes": 487,
   "invalid": []
  },
  "assembly_fit": {
-  "pairs_tested": 1833,
+  "pairs_tested": 1988,
   "thread_engagement": 203,
   "interference": [],
-  "elapsed_s": 24.5
+  "elapsed_s": 32.5
  },
  "poses": [],
  "drive": {
@@ -53,7 +53,7 @@
    "brake_Nm": 2.0,
    "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
   },
-  "elapsed_s": 21.8
+  "elapsed_s": 39.7
  },
  "summary": {
   "poses_checked": 212,
@@ -273,6 +273,37 @@
    "runs_over_box_top_mm": 80.0,
    "box_shell_mass_kg": 20.49
   },
+  "efem": {
+   "wrist_reach_from_track_mm": {
+    "LL-A": 457.2,
+    "LL-B": 457.2,
+    "FOUP1": 457.5,
+    "FOUP2": 457.5,
+    "FOUP3": 457.5
+   },
+   "reach_limit_mm": 480.0,
+   "reach_margin_mm": 22.5,
+   "track_stroke_needed_mm": 1152.1,
+   "track_stroke_available_mm": 1200.0,
+   "wafer_turn_radius_about_wrist_mm": 450.0,
+   "interior_depth_mm": 916.0,
+   "turn_clearance_each_side_mm": 8.0,
+   "dock_table_z_mm": 0.0,
+   "smallest_gaps_mm": {
+    "efem_frame_LL-A to LL-A/ll_chamber": 0.0,
+    "efem_frame_LL-A to LL-A/ll_lid": 0.0,
+    "efem_frame_LL-B to LL-B/ll_chamber": 0.0,
+    "efem_frame_LL-B to LL-B/ll_lid": 0.0,
+    "efem_enclosure to LL-A/stand": 5.0,
+    "efem_enclosure to LL-B/stand": 5.0,
+    "efem_frame_LL-A to LL-A/ll_door": 7.0,
+    "efem_frame_LL-B to LL-B/ll_door": 7.0,
+    "efem_enclosure to LL-A/ll_door": 10.0,
+    "efem_enclosure to LL-B/ll_door": 10.0,
+    "efem_enclosure to LL-A/foot3": 25.0,
+    "efem_enclosure to LL-A/foot4": 25.0
+   }
+  },
   "lid_lifting": {
    "TC": {
     "parts": 14,
@@ -376,8 +407,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 474,
+  "parts": 487,
   "robot_parts": 200,
-  "elapsed_s": 436.6
+  "elapsed_s": 608.7
  }
 }

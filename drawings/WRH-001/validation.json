@@ -915,7 +915,7 @@
         "displayed_text": "5× 72°",
         "displayed_value": 72.0,
         "geometric_value": null,
-        "handle": "1416",
+        "handle": "1418",
         "layer": "DIM",
         "measurement": 72.00000000000001,
         "reason": "dimension type 5 is not bound",
@@ -925,9 +925,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "1416"
+        "1418"
       ],
-      "message": "Dimension 1416 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "message": "Dimension 1418 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
     },
     {
@@ -938,7 +938,7 @@
         "displayed_text": "18°",
         "displayed_value": 18.0,
         "geometric_value": null,
-        "handle": "14C2",
+        "handle": "14C4",
         "layer": "DIM",
         "measurement": 17.999999999999982,
         "reason": "dimension type 5 is not bound",
@@ -948,9 +948,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "14C2"
+        "14C4"
       ],
-      "message": "Dimension 14C2 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "message": "Dimension 14C4 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
     },
     {
@@ -961,7 +961,7 @@
         "displayed_text": "Ø400",
         "displayed_value": 400.0,
         "geometric_value": null,
-        "handle": "1F41",
+        "handle": "1F43",
         "layer": "DIM",
         "measurement": 399.9999999999999,
         "reason": "3 coincident circles under the dimension",
@@ -971,9 +971,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "1F41"
+        "1F43"
       ],
-      "message": "Dimension 1F41 (Model): not checked against geometry (ambiguous: 3 coincident circles under the dimension) - never a pass",
+      "message": "Dimension 1F43 (Model): not checked against geometry (ambiguous: 3 coincident circles under the dimension) - never a pass",
       "severity": "info"
     }
   ],
@@ -992,10 +992,10 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 2862
+        "Model": 2864
       },
       "source": {
-        "Model": 2862
+        "Model": 2864
       }
     },
     "differences": [],
@@ -1006,10 +1006,10 @@
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 2862,
-      "old_entities": 2862,
+      "new_entities": 2864,
+      "old_entities": 2864,
       "removed": 0,
-      "unchanged": 2862
+      "unchanged": 2864
     },
     "tolerance": 1e-06
   },

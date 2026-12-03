@@ -3309,5 +3309,118 @@
    }
   ]
  },
+ "efem": {
+  "material": "SS304",
+  "mass_by_material_kg": {
+   "SS304": 232.124169,
+   "Al6061-T6": 208.199502,
+   "PC": 24.6
+  },
+  "volume_cm3": 266808.8321612705,
+  "mass_kg": 464.92367016330496,
+  "com_mm": [
+   0.4300642612746103,
+   -1438.3339948699022,
+   56.22587107348726
+  ],
+  "inertia_com_kg_m2": [
+   [
+    288.3102179852869,
+    0.1139393649480932,
+    0.004767380756972594
+   ],
+   [
+    0.1139393649480932,
+    317.1423366799235,
+    -16.279386365002914
+   ],
+   [
+    0.004767380756972594,
+    -16.279386365002914,
+    202.3265444652899
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 1164.1628955031945,
+  "components": [
+   {
+    "id": "efem_enclosure",
+    "label": "EFEM enclosure, 2 mm sheet (envelope, estimate)",
+    "material": "SS304",
+    "mass_kg": 175.650057
+   },
+   {
+    "id": "efem_frame_LL-A",
+    "label": "EFEM port frame on the load-lock face, 500 x 470 x 25",
+    "material": "Al6061-T6",
+    "mass_kg": 1.8441
+   },
+   {
+    "id": "efem_frame_LL-B",
+    "label": "EFEM port frame on the load-lock face, 500 x 470 x 25",
+    "material": "Al6061-T6",
+    "mass_kg": 1.8441
+   },
+   {
+    "id": "efem_lp1",
+    "label": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 38.633134
+   },
+   {
+    "id": "efem_foup1",
+    "label": "FOUP Entegris A300, 25 wafers (envelope)",
+    "material": "PC",
+    "mass_kg": 8.2
+   },
+   {
+    "id": "efem_lp2",
+    "label": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 38.633134
+   },
+   {
+    "id": "efem_foup2",
+    "label": "FOUP Entegris A300, 25 wafers (envelope)",
+    "material": "PC",
+    "mass_kg": 8.2
+   },
+   {
+    "id": "efem_lp3",
+    "label": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 38.633134
+   },
+   {
+    "id": "efem_foup3",
+    "label": "FOUP Entegris A300, 25 wafers (envelope)",
+    "material": "PC",
+    "mass_kg": 8.2
+   },
+   {
+    "id": "efem_track",
+    "label": "Robot track, linear axis 1500 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 14.0319
+   },
+   {
+    "id": "efem_carriage",
+    "label": "Track carriage 300 x 300 x 60 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 14.58
+   },
+   {
+    "id": "efem_robot",
+    "label": "Atmospheric robot Tazmo MTE-D, home pose (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 60.0
+   },
+   {
+    "id": "efem_ffu",
+    "label": "Fan filter unit 1500 x 800 x 250 (envelope, estimate)",
+    "material": "SS304",
+    "mass_kg": 56.474112
+   }
+  ]
+ },
  "_frames": "robot groups in local frames: upper_arm origin at the shoulder, forearm at the elbow, wrist/blade/pads at the wrist (x toward the wafer), wafer at its centre; z absolute. fe_solid_mass_kg: the part of the group meshed in the FE study (the rest is lumped at the joints)"
 }

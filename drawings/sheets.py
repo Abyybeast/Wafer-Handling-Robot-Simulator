@@ -569,14 +569,15 @@ def wrh001():
                 "10  Process gas: one 316L line 6.35 × 0.89 per process module, from the gas box beside the PM2 viewport over the "
                 "lids at z = 480 to the lid inlet through a DN 16 ISO-KF / 1/4 in VCR adaptor (INFICON 211-362). Bends R19.05; "
                 "clamps every 914 at most, not modelled. The box 620 × 300 × 500 is an estimated envelope; gas sticks not modelled "
-                "(cad/design.py, gas)."]
+                "(cad/design.py, gas).",
+                "11  EFEM in front of the load-lock doors (enclosure, 3 load ports, track robot): not shown here, see WRH-017."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
                                            "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps", "gas"))
     mcp = {"title": {"title": "CLUSTER TOOL GENERAL ARRANGEMENT", "subtitle": "1 transfer chamber, 3 process modules, 2 load locks",
                      "drawing_no": "WRH-001", "scale": "1:10", "material": "see parts list", "mass": f"{m_tot:.0f} kg", "doctype": "General arrangement",
                      "tolerances": "ISO 2768-m, tolerancing ISO 8015", "texture": "see part drawings"},
-           "parts": parts, "notes_width": 74, "notes_at": (270.0, 190.0)}
+           "parts": parts, "notes_width": 74, "notes_at": (270.0, 200.0)}
     R = sh.require
     pm1, pm3 = rot(rst, 0, ang["PM1"]), rot(rst, 0, ang["PM3"])
     ring = lambda c: {"kind": "predicate", "type": "circle", "region": region(PL, c[0] - 171, c[1] - 171, c[0] + 171, c[1] + 171, 1.0),
@@ -596,7 +597,77 @@ def wrh001():
     return sh, mcp
 
 
-SHEETS = {"WRH-001": wrh001, "WRH-002": wrh002, "WRH-003": wrh003, "WRH-004": wrh004, "WRH-005": wrh005}
+# ================================================================================================ WRH-017 EFEM arrangement
+EF_ITEMS = [(1, 1, "EFEM enclosure, sheet 2 (envelope)", "estimate, cad/design.py", "SS 304"),
+            (2, 2, "Port frame 500 × 470 × 25", "-", "Al 6061-T6"),
+            (3, 3, "FOUP load port (envelope)", "TDK TAS300 Type-E4", "-"),
+            (4, 3, "FOUP, 25 wafers (envelope)", "Entegris A300", "PC"),
+            (5, 1, "Atmospheric robot, R / T / W / Z (envelope)", "Tazmo MTE-D (candidate)", "-"),
+            (6, 1, "Robot track 1500 with carriage (envelope)", "estimate, cad/design.py", "Al 6061-T6"),
+            (7, 1, "Fan filter unit 1500 × 800 × 250 (envelope)", "estimate, cad/design.py", "SS 304"),
+            (8, 2, "Load lock with atmospheric door", "WRH-001, items 9 to 13", "see WRH-001")]
+
+
+def wrh017():
+    S = 10.0
+    sh = Sheet("WRH-017", "EFEM ARRANGEMENT", "A2", S)
+    yb, yr, hw = D["efem_bolts_y"], D["efem_track_y"], D["efem_w"] / 2
+    lpw, lpd, pitch = D["efem_lp_w"], D["efem_lp_d"], D["efem_lp_pitch"]
+    zf = D["floor_z"]
+    PL = sh.view("efem_plan", 1400.0, 4000.0, mark_min_r=40.0)
+    PA = sh.view("efem_sec_a", 5300.0, 2550.0, mark_min_r=40.0)
+    sh.label("B-B", PL(0, -130))
+    sh.label("A-A", PA(-1300, D["efem_z1"] + 300))
+    sh.cutting_plane(PL(0, -330), PL(0, yb - lpd - 60), "A", (-1, 0))
+    sh.cutting_plane(PA(yb - lpd - 110, 121), PA(-330, 121), "B", (0, -1))
+    sh.line(PL(-hw - 60, yr), PL(hw + 60, yr), "CENTER")                       # track line
+    # plan dimensions
+    sh.dim_lin(PL(-hw, yb), PL(hw, yb), base=PL(0, yb - lpd - 190), angle=0)
+    sh.dim_lin(PL(0, yb - lpd), PL(pitch, yb - lpd), base=PL(0, yb - lpd - 110), angle=0)
+    sh.dim_lin(PL(-pitch - lpw / 2, yb - lpd), PL(-pitch + lpw / 2, yb - lpd), base=PL(0, yb - lpd - 110), angle=0)
+    sh.dim_lin(PL(hw, yb), PL(hw, yr), base=PL(hw + 110, 0), angle=90)
+    sh.dim_lin(PL(hw, yr), PL(hw, D["efem_rear_y"]), base=PL(hw + 110, 0), angle=90)
+    sh.dim_lin(PL(-hw, yb), PL(-hw, yb - lpd), base=PL(-hw - 110, 0), angle=90)
+    # section dimensions (u = y, v = z)
+    sh.dim_lin(PA(yb - lpd, zf), PA(yb - lpd, 0.0), base=PA(yb - lpd - 110, 0), angle=90)
+    sh.dim_lin(PA(yb, zf), PA(yb, D["efem_z1"]), base=PA(yb - lpd - 220, 0), angle=90)
+    sh.dim_lin(PA(yb - lpd, D["efem_foup_h"]), PA(yb - lpd, 0.0), base=PA(yb - lpd - 110, 0), angle=90)
+    # balloons, ISO 6433
+    for n, c, t in ((1, (-1000, -1450), (-hw, -1450)), (3, (-1000, -2200), (-pitch - 200, -2240)), (4, (-1000, -1950), (-pitch - 150, -1950)),
+                    (5, (1100, -1130), (90, -1290)), (6, (1100, -1500), (700, -1330)), (2, (1100, -560), (700, -660)),
+                    (8, (1100, -330), (600, -500))):
+        balloon(sh, n, PL(*c), PL(*t))
+    for n, c, t in ((7, (-600, 1150), (-960, 1125)), (1, (-600, 800), (-900, 760)), (5, (-1500, 520), (-1250, 70)),
+                    (8, (-350, 680), (-480, 380))):
+        balloon(sh, n, PA(*c), PA(*t))
+    sh.notes = ["1  EFEM in front of the two load locks of the cluster tool WRH-001; plan B-B cut at z = 121 as on WRH-001, section A-A on "
+                "the plane x = 0. z = 0 on the transfer-chamber floor, floor at z = -900. Robot at its home pose at x = 0, no wafer.",
+                "2  Every EFEM part is an envelope. Load port: TDK TAS300 Type-E4 leaflet (July 2018): width 472, 493 in front of the BOLTS "
+                "plane, horizontal datum plane 900 above the floor, BOLTS opening 416 × 1189. FOUP: Entegris A300, 426 × 355 × 338, 8.2 kg "
+                "with 25 wafers. Load-port pitch 505 is an estimate (cad/design.py, efem).",
+                "3  Robot: Tazmo MTE-D as a candidate, arm reach 480, Z stroke 330, independent wrist axis W; body and link sizes are "
+                "estimates. It rides a track at y = -1250 because the load-lock axes diverge at 72 deg. Wrist to wafer centre 300.",
+                "4  Reach from the track line to the wrist: 457.2 at a load lock (wafer at the cassette centre), 457.5 at a docked FOUP; "
+                "track stroke needed 1152 of 1200. A wafer turns about the wrist on R450 inside the 916 deep enclosure (cad/checks.json, efem).",
+                "5  The two rear walls lie on the outer door planes of the load locks (r = 925); a 25 frame closes each to the lock body. "
+                "The hinged doors are the manual doors of WRH-001; a powered door, the robot end effector, wafer mapping, an aligner, "
+                "the enclosure frame and the facility connections are not modelled."]
+    parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in EF_ITEMS]
+    mcp = {"title": {"title": "EFEM ARRANGEMENT", "subtitle": "Enclosure, 3 load ports, track robot; front end of WRH-001",
+                     "drawing_no": "WRH-017", "scale": "1:10", "material": "see parts list", "mass": f"{MP['efem']['mass_kg']:.0f} kg",
+                     "doctype": "General arrangement", "tolerances": "ISO 2768-m, tolerancing ISO 8015", "texture": "-"},
+           "parts": parts, "notes_width": 74, "notes_at": (255.0, 150.0)}
+    R = sh.require
+    vline = lambda x, y: {"kind": "predicate", "type": "line", "region": line_region(sh, "GEOMETRY", PL(x, y), False, 0.2)}
+    R("F1", "distance", D["efem_w"], [vline(-hw, -1500.0), vline(hw, -1500.0)], "efem_w = 1600 (outside width of the enclosure, plan B-B)")
+    R("F2", "distance", pitch, [vline(-lpw / 2, yb - lpd + 40.0), vline(pitch - lpw / 2, yb - lpd + 40.0)],
+      "efem_lp_pitch = 505 (left edges of load ports 2 and 3, plan B-B)")
+    fw = D["efem_foup_w"] / 2
+    R("F3", "distance", D["efem_foup_w"], [vline(-fw, yb - 200.0), vline(fw, yb - 200.0)], "efem_foup_w = 426 (FOUP on load port 2, plan B-B; Entegris A300)")
+    return sh, mcp
+
+
+SHEETS = {"WRH-001": wrh001, "WRH-002": wrh002, "WRH-003": wrh003, "WRH-004": wrh004, "WRH-005": wrh005, "WRH-017": wrh017}
 
 
 def main(ids):
