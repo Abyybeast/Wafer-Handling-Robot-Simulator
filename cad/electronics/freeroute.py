@@ -40,6 +40,7 @@ TAG = os.environ.get("ROUTE_TAG", "-fr")
 PASSES = int(os.environ.get("FR_PASSES", "30"))
 TIMEOUT = int(os.environ.get("FR_TIMEOUT_S", "5400"))
 WORK = os.environ.get("FR_WORK", os.path.join(gen_pcb.OUT, "freerouting"))
+IN4_POWER = os.environ.get("FR_IN4", "power") == "power"
 _PW = os.path.join(gen_pcb.OUT, f"route_report{SRC}.json")
 # bootstrap nets route.py could not finish go to Freerouting at 0.2 mm, from the vias route.py placed for them
 REDO = {f.split(":")[0] for f in (json.load(open(_PW)).get("failed", []) if os.path.exists(_PW) else [])
@@ -103,7 +104,13 @@ def edit_dsn(text, nets):
     reads a plane on a signal layer as solid copper, so no via could pass the +24 V area of In4 (driver band,
     regulator column, connector band); KiCad fills the zone around vias, so that plane becomes a wire keep-out on In4."""
     m = re.search(r"    \(plane \+24V \(polygon In4\.Cu 0 (.*?)\)\)\n", text, re.S)
-    text = text.replace(m.group(0), f'    (wire_keepout plane24 (polygon In4.Cu 0 {m.group(1)}))\n', 1)
+    if IN4_POWER:
+        # Freerouting 1.9.0 also kept vias out of a wire keep-out, so the logic pins of the bridges, which sit inside
+        # the +24 V area, could only leave on F.Cu. In4 as a power layer: no tracks on it, vias anywhere.
+        text = text.replace(m.group(0), "", 1)
+        text = re.sub(r"(\(layer In4\.Cu\n      \(type )signal\)", r"\1power)", text, count=1)
+    else:
+        text = text.replace(m.group(0), f'    (wire_keepout plane24 (polygon In4.Cu 0 {m.group(1)}))\n', 1)
     text = re.sub(r"    \(plane GND \(polygon In1\.Cu [^)]*\)\)\n", "", text, count=1)
     drop = {n for n in nets if done_by_route_py(n)}
     for n in drop:
@@ -179,6 +186,14 @@ def add_session(board, ses, nets_by_name):
     return nt, nv
 
 
+def track_key(t):
+    p = t.GetPosition() if t.Type() == pcbnew.PCB_VIA_T else None
+    if p is not None:
+        return ("v", t.GetNetname(), round(p.x / 1e3), round(p.y / 1e3))
+    a, b = sorted([(round(t.GetStart().x / 1e3), round(t.GetStart().y / 1e3)), (round(t.GetEnd().x / 1e3), round(t.GetEnd().y / 1e3))])
+    return ("t", t.GetLayer(), t.GetNetname(), a, b)
+
+
 def ground_pour(board, gnd):
     for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board)
@@ -214,6 +229,12 @@ def main():
     src = os.path.join(gen_pcb.OUT, f"wrh-e01{SRC}.kicad_pcb")
     board = pcbnew.LoadBoard(src)
     nets = {n.GetNetname(): n for n in board.GetNetsByName().values() if n.GetNetname()}
+    lock_from = os.environ.get("FR_LOCK_FROM")
+    if lock_from:                                   # a routed board again: the route.py copper of that board stays fixed
+        ref = pcbnew.LoadBoard(os.path.join(gen_pcb.OUT, f"wrh-e01{lock_from}.kicad_pcb"))
+        keys = {track_key(t) for t in ref.GetTracks()}
+        for t in board.GetTracks():
+            t.SetLocked(track_key(t) in keys)
     nc = board.GetDesignSettings().m_NetSettings.m_DefaultNetClass
     nc.SetTrackWidth(MM(0.2))
     nc.SetViaDiameter(MM(0.45))
@@ -244,13 +265,17 @@ def main():
     elapsed = time.time() - t0
     if not os.path.exists(ses):
         sys.exit("Freerouting wrote no session file; see " + log.name)
+    # the session holds every wire Freerouting may move (all but the fixed ones): the earlier free copper of the nets it
+    # routed goes, the session's goes in. route.py's copper is locked and stays.
+    for t in list(board.GetTracks()):
+        if not t.IsLocked() and not done_by_route_py(t.GetNetname()):
+            board.Remove(t)
     nt, nv = add_session(board, ses, nets)
-    ground_pour(board, nets["GND"])
+    if not any(z.GetNetname() == "GND" and z.GetLayer() == pcbnew.F_Cu for z in board.Zones()):
+        ground_pour(board, nets["GND"])
     for fp in board.GetFootprints():
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)
-    for t in board.GetTracks():
-        t.SetLocked(False)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     out = os.path.join(gen_pcb.OUT, f"wrh-e01{TAG}.kicad_pcb")
     board.Save(out)

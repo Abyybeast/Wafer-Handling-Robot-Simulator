@@ -85,6 +85,7 @@ BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no m
 # ROUTE_ONLY=power: route the planes, the 0.8 mm motor and bridge nets and the 0.5 mm supplies, lock that copper and
 # leave the signals and the logic supplies (+3V3, +5V) to Freerouting (freeroute.py); no outer ground pour yet
 POWER_ONLY = os.environ.get("ROUTE_ONLY", "") == "power"
+PROTECT_SH = os.environ.get("ROUTE_PROTECT_SH", "1") == "1"
 
 
 def is_bridge(fp):
@@ -825,6 +826,8 @@ class Router:
         for net, pl in self.pads.items():
             if net in PLANES or len(pl) < 2 or left_to_freerouting(net):
                 continue
+            sense = {(f.GetReference(), q.GetNumber()) for f, q in self.kelvin(net)[0]}
+            pl = [x for x in pl if (x[0].GetReference(), x[1].GetNumber()) not in sense]   # shunt nodes: pin to shunt
             xs = [mm(p.GetPosition().x) for _, p in pl]
             ys = [mm(p.GetPosition().y) for _, p in pl]
             span = max(xs) - min(xs) + max(ys) - min(ys)
@@ -855,8 +858,13 @@ class Router:
             if probe is None:
                 self.report["failed"].append(key + " (no probe path)")
                 continue
-            bl = self.blockers(net, probe, w)
+            bl_all = self.blockers(net, probe, w)
+            # shunt nodes (pin to shunt, a few mm) are not ripped by the motor tracks, which have room to go around
+            bl = {b for b in bl_all if not (b.startswith("SH") and not net.startswith("SH"))} if PROTECT_SH else bl_all
             self.congest(net, probe, w)
+            if bl_all and not bl:
+                self.report["failed"].append(key + " (behind a shunt node)")
+                continue
             if not bl:                                      # the search ran out of budget, not of space
                 self.rip(net)
                 path_ok = self.route_net_budget(net)
