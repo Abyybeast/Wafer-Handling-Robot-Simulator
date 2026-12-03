@@ -252,7 +252,8 @@ def main():
     legacy = os.path.basename(JAR).startswith("freerouting-1.")
     if legacy:                                              # 1.x has no headless mode
         cmd = ["xvfb-run", "-a", "java", "-Xmx3g", f"-Djava.io.tmpdir={WORK}", "-jar", os.path.abspath(JAR),
-               "-de", dsn, "-do", ses, "-mp", str(PASSES)]
+               "-de", dsn, "-do", ses, "-mp", str(PASSES),
+               "-oit", os.environ.get("FR_OIT", "0.005")]          # optimizer stops below 0.5 % gain per pass
     else:
         settings(os.path.join(WORK, "freerouting"))
         cmd = ["java", "-Xmx4g", f"-Djava.io.tmpdir={WORK}", "-jar", os.path.abspath(JAR), "-de", dsn, "-do", ses,

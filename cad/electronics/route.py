@@ -85,7 +85,7 @@ BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no m
 # ROUTE_ONLY=power: route the planes, the 0.8 mm motor and bridge nets and the 0.5 mm supplies, lock that copper and
 # leave the signals and the logic supplies (+3V3, +5V) to Freerouting (freeroute.py); no outer ground pour yet
 POWER_ONLY = os.environ.get("ROUTE_ONLY", "") == "power"
-PROTECT_SH = os.environ.get("ROUTE_PROTECT_SH", "1") == "1"
+PROTECT_SH = os.environ.get("ROUTE_PROTECT_SH", "0") == "1"   # on: 22 failures on this board (pw12) against 3 without
 
 
 def is_bridge(fp):
@@ -437,14 +437,23 @@ class Router:
                 sig = width_of(net) == W_SIG and net not in PLANES
                 if left_to_freerouting(net):                     # Freerouting makes its own fan-out
                     continue
-                stagger = early(net) or (net == "+24V" and is_bridge(fp))
+                shunt_node = net.startswith("SH") and is_bridge(fp)
+                stagger = early(net) or (net == "+24V" and is_bridge(fp)) or shunt_node
                 if stagger:
                     # DRV8412 power side: PVDD and bootstrap pins alternate (32 +24V, 33 BST_B, 34 BST_C, 35 +24V), so
                     # their vias go in two rows, 0.6 and 1.5 mm beyond the pad: 1.1 mm between neighbouring vias.
                     # by pin number, so all three bridges get the same pattern (even pins near, odd pins far)
                     L_s = 0.6 if int(p.GetNumber()) % 2 == 0 else 1.5
+                    if shunt_node:
+                        # 27 +24V far, 28 M_U, 29 SH_A near, 30 SH_B far, 31 M_V, 32 +24V near: each motor output
+                        # leaves (0.25 mm neck) past one via at a time, 0.21 mm from it, on the top layer
+                        L_s = 2.1 - L_s
                     ex, ey = (px + d * (half + L_s), py) if along_x else (px, py + d * (half + L_s))
-                    if early(net):
+                    if shunt_node:                                # the shunts sit on the bottom side: via at the stub end
+                        self.add_fixed(0, net, px, py, ex, ey, W_NECK)
+                        self.add_fixed_via(net, ex, ey)
+                        self.via_end[key] = (ex, ey)
+                    elif early(net):
                         self.add_fixed(0, net, px, py, ex, ey, W_STUB)
                         self.add_fixed_via(net, ex, ey)
                         self.via_end[key] = (ex, ey)
