@@ -1,13 +1,13 @@
 {
  "validity": {
-  "shapes": 426,
+  "shapes": 429,
   "invalid": []
  },
  "assembly_fit": {
   "pairs_tested": 1716,
   "thread_engagement": 191,
   "interference": [],
-  "elapsed_s": 31.5
+  "elapsed_s": 30.0
  },
  "poses": [],
  "drive": {
@@ -53,7 +53,7 @@
    "brake_Nm": 2.0,
    "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
   },
-  "elapsed_s": 30.0
+  "elapsed_s": 31.3
  },
  "summary": {
   "poses_checked": 212,
@@ -117,6 +117,32 @@
     "pads_to_wafer_on_pins_mm": 5.0
    }
   },
+  "pm_pumping_line_clearance": {
+   "PM1": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   },
+   "PM2": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   },
+   "PM3": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   }
+  },
   "rotation_clearance_to_tc_wall_mm": 30.858,
   "l_derivation": {
    "r_w_min": 10.0,
@@ -124,8 +150,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 426,
+  "parts": 429,
   "robot_parts": 200,
-  "elapsed_s": 533.0
+  "elapsed_s": 530.4
  }
 }

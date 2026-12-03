@@ -662,11 +662,14 @@ def pm_parts():
     v_tools, v_glass, v_ring, v_screws = viewport_local(xv - (rc + Ri - 10.0))
     body = fuse([body, boss] + bands)
     body = cut(body, tools + [to_x(t, xv, 0, zv) for t in v_tools])
-    weld = fuse([ann(57.0, 51.0, 80.0, pump_xy[0], pump_xy[1], z0 - 80.0), ann(65.0, 51.0, 12.0, pump_xy[0], pump_xy[1], z0 - 92.0),
+    neck = D["pm_neck"]
+    z_fl = z0 - neck - 12.0                                                              # ISO-K flange face (collar 130 x 12)
+    weld = fuse([ann(57.0, 51.0, neck, pump_xy[0], pump_xy[1], z0 - neck), ann(65.0, 51.0, 12.0, pump_xy[0], pump_xy[1], z_fl),
                  ann(24.0, 20.0, 50.0, rc, Ro - 5.0, 150.0, V(0, 1, 0)), ann(27.5, 20.0, 8.0, rc, Ro + 45.0, 150.0, V(0, 1, 0))])
     body = fuse([body, weld])
-    pump = turbo(pump_xy[0], pump_xy[1], z0 - 92.0, (0.0, -1.0))
-    st_frame, st_feet = stand((rc - 150.0, rc + 150.0), (-150.0, 150.0), z0)
+    valve = pendulum_valve(pump_xy[0], pump_xy[1], z_fl)
+    pump = turbo(pump_xy[0], pump_xy[1], z_fl - D["pv_ftf"], (0.0, -1.0))
+    st_frame, st_feet = stand((rc - 150.0, rc + 150.0), (-60.0, 150.0), z0)                # design table: stand_pm
     lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)]),
                 ann(9.0, 7.0, 40.0, rc, 0, z1 + 30.0), ann(15.0, 7.0, 6.0, rc, 0, z1 + 70.0)])
     holes = []
@@ -696,6 +699,7 @@ def pm_parts():
             ("pm_lift", "Lift pins (3) with hoop and rod", "pm_pins", "SS304", lift),
             ("pm_glass", "Sight glass 120 x 10", "pm_body", "Glass-BF33", to_x(v_glass, xv, 0, zv)),
             ("pm_vring", "Viewport clamp ring", "pm_body", "Al6061-T6", to_x(v_ring, xv, 0, zv)),
+            ("pm_valve", "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)", "pumps", "Al6061-T6", valve),
             ("turbo", "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)", "pumps", "Al6061-T6", pump),
             ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
@@ -764,7 +768,7 @@ PLATE = (100.0, 8.0)                         # leg end plate 100 x 100 x 8, weld
 Z_FLOOR = D["floor_z"]
 Z_LEG0 = Z_FLOOR + FOOT_H
 Z_LOW = Z_FLOOR + D["frame_low"]             # underside of the lower ring and cross members
-CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"]}    # purchased parts: catalogue mass, solid as drawn
+CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"], "pm_valve": D["pv_mass"]}    # purchased parts: catalogue mass, solid as drawn
 
 
 def viewport_local(depth):
@@ -834,6 +838,36 @@ def turbo(x, y, ztop, out_dir=(1.0, 0.0)):
                  cyl(8.0, 40.0, x + dx * (r - 5.0), y + dy * (r - 5.0), zo, d),
                  cyl(15.0, 6.0, x + dx * (r + 35.0), y + dy * (r + 35.0), zo, d)])
     return body
+
+
+# pendulum control valve DN100, VAT series 653 (design table: pm_valve, pv_*); valve frame: bore axis at the origin,
+# seat face at z = 0, body below it; gate pocket toward -y, actuator toward +x (pv_orient)
+PV_SEAT_T = 14.15                            # seat-side plate R95 (drawing 1280175: 14.15 + 55.85 = 70)
+PV_R0, PV_R1, PV_C1 = 95.0, 100.0, 98.6      # seat plate radius, pocket arc radius and its offset from the bore axis
+PV_WING = [(30.0, 85.0), (143.0, -32.0), (163.0, -52.0), (163.0, -124.0), (150.0, -137.0), (50.0, -137.0), (0.0, 0.0)]
+PV_ACT = [(163.0, -4.0), (60.0, -4.0), (40.0, -175.0), (163.0, -175.0)]     # actuator and controller, less the R96 disc
+PV_ACT_H, PV_ACT_R = 158.2, 96.0
+ISOF_PCD, ISOF_M, PV_THREAD = 145.0, 8, 12.0  # ISO 1609 DN100 ISO-F, 8 x M8 on PCD 145; thread depth (pv_thread)
+
+
+def pendulum_valve(x, y, ztop):
+    """Pendulum control valve envelope with its seat face at ztop on the bore axis (x, y): seat plate, body with the
+    gate pocket and the actuator-side wing, bore 100, 8 x M8 on PCD 145 in both faces, actuator and controller under
+    the pump-side face (dimensions: design table, pm_valve and pv_*)."""
+    ftf = D["pv_ftf"]
+    hull = tapered(PV_C1, PV_R0, PV_R1)                  # R95 at the origin, R100 at (98.6, 0)
+    hull.rotate(O, Z, -90.0)                              # pocket toward -y
+    seat = cyl(PV_R0, PV_SEAT_T, 0, 0, -PV_SEAT_T)
+    body = fuse([ext(hull, -ftf, ftf - PV_SEAT_T), ext(pface(PV_WING), -ftf, ftf - PV_SEAT_T)])
+    act = ext(pface(PV_ACT), -ftf - PV_ACT_H, PV_ACT_H).cut(cyl(PV_ACT_R, PV_ACT_H + 0.2, 0, 0, -ftf - PV_ACT_H - 0.1))
+    tools = [cyl(50.0, ftf + 0.2, 0, 0, -ftf - 0.1)]
+    for i in range(8):
+        a = math.radians(22.5 + 45.0 * i)
+        hx, hy = ISOF_PCD / 2 * math.cos(a), ISOF_PCD / 2 * math.sin(a)
+        tools += [cyl(TAP[ISOF_M] / 2, PV_THREAD + 3.0, hx, hy, -PV_THREAD - 3.0),       # tap drill 3 deeper than the thread
+                  cyl(TAP[ISOF_M] / 2, PV_THREAD + 3.0, hx, hy, -ftf)]
+    valve = cut(fuse([seat, body, act]), tools)
+    return mv(valve, x, y, ztop)
 
 
 def tc_support():

@@ -5,14 +5,18 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 
 ## Where the model stands
 
-- `cad/WaferRobotCell.FCStd`: 426 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+- `cad/WaferRobotCell.FCStd`: 429 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
   `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
-- `cad/checks.json`: 426 valid shapes; 0 interferences among 1716 touching part pairs (191 screw-in-thread overlaps
+- `cad/checks.json`: 429 valid shapes; 0 interferences among 1716 touching part pairs (191 screw-in-thread overlaps
   excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
 - Added in the last pass, so the cell no longer floats in space:
   - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
-    80 × 80 × 4, S235JRH (304 kg in total), on 25 M16 levelling feet; floor 900 mm below the transfer-chamber floor;
+    80 × 80 × 4, S235JRH (299 kg with the feet), on 25 M16 levelling feet; floor 900 mm below the transfer-chamber floor;
   - four turbopumps on ISO 1609 DN100 ISO-K ports (one under the transfer chamber, one under each process module);
+  - a VAT series 653 DN100 ISO-F pendulum control valve between each process module and its turbopump (item 1 of
+    the list below, done): pump weld neck 80 -> 120 mm, the stands' -y legs moved from y = -150 to -60; valve 32 mm
+    under the chuck stem, 15.9 mm off the stand, actuator 11.8 mm off the pump (`checks.json`,
+    `pm_pumping_line_clearance`);
   - five viewports (BF33 glass Ø120 × 10, clamp ring, 6 × M5): in the load-lock lids and in the process-module walls;
   - top and bottom flange bands on the process-module walls.
 - Colours and visibility are written by `cad/style_model.py`, which runs in the FreeCAD GUI. FreeCAD 1.0 does not
@@ -25,14 +29,16 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 |---|---|---|
 | Turbopump envelope | Ø140 × 150 body, 120 × 120 × 50 drive box, KF16 outlet (`design.py`: `turbo_d`, `turbo_h`, `turbo_drive`, all estimates) | the vendor STEP or dimensioned drawing of the chosen 300 l/s class pump with DN100 ISO-K inlet (for example Pfeiffer HiPace 300, Edwards nEXT300, Leybold TURBOVAC 350i). The vendor sites were blocked from the cloud session. |
 | Turbopump mass | 6.2 kg (`turbo_m`, read from a search-result summary of the Pfeiffer HiPace 300 leaflet, not from the PDF) | the datasheet value for the chosen pump |
+| Pendulum valve outline | face to face 70, body 95 / 198.6 / 163 / 98 about the bore, actuator 158.2 deep and the 8 × M8 ISO-F holes are from VAT drawing 1280175 rev A; the pocket arc (R100 at 98.6) and the corner outline of body and actuator are scaled from that drawing (`pv_pocket`, `pv_actuator`, estimates) | the VAT STEP of the chosen valve (for example 65340-PAGH) |
 | Floor height | 900 mm below the transfer-chamber floor (design choice, leaves 264 mm under the drive) | the wafer-handling height of the EFEM you dock to (SEMI E15.1 load ports hand off at 900 mm above the floor), then move `floor_z` |
 
 ## What the FreeCAD model does not have yet
 
 In order of what a reviewer would notice first:
 
-1. A gate or throttle valve between each process module and its turbopump (real tools put a pendulum valve there;
-   the pump now sits straight on the port).
+1. ~~A gate or throttle valve between each process module and its turbopump~~: done, VAT series 653 DN100 pendulum
+   valve. Sheet WRH-001 has the new base (item 21, 0 overlaps); its AutoCAD MCP stamping and delivery are still to
+   run (`acceptance.json`, PDF and PNG in `cad/drawings/WRH-001/` are from before the valve).
 2. Fore-vacuum lines from the KF16 outlets to a roughing pump, and the roughing line of the load locks.
 3. Pressure gauges on the free ISO-KF ports.
 4. Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid.
@@ -74,6 +80,12 @@ git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handl
 - A GUI script that raises keeps FreeCAD open; end scripts with `os._exit(0)`.
 - Drawings must keep 0 overlaps (`python cad/drawings/overlap.py WRH-001 --src delivered`) and pass their
   requirements in `acceptance.json` after any geometry change shown on them.
+- On Windows ezdxf does not find the ISO 3098 font the sheets name (`osifont.ttf`) and falls back to a wider font,
+  which gives false overlap findings (7 on the committed WRH-001). Copy FreeCAD's
+  `Mod/TechDraw/Resources/fonts/osifont-lgpl3fe.ttf` to a folder as `osifont.ttf`, list that folder in
+  `support_dirs` of an `ezdxf.ini` named by `EZDXF_CONFIG_FILE`, rebuild the ezdxf font cache, and set
+  `PYTHONIOENCODING=utf-8` (the report prints ⌀).
+- `freecadcmd -c` on Windows shows no `print` output; redirect `sys.stdout` to a file inside the `-c` string.
 
 ## Message to paste into Claude Code
 

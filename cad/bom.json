@@ -491,6 +491,13 @@
  },
  {
   "group": "pumps",
+  "designation": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
   "designation": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
   "standard": "",
   "material": "Al6061-T6",

@@ -30,7 +30,7 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   teeth at 0.1 mm gap, NdFeB rings), frameless KBM-35 / KBM-25 stators and rotors on hubs, AksIM-2 readheads and
   rings, slot sensor, electronics box with the controller board WRH-E01 on spacers. Catalogue masses override the
   simplified purchased solids (`drive.MASS`).
-- **Cell** (226 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
+- **Cell** (229 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
   (body, gate, bonnet, actuator), two load locks with 25-slot cassettes on an elevator, three process modules with
   chuck, edge ring and lift pins, top and bottom flange bands on the process-module walls.
 - **Support and pumping** (in the cell count): the transfer chamber stands on a welded frame of EN 10219-2 SHS
@@ -38,8 +38,15 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   levelling feet with 60 mm pads; the floor is 900 mm below the transfer-chamber floor, which leaves 264 mm under the
   drive unit. A turbopump hangs on an ISO 1609 DN100 ISO-K port under the transfer chamber and under each process
   module. The pumps are envelopes (Ø140 × 150 body, 120 × 120 × 50 drive, KF16 outlet): their sizes are estimates, the
-  6.2 kg mass is the vendor figure for a 300 l/s class pump (`design.py`, pumping). Five viewports (Ø120 × 10 BF33
-  glass, clamp ring, 6 × M5 on PCD 146) sit in the load-lock lids and the process-module walls.
+  6.2 kg mass is the vendor figure for a 300 l/s class pump (`design.py`, pumping). Under each process module a
+  throttling pendulum valve with isolation (VAT series 653, DN 100, ISO-F, 12 kg) sits between the port and the pump,
+  seat on the chamber side: face to face 70, body 95 / 198.6 from the bore axis and 163 to the actuator side, actuator
+  and controller 158.2 deep (VAT dimensional drawing 1280175 rev A), 8 × M8 on PCD 145 in both faces (ISO 1609 ISO-F).
+  The ISO-K collar flanges of the chamber and the pump clamp onto it with claws. To make room the module's pump weld
+  neck grew from 80 to 120 mm (valve 32 mm under the chuck stem end) and the stand's -y legs moved from y = -150 to
+  -60 (valve 15.9 mm off the stand, actuator 11.8 mm off the pump; `checks.json`, `pm_pumping_line_clearance`). Five
+  viewports (Ø120 × 10 BF33 glass, clamp ring, 6 × M5 on PCD 146) sit in the load-lock lids and the process-module
+  walls.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -135,4 +142,6 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 Motor windings and magnets (stators and rotors are annuli with catalogue masses), the knife edges of the CF flanges
 (noted on the drawings), the ferrofluid, cabling, the components on the controller board (a plate in the FreeCAD
-model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM and the frame under the transfer chamber.
+model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM, the gate plate and pocket inside the
+pendulum valves (envelopes with the catalogue mass), and the claw clamps and centring rings of the ISO-K and ISO-F
+pump joints.

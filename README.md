@@ -50,7 +50,7 @@ What the model shows:
 
 The cell and robot were designed in **FreeCAD 1.0** from a design table in which every dimension has a source
 ([`cad/design.py`](cad/design.py)), turned into solids by [`cad/geometry.py`](cad/geometry.py) and, for the drive under
-the chamber floor, [`cad/drive.py`](cad/drive.py): 426 parts, 200 of them in the robot, 304 kg of SHS frames and stands under the chambers and four turbopump envelopes. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
+the chamber floor, [`cad/drive.py`](cad/drive.py): 429 parts, 200 of them in the robot, 299 kg of SHS frames, stands and feet under the chambers, four turbopump envelopes and a VAT series 653 DN100 pendulum control valve between each process module and its pump. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
 ISO 15 bearings 61806 / 61804 at the joints, a belt-slaved wrist (0.2 mm steel bands, pulleys 1:1 and 1:2),
 ISO 4762 / 10642 screws, ISO 8734 dowels, ISO-KF / ISO-K ports, CoorsTek AD-995 alumina blade, Al 6061-T6 links
 and chambers. The model is the input of the re-simulation:

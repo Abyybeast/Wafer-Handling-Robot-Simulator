@@ -5,7 +5,7 @@
   "drawing_no": "WRH-001",
   "scale": "1:10",
   "material": "see parts list",
-  "mass": "1204 kg",
+  "mass": "1235 kg",
   "doctype": "General arrangement",
   "tolerances": "ISO 2768-m, tolerancing ISO 8015",
   "texture": "see part drawings"
@@ -150,6 +150,13 @@
    "Viewport \u2300120 \u00d7 10, clamp ring",
    "6 \u00d7 M5, PCD 146",
    "BF33 / Al 6061-T6"
+  ],
+  [
+   "21",
+   "3",
+   "Pendulum control valve DN100 (envelope)",
+   "VAT 653, ISO-F (ISO 1609)",
+   "Al 6061"
   ]
  ],
  "notes_width": 74,
@@ -163,7 +170,7 @@
   "3  Station radius 680, 5 stations at 72 deg; robot swing envelope R350 (wafer edge at the retracted radius).",
   "4  Interference over 212 working poses and the clearances: cad/checks.json. Robot details: WRH-005.",
   "5  Material Al 6061-T6 unless stated in the parts list. Vacuum seals: O-rings 5.33 (ISO 3601), grooves 7.2 \u00d7 4.0.",
-  "6  Floor 900 below the TC floor. Frames and stands welded from EN 10219-2 80 \u00d7 80 \u00d7 4, S235JRH, painted. Turbopumps drawn as envelopes on ISO 1609 DN100 ISO-K ports; envelope sizes are estimates (cad/design.py, pumping)."
+  "6  Floor 900 below the TC floor. Frames and stands welded from EN 10219-2 80 \u00d7 80 \u00d7 4, S235JRH, painted. Turbopumps drawn as envelopes on ISO 1609 DN100 ISO-K ports; envelope sizes are estimates (cad/design.py, pumping). Under each process module a pendulum control valve DN100 (VAT series 653, ISO-F, face to face 70) sits between the port and the pump, also an envelope; its gate pocket and actuator show beyond the module in plan B-B."
  ],
  "S": 10.0
 }

@@ -149,7 +149,7 @@ for r in ALL:
     elif r.group == "support":
         subgroup("Support", "Support frame, stands and levelling feet").addObject(o)
     elif r.group == "pumps":
-        subgroup("Pumps", "Turbopumps (envelopes)").addObject(o)
+        subgroup("Pumps", "Turbopumps and pendulum valves (envelopes)").addObject(o)
     elif r.station:
         subgroup(r.station, f"Station {r.station}").addObject(o)
     else:
@@ -385,6 +385,20 @@ for s in G.ST:
         c["wrist_group_to_wafers_mm"] = min(comp[("lo", "wrist")].distToShape(below)[0], comp[("hi", "wrist")].distToShape(above)[0])
         c["carried_wafer_to_wafer_above_mm"] = comp[("hi", "wafer")].distToShape(above)[0]
     clear[s["name"]] = {k: round(v, 3) for k, v in c.items()}
+# (2b) pumping line under each process module: pendulum valve (body and actuator) against the chuck stem, lift rod,
+# stand and turbopump; the valve's faces touch the chamber flange and the pump collar (fit check above)
+pumping = {}
+for s in G.ST:
+    if s["kind"] != "PM":
+        continue
+    rs = {r.id.split("/")[-1]: r.shape for r in cell if r.station == s["name"]}
+    pv, tp = rs["pm_valve"], rs["turbo"]
+    act = pv.common(Part.makeBox(4000.0, 4000.0, 2000.0, V(-2000.0, -2000.0, tp.BoundBox.ZMax - 2000.01)))   # below the pump-side face
+    pumping[s["name"]] = {k: round(v, 3) for k, v in {
+        "valve_to_chuck_stem_mm": pv.distToShape(rs["pm_base"])[0], "valve_to_lift_rod_mm": pv.distToShape(rs["pm_lift"])[0],
+        "valve_to_stand_mm": pv.distToShape(rs["stand"])[0], "actuator_to_turbopump_mm": act.distToShape(tp)[0],
+        "valve_seat_face_z": pv.BoundBox.ZMax, "turbopump_bottom_z": tp.BoundBox.ZMin}.items()}
+print("pumping line:", pumping)
 # (3) drive internals over the Z stroke and at several shaft angles: moving carriage, shafts and rotors against the
 # static housing, Z axis and cap, and against each other (the bellows changes length and is checked by its stroke)
 t_dr = time.time()
@@ -454,7 +468,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

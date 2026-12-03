@@ -474,7 +474,8 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (17, 5, "Module stand, welded (3 PM, 2 LL)", "EN 10219-2 80 × 80 × 4", "S235JRH"),
             (18, 25, "Levelling foot M16, pad " + DIAM + "60", "-", "SS 304"),
             (19, 4, "Turbopump DN100 ISO-K (envelope)", "ISO 1609", "Al"),
-            (20, 5, "Viewport " + DIAM + "120 × 10, clamp ring", "6 × M5, PCD 146", "BF33 / Al 6061-T6")]
+            (20, 5, "Viewport " + DIAM + "120 × 10, clamp ring", "6 × M5, PCD 146", "BF33 / Al 6061-T6"),
+            (21, 3, "Pendulum control valve DN100 (envelope)", "VAT 653, ISO-F (ISO 1609)", "Al 6061")]
 
 
 def rot(x, y, deg):
@@ -522,7 +523,7 @@ def wrh001():
     # balloons, ISO 6433
     plan_items = [(1, (250, 395)), (3, rot(435, 200, ang["PM3"])), (4, rot(915, 0, ang["PM3"])), (7, rot(840, 0, ang["PM1"])),
                   (9, rot(885, 100, ang["LL-B"])), (11, rot(912, -100, ang["LL-B"])), (13, rot(680, 164, ang["LL-B"])),
-                  (14, (-86, 122)), (15, (60, 700))]
+                  (14, (-86, 122)), (15, (60, 700)), (21, rot(rst, -300, ang["PM3"]))]
     for n, t in plan_items:
         r_ = math.hypot(*t)
         c = (t[0] / r_ * 1070.0, t[1] / r_ * 1070.0)
@@ -542,7 +543,9 @@ def wrh001():
                 "4  Interference over 212 working poses and the clearances: cad/checks.json. Robot details: WRH-005.",
                 "5  Material Al 6061-T6 unless stated in the parts list. Vacuum seals: O-rings 5.33 (ISO 3601), grooves 7.2 × 4.0.",
                 "6  Floor 900 below the TC floor. Frames and stands welded from EN 10219-2 80 × 80 × 4, S235JRH, painted. "
-                "Turbopumps drawn as envelopes on ISO 1609 DN100 ISO-K ports; envelope sizes are estimates (cad/design.py, pumping)."]
+                "Turbopumps drawn as envelopes on ISO 1609 DN100 ISO-K ports; envelope sizes are estimates (cad/design.py, pumping). "
+                "Under each process module a pendulum control valve DN100 (VAT series 653, ISO-F, face to face 70) sits between "
+                "the port and the pump, also an envelope; its gate pocket and actuator show beyond the module in plan B-B."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
                                            "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps"))

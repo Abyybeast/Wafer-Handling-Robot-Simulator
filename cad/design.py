@@ -134,6 +134,7 @@ ROWS = [
     ("process module", "pin_r", 80.0, "mm", "design: 3 pins on 80 mm circle at 0, +/-120 deg, inside the tine gap"),
     ("process module", "pin_z1", 115.0, "mm", "design: pin tips hold the wafer 5 mm above the transfer plane"),
     ("process module", "pm_pump", "ISO-K DN100", "-", "design: pumping port in the chamber floor"),
+    ("process module", "pm_neck", 120.0, "mm", "design: weld neck from the chamber floor to the DN100 ISO-K flange (was 80); the flange back face sits 20 mm below the chuck stem end (z = -160), so the pendulum valve (R95 body, 30 mm from the stem axis) and the claw clamps pass under the stem"),
     # -- load lock --------------------------------------------------------------------------------------------
     ("load lock", "ll_w", 480.0, "mm", "design"),
     ("load lock", "ll_depth", 440.0, "mm", "design"),
@@ -152,7 +153,7 @@ ROWS = [
     ("support", "frame_ap", 340.0, "mm", "design: apothem of the welded pentagonal ring under the TC floor (tube centre); inside the slit-valve actuators (r >= 420), outside the drive flange (R130) and the TC pump flange"),
     ("support", "frame_low", 80.0, "mm", "design: lower ring and cross members 80 mm above the floor, top of the feet"),
     ("support", "foot", "M16, pad 60, h 60", "mm", "design: levelling foot, M16 stud, 60 mm pad, 60 mm from floor to the leg end plate"),
-    ("support", "stand_pm", "4 legs at +/-150 mm", "mm", "design: PM stand legs on the diagonals, clear of the pump (y = -125) and the lift rod"),
+    ("support", "stand_pm", "legs at x = r_st +/- 150, y = -60 / +150", "mm", "design: PM stand legs; the -y pair stands at y = -60 so the pendulum valve under the pump port (gate pocket to y = -324, actuator at y -130 ... -300) passes behind it; clear of the lift rod (was y = +/-150, which the actuator would hit)"),
     ("support", "stand_ll", "legs at x = r0 + 60, r1 - 30; y = +/-180", "mm", "design: load-lock stand legs, clear of the elevator drive and the KF40 port"),
     # -- pumping ---------------------------------------------------------------------------------------------------
     ("pumping", "iso_k_100", "130 / 102", "mm", "standard: ISO 1609 DN100 ISO-K flange, outer diameter 130, bore 102 (Inficon ISO-K welding flange datasheet)"),
@@ -161,6 +162,17 @@ ROWS = [
     ("pumping", "turbo_h", 150.0, "mm", "estimate: body height below the inlet flange, same pump class"),
     ("pumping", "turbo_drive", "120 x 120 x 50", "mm", "estimate: envelope of the mounted drive electronics (TC 110 type) under the body"),
     ("pumping", "turbo_m", 6.2, "kg", "vendor: Pfeiffer HiPace 300 with TC 110, 6.2 kg (product leaflet, figure read from a web search summary, not from the PDF)"),
+    # -- process-module pendulum valve (between the chamber port and the turbopump) -----------------------------
+    ("pumping", "pm_valve", "VAT 65.3, series 653, DN 100, ISO-F", "-", "vendor: VAT product data sheet 938344ED (17.03.2021): throttling pendulum valve with isolation, for downstream pressure control; Al EN AW-6061 body, stepper motor with servo control, FKM seals; valve seat on the chamber side recommended; example 65340-PAGH has ISO-F DN100 flanges"),
+    ("pumping", "pv_ftf", 70.0, "mm", "vendor: VAT dimensional drawing 1280175 rev A (series 653, DN 100): face to face 70 = seat-side plate 14.15 + body 55.85"),
+    ("pumping", "pv_body", "95 / 198.6 / 163 / 98, bore 100", "mm", "vendor: VAT drawing 1280175: body edge 95 above and 198.6 below the bore axis (gate pocket side), 163 to the actuator side, 98 to the other side; bore 100"),
+    ("pumping", "pv_pocket", "R95 plate, R100 pocket at 98.6", "mm", "estimate: seat plate R95 about the bore and gate pocket arc R100 centred 98.6 from the bore axis (100 + 98.6 = 198.6), outline corners on the actuator side scaled from VAT drawing 1280175"),
+    ("pumping", "pv_actuator", "158.2 deep, inner edge R96", "mm", "vendor: VAT drawing 1280175: actuator and controller stand 158.2 off the pump-side face (to the connector), inner edge R96 about the bore, reaching 163 sideways; the outline between is scaled from the drawing (estimate)"),
+    ("pumping", "pv_mass", 12.0, "kg", "vendor: VAT product data sheet 938344ED, series 653, DN 100: weight approx. 12 kg"),
+    ("pumping", "iso_f_100", "OD 165, PCD 145, 8 x M8", "mm", "vendor: ISO 1609 DN100 ISO-F: OD 165 and M8 (INFICON measurement flange datasheet, 2020-09), bolt circle 145 with 8 holes (Kurt J. Lesker ISO-F blank flanges; Leybold flange catalogue, k = 145); holes on 22.5 + n x 45 deg as on VAT drawing 1280175"),
+    ("pumping", "pv_thread", "M8, thread depth 12", "mm", "design: 1.5 d engagement in aluminium (the JIS variant on drawing 1280175 has M10 depth 12)"),
+    ("pumping", "pv_joint", "ISO-K to ISO-F, claw clamps", "-", "design: the chamber and pump ISO-K collar flanges are held on the valve's tapped ISO-F faces by claw clamps screwed into the M8 holes; claws and centring rings are not modelled"),
+    ("pumping", "pv_orient", "pocket -y, actuator +x", "-", "design: valve seat up (chamber side), gate pocket toward -y of the station frame (away from the chamber axis, between the stand legs), actuator radially outward (+x), its R96 inner edge 26 mm off the turbopump body"),
 ]
 
 MATERIALS = {
