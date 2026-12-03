@@ -713,6 +713,7 @@ def pm_parts():
             ("fv_branch", "Fore-vacuum branch DN16, turbopump outlet to header", "pumps", "SS304", branch),
             ("pm_reducer", "Conical reducer DN 40 / DN 16 ISO-KF", "pumps", "SS304", reducer),
             ("pm_gauge", "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)", "pumps", "SS304", gauge),
+            ("pm_gas_adpt", "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)", "gas", "SS304", mv(gas_adaptor(), rc, 0, z1 + 76.0)),
             ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] +            [(f"pm_eye{i + 1}", "Lifting eye bolt M8", "pm_body", "SS316", eye_at(x, y, z1 + 30.0, a), "DIN 580 - M8 - A4") for i, (x, y, a) in enumerate(eyes)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)]
@@ -1164,8 +1165,65 @@ def stand(xs, ys, ztop):
     return fuse(legs + low), [foot(x, y) for x, y in pts]
 
 
+# ------------------------------------------------------------------------------------------------ process gas (design table: gas)
+GAS_RO, GAS_RI = D["gas_od"] / 2, D["gas_od"] / 2 - D["gas_wall"]
+Z_GAS_SEAL = D["pm_z1"] + 76.0 + D["gas_adpt_A"]          # VCR seal face over the lid inlet: collar face 396 + A
+GAS_IN_Y = {"PM1": 500.0, "PM2": 400.0, "PM3": 300.0}    # box top holes, PM2 station frame (design table: gas_in)
+GAS_IN_X = D["gas_box_x"] + 100.0
+VCR_M_THREAD = 9.0 / 16.0 * 25.4 / 2                      # 9/16-18 male thread, radius 7.14
+
+
+def hexp(af, h, z0=0.0):
+    """Hexagonal prism, af across flats, axis z."""
+    r = af / math.sqrt(3)
+    pts = [V(r * math.cos(math.radians(60 * i)), r * math.sin(math.radians(60 * i)), z0) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, 0, h))
+
+
+def gas_adaptor():
+    """INFICON DN 16 ISO-KF / 1/4 in VCR adaptor (gas_adpt): KF face at z = 0, VCR seal face at z = A; male nut
+    hex below the female nut, its thread inside it (envelope)."""
+    A = D["gas_adpt_A"]
+    rf, tf = KF[16]
+    g = fuse([cyl(rf, tf), cyl(GAS_RO, A - tf + 0.5, 0, 0, tf - 0.5), hexp(15.875, 7.7, A - 18.0), cyl(VCR_M_THREAD, 9.3, 0, 0, A - 10.3)])
+    return cut(g, [cyl(GAS_RI, A + 0.2, 0, 0, -0.1)])
+
+
+def gas_line(pts):
+    """1/4 in tube from a VCR seal face (first point, leaving along +z) along pts, bends R = gas_bend, with the female
+    nut on the first end (hex 19.05 x 20.6 centred on the seal face, open below for the male thread)."""
+    p0 = V(*pts[0]) if not isinstance(pts[0], V) else pts[0]
+    nut = mv(hexp(19.05, 20.6, -10.3), p0.x, p0.y, p0.z)
+    outer = fuse(_route(pts, GAS_RO, D["gas_bend"]) + [nut])
+    bore = _route(_ends(pts, 0.0, 0.5), GAS_RI, D["gas_bend"]) + [cyl(VCR_M_THREAD + 0.16, 10.4, p0.x, p0.y, p0.z - 10.4)]
+    return cut(outer, bore)
+
+
+def gas_parts():
+    """Gas box on its stand beside the PM2 viewport and the three process lines to the lid inlets (cell frame)."""
+    a2 = next(s["angle_deg"] for s in ST if s["name"] == "PM2")
+    x0, w, d, h, t, zb = D["gas_box_x"], D["gas_box_w"], D["gas_box_d"], D["gas_box_h"], D["gas_box_t"], D["gas_box_z"]
+    y0 = D["gas_box_y"]
+    shell = cut(box(x0, x0 + d, y0, y0 + w, zb, zb + h),
+                [box(x0 + t, x0 + d - t, y0 + t, y0 + w - t, zb + t, zb + h - t)]
+                + [cyl(5.0, t + 0.2, GAS_IN_X, y, zb + h - t - 0.1) for y in GAS_IN_Y.values()])
+    frame, feet = stand((x0 + 50.0, x0 + d - 50.0), (y0 + 50.0, y0 + w - 50.0), zb)
+    R = [Rec("gas_box", "Gas box enclosure 620 x 300 x 500, 2 mm sheet (envelope, estimate)", "gas", "SS304", rotz(shell, a2)),
+         Rec("gas_stand", "Gas box stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", rotz(frame, a2))]
+    R += [Rec(f"gas_foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", rotz(f, a2)) for i, f in enumerate(feet)]
+    zr = D["gas_z"]
+    for s in ST:
+        if s["kind"] != "PM":
+            continue
+        c = _st(s["angle_deg"], D["r_st"], 0.0, 0.0)
+        e = _st(a2, GAS_IN_X, GAS_IN_Y[s["name"]], 0.0)
+        pts = [V(c.x, c.y, Z_GAS_SEAL), V(c.x, c.y, zr), V(e.x, e.y, zr), V(e.x, e.y, zb + D["gas_box_h"] - 30.0)]
+        R.append(Rec(f"gas_line_{s['name']}", "Process gas line, 316L tube 6.35 x 0.89, VCR female nut", "gas", "SS316", gas_line(pts)))
+    return R
+
+
 def cell_records():
-    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines()
+    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines() + gas_parts()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()

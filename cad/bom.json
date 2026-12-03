@@ -343,6 +343,27 @@
   "qty": 1
  },
  {
+  "group": "gas",
+  "designation": "Gas box enclosure 620 x 300 x 500, 2 mm sheet (envelope, estimate)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "gas",
+  "designation": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "gas",
+  "designation": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+  "standard": "",
+  "material": "SS316",
+  "qty": 3
+ },
+ {
   "group": "hub",
   "designation": "Drive cap",
   "standard": "",
@@ -631,10 +652,17 @@
  },
  {
   "group": "support",
+  "designation": "Gas box stand, welded SHS 80 x 80 x 4",
+  "standard": "",
+  "material": "Steel-S235",
+  "qty": 1
+ },
+ {
+  "group": "support",
   "designation": "Levelling foot M16, pad 60",
   "standard": "",
   "material": "SS304",
-  "qty": 25
+  "qty": 29
  },
  {
   "group": "support",

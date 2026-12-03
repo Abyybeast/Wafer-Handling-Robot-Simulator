@@ -334,7 +334,7 @@ for s in G.ST:
         w = G.Rec(f"{s['name']}/wafer_pins", "Wafer on the lift pins", "pm_wafer", "Silicon", G.rotz(G.mv(G.wafer(), D["r_st"], 0, D["pin_z1"]), s["angle_deg"]))
         ga.append((w, w.shape))
 robot_ids = {r.id for r in robot}
-pumps = {r.id for r, _ in ga if r.group == "pumps" and not r.id.split("/")[-1].startswith(("fv_", "llr_"))}   # purchased envelopes, drawn
+pumps = {r.id for r, _ in ga if r.group in ("pumps", "gas") and not r.id.split("/")[-1].startswith(("fv_", "llr_", "gas_line"))}   # purchased envelopes, drawn
 #   in view (not hatched); the welded fore-vacuum and roughing tube runs are sectioned like made parts
 # the PM gauges (axis z = 150) cross the plan cut and are drawn whole; their reducers, which lie entirely above it, are
 # kept with them so the gauges do not float off the chamber

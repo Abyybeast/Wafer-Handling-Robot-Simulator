@@ -5,13 +5,13 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 
 ## Where the model stands
 
-- `cad/WaferRobotCell.FCStd`: 462 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+- `cad/WaferRobotCell.FCStd`: 474 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
   `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
-- `cad/checks.json`: 462 valid shapes; 0 interferences among 1807 touching part pairs (203 screw-in-thread overlaps
+- `cad/checks.json`: 474 valid shapes; 0 interferences among 1833 touching part pairs (203 screw-in-thread overlaps
   excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
 - Added in the last pass, so the cell no longer floats in space:
   - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
-    80 × 80 × 4, S235JRH (299 kg with the feet), on 25 M16 levelling feet; floor 900 mm below the transfer-chamber floor;
+    80 × 80 × 4, S235JRH (344 kg with the feet and the gas-box stand), on 29 M16 levelling feet; floor 900 mm below the transfer-chamber floor;
   - four turbopumps on ISO 1609 DN100 ISO-K ports (one under the transfer chamber, one under each process module);
   - a VAT series 653 DN100 ISO-F pendulum control valve between each process module and its turbopump (item 1 of
     the list below, done): pump weld neck 80 -> 120 mm, the stands' -y legs moved from y = -150 to -60; valve 32 mm
@@ -76,7 +76,11 @@ In order of what a reviewer would notice first:
 4. ~~Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid~~: done, three DIN 580
    M8 eye bolts per lid in blind M8 holes; WRH-001 shows them (item 27) and is delivered again: requirements 5 / 5,
    critique 0 errors / 34 warnings, 0 overlaps.
-5. Gas lines to the process-module lid inlets, and the gas box.
+5. ~~Gas lines to the process-module lid inlets, and the gas box~~: done, one 316L tube 6.35 × 0.89 per module with a
+   VCR female nut on an INFICON 211-362 KF16 / VCR adaptor, run at z = 480 to an estimated 620 × 300 × 500 gas box on
+   its own stand beside the PM2 viewport (lines 722 / 1044 / 1441 mm; the PM3 run of 1299 mm needs one clamp at the
+   914 mm spacing, clamps not modelled); WRH-001 shows them (item 28, note 10) and is delivered again: requirements
+   5 / 5, critique 0 errors / 42 warnings, 0 overlaps.
 6. An EFEM in front of the load-lock doors.
 7. Cable routing from the drive's electronics box.
 

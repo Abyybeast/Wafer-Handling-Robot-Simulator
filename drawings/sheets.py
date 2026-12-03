@@ -471,8 +471,8 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (12, 2, "Cassette elevator", "-", "SS 304"), (13, 2, "Wafer cassette, 25 slots, pitch 10", "SEMI E1.9 pitch", "Al 6061-T6"),
             (14, 1, "Transfer robot", "WRH-005", "see WRH-005"), (15, 53, "Wafer " + DIAM + "300", "SEMI M1", "Silicon"),
             (16, 1, "Transfer chamber frame, welded", "EN 10219-2 80 × 80 × 4", "S235JRH"),
-            (17, 5, "Module stand, welded (3 PM, 2 LL)", "EN 10219-2 80 × 80 × 4", "S235JRH"),
-            (18, 25, "Levelling foot M16, pad " + DIAM + "60", "-", "SS 304"),
+            (17, 6, "Stand, welded (3 PM, 2 LL, gas box)", "EN 10219-2 80 × 80 × 4", "S235JRH"),
+            (18, 29, "Levelling foot M16, pad " + DIAM + "60", "-", "SS 304"),
             (19, 4, "Turbopump DN100 ISO-K (envelope)", "ISO 1609", "Al"),
             (20, 5, "Viewport " + DIAM + "120 × 10, clamp ring", "6 × M5, PCD 146", "BF33 / Al 6061-T6"),
             (21, 3, "Pendulum control valve DN100 (envelope)", "VAT 653, ISO-F (ISO 1609)", "Al 6061"),
@@ -481,7 +481,8 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (24, 7, "Vacuum lines DN16 / DN25 / DN40, welded", "ISO 2861 (ISO-KF)", "SS 304L"),
             (25, 7, "Pressure gauge (envelope)", "PKR 361, CDG045D, 901P", "-"),
             (26, 3, "Reducer DN40 / DN16, conical", "ISO 2861 (ISO-KF)", "SS 304"),
-            (27, 12, "Lifting eye bolt M8, 3 per TC and PM lid", "DIN 580 - M8 - A4", "Stainless A4")]
+            (27, 12, "Lifting eye bolt M8, 3 per TC and PM lid", "DIN 580 - M8 - A4", "Stainless A4"),
+            (28, 1, "Gas box (envelope), 3 gas lines 6.35 × 0.89", "INFICON 211-362, ISO 2861", "SS 304 / 316L")]
 
 
 def rot(x, y, deg):
@@ -496,8 +497,8 @@ def wrh001():
     ang = {s_["name"]: s_["angle_deg"] for s_ in design.stations()}
     PL = sh.view("ga_plan", 1400.0, 2500.0, mark_min_r=40.0)
     PA = sh.view("ga_sec_a", 3710.0, 3450.0, mark_min_r=40.0)
-    sh.label("B-B", PL(-760, 980))
-    sh.label("A-A", PA(0, 470))
+    sh.label("B-B", PL(-510, 1380))
+    sh.label("A-A", PA(-100, 580))
     # axes and the robot swing envelope (r_ret + wafer radius)
     for a in ang.values():
         sh.line(PL(0, 0), PL(*rot(rst + 340, 0, a)), "CENTER")
@@ -538,12 +539,13 @@ def wrh001():
         balloon(sh, n, PL(*c), PL(*t))
     # section balloons: a row above the view and a row below the feet (z = -900), leaders clear of the feet
     sec_top = [(10, -560, (-550, 365)), (2, 220, (300, 215)), (6, 560, (rst - 100, 305)), (5, 820, (rst + 120, 335)),
-               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240)), (25, -420, (-262, 400)), (27, 390, (374, 382))]   # 27: PM1 eye bolt
+               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240)), (25, -420, (-262, 400)), (27, 390, (374, 382)),   # 27: PM1 eye bolt
+               (28, 1240, (1200, 400))]                                                                      # 28: gas box top
     sec_low = [(23, -900, (-700, -380)), (12, -760, (-550, -300)), (16, -520, (-420, -560)), (19, -250, (-250, -300))]
-    for rows, y_b in ((sec_top, 470), (sec_low, -1040)):
+    for rows, y_b in ((sec_top, 580), (sec_low, -1040)):
         for n, xb, t in rows:
             balloon(sh, n, PA(xb, y_b), PA(*t))
-    for n, c, t in ((17, (1100, -420), (830, -500)), (18, (1100, -700), (845, -893))):     # right of the view, above the parts list
+    for n, c, t in ((17, (1420, -420), (1290, -500)), (18, (1420, -700), (1280, -893))):     # right of the view, above the parts list
         balloon(sh, n, PA(*c), PA(*t))
     sh.notes = ["1  Plan B-B cut at z = 121 (through the slits, above the wafer on the blade); section A-A on the plane x = 0 through PM2 and the robot axis. "
                 "Robot in PM2 at Z high with a wafer; wafers on the lift pins in PM1 and PM3. Fasteners not shown.",
@@ -563,14 +565,18 @@ def wrh001():
                 "module a CDG045D on its KF40 side port through the reducer, the pressure for the pendulum valve; each load lock an "
                 "MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges).",
                 "9  Hoist points: 3 eye bolts DIN 580 M8 per TC and PM lid, 3-leg sling at most 45 deg. TC lid 50.8 kg, PM lid with "
-                "showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json)."]
+                "showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json).",
+                "10  Process gas: one 316L line 6.35 × 0.89 per process module, from the gas box beside the PM2 viewport over the "
+                "lids at z = 480 to the lid inlet through a DN 16 ISO-KF / 1/4 in VCR adaptor (INFICON 211-362). Bends R19.05; "
+                "clamps every 914 at most, not modelled. The box 620 × 300 × 500 is an estimated envelope; gas sticks not modelled "
+                "(cad/design.py, gas)."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
-                                           "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps"))
+                                           "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps", "gas"))
     mcp = {"title": {"title": "CLUSTER TOOL GENERAL ARRANGEMENT", "subtitle": "1 transfer chamber, 3 process modules, 2 load locks",
                      "drawing_no": "WRH-001", "scale": "1:10", "material": "see parts list", "mass": f"{m_tot:.0f} kg", "doctype": "General arrangement",
                      "tolerances": "ISO 2768-m, tolerancing ISO 8015", "texture": "see part drawings"},
-           "parts": parts, "notes_width": 74, "notes_at": (270.0, 165.0)}
+           "parts": parts, "notes_width": 74, "notes_at": (270.0, 190.0)}
     R = sh.require
     pm1, pm3 = rot(rst, 0, ang["PM1"]), rot(rst, 0, ang["PM3"])
     ring = lambda c: {"kind": "predicate", "type": "circle", "region": region(PL, c[0] - 171, c[1] - 171, c[0] + 171, c[1] + 171, 1.0),

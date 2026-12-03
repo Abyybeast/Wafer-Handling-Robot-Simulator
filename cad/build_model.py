@@ -56,7 +56,7 @@ for r in ALL:
     validity[r.id] = ok
 print("invalid shapes:", [k for k, v in validity.items() if not v])
 
-STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps")
+STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas")
 ROBOT_GROUPS = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
 default_phi = G.ST[2]["angle_deg"]                       # PM1, half extended: a readable default pose
 TR, (t1, t2) = G.pose_transforms(default_phi, 0.5 * (D["r_ret"] + D["r_st"]))
@@ -152,6 +152,8 @@ for r in ALL:
         subgroup("Support", "Support frame, stands and levelling feet").addObject(o)
     elif r.group == "pumps":
         subgroup("Pumps", "Pumps, valves, gauges (envelopes) and fore-vacuum / roughing lines").addObject(o)
+    elif r.group == "gas" and not r.station:
+        subgroup("Gas", "Gas box and process gas lines").addObject(o)
     elif r.station:
         subgroup(r.station, f"Station {r.station}").addObject(o)
     else:
@@ -452,6 +454,35 @@ gnear["LL-A/ll_gauge"].append("LL-B/ll_chamber")
 gnear["LL-B/ll_gauge"].append("PM3/pm_chamber")
 gauges = {f"{a_} to {b_}": round(by_id[a_].distToShape(by_id[b_])[0], 3) for a_, bs in gnear.items() for b_ in bs}
 print("gauges:", gauges)
+# (2d-2) process gas (design table: gas): length and longest free run of each line against the clamp spacing, and the
+# smallest gap from each line, the adaptors and the gas box to the parts around them (the VCR and KF faces touch: fit check)
+gas = {"lines": {}, "clearance_mm": {}}
+zr, zb = D["gas_z"], D["gas_box_z"]
+a2 = math.radians(next(s["angle_deg"] for s in G.ST if s["name"] == "PM2"))
+for n in pm_ids:
+    a0 = math.radians(next(s["angle_deg"] for s in G.ST if s["name"] == n))
+    cx, cy = D["r_st"] * math.cos(a0), D["r_st"] * math.sin(a0)
+    ex, ey = G.GAS_IN_X * math.cos(a2) - G.GAS_IN_Y[n] * math.sin(a2), G.GAS_IN_X * math.sin(a2) + G.GAS_IN_Y[n] * math.cos(a2)
+    run = math.hypot(ex - cx, ey - cy)
+    rb = D["gas_bend"]
+    length = (zr - G.Z_GAS_SEAL) + run + (zr - (zb + D["gas_box_h"] - 30.0)) - 2 * (2 - math.pi / 2) * rb
+    clamps = max(0, math.ceil(run / D["gas_span"]) - 1)
+    gas["lines"][n] = {"length_mm": round(length, 1), "horizontal_run_mm": round(run, 1), "clamp_spacing_mm": D["gas_span"],
+                       "clamps_needed_on_the_run": clamps, "tube_mass_kg": round(by_id[f"gas_line_{n}"].Volume * MAT["SS316"]["rho"] * 1e-9, 3)}
+    ln = by_id[f"gas_line_{n}"]
+    near = [f"{n}/pm_lid"] + [f"{n}/pm_eye{i}" for i in (1, 2, 3)] + ["gas_stand", "PM2/pm_lid", "PM2/pm_eye1", "PM2/pm_eye2", "PM2/pm_eye3", "PM2/pm_gauge"]
+    for b_ in dict.fromkeys(near):
+        gas["clearance_mm"][f"gas_line_{n} to {b_}"] = round(ln.distToShape(by_id[b_])[0], 3)
+    others = [m for m in pm_ids if m != n]
+    for m in others:
+        if m > n:
+            gas["clearance_mm"][f"gas_line_{n} to gas_line_{m}"] = round(ln.distToShape(by_id[f"gas_line_{m}"])[0], 3)
+for b_ in ("PM2/pm_vring", "PM2/pm_chamber", "PM2/stand", "PM2/pm_gauge", "PM1/pm_chamber", "PM1/stand", "fv_header"):
+    gas["clearance_mm"][f"gas_box and stand to {b_}"] = round(min(by_id["gas_box"].distToShape(by_id[b_])[0], by_id["gas_stand"].distToShape(by_id[b_])[0]), 3)
+gas["box_side_to_pm2_viewport_ring_edge_mm"] = round(D["gas_box_y"] - 60.0, 1)
+gas["runs_over_box_top_mm"] = round(zr - (zb + D["gas_box_h"]), 1)
+gas["box_shell_mass_kg"] = round(by_id["gas_box"].Volume * MAT["SS304"]["rho"] * 1e-9, 2)
+print("gas:", gas)
 # (2e) lid lifting (design table: lifting): mass and centre of mass of each lid as lifted, the vertical share of each eye
 # bolt from statics (sum F = W, sum F x = W x_c, sum F y = W y_c), the leg tension at the 45 deg sling limit against the
 # DIN 580 F3 rating, the NIOSH bound for a hand lift, and the gap from the TC sling legs (hook above the centre of mass,
@@ -491,7 +522,7 @@ for st in G.ST:
     n, a0 = st["name"], math.radians(st["angle_deg"])
     loc = [(D["r_st"] + r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for r, a in G.PM_EYE]
     eyes = [(x * math.cos(a0) - y * math.sin(a0), x * math.sin(a0) + y * math.cos(a0)) for x, y in loc]
-    ids = {f"{n}/pm_lid", f"{n}/pm_shower"} | {f"{n}/pm_eye{i}" for i in (1, 2, 3)}
+    ids = {f"{n}/pm_lid", f"{n}/pm_shower"} | {f"{n}/pm_eye{i}" for i in (1, 2, 3)} | {f"{n}/pm_gas_adpt"}
     lids[n] = lid_lift(ids, eyes, D["pm_w"] / 2 + 20.0)
 z_top = D["tc_h"] + D["tc_lid"] + G.EYE["h"]
 c = lids["TC"]["com_mm"]
@@ -570,7 +601,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

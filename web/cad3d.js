@@ -144,7 +144,7 @@
     const P = st.P, out = [];
     out.push({ mesh: "transfer_chamber", alpha: 0.2 }, { mesh: "slit_valve", alpha: 0.45 }, { mesh: "pm_body", alpha: 0.13 },
       { mesh: "pm_chuck" }, { mesh: "pm_pins" }, { mesh: "ll_body", alpha: 0.13 }, { mesh: "ll_cassette" }, { mesh: "drive", alpha: 0.35 }, { mesh: "hub" },
-      { mesh: "bellows" }, { mesh: "support" }, { mesh: "pumps" });
+      { mesh: "bellows" }, { mesh: "support" }, { mesh: "pumps" }, { mesh: "gas" });
     const zoff = (b) => st.pose.z[b] || 0;
     // drive internals below the floor (arm A drive): Z carriage lifts, theta-1 / theta-2 shafts turn with their links
     if (meta.subs && st.arms.length) {

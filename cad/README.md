@@ -85,6 +85,16 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   45 deg sling limit: 243 N at most on the TC lid (0.35 × F3), 108 N on a PM lid (0.15 × F3); the TC sling legs pass
   the CDG045D by 60.5 mm (`checks.json`, `lid_lifting`). The M8 thread in Al 6061-T6 strips at about 30 kN
   (FED-STD-H28 shear area 219 mm² at the shear yield), 21.6 × F1.
+- **Process gas** (group `gas`, in the cell count): each process-module lid inlet (KF16) carries an INFICON 211-362
+  DN 16 ISO-KF / 1/4 in VCR adaptor (A = 35.8 mm, VCR seal face at z = 431.8). A 316L tube 6.35 × 0.89 with a Swagelok
+  SS-4-VCR-1 female nut rises to z = 480, runs over the lids and drops 30 mm into the top of the gas box; bends
+  R = 19.05 (Swagelok MS-HTB-4 bender). Lines: PM1 1044 mm, PM2 722 mm, PM3 1441 mm; the PM3 run of 1299 mm exceeds
+  the 914 mm clamp spacing, so it needs one clamp (clamps are not modelled). Smallest gaps: 25.5 mm line to its lid,
+  66.6 mm between lines, 116.7 mm from the PM3 line to the PM2 lid. The gas box is an estimate: a 620 × 300 × 500
+  shell of 2 mm 304 sheet (20.5 kg empty) sized for 12 gas sticks, on a four-leg SHS stand beside the PM2 viewport
+  (PM2 frame x_s 1000 ... 1300, y_s 200 ... 820, z -100 ... 400), 140 mm clear of the viewport ring edge and
+  105.4 mm from the PM2 chamber. Gas sticks, valves, the exhaust collar and the facility supply are not modelled
+  (`checks.json`, `gas_lines`).
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -146,7 +156,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1807 pairs); thread
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1833 pairs); thread
     engagement of screws in tapped holes is excluded; no interference.
   - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
     bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the

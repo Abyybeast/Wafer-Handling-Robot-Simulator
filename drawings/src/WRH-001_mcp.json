@@ -5,7 +5,7 @@
   "drawing_no": "WRH-001",
   "scale": "1:10",
   "material": "see parts list",
-  "mass": "1307 kg",
+  "mass": "1373 kg",
   "doctype": "General arrangement",
   "tolerances": "ISO 2768-m, tolerancing ISO 8015",
   "texture": "see part drawings"
@@ -125,14 +125,14 @@
   ],
   [
    "17",
-   "5",
-   "Module stand, welded (3 PM, 2 LL)",
+   "6",
+   "Stand, welded (3 PM, 2 LL, gas box)",
    "EN 10219-2 80 \u00d7 80 \u00d7 4",
    "S235JRH"
   ],
   [
    "18",
-   "25",
+   "29",
    "Levelling foot M16, pad \u230060",
    "-",
    "SS 304"
@@ -199,12 +199,19 @@
    "Lifting eye bolt M8, 3 per TC and PM lid",
    "DIN 580 - M8 - A4",
    "Stainless A4"
+  ],
+  [
+   "28",
+   "1",
+   "Gas box (envelope), 3 gas lines 6.35 \u00d7 0.89",
+   "INFICON 211-362, ISO 2861",
+   "SS 304 / 316L"
   ]
  ],
  "notes_width": 74,
  "notes_at": [
   270.0,
-  165.0
+  190.0
  ],
  "notes": [
   "1  Plan B-B cut at z = 121 (through the slits, above the wafer on the blade); section A-A on the plane x = 0 through PM2 and the robot axis. Robot in PM2 at Z high with a wafer; wafers on the lift pins in PM1 and PM3. Fasteners not shown.",
@@ -215,7 +222,8 @@
   "6  Floor 900 below the TC floor. Frames and stands welded from EN 10219-2 80 \u00d7 80 \u00d7 4, S235JRH, painted. Turbopumps drawn as envelopes on ISO 1609 DN100 ISO-K ports; envelope sizes are estimates (cad/design.py, pumping). Under each process module a pendulum control valve DN100 (VAT series 653, ISO-F, face to face 70) sits between the port and the pump, also an envelope; its gate pocket and actuator show beyond the module in plan B-B.",
   "7  Backing: dry pump nXR30i in the gap at 342 deg; header DN25 at z = -525 under the three process modules, DN16 branches from the four turbopump outlets. Load-lock roughing: dry pump nXR90i in the gap at 198 deg; DN40 line at z = -470 from a pneumatic angle valve DN40 under each load lock. Welded 304L tube 19.05 / 25.4 / 38.1 \u00d7 1.65, bends R = 2 \u00d7 OD, ISO-KF joints (clamps and centring rings not shown). Pump-down of one load lock to 1 hPa about 22.6 s (cad/design.py, roughing).",
   "8  Gauges (envelopes, cables not shown): TC lid full-range PKR 361 (KF25) and capacitance CDG045D (KF16); each process module a CDG045D on its KF40 side port through the reducer, the pressure for the pendulum valve; each load lock an MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges).",
-  "9  Hoist points: 3 eye bolts DIN 580 M8 per TC and PM lid, 3-leg sling at most 45 deg. TC lid 50.8 kg, PM lid with showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json)."
+  "9  Hoist points: 3 eye bolts DIN 580 M8 per TC and PM lid, 3-leg sling at most 45 deg. TC lid 50.8 kg, PM lid with showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json).",
+  "10  Process gas: one 316L line 6.35 \u00d7 0.89 per process module, from the gas box beside the PM2 viewport over the lids at z = 480 to the lid inlet through a DN 16 ISO-KF / 1/4 in VCR adaptor (INFICON 211-362). Bends R19.05; clamps every 914 at most, not modelled. The box 620 \u00d7 300 \u00d7 500 is an estimated envelope; gas sticks not modelled (cad/design.py, gas)."
  ],
  "S": 10.0
 }

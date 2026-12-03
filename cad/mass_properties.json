@@ -2784,34 +2784,34 @@
  "support": {
   "material": "Steel-S235",
   "mass_by_material_kg": {
-   "Steel-S235": 290.596201,
-   "SS304": 8.716025
+   "Steel-S235": 333.702121,
+   "SS304": 10.110589
   },
-  "volume_cm3": 38108.12865336044,
-  "mass_kg": 299.3122355787192,
+  "volume_cm3": 43773.64934652281,
+  "mass_kg": 343.8127211240183,
   "com_mm": [
-   -10.22156905316256,
-   -3.4071896843871876,
-   -539.4335423262689
+   -74.90906162031389,
+   145.88100362210713,
+   -545.8892762164369
   ],
   "inertia_com_kg_m2": [
    [
-    82.80210120006927,
-    -0.7842255065823891,
-    -0.040294259328432835
+    137.31895920178906,
+    21.54776539198956,
+    -1.0060061973304872
    ],
    [
-    -0.7842255065823891,
-    82.48649252859103,
-    -2.89023672233942
+    21.54776539198956,
+    97.27603756294907,
+    -0.6615309129563631
    ],
    [
-    -0.040294259328432835,
-    -2.89023672233942,
-    122.14596287516771
+    -1.0060061973304872,
+    -0.6615309129563631,
+    186.41631924394954
    ]
   ],
-  "Izz_about_origin_kg_m2": 122.18070985763427,
+  "Izz_about_origin_kg_m2": 195.66234916888146,
   "components": [
    {
     "id": "tc_frame",
@@ -2845,6 +2845,36 @@
    },
    {
     "id": "tc_foot5",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_stand",
+    "label": "Gas box stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 43.10592
+   },
+   {
+    "id": "gas_foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_foot4",
     "label": "Levelling foot M16, pad 60",
     "material": "SS304",
     "mass_kg": 0.348641
@@ -3200,6 +3230,82 @@
     "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
     "material": "SS304",
     "mass_kg": 0.87
+   }
+  ]
+ },
+ "gas": {
+  "material": "SS304",
+  "mass_by_material_kg": {
+   "SS304": 20.660523,
+   "SS316": 0.496828
+  },
+  "volume_cm3": 2644.6687721586127,
+  "mass_kg": 21.1573501772689,
+  "com_mm": [
+   -496.8913109454179,
+   1131.907952663247,
+   159.46567573672027
+  ],
+  "inertia_com_kg_m2": [
+   [
+    1.3002271129984697,
+    0.1797168630814162,
+    -0.07959865283657652
+   ],
+   [
+    0.1797168630814162,
+    1.9305074090180554,
+    0.10866894154381769
+   ],
+   [
+    -0.07959865283657652,
+    0.10866894154381769,
+    1.7785640861276073
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 34.109461854270236,
+  "components": [
+   {
+    "id": "gas_box",
+    "label": "Gas box enclosure 620 x 300 x 500, 2 mm sheet (envelope, estimate)",
+    "material": "SS304",
+    "mass_kg": 20.486982
+   },
+   {
+    "id": "gas_line_PM1",
+    "label": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+    "material": "SS316",
+    "mass_kg": 0.161913
+   },
+   {
+    "id": "gas_line_PM2",
+    "label": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+    "material": "SS316",
+    "mass_kg": 0.123534
+   },
+   {
+    "id": "gas_line_PM3",
+    "label": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+    "material": "SS316",
+    "mass_kg": 0.211381
+   },
+   {
+    "id": "PM1/pm_gas_adpt",
+    "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.057847
+   },
+   {
+    "id": "PM2/pm_gas_adpt",
+    "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.057847
+   },
+   {
+    "id": "PM3/pm_gas_adpt",
+    "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.057847
    }
   ]
  },

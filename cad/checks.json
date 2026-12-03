@@ -1,13 +1,13 @@
 {
  "validity": {
-  "shapes": 462,
+  "shapes": 474,
   "invalid": []
  },
  "assembly_fit": {
-  "pairs_tested": 1807,
+  "pairs_tested": 1833,
   "thread_engagement": 203,
   "interference": [],
-  "elapsed_s": 32.5
+  "elapsed_s": 24.5
  },
  "poses": [],
  "drive": {
@@ -53,7 +53,7 @@
    "brake_Nm": 2.0,
    "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
   },
-  "elapsed_s": 32.3
+  "elapsed_s": 21.8
  },
  "summary": {
   "poses_checked": 212,
@@ -207,6 +207,72 @@
    "LL-B/ll_gauge to LL-B/ll_door": 121.947,
    "LL-B/ll_gauge to PM3/pm_chamber": 364.978
   },
+  "gas_lines": {
+   "lines": {
+    "PM1": {
+     "length_mm": 1043.7,
+     "horizontal_run_mm": 901.9,
+     "clamp_spacing_mm": 914.0,
+     "clamps_needed_on_the_run": 0,
+     "tube_mass_kg": 0.163
+    },
+    "PM2": {
+     "length_mm": 721.8,
+     "horizontal_run_mm": 580.0,
+     "clamp_spacing_mm": 914.0,
+     "clamps_needed_on_the_run": 0,
+     "tube_mass_kg": 0.124
+    },
+    "PM3": {
+     "length_mm": 1441.1,
+     "horizontal_run_mm": 1299.3,
+     "clamp_spacing_mm": 914.0,
+     "clamps_needed_on_the_run": 1,
+     "tube_mass_kg": 0.211
+    }
+   },
+   "clearance_mm": {
+    "gas_line_PM1 to PM1/pm_lid": 25.5,
+    "gas_line_PM1 to PM1/pm_eye1": 197.986,
+    "gas_line_PM1 to PM1/pm_eye2": 197.986,
+    "gas_line_PM1 to PM1/pm_eye3": 186.035,
+    "gas_line_PM1 to gas_stand": 513.59,
+    "gas_line_PM1 to PM2/pm_lid": 307.043,
+    "gas_line_PM1 to PM2/pm_eye1": 341.334,
+    "gas_line_PM1 to PM2/pm_eye2": 693.869,
+    "gas_line_PM1 to PM2/pm_eye3": 636.362,
+    "gas_line_PM1 to PM2/pm_gauge": 294.956,
+    "gas_line_PM1 to gas_line_PM2": 93.65,
+    "gas_line_PM1 to gas_line_PM3": 193.65,
+    "gas_line_PM2 to PM2/pm_lid": 25.5,
+    "gas_line_PM2 to PM2/pm_eye1": 176.043,
+    "gas_line_PM2 to PM2/pm_eye2": 197.74,
+    "gas_line_PM2 to PM2/pm_eye3": 197.74,
+    "gas_line_PM2 to gas_stand": 482.088,
+    "gas_line_PM2 to PM2/pm_gauge": 392.507,
+    "gas_line_PM2 to gas_line_PM3": 66.576,
+    "gas_line_PM3 to PM3/pm_lid": 25.5,
+    "gas_line_PM3 to PM3/pm_eye1": 135.935,
+    "gas_line_PM3 to PM3/pm_eye2": 197.986,
+    "gas_line_PM3 to PM3/pm_eye3": 197.986,
+    "gas_line_PM3 to gas_stand": 470.128,
+    "gas_line_PM3 to PM2/pm_lid": 116.73,
+    "gas_line_PM3 to PM2/pm_eye1": 257.474,
+    "gas_line_PM3 to PM2/pm_eye2": 183.136,
+    "gas_line_PM3 to PM2/pm_eye3": 138.54,
+    "gas_line_PM3 to PM2/pm_gauge": 438.472,
+    "gas_box and stand to PM2/pm_vring": 120.806,
+    "gas_box and stand to PM2/pm_chamber": 105.359,
+    "gas_box and stand to PM2/stand": 120.0,
+    "gas_box and stand to PM2/pm_gauge": 279.0,
+    "gas_box and stand to PM1/pm_chamber": 517.868,
+    "gas_box and stand to PM1/stand": 623.449,
+    "gas_box and stand to fv_header": 317.3
+   },
+   "box_side_to_pm2_viewport_ring_edge_mm": 140.0,
+   "runs_over_box_top_mm": 80.0,
+   "box_shell_mass_kg": 20.49
+  },
   "lid_lifting": {
    "TC": {
     "parts": 14,
@@ -237,66 +303,66 @@
     "hook_above_lid_mm": 339.2
    },
    "PM1": {
-    "parts": 5,
-    "mass_kg": 23.244,
+    "parts": 6,
+    "mass_kg": 23.302,
     "com_mm": [
      -646.7,
      210.1,
-     331.5
+     331.7
     ],
     "eye_vertical_N": [
-     76.0,
-     76.0,
-     76.0
+     76.2,
+     76.2,
+     76.2
     ],
     "leg_tension_N": [
-     107.5,
-     107.5,
-     107.5
+     107.8,
+     107.8,
+     107.8
     ],
     "F3_utilisation": 0.154,
     "niosh_rwl_max_kg": 20.54,
     "over_niosh": true
    },
    "PM2": {
-    "parts": 5,
-    "mass_kg": 23.244,
+    "parts": 6,
+    "mass_kg": 23.302,
     "com_mm": [
      0.0,
      680.0,
-     331.5
+     331.7
     ],
     "eye_vertical_N": [
-     76.0,
-     76.0,
-     76.0
+     76.2,
+     76.2,
+     76.2
     ],
     "leg_tension_N": [
-     107.5,
-     107.5,
-     107.5
+     107.8,
+     107.8,
+     107.8
     ],
     "F3_utilisation": 0.154,
     "niosh_rwl_max_kg": 20.54,
     "over_niosh": true
    },
    "PM3": {
-    "parts": 5,
-    "mass_kg": 23.244,
+    "parts": 6,
+    "mass_kg": 23.302,
     "com_mm": [
      646.7,
      210.1,
-     331.5
+     331.7
     ],
     "eye_vertical_N": [
-     76.0,
-     76.0,
-     76.0
+     76.2,
+     76.2,
+     76.2
     ],
     "leg_tension_N": [
-     107.5,
-     107.5,
-     107.5
+     107.8,
+     107.8,
+     107.8
     ],
     "F3_utilisation": 0.154,
     "niosh_rwl_max_kg": 20.54,
@@ -310,8 +376,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 462,
+  "parts": 474,
   "robot_parts": 200,
-  "elapsed_s": 564.5
+  "elapsed_s": 436.6
  }
 }
