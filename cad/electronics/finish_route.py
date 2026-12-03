@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 import sys
 import time
 
@@ -204,7 +205,7 @@ def main():
     nt, nv = f.write_new(out)
     if not ONLY_POWER:                                     # the final board: no dangling vias or track ends
         board = pcbnew.LoadBoard(out)
-        nd = remove_dangling(board, os.environ.get("TMPDIR", "/tmp"))
+        nd = remove_dangling(board, tempfile.gettempdir())
         board.Save(out)
         print(f"removed {nd} dangling vias and tracks", flush=True)
     rep_src = os.path.join(gen_pcb.OUT, f"route_report{TAG}.json")

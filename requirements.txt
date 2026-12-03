@@ -2,3 +2,5 @@ numpy>=1.24
 scipy>=1.10
 matplotlib>=3.7
 pytest>=7
+ezdxf>=1.4      # drawings (cad/drawings)
+kiutils>=1.4    # schematic generator (cad/electronics/gen_sch.py)

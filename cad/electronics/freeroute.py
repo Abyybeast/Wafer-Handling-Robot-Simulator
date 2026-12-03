@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -252,7 +253,8 @@ def main():
     t0 = time.time()
     legacy = os.path.basename(JAR).startswith("freerouting-1.")
     if legacy:                                              # 1.x has no headless mode
-        cmd = ["xvfb-run", "-a", "java", "-Xmx3g", f"-Djava.io.tmpdir={WORK}", "-jar", os.path.abspath(JAR),
+        xvfb = ["xvfb-run", "-a"] if shutil.which("xvfb-run") else []   # Linux without a display; on Windows the window opens
+        cmd = xvfb + ["java", "-Xmx3g", f"-Djava.io.tmpdir={WORK}", "-jar", os.path.abspath(JAR),
                "-de", dsn, "-do", ses, "-mp", str(PASSES),
                "-oit", os.environ.get("FR_OIT", "0.005")]          # optimizer stops below 0.5 % gain per pass
     else:

@@ -58,8 +58,8 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | Sheet plots | `python cad/drawings/plot_sheets.py` | `drawings/WRH-0nn/WRH-0nn_sheet.pdf/.png` (A0 to A2 sheet at true scale) |
 | Overlap check | `python cad/drawings/overlap.py [ids] --src delivered` | `drawings/WRH-0nn/overlap.json`: text on text and lines through text, from the glyph outlines |
 | Blueprint renders | `python cad/drawings/blueprint.py [ids]` | `drawings/WRH-0nn/WRH-0nn_blueprint.pdf/.png` (white on Prussian blue; the DXF stays black on white) |
-| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`; `ROUTE_ONLY=power route.py` (planes, motor and supply tracks); `FREEROUTING_JAR=.../freerouting-1.9.0.jar freeroute.py` (signals, Freerouting under `xvfb-run`); `drc.py`, `export_geom.py`; `python3 electronics/fab.py`, `electronics/sch_check.py` | KiCad 7 schematic and board, netlist check, routed board, KiCad DRC, Gerber / drill / position / BOM / STEP |
-| Board drawings | `python cad/drawings/pcb_sheets.py` | `drawings/src/WRH-E02/E03_base.dxf` (fabrication and assembly drawings) |
+| Board | `/usr/bin/python3 electronics/gen_sch.py`, `verify.py`, `gen_pcb.py`; `ROUTE_ONLY=power ROUTE_TAG=-pw13 route.py` (planes, motor and supply tracks), `FIN_ONLY=power ROUTE_TAG=-pw13 FIN_TAG=-pw13f finish_route.py`; `FREEROUTING_JAR=.../freerouting-1.9.0.jar FR_SRC=-pw13f ROUTE_TAG=-fr13 freeroute.py` (signals; Freerouting 1.9.0 under `xvfb-run` on Linux, in its own window on Windows); `ROUTE_TAG=-fr13 FIN_TAG=-fr13f finish_route.py` (open connections, dangling copper); `kelvin_fix.py` (SH1_B sense tap); `bash electronics/finalize_board.sh -fr13k` (DRC, fab outputs with `kicad-cli`, schematic check, geometry, board drawings) | KiCad 7 schematic and board, netlist check, routed board, KiCad DRC, Gerber / drill / position / BOM / STEP |
+| Board drawings | `python cad/drawings/pcb_sheets.py` | `drawings/src/WRH-E02/E03/E04_base.dxf` (fabrication drawing, assembly top, assembly bottom) |
 
 ## Drawings
 
