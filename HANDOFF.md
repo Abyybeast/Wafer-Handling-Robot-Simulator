@@ -5,9 +5,9 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 
 ## Where the model stands
 
-- `cad/WaferRobotCell.FCStd`: 429 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+- `cad/WaferRobotCell.FCStd`: 440 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
   `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
-- `cad/checks.json`: 429 valid shapes; 0 interferences among 1716 touching part pairs (191 screw-in-thread overlaps
+- `cad/checks.json`: 440 valid shapes; 0 interferences among 1784 touching part pairs (191 screw-in-thread overlaps
   excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
 - Added in the last pass, so the cell no longer floats in space:
   - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
@@ -17,6 +17,14 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
     the list below, done): pump weld neck 80 -> 120 mm, the stands' -y legs moved from y = -150 to -60; valve 32 mm
     under the chuck stem, 15.9 mm off the stand, actuator 11.8 mm off the pump (`checks.json`,
     `pm_pumping_line_clearance`);
+  - fore-vacuum and load-lock roughing (item 2 of the list below, done): an Edwards nXR30i dry pump in the gap at
+    342 deg backs the four turbopumps through a DN25 header at z = -525 under the process modules and DN16 branches;
+    an Edwards nXR90i in the gap at 198 deg roughs both load locks through a pneumatic DN40 angle valve under each and
+    a DN40 line at z = -470. The load-lock KF40 port moved from x_s = r_st + 120 to r_st + 100 so the valve clears the
+    stand leg (12 mm). Smallest gaps: valve to stand 12 mm, roughing line to the elevator bellows housing 22 mm, TC
+    branch to the TC frame leg 27 mm (`checks.json`, `roughing_clearance_mm`). Pump-down of one load lock to 1 hPa
+    is about 22.6 s with this pump, against 16 s in the throughput model (`design.py`, `ll_pumpdown`); the simulator
+    value is not changed;
   - five viewports (BF33 glass Ø120 × 10, clamp ring, 6 × M5): in the load-lock lids and in the process-module walls;
   - top and bottom flange bands on the process-module walls.
 - Colours and visibility are written by `cad/style_model.py`, which runs in the FreeCAD GUI. FreeCAD 1.0 does not
@@ -30,6 +38,9 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 | Turbopump envelope | Ø140 × 150 body, 120 × 120 × 50 drive box, KF16 outlet (`design.py`: `turbo_d`, `turbo_h`, `turbo_drive`, all estimates) | the vendor STEP or dimensioned drawing of the chosen 300 l/s class pump with DN100 ISO-K inlet (for example Pfeiffer HiPace 300, Edwards nEXT300, Leybold TURBOVAC 350i). The vendor sites were blocked from the cloud session. |
 | Turbopump mass | 6.2 kg (`turbo_m`, read from a search-result summary of the Pfeiffer HiPace 300 leaflet, not from the PDF) | the datasheet value for the chosen pump |
 | Pendulum valve outline | face to face 70, body 95 / 198.6 / 163 / 98 about the bore, actuator 158.2 deep and the 8 × M8 ISO-F holes are from VAT drawing 1280175 rev A; the pocket arc (R100 at 98.6) and the corner outline of body and actuator are scaled from that drawing (`pv_pocket`, `pv_actuator`, estimates) | the VAT STEP of the chosen valve (for example 65340-PAGH) |
+| Dry pump envelopes | A, B, C, D, width, height and inlet face from the Edwards nXRi brochure; feet, front connector and rear fittings scaled from its drawing (`rp_detail`, estimate) | the Edwards outline drawing of nXR30i and nXR90i |
+| Load-lock angle valve | Pfeiffer ESV-S04100 (manual) A 65, B 150, C 38, D 76, 1.2 kg; the pneumatic ESVP actuator is taken inside B + C and D, and the housing outline is scaled (`llr_valve`, `llr_valve_outline`, estimates) | the ESVP-S04100 dimensional drawing |
+| ISO-KF collar thickness | KF16 6, KF25 8, KF40 8 (`kf_collar`, estimate) | the ISO 2861 / DIN 28403 flange table |
 | Floor height | 900 mm below the transfer-chamber floor (design choice, leaves 264 mm under the drive) | the wafer-handling height of the EFEM you dock to (SEMI E15.1 load ports hand off at 900 mm above the floor), then move `floor_z` |
 
 ## What the FreeCAD model does not have yet
@@ -39,7 +50,9 @@ In order of what a reviewer would notice first:
 1. ~~A gate or throttle valve between each process module and its turbopump~~: done, VAT series 653 DN100 pendulum
    valve; WRH-001 shows it (item 21) and is delivered again: requirements 5 / 5, critique 0 errors / 33 warnings,
    0 overlaps.
-2. Fore-vacuum lines from the KF16 outlets to a roughing pump, and the roughing line of the load locks.
+2. ~~Fore-vacuum lines from the KF16 outlets to a roughing pump, and the roughing line of the load locks~~: done,
+   Edwards nXR30i backing pump and nXR90i load-lock pump with welded DN16 / DN25 / DN40 lines; WRH-001 shows them
+   (items 22-24) and is delivered again: requirements 5 / 5, critique 0 errors / 34 warnings, 0 overlaps.
 3. Pressure gauges on the free ISO-KF ports.
 4. Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid.
 5. Gas lines to the process-module lid inlets, and the gas box.
@@ -57,7 +70,8 @@ git clone -b claude/tender-gates-grjttd https://github.com/Abyybeast/Wafer-Handl
 ```
 
 1. Python 3.11+: `pip install -r requirements.txt`, then `python -m pytest` (98 tests).
-2. FreeCAD 1.0 from freecad.org. From the repository root:
+2. FreeCAD 1.0 from freecad.org (a per-user install goes to `%LOCALAPPDATA%\Programs\FreeCAD 1.0\bin`, not
+   `C:\Program Files`). From the repository root:
    - model: `"C:\Program Files\FreeCAD 1.0\bin\freecadcmd.exe" -c "exec(open('cad/build_model.py').read())"`
      (about 9 minutes);
    - colours: `"C:\Program Files\FreeCAD 1.0\bin\freecad.exe" cad\style_model.py` (closes itself; set

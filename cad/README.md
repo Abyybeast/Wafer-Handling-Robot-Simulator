@@ -47,6 +47,23 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   -60 (valve 15.9 mm off the stand, actuator 11.8 mm off the pump; `checks.json`, `pm_pumping_line_clearance`). Five
   viewports (Ø120 × 10 BF33 glass, clamp ring, 6 × M5 on PCD 146) sit in the load-lock lids and the process-module
   walls.
+- **Fore-vacuum and roughing** (in the cell count, group `pumps`; `design.py`, roughing): an Edwards nXR30i dry pump
+  (30 m³/h, 27 kg) on the floor in the gap at 342 deg backs the four turbopumps. Four HiPace 300 class pumps need
+  about 4 × 3.8 = 15.2 m³/h (the vendor's own pairing with an MVP 070); the process gas load is not checked. Its DN25
+  header (304L tube 25.4 × 1.65) runs at z = -525 tangentially under the three process modules along x_s = r_st,
+  97 mm clear of the stand legs and 38 mm under the turbopump electronics, and turns on the gap bisectors
+  (r = 840.5). Each turbopump's KF16 outlet drops onto a KF16 stub on the header through a DN16 branch (19.05 × 1.65).
+  The TC pump's outlet is turned 4.5 deg toward its stub under PM3, so its branch runs straight, 27 mm past the TC
+  frame leg. The load locks have an Edwards nXR90i (90 m³/h, 29 kg, atmosphere at the inlet continuously) in the gap
+  at 198 deg. A pneumatic DN40 angle valve (Pfeiffer ESV type: A 65, B 150, D 76; the actuator is an estimate) hangs
+  from each load lock's KF40 port, 12 mm off the stand leg. The port moved from x_s = r_st + 120 to r_st + 100 for
+  this: at + 120 the valve went 8 mm into the leg. A DN40 line (38.1 × 1.65) at z = -470 runs under both load locks,
+  22 mm from the elevator bellows housing and 35 mm under the valves, and crosses the front at y = -850, behind the
+  door line, to leave the 270 deg gap for the EFEM. Pump-down of one load lock (78.6 L) to 1 hPa: 21.8 s at the pump
+  inlet, 22.6 s through the 2 m line from LL-B. The throughput model's 16 s (US 7,059,817 B2) would need about 1.4 ×
+  this pump speed; the simulator value is left as it is. All runs are rigid welded tube with bends R = 2 × OD. An
+  INFICON MF hose needs R115 for one DN25 bend, which does not fit between the turbopump electronics and the pump
+  inlet. Clearances: `checks.json`, `roughing_clearance_mm`.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -80,7 +97,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, 21-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 33 | 0 |
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, 24-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
 | [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
 | [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
 | [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
@@ -108,7 +125,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1716 pairs); thread
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1784 pairs); thread
     engagement of screws in tapped holes is excluded; no interference.
   - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
     bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the
@@ -143,5 +160,6 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 Motor windings and magnets (stators and rotors are annuli with catalogue masses), the knife edges of the CF flanges
 (noted on the drawings), the ferrofluid, cabling, the components on the controller board (a plate in the FreeCAD
 model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM, the gate plate and pocket inside the
-pendulum valves (envelopes with the catalogue mass), and the claw clamps and centring rings of the ISO-K and ISO-F
-pump joints.
+pendulum valves (envelopes with the catalogue mass), the claw clamps and centring rings of the ISO-K and ISO-F
+pump joints, the ISO-KF clamps and centring rings of the fore-vacuum and roughing lines, the dry pumps' exhaust lines,
+and the inside of the dry pumps and angle valves (envelopes with the catalogue mass).

@@ -669,6 +669,8 @@ def pm_parts():
     body = fuse([body, weld])
     valve = pendulum_valve(pump_xy[0], pump_xy[1], z_fl)
     pump = turbo(pump_xy[0], pump_xy[1], z_fl - D["pv_ftf"], (0.0, -1.0))
+    zo = z_fl - D["pv_ftf"] - 12.0 - D["turbo_h"] + 30.0                                 # turbopump outlet axis
+    branch = tube_net([([(rc, pump_xy[1] - TURBO_OUT_R, zo), (rc, FV_TEE_Y, zo), (rc, FV_TEE_Y, Z_FV + FV_STUB)], 16, "f", "f")])
     st_frame, st_feet = stand((rc - 150.0, rc + 150.0), (-60.0, 150.0), z0)                # design table: stand_pm
     lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)]),
                 ann(9.0, 7.0, 40.0, rc, 0, z1 + 30.0), ann(15.0, 7.0, 6.0, rc, 0, z1 + 70.0)])
@@ -701,6 +703,7 @@ def pm_parts():
             ("pm_vring", "Viewport clamp ring", "pm_body", "Al6061-T6", to_x(v_ring, xv, 0, zv)),
             ("pm_valve", "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)", "pumps", "Al6061-T6", valve),
             ("turbo", "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)", "pumps", "Al6061-T6", pump),
+            ("fv_branch", "Fore-vacuum branch DN16, turbopump outlet to header", "pumps", "SS304", branch),
             ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)]
@@ -717,11 +720,12 @@ def ll_parts():
     tools = [slot_x(r0 - 1, r0 + 21, D["slit_w"], D["slit_h"], 6.0, ZC),
              ext(ring_face(cav_f, 12.5 - ORING_W / 2, 12.5 + ORING_W / 2), zt - lid_t - ORING_D, ORING_D + 0.1),
              slot_x(r1 - 31, r1 + 1, 380.0, 360.0, 10.0, 120.0),
-             cyl(22.0, 30.2, rc, 0, zb_ - 0.1), cyl(20.0, 30.2, rc + 120.0, 140.0, zb_ - 0.1)]
+             cyl(22.0, 30.2, rc, 0, zb_ - 0.1), cyl(20.0, 30.2, X_LLR, LL_PORT_Y, zb_ - 0.1)]
     for (y, dz) in VALVE_TAP:
         tools.append(cyl(CLR[6] / 2, 20.2, r0 - 0.1, y, ZC + dz, V(1, 0, 0)))
     body = cut(body, tools)
-    body = fuse([body, ann(24.0, 20.0, 60.0, rc + 120.0, 140.0, zb_ - 60.0), ann(27.5, 20.0, 8.0, rc + 120.0, 140.0, zb_ - 68.0)])
+    body = fuse([body, ann(24.0, 20.0, 60.0, X_LLR, LL_PORT_Y, zb_ - 60.0), ann(27.5, 20.0, 8.0, X_LLR, LL_PORT_Y, zb_ - 68.0)])
+    rvalve = mv(rotz(angle_valve_kf40(), -90.0), X_LLR, LL_PORT_Y, zb_ - 68.0)            # side port toward -y
     lid = ext(rrect((r0 + r1) / 2, 0, r1 - r0, w, 15.0), zt - lid_t, lid_t)
     v_tools, v_glass, v_ring, v_screws = viewport_local(lid_t)
     lid = cut(lid, [mv(t, rc, 0, zt) for t in v_tools])
@@ -756,6 +760,7 @@ def ll_parts():
             ("ll_cassette", "Wafer cassette 25 slots, 10 mm pitch", "ll_cassette", "Al6061-T6", cassette),
             ("ll_glass", "Sight glass 120 x 10", "ll_body", "Glass-BF33", mv(v_glass, rc, 0, zt)),
             ("ll_vring", "Viewport clamp ring", "ll_body", "Al6061-T6", mv(v_ring, rc, 0, zt)),
+            ("ll_rvalve", "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)", "pumps", "SS304", rvalve),
             ("stand", "Load lock stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "ll_body", "SS304", mv(sc, rc, 0, zt), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)], wafers
@@ -768,7 +773,8 @@ PLATE = (100.0, 8.0)                         # leg end plate 100 x 100 x 8, weld
 Z_FLOOR = D["floor_z"]
 Z_LEG0 = Z_FLOOR + FOOT_H
 Z_LOW = Z_FLOOR + D["frame_low"]             # underside of the lower ring and cross members
-CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"], "pm_valve": D["pv_mass"]}    # purchased parts: catalogue mass, solid as drawn
+CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"], "pm_valve": D["pv_mass"],     # purchased parts: catalogue mass, solid as drawn
+            "bp_pump": D["bp_mass"], "ll_pump": D["lp_mass"], "ll_rvalve": D["llr_valve_mass"]}
 
 
 def viewport_local(depth):
@@ -879,11 +885,181 @@ def tc_support():
     frame = fuse([pent_ring(ap, -fl - SHS), pent_ring(ap, Z_LOW)] + legs)
     feet = [foot(rv * math.cos(math.radians(a)), rv * math.sin(math.radians(a))) for a in va]
     px, py = 250.0 * math.cos(math.radians(270)), 250.0 * math.sin(math.radians(270))
-    pump = turbo(px, py, -fl - 92.0, (1.0, 0.0))
+    tee = _st(next(s["angle_deg"] for s in ST if s["name"] == "PM3"), D["r_st"], D["fv_tc_tee"], 0.0)
+    d = V(tee.x - px, tee.y - py, 0.0)
+    d.normalize()
+    pump = turbo(px, py, -fl - 92.0, (d.x, d.y))                 # outlet turned toward the header port under PM3
     R = [Rec("tc_frame", "Transfer chamber frame, welded SHS 80 x 80 x 4", "support", "Steel-S235", frame, std="EN 10219-2 - 80 x 80 x 4 - S235JRH")]
     R += [Rec(f"tc_foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(feet)]
     R.append(Rec("tc_turbo", "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)", "pumps", "Al6061-T6", pump))
     return R
+
+
+# ------------------------------------------------------------------------------------------------ fore-vacuum and roughing
+# Rigid welded 304L tube runs (design table: roughing). TUBE[dn] = (OD, wall), MKS ISO-KF weld stubs; KF[dn] = (collar
+# radius, collar thickness), ISO 2861 outer diameter / estimate; bend centreline radius 2 x OD (fv_bend).
+TUBE = {16: (19.05, 1.65), 25: (25.4, 1.65), 40: (38.1, 1.65)}
+KF = {16: (15.0, 6.0), 25: (20.0, 8.0), 40: (27.5, 8.0)}
+Z_FV = D["fv_z"]                             # fore-vacuum header axis under the process modules
+Z_LLR = D["llr_z"]                           # load-lock roughing line axis under the load locks
+Z_PUMP_IN = Z_FLOOR + 301.0                  # dry pump inlet flange face, 301 above the floor (nXRi brochure)
+R_GAP = D["r_st"] / math.cos(math.radians(36.0))           # tangential line x_s = r_st meets the gap bisector
+X_LLR = D["r_st"] + D["ll_port_dx"]          # load-lock roughing line and KF40 port, station x
+FV_STUB = 40.0                               # header KF16 branch stub: flange face 40 above the header axis (design)
+FV_TEE_Y = -290.0                            # PM branch: header tee at y_s = -290 (54 beyond the turbopump outlet face)
+TURBO_OUT_R = D["turbo_d"] / 2 + 41.0        # turbopump KF16 outlet face from the pump axis (turbo())
+TC_OUT_Z = -D["tc_floor"] - 92.0 - 12.0 - D["turbo_h"] + 30.0   # TC turbopump outlet axis height (tc_support, turbo())
+LL_PORT_Y = 140.0                            # load-lock KF40 roughing port, station y
+LLV_SIDE_Y = LL_PORT_Y - 65.0                # angle valve side flange face (A = 65), side port toward -y
+LLV_SIDE_Z = D["ll_z0"] - 68.0 - 65.0        # side port axis: port collar face (ll_z0 - 68) less A
+LLR_DROP_Y = -15.0                           # roughing line drops at y_s = -15 (straight 14 after the side flange, bend R76.2)
+LLR_STUB = 40.0                              # KF40 branch stub on the line: flange face 40 above its axis (design)
+
+
+def _st(a, x, y, z):
+    """Station-frame point (x, y, z) of a station at a deg, in the cell frame."""
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return V(x * c - y * s, x * s + y * c, z)
+
+
+def _route(pts, ro, rb):
+    """Solid round bar of radius ro along the polyline pts, every corner bent to centreline radius rb: straight
+    cylinders and exact toroidal bends (a disc revolved about the bend axis)."""
+    P = [V(*p) if not isinstance(p, V) else p for p in pts]
+    parts, cur = [], P[0]
+    for i in range(1, len(P) - 1):
+        a, b, c = P[i - 1], P[i], P[i + 1]
+        d1, d2 = (b - a), (c - b)
+        d1.normalize()
+        d2.normalize()
+        ang = d1.getAngle(d2)
+        if ang < 1e-9:
+            continue
+        t = rb * math.tan(ang / 2)
+        assert (b - cur).Length >= t - 1e-6 and (c - b).Length >= t - 1e-6, f"bend R{rb} does not fit at {b}"
+        p1 = b - d1 * t
+        bis = d2 - d1
+        bis.normalize()
+        ctr = b + bis * (rb / math.cos(ang / 2))
+        if (p1 - cur).Length > 1e-6:
+            parts.append(Part.makeCylinder(ro, (p1 - cur).Length, cur, d1))
+        n = d1.cross(d2)
+        n.normalize()
+        disc = Part.Face(Part.Wire(Part.makeCircle(ro, p1, d1)))
+        parts.append(disc.revolve(ctr, n, math.degrees(ang)))
+        cur = b + d2 * t
+    d = P[-1] - cur
+    if d.Length > 1e-6:
+        parts.append(Part.makeCylinder(ro, d.Length, cur, d * (1.0 / d.Length)))
+    return parts
+
+
+def _ends(pts, e0, e1):
+    """pts with the first point moved e0 back along the first leg and the last point e1 on along the last leg."""
+    P = [V(*p) if not isinstance(p, V) else V(p) for p in pts]
+    d0, d1 = P[1] - P[0], P[-1] - P[-2]
+    d0.normalize()
+    d1.normalize()
+    P[0] = P[0] - d0 * e0
+    P[-1] = P[-1] + d1 * e1
+    return P
+
+
+def tube_net(runs, stubs=()):
+    """Welded tube network. runs: (points, dn, end0, end1) with end 'f' (flange face at the point, collar behind it),
+    'c' (closed by a cap as thick as the wall), 't' (tee: ends on the axis of another run, bore open into it).
+    stubs: (base, dir, length, dn) straight branch with a flange face at base + dir * length.
+    The outer solids are fused, then all bores are cut, so the branches open into the header."""
+    outer, bore = [], []
+    for pts, dn, e0, e1 in runs:
+        od, w = TUBE[dn]
+        rb = 2.0 * od
+        outer += _route(pts, od / 2, rb)
+        reach = {"f": 0.5, "c": -w, "t": 0.0}                  # bore beyond a flange face, short of a cap, to a tee axis
+        bore += _route(_ends(pts, reach[e0], reach[e1]), od / 2 - w, rb)
+        for k, e in ((0, e0), (-1, e1)):
+            if e == "f":
+                p, q = V(pts[k]), V(pts[1 if k == 0 else -2])
+                d = p - q
+                d.normalize()
+                outer.append(Part.makeCylinder(KF[dn][0], KF[dn][1], p - d * KF[dn][1], d))
+    for base, d, L, dn in stubs:
+        od, w = TUBE[dn]
+        d = V(d)
+        d.normalize()
+        outer += [Part.makeCylinder(od / 2, L, V(base), d), Part.makeCylinder(KF[dn][0], KF[dn][1], V(base) + d * (L - KF[dn][1]), d)]
+        bore.append(Part.makeCylinder(od / 2 - w, L + 0.5, V(base), d))
+    return cut(fuse(outer), bore)
+
+
+def dry_pump(kind, x, y, front_deg):
+    """Dry pump envelope (Edwards nXRi, design table: rp_*), inlet axis at (x, y), standing on the floor, front face
+    (control panel, inlet end) toward front_deg. Body B x 217 x 268 on four feet, inlet neck and KF collar to 301."""
+    A, B, C, Dd, dn = {"nXR30i": (478.0, 443.0, 103.0, 339.0, 25), "nXR90i": (494.0, 461.0, 107.0, 370.0, 40)}[kind]
+    zf, foot_h = Z_FLOOR, 15.0
+    body = box(C - B, C, -108.5, 108.5, zf + foot_h, zf + 268.0)
+    feet = [box(xf - 20.0, xf + 20.0, yf - 20.0, yf + 20.0, zf, zf + foot_h) for xf in (C - 45.0, C - 45.0 - Dd) for yf in (-75.0, 75.0)]
+    front = box(C, C + 16.0, -30.0, 30.0, zf + 137.0, zf + 197.0)                       # connector (estimate)
+    rear = box(C - B - (A - B - 16.0), C - B, -40.0, 40.0, zf + 40.0, zf + 200.0)        # exhaust and fittings (estimate)
+    od, w = TUBE[dn]
+    neck = cyl(od / 2, 301.0 - 268.0 - KF[dn][1], 0, 0, zf + 268.0)
+    collar = cyl(KF[dn][0], KF[dn][1], 0, 0, zf + 301.0 - KF[dn][1])
+    pump = cut(fuse([body, neck, collar] + feet + [front, rear]), [cyl(od / 2 - w, 301.0 - 268.0 + 20.0, 0, 0, zf + 268.0 - 20.0 + 0.1)])
+    return mv(rotz(pump, front_deg), x, y)
+
+
+def angle_valve_kf40():
+    """Angle valve DN40 ISO-KF (Pfeiffer ESV type, design table: llr_valve), hung bonnet down from a port: axial flange
+    face at the origin facing +z, body toward -z, side port along +x with its flange face at x = A = 65, z = -65."""
+    A, B, Cc, Dd = 65.0, 150.0, 38.0, 76.0
+    r_t = TUBE[40][0] / 2
+    rf, tf = KF[40]
+    ri = r_t - TUBE[40][1]
+    body = fuse([cyl(rf, tf, 0, 0, -tf), cyl(r_t, 40.0 - tf, 0, 0, -40.0), cyl(27.5, 121.0 - 40.0, 0, 0, -121.0),
+                 cyl(Dd / 2, B - 121.0, 0, 0, -B), cyl(Dd / 2, Cc, 0, 0, -B - Cc),
+                 cyl(r_t, A - tf, 0, 0, -A, V(1, 0, 0)), cyl(rf, tf, A - tf, 0, -A, V(1, 0, 0))])
+    return cut(body, [cyl(ri, A + ri + 0.1, 0, 0, -A - ri), cyl(ri, A + 0.1, 0, 0, -A, V(1, 0, 0))])
+
+
+def vacuum_lines():
+    """Backing pump, fore-vacuum header and the TC branch; load-lock roughing pump and its line (cell frame).
+    The PM branches and the load-lock angle valves are station parts (pm_parts, ll_parts)."""
+    a_pm = [s["angle_deg"] for s in ST if s["kind"] == "PM"]          # PM1 162, PM2 90, PM3 18
+    a_ll = {s["name"]: s["angle_deg"] for s in ST if s["kind"] == "LL"}
+    pm1, pm2, pm3 = a_pm
+    rc = D["r_st"]
+    gap = lambda a, r, z: V(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z)   # noqa: E731
+    # header: capped under PM1, along x_s = r_st under PM1, PM2, PM3, corners on the gap bisectors, down into the pump
+    v_in = gap(pm3 - 36.0, R_GAP, Z_FV)
+    tee_tc = _st(pm3, rc, D["fv_tc_tee"], Z_FV)
+    hdr = [_st(pm1, rc, FV_TEE_Y + 25.0, Z_FV), gap(pm1 - 36.0, R_GAP, Z_FV), gap(pm2 - 36.0, R_GAP, Z_FV), v_in, V(v_in.x, v_in.y, Z_PUMP_IN)]
+    stubs = [(_st(a, rc, FV_TEE_Y, Z_FV), (0, 0, 1), FV_STUB, 16) for a in a_pm] + [(tee_tc, (0, 0, 1), FV_STUB, 16)]
+    header = tube_net([(hdr, 25, "c", "f")], stubs=stubs)
+    # TC branch: from the TC turbopump outlet face (turned toward the header port under PM3) to that port
+    p_tc = V(0.0, -250.0, TC_OUT_Z)
+    d = V(tee_tc.x - p_tc.x, tee_tc.y - p_tc.y, 0.0)
+    d.normalize()
+    tc_line = tube_net([([p_tc + d * TURBO_OUT_R, V(tee_tc.x, tee_tc.y, TC_OUT_Z), tee_tc + V(0, 0, FV_STUB)], 16, "f", "f")])
+    bp = dry_pump("nXR30i", v_in.x, v_in.y, D["bp_front"])
+    # load-lock roughing: LL-B valve side port, under LL-B, across the front at y = llr_front_y, under LL-A, to the pump
+    llb, lla = a_ll["LL-B"], a_ll["LL-A"]
+    yf = D["llr_front_y"]
+    t = lambda a: (yf - X_LLR * math.sin(math.radians(a))) / math.cos(math.radians(a))      # noqa: E731  y_s where the x_s = X_LLR line meets y = yf
+    pv = _st(llb, X_LLR, LLV_SIDE_Y, LLV_SIDE_Z)
+    v_ll = _st(lla, X_LLR, -X_LLR * math.tan(math.radians(36.0)), Z_LLR)
+    ll_pts = [pv, _st(llb, X_LLR, LLR_DROP_Y, LLV_SIDE_Z), _st(llb, X_LLR, LLR_DROP_Y, Z_LLR), _st(llb, X_LLR, t(llb), Z_LLR),
+              _st(lla, X_LLR, t(lla), Z_LLR), v_ll, V(v_ll.x, v_ll.y, Z_PUMP_IN)]
+    ll_line = tube_net([(ll_pts, 40, "f", "f")], stubs=[(_st(lla, X_LLR, LLR_DROP_Y, Z_LLR), (0, 0, 1), LLR_STUB, 40)])
+    lp = dry_pump("nXR90i", v_ll.x, v_ll.y, D["lp_front"])
+    # LL-A branch: its valve side port down to the stub on the line
+    pa = [_st(lla, X_LLR, LLV_SIDE_Y, LLV_SIDE_Z), _st(lla, X_LLR, LLR_DROP_Y, LLV_SIDE_Z), _st(lla, X_LLR, LLR_DROP_Y, Z_LLR + LLR_STUB)]
+    ll_branch = tube_net([(pa, 40, "f", "f")])
+    return [Rec("fv_header", "Fore-vacuum header DN25, 304L tube 25.4 x 1.65, 4 KF16 branch ports", "pumps", "SS304", header),
+            Rec("fv_tc", "Fore-vacuum branch DN16, TC turbopump to header", "pumps", "SS304", tc_line),
+            Rec("bp_pump", "Dry backing pump, Edwards nXR30i (envelope)", "pumps", "Al6061-T6", bp),
+            Rec("llr_line", "Load-lock roughing line DN40, 304L tube 38.1 x 1.65, KF40 branch port", "pumps", "SS304", ll_line),
+            Rec("llr_branch", "Load-lock roughing branch DN40, LL-A valve to line", "pumps", "SS304", ll_branch),
+            Rec("ll_pump", "Dry load-lock pump, Edwards nXR90i (envelope)", "pumps", "Al6061-T6", lp)]
 
 
 def stand(xs, ys, ztop):
@@ -897,7 +1073,7 @@ def stand(xs, ys, ztop):
 
 
 def cell_records():
-    R = tc_parts() + tc_support()
+    R = tc_parts() + tc_support() + vacuum_lines()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()

@@ -491,6 +491,62 @@
  },
  {
   "group": "pumps",
+  "designation": "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 2
+ },
+ {
+  "group": "pumps",
+  "designation": "Dry backing pump, Edwards nXR30i (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Dry load-lock pump, Edwards nXR90i (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Fore-vacuum branch DN16, TC turbopump to header",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Fore-vacuum branch DN16, turbopump outlet to header",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
+  "designation": "Fore-vacuum header DN25, 304L tube 25.4 x 1.65, 4 KF16 branch ports",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Load-lock roughing branch DN40, LL-A valve to line",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Load-lock roughing line DN40, 304L tube 38.1 x 1.65, KF40 branch port",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
   "designation": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
   "standard": "",
   "material": "Al6061-T6",

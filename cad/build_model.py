@@ -149,7 +149,7 @@ for r in ALL:
     elif r.group == "support":
         subgroup("Support", "Support frame, stands and levelling feet").addObject(o)
     elif r.group == "pumps":
-        subgroup("Pumps", "Turbopumps and pendulum valves (envelopes)").addObject(o)
+        subgroup("Pumps", "Pumps, valves (envelopes) and fore-vacuum / roughing lines").addObject(o)
     elif r.station:
         subgroup(r.station, f"Station {r.station}").addObject(o)
     else:
@@ -399,6 +399,28 @@ for s in G.ST:
         "valve_to_stand_mm": pv.distToShape(rs["stand"])[0], "actuator_to_turbopump_mm": act.distToShape(tp)[0],
         "valve_seat_face_z": pv.BoundBox.ZMax, "turbopump_bottom_z": tp.BoundBox.ZMin}.items()}
 print("pumping line:", pumping)
+# (2c) fore-vacuum and load-lock roughing (design table: roughing): smallest gap from each line, valve and dry pump to
+# the parts around it; the mating flange faces touch (fit check above)
+by_id = {r.id: r.shape for r in cell}
+pm_ids, ll_ids = [s["name"] for s in G.ST if s["kind"] == "PM"], [s["name"] for s in G.ST if s["kind"] == "LL"]
+near = {"fv_header": [f"{n}/{k}" for n in pm_ids for k in ("turbo", "stand", "pm_valve")] + ["tc_frame", "bp_pump"],
+        "fv_tc": ["tc_frame", "LL-B/stand", "LL-B/ll_chamber", "PM3/pm_valve", "PM3/turbo"],
+        "bp_pump": ["PM3/stand", "LL-B/stand", "tc_frame"],
+        "llr_line": [f"{n}/{k}" for n in ll_ids for k in ("ll_elevator", "stand")] + ["LL-A/ll_rvalve", "ll_pump"],
+        "llr_branch": ["LL-A/ll_elevator", "LL-A/stand"],
+        "ll_pump": ["LL-A/stand", "PM1/stand", "tc_frame"]}
+near.update({f"{n}/fv_branch": [f"{n}/pm_valve", f"{n}/stand"] for n in pm_ids})
+near.update({f"{n}/ll_rvalve": [f"{n}/stand", f"{n}/ll_elevator"] for n in ll_ids})
+roughing = {}
+for a_, bs in near.items():
+    for b_ in bs:
+        if b_ in ("ll_pump", "bp_pump") and a_ in ("llr_line", "fv_header"):
+            continue                                              # flange faces touch
+        roughing[f"{a_} to {b_}"] = round(by_id[a_].distToShape(by_id[b_])[0], 3)
+ehs = min(by_id[f"{n}/turbo"].BoundBox.ZMin for n in pm_ids)
+roughing["header_under_turbopump_electronics"] = round(ehs - (D["fv_z"] + G.TUBE[25][0] / 2), 3)
+roughing["header_over_backing_pump_body"] = round((D["fv_z"] - G.TUBE[25][0] / 2) - (D["floor_z"] + 268.0), 3)
+print("roughing:", roughing)
 # (3) drive internals over the Z stroke and at several shaft angles: moving carriage, shafts and rotors against the
 # static housing, Z axis and cap, and against each other (the bellows changes length and is checked by its stroke)
 t_dr = time.time()
@@ -468,7 +490,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

@@ -1355,6 +1355,74 @@
     "pads_to_wafer_on_pins_mm": 5.0
    }
   },
+  "pm_pumping_line_clearance": {
+   "PM1": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   },
+   "PM2": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   },
+   "PM3": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   }
+  },
+  "roughing_clearance_mm": {
+   "fv_header to PM1/turbo": 85.422,
+   "fv_header to PM1/stand": 191.552,
+   "fv_header to PM1/pm_valve": 69.781,
+   "fv_header to PM2/turbo": 38.3,
+   "fv_header to PM2/stand": 97.3,
+   "fv_header to PM2/pm_valve": 69.781,
+   "fv_header to PM3/turbo": 38.3,
+   "fv_header to PM3/stand": 97.3,
+   "fv_header to PM3/pm_valve": 69.781,
+   "fv_header to tc_frame": 271.428,
+   "fv_tc to tc_frame": 26.847,
+   "fv_tc to LL-B/stand": 35.314,
+   "fv_tc to LL-B/ll_chamber": 87.239,
+   "fv_tc to PM3/pm_valve": 81.424,
+   "fv_tc to PM3/turbo": 174.475,
+   "bp_pump to PM3/stand": 45.208,
+   "bp_pump to LL-B/stand": 126.945,
+   "bp_pump to tc_frame": 261.763,
+   "llr_line to LL-A/ll_elevator": 22.5,
+   "llr_line to LL-A/stand": 30.95,
+   "llr_line to LL-B/ll_elevator": 22.957,
+   "llr_line to LL-B/stand": 30.95,
+   "llr_line to LL-A/ll_rvalve": 34.95,
+   "llr_branch to LL-A/ll_elevator": 22.5,
+   "llr_branch to LL-A/stand": 68.784,
+   "ll_pump to LL-A/stand": 40.849,
+   "ll_pump to PM1/stand": 70.849,
+   "ll_pump to tc_frame": 122.87,
+   "PM1/fv_branch to PM1/pm_valve": 31.568,
+   "PM1/fv_branch to PM1/stand": 165.895,
+   "PM2/fv_branch to PM2/pm_valve": 31.568,
+   "PM2/fv_branch to PM2/stand": 165.895,
+   "PM3/fv_branch to PM3/pm_valve": 31.568,
+   "PM3/fv_branch to PM3/stand": 165.895,
+   "LL-A/ll_rvalve to LL-A/stand": 12.0,
+   "LL-A/ll_rvalve to LL-A/ll_elevator": 33.962,
+   "LL-B/ll_rvalve to LL-B/stand": 12.0,
+   "LL-B/ll_rvalve to LL-B/ll_elevator": 33.962,
+   "header_under_turbopump_electronics": 38.3,
+   "header_over_backing_pump_body": 94.3
+  },
   "rotation_clearance_to_tc_wall_mm": 30.858,
   "l_derivation": {
    "r_w_min": 10.0,
@@ -1362,8 +1430,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 426,
+  "parts": 440,
   "robot_parts": 200,
-  "elapsed_s": 533.0
+  "elapsed_s": 588.9
  }
 }

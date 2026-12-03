@@ -50,7 +50,7 @@ What the model shows:
 
 The cell and robot were designed in **FreeCAD 1.0** from a design table in which every dimension has a source
 ([`cad/design.py`](cad/design.py)), turned into solids by [`cad/geometry.py`](cad/geometry.py) and, for the drive under
-the chamber floor, [`cad/drive.py`](cad/drive.py): 429 parts, 200 of them in the robot, 299 kg of SHS frames, stands and feet under the chambers, four turbopump envelopes and a VAT series 653 DN100 pendulum control valve between each process module and its pump. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
+the chamber floor, [`cad/drive.py`](cad/drive.py): 440 parts, 200 of them in the robot, 299 kg of SHS frames, stands and feet under the chambers, four turbopump envelopes, a VAT series 653 DN100 pendulum control valve between each process module and its pump, an Edwards nXR30i dry backing pump on a DN25 fore-vacuum header, and an Edwards nXR90i roughing the load locks through DN40 angle valves and line. SEMI M1 wafer with its notch, SMC XGTP 300 mm slit opening 50 × 336 mm, SEMI 10 mm slot pitch,
 ISO 15 bearings 61806 / 61804 at the joints, a belt-slaved wrist (0.2 mm steel bands, pulleys 1:1 and 1:2),
 ISO 4762 / 10642 screws, ISO 8734 dowels, ISO-KF / ISO-K ports, CoorsTek AD-995 alumina blade, Al 6061-T6 links
 and chambers. The model is the input of the re-simulation:
@@ -59,8 +59,9 @@ and chambers. The model is the input of the re-simulation:
 |---|---|---|
 | Link lengths L1 = L2, wrist offset d_w | 300 mm, 190 mm | kinematics; elbow 178.1 deg folded, 70.5 deg stretched |
 | Why d_w = 190 mm (was 150) | at 150 mm the forearm end and the wrist flange ran under the wafers below the target slot of a 10 mm pitch cassette; at 190 mm the forearm end stays 8.2 mm outside them | geometry of the simulator |
-| Assembly fit (FreeCAD booleans) | 0 interferences among 1716 touching part pairs (thread engagements excluded) | model check |
+| Assembly fit (FreeCAD booleans) | 0 interferences among 1784 touching part pairs (thread engagements excluded) | model check |
 | Interference, 212 working poses, with the wafers in the cassettes and on the pins | 0 collisions; 30.9 mm to the TC wall, 3.0 mm forearm to slit, 2.7 mm blade to the wafer below, 2.2 mm carried wafer to the wafer above | layout check |
+| Load-lock pump-down with the modelled roughing pump (Edwards nXR90i, 25 L/s, 78.6 L, 2 m of DN40 line) | 22.6 s to 1 hPa; the throughput model uses 16 s (US 7,059,817 B2), about 1.4 × this pump speed | reported only; `t_pump` is not changed |
 | Masses and inertias (upper arm, forearm, wrist + blade + wafer) | 1.164, 0.570, 0.705 kg | joint torques: peak 0.46 / 0.57 N m extend, 0.84 N m rotation |
 | Blade FE (gmsh + CalculiX C3D10), clamped under its 48 × 56 mm clamp bar | sag 170 um at 1 g with the wafer, peak stress 10.1 MPa (3 % of 379 MPa), first mode 45.4 Hz | slot-pitch and strength checks |
 | Arm FE, bearings meshed as rigid steel rings | first vertical mode 25.0 Hz, first in-plane 80.1 Hz (120 Hz in the first model, whose links were fused) | arm-compliance frequency f_n = 80 Hz in the simulator |
@@ -154,7 +155,7 @@ is also rendered in blueprint style ([`cad/drawings/blueprint.py`](cad/drawings/
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, 21-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 33 | 0 |
+| [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, 24-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
 | [WRH-002](cad/drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
 | [WRH-003](cad/drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
 | [WRH-004](cad/drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
