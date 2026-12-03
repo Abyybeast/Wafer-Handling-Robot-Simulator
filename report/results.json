@@ -1423,6 +1423,28 @@
    "header_under_turbopump_electronics": 38.3,
    "header_over_backing_pump_body": 94.3
   },
+  "gauge_clearance_mm": {
+   "tc_gauge_fr to tc_ring": 350.89,
+   "tc_gauge_fr to tc_gauge_cdg": 223.78,
+   "tc_gauge_cdg to tc_ring": 337.776,
+   "tc_gauge_cdg to LL-A/ll_lid": 216.746,
+   "tc_gauge_cdg to LL-B/ll_lid": 216.746,
+   "PM1/pm_gauge to PM1/pm_chamber": 40.311,
+   "PM1/pm_gauge to PM1/pm_lid": 166.016,
+   "PM1/pm_gauge to LL-A/ll_chamber": 214.793,
+   "PM2/pm_gauge to PM2/pm_chamber": 40.311,
+   "PM2/pm_gauge to PM2/pm_lid": 166.016,
+   "PM2/pm_gauge to PM1/pm_lid": 233.431,
+   "PM3/pm_gauge to PM3/pm_chamber": 40.311,
+   "PM3/pm_gauge to PM3/pm_lid": 166.016,
+   "PM3/pm_gauge to PM2/pm_chamber": 194.947,
+   "LL-A/ll_gauge to LL-A/ll_lid": 96.649,
+   "LL-A/ll_gauge to LL-A/ll_door": 121.947,
+   "LL-A/ll_gauge to LL-B/ll_chamber": 380.54,
+   "LL-B/ll_gauge to LL-B/ll_lid": 96.649,
+   "LL-B/ll_gauge to LL-B/ll_door": 121.947,
+   "LL-B/ll_gauge to PM3/pm_chamber": 364.978
+  },
   "rotation_clearance_to_tc_wall_mm": 30.858,
   "l_derivation": {
    "r_w_min": 10.0,
@@ -1430,8 +1452,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 440,
+  "parts": 450,
   "robot_parts": 200,
-  "elapsed_s": 588.9
+  "elapsed_s": 567.2
  }
 }

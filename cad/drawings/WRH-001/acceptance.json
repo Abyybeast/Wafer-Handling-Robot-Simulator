@@ -4,8 +4,8 @@
     "dxf_version": "AC1032",
     "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "025ab7e7c1e297d0e1b0363a9fc28d57539ac51e120d8e18fbb69ffd0ecc7852",
-    "size_bytes": 825218
+    "sha256": "7583bc591bdc9a8c96263c4d05e91c58c880c26e0861dad01b6e8c9792a7688b",
+    "size_bytes": 872036
   },
   "blocking": [],
   "comparison": [
@@ -92,18 +92,18 @@
   },
   "evidence": {
     "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
-    "measured_at": "2026-12-03T12:56:35.202642+00:00",
-    "revision": 2,
+    "measured_at": "2026-12-03T13:32:20.619654+00:00",
+    "revision": 4,
     "source": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 2496,
+    "artifact_entities": 2640,
     "handles_stable": true,
-    "matched": 2496,
+    "matched": 2640,
     "share": 1.0,
-    "source_entities": 2496,
+    "source_entities": 2640,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -157,7 +157,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "2B9"
+            "2E8"
           ],
           "space": "Model"
         },
@@ -165,14 +165,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "2F0"
+            "32D"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "2B9",
-        "2F0"
+        "2E8",
+        "32D"
       ],
       "id": "G1",
       "kind": null,
@@ -214,7 +214,7 @@
             "block_path": [],
             "feature": null,
             "handles": [
-              "2B9"
+              "2E8"
             ],
             "space": "Model"
           },
@@ -222,7 +222,7 @@
             "block_path": [],
             "feature": null,
             "handles": [
-              "2F0"
+              "32D"
             ],
             "space": "Model"
           }
@@ -237,7 +237,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "2B9"
+            "2E8"
           ],
           "space": "Model"
         },
@@ -245,14 +245,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "2F0"
+            "32D"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "2B9",
-        "2F0"
+        "2E8",
+        "32D"
       ],
       "id": "G2",
       "kind": null,
@@ -294,7 +294,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "12F"
+            "13A"
           ],
           "space": "Model"
         },
@@ -302,14 +302,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "130"
+            "13B"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "12F",
-        "130"
+        "13A",
+        "13B"
       ],
       "id": "G3",
       "kind": null,
@@ -357,13 +357,13 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "84F"
+            "8C2"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "84F"
+        "8C2"
       ],
       "id": "G4",
       "kind": null,
@@ -411,7 +411,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "4E6"
+            "530"
           ],
           "space": "Model"
         },
@@ -419,14 +419,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "4E4"
+            "52E"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "4E4",
-        "4E6"
+        "52E",
+        "530"
       ],
       "id": "G5",
       "kind": null,
@@ -468,7 +468,7 @@
     "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
     "name": "WRH-001_final.dxf",
     "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-001_final.dxf",
-    "revision": 2
+    "revision": 4
   },
   "stale": false,
   "stale_reason": null,

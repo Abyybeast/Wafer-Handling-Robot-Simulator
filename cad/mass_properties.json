@@ -2486,41 +2486,41 @@
  "ll_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 191.834712,
+   "Al6061-T6": 191.849404,
    "SS304": 72.14946,
    "Glass-BF33": 0.504414
   },
-  "volume_cm3": 80294.76976437858,
-  "mass_kg": 264.4885849143922,
+  "volume_cm3": 80300.21100285463,
+  "mass_kg": 264.50327625827754,
   "com_mm": [
-   0.12381709068822168,
-   -561.9190392089894,
-   7.919270996609515
+   0.13942332719849365,
+   -561.9228780299471,
+   7.932716921696322
   ],
   "inertia_com_kg_m2": [
    [
-    21.136524247203855,
-    -0.007130503668830914,
-    -0.0016068045564388198
+    21.138025068471663,
+    -0.008220831571734482,
+    -0.0026060342605597766
    ],
    [
-    -0.007130503668830914,
-    65.50113906246129,
-    0.3257821064963583
+    -0.008220831571734482,
+    65.50616337815944,
+    0.32602789694867707
    ],
    [
-    -0.0016068045564388198,
-    0.3257821064963583,
-    54.919312035847454
+    -0.0026060342605597766,
+    0.32602789694867707,
+    54.92411209769333
    ]
   ],
-  "Izz_about_origin_kg_m2": 138.43238199549262,
+  "Izz_about_origin_kg_m2": 138.44296310761257,
   "components": [
    {
     "id": "LL-A/ll_chamber",
     "label": "Load lock body",
     "material": "Al6061-T6",
-    "mass_kg": 66.489263
+    "mass_kg": 66.496609
    },
    {
     "id": "LL-A/ll_lid",
@@ -2592,7 +2592,7 @@
     "id": "LL-B/ll_chamber",
     "label": "Load lock body",
     "material": "Al6061-T6",
-    "mass_kg": 66.489263
+    "mass_kg": 66.496609
    },
    {
     "id": "LL-B/ll_lid",
@@ -2930,35 +2930,47 @@
  "pumps": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 116.8,
-   "SS304": 9.482488
+   "SS304": 14.543649,
+   "Al6061-T6": 116.8
   },
-  "volume_cm3": 82275.23528214583,
-  "mass_kg": 126.28248752707957,
+  "volume_cm3": 85013.10752104477,
+  "mass_kg": 131.34364843069034,
   "com_mm": [
-   40.229289599417534,
-   43.074385861613656,
-   -515.0259076463628
+   32.83464247551029,
+   47.93225286629098,
+   -487.3361663820298
   ],
   "inertia_com_kg_m2": [
    [
-    25.96866356402987,
-    -1.4930686420327415,
-    -1.3017713131054294
+    29.680354875190456,
+    -1.6891321117992422,
+    -0.6679799658483351
    ],
    [
-    -1.4930686420327415,
-    65.17995886543162,
-    -6.205712333562638
+    -1.6891321117992422,
+    69.14314825543143,
+    -6.529035189722837
    ],
    [
-    -1.3017713131054294,
-    -6.205712333562638,
-    77.40218460733547
+    -0.6679799658483351,
+    -6.529035189722837,
+    79.97117678809235
    ]
   ],
-  "Izz_about_origin_kg_m2": 77.84086451790938,
+  "Izz_about_origin_kg_m2": 80.41454232684073,
   "components": [
+   {
+    "id": "tc_gauge_fr",
+    "label": "Full-range gauge Pfeiffer PKR 361, DN 25 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.28
+   },
+   {
+    "id": "tc_gauge_cdg",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   },
    {
     "id": "tc_turbo",
     "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
@@ -3008,10 +3020,22 @@
     "mass_kg": 1.2
    },
    {
+    "id": "LL-A/ll_gauge",
+    "label": "Load-lock gauge MKS 901P, NW16 KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.17
+   },
+   {
     "id": "LL-B/ll_rvalve",
     "label": "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)",
     "material": "SS304",
     "mass_kg": 1.2
+   },
+   {
+    "id": "LL-B/ll_gauge",
+    "label": "Load-lock gauge MKS 901P, NW16 KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.17
    },
    {
     "id": "PM1/pm_valve",
@@ -3032,6 +3056,18 @@
     "mass_kg": 0.133323
    },
    {
+    "id": "PM1/pm_reducer",
+    "label": "Conical reducer DN 40 / DN 16 ISO-KF",
+    "material": "SS304",
+    "mass_kg": 0.320387
+   },
+   {
+    "id": "PM1/pm_gauge",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   },
+   {
     "id": "PM2/pm_valve",
     "label": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
     "material": "Al6061-T6",
@@ -3050,6 +3086,18 @@
     "mass_kg": 0.133323
    },
    {
+    "id": "PM2/pm_reducer",
+    "label": "Conical reducer DN 40 / DN 16 ISO-KF",
+    "material": "SS304",
+    "mass_kg": 0.320387
+   },
+   {
+    "id": "PM2/pm_gauge",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   },
+   {
     "id": "PM3/pm_valve",
     "label": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
     "material": "Al6061-T6",
@@ -3066,6 +3114,18 @@
     "label": "Fore-vacuum branch DN16, turbopump outlet to header",
     "material": "SS304",
     "mass_kg": 0.133323
+   },
+   {
+    "id": "PM3/pm_reducer",
+    "label": "Conical reducer DN 40 / DN 16 ISO-KF",
+    "material": "SS304",
+    "mass_kg": 0.320387
+   },
+   {
+    "id": "PM3/pm_gauge",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
    }
   ]
  },

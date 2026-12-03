@@ -149,7 +149,7 @@ for r in ALL:
     elif r.group == "support":
         subgroup("Support", "Support frame, stands and levelling feet").addObject(o)
     elif r.group == "pumps":
-        subgroup("Pumps", "Pumps, valves (envelopes) and fore-vacuum / roughing lines").addObject(o)
+        subgroup("Pumps", "Pumps, valves, gauges (envelopes) and fore-vacuum / roughing lines").addObject(o)
     elif r.station:
         subgroup(r.station, f"Station {r.station}").addObject(o)
     else:
@@ -421,6 +421,18 @@ ehs = min(by_id[f"{n}/turbo"].BoundBox.ZMin for n in pm_ids)
 roughing["header_under_turbopump_electronics"] = round(ehs - (D["fv_z"] + G.TUBE[25][0] / 2), 3)
 roughing["header_over_backing_pump_body"] = round((D["fv_z"] - G.TUBE[25][0] / 2) - (D["floor_z"] + 268.0), 3)
 print("roughing:", roughing)
+# (2d) pressure gauges (design table: gauges): smallest gap from each gauge to the parts around it (the flange faces
+# touch: fit check above)
+gnear = {"tc_gauge_fr": ["tc_ring", "tc_gauge_cdg"], "tc_gauge_cdg": ["tc_ring", "LL-A/ll_lid", "LL-B/ll_lid"]}
+gnear.update({f"{n}/pm_gauge": [f"{n}/pm_chamber", f"{n}/pm_lid"] for n in pm_ids})
+gnear.update({f"{n}/ll_gauge": [f"{n}/ll_lid", f"{n}/ll_door"] for n in ll_ids})
+gnear["PM1/pm_gauge"].append("LL-A/ll_chamber")
+gnear["PM2/pm_gauge"].append("PM1/pm_lid")
+gnear["PM3/pm_gauge"].append("PM2/pm_chamber")
+gnear["LL-A/ll_gauge"].append("LL-B/ll_chamber")
+gnear["LL-B/ll_gauge"].append("PM3/pm_chamber")
+gauges = {f"{a_} to {b_}": round(by_id[a_].distToShape(by_id[b_])[0], 3) for a_, bs in gnear.items() for b_ in bs}
+print("gauges:", gauges)
 # (3) drive internals over the Z stroke and at several shaft angles: moving carriage, shafts and rotors against the
 # static housing, Z axis and cap, and against each other (the bellows changes length and is checked by its stroke)
 t_dr = time.time()
@@ -490,7 +502,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

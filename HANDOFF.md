@@ -5,9 +5,9 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 
 ## Where the model stands
 
-- `cad/WaferRobotCell.FCStd`: 440 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+- `cad/WaferRobotCell.FCStd`: 450 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
   `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
-- `cad/checks.json`: 440 valid shapes; 0 interferences among 1784 touching part pairs (191 screw-in-thread overlaps
+- `cad/checks.json`: 450 valid shapes; 0 interferences among 1794 touching part pairs (191 screw-in-thread overlaps
   excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
 - Added in the last pass, so the cell no longer floats in space:
   - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
@@ -25,6 +25,11 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
     branch to the TC frame leg 27 mm (`checks.json`, `roughing_clearance_mm`). Pump-down of one load lock to 1 hPa
     is about 22.6 s with this pump, against 16 s in the throughput model (`design.py`, `ll_pumpdown`); the simulator
     value is not changed;
+  - pressure gauges (item 3 of the list below, done): a Pfeiffer PKR 361 full-range gauge and an INFICON CDG045D
+    capacitance gauge on the transfer-chamber lid ports, a CDG045D on each process module's KF40 side port through
+    a DN 40 / DN 16 reducer (the pressure the pendulum valve regulates on), and an MKS 901P on a new KF16 port in
+    each load lock's +y side wall. Smallest gaps: process-module gauge to its chamber 40 mm, load-lock gauge to the
+    lid 97 mm (`checks.json`, `gauge_clearance_mm`). The process modules still have no high-vacuum gauge (one port);
   - five viewports (BF33 glass Ø120 × 10, clamp ring, 6 × M5): in the load-lock lids and in the process-module walls;
   - top and bottom flange bands on the process-module walls.
 - Colours and visibility are written by `cad/style_model.py`, which runs in the FreeCAD GUI. FreeCAD 1.0 does not
@@ -41,6 +46,7 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 | Dry pump envelopes | A, B, C, D, width, height and inlet face from the Edwards nXRi brochure; feet, front connector and rear fittings scaled from its drawing (`rp_detail`, estimate) | the Edwards outline drawing of nXR30i and nXR90i |
 | Load-lock angle valve | Pfeiffer ESV-S04100 (manual) A 65, B 150, C 38, D 76, 1.2 kg; the pneumatic ESVP actuator is taken inside B + C and D, and the housing outline is scaled (`llr_valve`, `llr_valve_outline`, estimates) | the ESVP-S04100 dimensional drawing |
 | ISO-KF collar thickness | KF16 6, KF25 8, KF40 8 (`kf_collar`, estimate) | the ISO 2861 / DIN 28403 flange table |
+| Gauge details | body sizes and flange-to-body heights of the PKR 361, CDG045D and MKS 901P from the vendor drawings; necks, connector blocks and the reducer outline between its collars scaled from those drawings (`g_fr_detail`, `g_cdg_detail`, `g_ll_detail`, `g_red_outline`, estimates); CDG045D mass 0.87 kg, the lowest of the datasheet range 870 ... 942 g (`g_cdg_mass`) | the vendor STEP files of the three gauges and the reducer |
 | Floor height | 900 mm below the transfer-chamber floor (design choice, leaves 264 mm under the drive) | the wafer-handling height of the EFEM you dock to (SEMI E15.1 load ports hand off at 900 mm above the floor), then move `floor_z` |
 
 ## What the FreeCAD model does not have yet
@@ -53,7 +59,8 @@ In order of what a reviewer would notice first:
 2. ~~Fore-vacuum lines from the KF16 outlets to a roughing pump, and the roughing line of the load locks~~: done,
    Edwards nXR30i backing pump and nXR90i load-lock pump with welded DN16 / DN25 / DN40 lines; WRH-001 shows them
    (items 22-24) and is delivered again: requirements 5 / 5, critique 0 errors / 34 warnings, 0 overlaps.
-3. Pressure gauges on the free ISO-KF ports.
+3. ~~Pressure gauges on the free ISO-KF ports~~: done, PKR 361, CDG045D and MKS 901P; WRH-001 shows them (items
+   25-26) and is delivered again: requirements 5 / 5, critique 0 errors / 34 warnings, 0 overlaps.
 4. Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid.
 5. Gas lines to the process-module lid inlets, and the gas box.
 6. An EFEM in front of the load-lock doors.

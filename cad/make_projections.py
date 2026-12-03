@@ -207,7 +207,8 @@ def section_faces(shape, z_cut, tol=1e-4):
 def make_view(name, recs, frame, cut=None, clip=None, hidden=False, unsectioned=(), bearings_as_symbols=True,
               c_rmin=0.0, c_rmax=1e9, c_parts=None, c_ext=3.0, extra_whole=()):
     """recs: list of (rec, shape in world coords). cut: z_view of the cutting plane (material z_view <= cut is kept).
-    clip: [x0, y0, x1, y1] in view coordinates (detail view)."""
+    clip: [x0, y0, x1, y1] in view coordinates (detail view). extra_whole: unsectioned parts kept whole although they lie
+    entirely in front of the cut (a part that carries another part crossing the cut)."""
     t0 = time.time()
     shapes, keep_recs, sec, brg = [], [], [], []
     BIG = 1e5
@@ -216,7 +217,7 @@ def make_view(name, recs, frame, cut=None, clip=None, hidden=False, unsectioned=
         is_brg = rec.id.startswith("brg_")
         whole = cut is None or any(f in rec.std for f in FASTENER) or rec.id in SOLID_SHAFTS or rec.id in unsectioned
         piece = sv
-        if cut is not None and whole and sv.BoundBox.ZMin > cut + 1e-6:
+        if cut is not None and whole and sv.BoundBox.ZMin > cut + 1e-6 and rec.id not in extra_whole:
             continue                                 # unsectioned part entirely in front of the cutting plane: removed
         if cut is not None and not whole:
             box = Part.makeBox(2 * BIG, 2 * BIG, BIG, V(-BIG, -BIG, cut - BIG))
@@ -335,7 +336,10 @@ for s in G.ST:
 robot_ids = {r.id for r in robot}
 pumps = {r.id for r, _ in ga if r.group == "pumps" and not r.id.split("/")[-1].startswith(("fv_", "llr_"))}   # purchased envelopes, drawn
 #   in view (not hatched); the welded fore-vacuum and roughing tube runs are sectioned like made parts
-views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids | pumps, c_rmin=40.0,
+# the PM gauges (axis z = 150) cross the plan cut and are drawn whole; their reducers, which lie entirely above it, are
+# kept with them so the gauges do not float off the chamber
+pm_reducers = {r.id for r, _ in ga if r.id.endswith("/pm_reducer")}
+views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids | pumps, c_rmin=40.0, extra_whole=pm_reducers,
                              c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub",)})
 views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids | pumps, c_rmin=40.0,
                               c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub", "drive_housing")})

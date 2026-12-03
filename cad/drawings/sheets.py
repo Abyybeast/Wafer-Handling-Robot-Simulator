@@ -478,7 +478,9 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (21, 3, "Pendulum control valve DN100 (envelope)", "VAT 653, ISO-F (ISO 1609)", "Al 6061"),
             (22, 2, "Dry pump nXR30i / nXR90i (envelope)", "Edwards nXRi, ISO 2861", "-"),
             (23, 2, "Angle valve DN40, pneumatic (envelope)", "Pfeiffer ESV type, ISO 2861", "SS 304"),
-            (24, 7, "Vacuum lines DN16 / DN25 / DN40, welded", "ISO 2861 (ISO-KF)", "SS 304L")]
+            (24, 7, "Vacuum lines DN16 / DN25 / DN40, welded", "ISO 2861 (ISO-KF)", "SS 304L"),
+            (25, 7, "Pressure gauge (envelope)", "PKR 361, CDG045D, 901P", "-"),
+            (26, 3, "Reducer DN40 / DN16, conical", "ISO 2861 (ISO-KF)", "SS 304")]
 
 
 def rot(x, y, deg):
@@ -527,19 +529,21 @@ def wrh001():
     plan_items = [(1, (250, 395)), (3, rot(435, 200, ang["PM3"])), (4, rot(915, 0, ang["PM3"])), (7, rot(840, 0, ang["PM1"])),
                   (9, rot(885, 100, ang["LL-B"])), (11, rot(912, -100, ang["LL-B"])), (13, rot(680, 164, ang["LL-B"])),
                   (14, (-86, 122)), (15, (60, 700)), (21, rot(rst, -300, ang["PM3"])),
-                  (22, (775.0, -360.0)), (24, rot(rst + D["ll_port_dx"], -347.3, ang["LL-A"]))]     # backing pump; LL roughing line
+                  (22, (775.0, -360.0)), (24, rot(rst + D["ll_port_dx"], -347.3, ang["LL-A"])),     # backing pump; LL roughing line
+                  (25, rot(660, 412, ang["PM3"])), (26, rot(690, 318, ang["PM1"]))]                   # PM gauge and its reducer
     for n, t in plan_items:
         r_ = math.hypot(*t)
         c = (t[0] / r_ * 1070.0, t[1] / r_ * 1070.0)
         balloon(sh, n, PL(*c), PL(*t))
     # section balloons: a row above the view and a row below the feet (z = -900), leaders clear of the feet
     sec_top = [(10, -560, (-550, 365)), (2, 220, (300, 215)), (6, 560, (rst - 100, 305)), (5, 820, (rst + 120, 335)),
-               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240))]
-    sec_low = [(23, -900, (-700, -380)), (12, -760, (-550, -300)), (16, -520, (-420, -560)), (19, -250, (-250, -300)), (17, 680, (830, -500)),
-               (18, 960, (845, -893))]
+               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240)), (25, -420, (-262, 400))]
+    sec_low = [(23, -900, (-700, -380)), (12, -760, (-550, -300)), (16, -520, (-420, -560)), (19, -250, (-250, -300))]
     for rows, y_b in ((sec_top, 470), (sec_low, -1040)):
         for n, xb, t in rows:
             balloon(sh, n, PA(xb, y_b), PA(*t))
+    for n, c, t in ((17, (1100, -420), (830, -500)), (18, (1100, -700), (845, -893))):     # right of the view, above the parts list
+        balloon(sh, n, PA(*c), PA(*t))
     sh.notes = ["1  Plan B-B cut at z = 121 (through the slits, above the wafer on the blade); section A-A on the plane x = 0 through PM2 and the robot axis. "
                 "Robot in PM2 at Z high with a wafer; wafers on the lift pins in PM1 and PM3. Fasteners not shown.",
                 "2  z = 0 on the transfer-chamber floor; transfer plane z = 110 (wafer underside on the pads), Z stroke 10.",
@@ -553,14 +557,17 @@ def wrh001():
                 "7  Backing: dry pump nXR30i in the gap at 342 deg; header DN25 at z = -525 under the three process modules, "
                 "DN16 branches from the four turbopump outlets. Load-lock roughing: dry pump nXR90i in the gap at 198 deg; DN40 line "
                 "at z = -470 from a pneumatic angle valve DN40 under each load lock. Welded 304L tube 19.05 / 25.4 / 38.1 × 1.65, bends R = 2 × OD, ISO-KF "
-                "joints (clamps and centring rings not shown). Pump-down of one load lock to 1 hPa about 22.6 s (cad/design.py, roughing)."]
+                "joints (clamps and centring rings not shown). Pump-down of one load lock to 1 hPa about 22.6 s (cad/design.py, roughing).",
+                "8  Gauges (envelopes, cables not shown): TC lid full-range PKR 361 (KF25) and capacitance CDG045D (KF16); each process "
+                "module a CDG045D on its KF40 side port through the reducer, the pressure for the pendulum valve; each load lock an "
+                "MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges)."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
                                            "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps"))
     mcp = {"title": {"title": "CLUSTER TOOL GENERAL ARRANGEMENT", "subtitle": "1 transfer chamber, 3 process modules, 2 load locks",
                      "drawing_no": "WRH-001", "scale": "1:10", "material": "see parts list", "mass": f"{m_tot:.0f} kg", "doctype": "General arrangement",
                      "tolerances": "ISO 2768-m, tolerancing ISO 8015", "texture": "see part drawings"},
-           "parts": parts, "notes_width": 74, "notes_at": (270.0, 135.0)}
+           "parts": parts, "notes_width": 74, "notes_at": (270.0, 165.0)}
     R = sh.require
     pm1, pm3 = rot(rst, 0, ang["PM1"]), rot(rst, 0, ang["PM3"])
     ring = lambda c: {"kind": "predicate", "type": "circle", "region": region(PL, c[0] - 171, c[1] - 171, c[0] + 171, c[1] + 171, 1.0),

@@ -671,6 +671,8 @@ def pm_parts():
     pump = turbo(pump_xy[0], pump_xy[1], z_fl - D["pv_ftf"], (0.0, -1.0))
     zo = z_fl - D["pv_ftf"] - 12.0 - D["turbo_h"] + 30.0                                 # turbopump outlet axis
     branch = tube_net([([(rc, pump_xy[1] - TURBO_OUT_R, zo), (rc, FV_TEE_Y, zo), (rc, FV_TEE_Y, Z_FV + FV_STUB)], 16, "f", "f")])
+    reducer = mv(axis_to_y(reducer_kf40_kf16()), rc, Ro + 53.0, 150.0)                    # on the KF40 side port face (design table: g_pm)
+    gauge = mv(axis_to_y(gauge_cdg()), rc, Ro + 93.0, 150.0)
     st_frame, st_feet = stand((rc - 150.0, rc + 150.0), (-60.0, 150.0), z0)                # design table: stand_pm
     lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)]),
                 ann(9.0, 7.0, 40.0, rc, 0, z1 + 30.0), ann(15.0, 7.0, 6.0, rc, 0, z1 + 70.0)])
@@ -704,6 +706,8 @@ def pm_parts():
             ("pm_valve", "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)", "pumps", "Al6061-T6", valve),
             ("turbo", "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)", "pumps", "Al6061-T6", pump),
             ("fv_branch", "Fore-vacuum branch DN16, turbopump outlet to header", "pumps", "SS304", branch),
+            ("pm_reducer", "Conical reducer DN 40 / DN 16 ISO-KF", "pumps", "SS304", reducer),
+            ("pm_gauge", "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)", "pumps", "SS304", gauge),
             ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)]
@@ -720,11 +724,14 @@ def ll_parts():
     tools = [slot_x(r0 - 1, r0 + 21, D["slit_w"], D["slit_h"], 6.0, ZC),
              ext(ring_face(cav_f, 12.5 - ORING_W / 2, 12.5 + ORING_W / 2), zt - lid_t - ORING_D, ORING_D + 0.1),
              slot_x(r1 - 31, r1 + 1, 380.0, 360.0, 10.0, 120.0),
-             cyl(22.0, 30.2, rc, 0, zb_ - 0.1), cyl(20.0, 30.2, X_LLR, LL_PORT_Y, zb_ - 0.1)]
+             cyl(22.0, 30.2, rc, 0, zb_ - 0.1), cyl(20.0, 30.2, X_LLR, LL_PORT_Y, zb_ - 0.1),
+             cyl(7.0, 30.2, LL_GAUGE[0], w / 2 - 30.1, LL_GAUGE[1], V(0, 1, 0))]                  # KF16 gauge port bore
     for (y, dz) in VALVE_TAP:
         tools.append(cyl(CLR[6] / 2, 20.2, r0 - 0.1, y, ZC + dz, V(1, 0, 0)))
     body = cut(body, tools)
-    body = fuse([body, ann(24.0, 20.0, 60.0, X_LLR, LL_PORT_Y, zb_ - 60.0), ann(27.5, 20.0, 8.0, X_LLR, LL_PORT_Y, zb_ - 68.0)])
+    body = fuse([body, ann(24.0, 20.0, 60.0, X_LLR, LL_PORT_Y, zb_ - 60.0), ann(27.5, 20.0, 8.0, X_LLR, LL_PORT_Y, zb_ - 68.0),
+                 ann(9.0, 7.0, 40.0, LL_GAUGE[0], w / 2, LL_GAUGE[1], V(0, 1, 0)), ann(15.0, 7.0, 6.0, LL_GAUGE[0], w / 2 + 40.0, LL_GAUGE[1], V(0, 1, 0))])
+    gauge = mv(axis_to_y(gauge_loadlock()), LL_GAUGE[0], w / 2 + 46.0, LL_GAUGE[1])       # design table: ll_gauge_port, g_ll
     rvalve = mv(rotz(angle_valve_kf40(), -90.0), X_LLR, LL_PORT_Y, zb_ - 68.0)            # side port toward -y
     lid = ext(rrect((r0 + r1) / 2, 0, r1 - r0, w, 15.0), zt - lid_t, lid_t)
     v_tools, v_glass, v_ring, v_screws = viewport_local(lid_t)
@@ -761,6 +768,7 @@ def ll_parts():
             ("ll_glass", "Sight glass 120 x 10", "ll_body", "Glass-BF33", mv(v_glass, rc, 0, zt)),
             ("ll_vring", "Viewport clamp ring", "ll_body", "Al6061-T6", mv(v_ring, rc, 0, zt)),
             ("ll_rvalve", "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)", "pumps", "SS304", rvalve),
+            ("ll_gauge", "Load-lock gauge MKS 901P, NW16 KF (envelope)", "pumps", "SS304", gauge),
             ("stand", "Load lock stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "ll_body", "SS304", mv(sc, rc, 0, zt), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)], wafers
@@ -774,7 +782,8 @@ Z_FLOOR = D["floor_z"]
 Z_LEG0 = Z_FLOOR + FOOT_H
 Z_LOW = Z_FLOOR + D["frame_low"]             # underside of the lower ring and cross members
 CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"], "pm_valve": D["pv_mass"],     # purchased parts: catalogue mass, solid as drawn
-            "bp_pump": D["bp_mass"], "ll_pump": D["lp_mass"], "ll_rvalve": D["llr_valve_mass"]}
+            "bp_pump": D["bp_mass"], "ll_pump": D["lp_mass"], "ll_rvalve": D["llr_valve_mass"],
+            "tc_gauge_fr": D["g_fr_mass"], "tc_gauge_cdg": D["g_cdg_mass"], "pm_gauge": D["g_cdg_mass"], "ll_gauge": D["g_ll_mass"]}
 
 
 def viewport_local(depth):
@@ -1021,6 +1030,59 @@ def angle_valve_kf40():
     return cut(body, [cyl(ri, A + ri + 0.1, 0, 0, -A - ri), cyl(ri, A + 0.1, 0, 0, -A, V(1, 0, 0))])
 
 
+# pressure gauges (design table: gauges); each built with its flange face at the origin, axis +z away from the port
+def gauge_fullrange():
+    """Pfeiffer PKR 361, DN 25 ISO-KF (g_fr): KF25 collar, neck, 44 x 44 x 79 body 15 above the flange face."""
+    rf, tf = KF[25]
+    g = fuse([cyl(rf, tf), cyl(14.5, 15.0 - tf + 0.5, 0, 0, tf - 0.5), ext(rrect(0, 0, 44.0, 44.0, 4.0), 15.0, 79.0)])
+    return cut(g, [cyl(11.0, 12.0, 0, 0, -0.1)])
+
+
+def gauge_cdg():
+    """INFICON SKY CDG045D, DN 16 ISO-KF (g_cdg): KF16 collar, neck, body D82 x 110.4 31.5 above the face, D-sub on top."""
+    rf, tf = KF[16]
+    g = fuse([cyl(rf, tf), cyl(6.35, 31.5 - tf + 0.5, 0, 0, tf - 0.5), cyl(41.0, 110.4, 0, 0, 31.5),
+              box(-20.0, 20.0, -6.5, 6.5, 141.9 - 0.5, 145.7)])
+    return cut(g, [cyl(4.5, 30.0, 0, 0, -0.1)])
+
+
+def gauge_loadlock():
+    """MKS 901P, NW16 KF (g_ll): KF16 collar, neck D20, body D40.8 x 30.8 12.9 above the face, D-sub to 49.1."""
+    rf, tf = KF[16]
+    g = fuse([cyl(rf, tf), cyl(10.0, 12.9 - tf + 0.5, 0, 0, tf - 0.5), cyl(20.4, 30.8, 0, 0, 12.9),
+              box(-15.35, 15.35, -5.65, 5.65, 43.7 - 0.5, 49.1)])
+    return cut(g, [cyl(7.0, 12.0, 0, 0, -0.1)])
+
+
+def reducer_kf40_kf16():
+    """ISO-KF conical reducer DN 40 / DN 16 (g_red): KF40 face at the origin, KF16 face at z = 40, bore 16."""
+    r40, t40 = KF[40]
+    r16, t16 = KF[16]
+    g = fuse([cyl(r40, t40), Part.makeCone(24.0, 10.0, 40.0 - t40 - t16 + 1.0, V(0, 0, t40 - 0.5)), cyl(r16, t16, 0, 0, 40.0 - t16)])
+    return cut(g, [cyl(8.0, 40.2, 0, 0, -0.1)])
+
+
+def axis_to_y(shape):
+    """Local +z turned to +y (rotation -90 deg about x)."""
+    s = shape.copy()
+    s.rotate(O, V(1, 0, 0), -90)
+    return s
+
+
+TC_KF = {"KF25": (250.0, 198.0, D["tc_h"] + D["tc_lid"] + 50.0 + 6.0), "KF16": (250.0, 270.0, D["tc_h"] + D["tc_lid"] + 40.0 + 6.0)}   # r, angle, collar face z (tc_parts)
+LL_GAUGE = (780.0, 250.0)                    # load-lock KF16 gauge port on the +y_s wall: x_s, z (design table: ll_gauge_port)
+
+
+def tc_gauges():
+    """Gauges on the transfer-chamber lid ports (design table: g_tc), cell frame."""
+    r, a, zf = TC_KF["KF25"]
+    fr = mv(rotz(gauge_fullrange(), a), r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), zf)
+    r, a, zf = TC_KF["KF16"]
+    cdg = mv(rotz(gauge_cdg(), a), r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), zf)
+    return [Rec("tc_gauge_fr", "Full-range gauge Pfeiffer PKR 361, DN 25 ISO-KF (envelope)", "pumps", "SS304", fr),
+            Rec("tc_gauge_cdg", "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)", "pumps", "SS304", cdg)]
+
+
 def vacuum_lines():
     """Backing pump, fore-vacuum header and the TC branch; load-lock roughing pump and its line (cell frame).
     The PM branches and the load-lock angle valves are station parts (pm_parts, ll_parts)."""
@@ -1073,7 +1135,7 @@ def stand(xs, ys, ztop):
 
 
 def cell_records():
-    R = tc_parts() + tc_support() + vacuum_lines()
+    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()

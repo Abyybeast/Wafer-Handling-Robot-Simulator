@@ -498,6 +498,20 @@
  },
  {
   "group": "pumps",
+  "designation": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 4
+ },
+ {
+  "group": "pumps",
+  "designation": "Conical reducer DN 40 / DN 16 ISO-KF",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
   "designation": "Dry backing pump, Edwards nXR30i (envelope)",
   "standard": "",
   "material": "Al6061-T6",
@@ -530,6 +544,20 @@
   "standard": "",
   "material": "SS304",
   "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Full-range gauge Pfeiffer PKR 361, DN 25 ISO-KF (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Load-lock gauge MKS 901P, NW16 KF (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 2
  },
  {
   "group": "pumps",
