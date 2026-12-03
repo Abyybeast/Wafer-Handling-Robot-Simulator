@@ -126,9 +126,10 @@ def _drive_tex():
           f"KiCad's own netlist of it equals the source on every pin; {SCH.get('words', 0)} texts on the plotted schematic, "
           f"{len(SCH.get('findings', []))} overlapping. The 170\\,$\\times$\\,120\\,mm six-layer board (GND plane on In1; signal layers In2 and In3; on In4 a +24\\,V "
           f"plane under the bridges, regulators and connectors and signal tracks in the rest; 2\\,oz outer copper carries the 3\\,A phase current, "
-          f"and the phase tracks stay on the outer layers) was routed by a grid router of our own, since Freerouting could not be run "
-          f"here: {RT.get('tracks', 0)} track segments and {RT.get('vias', 0)} vias, {len(RT.get('failed', []))} connections left open by "
-          f"the router. KiCad's DRC finds {_copper_viol()} clearance, short or hole violations, "
+          f"and the phase tracks stay on the outer layers) was routed in three steps: a grid router of our own laid the plane vias, the "
+          f"phase, bridge and supply tracks and the Kelvin sense lines; Freerouting 1.9.0 routed the signals and the logic supplies; "
+          f"the same grid search closed what Freerouting left open. The board has {RT.get('tracks', 0)} track segments and "
+          f"{RT.get('vias', 0)} vias. KiCad's DRC finds {_copper_viol()} clearance, short or hole violations, "
           f"{DRC.get('by_kind', {}).get('track_dangling', 0)} dangling track ends and {DRC.get('unconnected', '-')} unconnected pads. ")
     return t + el
 

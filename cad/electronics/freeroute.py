@@ -40,6 +40,10 @@ TAG = os.environ.get("ROUTE_TAG", "-fr")
 PASSES = int(os.environ.get("FR_PASSES", "30"))
 TIMEOUT = int(os.environ.get("FR_TIMEOUT_S", "5400"))
 WORK = os.environ.get("FR_WORK", os.path.join(gen_pcb.OUT, "freerouting"))
+_PW = os.path.join(gen_pcb.OUT, f"route_report{SRC}.json")
+# bootstrap nets route.py could not finish go to Freerouting at 0.2 mm, from the vias route.py placed for them
+REDO = {f.split(":")[0] for f in (json.load(open(_PW)).get("failed", []) if os.path.exists(_PW) else [])
+        if route.early(f.split(":")[0])}
 
 LAYERS = {"F.Cu": pcbnew.F_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu, "In3.Cu": pcbnew.In3_Cu,
           "In4.Cu": pcbnew.In4_Cu, "B.Cu": pcbnew.B_Cu}
@@ -86,8 +90,9 @@ def classes(nets):
 
 
 def done_by_route_py(n):
-    """Nets route.py has finished in power mode: the planes, the motor and bridge nets, the 0.5 mm supplies."""
-    return n in route.PLANES or n in route.POWER or (n in route.MID and n not in route.LATE)
+    """Nets route.py has finished in power mode: the planes, the motor and bridge nets, the 0.5 mm supplies, the
+    bootstrap nets."""
+    return n in route.PLANES or n in route.POWER or (n in route.MID and n not in route.LATE) or (route.early(n) and n not in REDO)
 
 
 def edit_dsn(text, nets):

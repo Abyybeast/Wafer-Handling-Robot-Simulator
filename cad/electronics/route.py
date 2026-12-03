@@ -58,7 +58,9 @@ def in_plane24(x, y):
 POWER = {"M1_U", "M1_V", "M1_W", "M2_U", "M2_V", "M2_W", "Z_A1", "Z_A2", "Z_B1", "Z_B2", "BRAKE_N", "SPARE_OUT",
          "SH1_A", "SH1_B", "SH2_A", "SH2_B", "SH3_AB", "SH3_CD", "+24V_IN", "+24V"}
 MID = {"+12V", "+5V", "U8_SW", "U9_SW", "U10_SW", "+3V3"}
-LATE = {"+3V3": 0.3, "+5V": 0.4}   # logic supplies (< 0.4 A): narrower, routed after the signals so they do not wall in the MCU
+# logic and gate-drive supplies (< 0.4 A): narrower, routed after the signals so they do not wall in the MCU and the
+# DRV8412 logic pins (a 0.5 mm +12 V track along the toes of pins 1..22 closed all of them in)
+LATE = {"+3V3": 0.3, "+5V": 0.4, "+12V": 0.4}
 W_POWER, W_MID, W_SIG, W_STUB = 0.8, 0.5, 0.2, 0.15
 W_NECK = float(os.environ.get("ROUTE_NECK", "0.25"))     # within 3 mm of a 0.635 mm pitch pin: fits between the neighbours
 # rip-up probe: a step through another net's copper costs PROBE_PEN cells; a high cost makes the search flood the board
@@ -85,8 +87,18 @@ BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no m
 POWER_ONLY = os.environ.get("ROUTE_ONLY", "") == "power"
 
 
+def is_bridge(fp):
+    return str(fp.GetFPID().GetLibItemName()).startswith("HTSSOP-44")
+
+
+def early(net):
+    """Bootstrap nets of the DRV8412: they sit between two +24 V pins, so their vias are placed with those of the +24 V
+    pins (stubs), and route.py routes them right after the motor tracks."""
+    return "_BST_" in net
+
+
 def left_to_freerouting(net):
-    return POWER_ONLY and net not in PLANES and (width_of(net) <= W_SIG or net in LATE)
+    return POWER_ONLY and net not in PLANES and not early(net) and (width_of(net) <= W_SIG or net in LATE)
 
 
 def seg_dist(a, b):
@@ -208,6 +220,8 @@ def is_ep(pad):
 
 
 class Router:
+    do_stubs = True                        # False when the board already carries its copper (finish_route.py)
+
     def __init__(self, board):
         self.b = board
         self.G = Grid(gen_pcb.W, gen_pcb.H)
@@ -245,7 +259,10 @@ class Router:
                 if pad.GetDrillSize().x > 0:
                     i, j = self.G.ij(mm(pad.GetPosition().x), mm(pad.GetPosition().y))
                     self.holes[i, j] = True
-        self.stubs()
+        if self.do_stubs:
+            self.stubs()
+        else:
+            self.inward, self.padboxes = [], []
         # escape rings: (window, nets of the IC, net -> cells of the window the net may use). Inside the ring a net of
         # the IC keeps to the lane from its own pins straight out to the ring edge (1.0 mm either side of the pin axis),
         # so it does not cut across the escapes of the other pins or under the package; supply nets may use all of it.
@@ -419,11 +436,29 @@ class Router:
                 sig = width_of(net) == W_SIG and net not in PLANES
                 if left_to_freerouting(net):                     # Freerouting makes its own fan-out
                     continue
+                stagger = early(net) or (net == "+24V" and is_bridge(fp))
+                if stagger:
+                    # DRV8412 power side: PVDD and bootstrap pins alternate (32 +24V, 33 BST_B, 34 BST_C, 35 +24V), so
+                    # their vias go in two rows, 0.6 and 1.5 mm beyond the pad: 1.1 mm between neighbouring vias.
+                    # by pin number, so all three bridges get the same pattern (even pins near, odd pins far)
+                    L_s = 0.6 if int(p.GetNumber()) % 2 == 0 else 1.5
+                    ex, ey = (px + d * (half + L_s), py) if along_x else (px, py + d * (half + L_s))
+                    if early(net):
+                        self.add_fixed(0, net, px, py, ex, ey, W_STUB)
+                        self.add_fixed_via(net, ex, ey)
+                        self.via_end[key] = (ex, ey)
+                    else:                                         # the via sits at the stub end, in the In4 plane
+                        self.add_fixed(0, net, px, py, ex, ey, 0.3)
+                        self.add_fixed_via(net, ex, ey)
+                        self.tied.add(key)
+                    continue
                 L_out = 0.7 if sig else 0.9
                 if near < 0.55 or (sig and near < 0.7):          # 0.5 and 0.635 mm pitch: alternate short and long stubs
                     idx = round((py if along_x else px) / near)
                     L_out += 0.9 if idx % 2 else 0.0
                 w = W_STUB if (sig or near < 0.55) else wpad       # 0.5 mm pitch: a pad-wide stub walls in the neighbours
+                if is_bridge(fp) and net in POWER:                 # beside a 0.6 mm +24 V via 0.635 mm away: 0.21 mm gap
+                    w = W_NECK
                 ex, ey = (px + d * (half + L_out), py) if along_x else (px, py + d * (half + L_out))
                 self.add_fixed(0, net, px, py, ex, ey, w)
                 self.stub_end[key] = (0, ex, ey)
@@ -684,7 +719,10 @@ class Router:
             if key not in self.fine or key in self.tied:
                 continue
             src = self.pad_cells(fp, pad)
-            tgt = self.net_cells(net) - self.cells_near_pad(fp, pad)
+            # only vias reach the plane: the pin's own stub, or another pin's stub, is no target (the search started on
+            # the stub end and stopped there at once, so three MCU ground pins never got a via)
+            vias = self.wires.get(net, {"v": []})["v"] + [(x, y) for (n, x, y) in self.fixed_vias if n == net]
+            tgt = {(L, *self.G.ij(x, y)) for (x, y) in vias for L in range(NL)}
             w = W_POWER if net in POWER else W_MID
             path = self.connect(net, src, tgt, w, any_via=True, max_exp=200000, via_mask=vmask)
             if path is None:
@@ -790,7 +828,7 @@ class Router:
             xs = [mm(p.GetPosition().x) for _, p in pl]
             ys = [mm(p.GetPosition().y) for _, p in pl]
             span = max(xs) - min(xs) + max(ys) - min(ys)
-            order.append((0 if net in POWER else 3 if net in LATE else 1 if net in MID else 2, span, net))
+            order.append((0 if net in POWER else 0.5 if early(net) else 3 if net in LATE else 1 if net in MID else 2, span, net))
         order.sort()
         queue = [n for _, _, n in order]
         ripped = {}
@@ -864,6 +902,10 @@ class Router:
                     if L in pad_layers(pad) and pad.HitTest(pcbnew.VECTOR2I(int(round(x * 1e6)), int(round(y * 1e6)))):
                         return True
                 if (net, key(x, y)) in vias:
+                    return True
+                # a fixed via off the 0.1 mm grid (bootstrap and inward stubs end at the pad's own coordinate) meets
+                # its path at the nearest grid point, up to 0.071 mm away
+                if any(abs(x - vx) <= 0.0711 and abs(y - vy) <= 0.0711 for (n_, vx, vy) in self.fixed_vias if n_ == net):
                     return True
                 for kind, idx, t in items:
                     if (kind, idx) == self_seg:
