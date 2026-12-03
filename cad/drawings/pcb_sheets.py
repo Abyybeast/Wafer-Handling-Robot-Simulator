@@ -177,7 +177,13 @@ def assembly(side):
 
     def P(x, y):
         return P0(x, y) if top else P0(W - x, y)
-    sh.msp.add_lwpolyline([P(0, 0), P(W, 0), P(W, H), P(0, H)], close=True, dxfattribs={"layer": "GEOMETRY"})
+    corners = [P(0, 0), P(W, 0), P(W, H), P(0, H)]
+    for a, b in zip(corners, corners[1:] + corners[:1]):      # four lines: the width requirement binds to the edges
+        sh.line(a, b)
+    y_lo, y_hi = sorted((P(0, 0)[1], P(0, H)[1]))
+    sh.require("F1", "distance", W * k, [{"kind": "predicate", "type": "line", "region": [x - 0.1, y_lo - 0.1, x + 0.1, y_hi + 0.1]}
+                                         for x in sorted((P(0, 0)[0], P(W, 0)[0]))],
+               f"board width {W:g} (gen_pcb.W), view drawn at {k:g}:1")
     if not top:
         sh.text("VIEWED FROM THE BOTTOM SIDE", (P(W / 2, 0)[0], P(W / 2, 0)[1] + 4 * S), h=3.5, align="BOTTOM_CENTER", move=0)
     n = 0

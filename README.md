@@ -16,7 +16,7 @@ reference package with tests, a technical report and a demo video.
 | FreeCAD 3D model | [`cad/WaferRobotCell.FCStd`](cad/WaferRobotCell.FCStd), STEP per part in [`cad/step/`](cad/step) |
 | 2D CAD drawings, ISO (DXF, PDF) | 16 sheets: cell and arm [WRH-001](cad/drawings/WRH-001/WRH-001_sheet.pdf) to [WRH-005](cad/drawings/WRH-005/WRH-005_sheet.pdf), drive unit [WRH-006](cad/drawings/WRH-006/WRH-006_sheet.pdf) and its parts WRH-007 to WRH-016 (table below) |
 | Blueprint renders (white on Prussian blue) | `cad/drawings/WRH-0nn/WRH-0nn_blueprint.png` / `.pdf`, schematic [`wrh-e01_blueprint.pdf`](cad/electronics/wrh-e01/wrh-e01_blueprint.pdf) |
-| Controller board WRH-E01 (KiCad 7) | schematic [`wrh-e01.pdf`](cad/electronics/wrh-e01/wrh-e01.pdf), board [`wrh-e01.kicad_pcb`](cad/electronics/wrh-e01/wrh-e01.kicad_pcb), Gerber / drill / BOM / STEP in [`fab/`](cad/electronics/wrh-e01/fab), drawings [WRH-E02 fabrication](cad/drawings/WRH-E02/WRH-E02_sheet.pdf), [WRH-E03 assembly](cad/drawings/WRH-E03/WRH-E03_sheet.pdf) |
+| Controller board WRH-E01 (KiCad 7) | schematic [`wrh-e01.pdf`](cad/electronics/wrh-e01/wrh-e01.pdf), board [`wrh-e01.kicad_pcb`](cad/electronics/wrh-e01/wrh-e01.kicad_pcb), Gerber / drill / BOM / STEP in [`fab/`](cad/electronics/wrh-e01/fab), drawings [WRH-E02 fabrication](cad/drawings/WRH-E02/WRH-E02_sheet.pdf), [WRH-E03 assembly top](cad/drawings/WRH-E03/WRH-E03_sheet.pdf), [WRH-E04 assembly bottom](cad/drawings/WRH-E04/WRH-E04_sheet.pdf) |
 
 ## Results at the default recipe
 
@@ -108,11 +108,24 @@ draws the schematic from it, and the netlist KiCad reads back equals the source 
 Stack-up: F.Cu and B.Cu (2 oz) carry signals and a GND pour, In1 is a GND plane, In2 and In3 are signal layers,
 and In4 is a +24 V plane under the bridges, the regulators and the connectors and a fifth signal layer in the rest.
 The 0.8 mm motor and bridge tracks stay on the 2 oz outer layers. A four-layer version left 41 to 46 connections
-open around the MCU and the DRV8412 pins, so the board went to six layers. Freerouting could not be run here, so
-the board is routed by our own grid router ([`route.py`](cad/electronics/route.py)): A* on a 0.1 mm grid over five
-layers, clearance from an exact distance transform with a rasterisation margin, rip-up and reroute.
-Routing is not finished: the latest full run (six layers, proximity placement) still leaves 29 connections open,
-most of them at the MCU pins, so no routed board is committed yet.
+open around the MCU and the DRV8412 pins, so the board went to six layers.
+
+Routing runs in three passes. Our grid router ([`route.py`](cad/electronics/route.py), A* on a 0.1 mm grid with
+rip-up and reroute) lays the planes, the 0.8 mm motor and shunt tracks and the bootstrap nets, and locks them.
+Freerouting 1.9.0 ([`freeroute.py`](cad/electronics/freeroute.py)) routes the signals and the logic supplies around
+that copper in 196 s. [`finish_route.py`](cad/electronics/finish_route.py) closes what Freerouting left (3
+connections) and removes dangling vias and track ends. At the DRV8412 the pins 27 to 32 (+24 V, M_U, SH_A, SH_B,
+M_V, +24 V) share 2.5 mm, so the +24 V and shunt pins drop to vias in two staggered rows and each motor output
+leaves on a 0.25 mm neck past one via at a time, then widens to 0.8 mm after about 3 mm.
+[`kelvin_fix.py`](cad/electronics/kelvin_fix.py) moves the one sense tap that landed on the current track (SH1_B)
+onto its shunt pad. The routed board has 1568 track segments (5.2 m) and 403 vias; KiCad's DRC reports 0
+violations and 0 unconnected pads ([`drc.json`](cad/electronics/wrh-e01/drc.json)).
+
+Limits of this layout: each shunt and +24 V pin of the DRV8412 goes through a single 0.6/0.3 mm via, and the
+motor outputs through a 0.25 mm neck. By the IPC-2221 formula for outer conductors a 0.3 mm via barrel (25 um plating) carries about
+1.8 A for a 10 K rise and the neck about 1.5 A; the simulated moves need 0.75 A peak and 0.33 A rms, the
+firmware limit is 3 A peak. Vias inside SMD pads (decoupling capacitors, regulators, shunts) must be filled and
+capped (WRH-E02 note 5).
 
 Reading the datasheets changed the design. The DRV8412 allows at most 10 mOhm or 100 mV on a low-side shunt (the
 first version had 50 mOhm, 150 mV at 3 A). The plain TCAN332 is a 1 Mbps part, so the CAN FD transceiver is now
@@ -283,7 +296,7 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 wafer_sim/          Python reference package (params, kinematics, trajectory, motion, slip, cluster, dynamics, rng)
 cad/                FreeCAD model (design.py, geometry.py, build_model.py), STEP, meshes, BOM, mass properties, checks, projections
 cad/fe/             gmsh + CalculiX studies (fe.py, plot_fe.py, results.json)
-cad/drawings/       2D drawings WRH-001..016, WRH-E02/E03: sheet scripts, DXF, PDF, PNG, blueprint renders, acceptance and overlap reports
+cad/drawings/       2D drawings WRH-001..016, WRH-E02..E04: sheet scripts, DXF, PDF, PNG, blueprint renders, acceptance and overlap reports
 cad/electronics/    controller board WRH-E01: netlist in code, KiCad schematic and board, own router, DRC, fabrication outputs
 wafer_sim/data/     params.json, the single parameter table with sources and references
 tests/              pytest suite and the golden cases shared with the web page

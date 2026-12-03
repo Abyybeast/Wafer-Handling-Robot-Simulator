@@ -12,13 +12,13 @@
       "compared": true,
       "removed": []
     },
-    "content_check": null,
+    "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 1081
+        "Model": 1084
       },
       "source": {
-        "Model": 1081
+        "Model": 1084
       }
     },
     "differences": [],
@@ -29,10 +29,10 @@
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 1081,
-      "old_entities": 1081,
+      "new_entities": 1084,
+      "old_entities": 1084,
       "removed": 0,
-      "unchanged": 1081
+      "unchanged": 1084
     },
     "tolerance": 1e-06
   },
@@ -51,11 +51,11 @@
         "detail": {
           "real_dim_count": 0,
           "sample_handles": [
-            "76",
-            "80",
-            "8A",
-            "94",
-            "A4"
+            "79",
+            "83",
+            "8D",
+            "97",
+            "A7"
           ]
         },
         "message": "49 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
