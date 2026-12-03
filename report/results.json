@@ -1445,6 +1445,102 @@
    "LL-B/ll_gauge to LL-B/ll_door": 121.947,
    "LL-B/ll_gauge to PM3/pm_chamber": 364.978
   },
+  "lid_lifting": {
+   "TC": {
+    "parts": 14,
+    "mass_kg": 50.817,
+    "com_mm": [
+     -1.4,
+     -4.9,
+     218.5
+    ],
+    "eye_vertical_N": [
+     164.0,
+     162.7,
+     171.7
+    ],
+    "leg_tension_N": [
+     232.0,
+     230.1,
+     242.9
+    ],
+    "F3_utilisation": 0.347,
+    "niosh_rwl_max_kg": 14.02,
+    "over_niosh": true,
+    "sling_gap_mm": {
+     "tc_gauge_fr": 157.3,
+     "tc_gauge_cdg": 60.5,
+     "tc_ring": 135.0
+    },
+    "hook_above_lid_mm": 339.2
+   },
+   "PM1": {
+    "parts": 5,
+    "mass_kg": 23.244,
+    "com_mm": [
+     -646.7,
+     210.1,
+     331.5
+    ],
+    "eye_vertical_N": [
+     76.0,
+     76.0,
+     76.0
+    ],
+    "leg_tension_N": [
+     107.5,
+     107.5,
+     107.5
+    ],
+    "F3_utilisation": 0.154,
+    "niosh_rwl_max_kg": 20.54,
+    "over_niosh": true
+   },
+   "PM2": {
+    "parts": 5,
+    "mass_kg": 23.244,
+    "com_mm": [
+     0.0,
+     680.0,
+     331.5
+    ],
+    "eye_vertical_N": [
+     76.0,
+     76.0,
+     76.0
+    ],
+    "leg_tension_N": [
+     107.5,
+     107.5,
+     107.5
+    ],
+    "F3_utilisation": 0.154,
+    "niosh_rwl_max_kg": 20.54,
+    "over_niosh": true
+   },
+   "PM3": {
+    "parts": 5,
+    "mass_kg": 23.244,
+    "com_mm": [
+     646.7,
+     210.1,
+     331.5
+    ],
+    "eye_vertical_N": [
+     76.0,
+     76.0,
+     76.0
+    ],
+    "leg_tension_N": [
+     107.5,
+     107.5,
+     107.5
+    ],
+    "F3_utilisation": 0.154,
+    "niosh_rwl_max_kg": 20.54,
+    "over_niosh": true
+   }
+  },
   "rotation_clearance_to_tc_wall_mm": 30.858,
   "l_derivation": {
    "r_w_min": 10.0,
@@ -1452,8 +1548,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 450,
+  "parts": 462,
   "robot_parts": 200,
-  "elapsed_s": 567.2
+  "elapsed_s": 564.5
  }
 }

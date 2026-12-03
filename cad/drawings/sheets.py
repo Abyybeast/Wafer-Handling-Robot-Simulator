@@ -480,7 +480,8 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (23, 2, "Angle valve DN40, pneumatic (envelope)", "Pfeiffer ESV type, ISO 2861", "SS 304"),
             (24, 7, "Vacuum lines DN16 / DN25 / DN40, welded", "ISO 2861 (ISO-KF)", "SS 304L"),
             (25, 7, "Pressure gauge (envelope)", "PKR 361, CDG045D, 901P", "-"),
-            (26, 3, "Reducer DN40 / DN16, conical", "ISO 2861 (ISO-KF)", "SS 304")]
+            (26, 3, "Reducer DN40 / DN16, conical", "ISO 2861 (ISO-KF)", "SS 304"),
+            (27, 12, "Lifting eye bolt M8, 3 per TC and PM lid", "DIN 580 - M8 - A4", "Stainless A4")]
 
 
 def rot(x, y, deg):
@@ -537,7 +538,7 @@ def wrh001():
         balloon(sh, n, PL(*c), PL(*t))
     # section balloons: a row above the view and a row below the feet (z = -900), leaders clear of the feet
     sec_top = [(10, -560, (-550, 365)), (2, 220, (300, 215)), (6, 560, (rst - 100, 305)), (5, 820, (rst + 120, 335)),
-               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240)), (25, -420, (-262, 400))]
+               (8, 960, (rst + 80, 60)), (20, 1100, (959, 240)), (25, -420, (-262, 400)), (27, 390, (374, 382))]   # 27: PM1 eye bolt
     sec_low = [(23, -900, (-700, -380)), (12, -760, (-550, -300)), (16, -520, (-420, -560)), (19, -250, (-250, -300))]
     for rows, y_b in ((sec_top, 470), (sec_low, -1040)):
         for n, xb, t in rows:
@@ -560,7 +561,9 @@ def wrh001():
                 "joints (clamps and centring rings not shown). Pump-down of one load lock to 1 hPa about 22.6 s (cad/design.py, roughing).",
                 "8  Gauges (envelopes, cables not shown): TC lid full-range PKR 361 (KF25) and capacitance CDG045D (KF16); each process "
                 "module a CDG045D on its KF40 side port through the reducer, the pressure for the pendulum valve; each load lock an "
-                "MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges)."]
+                "MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges).",
+                "9  Hoist points: 3 eye bolts DIN 580 M8 per TC and PM lid, 3-leg sling at most 45 deg. TC lid 50.8 kg, PM lid with "
+                "showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json)."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
                                            "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps"))

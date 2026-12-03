@@ -1625,35 +1625,36 @@
  "transfer_chamber": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 136.613949,
+   "Al6061-T6": 136.609243,
    "Glass-BF33": 0.252207,
-   "SS304": 0.026646
+   "SS304": 0.026646,
+   "SS316": 0.246
   },
-  "volume_cm3": 50714.186906744144,
-  "mass_kg": 136.89280240808563,
+  "volume_cm3": 50731.37932280693,
+  "mass_kg": 137.1340957493702,
   "com_mm": [
-   -0.03934264121629129,
-   0.04313154123382234,
-   100.41766755229033
+   -0.039273416146457664,
+   0.04305564943140229,
+   100.66828517831829
   ],
   "inertia_com_kg_m2": [
    [
-    10.00726420328953,
-    0.0007661124302572844,
-    -7.15349058760422e-05
+    10.023055242846699,
+    0.0007661128389895842,
+    -7.288466334229348e-05
    ],
    [
-    0.0007661124302572844,
-    10.011091549871734,
-    -0.008795762599975838
+    0.0007661128389895842,
+    10.026882589353624,
+    -0.008794282853877983
    ],
    [
-    -7.15349058760422e-05,
-    -0.008795762599975838,
-    17.086096959048717
+    -7.288466334229348e-05,
+    -0.008794282853877983,
+    17.107835057951675
    ]
   ],
-  "Izz_about_origin_kg_m2": 17.086097425603107,
+  "Izz_about_origin_kg_m2": 17.107835523685143,
   "components": [
    {
     "id": "tc_body",
@@ -1665,7 +1666,7 @@
     "id": "tc_lid",
     "label": "Transfer chamber lid",
     "material": "Al6061-T6",
-    "mass_kg": 48.796725
+    "mass_kg": 48.792019
    },
    {
     "id": "tc_glass",
@@ -1714,6 +1715,24 @@
     "label": "Socket head cap screw M5 x 16",
     "material": "SS304",
     "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "tc_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "tc_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
    }
   ]
  },
@@ -2114,35 +2133,36 @@
  "pm_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 359.475138,
+   "Al6061-T6": 359.461017,
    "Glass-BF33": 0.756621,
-   "SS304": 0.079938
+   "SS304": 0.079938,
+   "SS316": 0.738
   },
-  "volume_cm3": 133488.22399961588,
-  "mass_kg": 360.311698078592,
+  "volume_cm3": 133539.80124780425,
+  "mass_kg": 361.0355781024457,
   "com_mm": [
-   0.0634533158231694,
-   376.34790675122804,
-   151.25782036958648
+   0.06332609127642626,
+   376.32867161356717,
+   151.68206691394633
   ],
   "inertia_com_kg_m2": [
    [
-    34.302038861110724,
-    0.014571497380949044,
-    0.013722207766036821
+    34.38762098330051,
+    0.014571057608533392,
+    0.013731907302892614
    ],
    [
-    0.014571497380949044,
-    121.22010312887697,
-    0.02411613636624489
+    0.014571057608533392,
+    121.47194352473075,
+    0.025582613798784286
    ],
    [
-    0.013722207766036821,
-    0.02411613636624489,
-    141.5972141435502
+    0.013731907302892614,
+    0.025582613798784286,
+    141.86973543359213
    ]
   ],
-  "Izz_about_origin_kg_m2": 192.63095269762258,
+  "Izz_about_origin_kg_m2": 193.00077570590474,
   "components": [
    {
     "id": "PM1/pm_chamber",
@@ -2154,7 +2174,7 @@
     "id": "PM1/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.957716
+    "mass_kg": 19.953009
    },
    {
     "id": "PM1/pm_shower",
@@ -2211,6 +2231,24 @@
     "mass_kg": 0.004441
    },
    {
+    "id": "PM1/pm_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM1/pm_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM1/pm_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
     "id": "PM2/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
@@ -2220,7 +2258,7 @@
     "id": "PM2/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.957716
+    "mass_kg": 19.953009
    },
    {
     "id": "PM2/pm_shower",
@@ -2277,6 +2315,24 @@
     "mass_kg": 0.004441
    },
    {
+    "id": "PM2/pm_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM2/pm_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM2/pm_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
     "id": "PM3/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
@@ -2286,7 +2342,7 @@
     "id": "PM3/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.957716
+    "mass_kg": 19.953009
    },
    {
     "id": "PM3/pm_shower",
@@ -2341,6 +2397,24 @@
     "label": "Socket head cap screw M5 x 16",
     "material": "SS304",
     "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/pm_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM3/pm_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM3/pm_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
    }
   ]
  },

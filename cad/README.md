@@ -30,7 +30,7 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   teeth at 0.1 mm gap, NdFeB rings), frameless KBM-35 / KBM-25 stators and rotors on hubs, AksIM-2 readheads and
   rings, slot sensor, electronics box with the controller board WRH-E01 on spacers. Catalogue masses override the
   simplified purchased solids (`drive.MASS`).
-- **Cell** (250 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
+- **Cell** (262 parts): pentagonal transfer chamber with lid, ISO-KF / ISO-K ports, five SMC XGTP slit valves
   (body, gate, bonnet, actuator), two load locks with 25-slot cassettes on an elevator, three process modules with
   chuck, edge ring and lift pins, top and bottom flange bands on the process-module walls.
 - **Support and pumping** (in the cell count): the transfer chamber stands on a welded frame of EN 10219-2 SHS
@@ -74,6 +74,17 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   (x_s 780, z 250) with an MKS 901P MicroPirani / piezo transducer (Ø40.8 × 49.1, 170 g), which reads 1e-5 ... 1500 Torr
   and switches at atmosphere for the vent. On the wall the gauge stays put when the lid opens. Gaps: `checks.json`,
   `gauge_clearance_mm`.
+- **Lid hoist points** (`design.py`, lifting): the transfer-chamber lid weighs 50.8 kg with its viewport and gauges,
+  a process-module lid 23.2 kg with the showerhead that hangs from it. By the revised NIOSH lifting equation a lid
+  held at its sides allows at most 23 × 25 / H kg, H being at least the lid's half width: 14.0 kg for the TC lid,
+  20.5 kg for a PM lid, so both go up on a hoist. Each lid has three blind M8 holes (thread 16, 14 mm floor) at 120 deg
+  with DIN 580 - M8 - A4 eye bolts (ELESA+Ganter: F1 1400 N axial, F3 700 N at up to 45 deg across the ring): on the
+  TC lid at r 300, 6 / 126 / 246 deg, clear of the viewport and the two gauges; on each PM lid at r 220 over the
+  chamber wall, outside the gas space above the showerhead, with the 120 deg gap about +x_s left for the gas line.
+  The build solves the vertical share of each bolt about the lid's centre of mass and takes the leg tension at the
+  45 deg sling limit: 243 N at most on the TC lid (0.35 × F3), 108 N on a PM lid (0.15 × F3); the TC sling legs pass
+  the CDG045D by 60.5 mm (`checks.json`, `lid_lifting`). The M8 thread in Al 6061-T6 strips at about 30 kN
+  (FED-STD-H28 shear area 219 mm² at the shear yield), 21.6 × F1.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -107,7 +118,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 
 | Sheet | Content | Size, scale | Requirements measured | Critique errors / warnings | Overlaps |
 |---|---|---|---|---|---|
-| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), 26-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
+| [WRH-001](drawings/WRH-001/WRH-001_sheet.pdf) | Cluster tool general arrangement: plan section at the slit, section A-A through PM2 down to the floor (frames, stands, feet, turbopump), pendulum valves in plan, dry pumps, load-lock angle valves and the fore-vacuum and roughing lines in plan and section, pressure gauges (process-module gauges on their reducers in plan, transfer-chamber and LL-A gauges in A-A), lid eye bolts in A-A, 27-item parts list | A2, 1:10 | 5 / 5 pass | 0 / 34 | 0 |
 | [WRH-002](drawings/WRH-002/WRH-002_sheet.pdf) | End-effector blade: front view, plan, sections B-B and C-C | A2, 1:1, 5:1 | 9 / 9 pass | 0 / 4 | 0 |
 | [WRH-003](drawings/WRH-003/WRH-003_sheet.pdf) | Upper arm housing: view from below, section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 6 | 0 |
 | [WRH-004](drawings/WRH-004/WRH-004_sheet.pdf) | Forearm housing: section A-A, plan, section B-B, detail D | A2, 1:1, 2:1 | 5 / 5 pass | 0 / 10 | 0 |
@@ -135,7 +146,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1794 pairs); thread
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1807 pairs); thread
     engagement of screws in tapped holes is excluded; no interference.
   - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
     bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the
@@ -172,4 +183,4 @@ Motor windings and magnets (stators and rotors are annuli with catalogue masses)
 model; the KiCad STEP in `electronics/wrh-e01/fab/` has them), the EFEM, the gate plate and pocket inside the
 pendulum valves (envelopes with the catalogue mass), the claw clamps and centring rings of the ISO-K and ISO-F
 pump joints, the ISO-KF clamps and centring rings of the fore-vacuum and roughing lines, the dry pumps' exhaust lines,
-and the inside of the dry pumps and angle valves (envelopes with the catalogue mass), the gauge cables and the vent valves of the load locks.
+and the inside of the dry pumps and angle valves (envelopes with the catalogue mass), the gauge cables, the vent valves of the load locks, and the hoist and slings for the lids (the eye bolts are modelled; the sling check is in `checks.json`, `lid_lifting`).

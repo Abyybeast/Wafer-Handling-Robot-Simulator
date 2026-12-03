@@ -5,9 +5,9 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 
 ## Where the model stands
 
-- `cad/WaferRobotCell.FCStd`: 450 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
+- `cad/WaferRobotCell.FCStd`: 462 parts, 200 of them in the robot. Built by `cad/build_model.py` from the design table
   `cad/design.py` (every dimension with its source) and the solids in `cad/geometry.py` and `cad/drive.py`.
-- `cad/checks.json`: 450 valid shapes; 0 interferences among 1794 touching part pairs (191 screw-in-thread overlaps
+- `cad/checks.json`: 462 valid shapes; 0 interferences among 1807 touching part pairs (203 screw-in-thread overlaps
   excluded as thread engagement); 0 collisions over 212 working poses; drive unit 9 cases, 0 interferences.
 - Added in the last pass, so the cell no longer floats in space:
   - welded support frame under the transfer chamber and a four-leg stand under each module, EN 10219-2 SHS
@@ -30,6 +30,11 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
     a DN 40 / DN 16 reducer (the pressure the pendulum valve regulates on), and an MKS 901P on a new KF16 port in
     each load lock's +y side wall. Smallest gaps: process-module gauge to its chamber 40 mm, load-lock gauge to the
     lid 97 mm (`checks.json`, `gauge_clearance_mm`). The process modules still have no high-vacuum gauge (one port);
+  - hoist points on the lids (item 4 of the list below, done): three DIN 580 - M8 - A4 eye bolts at 120 deg on the
+    transfer-chamber lid (50.8 kg as lifted) and on each process-module lid (23.2 kg with the showerhead); both lids
+    are over the NIOSH hand-lift limit for their width (14.0 and 20.5 kg). Leg tension at a 45 deg sling at most
+    243 N, 0.35 of the bolt's 700 N rating; the TC sling legs pass the CDG045D by 60.5 mm (`checks.json`,
+    `lid_lifting`);
   - five viewports (BF33 glass Ø120 × 10, clamp ring, 6 × M5): in the load-lock lids and in the process-module walls;
   - top and bottom flange bands on the process-module walls.
 - Colours and visibility are written by `cad/style_model.py`, which runs in the FreeCAD GUI. FreeCAD 1.0 does not
@@ -61,7 +66,9 @@ In order of what a reviewer would notice first:
    (items 22-24) and is delivered again: requirements 5 / 5, critique 0 errors / 34 warnings, 0 overlaps.
 3. ~~Pressure gauges on the free ISO-KF ports~~: done, PKR 361, CDG045D and MKS 901P; WRH-001 shows them (items
    25-26) and is delivered again: requirements 5 / 5, critique 0 errors / 34 warnings, 0 overlaps.
-4. Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid.
+4. ~~Lid hinges or a hoist point on the process-module lids and the transfer-chamber lid~~: done, three DIN 580
+   M8 eye bolts per lid in blind M8 holes; WRH-001 shows them (item 27) and is delivered again: requirements 5 / 5,
+   critique 0 errors / 34 warnings, 0 overlaps.
 5. Gas lines to the process-module lid inlets, and the gas box.
 6. An EFEM in front of the load-lock doors.
 7. Cable routing from the drive's electronics box.

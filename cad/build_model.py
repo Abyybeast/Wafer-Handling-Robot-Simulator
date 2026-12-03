@@ -256,7 +256,7 @@ exec(open(os.path.join(HERE, "export_web_mesh.py")).read())        # writes mesh
 meshes = json.load(open(os.path.join(HERE, "mesh", "parts.json")))
 
 # ------------------------------------------------------------------------------------------------ checks
-FASTENER = ("ISO 4762", "ISO 10642")
+FASTENER = ("ISO 4762", "ISO 10642", "DIN 580")
 
 
 def solids_of(recs, tr=None):
@@ -433,6 +433,55 @@ gnear["LL-A/ll_gauge"].append("LL-B/ll_chamber")
 gnear["LL-B/ll_gauge"].append("PM3/pm_chamber")
 gauges = {f"{a_} to {b_}": round(by_id[a_].distToShape(by_id[b_])[0], 3) for a_, bs in gnear.items() for b_ in bs}
 print("gauges:", gauges)
+# (2e) lid lifting (design table: lifting): mass and centre of mass of each lid as lifted, the vertical share of each eye
+# bolt from statics (sum F = W, sum F x = W x_c, sum F y = W y_c), the leg tension at the 45 deg sling limit against the
+# DIN 580 F3 rating, the NIOSH bound for a hand lift, and the gap from the TC sling legs (hook above the centre of mass,
+# longest leg at 45 deg) to the gauges and the viewport ring
+
+
+def lid_lift(ids, eyes, half_width):
+    recs = [r for r in cell if r.id in ids]
+    mpl = mass_props(recs)
+    m, c = mpl["mass_kg"], mpl["com_mm"]
+    W = m * 9.81
+    (x1, y1), (x2, y2), (x3, y3) = eyes
+    det = (x2 * y3 - x3 * y2) - (x1 * y3 - x3 * y1) + (x1 * y2 - x2 * y1)
+    rhs = (W, W * c[0], W * c[1])
+
+    def solve(col):
+        M = [[1.0, 1.0, 1.0], [x1, x2, x3], [y1, y2, y3]]
+        for k in range(3):
+            M[k][col] = rhs[k]
+        return (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+                + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])) / det
+    Fv = [solve(k) for k in range(3)]
+    T = [f / math.cos(math.radians(D["lift_beta"])) for f in Fv]
+    return {"parts": len(recs), "mass_kg": round(m, 3), "com_mm": [round(v, 1) for v in c],
+            "eye_vertical_N": [round(f, 1) for f in Fv], "leg_tension_N": [round(t, 1) for t in T],
+            "F3_utilisation": round(max(T) / D["eye_F3"], 3),
+            "niosh_rwl_max_kg": round(D["lift_lc"] * 25.0 / (half_width / 10.0), 2), "over_niosh": m > D["lift_lc"] * 25.0 / (half_width / 10.0)}
+
+
+lids = {}
+tc_eyes = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for r, a in G.TC_EYE]
+tc_ids = {"tc_lid", "tc_glass", "tc_ring", "tc_gauge_fr", "tc_gauge_cdg"} | {f"tc_vscrew{i}" for i in range(1, 7)} | {f"tc_eye{i}" for i in (1, 2, 3)}
+lids["TC"] = lid_lift(tc_ids, tc_eyes, G.AP_OUT)
+for st in G.ST:
+    if st["kind"] != "PM":
+        continue
+    n, a0 = st["name"], math.radians(st["angle_deg"])
+    loc = [(D["r_st"] + r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for r, a in G.PM_EYE]
+    eyes = [(x * math.cos(a0) - y * math.sin(a0), x * math.sin(a0) + y * math.cos(a0)) for x, y in loc]
+    ids = {f"{n}/pm_lid", f"{n}/pm_shower"} | {f"{n}/pm_eye{i}" for i in (1, 2, 3)}
+    lids[n] = lid_lift(ids, eyes, D["pm_w"] / 2 + 20.0)
+z_top = D["tc_h"] + D["tc_lid"] + G.EYE["h"]
+c = lids["TC"]["com_mm"]
+span = max(math.hypot(x - c[0], y - c[1]) for x, y in tc_eyes)
+hook = V(c[0], c[1], z_top + span / math.tan(math.radians(D["lift_beta"])))
+legs = Part.makeCompound([Part.LineSegment(V(x, y, z_top), hook).toShape() for x, y in tc_eyes])
+lids["TC"]["sling_gap_mm"] = {k: round(legs.distToShape(by_id[k])[0], 1) for k in ("tc_gauge_fr", "tc_gauge_cdg", "tc_ring")}
+lids["TC"]["hook_above_lid_mm"] = round(hook.z - (D["tc_h"] + D["tc_lid"]), 1)
+print("lid lifting:", lids)
 # (3) drive internals over the Z stroke and at several shaft angles: moving carriage, shafts and rotors against the
 # static housing, Z axis and cap, and against each other (the bellows changes length and is checked by its stroke)
 t_dr = time.time()
@@ -502,7 +551,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

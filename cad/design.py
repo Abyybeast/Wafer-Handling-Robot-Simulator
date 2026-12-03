@@ -213,6 +213,19 @@ ROWS = [
     ("gauges", "g_tc", "PKR 361 on the TC lid KF25 port (r 250, 198 deg); CDG045D on the TC lid KF16 port (r 250, 270 deg)", "-", "design: the full-range gauge reads the TC base pressure and the crossover for the turbopump; the capacitance gauge reads the TC pressure gas-independently, to match it to the process module before a slit valve opens"),
     ("gauges", "g_pm", "CDG045D on the PM KF40 side port (+y_s, z 150) through the DN 40 / DN 16 reducer, axis along +y_s", "-", "design: process pressure for the VAT 653 controller (downstream pressure control, pm_valve); the PM has no second port, so no high-vacuum gauge on the PM"),
     ("gauges", "ll_gauge_port", "KF16 port on the load-lock +y_s side wall at x_s = 780, z = 250: bore 14, stub 18 x 2 x 40, collar R15 x 6 (Al, welded as the TC lid stubs)", "mm", "design: the load lock had no free port; its pump-down and vent need an absolute reading and an atmosphere switch (MKS 901P). On the side wall the gauge stays put when the lid opens. The axis at x_s 780 is 89 mm short of the door opening (x_s 869) and z 250 is inside the cavity (z -130 ... 350); the gauge is 97 mm under the lid and 122 mm from the door (checks.json, gauge_clearance_mm)"),
+    # lid lifting: hoist points on the transfer-chamber and process-module lids
+    ("lifting", "lift_lc", 23.0, "kg", "standard: revised NIOSH lifting equation (Waters et al. 1993, Ergonomics 36(7); NIOSH Pub. 94-110): load constant LC 23 kg, horizontal multiplier HM = 25 / H (H in cm, 25 ... 63). A lid held at its sides has its centre of mass at least its half width in front of the body, so H >= half width and RWL <= 23 x 25 / H: TC lid (apothem 410) 14.0 kg, PM lid (R 280) 20.5 kg, both under the lid masses (checks.json, lid_lifting); the lids get hoist points"),
+    ("lifting", "eye_bolt", "DIN 580 - M8 - A4: thread d1 M8 x l 13, collar d2 20 x e 6, ring d3 36 / d4 20 (section k 8), h 36 from the contact face to the ring top, neck m 10", "mm", "vendor: ELESA+Ganter datasheet DIN 580 Lifting Eye Bolts (3/2025), p. 2 table DIN 580-A4; the drawing on p. 1 defines the symbols; A4 stainless for the clean room"),
+    ("lifting", "eye_mass", 0.082, "kg", "vendor: same table, 82 g (A4)"),
+    ("lifting", "eye_F1", 1400.0, "N", "vendor: same table, F1 max, pull along the bolt axis"),
+    ("lifting", "eye_F3", 700.0, "N", "vendor: same table, F3 max: pull 45 ... 60 deg from the axis in the ring plane, or up to 45 deg across it; the check takes F3, so the ring orientation after screwing in does not matter; a pull at 90 deg is not allowed"),
+    ("lifting", "eye_tap", 16.0, "mm", "design: blind M8-6H tapped hole, full thread 16 = l 13 + 3 mm run-out, so the collar seats on the lid face (datasheet: fully screwed in, faces in contact); tap drill 6.8, the 30 mm lid keeps a 14 mm floor"),
+    ("lifting", "eye_strip", 30.3, "kN", "derived: the datasheet asks for a counter-thread as strong as the bolt; the lids are Al 6061-T6. Stripping area of the M8-6H internal thread over l 13 (FED-STD-H28/2B): A = pi n L d_s,min [1/(2n) + 0.57735 (d_s,min - E_n,max)], n 0.8 /mm, d_s,min 7.760 (6g), E_n,max 7.348 (6H, ISO 965-2) = 219 mm^2; at the shear yield 0.577 x 240 MPa (MATERIALS) = 138 MPa the thread strips at 30.3 kN, 21.6 x F1"),
+    ("lifting", "lift_beta", 45.0, "deg", "design: 3-leg sling, leg angle at most 45 deg from the vertical (the DIN 580 F2 / F3 cases); leg tension <= sqrt(2) x the vertical share from statics about the lid centre of mass (checks.json, lid_lifting)"),
+    ("lifting", "tc_eye", "3 x DIN 580 - M8 - A4 on the TC lid at r 300, 6 / 126 / 246 deg, ring plane radial", "-", "design: 120 deg spacing puts the lid centre of mass inside the triangle, so all three legs carry; the corners at 54, 198 and 270 deg hold the viewport and the gauges, and the sling legs pass these by the gaps in checks.json (lid_lifting)"),
+    ("lifting", "tc_eye_r", 300.0, "mm", "design: see tc_eye; 103 mm inside the pentagon flats (apothem 410) and clear of the viewport ring (R 85 at r 230, 54 deg)"),
+    ("lifting", "pm_eye", "3 x DIN 580 - M8 - A4 per PM lid at r 220 about the chamber axis, 90 / 210 / 330 deg in the station frame, ring plane radial", "-", "design: over the chamber wall (R 200 ... 260), outside the showerhead (R 185) and the gas space above it, so a tapped hole cannot reach the gas path; the 120 deg gap about +x_s is left for the gas line to the central inlet; the showerhead hangs from the lid and is lifted with it"),
+    ("lifting", "pm_eye_r", 220.0, "mm", "design: see pm_eye"),
 ]
 
 MATERIALS = {
@@ -223,6 +236,8 @@ MATERIALS = {
     "Silicon": {"rho": 2329.0, "E": 130e9, "nu": 0.28, "color": "#6b7a99",
                 "source": "open data: Ioffe NSM Si, rho 2.329 g/cm^3; E 130 GPa <100> (Hopcroft et al. 2010)"},
     "SS304": {"rho": 8000.0, "E": 193e9, "nu": 0.29, "color": "#9aa0a6", "source": "datasheet: AK Steel 304, rho 8.00 g/cm^3, E 193 GPa"},
+    "SS316": {"rho": 8000.0, "E": 193e9, "nu": 0.29, "color": "#a7adb3",
+              "source": "datasheet: AK Steel 316/316L, rho 8.00 g/cm^3, E 193 GPa; A4 fasteners (ISO 3506-1), the lid eye bolts"},
     "Steel-52100": {"rho": 7810.0, "E": 210e9, "nu": 0.30, "color": "#6f767d",
                     "source": "datasheet: AISI 52100 bearing steel, rho 7.81 g/cm^3 (ASM); bearings modelled as two rings"},
     "Glass-BF33": {"rho": 2230.0, "E": 64e9, "nu": 0.20, "color": "#a9d4e6",

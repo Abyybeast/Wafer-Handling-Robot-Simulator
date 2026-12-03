@@ -4,8 +4,8 @@
     "dxf_version": "AC1032",
     "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "7583bc591bdc9a8c96263c4d05e91c58c880c26e0861dad01b6e8c9792a7688b",
-    "size_bytes": 872036
+    "sha256": "af1969e85da628e1af6b00b1c1192f2edf86a1af51b2c6696817b1c230d09025",
+    "size_bytes": 932437
   },
   "blocking": [],
   "comparison": [
@@ -92,18 +92,18 @@
   },
   "evidence": {
     "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
-    "measured_at": "2026-12-03T13:32:20.619654+00:00",
-    "revision": 4,
+    "measured_at": "2026-12-03T14:01:39.594359+00:00",
+    "revision": 6,
     "source": "D:\\Wafer Handling\\cad\\drawings\\WRH-001\\drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 2640,
+    "artifact_entities": 2722,
     "handles_stable": true,
-    "matched": 2640,
+    "matched": 2722,
     "share": 1.0,
-    "source_entities": 2640,
+    "source_entities": 2722,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -357,13 +357,13 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "8C2"
+            "907"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "8C2"
+        "907"
       ],
       "id": "G4",
       "kind": null,
@@ -468,7 +468,7 @@
     "document_id": "f3a1a28a29be4fe78e7c535f23e8beef",
     "name": "WRH-001_final.dxf",
     "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-001_final.dxf",
-    "revision": 4
+    "revision": 6
   },
   "stale": false,
   "stale_reason": null,

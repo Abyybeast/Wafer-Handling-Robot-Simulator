@@ -421,6 +421,13 @@
  },
  {
   "group": "pm_body",
+  "designation": "Lifting eye bolt M8",
+  "standard": "DIN 580 - M8 - A4",
+  "material": "SS316",
+  "qty": 9
+ },
+ {
+  "group": "pm_body",
   "designation": "Process chamber body",
   "standard": "",
   "material": "Al6061-T6",
@@ -803,6 +810,13 @@
   "standard": "",
   "material": "Al6061-T6",
   "qty": 1
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Lifting eye bolt M8",
+  "standard": "DIN 580 - M8 - A4",
+  "material": "SS316",
+  "qty": 3
  },
  {
   "group": "transfer_chamber",

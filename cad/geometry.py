@@ -591,6 +591,8 @@ def tc_parts():
         x, y = r * math.cos(math.radians(ang)), r * math.sin(math.radians(ang))
         ltools.append(cyl(idd / 2, lid_t + 0.2, x, y, h - 0.1))
         stubs.append(fuse([ann(od / 2, idd / 2, ht, x, y, h + lid_t), ann(cod / 2, idd / 2, 6.0, x, y, h + lid_t + ht)]))
+    eyes = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), a) for r, a in TC_EYE]     # hoist points (tc_eye)
+    ltools += [eye_tap(x, y, h + lid_t) for x, y, _ in eyes]
     lid = cut(lid, ltools)
     lid = fuse([lid] + stubs)
     glass = cyl(60.0, 10.0, vx, vy, h + lid_t - 10.0)
@@ -601,6 +603,8 @@ def tc_parts():
          Rec("tc_glass", "Sight glass 120 x 10", "transfer_chamber", "Glass-BF33", glass),
          Rec("tc_ring", "Viewport clamp ring", "transfer_chamber", "Al6061-T6", ring)]
     R += [Rec(f"tc_vscrew{i + 1}", "Socket head cap screw M5 x 16", "transfer_chamber", "SS304", s, std="ISO 4762 - M5 x 16 - A2-70") for i, s in enumerate(screws)]
+    R += [Rec(f"tc_eye{i + 1}", "Lifting eye bolt M8", "transfer_chamber", "SS316", eye_at(x, y, h + lid_t, a), std="DIN 580 - M8 - A4")
+          for i, (x, y, a) in enumerate(eyes)]
     return R
 
 
@@ -674,7 +678,8 @@ def pm_parts():
     reducer = mv(axis_to_y(reducer_kf40_kf16()), rc, Ro + 53.0, 150.0)                    # on the KF40 side port face (design table: g_pm)
     gauge = mv(axis_to_y(gauge_cdg()), rc, Ro + 93.0, 150.0)
     st_frame, st_feet = stand((rc - 150.0, rc + 150.0), (-60.0, 150.0), z0)                # design table: stand_pm
-    lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)]),
+    eyes = [(rc + r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), a) for r, a in PM_EYE]   # hoist points (pm_eye)
+    lid = fuse([cut(cyl(Ro + 20.0, 30.0, rc, 0, z1), [cyl(7.0, 30.2, rc, 0, z1 - 0.1)] + [eye_tap(x, y, z1 + 30.0) for x, y, _ in eyes]),
                 ann(9.0, 7.0, 40.0, rc, 0, z1 + 30.0), ann(15.0, 7.0, 6.0, rc, 0, z1 + 70.0)])
     holes = []
     for i in range(-3, 4):
@@ -709,7 +714,7 @@ def pm_parts():
             ("pm_reducer", "Conical reducer DN 40 / DN 16 ISO-KF", "pumps", "SS304", reducer),
             ("pm_gauge", "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)", "pumps", "SS304", gauge),
             ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
-           [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
+           [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] +            [(f"pm_eye{i + 1}", "Lifting eye bolt M8", "pm_body", "SS316", eye_at(x, y, z1 + 30.0, a), "DIN 580 - M8 - A4") for i, (x, y, a) in enumerate(eyes)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)]
 
 
@@ -784,6 +789,7 @@ Z_LOW = Z_FLOOR + D["frame_low"]             # underside of the lower ring and c
 CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"], "pm_valve": D["pv_mass"],     # purchased parts: catalogue mass, solid as drawn
             "bp_pump": D["bp_mass"], "ll_pump": D["lp_mass"], "ll_rvalve": D["llr_valve_mass"],
             "tc_gauge_fr": D["g_fr_mass"], "tc_gauge_cdg": D["g_cdg_mass"], "pm_gauge": D["g_cdg_mass"], "ll_gauge": D["g_ll_mass"]}
+CAT_MASS.update({f"{p}_eye{i}": D["eye_mass"] for p in ("tc", "pm") for i in (1, 2, 3)})
 
 
 def viewport_local(depth):
@@ -1067,6 +1073,30 @@ def axis_to_y(shape):
     s = shape.copy()
     s.rotate(O, V(1, 0, 0), -90)
     return s
+
+
+EYE = {"d1": 8.0, "l": 13.0, "d2": 20.0, "e": 6.0, "d3": 36.0, "d4": 20.0, "h": 36.0}   # DIN 580 - M8 (design table: eye_bolt)
+TC_EYE = [(D["tc_eye_r"], a) for a in (6.0, 126.0, 246.0)]                                 # r, angle (design table: tc_eye)
+PM_EYE = [(D["pm_eye_r"], a) for a in (90.0, 210.0, 330.0)]                                # r, angle about the chamber axis (pm_eye)
+
+
+def eye_bolt():
+    """DIN 580 lifting eye bolt (eye_bolt): contact face at z = 0, thread down, ring in the x-z plane. Collar d2 x e,
+    ring as a torus (d3 outside, d4 inside) whose top is h above the face; the forged neck lies inside the union."""
+    e = EYE
+    rm, rs = (e["d3"] + e["d4"]) / 4, (e["d3"] - e["d4"]) / 4
+    ring = Part.makeTorus(rm, rs, V(0, 0, e["h"] - e["d3"] / 2), V(0, 1, 0))
+    return fuse([cyl(e["d2"] / 2, e["e"]), ring, cyl(e["d1"] / 2, e["l"], 0, 0, -e["l"])])
+
+
+def eye_at(x, y, z, ang):
+    """Eye bolt on a face at height z, ring plane along the direction ang (deg)."""
+    return mv(rotz(eye_bolt(), ang), x, y, z)
+
+
+def eye_tap(x, y, ztop):
+    """Blind M8-6H tapped hole for an eye bolt, as the tap-drill cylinder (eye_tap)."""
+    return cyl(TAP[8] / 2, D["eye_tap"], x, y, ztop - D["eye_tap"])
 
 
 TC_KF = {"KF25": (250.0, 198.0, D["tc_h"] + D["tc_lid"] + 50.0 + 6.0), "KF16": (250.0, 270.0, D["tc_h"] + D["tc_lid"] + 40.0 + 6.0)}   # r, angle, collar face z (tc_parts)
