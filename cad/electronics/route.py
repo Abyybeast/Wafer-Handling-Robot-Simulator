@@ -1,5 +1,6 @@
 #!/usr/bin/python3
-"""Grid router for the WRH-E01 board (our own code; Freerouting could not be run in this environment).
+"""Grid router for the WRH-E01 board (our own code). With ROUTE_ONLY=power it routes only the planes and the power
+nets and leaves the signals to Freerouting (freeroute.py).
 
 Board: 6 layers. F.Cu, In2.Cu, In3.Cu and B.Cu for routing; In1 = GND plane; In4 = +24 V plane over the driver band,
 the regulator column and the connector band (gen_pcb.PLANE24) and a fifth routing layer in the rest. Grid 0.1 mm.
@@ -79,6 +80,13 @@ FULL_RING = {"GND", "+3V3", "+3V3A", "+12V", "+24V"}
 # outer layers stay free for pin escapes, short connections and the power tracks
 OUTER_K = float(os.environ.get("ROUTE_OUTER_K", "1.0"))
 BUDGET_S = float(os.environ.get("ROUTE_BUDGET_S", "1e9"))     # after this, no more rip-ups: finish best effort
+# ROUTE_ONLY=power: route the planes, the 0.8 mm motor and bridge nets and the 0.5 mm supplies, lock that copper and
+# leave the signals and the logic supplies (+3V3, +5V) to Freerouting (freeroute.py); no outer ground pour yet
+POWER_ONLY = os.environ.get("ROUTE_ONLY", "") == "power"
+
+
+def left_to_freerouting(net):
+    return POWER_ONLY and net not in PLANES and (width_of(net) <= W_SIG or net in LATE)
 
 
 def via_size(net):
@@ -343,6 +351,8 @@ class Router:
                         self.via_end[key] = (ex, ey)
                     continue
                 sig = width_of(net) == W_SIG and net not in PLANES
+                if left_to_freerouting(net):                     # Freerouting makes its own fan-out
+                    continue
                 L_out = 0.7 if sig else 0.9
                 if near < 0.55 or (sig and near < 0.7):          # 0.5 and 0.635 mm pitch: alternate short and long stubs
                     idx = round((py if along_x else px) / near)
@@ -633,13 +643,32 @@ class Router:
             self.add_via(net, j * STEP, i * STEP)
         return fails
 
+    def kelvin(self, net):
+        """Shunt nodes (SHx): the 1 kOhm sense resistor joins the shunt pad itself, not the nearest copper of the net.
+        The 0.8 mm track from the bridge pin to the shunt has about 2 mOhm (6 mm, 70 um), 20 % of the 10 mOhm shunt.
+        Returns (sense pads, cells of the shunt pads)."""
+        if not net.startswith("SH"):
+            return [], set()
+        name = lambda fp: str(fp.GetFPID().GetLibItemName())
+        sense = [(fp, p) for fp, p in self.pads[net] if name(fp).startswith("R_0402")]
+        shunt = set()
+        for fp, p in self.pads[net]:
+            if name(fp).startswith("R_2512"):
+                shunt |= self.pad_cells(fp, p)
+        return sense, shunt
+
     def route_net(self, net, tree=None, skip=()):
-        """Tree growth: join each remaining pad to the nearest part of the net. Returns the first failure or None."""
+        """Tree growth: join each remaining pad to the nearest part of the net, then the sense pads of a shunt node to
+        the shunt. Returns the first failure or None."""
         w = width_of(net)
-        pl = [x for x in self.pads[net] if (x[0].GetReference(), x[1].GetNumber()) not in skip]
+        sense, shunt = self.kelvin(net)
+        key = lambda x: (x[0].GetReference(), x[1].GetNumber())
+        pl = [x for x in self.pads[net] if key(x) not in skip and key(x) not in {key(y) for y in sense}]
         if tree is None:
             tree = set(self.pad_cells(*pl[0]))
             pl = pl[1:]
+        else:                                    # resumed after a failure: the copper already laid is part of the tree
+            tree = set(tree) | self.net_cells(net)
         rest = [x for x in pl if not (self.pad_cells(*x) & tree)]
         while rest:
             ti = np.mean([c[1] for c in tree])
@@ -651,12 +680,22 @@ class Router:
             if path is None:
                 return (fp, pad, src, tree, w)
             tree |= set(path) | src
+        for fp, pad in sense:
+            if key((fp, pad)) in skip:
+                continue
+            src = self.pad_cells(fp, pad)
+            path = self.connect(net, src, shunt, W_SIG)
+            if path is None:
+                return (fp, pad, src, shunt, W_SIG)
+            tree |= set(path) | src
         return None
 
     def route_net_budget(self, net):
         """Route a net again with a large search budget (used when no other net is in the way)."""
         w = width_of(net)
-        pl = list(self.pads[net])
+        sense, shunt = self.kelvin(net)
+        sk = {(fp.GetReference(), p.GetNumber()) for fp, p in sense}
+        pl = [x for x in self.pads[net] if (x[0].GetReference(), x[1].GetNumber()) not in sk]
         tree = set(self.pad_cells(*pl[0]))
         for fp, pad in pl[1:]:
             src = self.pad_cells(fp, pad)
@@ -666,6 +705,10 @@ class Router:
             if path is None:
                 return False
             tree |= set(path) | src
+        for fp, pad in sense:
+            path = self.connect(net, self.pad_cells(fp, pad), shunt, W_SIG, max_exp=3000000)
+            if path is None:
+                return False
         return True
 
     def run(self):
@@ -676,7 +719,7 @@ class Router:
             print(f"  plane {net}: {len(f)} failed, {time.time() - t0:.0f} s", flush=True)
         order = []
         for net, pl in self.pads.items():
-            if net in PLANES or len(pl) < 2:
+            if net in PLANES or len(pl) < 2 or left_to_freerouting(net):
                 continue
             xs = [mm(p.GetPosition().x) for _, p in pl]
             ys = [mm(p.GetPosition().y) for _, p in pl]
@@ -803,6 +846,7 @@ class Router:
             t.SetWidth(MM(w))
             t.SetLayer(layer[L])
             t.SetNet(self.nets[net])
+            t.SetLocked(POWER_ONLY)                        # exported to Freerouting as protected wires
             b.Add(t)
         for (L, net, x0, y0, x1, y1, w) in self.fixed_tracks:
             track(L, net, x0, y0, x1, y1, w)
@@ -830,10 +874,11 @@ class Router:
                 v.SetWidth(MM(vd))
                 v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
                 v.SetNet(self.nets[net])
+                v.SetLocked(POWER_ONLY)
                 b.Add(v)
                 nv += 1
         self.report.update(tracks=nt + len(self.fixed_tracks), vias=nv)
-        for lay in (pcbnew.F_Cu, pcbnew.B_Cu):            # ground pour on the outer layers, around the routing
+        for lay in () if POWER_ONLY else (pcbnew.F_Cu, pcbnew.B_Cu):   # ground pour on the outer layers
             z = pcbnew.ZONE(b)
             z.SetLayer(lay)
             z.SetNet(self.nets["GND"])
