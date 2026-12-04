@@ -279,6 +279,19 @@ ROWS = [
     ("efem", "efem_z1", 1000.0, "mm", "estimate: top of the enclosure, 1900 above the floor; clears the BOLTS opening (top at z = 395) and leaves a plenum under the fan filter unit"),
     ("efem", "efem_t", 2.0, "mm", "estimate: enclosure drawn as 2 mm 304 sheet without its frame; the mass is that of the sheet"),
     ("efem", "efem_ffu", "fan filter unit envelope 1500 x 800 x 250 on the top", "mm", "estimate: no unit selected; cleanliness class and air speed are not set by the project"),
+    ("cables", "cab_gland", "LAPP SKINTOP ST-M 20 x 1.5 (53111020): width across flats 25, overall length 37, thread length 9, clamping range 6 ... 13", "mm", "vendor: LAPP online catalogue, SKINTOP ST-M table, row M 20 x 1,5. Sits in the 20.5 hole of the electronics box (+x wall, WRH-016); drawn as a round envelope D25 x 28 outside the wall and the M20 thread; lock nut not modelled"),
+    ("cables", "cab_insert", "LAPP SKINTOP DIX-M 20 multiple sealing insert, 2 x 6.0 (53320260, NBR), IP 54", "mm", "vendor: LAPP online catalogue, SKINTOP DIX-M table (M20: 2 x 6.0). Two cables through the one M20 hole of the box, so the box of WRH-016 stays as drawn; the insert is inside the gland and not modelled. Hole pitch 7 is an estimate (not in the table)"),
+    ("cables", "cab_pitch", 7.0, "mm", "estimate: centre distance of the two 6.0 holes in the insert, one above the other"),
+    ("cables", "cab_can", "LAPP UNITRONIC BUS CAN 1 x 2 x 0.22 (2170260): outer diameter 5.7, 120 ohm, loop resistance max. 186 ohm/km, 42 kg/km, fixed bend radius 8 x D", "mm", "vendor: LAPP online catalogue, UNITRONIC BUS CAN table and technical data. Host CAN FD link from J8 / J9 of the board WRH-E01"),
+    ("cables", "cab_pwr", "LAPP OLFLEX CLASSIC 110 3 G 0.75 (1119103): outer diameter 5.7, 300/500 V, 55 kg/km", "mm", "vendor: LAPP online catalogue, OLFLEX CLASSIC 110 table. 24 V supply and protective earth to J1 of the board WRH-E01 (5 A fuse); its fixed bend radius 4 x D was read from a page summary, so the 8 x D of the CAN cable is used for both"),
+    ("cables", "cab_d", 5.7, "mm", "vendor: see cab_can and cab_pwr (both 5.7)"),
+    ("cables", "cab_bend", 46.0, "mm", "derived: 8 x 5.7 = 45.6, rounded up; bend centreline radius of both cables"),
+    ("cables", "cab_r_km", 26.0, "ohm/km", "standard: IEC 60228 class 5 plain copper conductor 0.75 mm^2, maximum resistance at 20 degC; voltage drop of the supply pair in checks.json (cables)"),
+    ("cables", "cab_i", 5.0, "A", "board: fuse rating at the 24 V input of WRH-E01 (README, controller board); the worst-case current for the voltage drop"),
+    ("cables", "cab_can_kg_km", 42.0, "kg/km", "vendor: see cab_can"),
+    ("cables", "cab_pwr_kg_km", 55.0, "kg/km", "vendor: see cab_pwr"),
+    ("cables", "cab_tbox", "terminal box 120 x 60 x 160, 2 mm wall, on the inner face of the transfer-chamber frame leg at 54 deg, z -300 ... -140; cables enter through the bottom", "mm", "estimate: hand-over point of the 24 V supply and the CAN line to the facility; no enclosure was selected, and the supply unit and the host are outside the model. The leg at 54 deg (between PM2 and PM3) is the nearest one to the gland with nothing else on it"),
+    ("cables", "cab_route", "from the gland 85 mm along +x at z = -362, a level run to under the terminal box, up into its bottom; cables end 20 mm inside", "mm", "design: the electronics box is fixed to the drive housing, which does not move (the Z carriage moves inside it), so both cables are laid fixed and need no drag chain. Motor, encoder, brake and sensor leads run from the board through the housing window inside the drive and are not modelled"),
 ]
 
 MATERIALS = {
@@ -305,6 +318,12 @@ MATERIALS = {
             "source": "estimate: FR-4 laminate about 1.85 g/cm^3; readheads and the controller board"},
     "PC": {"rho": 1200.0, "E": 2.4e9, "color": "#c9a86a",
            "source": "datasheet: polycarbonate, Covestro Makrolon 2407: density 1.20 g/cm^3 (ISO 1183-1), tensile modulus 2400 MPa (ISO 527); FOUP shell (Entegris: ultrapure polycarbonate), mass from the FOUP data sheet"},
+    "Cable-CAN": {"rho": 1646.0, "color": "#7a3fa0",
+                  "source": "derived: LAPP UNITRONIC BUS CAN 1 x 2 x 0.22, 42 kg/km over the 5.7 mm outer diameter (25.5 mm^2) = 1.646 g/cm^3 mean density"},
+    "Cable-PVC": {"rho": 2155.0, "color": "#8a8f94",
+                  "source": "derived: LAPP OLFLEX CLASSIC 110 3 G 0.75, 55 kg/km over the 5.7 mm outer diameter (25.5 mm^2) = 2.155 g/cm^3 mean density"},
+    "PA66": {"rho": 1140.0, "color": "#b8bcc0",
+             "source": "estimate: polyamide 6.6 about 1.14 g/cm^3 (typical supplier value); cable gland body"},
     "Steel-S235": {"rho": 7850.0, "E": 210e9, "nu": 0.30, "color": "#3c4a5a",
                    "source": "standard: S235JRH (EN 10219-1), rho 7.85 g/cm^3 (EN 1991-1-1), E 210 GPa (EN 1993-1-1); support frame, painted"},
 }

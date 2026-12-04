@@ -3422,5 +3422,65 @@
    }
   ]
  },
+ "cables": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "PA66": 0.016507,
+   "Cable-CAN": 0.01167,
+   "Cable-PVC": 0.016048,
+   "Al6061-T6": 0.373926
+  },
+  "volume_cm3": 167.50755836629145,
+  "mass_kg": 0.41815106615870923,
+  "com_mm": [
+   200.18579533226477,
+   272.45186591848034,
+   -234.1627509525704
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.0027616535532584176,
+    -0.00010477173702176028,
+    -0.00030461924660250876
+   ],
+   [
+    -0.00010477173702176028,
+    0.002527188831863295,
+    -0.0005840879229935891
+   ],
+   [
+    -0.00030461924660250876,
+    -0.0005840879229935891,
+    0.0016533927544771826
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.04944988772908718,
+  "components": [
+   {
+    "id": "cab_gland",
+    "label": "Cable gland M20 x 1.5, LAPP SKINTOP ST-M with DIX-M 2 x 6 insert (envelope)",
+    "material": "PA66",
+    "mass_kg": 0.016507
+   },
+   {
+    "id": "cab_can",
+    "label": "CAN cable LAPP UNITRONIC BUS CAN 1 x 2 x 0.22",
+    "material": "Cable-CAN",
+    "mass_kg": 0.01167
+   },
+   {
+    "id": "cab_pwr",
+    "label": "Supply cable LAPP OLFLEX CLASSIC 110 3 G 0.75",
+    "material": "Cable-PVC",
+    "mass_kg": 0.016048
+   },
+   {
+    "id": "cab_tbox",
+    "label": "Terminal box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373926
+   }
+  ]
+ },
  "_frames": "robot groups in local frames: upper_arm origin at the shoulder, forearm at the elbow, wrist/blade/pads at the wrist (x toward the wafer), wafer at its centre; z absolute. fe_solid_mass_kg: the part of the group meshed in the FE study (the rest is lumped at the joints)"
 }

@@ -224,7 +224,7 @@
   "8  Gauges (envelopes, cables not shown): TC lid full-range PKR 361 (KF25) and capacitance CDG045D (KF16); each process module a CDG045D on its KF40 side port through the reducer, the pressure for the pendulum valve; each load lock an MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges).",
   "9  Hoist points: 3 eye bolts DIN 580 M8 per TC and PM lid, 3-leg sling at most 45 deg. TC lid 50.8 kg, PM lid with showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json).",
   "10  Process gas: one 316L line 6.35 \u00d7 0.89 per process module, from the gas box beside the PM2 viewport over the lids at z = 480 to the lid inlet through a DN 16 ISO-KF / 1/4 in VCR adaptor (INFICON 211-362). Bends R19.05; clamps every 914 at most, not modelled. The box 620 \u00d7 300 \u00d7 500 is an estimated envelope; gas sticks not modelled (cad/design.py, gas).",
-  "11  EFEM in front of the load-lock doors (enclosure, 3 load ports, track robot): not shown here, see WRH-017."
+  "11  EFEM in front of the load-lock doors (enclosure, 3 load ports, track robot): not shown here, see WRH-017. Drive supply and CAN cables: WRH-018."
  ],
  "S": 10.0
 }

@@ -1,0 +1,236 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "D:\\Wafer Handling\\drawings\\WRH-018\\drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "123ae38e57d5d46700ce866aee9e9012b458af7e26f6b5a43521d4d979c159cb",
+    "size_bytes": 185866
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 190.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 190.0
+      },
+      "changed": false,
+      "id": "C1"
+    },
+    {
+      "after": {
+        "status": "pass",
+        "value": 160.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 160.0
+      },
+      "changed": false,
+      "id": "C2"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 2,
+    "required": 2,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 2,
+    "ratio": 1.0,
+    "required": 2
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "D:\\Wafer Handling\\drawings\\WRH-018\\drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "adab7086e34a4fa19b708b9e70167341",
+    "measured_at": "2026-12-04T16:59:59.141627+00:00",
+    "revision": 1,
+    "source": "D:\\Wafer Handling\\drawings\\WRH-018\\drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 636,
+    "handles_stable": true,
+    "matched": 636,
+    "share": 1.0,
+    "source_entities": 636,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "C1",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      {
+        "id": "C2",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:777a1a84909e101b4e513f465990d7cb279afbe50a13c8f42ab8333e3efc6a2b",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "68"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "69"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "68",
+        "69"
+      ],
+      "id": "C1",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 190.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "electronics box width 190 (board 170 + 20, cad/drive.py box_size), plan B-B"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 190.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    },
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "134"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "133"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "133",
+        "134"
+      ],
+      "id": "C2",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 1.6820000000000002e-06,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 160.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "cab_tbox height 160 (z -300 ... -140), view A"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 160.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "adab7086e34a4fa19b708b9e70167341",
+    "name": "WRH-018_final.dxf",
+    "path": "D:\\Wafer Handling\\drawings\\src\\WRH-018_final.dxf",
+    "revision": 1
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "title": {
+  "title": "DRIVE CABLE ROUTING",
+  "subtitle": "Supply and CAN from the electronics box to the terminal box",
+  "drawing_no": "WRH-018",
+  "scale": "1:2",
+  "material": "see parts list",
+  "mass": "0.42 kg",
+  "doctype": "Arrangement drawing",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "-"
+ },
+ "parts": [
+  [
+   "1",
+   "1",
+   "Electronics box with board WRH-E01",
+   "WRH-016, WRH-E02",
+   "Al 6061-T6"
+  ],
+  [
+   "2",
+   "1",
+   "Cable gland M20 \u00d7 1.5 with insert 2 \u00d7 6",
+   "LAPP SKINTOP ST-M, DIX-M",
+   "PA"
+  ],
+  [
+   "3",
+   "1",
+   "CAN cable 1 \u00d7 2 \u00d7 0.22, \u23005.7",
+   "LAPP UNITRONIC BUS CAN",
+   "-"
+  ],
+  [
+   "4",
+   "1",
+   "Supply cable 3 G 0.75, \u23005.7",
+   "LAPP OLFLEX CLASSIC 110",
+   "-"
+  ],
+  [
+   "5",
+   "1",
+   "Terminal box 120 \u00d7 60 \u00d7 160 (envelope)",
+   "estimate, cad/design.py",
+   "Al"
+  ],
+  [
+   "6",
+   "1",
+   "Transfer chamber frame, leg at 54 deg",
+   "WRH-001, item 16",
+   "S235JRH"
+  ],
+  [
+   "7",
+   "1",
+   "Drive housing",
+   "WRH-007",
+   "Al 6061-T6"
+  ]
+ ],
+ "notes_width": 74,
+ "notes_at": [
+  330.0,
+  150.0
+ ],
+ "notes": [
+  "1  Cables from the electronics box of the drive unit (WRH-006, WRH-016) to a terminal box on the transfer-chamber frame leg at 54 deg (between PM2 and PM3). Plan B-B cut at z = -200, view A from +y; z = 0 on the transfer-chamber floor.",
+  "2  The box and the drive housing are fixed, so both cables are laid fixed: no drag chain. Both pass the one M20 gland (LAPP SKINTOP ST-M 20 \u00d7 1.5) through a SKINTOP DIX-M insert 2 \u00d7 6, CAN above, supply below, 7 apart (estimate).",
+  "3  CAN: LAPP UNITRONIC BUS CAN 1 \u00d7 2 \u00d7 0.22, 120 ohm, to J8 / J9 of the board. Supply: LAPP OLFLEX CLASSIC 110 3 G 0.75, 24 V and protective earth to J1 (5 A fuse). Bend radius 46 on both (8 \u00d7 5.7 of the CAN cable).",
+  "4  Laid length 278 (CAN) and 292 (supply); supply loop 15.2 mohm, 76 mV at 5 A (IEC 60228 class 5, 26 ohm/km). Clearances: cad/checks.json, cables.",
+  "5  The terminal box is an estimated envelope, the hand-over to the facility supply and the host. Not modelled: the motor, encoder, brake and sensor leads inside the drive housing, the gland lock nut, cable ties, the gauge and valve cables of the cell."
+ ],
+ "S": 2.0
+}

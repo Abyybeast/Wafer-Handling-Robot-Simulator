@@ -1306,8 +1306,58 @@ def efem_parts():
     return R
 
 
+# ------------------------------------------------------------------------------------------------ drive cables (design table: cables)
+CAB_LEG = 54.0                                             # TC frame leg that carries the terminal box (cab_tbox)
+
+
+def cable_points():
+    """Centre-line points of the two cables (cell frame): gland in the +x wall of the electronics box, level run to
+    under the terminal box, up into its bottom. Upper hole of the insert: CAN; lower: supply."""
+    import drive as DRV
+    w, h = DRV.box_size()
+    yg, zg = DRV.BOX_Y0 + DRV.BOX_D / 2, DRV.BOX_Z0 + h / 2
+    x0 = w / 2 - DRV.BOX_WALL
+    rv = D["frame_ap"] / math.cos(math.pi / len(ANG))
+    c = _st(CAB_LEG, rv - SHS / 2 - 30.0, 0.0, 0.0)        # middle of the 60 mm deep box, under its bottom
+    bx = x0 + 88.0
+    d = V(c.x - bx, c.y - yg, 0.0)
+    d.normalize()
+    out = {}
+    for name, s in (("can", 1.0), ("pwr", -1.0)):
+        z = zg + s * D["cab_pitch"] / 2
+        e = V(c.x, c.y, 0.0) - d * (s * D["cab_pitch"] / 2)
+        out[name] = [V(x0 + 3.0, yg, z), V(bx, yg, z), V(e.x, e.y, z), V(e.x, e.y, -280.0)]
+    return out, (x0, yg, zg)
+
+
+def cable_length(pts):
+    L = sum((pts[i + 1] - pts[i]).Length for i in range(len(pts) - 1))
+    for i in range(1, len(pts) - 1):
+        a, b = pts[i] - pts[i - 1], pts[i + 1] - pts[i]
+        th = a.getAngle(b)
+        L -= D["cab_bend"] * (2.0 * math.tan(th / 2) - th)
+    return L
+
+
+def cable_parts():
+    """Gland on the electronics box, CAN and supply cables, terminal box on the frame leg (cell frame)."""
+    pts, (x0, yg, zg) = cable_points()
+    X = V(1, 0, 0)
+    ro = D["cab_d"] / 2
+    bores = [cyl(3.0, 60.0, x0 - 10.0, yg, zg + s * D["cab_pitch"] / 2, X) for s in (1.0, -1.0)]
+    gland = cut(fuse([cyl(10.0, 9.0, x0 - 6.0, yg, zg, X), cyl(12.5, 28.0, x0 + 3.0, yg, zg, X)]), bores)
+    rv = D["frame_ap"] / math.cos(math.pi / len(ANG))
+    r1 = rv - SHS / 2                                      # inner face of the leg
+    tb = cut(box(r1 - 60.0, r1, -60.0, 60.0, -300.0, -140.0), [box(r1 - 58.0, r1 - 2.0, -58.0, 58.0, -298.0, -142.0)])
+    tb = cut(rotz(tb, CAB_LEG), [cyl(3.25, 2.4, p[-1].x, p[-1].y, -300.2) for p in pts.values()])
+    return [Rec("cab_gland", "Cable gland M20 x 1.5, LAPP SKINTOP ST-M with DIX-M 2 x 6 insert (envelope)", "cables", "PA66", gland),
+            Rec("cab_can", "CAN cable LAPP UNITRONIC BUS CAN 1 x 2 x 0.22", "cables", "Cable-CAN", fuse(_route(pts["can"], ro, D["cab_bend"]))),
+            Rec("cab_pwr", "Supply cable LAPP OLFLEX CLASSIC 110 3 G 0.75", "cables", "Cable-PVC", fuse(_route(pts["pwr"], ro, D["cab_bend"]))),
+            Rec("cab_tbox", "Terminal box 120 x 60 x 160 (envelope, estimate)", "cables", "Al6061-T6", tb)]
+
+
 def cell_records():
-    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines() + gas_parts() + efem_parts()
+    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines() + gas_parts() + efem_parts() + cable_parts()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()

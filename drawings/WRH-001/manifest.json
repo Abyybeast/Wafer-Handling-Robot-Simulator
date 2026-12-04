@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "c264fbe85ca8230a82cb1ddf8a01268cfa07f18e8271fe8a67bd0a48d1a7b7c5",
+      "sha256": "b5e6ee322fea3d1d279fde3a79807cdd3160b99cda7601ec113f5cf73d728532",
       "size_bytes": 12268,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "4e309f556cec280a26dd9aad5aed6414d1e18f358e4fa7b86898caae648dc9f6",
-      "size_bytes": 987674,
+      "sha256": "b0ff9e807e6e10005758e88a3527934e47ef203e243852ecb71a94c28114e551",
+      "size_bytes": 987936,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "d888ac8d7aba36758360ee5d443d44d90e7049f60ec2d34b9393463cc633cb09",
-      "size_bytes": 1367778,
+      "sha256": "3c3914a2cf78f613853726d65a7dc16a322070e765f07c5fb77f0591bc0e9957",
+      "size_bytes": 1377340,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "c0604ce6b49ec4980734c3e3b53ac620366d7eece16d9b6025c221c0385a8c48",
-      "size_bytes": 151697,
+      "sha256": "82eb5a3b614aa19867f4c8c5d2b205ccb4e825d4deb4716b913e0fe63302f42e",
+      "size_bytes": 151957,
       "status": "created"
     }
   ],
@@ -1211,7 +1211,7 @@
         "displayed_text": "5× 72°",
         "displayed_value": 72.0,
         "geometric_value": null,
-        "handle": "1418",
+        "handle": "1419",
         "layer": "DIM",
         "measurement": 72.00000000000001,
         "reason": "dimension type 5 is not bound",
@@ -1221,9 +1221,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "1418"
+        "1419"
       ],
-      "message": "Dimension 1418 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "message": "Dimension 1419 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
     },
     {
@@ -1234,7 +1234,7 @@
         "displayed_text": "18°",
         "displayed_value": 18.0,
         "geometric_value": null,
-        "handle": "14C4",
+        "handle": "14C5",
         "layer": "DIM",
         "measurement": 17.999999999999982,
         "reason": "dimension type 5 is not bound",
@@ -1244,9 +1244,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "14C4"
+        "14C5"
       ],
-      "message": "Dimension 14C4 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "message": "Dimension 14C5 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
       "severity": "info"
     },
     {
@@ -1257,7 +1257,7 @@
         "displayed_text": "Ø400",
         "displayed_value": 400.0,
         "geometric_value": null,
-        "handle": "1F43",
+        "handle": "1F44",
         "layer": "DIM",
         "measurement": 399.9999999999999,
         "reason": "3 coincident circles under the dimension",
@@ -1267,9 +1267,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "1F43"
+        "1F44"
       ],
-      "message": "Dimension 1F43 (Model): not checked against geometry (ambiguous: 3 coincident circles under the dimension) - never a pass",
+      "message": "Dimension 1F44 (Model): not checked against geometry (ambiguous: 3 coincident circles under the dimension) - never a pass",
       "severity": "info"
     }
   ],
@@ -1283,14 +1283,14 @@
     "document_id": "f81ab4c8abb14272b452c765abed2461",
     "name": "WRH-001_final.dxf",
     "path": "D:\\Wafer Handling\\drawings\\src\\WRH-001_final.dxf",
-    "revision": 3
+    "revision": 4
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-03T15:42:40.962350+00:00",
+  "generated_at": "2026-12-04T17:02:14.726354+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -1303,24 +1303,24 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 2864
+        "Model": 2865
       },
       "source": {
-        "Model": 2864
+        "Model": 2865
       }
     },
     "differences": [],
     "handles_stable": true,
-    "move_tol": 126.53605137039662,
+    "move_tol": 126.60967852582067,
     "ok": true,
     "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 2864,
-      "old_entities": 2864,
+      "new_entities": 2865,
+      "old_entities": 2865,
       "removed": 0,
-      "unchanged": 2864
+      "unchanged": 2865
     },
     "tolerance": 1e-06
   },
@@ -1351,13 +1351,13 @@
     ],
     "not_checked": [],
     "reason": null,
-    "records": 2864,
+    "records": 2865,
     "spaces": [
       "Model",
       "Layout1"
     ]
   },
-  "report_hash": "c264fbe85ca8230a82cb1ddf8a01268cfa07f18e8271fe8a67bd0a48d1a7b7c5",
+  "report_hash": "b5e6ee322fea3d1d279fde3a79807cdd3160b99cda7601ec113f5cf73d728532",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -1382,18 +1382,18 @@
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 2061.32,
-    "export_dxf_ms": 333.89,
-    "export_pdf_ms": 10727.74,
-    "export_png_ms": 8047.46,
-    "source_ms": 1305.27,
-    "total_ms": 33464.86,
-    "validation_ms": 10446.97
+    "acceptance_ms": 1818.64,
+    "export_dxf_ms": 389.78,
+    "export_pdf_ms": 9855.76,
+    "export_png_ms": 7021.35,
+    "source_ms": 2569.09,
+    "total_ms": 31139.81,
+    "validation_ms": 8712.81
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "6dc6bd7af2e3f806eae2d7daa11222eb1b692345246f0a342f602f2515531c43",
+    "sha256": "b9315308b33181ebdae0a710847d6275305ce7262c25fbff5a07d820abaff157",
     "size_bytes": 26180,
     "status": "created"
   },

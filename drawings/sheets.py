@@ -570,7 +570,7 @@ def wrh001():
                 "lids at z = 480 to the lid inlet through a DN 16 ISO-KF / 1/4 in VCR adaptor (INFICON 211-362). Bends R19.05; "
                 "clamps every 914 at most, not modelled. The box 620 × 300 × 500 is an estimated envelope; gas sticks not modelled "
                 "(cad/design.py, gas).",
-                "11  EFEM in front of the load-lock doors (enclosure, 3 load ports, track robot): not shown here, see WRH-017."]
+                "11  EFEM in front of the load-lock doors (enclosure, 3 load ports, track robot): not shown here, see WRH-017. Drive supply and CAN cables: WRH-018."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
                                            "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps", "gas"))
@@ -667,7 +667,61 @@ def wrh017():
     return sh, mcp
 
 
-SHEETS = {"WRH-001": wrh001, "WRH-002": wrh002, "WRH-003": wrh003, "WRH-004": wrh004, "WRH-005": wrh005, "WRH-017": wrh017}
+# ================================================================================================ WRH-018 drive cable routing
+CB_ITEMS = [(1, 1, "Electronics box with board WRH-E01", "WRH-016, WRH-E02", "Al 6061-T6"),
+            (2, 1, "Cable gland M20 × 1.5 with insert 2 × 6", "LAPP SKINTOP ST-M, DIX-M", "PA"),
+            (3, 1, "CAN cable 1 × 2 × 0.22, " + DIAM + "5.7", "LAPP UNITRONIC BUS CAN", "-"),
+            (4, 1, "Supply cable 3 G 0.75, " + DIAM + "5.7", "LAPP OLFLEX CLASSIC 110", "-"),
+            (5, 1, "Terminal box 120 × 60 × 160 (envelope)", "estimate, cad/design.py", "Al"),
+            (6, 1, "Transfer chamber frame, leg at 54 deg", "WRH-001, item 16", "S235JRH"),
+            (7, 1, "Drive housing", "WRH-007", "Al 6061-T6")]
+
+
+def wrh018():
+    S = 2.0
+    sh = Sheet("WRH-018", "DRIVE CABLE ROUTING", "A1", S)
+    PL = sh.view("cab_plan", 300.0, 500.0, mark_min_r=3.0)
+    PB = sh.view("cab_back", 1120.0, 1040.0, mark_min_r=3.0)          # view from +y: u = -x, v = z
+    sh.label("B-B", PL(90, 420))
+    sh.label("VIEW A", PB(-90, 0))
+    sh.cutting_plane(PB(-345, -200), PB(165, -200), "B", (0, -1))
+    sh.dim_lin(PL(95, 135), PL(180, 135), base=PL(0, 95), angle=0)
+    sh.dim_lin(PL(-95, 160), PL(95, 160), base=PL(0, 200), angle=0)
+    sh.dim_lin(PB(-272, -300), PB(-272, -140), base=PB(-310, 0), angle=90)
+    sh.dim_lin(PB(95, -462), PB(95, -262), base=PB(125, 0), angle=90)
+    for n, c, t_ in ((1, (-125, 250), (-60, 150)), (2, (150, 45), (112, 126)), (5, (305, 190), (245, 250)), (6, (305, 370), (262, 352)),
+                     (7, (-125, -120), (-80, -60))):
+        balloon(sh, n, PL(*c), PL(*t_))
+    for n, c, t_ in ((1, (130, -210), (60, -290)), (2, (-60, -230), (-110, -352)), (3, (-375, -300), (-150, -356)), (4, (-375, -430), (-150, -368)),
+                     (5, (-310, -90), (-240, -170))):
+        balloon(sh, n, PB(*c), PB(*t_))
+    ck = json.loads((CAD / "checks.json").read_text())["summary"]["cables"]
+    sh.notes = ["1  Cables from the electronics box of the drive unit (WRH-006, WRH-016) to a terminal box on the transfer-chamber frame leg at "
+                "54 deg (between PM2 and PM3). Plan B-B cut at z = -200, view A from +y; z = 0 on the transfer-chamber floor.",
+                "2  The box and the drive housing are fixed, so both cables are laid fixed: no drag chain. Both pass the one M20 gland "
+                "(LAPP SKINTOP ST-M 20 × 1.5) through a SKINTOP DIX-M insert 2 × 6, CAN above, supply below, 7 apart (estimate).",
+                "3  CAN: LAPP UNITRONIC BUS CAN 1 × 2 × 0.22, 120 ohm, to J8 / J9 of the board. Supply: LAPP OLFLEX CLASSIC 110 3 G 0.75, 24 V and "
+                "protective earth to J1 (5 A fuse). Bend radius 46 on both (8 × 5.7 of the CAN cable).",
+                f"4  Laid length {ck['length_mm']['can']:.0f} (CAN) and {ck['length_mm']['pwr']:.0f} (supply); supply loop {ck['supply_loop_resistance_ohm'] * 1e3:.1f} mohm, "
+                f"{ck['supply_drop_at_fuse_current_V'] * 1e3:.0f} mV at 5 A (IEC 60228 class 5, 26 ohm/km). Clearances: cad/checks.json, cables.",
+                "5  The terminal box is an estimated envelope, the hand-over to the facility supply and the host. Not modelled: the motor, encoder, "
+                "brake and sensor leads inside the drive housing, the gland lock nut, cable ties, the gauge and valve cables of the cell."]
+    parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in CB_ITEMS]
+    mcp = {"title": {"title": "DRIVE CABLE ROUTING", "subtitle": "Supply and CAN from the electronics box to the terminal box",
+                     "drawing_no": "WRH-018", "scale": "1:2", "material": "see parts list", "mass": f"{MP['cables']['mass_kg']:.2f} kg",
+                     "doctype": "Arrangement drawing", "tolerances": "ISO 2768-m, tolerancing ISO 8015", "texture": "-"},
+           "parts": parts, "notes_width": 74, "notes_at": (330.0, 150.0)}
+    R = sh.require
+    R("C1", "distance", 190.0, [{"kind": "predicate", "type": "line", "region": line_region(sh, "GEOMETRY", PL(-95, 115), False, 0.2)},
+                                {"kind": "predicate", "type": "line", "region": line_region(sh, "GEOMETRY", PL(95, 115), False, 0.2)}],
+      "electronics box width 190 (board 170 + 20, cad/drive.py box_size), plan B-B")
+    R("C2", "distance", 160.0, [{"kind": "predicate", "type": "line", "region": line_region(sh, "GEOMETRY", PB(-200, -300), True, 0.2)},
+                                {"kind": "predicate", "type": "line", "region": line_region(sh, "GEOMETRY", PB(-200, -140), True, 0.2)}],
+      "cab_tbox height 160 (z -300 ... -140), view A")
+    return sh, mcp
+
+
+SHEETS = {"WRH-001": wrh001, "WRH-002": wrh002, "WRH-003": wrh003, "WRH-004": wrh004, "WRH-005": wrh005, "WRH-017": wrh017, "WRH-018": wrh018}
 
 
 def main(ids):

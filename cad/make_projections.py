@@ -327,7 +327,7 @@ views = {}
 t_all = time.time()
 # -- WRH-001 general arrangement: robot in PM2 at Z high with a wafer; wafers on the PM1/PM3 chucks
 tr_ga, _ = G.pose_transforms(90.0, D["r_st"], D["z_stroke"])
-ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER) and r.group != "efem"]      # the EFEM has its own sheet, WRH-017
+ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER) and r.group not in ("efem", "cables")]      # the EFEM and the drive cables have their own sheets, WRH-017 and WRH-018
 ga += [(r, s) for r, s in posed_robot(tr_ga) if not any(f in r.std for f in FASTENER) and not r.id.startswith("brg_")]
 for s in G.ST:
     if s["kind"] == "PM" and s["name"] != "PM2":
@@ -348,6 +348,13 @@ ef = [(r, r.shape) for r in cell if (r.group == "efem" or (r.station or "").star
 ef_uns = {r.id for r, _ in ef if (r.group == "efem" and not r.id.startswith(("efem_enclosure", "efem_frame"))) or r.group == "pumps"}
 views["efem_plan"] = make_view("efem_plan", ef, "top", cut=121.0, unsectioned=ef_uns, c_rmin=40.0)
 views["efem_sec_a"] = make_view("efem_sec_a", ef, "right_x", cut=0.0, unsectioned=ef_uns, c_rmin=40.0)
+# -- WRH-018 drive cable routing: electronics box, gland, the two cables and the terminal box on the frame leg; plan cut at
+#    z = -200 (through the box and the terminal box, above the cables) and the view from +y
+cb_ids = {"drive_housing", "bottom_plate", "ebox", "ebox_lid", "pcb", "tc_frame"} | {f"box_standoff{i}" for i in (1, 2, 3, 4)}
+cb = [(r, r.shape) for r in list(cell) + list(robot) if r.group == "cables" or r.id in cb_ids]
+cb_uns = {"cab_gland", "cab_can", "cab_pwr", "pcb"}
+views["cab_plan"] = make_view("cab_plan", cb, "top", cut=-200.0, unsectioned=cb_uns, clip=[-150.0, -150.0, 330.0, 400.0], c_rmin=3.0)
+views["cab_back"] = make_view("cab_back", cb, "back", hidden=False, clip=[-330.0, -520.0, 150.0, -20.0], c_rmin=3.0)
 # -- WRH-005 arm assembly, links in line
 st = straight_pose()
 arm = posed_robot(st)

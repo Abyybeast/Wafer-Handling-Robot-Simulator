@@ -149,7 +149,7 @@ $(r_{sens}-r_{st})\,\delta\varphi$ into a placement error of the opposite sign.
 \end{figure}
 
 \section{CAD model, structure and drawings}
-The cell and robot are a FreeCAD 1.0 model of 487 parts (200 in the robot) built from a design table in
+The cell and robot are a FreeCAD 1.0 model of 491 parts (200 in the robot) built from a design table in
 which every dimension has a source: SEMI M1 wafer with its notch, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot
 pitch, ISO 15 bearings 61806/61804 at the joints, ISO 4762/10642 screws, ISO-KF and ISO-K ports, CoorsTek AD-995 alumina
 and Al 6061-T6. The arm is a belt-slaved two-link arm: steel bands over pulleys 1:1 in the upper arm and 1:2 in the forearm
@@ -157,7 +157,7 @@ keep the blade radial. Two findings changed the simulator. First, a real wrist s
 150\,mm in front of it the forearm end and the wrist flange would run under the wafers below in a 10\,mm pitch cassette, so
 $d_w$ was set to 190\,mm (forearm end 8.2\,mm outside them) with $L_1=L_2=300$\,mm
 (elbow 178.1\,deg folded, 70.5\,deg stretched).
-Boolean checks found no interference in the assembly (1988 touching pairs, thread engagement
+Boolean checks found no interference in the assembly (2003 touching pairs, thread engagement
 excluded) and none over 212 working poses including the wafers in the cassettes and on the lift pins;
 the tightest clearances are 2.7\,mm from the blade to the wafer below and
 2.2\,mm from the carried wafer to the wafer above in the load lock, and 3.0\,mm
@@ -171,10 +171,10 @@ screws lumped at the joints, has its first vertical mode at 25.0\,Hz and, second
 80\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
 from the CAD inertias peak at 0.46 / 0.57\,N\,m (shoulder / elbow)
 on the loaded extend and 0.86\,N\,m at the shoulder on a 144\,deg rotation.
-The 20 delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 to
+The 21 delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 to
 E04; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
 block), ISO 7573/6433 (parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection;
-every requirement was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, WRH-006 1/1, WRH-007 3/3, WRH-008 1/1, WRH-009 1/1, WRH-010 1/1, WRH-011 1/1, WRH-012 1/1, WRH-013 1/1, WRH-014 2/2, WRH-015 2/2, WRH-016 1/1, WRH-017 3/3, WRH-E02 1/1, WRH-E03 1/1, WRH-E04 1/1, with 0 critique
+every requirement was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, WRH-006 1/1, WRH-007 3/3, WRH-008 1/1, WRH-009 1/1, WRH-010 1/1, WRH-011 1/1, WRH-012 1/1, WRH-013 1/1, WRH-014 2/2, WRH-015 2/2, WRH-016 1/1, WRH-017 3/3, WRH-018 2/2, WRH-E02 1/1, WRH-E03 1/1, WRH-E04 1/1, with 0 critique
 errors. An overlap check of each delivered sheet (text boxes from the glyph outlines against every other text and every line)
 finds 0 findings, and each sheet is also rendered white on Prussian blue (blueprint style).
 

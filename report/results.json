@@ -1542,6 +1542,34 @@
     "efem_enclosure to LL-A/foot4": 25.0
    }
   },
+  "cables": {
+   "length_mm": {
+    "can": 277.8,
+    "pwr": 291.8
+   },
+   "mass_kg": {
+    "can": 0.0117,
+    "pwr": 0.016
+   },
+   "supply_loop_resistance_ohm": 0.01517,
+   "supply_drop_at_fuse_current_V": 0.0759,
+   "bend_radius_mm": 46.0,
+   "bend_radius_min_mm": 45.6,
+   "smallest_gaps_mm": {
+    "cab_gland to ebox": 0.0,
+    "cab_tbox to tc_frame": 0.0,
+    "cab_can to cab_gland": 0.15,
+    "cab_gland to cab_can": 0.15,
+    "cab_gland to cab_pwr": 0.15,
+    "cab_pwr to cab_gland": 0.15,
+    "cab_can to cab_tbox": 0.4,
+    "cab_pwr to cab_tbox": 0.4,
+    "cab_tbox to cab_can": 0.4,
+    "cab_tbox to cab_pwr": 0.4,
+    "cab_gland to pcb": 1.0,
+    "cab_can to cab_pwr": 1.3
+   }
+  },
   "lid_lifting": {
    "TC": {
     "parts": 14,
@@ -1645,8 +1673,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 487,
+  "parts": 491,
   "robot_parts": 200,
-  "elapsed_s": 608.7
+  "elapsed_s": 565.5
  }
 }

@@ -56,7 +56,7 @@ for r in ALL:
     validity[r.id] = ok
 print("invalid shapes:", [k for k, v in validity.items() if not v])
 
-STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas", "efem")
+STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas", "efem", "cables")
 ROBOT_GROUPS = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
 default_phi = G.ST[2]["angle_deg"]                       # PM1, half extended: a readable default pose
 TR, (t1, t2) = G.pose_transforms(default_phi, 0.5 * (D["r_ret"] + D["r_st"]))
@@ -154,6 +154,8 @@ for r in ALL:
         subgroup("Pumps", "Pumps, valves, gauges (envelopes) and fore-vacuum / roughing lines").addObject(o)
     elif r.group == "gas" and not r.station:
         subgroup("Gas", "Gas box and process gas lines").addObject(o)
+    elif r.group == "cables":
+        subgroup("Cables", "Drive supply and CAN cables, gland, terminal box").addObject(o)
     elif r.group == "efem":
         subgroup("EFEM", "Equipment front end module: enclosure, load ports, FOUPs, track robot").addObject(o)
     elif r.station:
@@ -507,6 +509,25 @@ efem = {"wrist_reach_from_track_mm": ef_reach, "reach_limit_mm": D["efem_reach"]
         "mass_kg": {a_: None for a_ in ()}}
 del efem["mass_kg"]
 print("efem:", efem)
+# (2d-4) drive cables (design table: cables): laid length and mass of each cable, the supply voltage drop at the fuse
+# current, the bend radius against the 8 x D of the CAN cable, and the smallest gaps to the drive and the cell
+cb_pts, _ = G.cable_points()
+cb_len = {k: round(G.cable_length(v), 1) for k, v in cb_pts.items()}
+rob_id = {r.id: r.shape for r in robot}
+cb_near = []
+for a_ in ("cab_gland", "cab_can", "cab_pwr", "cab_tbox"):
+    bb = by_id[a_].BoundBox
+    bb.enlarge(40.0)
+    for k_, s_ in list(by_id.items()) + list(rob_id.items()):
+        if k_ != a_ and bb.intersect(s_.BoundBox):
+            cb_near.append((round(by_id[a_].distToShape(s_)[0], 3), f"{a_} to {k_}"))
+cables = {"length_mm": cb_len,
+          "mass_kg": {"can": round(cb_len["can"] * 1e-6 * D["cab_can_kg_km"], 4), "pwr": round(cb_len["pwr"] * 1e-6 * D["cab_pwr_kg_km"], 4)},
+          "supply_loop_resistance_ohm": round(2 * cb_len["pwr"] * 1e-6 * D["cab_r_km"], 5),
+          "supply_drop_at_fuse_current_V": round(2 * cb_len["pwr"] * 1e-6 * D["cab_r_km"] * D["cab_i"], 4),
+          "bend_radius_mm": D["cab_bend"], "bend_radius_min_mm": 8 * D["cab_d"],
+          "smallest_gaps_mm": {k: v for v, k in sorted(cb_near)[:12]}}
+print("cables:", cables)
 # (2e) lid lifting (design table: lifting): mass and centre of mass of each lid as lifted, the vertical share of each eye
 # bolt from statics (sum F = W, sum F x = W x_c, sum F y = W y_c), the leg tension at the 45 deg sling limit against the
 # DIN 580 F3 rating, the NIOSH bound for a hand lift, and the gap from the TC sling legs (hook above the centre of mass,
@@ -625,7 +646,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "efem": efem, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "efem": efem, "cables": cables, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

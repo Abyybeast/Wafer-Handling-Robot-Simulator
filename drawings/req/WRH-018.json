@@ -1,0 +1,75 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "C1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      204.8,
+      609.8,
+      205.2,
+      660.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      394.8,
+      609.8,
+      395.2,
+      660.2
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "electronics box width 190 (board 170 + 20, cad/drive.py box_size), plan B-B"
+   },
+   "target": {
+    "nominal": 190.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "C2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      944.8279702,
+      739.8,
+      980.4950854000001,
+      740.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      944.8279702,
+      899.8,
+      980.4950854000001,
+      900.2
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "cab_tbox height 160 (z -300 ... -140), view A"
+   },
+   "target": {
+    "nominal": 160.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

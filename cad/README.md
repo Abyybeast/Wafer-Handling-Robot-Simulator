@@ -110,6 +110,16 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   590 mm ET-MTE is the next candidate); the FOUP wafer position follows SEMI E47.1 / E15.1, which were not read, and
   is taken at the middle of the FOUP; the load-port mass is that of the drawn sheet envelope. Not modelled: a
   powered load-lock door, the end effector, wafer mapping, an aligner, the enclosure frame, facility connections.
+- **Drive cables** (group `cables`, in the cell count, drawn on WRH-018 and left out of the WRH-001 views): the
+  electronics box is bolted to the drive housing, which stays still while the Z carriage moves inside it, so the two
+  cables are laid fixed with no drag chain. Both leave the box through its one M20 hole in a LAPP SKINTOP ST-M 20 x 1.5
+  gland with a SKINTOP DIX-M 2 x 6 insert (hole pitch 7, estimate): a LAPP UNITRONIC BUS CAN 1 x 2 x 0.22 (120 ohm, to
+  J8 / J9) above, a LAPP OLFLEX CLASSIC 110 3 G 0.75 (24 V and PE, to J1) below, both 5.7 mm. They run 85 mm along +x
+  at z = -362, level to under a terminal box (estimate, 120 x 60 x 160) on the inner face of the frame leg at 54 deg,
+  and up into it, with bends R46 (8 x D of the CAN cable). Laid lengths 278 mm (CAN) and 292 mm (supply); the supply
+  loop is 15.2 mOhm (IEC 60228 class 5, 26 Ohm/km), 76 mV at the 5 A fuse current (`checks.json`, `cables`). The
+  motor, encoder, brake and sensor leads stay inside the drive housing and are not modelled, nor are the gauge and
+  valve cables of the cell.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 
@@ -160,6 +170,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | [WRH-015](../drawings/WRH-015/WRH-015_sheet.pdf) | Magnetic-fluid seal pole pieces and magnet rings, tooth details 20:1 | A2, 2:1, 20:1 | 2 / 2 pass | 0 / 189 | 0 |
 | [WRH-016](../drawings/WRH-016/WRH-016_sheet.pdf) | Electronics box, lid and box standoff | A2, 1:1, 1:2, 2:1 | 1 / 1 pass | 0 / 3 | 0 |
 | [WRH-017](../drawings/WRH-017/WRH-017_sheet.pdf) | EFEM arrangement: enclosure, 3 load ports with FOUPs, track robot, fan filter unit, with the two load locks; plan B-B and section A-A | A2, 1:10 | 3 / 3 pass | 0 / 1 | 0 |
+| [WRH-018](../drawings/WRH-018/WRH-018_sheet.pdf) | Drive cable routing: gland, CAN and 24 V supply cables from the electronics box to the terminal box on the frame leg; plan B-B and view A | A1, 1:2 | 2 / 2 pass | 0 / 1 | 0 |
 
 Standards applied: ISO 5457 (sheet, frame, centring marks, grid), ISO 7200 (title block), ISO 5456-2 (first angle,
 symbol in the title block), ISO 128-20/24 (line types and widths 0.5 / 0.25), ISO 128-44/50 (sections, cutting
@@ -172,7 +183,7 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
 
 - `checks.json`
   - `validity`: every solid valid and closed.
-  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (1988 pairs); thread
+  - `assembly_fit`: boolean intersection of every pair of touching parts in the assembly (2003 pairs); thread
     engagement of screws in tapped holes is excluded; no interference.
   - `drive`: the drive at Z low and Z high (moving carriage, shafts and hubs against the static housing, rails and
     bellows), 9 cases, no interference; clearances (1.0 mm theta-1 shaft to the cap bore, 2.0 mm guide block to the

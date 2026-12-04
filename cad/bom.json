@@ -21,6 +21,34 @@
   "qty": 1
  },
  {
+  "group": "cables",
+  "designation": "CAN cable LAPP UNITRONIC BUS CAN 1 x 2 x 0.22",
+  "standard": "",
+  "material": "Cable-CAN",
+  "qty": 1
+ },
+ {
+  "group": "cables",
+  "designation": "Cable gland M20 x 1.5, LAPP SKINTOP ST-M with DIX-M 2 x 6 insert (envelope)",
+  "standard": "",
+  "material": "PA66",
+  "qty": 1
+ },
+ {
+  "group": "cables",
+  "designation": "Supply cable LAPP OLFLEX CLASSIC 110 3 G 0.75",
+  "standard": "",
+  "material": "Cable-PVC",
+  "qty": 1
+ },
+ {
+  "group": "cables",
+  "designation": "Terminal box 120 x 60 x 160 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
   "group": "drive",
   "designation": "Axis controller board WRH-E01, 4 layers 1.6",
   "standard": "",
