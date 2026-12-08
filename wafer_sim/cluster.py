@@ -351,7 +351,7 @@ class ClusterTool:
             st["busy"] += T
             self.pm_log.append((st["idx"], st["wafer"], t_close, t_close + T))
         if not is_pm and st["lot"] is not None and all(self.wafers[i]["stage"] == DONE for i in st["lot"]):
-            t_ready = t_close + P["t_vent"] + P["t_atm"] + P["t_pump"]
+            t_ready = t_close + P["t_vent"] + P["t_door_open"] + P["t_atm"] + P["t_door_close"] + P["t_pump"]   # vent, EFEM door, exchange, door, pump
             self.ll_log.append((st["idx"], t_close, t_ready))
             st["phase"] = "cycling"; st["t_ready"] = t_ready
             self._load_lot(st, t_ready)

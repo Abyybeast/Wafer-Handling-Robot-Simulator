@@ -216,8 +216,10 @@ Optional arm compliance is one lightly damped in-plane mode excited by the comma
 \subsection{{Cluster tool and throughput}}
 A discrete-event model executes robot visits: rotate the shortest way while the slit valve opens
 ({f(P['t_valve'], 1)}\,s), then extend, Z and retract per handoff. The single-arm robot uses a backward dispatching rule;
-the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Load locks vent and pump
-in {f(P['t_vent'], 0)}\,s each \cite{{R8}} once their 25 wafers are back. Throughput is bounded by
+the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Once its 25 wafers are back,
+a load lock vents in {f(P['t_vent'], 0)}\,s \cite{{R8}}, opens its EFEM door ({f(P['t_door_open'], 0)}\,s, VAT series 07.0), exchanges the lot
+with the FOUP in {f(P['t_atm'], 0)}\,s (one lumped time: the EFEM robot speed is not published), closes the door
+({f(P['t_door_close'], 0)}\,s) and pumps down in {f(P['t_pump'], 1)}\,s, the time derived for the cell's own pump and DN40 line. Throughput is bounded by
 \begin{{equation}}
 \mathrm{{WPH}} \le \min\!\left(\frac{{3600\,n_{{PM}}}}{{t_{{proc}}+t_{{exch}}}},\ \frac{{3600}}{{t_{{robot}}}}\right)
 \end{{equation}}

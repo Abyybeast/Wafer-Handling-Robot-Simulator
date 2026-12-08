@@ -580,7 +580,7 @@
         this.wafers[st.wafer].pmlog.push([st.idx, tClose, tClose + T]);
       }
       if (!isPM && st.lot !== null && st.lot.every((i) => this.wafers[i].stage === DONE)) {
-        const tr = tClose + P.t_vent + P.t_atm + P.t_pump;
+        const tr = tClose + P.t_vent + P.t_door_open + P.t_atm + P.t_door_close + P.t_pump;   // vent, EFEM door, exchange, door, pump
         this.ll_log.push([st.idx, tClose, tr]);
         st.phase = "cycling"; st.t_ready = tr; st.t_cycle = tClose;
         this.loadLot(st, tr);

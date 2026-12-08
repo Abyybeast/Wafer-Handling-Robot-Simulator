@@ -571,7 +571,7 @@
    "label": "Load-lock pump-down time",
    "unit": "s",
    "scale": 1,
-   "value": 16,
+   "value": 22.6,
    "rec": [
     10,
     90
@@ -581,7 +581,7 @@
     900
    ],
    "step": 1,
-   "source": "patent: load-lock pump-down ~16 s, US 7,059,817 B2 [R8]"
+   "source": "derived: pump-down of the load lock to 1 hPa through its DN40 line with the nXR90i, 22.6 s for LL-B (the longer line) and 22.1 s for LL-A (cad/design.py, ll_pumpdown); was 16 s from US 7,059,817 B2 [R8]"
   },
   {
    "group": "Process",
@@ -603,8 +603,44 @@
   },
   {
    "group": "Process",
+   "key": "t_door_open",
+   "label": "Load-lock door open time (EFEM side)",
+   "unit": "s",
+   "scale": 1,
+   "value": 1.0,
+   "rec": [
+    0.5,
+    3.0
+   ],
+   "phys": [
+    0,
+    20
+   ],
+   "step": 0.1,
+   "source": "datasheet: VAT series 07.0 HV transfer door insert with LINVAT, actuation time opening <= 1 s (vatgroup.com product page); opens after venting (opening differential <= 0.1 bar)"
+  },
+  {
+   "group": "Process",
+   "key": "t_door_close",
+   "label": "Load-lock door close time (EFEM side)",
+   "unit": "s",
+   "scale": 1,
+   "value": 1.0,
+   "rec": [
+    0.5,
+    3.0
+   ],
+   "phys": [
+    0,
+    20
+   ],
+   "step": 0.1,
+   "source": "datasheet: VAT series 07.0 HV transfer door insert with LINVAT, actuation time closing <= 1 s (vatgroup.com product page)"
+  },
+  {
+   "group": "Process",
    "key": "t_atm",
-   "label": "Atmospheric exchange time per lot",
+   "label": "EFEM exchange time per lot (doors open)",
    "unit": "s",
    "scale": 1,
    "value": 60,
@@ -617,7 +653,7 @@
     3600
    ],
    "step": 1,
-   "source": "design: EFEM is out of scope; one lumped time"
+   "source": "no data: EFEM robot cycle time (the Tazmo MTE-D page and the MTQ-D outline drawing give no speeds); one lumped time for the EFEM robot to unload 25 processed wafers to the FOUP and load 25 new ones, project placeholder"
   },
   {
    "group": "Process",
