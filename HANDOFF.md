@@ -53,7 +53,6 @@ work, checks), then `cad/README.md` (model, pipeline, drawing set).
 | Item | Now | What to get |
 |---|---|---|
 | Turbopump envelope | Ø140 × 150 body, 120 × 120 × 50 drive box, KF16 outlet (`design.py`: `turbo_d`, `turbo_h`, `turbo_drive`, all estimates) | the vendor STEP or dimensioned drawing of the chosen 300 l/s class pump with DN100 ISO-K inlet (for example Pfeiffer HiPace 300, Edwards nEXT300, Leybold TURBOVAC 350i). The vendor sites were blocked from the cloud session. |
-| Turbopump mass | 6.2 kg (`turbo_m`, read from a search-result summary of the Pfeiffer HiPace 300 leaflet, not from the PDF) | the datasheet value for the chosen pump |
 | Pendulum valve outline | face to face 70, body 95 / 198.6 / 163 / 98 about the bore, actuator 158.2 deep and the 8 × M8 ISO-F holes are from VAT drawing 1280175 rev A; the pocket arc (R100 at 98.6) and the corner outline of body and actuator are scaled from that drawing (`pv_pocket`, `pv_actuator`, estimates) | the VAT STEP of the chosen valve (for example 65340-PAGH) |
 | Dry pump envelopes | A, B, C, D, width, height and inlet face from the Edwards nXRi brochure; feet, front connector and rear fittings scaled from its drawing (`rp_detail`, estimate) | the Edwards outline drawing of nXR30i and nXR90i |
 | Load-lock angle valve | Pfeiffer ESV-S04100 (manual) A 65, B 150, C 38, D 76, 1.2 kg; the pneumatic ESVP actuator is taken inside B + C and D, and the housing outline is scaled (`llr_valve`, `llr_valve_outline`, estimates) | the ESVP-S04100 dimensional drawing |
@@ -78,19 +77,23 @@ In order of what a reviewer would notice first:
    critique 0 errors / 34 warnings, 0 overlaps.
 5. ~~Gas lines to the process-module lid inlets, and the gas box~~: done, one 316L tube 6.35 × 0.89 per module with a
    VCR female nut on an INFICON 211-362 KF16 / VCR adaptor, run at z = 480 to an estimated 620 × 300 × 500 gas box on
-   its own stand beside the PM2 viewport (lines 722 / 1044 / 1441 mm; the PM3 run of 1299 mm needs one clamp at the
-   914 mm spacing, clamps not modelled); WRH-001 shows them (item 28, note 10) and is delivered again: requirements
+   its own stand beside the PM2 viewport (lines 722 / 1044 / 1441 mm; the PM3 run of 1299 mm has one Stauff PP twin
+   clamp on a post bolted to the PM2 lid at mid-run, longest free run 650 mm against the 914 mm spacing); WRH-001 shows them (item 28, note 10) and is delivered again: requirements
    5 / 5, critique 0 errors / 42 warnings, 0 overlaps.
 6. ~~An EFEM in front of the load-lock doors~~: done as envelopes, 2 mm sheet enclosure on the two door planes, three
    TDK TAS300 load ports with Entegris A300 FOUPs, a Tazmo MTE-D class robot on a 1500 mm track (wrist reach 457.5 of
    480 mm, stroke 1152 of 1200 mm), fan filter unit; new sheet WRH-017: requirements 3 / 3, critique 0 errors /
    1 warning, 0 overlaps. WRH-001 carries note 11 and is delivered again: 5 / 5, 0 errors / 42 warnings, 0 overlaps.
-   Open: confirm the robot reach definition with the vendor, read SEMI E47.1 / E15.1 for the FOUP wafer position,
-   replace the hinged load-lock doors by powered doors.
+   The robot reach 480 mm is from the Tazmo product page (base axis to wrist axis, end effector excluded). The
+   hinged load-lock doors are replaced by powered L-motion doors (VAT series 07.0 class gate, 1.0 s open / close;
+   actuator envelope estimated), with the open gate, actuator and robot-in-lock clearances in `checks.json`
+   (`efem.powered_door`). Still open: SEMI E47.1 / E15.1 for the FOUP wafer position (sold by SEMI, not read).
 7. ~~Cable routing from the drive's electronics box~~: done, 24 V supply (LAPP OLFLEX CLASSIC 110 3 G 0.75) and CAN
    (LAPP UNITRONIC BUS CAN) through one SKINTOP M20 gland with a 2 x 6 insert, laid fixed to an estimated terminal box
    on the TC frame leg at 54 deg: 278 / 292 mm, 76 mV supply drop at 5 A, bends R46; new sheet WRH-018: requirements
-   2 / 2, critique 0 errors / 1 warning, 0 overlaps. Gauge and valve cables of the cell are still open.
+   2 / 2, critique 0 errors / 1 warning, 0 overlaps. The gauge and valve cables of the cell (7 gauges, 3 pendulum
+   valves, 2 angle valves) run in LAPP UNITRONIC LiYCY 8 x 0.25 (D 7.1, bends 45 mm) to estimated junction boxes (`checks.json`,
+   `signal_cables`).
 
 Each new part follows the same steps: a row in `cad/design.py` with its source, the solid in `cad/geometry.py`
 (return a record with id, name, group, material, shape and, for a standard part, its standard string), a group in

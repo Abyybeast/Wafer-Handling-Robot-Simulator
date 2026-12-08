@@ -2133,36 +2133,36 @@
  "pm_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 359.461017,
+   "Al6061-T6": 359.459745,
    "Glass-BF33": 0.756621,
    "SS304": 0.079938,
    "SS316": 0.738
   },
-  "volume_cm3": 133539.80124780425,
-  "mass_kg": 361.0355781024457,
+  "volume_cm3": 133539.33000890622,
+  "mass_kg": 361.03430575742107,
   "com_mm": [
-   0.06332609127642626,
-   376.32867161356717,
-   151.68206691394633
+   0.06271536769914078,
+   376.3276892975795,
+   151.68138915351906
   ],
   "inertia_com_kg_m2": [
    [
-    34.38762098330051,
-    0.014571057608533392,
-    0.013731907302892614
+    34.38747481355737,
+    0.014632263190740857,
+    0.013774312049334122
    ],
    [
-    0.014571057608533392,
-    121.47194352473075,
-    0.025582613798784286
+    0.014632263190740857,
+    121.4718579673894,
+    0.025650819550008398
    ],
    [
-    0.013731907302892614,
-    0.025582613798784286,
-    141.86973543359213
+    0.013774312049334122,
+    0.025650819550008398,
+    141.86959785575863
    ]
   ],
-  "Izz_about_origin_kg_m2": 193.00077570590474,
+  "Izz_about_origin_kg_m2": 193.0001909772074,
   "components": [
    {
     "id": "PM1/pm_chamber",
@@ -2258,7 +2258,7 @@
     "id": "PM2/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.953009
+    "mass_kg": 19.951737
    },
    {
     "id": "PM2/pm_shower",
@@ -2560,35 +2560,35 @@
  "ll_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 191.849404,
+   "Al6061-T6": 166.552194,
    "SS304": 72.14946,
    "Glass-BF33": 0.504414
   },
-  "volume_cm3": 80300.21100285463,
-  "mass_kg": 264.50327625827754,
+  "volume_cm3": 70930.8742981989,
+  "mass_kg": 239.20606715570716,
   "com_mm": [
-   0.13942332719849365,
-   -561.9228780299471,
-   7.932716921696322
+   0.02859026826384993,
+   -543.2547575695831,
+   -3.918945234278249
   ],
   "inertia_com_kg_m2": [
    [
-    21.138025068471663,
-    -0.008220831571734482,
-    -0.0026060342605597766
+    19.402213516494445,
+    -0.001677743725675968,
+    0.0006792973975272179
    ],
    [
-    -0.008220831571734482,
-    65.50616337815944,
-    0.32602789694867707
+    -0.001677743725675968,
+    57.23270986117233,
+    -0.22733558263924653
    ],
    [
-    -0.0026060342605597766,
-    0.32602789694867707,
-    54.92411209769333
+    0.0006792973975272179,
+    -0.22733558263924653,
+    46.354819914082235
    ]
   ],
-  "Izz_about_origin_kg_m2": 138.44296310761257,
+  "Izz_about_origin_kg_m2": 116.95068568735621,
   "components": [
    {
     "id": "LL-A/ll_chamber",
@@ -2601,12 +2601,6 @@
     "label": "Load lock lid",
     "material": "Al6061-T6",
     "mass_kg": 16.429703
-   },
-   {
-    "id": "LL-A/ll_door",
-    "label": "Atmospheric door with handles and hinges",
-    "material": "Al6061-T6",
-    "mass_kg": 12.648605
    },
    {
     "id": "LL-A/ll_elevator",
@@ -2673,12 +2667,6 @@
     "label": "Load lock lid",
     "material": "Al6061-T6",
     "mass_kg": 16.429703
-   },
-   {
-    "id": "LL-B/ll_door",
-    "label": "Atmospheric door with handles and hinges",
-    "material": "Al6061-T6",
-    "mass_kg": 12.648605
    },
    {
     "id": "LL-B/ll_elevator",
@@ -3236,34 +3224,35 @@
  "gas": {
   "material": "SS304",
   "mass_by_material_kg": {
-   "SS304": 20.660523,
-   "SS316": 0.496828
+   "SS304": 21.091568,
+   "SS316": 0.496828,
+   "PP": 0.039
   },
-  "volume_cm3": 2644.6687721586127,
-  "mass_kg": 21.1573501772689,
+  "volume_cm3": 2720.2491452418685,
+  "mass_kg": 21.627395048437208,
   "com_mm": [
-   -496.8913109454179,
-   1131.907952663247,
-   159.46567573672027
+   -482.324238874699,
+   1121.544373600022,
+   164.58252227040134
   ],
   "inertia_com_kg_m2": [
    [
-    1.3002271129984697,
-    0.1797168630814162,
-    -0.07959865283657652
+    1.4314501293391544,
+    0.3266791876173603,
+    -0.15215924688584473
    ],
    [
-    0.1797168630814162,
-    1.9305074090180554,
-    0.10866894154381769
+    0.3266791876173603,
+    2.1637467630860274,
+    0.16029135747294104
    ],
    [
-    -0.07959865283657652,
-    0.10866894154381769,
-    1.7785640861276073
+    -0.15215924688584473,
+    0.16029135747294104,
+    2.0898739762561163
    ]
   ],
-  "Izz_about_origin_kg_m2": 34.109461854270236,
+  "Izz_about_origin_kg_m2": 34.32547284615584,
   "components": [
    {
     "id": "gas_box",
@@ -3290,6 +3279,18 @@
     "mass_kg": 0.211381
    },
    {
+    "id": "gas_clamp",
+    "label": "Tube clamp STAUFF 106.4-PP-DP-AS-U-W4, group 1, 6.4 mm (body)",
+    "material": "PP",
+    "mass_kg": 0.039
+   },
+   {
+    "id": "gas_post",
+    "label": "Clamp post on the PM2 lid: base plate 60 x 60 x 8, tube 25 x 25 x 2, top plate 40 x 40 x 4",
+    "material": "SS304",
+    "mass_kg": 0.431045
+   },
+   {
     "id": "PM1/pm_gas_adpt",
     "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
     "material": "SS304",
@@ -3310,37 +3311,37 @@
   ]
  },
  "efem": {
-  "material": "SS304",
+  "material": "Al6061-T6",
   "mass_by_material_kg": {
    "SS304": 232.124169,
-   "Al6061-T6": 208.199502,
+   "Al6061-T6": 255.309902,
    "PC": 24.6
   },
-  "volume_cm3": 266808.8321612705,
-  "mass_kg": 464.92367016330496,
+  "volume_cm3": 287619.6321612705,
+  "mass_kg": 512.0340701633049,
   "com_mm": [
-   0.4300642612746103,
-   -1438.3339948699022,
-   56.22587107348726
+   0.6562855097865452,
+   -1377.4545165190725,
+   46.7129251419097
   ],
   "inertia_com_kg_m2": [
    [
-    288.3102179852869,
-    0.1139393649480932,
-    0.004767380756972594
+    311.12819899364905,
+    -0.013915983648405739,
+    -0.0071085982608363185
    ],
    [
-    0.1139393649480932,
-    317.1423366799235,
-    -16.279386365002914
+    -0.013915983648405739,
+    336.39584631359577,
+    -13.699981695219174
    ],
    [
-    0.004767380756972594,
-    -16.279386365002914,
-    202.3265444652899
+    -0.0071085982608363185,
+    -13.699981695219174,
+    236.7884538222006
    ]
   ],
-  "Izz_about_origin_kg_m2": 1164.1628955031945,
+  "Izz_about_origin_kg_m2": 1208.31236231973,
   "components": [
    {
     "id": "efem_enclosure",
@@ -3350,15 +3351,15 @@
    },
    {
     "id": "efem_frame_LL-A",
-    "label": "EFEM port frame on the load-lock face, 500 x 470 x 25",
+    "label": "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360",
     "material": "Al6061-T6",
-    "mass_kg": 1.8441
+    "mass_kg": 6.6285
    },
    {
     "id": "efem_frame_LL-B",
-    "label": "EFEM port frame on the load-lock face, 500 x 470 x 25",
+    "label": "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360",
     "material": "Al6061-T6",
-    "mass_kg": 1.8441
+    "mass_kg": 6.6285
    },
    {
     "id": "efem_lp1",
@@ -3419,6 +3420,30 @@
     "label": "Fan filter unit 1500 x 800 x 250 (envelope, estimate)",
     "material": "SS304",
     "mass_kg": 56.474112
+   },
+   {
+    "id": "LL-A/ll_door",
+    "label": "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)",
+    "material": "Al6061-T6",
+    "mass_kg": 10.2708
+   },
+   {
+    "id": "LL-A/ll_door_act",
+    "label": "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 8.5
+   },
+   {
+    "id": "LL-B/ll_door",
+    "label": "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)",
+    "material": "Al6061-T6",
+    "mass_kg": 10.2708
+   },
+   {
+    "id": "LL-B/ll_door_act",
+    "label": "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 8.5
    }
   ]
  },
@@ -3479,6 +3504,154 @@
     "label": "Terminal box 120 x 60 x 160 (envelope, estimate)",
     "material": "Al6061-T6",
     "mass_kg": 0.373926
+   }
+  ]
+ },
+ "sig_cables": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 2.616736,
+   "Cable-LiYCY": 0.679048
+  },
+  "volume_cm3": 1337.4074794272703,
+  "mass_kg": 3.2957817459922807,
+  "com_mm": [
+   -51.08800995289392,
+   -52.01205255154843,
+   -295.50099546227665
+  ],
+  "inertia_com_kg_m2": [
+   [
+    1.1230538343551268,
+    -0.01191328093792781,
+    0.01939596174193777
+   ],
+   [
+    -0.01191328093792781,
+    1.1605871424510825,
+    0.030521639289059835
+   ],
+   [
+    0.01939596174193777,
+    0.030521639289059835,
+    2.1149982594887726
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 2.1325161250893974,
+  "components": [
+   {
+    "id": "tc_sig_jb_fr",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.374013
+   },
+   {
+    "id": "tc_sig_fr",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.081169
+   },
+   {
+    "id": "tc_sig_jb_cdg",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.374013
+   },
+   {
+    "id": "tc_sig_cdg",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.083966
+   },
+   {
+    "id": "LL-A/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "LL-A/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.049102
+   },
+   {
+    "id": "LL-A/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.021586
+   },
+   {
+    "id": "LL-B/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "LL-B/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.049102
+   },
+   {
+    "id": "LL-B/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.021586
+   },
+   {
+    "id": "PM1/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "PM1/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.076223
+   },
+   {
+    "id": "PM1/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.047956
+   },
+   {
+    "id": "PM2/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "PM2/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.076223
+   },
+   {
+    "id": "PM2/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.047956
+   },
+   {
+    "id": "PM3/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "PM3/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.076223
+   },
+   {
+    "id": "PM3/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.047956
    }
   ]
  },

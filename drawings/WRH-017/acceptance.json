@@ -4,8 +4,8 @@
     "dxf_version": "AC1032",
     "path": "D:\\Wafer Handling\\drawings\\WRH-017\\drawing.dxf",
     "read": "ezdxf.readfile",
-    "sha256": "4eca9a1d59c60daa971de4b187aa9bd63d990517c02ef21c495167451b0229b4",
-    "size_bytes": 321471
+    "sha256": "2bcbb7e2201b7fe162620a1282f41064fe232124d48ba6d947b8fc1e460c9a92",
+    "size_bytes": 369986
   },
   "blocking": [],
   "comparison": [
@@ -68,18 +68,18 @@
   },
   "evidence": {
     "document_id": "90cf344d469d41208a040fabd74eda52",
-    "measured_at": "2026-12-03T15:39:42.281511+00:00",
-    "revision": 1,
+    "measured_at": "2026-12-08T18:11:41.423190+00:00",
+    "revision": 3,
     "source": "D:\\Wafer Handling\\drawings\\WRH-017\\drawing.dxf"
   },
   "findings": [],
   "legacy": null,
   "provenance": {
-    "artifact_entities": 1054,
+    "artifact_entities": 1144,
     "handles_stable": true,
-    "matched": 1054,
+    "matched": 1144,
     "share": 1.0,
-    "source_entities": 1054,
+    "source_entities": 1144,
     "source_matches": true,
     "threshold": 0.5
   },
@@ -249,7 +249,7 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "7D"
+            "7F"
           ],
           "space": "Model"
         },
@@ -257,14 +257,14 @@
           "block_path": [],
           "feature": null,
           "handles": [
-            "7E"
+            "80"
           ],
           "space": "Model"
         }
       ],
       "handles": [
-        "7D",
-        "7E"
+        "7F",
+        "80"
       ],
       "id": "F3",
       "kind": null,
@@ -307,7 +307,7 @@
     "document_id": "90cf344d469d41208a040fabd74eda52",
     "name": "WRH-017_final.dxf",
     "path": "D:\\Wafer Handling\\drawings\\src\\WRH-017_final.dxf",
-    "revision": 1
+    "revision": 3
   },
   "stale": false,
   "stale_reason": null,

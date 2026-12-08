@@ -41,16 +41,15 @@ LAYERS = {  # name: (aci colour, linetype, lineweight in 1/100 mm)
 HATCH_SET = [(45.0, 2.5), (135.0, 2.5), (45.0, 4.0), (135.0, 4.0), (45.0, 1.6), (135.0, 1.6)]
 
 
-def clean_lines(prims, min_gap):
+def clean_lines(prims, min_gap, tol=0.1):
     """ISO 128-20: parallel lines closer than 0.7 mm on paper merge into one (the longer is kept); line ends closer
-    than 0.1 mm (hidden-line removal artefacts) are joined."""
+    than tol (hidden-line removal artefacts; the caller passes 0.05 mm on paper, at least 0.1) are joined."""
     lines = [p for p in prims if p[0] == "L"]
     other = [p for p in prims if p[0] != "L"]
     pts = []
     for p in lines:
         pts += [(p[1], p[2]), (p[3], p[4])]
     snap = {}
-    tol = 0.1
     grid = {}
     for (x, y) in pts:
         key = (round(x / tol), round(y / tol))
@@ -224,7 +223,7 @@ class Sheet:
                     return
                 self.msp.add_lwpolyline(pts, dxfattribs={"layer": layer})
 
-        for p in clean_lines(v["visible"], 0.7 * self.S / k):
+        for p in clean_lines(v["visible"], 0.7 * self.S / k, max(0.1, 0.05 * self.S / k)):
             draw(p, "GEOMETRY")
         if hidden:
             for p in v["hidden"]:

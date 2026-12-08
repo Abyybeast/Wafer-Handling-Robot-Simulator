@@ -89,7 +89,8 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   DN 16 ISO-KF / 1/4 in VCR adaptor (A = 35.8 mm, VCR seal face at z = 431.8). A 316L tube 6.35 × 0.89 with a Swagelok
   SS-4-VCR-1 female nut rises to z = 480, runs over the lids and drops 30 mm into the top of the gas box; bends
   R = 19.05 (Swagelok MS-HTB-4 bender). Lines: PM1 1044 mm, PM2 722 mm, PM3 1441 mm; the PM3 run of 1299 mm exceeds
-  the 914 mm clamp spacing, so it needs one clamp (clamps are not modelled). Smallest gaps: 25.5 mm line to its lid,
+  the 914 mm clamp spacing, so it carries one STAUFF group 1 PP twin clamp (30 × 28 × 27, 39 g) at mid-run on an SS 304
+  post bolted to the PM2 lid top with 2 × M6 (TAP 12 deep), leaving a 650 mm free run (`gas_clamp`, `gas_post`). Smallest gaps: 25.5 mm line to its lid,
   66.6 mm between lines, 116.7 mm from the PM3 line to the PM2 lid. The gas box is an estimate: a 620 × 300 × 500
   shell of 2 mm 304 sheet (20.5 kg empty) sized for 12 gas sticks, on a four-leg SHS stand beside the PM2 viewport
   (PM2 frame x_s 1000 ... 1300, y_s 200 ... 820, z -100 ... 400), 140 mm clear of the viewport ring edge and
@@ -100,16 +101,17 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   BOLTS opening 416 × 1189, horizontal datum plane 900 above the floor, which is z = 0 here) at an estimated 505 mm
   pitch carry Entegris A300 FOUPs (426 × 355 × 338, 8.2 kg with 25 wafers). The enclosure is 1600 wide, 2 mm sheet,
   1900 high with a fan filter unit envelope on top; its two rear walls lie on the outer door planes of the load
-  locks (r = 925) and a 25 mm frame closes each wall to the lock body, so the hinged doors and their handles stand
-  inside the EFEM. The load-lock axes diverge at 72 deg, so the robot (Tazmo MTE-D as a candidate: arm reach 480,
+  locks (r = 925) and a 25 mm frame closes each wall to the lock body. Each load lock has a powered L-motion door of
+  the VAT series 07.0 class: a 440 × 420 × 20 gate moves 25 mm off the 500 × 470 door insert and drops 400 mm in
+  1.0 s, driven by an estimated 85 × 90 × 620 actuator envelope under it. Open gate to enclosure 23 mm, top of the
+  open gate 10 mm under the 380 × 360 opening, robot reaching into the lock 140 mm from the open gate and 90 mm from
+  the actuator (`checks.json`, `efem.powered_door`). The load-lock axes diverge at 72 deg, so the robot (Tazmo MTE-D as a candidate: arm reach 480,
   Z 330, independent wrist axis) rides a track at y = -1250. With 300 mm from the wrist to the wafer centre the wrist
   is 457.2 mm from the track line at a load lock and 457.5 mm at a docked FOUP, 22.5 mm inside the reach; the track
   needs 1152 mm of its 1200 mm stroke; a wafer turns about the wrist on R450 with 8 mm to the front and rear walls
   (`checks.json`, `efem`). Smallest gaps to the cell: 5 mm enclosure to the load-lock stands, 7 mm port frame to
-  the door. Open points: the MTE-D table does not say whether its reach includes the end effector (if it does, the
-  590 mm ET-MTE is the next candidate); the FOUP wafer position follows SEMI E47.1 / E15.1, which were not read, and
-  is taken at the middle of the FOUP; the load-port mass is that of the drawn sheet envelope. Not modelled: a
-  powered load-lock door, the end effector, wafer mapping, an aligner, the enclosure frame, facility connections.
+  the door. The 480 mm reach excludes the end effector (Tazmo product page: base axis to wrist axis). Open point: the FOUP wafer position follows SEMI E47.1 / E15.1, which were not read, and
+  is taken at the middle of the FOUP; the load-port mass is that of the drawn sheet envelope. Not modelled: the end effector, wafer mapping, an aligner, the enclosure frame, facility connections.
 - **Drive cables** (group `cables`, in the cell count, drawn on WRH-018 and left out of the WRH-001 views): the
   electronics box is bolted to the drive housing, which stays still while the Z carriage moves inside it, so the two
   cables are laid fixed with no drag chain. Both leave the box through its one M20 hole in a LAPP SKINTOP ST-M 20 x 1.5
@@ -118,8 +120,12 @@ The scripts call `/opt/freecad/bin/freecadcmd`, `/opt/freecad/bin/gmsh` and `/op
   at z = -362, level to under a terminal box (estimate, 120 x 60 x 160) on the inner face of the frame leg at 54 deg,
   and up into it, with bends R46 (8 x D of the CAN cable). Laid lengths 278 mm (CAN) and 292 mm (supply); the supply
   loop is 15.2 mOhm (IEC 60228 class 5, 26 Ohm/km), 76 mV at the 5 A fuse current (`checks.json`, `cables`). The
-  motor, encoder, brake and sensor leads stay inside the drive housing and are not modelled, nor are the gauge and
-  valve cables of the cell.
+  motor, encoder, brake and sensor leads stay inside the drive housing and are not modelled.
+- **Gauge and valve cables** (group `sig_cables`, in the cell count, 3D model only): one LAPP UNITRONIC LiYCY
+  8 × 0.25 (0034408, D 7.1, 73 kg/km) per device, 12 in all: the 7 gauges, the 3 pendulum valves and the 2 load-lock
+  angle valves, each to an estimated 120 × 60 × 160 junction box (one per PM and LL stand, two on the TC frame legs at
+  198 and 270 deg). 9.3 m and 0.68 kg in all, bends R45 against 6 × D = 42.6 for fixed laying (`checks.json`,
+  `signal_cables`). The trunk from the boxes to a controller cabinet and the VAT 653 motor supply are not modelled.
 - **Assembly**: one App::Part per group, placed by a spreadsheet (`th_1`, `th_2`, `z_lift`, `L_1`, `L_2`, `d_w`), so
   the arm can be posed in FreeCAD by editing two cells.
 

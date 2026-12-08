@@ -18,14 +18,14 @@
     "markdown": {
       "filename": "acceptance.md",
       "format": "md",
-      "sha256": "9599fd04f0ea29753537e14ba52f5072fffb3638a7a5c913b36ec0a3b2beb9b2",
+      "sha256": "885a3364372b32f49c0c284e5867970d82bbe76ed7934f887bc3199393d29873",
       "size_bytes": 832,
       "status": "created"
     },
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "09c6f1c86fd724596f1683c85bc3665a1cef23d54fc77585d171f5fd3b3d979f",
+      "sha256": "d50a0b4aa0f45f2b77d7f35a8bed1dfa6e771e972ca46d9d52f16f36caf73736",
       "size_bytes": 8120,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "4eca9a1d59c60daa971de4b187aa9bd63d990517c02ef21c495167451b0229b4",
-      "size_bytes": 321471,
+      "sha256": "2bcbb7e2201b7fe162620a1282f41064fe232124d48ba6d947b8fc1e460c9a92",
+      "size_bytes": 369986,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "1f90e03844e8fb9ec23a7b418d1ae8bf2fcd956a08e30bef5df219f1f0b08741",
-      "size_bytes": 665733,
+      "sha256": "f537a3d4ae43d6fc91d6d4cfc3c7eb1efc0a038070457000d5f58306f361282a",
+      "size_bytes": 756804,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "c547c65b34873400144372924d9b5918fbab4d383868266ae26aa142396de757",
-      "size_bytes": 67264,
+      "sha256": "1b17e73f5f648ff8ae995131fde005559dede2357d84fd27b7acf3612270af57",
+      "size_bytes": 74507,
       "status": "created"
     }
   ],
@@ -304,7 +304,7 @@
         "displayed_text": "493",
         "displayed_value": 493.0,
         "geometric_value": null,
-        "handle": "3AB",
+        "handle": "3EF",
         "layer": "DIM",
         "measurement": 493.0,
         "reason": "a measured point lies on no feature",
@@ -314,9 +314,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "3AB"
+        "3EF"
       ],
-      "message": "Dimension 3AB (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 3EF (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     },
     {
@@ -327,7 +327,7 @@
         "displayed_text": "900",
         "displayed_value": 900.0,
         "geometric_value": null,
-        "handle": "3BA",
+        "handle": "3FE",
         "layer": "DIM",
         "measurement": 899.9999999999998,
         "reason": "a measured point lies on no feature",
@@ -337,9 +337,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "3BA"
+        "3FE"
       ],
-      "message": "Dimension 3BA (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 3FE (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     },
     {
@@ -350,7 +350,7 @@
         "displayed_text": "338",
         "displayed_value": 338.0,
         "geometric_value": null,
-        "handle": "3D8",
+        "handle": "41C",
         "layer": "DIM",
         "measurement": 338.0,
         "reason": "a measured point lies on no feature",
@@ -360,9 +360,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "3D8"
+        "41C"
       ],
-      "message": "Dimension 3D8 (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 41C (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     }
   ],
@@ -376,14 +376,14 @@
     "document_id": "90cf344d469d41208a040fabd74eda52",
     "name": "WRH-017_final.dxf",
     "path": "D:\\Wafer Handling\\drawings\\src\\WRH-017_final.dxf",
-    "revision": 1
+    "revision": 3
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-03T15:39:42.309434+00:00",
+  "generated_at": "2026-12-08T18:11:41.438796+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -396,10 +396,10 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 1054
+        "Model": 1144
       },
       "source": {
-        "Model": 1054
+        "Model": 1144
       }
     },
     "differences": [],
@@ -410,10 +410,10 @@
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 1054,
-      "old_entities": 1054,
+      "new_entities": 1144,
+      "old_entities": 1144,
       "removed": 0,
-      "unchanged": 1054
+      "unchanged": 1144
     },
     "tolerance": 1e-06
   },
@@ -444,13 +444,13 @@
     ],
     "not_checked": [],
     "reason": null,
-    "records": 1054,
+    "records": 1144,
     "spaces": [
       "Model",
       "Layout1"
     ]
   },
-  "report_hash": "09c6f1c86fd724596f1683c85bc3665a1cef23d54fc77585d171f5fd3b3d979f",
+  "report_hash": "d50a0b4aa0f45f2b77d7f35a8bed1dfa6e771e972ca46d9d52f16f36caf73736",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -475,18 +475,18 @@
   "status": "failed_validation",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 815.98,
-    "export_dxf_ms": 210.25,
-    "export_pdf_ms": 8062.21,
-    "export_png_ms": 3529.17,
-    "source_ms": 925.07,
-    "total_ms": 18393.35,
-    "validation_ms": 4408.16
+    "acceptance_ms": 557.01,
+    "export_dxf_ms": 88.96,
+    "export_pdf_ms": 3991.27,
+    "export_png_ms": 2221.95,
+    "source_ms": 301.26,
+    "total_ms": 10202.97,
+    "validation_ms": 2853.12
   },
   "validation_artifact": {
     "filename": "validation.json",
     "format": "json",
-    "sha256": "07d67a0e23f19249334095f61f69141d7643055827acd83395389458a6f705a0",
+    "sha256": "2d4dbbab59dcb4f3025e0c51745148ad71bcb96ddb042e3faf456b4fbd6812db",
     "size_bytes": 3964,
     "status": "created"
   },
@@ -497,14 +497,14 @@
         "detail": {
           "real_dim_count": 9,
           "sample_handles": [
-            "4B9",
-            "4D2",
-            "4E1",
-            "4E2",
-            "4EA"
+            "507",
+            "520",
+            "52A",
+            "539",
+            "53A"
           ]
         },
-        "message": "5 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "message": "7 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
         "severity": "warning"
       }
     ],

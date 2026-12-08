@@ -327,7 +327,7 @@ views = {}
 t_all = time.time()
 # -- WRH-001 general arrangement: robot in PM2 at Z high with a wafer; wafers on the PM1/PM3 chucks
 tr_ga, _ = G.pose_transforms(90.0, D["r_st"], D["z_stroke"])
-ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER) and r.group not in ("efem", "cables")]      # the EFEM and the drive cables have their own sheets, WRH-017 and WRH-018
+ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER) and r.group not in ("efem", "cables", "sig_cables")]      # the EFEM and the drive cables have their own sheets, WRH-017 and WRH-018; the gauge and valve cables are in the 3D model only
 ga += [(r, s) for r, s in posed_robot(tr_ga) if not any(f in r.std for f in FASTENER) and not r.id.startswith("brg_")]
 for s in G.ST:
     if s["kind"] == "PM" and s["name"] != "PM2":

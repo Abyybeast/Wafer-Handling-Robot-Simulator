@@ -714,6 +714,9 @@ def pm_parts():
             ("pm_reducer", "Conical reducer DN 40 / DN 16 ISO-KF", "pumps", "SS304", reducer),
             ("pm_gauge", "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)", "pumps", "SS304", gauge),
             ("pm_gas_adpt", "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)", "gas", "SS304", mv(gas_adaptor(), rc, 0, z1 + 76.0)),
+            ("sig_jb", "Junction box 120 x 60 x 160 (envelope, estimate)", "sig_cables", "Al6061-T6", junction_box(PM_JB, [(PM_JB_XY, "top"), (PM_JB_XY, "bottom")])),
+            ("sig_gauge", "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box", "sig_cables", "Cable-LiYCY", sig_cable(PM_SIG["gauge"])),
+            ("sig_valve", "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box", "sig_cables", "Cable-LiYCY", sig_cable(PM_SIG["valve"])),
             ("stand", "Process module stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "pm_body", "SS304", to_x(sc, xv, 0, zv), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] +            [(f"pm_eye{i + 1}", "Lifting eye bolt M8", "pm_body", "SS316", eye_at(x, y, z1 + 30.0, a), "DIN 580 - M8 - A4") for i, (x, y, a) in enumerate(eyes)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)]
@@ -743,10 +746,8 @@ def ll_parts():
     v_tools, v_glass, v_ring, v_screws = viewport_local(lid_t)
     lid = cut(lid, [mv(t, rc, 0, zt) for t in v_tools])
     st_frame, st_feet = stand((r0 + 60.0, r1 - 30.0), (-180.0, 180.0), zb_)
-    door = slot_x(r1, r1 + 25, 440.0, 420.0, 15.0, 120.0)
-    handles = [fuse([box(r1 + 25, r1 + 55, y - 6, y + 6, 70.0, 82.0), box(r1 + 25, r1 + 55, y - 6, y + 6, 158.0, 170.0), box(r1 + 43, r1 + 55, y - 6, y + 6, 70.0, 170.0)]) for y in (-150.0, 150.0)]
-    hinges = [cyl(10.0, 60.0, r1 + 12.0, 225.0, z) for z in (-40.0, 220.0)]
-    door = fuse([door] + handles + hinges)
+    door, door_act = door_gate(), door_actuator()
+    jb = junction_box(LL_JB, [(LL_JB_XY, "top"), (LL_JB_XY, "bottom")])
     elev = fuse([box(rc - 125, rc + 125, -160, 160, -33.0, -23.0), cyl(20.0, 267.0, rc, 0, -300.0),
                  ann(60.0, 22.0, 140.0, rc, 0, zb_ - 140.0), box(rc - 50, rc + 50, -50, 50, zb_ - 340.0, zb_ - 140.0)])
     # cassette, slot 13 (k = 12) at the transfer plane
@@ -768,7 +769,11 @@ def ll_parts():
     wafers = [mv(wafer(), rc, 0, zb + 6 + k * p) for k in range(n)]
     return [("ll_chamber", "Load lock body", "ll_body", "Al6061-T6", body),
             ("ll_lid", "Load lock lid", "ll_body", "Al6061-T6", lid),
-            ("ll_door", "Atmospheric door with handles and hinges", "ll_body", "Al6061-T6", door),
+            ("ll_door", "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)", "efem", "Al6061-T6", door),
+            ("ll_door_act", "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)", "efem", "Al6061-T6", door_act),
+            ("sig_jb", "Junction box 120 x 60 x 160 (envelope, estimate)", "sig_cables", "Al6061-T6", jb),
+            ("sig_gauge", "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box", "sig_cables", "Cable-LiYCY", sig_cable(LL_SIG["gauge"])),
+            ("sig_valve", "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box", "sig_cables", "Cable-LiYCY", sig_cable(LL_SIG["valve"])),
             ("ll_elevator", "Cassette elevator (platform, shaft, bellows housing, actuator)", "ll_body", "SS304", elev),
             ("ll_cassette", "Wafer cassette 25 slots, 10 mm pitch", "ll_cassette", "Al6061-T6", cassette),
             ("ll_glass", "Sight glass 120 x 10", "ll_body", "Glass-BF33", mv(v_glass, rc, 0, zt)),
@@ -778,6 +783,70 @@ def ll_parts():
             ("stand", "Load lock stand, welded SHS 80 x 80 x 4", "support", "Steel-S235", st_frame)] + \
            [(f"vscrew{i + 1}", "Socket head cap screw M5 x 16", "ll_body", "SS304", mv(sc, rc, 0, zt), "ISO 4762 - M5 x 16 - A2-70") for i, sc in enumerate(v_screws)] + \
            [(f"foot{i + 1}", "Levelling foot M16, pad 60", "support", "SS304", f) for i, f in enumerate(st_feet)], wafers
+
+
+# ------------------------------------------------------------------------------------------------ powered load-lock door (design table: door_*)
+DOOR_X = D["efem_port_r"]                    # seal face of the door insert, station x
+
+
+def door_gate(dx=0.0, dz=0.0, lug=True):
+    """Gate 440 x 420 x 20 on the EFEM face of the door insert (closed at dx = dz = 0) with the lug under it that
+    joins the actuator carriage; open: dx = door_lmove, dz = -door_drop (L-motion)."""
+    g = box(DOOR_X, DOOR_X + 20.0, -220.0, 220.0, -90.0, 330.0)
+    if lug:
+        g = fuse([g, box(DOOR_X + 5.0, DOOR_X + 50.0, -30.0, 30.0, -130.0, -90.0)])
+    return mv(g, dx, 0.0, dz) if (dx or dz) else g
+
+
+def door_actuator():
+    """Actuator envelope under the gate inside the EFEM, on a bracket to the rear wall (door_act)."""
+    return fuse([box(DOOR_X + 50.0, DOOR_X + 135.0, -45.0, 45.0, -640.0, -20.0), box(DOOR_X + 2.0, DOOR_X + 50.0, -45.0, 45.0, -640.0, -620.0)])
+
+
+# ------------------------------------------------------------------------------------------------ signal cables (design table: sig_*)
+SIG_RO, SIG_RB = D["sig_d"] / 2, D["sig_bend"]
+
+
+def sig_cable(pts):
+    return fuse(_route(pts, SIG_RO, SIG_RB))
+
+
+def junction_box(b, entries, t=2.0):
+    """Junction box shell b = (x0, x1, y0, y1, z0, z1) with D8 cable entries: (x, y) through the top or bottom, or
+    (y, z) through the +x face ("side")."""
+    x0, x1, y0, y1, z0, z1 = b
+    tools = []
+    for (u, v), where in entries:
+        if where == "top":
+            tools.append(cyl(4.0, t + 0.2, u, v, z1 - t - 0.1))
+        elif where == "bottom":
+            tools.append(cyl(4.0, t + 0.2, u, v, z0 - 0.1))
+        else:
+            tools.append(cyl(4.0, t + 0.2, x1 - t - 0.1, u, v, V(1, 0, 0)))
+    return cut(box(x0, x1, y0, y1, z0, z1), [box(x0 + t, x1 - t, y0 + t, y1 - t, z0 + t, z1 - t)] + tools)
+
+
+# PM (station frame): box on the +x face of the outer +y stand leg (x 790..870, y 110..190); gauge cable from the
+# CDG045D connector (top of the envelope, y = Ro + 93 + 145.7) out along +y, down beside the chamber, over to the box
+# top; valve cable from the bottom face of the pendulum valve actuator (z = -420.2) down, under the header level,
+# along x = 900 to the box bottom
+PM_JB = (870.0, 930.0, 90.0, 210.0, -420.0, -260.0)
+PM_JB_XY = (900.0, 150.0)
+_pm_gy = D["pm_w"] / 2 + 93.0 + 145.7
+_pv_z = -D["pm_neck"] + D["pm_z0"] - 12.0 - D["pv_ftf"] - 158.2
+PM_SIG = {"gauge": [(D["r_st"], _pm_gy, 150.0), (D["r_st"], 560.0, 150.0), (D["r_st"], 560.0, -200.0), (900.0, 560.0, -200.0),
+                    (900.0, 150.0, -200.0), (900.0, 150.0, -280.0)],
+          "valve": [(D["r_st"] + 120.0, -245.0, _pv_z), (D["r_st"] + 120.0, -245.0, -520.0), (900.0, -245.0, -520.0),
+                    (900.0, 150.0, -520.0), (900.0, 150.0, -400.0)]}
+# LL (station frame): box on the +y face of the outer +y stand leg (x 830..910, y 140..220); gauge cable from the 901P
+# D-sub (y = w/2 + 46 + 49.1) out along +y, down, to the box top; valve cable from the angle valve actuator bottom
+# (z = -416) 32 off its axis, so it passes 9 mm beside the LL-A roughing line (x_s 780, tube R19.05), under the line
+# level to the box bottom
+LL_JB = (760.0, 880.0, 220.0, 280.0, -420.0, -260.0)
+LL_JB_XY = (820.0, 250.0)
+_ll_gy = D["ll_w"] / 2 + 46.0 + 49.1
+LL_SIG = {"gauge": [(780.0, _ll_gy, 250.0), (780.0, 390.0, 250.0), (780.0, 390.0, -200.0), (820.0, 250.0, -200.0), (820.0, 250.0, -280.0)],
+          "valve": [(812.0, 140.0, D["ll_z0"] - 68.0 - 188.0), (812.0, 140.0, -520.0), (820.0, 250.0, -520.0), (820.0, 250.0, -400.0)]}
 
 
 # ------------------------------------------------------------------------------------------------ chamber details, support, pumps
@@ -791,6 +860,7 @@ CAT_MASS = {"turbo": D["turbo_m"], "tc_turbo": D["turbo_m"], "pm_valve": D["pv_m
             "bp_pump": D["bp_mass"], "ll_pump": D["lp_mass"], "ll_rvalve": D["llr_valve_mass"],
             "tc_gauge_fr": D["g_fr_mass"], "tc_gauge_cdg": D["g_cdg_mass"], "pm_gauge": D["g_cdg_mass"], "ll_gauge": D["g_ll_mass"]}
 CAT_MASS.update({f"{p}_eye{i}": D["eye_mass"] for p in ("tc", "pm") for i in (1, 2, 3)})
+CAT_MASS.update({"ll_door_act": D["door_act_m"], "gas_clamp": D["gas_clamp_m"]})
 
 
 def viewport_local(depth):
@@ -1114,6 +1184,26 @@ def tc_gauges():
             Rec("tc_gauge_cdg", "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)", "pumps", "SS304", cdg)]
 
 
+def tc_signal():
+    """Cables from the two TC lid gauges, out over the lid edge on the gap bisector, down at r = 560 and in to a
+    junction box on the outer face of the frame leg below (cell frame)."""
+    rv = D["frame_ap"] / math.cos(math.pi / len(ANG))
+    R = []
+    for k, pts in tc_signal_points().items():
+        a = {"fr": 198.0, "cdg": 270.0}[k]
+        jb = rotz(junction_box((rv + 40.0, rv + 100.0, -60.0, 60.0, -400.0, -240.0), [((0.0, -320.0), "side")]), a)
+        R += [Rec(f"tc_sig_jb_{k}", "Junction box 120 x 60 x 160 (envelope, estimate)", "sig_cables", "Al6061-T6", jb),
+              Rec(f"tc_sig_{k}", "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box", "sig_cables", "Cable-LiYCY", sig_cable(pts))]
+    return R
+
+
+def tc_signal_points():
+    rv = D["frame_ap"] / math.cos(math.pi / len(ANG))
+    p = lambda r, a, z: V(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z)    # noqa: E731
+    return {"fr": [p(250.0, 198.0, TC_KF["KF25"][2] + 94.0), p(250.0, 198.0, 430.0), p(560.0, 198.0, 430.0), p(560.0, 198.0, -320.0), p(rv + 80.0, 198.0, -320.0)],
+            "cdg": [p(250.0, 270.0, TC_KF["KF16"][2] + 145.7), p(250.0, 270.0, 470.0), p(560.0, 270.0, 470.0), p(560.0, 270.0, -320.0), p(rv + 80.0, 270.0, -320.0)]}
+
+
 def vacuum_lines():
     """Backing pump, fore-vacuum header and the TC branch; load-lock roughing pump and its line (cell frame).
     The PM branches and the load-lock angle valves are station parts (pm_parts, ll_parts)."""
@@ -1219,7 +1309,29 @@ def gas_parts():
         e = _st(a2, GAS_IN_X, GAS_IN_Y[s["name"]], 0.0)
         pts = [V(c.x, c.y, Z_GAS_SEAL), V(c.x, c.y, zr), V(e.x, e.y, zr), V(e.x, e.y, zb + D["gas_box_h"] - 30.0)]
         R.append(Rec(f"gas_line_{s['name']}", "Process gas line, 316L tube 6.35 x 0.89, VCR female nut", "gas", "SS316", gas_line(pts)))
+    clamp, post, _ = gas_clamp()
+    R += [Rec("gas_clamp", "Tube clamp STAUFF 106.4-PP-DP-AS-U-W4, group 1, 6.4 mm (body)", "gas", "PP", clamp),
+          Rec("gas_post", "Clamp post on the PM2 lid: base plate 60 x 60 x 8, tube 25 x 25 x 2, top plate 40 x 40 x 4", "gas", "SS304", post)]
     return R
+
+
+def gas_clamp():
+    """Clamp at the middle of the PM3 run over the PM2 lid (gas_clamp, gas_clamp_at, gas_post): clamp body, post and
+    the two M6 tap-drill cylinders for the PM2 lid (cell frame)."""
+    a2 = next(s["angle_deg"] for s in ST if s["name"] == "PM2")
+    a3 = next(s["angle_deg"] for s in ST if s["name"] == "PM3")
+    c, e = _st(a3, D["r_st"], 0.0, 0.0), _st(a2, GAS_IN_X, GAS_IN_Y["PM3"], 0.0)
+    m = (c + e) * 0.5
+    ang = math.degrees(math.atan2(e.y - c.y, e.x - c.x))
+    zr, zl = D["gas_z"], D["pm_z1"] + 30.0                # tube axis, top of the PM2 lid
+    zc0 = zr - 27.0 / 2
+    body = cut(box(-15.0, 15.0, -14.0, 14.0, zc0, zc0 + 27.0), [cyl(GAS_RO + 0.05, 30.2, -15.1, 0.0, zr, V(1, 0, 0))])
+    tube = cut(box(-12.5, 12.5, -12.5, 12.5, zl + 8.0, zc0 - 4.0), [box(-10.5, 10.5, -10.5, 10.5, zl + 7.9, zc0 - 3.9)])
+    holes = [cyl(3.3, 8.2, x, 0.0, zl - 0.1) for x in (-20.0, 20.0)]
+    post = fuse([cut(box(-30.0, 30.0, -30.0, 30.0, zl, zl + 8.0), holes), tube, box(-20.0, 20.0, -20.0, 20.0, zc0 - 4.0, zc0)])
+    taps = [cyl(TAP[6] / 2, 12.0, x, 0.0, zl - 12.0) for x in (-20.0, 20.0)]
+    place_ = lambda sh: mv(rotz(sh, ang), m.x, m.y, 0.0)                    # noqa: E731
+    return place_(body), place_(post), [place_(t) for t in taps]
 
 
 # ------------------------------------------------------------------------------------------------ EFEM (design table: efem)
@@ -1257,6 +1369,29 @@ def efem_wrist_targets():
     return out
 
 
+def _bar(p0, p1, w, z0, z1, e=0.0):
+    """Box of width w from p0 to p1 (plan), extended e past both ends, z0..z1."""
+    L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+    b = box(-e, L + e, -w / 2, w / 2, z0, z1)
+    return mv(rotz(b, math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))), p0[0], p0[1], 0.0)
+
+
+def efem_robot_reach(name):
+    """EFEM robot envelope reaching into the load lock name (wafer at the cassette centre): base on the track under the
+    wrist, links as in the home pose (upper z 40..65, fore z 70..95, 80 wide), blade z 100..103 and the wafer."""
+    st = next(s for s in ST if s["name"] == name)
+    w = efem_wrist_targets()[name]
+    b = (w[0], EF_YR)
+    d = math.hypot(w[0] - b[0], w[1] - b[1])
+    h = math.sqrt(max(0.0, (D["efem_reach"] / 2) ** 2 - (d / 2) ** 2))
+    ux, uy = (w[0] - b[0]) / d, (w[1] - b[1]) / d
+    e = ((b[0] + w[0]) / 2 - uy * h, (b[1] + w[1]) / 2 + ux * h)
+    c = _st(st["angle_deg"], D["r_st"], 0.0, 0.0)
+    tip = (w[0] + (c.x - w[0]) * (D["efem_ee"] + 120.0) / D["efem_ee"], w[1] + (c.y - w[1]) * (D["efem_ee"] + 120.0) / D["efem_ee"])
+    return fuse([_bar(b, e, 80.0, 40.0, 65.0, 40.0), _bar(e, w, 80.0, 70.0, 95.0, 40.0), _bar(w, tip, 100.0, 100.0, 103.0, 30.0),
+                 cyl(D["wafer_d"] / 2, 0.775, c.x, c.y, 103.0)])
+
+
 def efem_parts():
     """EFEM in front of the load locks: sheet enclosure, port frames on the lock faces, load ports with FOUPs,
     track robot (home pose at x = 0) and fan filter unit. Cell frame, floor at Z_FLOOR."""
@@ -1279,8 +1414,8 @@ def efem_parts():
         if s["kind"] != "LL":
             continue
         holes.append(rotz(box(rp - 5.0, rp + t + 5.0, -230.0, 242.0, -100.0, 340.0), s["angle_deg"]))
-        fr = cut(box(rp - 25.0, rp, -250.0, 250.0, -115.0, 355.0), [box(rp - 26.0, rp + 1.0, -230.0, 242.0, -100.0, 340.0)])
-        R.append(Rec(f"efem_frame_{s['name']}", "EFEM port frame on the load-lock face, 500 x 470 x 25", "efem", "Al6061-T6", rotz(fr, s["angle_deg"])))
+        fr = cut(box(rp - 25.0, rp, -250.0, 250.0, -115.0, 355.0), [box(rp - 26.0, rp + 1.0, -190.0, 190.0, -60.0, 300.0)])
+        R.append(Rec(f"efem_frame_{s['name']}", "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360", "efem", "Al6061-T6", rotz(fr, s["angle_deg"])))
     R.insert(0, Rec("efem_enclosure", "EFEM enclosure, 2 mm sheet (envelope, estimate)", "efem", "SS304", cut(fuse(walls + [top]), holes)))
     w, d, h = D["efem_lp_w"], D["efem_lp_d"], D["efem_lp_h"]
     for i, x in enumerate(EF_LP_X):
@@ -1357,7 +1492,7 @@ def cable_parts():
 
 
 def cell_records():
-    R = tc_parts() + tc_gauges() + tc_support() + vacuum_lines() + gas_parts() + efem_parts() + cable_parts()
+    R = tc_parts() + tc_gauges() + tc_signal() + tc_support() + vacuum_lines() + gas_parts() + efem_parts() + cable_parts()
     valve = slit_valve_parts()
     pm = pm_parts()
     ll, waf = ll_parts()
@@ -1367,7 +1502,10 @@ def cell_records():
             R.append(Rec(f"{nm}/{pid}", label, "slit_valve", mat, rotz(shp, a), station=nm, std=std))
         if s["kind"] == "PM":
             for (pid, label, grp, mat, shp, *std) in pm:
-                R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm, std=std[0] if std else ""))
+                shp = rotz(shp, a)
+                if nm == "PM2" and pid == "pm_lid":
+                    shp = cut(shp, gas_clamp()[2])                  # 2 x M6 for the clamp post (gas_post)
+                R.append(Rec(f"{nm}/{pid}", label, grp, mat, shp, station=nm, std=std[0] if std else ""))
         else:
             for (pid, label, grp, mat, shp, *std) in ll:
                 R.append(Rec(f"{nm}/{pid}", label, grp, mat, rotz(shp, a), station=nm, std=std[0] if std else ""))

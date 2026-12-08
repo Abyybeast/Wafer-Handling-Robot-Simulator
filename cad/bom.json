@@ -337,17 +337,24 @@
  },
  {
   "group": "efem",
+  "designation": "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "efem",
+  "designation": "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "efem",
   "designation": "EFEM enclosure, 2 mm sheet (envelope, estimate)",
   "standard": "",
   "material": "SS304",
   "qty": 1
- },
- {
-  "group": "efem",
-  "designation": "EFEM port frame on the load-lock face, 500 x 470 x 25",
-  "standard": "",
-  "material": "Al6061-T6",
-  "qty": 2
  },
  {
   "group": "efem",
@@ -369,6 +376,13 @@
   "standard": "",
   "material": "SS304",
   "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
  },
  {
   "group": "efem",
@@ -428,6 +442,13 @@
  },
  {
   "group": "gas",
+  "designation": "Clamp post on the PM2 lid: base plate 60 x 60 x 8, tube 25 x 25 x 2, top plate 40 x 40 x 4",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "gas",
   "designation": "Gas box enclosure 620 x 300 x 500, 2 mm sheet (envelope, estimate)",
   "standard": "",
   "material": "SS304",
@@ -448,6 +469,13 @@
   "qty": 3
  },
  {
+  "group": "gas",
+  "designation": "Tube clamp STAUFF 106.4-PP-DP-AS-U-W4, group 1, 6.4 mm (body)",
+  "standard": "",
+  "material": "PP",
+  "qty": 1
+ },
+ {
   "group": "hub",
   "designation": "Drive cap",
   "standard": "",
@@ -460,13 +488,6 @@
   "standard": "ISO 4762 - M6 x 45 - A2-70",
   "material": "SS304",
   "qty": 6
- },
- {
-  "group": "ll_body",
-  "designation": "Atmospheric door with handles and hinges",
-  "standard": "",
-  "material": "Al6061-T6",
-  "qty": 2
  },
  {
   "group": "ll_body",
@@ -698,6 +719,48 @@
   "standard": "",
   "material": "Al6061-T6",
   "qty": 4
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 2
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 3
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 2
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Junction box 120 x 60 x 160 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 7
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 2
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 3
  },
  {
   "group": "slit_valve",

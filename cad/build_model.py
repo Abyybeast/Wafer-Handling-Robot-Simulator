@@ -56,7 +56,7 @@ for r in ALL:
     validity[r.id] = ok
 print("invalid shapes:", [k for k, v in validity.items() if not v])
 
-STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas", "efem", "cables")
+STATIC_GROUPS = ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "support", "pumps", "gas", "efem", "cables", "sig_cables")
 ROBOT_GROUPS = ("drive", "bellows", "drive_z", "theta1", "theta2", "hub", "upper_arm", "forearm", "wrist", "blade", "pads", "wafer")
 default_phi = G.ST[2]["angle_deg"]                       # PM1, half extended: a readable default pose
 TR, (t1, t2) = G.pose_transforms(default_phi, 0.5 * (D["r_ret"] + D["r_st"]))
@@ -156,6 +156,8 @@ for r in ALL:
         subgroup("Gas", "Gas box and process gas lines").addObject(o)
     elif r.group == "cables":
         subgroup("Cables", "Drive supply and CAN cables, gland, terminal box").addObject(o)
+    elif r.group == "sig_cables":
+        subgroup("SignalCables", "Gauge and valve cables, junction boxes").addObject(o)
     elif r.group == "efem":
         subgroup("EFEM", "Equipment front end module: enclosure, load ports, FOUPs, track robot").addObject(o)
     elif r.station:
@@ -471,8 +473,10 @@ for n in pm_ids:
     rb = D["gas_bend"]
     length = (zr - G.Z_GAS_SEAL) + run + (zr - (zb + D["gas_box_h"] - 30.0)) - 2 * (2 - math.pi / 2) * rb
     clamps = max(0, math.ceil(run / D["gas_span"]) - 1)
+    fitted = 1 if n == "PM3" else 0                       # gas_clamp_at: one clamp at the middle of the PM3 run
     gas["lines"][n] = {"length_mm": round(length, 1), "horizontal_run_mm": round(run, 1), "clamp_spacing_mm": D["gas_span"],
-                       "clamps_needed_on_the_run": clamps, "tube_mass_kg": round(by_id[f"gas_line_{n}"].Volume * MAT["SS316"]["rho"] * 1e-9, 3)}
+                       "clamps_needed_on_the_run": clamps, "clamps_fitted": fitted, "longest_free_run_mm": round(run / (fitted + 1), 1),
+                       "tube_mass_kg": round(by_id[f"gas_line_{n}"].Volume * MAT["SS316"]["rho"] * 1e-9, 3)}
     ln = by_id[f"gas_line_{n}"]
     near = [f"{n}/pm_lid"] + [f"{n}/pm_eye{i}" for i in (1, 2, 3)] + ["gas_stand", "PM2/pm_lid", "PM2/pm_eye1", "PM2/pm_eye2", "PM2/pm_eye3", "PM2/pm_gauge"]
     for b_ in dict.fromkeys(near):
@@ -483,6 +487,10 @@ for n in pm_ids:
             gas["clearance_mm"][f"gas_line_{n} to gas_line_{m}"] = round(ln.distToShape(by_id[f"gas_line_{m}"])[0], 3)
 for b_ in ("PM2/pm_vring", "PM2/pm_chamber", "PM2/stand", "PM2/pm_gauge", "PM1/pm_chamber", "PM1/stand", "fv_header"):
     gas["clearance_mm"][f"gas_box and stand to {b_}"] = round(min(by_id["gas_box"].distToShape(by_id[b_])[0], by_id["gas_stand"].distToShape(by_id[b_])[0]), 3)
+for a_ in ("gas_clamp", "gas_post"):
+    for b_ in ("gas_line_PM2", "PM2/pm_gas_adpt", "PM2/pm_eye1", "PM2/pm_eye2", "PM2/pm_eye3", "gas_line_PM1"):
+        gas["clearance_mm"][f"{a_} to {b_}"] = round(by_id[a_].distToShape(by_id[b_])[0], 3)
+gas["clamp_bore_to_tube_mm"] = round(by_id["gas_clamp"].distToShape(by_id["gas_line_PM3"])[0], 3)
 gas["box_side_to_pm2_viewport_ring_edge_mm"] = round(D["gas_box_y"] - 60.0, 1)
 gas["runs_over_box_top_mm"] = round(zr - (zb + D["gas_box_h"]), 1)
 gas["box_shell_mass_kg"] = round(by_id["gas_box"].Volume * MAT["SS304"]["rho"] * 1e-9, 2)
@@ -508,6 +516,21 @@ efem = {"wrist_reach_from_track_mm": ef_reach, "reach_limit_mm": D["efem_reach"]
         "smallest_gaps_mm": {k: v for v, k in sorted(ef_near)[:12]},
         "mass_kg": {a_: None for a_ in ()}}
 del efem["mass_kg"]
+door = {"t_open_s": D["door_t_open"], "t_close_s": D["door_t_close"], "l_move_mm": D["door_lmove"], "drop_mm": D["door_drop"]}
+for n in ll_ids:
+    a_ = next(s["angle_deg"] for s in G.ST if s["name"] == n)
+    op = G.rotz(G.door_gate(D["door_lmove"], -D["door_drop"], lug=False), a_)
+    rob = G.efem_robot_reach(n)
+    act = by_id[f"{n}/ll_door_act"]
+    door[n] = {k: round(v, 3) for k, v in {
+        "open_gate_to_enclosure_mm": op.distToShape(by_id["efem_enclosure"])[0], "open_gate_to_actuator_mm": op.distToShape(act)[0],
+        "open_gate_top_under_opening_mm": -60.0 - op.BoundBox.ZMax, "open_gate_to_robot_in_lock_mm": op.distToShape(rob)[0],
+        "actuator_to_robot_in_lock_mm": act.distToShape(rob)[0], "robot_in_lock_to_door_insert_mm": rob.distToShape(by_id[f"efem_frame_{n}"])[0],
+        "robot_in_lock_to_enclosure_mm": rob.distToShape(by_id["efem_enclosure"])[0],
+        "closed_gate_to_wall_opening_mm": by_id[f"{n}/ll_door"].distToShape(by_id["efem_enclosure"])[0],
+        "actuator_to_lock_stand_mm": act.distToShape(by_id[f"{n}/stand"])[0]}.items()}
+    door[n]["open_gate_interference"] = [r.id for r in cell if r.id != f"{n}/ll_door" and op.BoundBox.intersect(r.shape.BoundBox) and op.common(r.shape).Volume > 1e-3]
+efem["powered_door"] = door
 print("efem:", efem)
 # (2d-4) drive cables (design table: cables): laid length and mass of each cable, the supply voltage drop at the fuse
 # current, the bend radius against the 8 x D of the CAN cable, and the smallest gaps to the drive and the cell
@@ -528,6 +551,40 @@ cables = {"length_mm": cb_len,
           "bend_radius_mm": D["cab_bend"], "bend_radius_min_mm": 8 * D["cab_d"],
           "smallest_gaps_mm": {k: v for v, k in sorted(cb_near)[:12]}}
 print("cables:", cables)
+# (2d-5) gauge and valve signal cables (design table: sig_*): laid length, mass, bend radius against 6 x D, smallest gaps
+sig_pts = {"tc_sig_fr": G.tc_signal_points()["fr"], "tc_sig_cdg": G.tc_signal_points()["cdg"]}
+for s in G.ST:
+    src = G.PM_SIG if s["kind"] == "PM" else G.LL_SIG
+    for k, v in src.items():
+        sig_pts[f"{s['name']}/sig_{k}"] = [G._st(s["angle_deg"], *p) for p in v]
+
+
+def sig_length(pts):
+    L = sum((pts[i + 1] - pts[i]).Length for i in range(len(pts) - 1))
+    for i in range(1, len(pts) - 1):
+        th = (pts[i] - pts[i - 1]).getAngle(pts[i + 1] - pts[i])
+        L -= D["sig_bend"] * (2.0 * math.tan(th / 2) - th)
+    return L
+
+
+sig_len = {k: round(sig_length(v), 1) for k, v in sig_pts.items()}
+sig_near = []
+for a_ in [r.id for r in cell if r.group == "sig_cables"]:
+    bb = by_id[a_].BoundBox
+    bb.enlarge(40.0)
+    for k_, s_ in by_id.items():
+        if k_ != a_ and bb.intersect(s_.BoundBox):
+            d_ = by_id[a_].distToShape(s_)[0]
+            if d_ > 1e-6 or not (k_.split("/")[-1].startswith(("sig_", "tc_sig")) or k_.split("/")[-1] in
+                                  ("pm_gauge", "ll_gauge", "tc_gauge_fr", "tc_gauge_cdg", "pm_valve", "ll_rvalve", "stand", "tc_frame")):
+                sig_near.append((round(d_, 3), f"{a_} to {k_}"))
+sig_cables = {"n_cables": len(sig_len), "n_junction_boxes": len([r for r in cell if r.group == "sig_cables" and "jb" in r.id]),
+              "length_mm": sig_len, "total_length_m": round(sum(sig_len.values()) / 1000.0, 2),
+              "total_mass_kg": round(sum(sig_len.values()) * 1e-6 * D["sig_kg_km"], 3),
+              "bend_radius_mm": D["sig_bend"], "bend_radius_min_mm": round(6 * D["sig_d"], 1),
+              "smallest_gaps_mm": {k: v for v, k in sorted(sig_near)[:12]},
+              "note": "contact at the connector faces and the stand / frame faces under the boxes is by design and not listed"}
+print("signal cables:", sig_cables)
 # (2e) lid lifting (design table: lifting): mass and centre of mass of each lid as lifted, the vertical share of each eye
 # bolt from statics (sum F = W, sum F x = W x_c, sum F y = W y_c), the leg tension at the 45 deg sling limit against the
 # DIN 580 F3 rating, the NIOSH bound for a hand lift, and the gap from the TC sling legs (hook above the centre of mass,
@@ -646,7 +703,7 @@ env_clear = min(rob0.distToShape(G.rotz(tcb, a))[0] for a in range(0, 72, 6))
 checks = {"validity": {"shapes": len(validity), "invalid": [k for k, v in validity.items() if not v]},
           "assembly_fit": fit, "poses": poses, "drive": drv,
           "summary": {"poses_checked": n_pose, "poses_with_interference": len(poses), "max_interference_mm3": worst,
-                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "efem": efem, "cables": cables, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
+                      "slit_and_pin_clearance": clear, "pm_pumping_line_clearance": pumping, "roughing_clearance_mm": roughing, "gauge_clearance_mm": gauges, "gas_lines": gas, "efem": efem, "cables": cables, "signal_cables": sig_cables, "lid_lifting": lids, "rotation_clearance_to_tc_wall_mm": round(env_clear, 3),
                       "l_derivation": design.l_derivation(), "parts": len(ALL), "robot_parts": len(robot),
                       "elapsed_s": round(time.time() - t_start, 1)}}
 with open(os.path.join(HERE, "checks.json"), "w") as fh:

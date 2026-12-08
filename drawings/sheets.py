@@ -467,7 +467,7 @@ GA_ITEMS = [(1, 1, "Transfer chamber body", "-", "Al 6061-T6"), (2, 1, "Transfer
             (3, 5, "Slit valve, opening 336 × 50", "SMC XGTP class", "Al 6061-T6"), (4, 3, "Process chamber body", "-", "Al 6061-T6"),
             (5, 3, "Process chamber lid, gas inlet KF16", "ISO 2861", "Al 6061-T6"), (6, 3, "Showerhead", "-", "Al 6061-T6"),
             (7, 3, "Electrostatic chuck " + DIAM + "298, edge ring", "-", "Alumina 99.5 % / Al"), (8, 3, "Lift pin assembly, 3 pins", "-", "SS 304"),
-            (9, 2, "Load lock body", "-", "Al 6061-T6"), (10, 2, "Load lock lid", "-", "Al 6061-T6"), (11, 2, "Atmospheric door", "-", "Al 6061-T6"),
+            (9, 2, "Load lock body", "-", "Al 6061-T6"), (10, 2, "Load lock lid", "-", "Al 6061-T6"), (11, 2, "Powered door, L-motion (EFEM side)", "WRH-017, items 9, 10", "Al 6061-T6"),
             (12, 2, "Cassette elevator", "-", "SS 304"), (13, 2, "Wafer cassette, 25 slots, pitch 10", "SEMI E1.9 pitch", "Al 6061-T6"),
             (14, 1, "Transfer robot", "WRH-005", "see WRH-005"), (15, 53, "Wafer " + DIAM + "300", "SEMI M1", "Silicon"),
             (16, 1, "Transfer chamber frame, welded", "EN 10219-2 80 × 80 × 4", "S235JRH"),
@@ -529,7 +529,7 @@ def wrh001():
     sh.dim_lin(PA(rst - 149, D["chuck_z1"]), PA(rst + 149, D["chuck_z1"]), base=PA(rst, -120), angle=0, text=DIAM + "<>")
     # balloons, ISO 6433
     plan_items = [(1, (250, 395)), (3, rot(435, 200, ang["PM3"])), (4, rot(915, 0, ang["PM3"])), (7, rot(840, 0, ang["PM1"])),
-                  (9, rot(885, 100, ang["LL-B"])), (11, rot(912, -100, ang["LL-B"])), (13, rot(680, 164, ang["LL-B"])),
+                  (9, rot(885, 100, ang["LL-B"])), (11, rot(900, -100, ang["LL-B"])), (13, rot(680, 164, ang["LL-B"])),
                   (14, (-86, 122)), (15, (60, 700)), (21, rot(rst, -300, ang["PM3"])),
                   (22, (775.0, -360.0)), (24, rot(rst + D["ll_port_dx"], -347.3, ang["LL-A"])),     # backing pump; LL roughing line
                   (25, rot(660, 412, ang["PM3"])), (26, rot(690, 318, ang["PM1"]))]                   # PM gauge and its reducer
@@ -561,16 +561,17 @@ def wrh001():
                 "DN16 branches from the four turbopump outlets. Load-lock roughing: dry pump nXR90i in the gap at 198 deg; DN40 line "
                 "at z = -470 from a pneumatic angle valve DN40 under each load lock. Welded 304L tube 19.05 / 25.4 / 38.1 × 1.65, bends R = 2 × OD, ISO-KF "
                 "joints (clamps and centring rings not shown). Pump-down of one load lock to 1 hPa about 22.6 s (cad/design.py, roughing).",
-                "8  Gauges (envelopes, cables not shown): TC lid full-range PKR 361 (KF25) and capacitance CDG045D (KF16); each process "
+                "8  Gauges (envelopes): TC lid full-range PKR 361 (KF25) and capacitance CDG045D (KF16); each process "
                 "module a CDG045D on its KF40 side port through the reducer, the pressure for the pendulum valve; each load lock an "
-                "MKS 901P on a KF16 port in the +y side wall (cad/design.py, gauges).",
+                "MKS 901P on a KF16 port in the +y side wall. Gauge and valve cables (12 × LiYCY 8 × 0.25, 7 junction boxes): "
+                "3D model only (cad/design.py, gauges, sig_cables).",
                 "9  Hoist points: 3 eye bolts DIN 580 M8 per TC and PM lid, 3-leg sling at most 45 deg. TC lid 50.8 kg, PM lid with "
                 "showerhead 23.2 kg, both over the NIOSH hand-lift limit (cad/checks.json).",
                 "10  Process gas: one 316L line 6.35 × 0.89 per process module, from the gas box beside the PM2 viewport over the "
                 "lids at z = 480 to the lid inlet through a DN 16 ISO-KF / 1/4 in VCR adaptor (INFICON 211-362). Bends R19.05; "
-                "clamps every 914 at most, not modelled. The box 620 × 300 × 500 is an estimated envelope; gas sticks not modelled "
-                "(cad/design.py, gas).",
-                "11  EFEM in front of the load-lock doors (enclosure, 3 load ports, track robot): not shown here, see WRH-017. Drive supply and CAN cables: WRH-018."]
+                "clamps every 914 at most: one STAUFF clamp mid-way on the 1299 PM3 run, post on the PM2 lid (2 × M6). "
+                "Gas box 620 × 300 × 500: estimated envelope (cad/design.py, gas).",
+                "11  EFEM and powered load-lock doors: WRH-017. Drive cables: WRH-018."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in GA_ITEMS]
     m_tot = sum(MP[g]["mass_kg"] for g in ("transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "pm_pins", "ll_body", "ll_cassette", "drive", "hub",
                                            "upper_arm", "forearm", "wrist", "blade", "pads", "support", "pumps", "gas"))
@@ -599,13 +600,15 @@ def wrh001():
 
 # ================================================================================================ WRH-017 EFEM arrangement
 EF_ITEMS = [(1, 1, "EFEM enclosure, sheet 2 (envelope)", "estimate, cad/design.py", "SS 304"),
-            (2, 2, "Port frame 500 × 470 × 25", "-", "Al 6061-T6"),
+            (2, 2, "Door insert 500 × 470 × 25, open 380 × 360", "-", "Al 6061-T6"),
             (3, 3, "FOUP load port (envelope)", "TDK TAS300 Type-E4", "-"),
             (4, 3, "FOUP, 25 wafers (envelope)", "Entegris A300", "PC"),
             (5, 1, "Atmospheric robot, R / T / W / Z (envelope)", "Tazmo MTE-D (candidate)", "-"),
             (6, 1, "Robot track 1500 with carriage (envelope)", "estimate, cad/design.py", "Al 6061-T6"),
             (7, 1, "Fan filter unit 1500 × 800 × 250 (envelope)", "estimate, cad/design.py", "SS 304"),
-            (8, 2, "Load lock with atmospheric door", "WRH-001, items 9 to 13", "see WRH-001")]
+            (8, 2, "Load lock", "WRH-001, items 9 to 13", "see WRH-001"),
+            (9, 2, "Door gate 440 × 420 × 20, L-motion", "VAT series 07.0 type", "Al 6061-T6"),
+            (10, 2, "Door actuator (envelope)", "estimate, cad/design.py", "-")]
 
 
 def wrh017():
@@ -635,7 +638,7 @@ def wrh017():
     # balloons, ISO 6433
     for n, c, t in ((1, (-1000, -1450), (-hw, -1450)), (3, (-1000, -2200), (-pitch - 200, -2240)), (4, (-1000, -1950), (-pitch - 150, -1950)),
                     (5, (1100, -1130), (90, -1290)), (6, (1100, -1500), (700, -1330)), (2, (1100, -560), (700, -660)),
-                    (8, (1100, -330), (600, -500))):
+                    (8, (1100, -330), (600, -500)), (9, (-1000, -700), rot(935, 120, 234.0)), (10, (-1000, -1000), rot(1040, -30, 234.0))):
         balloon(sh, n, PL(*c), PL(*t))
     for n, c, t in ((7, (-600, 1150), (-960, 1125)), (1, (-600, 800), (-900, 760)), (5, (-1500, 520), (-1250, 70)),
                     (8, (-350, 680), (-480, 380))):
@@ -645,13 +648,15 @@ def wrh017():
                 "2  Every EFEM part is an envelope. Load port: TDK TAS300 Type-E4 leaflet (July 2018): width 472, 493 in front of the BOLTS "
                 "plane, horizontal datum plane 900 above the floor, BOLTS opening 416 × 1189. FOUP: Entegris A300, 426 × 355 × 338, 8.2 kg "
                 "with 25 wafers. Load-port pitch 505 is an estimate (cad/design.py, efem).",
-                "3  Robot: Tazmo MTE-D as a candidate, arm reach 480, Z stroke 330, independent wrist axis W; body and link sizes are "
+                "3  Robot: Tazmo MTE-D as a candidate, arm reach 480 (excluding the end effector), Z stroke 330, independent wrist axis W; body and link sizes are "
                 "estimates. It rides a track at y = -1250 because the load-lock axes diverge at 72 deg. Wrist to wafer centre 300.",
                 "4  Reach from the track line to the wrist: 457.2 at a load lock (wafer at the cassette centre), 457.5 at a docked FOUP; "
                 "track stroke needed 1152 of 1200. A wafer turns about the wrist on R450 inside the 916 deep enclosure (cad/checks.json, efem).",
-                "5  The two rear walls lie on the outer door planes of the load locks (r = 925); a 25 frame closes each to the lock body. "
-                "The hinged doors are the manual doors of WRH-001; a powered door, the robot end effector, wafer mapping, an aligner, "
-                "the enclosure frame and the facility connections are not modelled."]
+                "5  The two rear walls lie on the planes r = 925 of the load locks; a 25 door insert closes each to the lock body. "
+                "Powered door on the EFEM side of each lock: gate 440 × 420 × 20 sealing on the insert, L-motion 25 off the seal "
+                "and 400 down (VAT series 07.0 type, open and close at most 1 s each); open gate 23 from the wall, actuator 90 from "
+                "the robot reaching into the lock. The end effector, wafer mapping, an aligner, the enclosure frame and the "
+                "facility connections are not modelled."]
     parts = [[str(n), str(q), des, ref, mat] for (n, q, des, ref, mat) in EF_ITEMS]
     mcp = {"title": {"title": "EFEM ARRANGEMENT", "subtitle": "Enclosure, 3 load ports, track robot; front end of WRH-001",
                      "drawing_no": "WRH-017", "scale": "1:10", "material": "see parts list", "mass": f"{MP['efem']['mass_kg']:.0f} kg",

@@ -64,8 +64,10 @@ Optional arm compliance is one lightly damped in-plane mode excited by the comma
 \subsection{Cluster tool and throughput}
 A discrete-event model executes robot visits: rotate the shortest way while the slit valve opens
 (1.0\,s), then extend, Z and retract per handoff. The single-arm robot uses a backward dispatching rule;
-the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Load locks vent and pump
-in 16\,s each \cite{R8} once their 25 wafers are back. Throughput is bounded by
+the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Once its 25 wafers are back,
+a load lock vents in 16\,s \cite{R8}, opens its EFEM door (1\,s, VAT series 07.0), exchanges the lot
+with the FOUP in 60\,s (one lumped time: the EFEM robot speed is not published), closes the door
+(1\,s) and pumps down in 22.6\,s, the time derived for the cell's own pump and DN40 line. Throughput is bounded by
 \begin{equation}
 \mathrm{WPH} \le \min\!\left(\frac{3600\,n_{PM}}{t_{proc}+t_{exch}},\ \frac{3600}{t_{robot}}\right)
 \end{equation}
@@ -149,7 +151,7 @@ $(r_{sens}-r_{st})\,\delta\varphi$ into a placement error of the opposite sign.
 \end{figure}
 
 \section{CAD model, structure and drawings}
-The cell and robot are a FreeCAD 1.0 model of 491 parts (200 in the robot) built from a design table in
+The cell and robot are a FreeCAD 1.0 model of 514 parts (200 in the robot) built from a design table in
 which every dimension has a source: SEMI M1 wafer with its notch, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot
 pitch, ISO 15 bearings 61806/61804 at the joints, ISO 4762/10642 screws, ISO-KF and ISO-K ports, CoorsTek AD-995 alumina
 and Al 6061-T6. The arm is a belt-slaved two-link arm: steel bands over pulleys 1:1 in the upper arm and 1:2 in the forearm
@@ -157,7 +159,7 @@ keep the blade radial. Two findings changed the simulator. First, a real wrist s
 150\,mm in front of it the forearm end and the wrist flange would run under the wafers below in a 10\,mm pitch cassette, so
 $d_w$ was set to 190\,mm (forearm end 8.2\,mm outside them) with $L_1=L_2=300$\,mm
 (elbow 178.1\,deg folded, 70.5\,deg stretched).
-Boolean checks found no interference in the assembly (2003 touching pairs, thread engagement
+Boolean checks found no interference in the assembly (2113 touching pairs, thread engagement
 excluded) and none over 212 working poses including the wafers in the cassettes and on the lift pins;
 the tightest clearances are 2.7\,mm from the blade to the wafer below and
 2.2\,mm from the carried wafer to the wafer above in the load lock, and 3.0\,mm
@@ -216,7 +218,7 @@ Measure first: the pad friction coefficient on real wafers in vacuum (it scales 
 natural frequency and damping (residual vibration, Fig.~8 in the repository), and the AWC sensor latency and jitter.
 
 \section*{Data provenance and assumptions}
-Parameter sources by class: design 30, scenario 5, estimate 4, CAD 4, patent 3, standard 2, open data 1, study 1, datasheet 1. Estimates (marked $^*$):
+Parameter sources by class: design 29, scenario 5, estimate 4, CAD 4, datasheet 3, standard 2, patent 2, open data 1, study 1, derived 1, no data 1. Estimates (marked $^*$):
 kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
 from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
 relative to the blade, Z acceleration on the normal force, motor electrical dynamics and current control, bearing and
@@ -258,9 +260,11 @@ Process time PM1 & 60 & s & design: recipe time \\
 Process time PM2 & 60 & s & design: recipe time \\
 Process time PM3 & 60 & s & design: recipe time \\
 Slit valve open or close time & 1 & s & design: pneumatic gate valve stroke \\
-Load-lock pump-down time & 16 & s & patent: load-lock pump-down \textasciitilde{}16 s, US 7,059,817 B2 [R8] \\
+Load-lock pump-down time & 22.6 & s & derived: pump-down of the load lock to 1 hPa through its DN40 line with the nXR90i, 22.6 s for LL-B (the longer line) and 22.1 s for LL-A (cad/design.py, ll\_pumpdown); was 16 s from US 7,059,817 B2 [R8] \\
 Load-lock vent time & 16 & s & patent: load-lock vent \textasciitilde{}16 s, US 7,059,817 B2 [R8] \\
-Atmospheric exchange time per lot & 60 & s & design: EFEM is out of scope; one lumped time \\
+Load-lock door open time (EFEM side) & 1 & s & datasheet: VAT series 07.0 HV transfer door insert with LINVAT, actuation time opening $\le$ 1 s (vatgroup.com product page); opens after venting (opening differential $\le$ 0.1 bar) \\
+Load-lock door close time (EFEM side) & 1 & s & datasheet: VAT series 07.0 HV transfer door insert with LINVAT, actuation time closing $\le$ 1 s (vatgroup.com product page) \\
+EFEM exchange time per lot (doors open) & 60 & s & no data: EFEM robot cycle time (the Tazmo MTE-D page and the MTQ-D outline drawing give no speeds); one lumped time for the EFEM robot to unload 25 processed wafers to the FOUP and load 25 new ones, project placeholder \\
 Load-lock capacity & 25 & wafers & design: one 25-slot cassette per load lock \\
 Wafers per run & 50 & wafers & design: two lots \\
 Pre-position robot while waiting & On &  & design: robot parks at the next PM to finish \\

@@ -8,7 +8,7 @@
         "displayed_text": "493",
         "displayed_value": 493.0,
         "geometric_value": null,
-        "handle": "3AB",
+        "handle": "3EF",
         "layer": "DIM",
         "measurement": 493.0,
         "reason": "a measured point lies on no feature",
@@ -18,9 +18,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "3AB"
+        "3EF"
       ],
-      "message": "Dimension 3AB (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 3EF (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     },
     {
@@ -31,7 +31,7 @@
         "displayed_text": "900",
         "displayed_value": 900.0,
         "geometric_value": null,
-        "handle": "3BA",
+        "handle": "3FE",
         "layer": "DIM",
         "measurement": 899.9999999999998,
         "reason": "a measured point lies on no feature",
@@ -41,9 +41,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "3BA"
+        "3FE"
       ],
-      "message": "Dimension 3BA (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 3FE (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     },
     {
@@ -54,7 +54,7 @@
         "displayed_text": "338",
         "displayed_value": 338.0,
         "geometric_value": null,
-        "handle": "3D8",
+        "handle": "41C",
         "layer": "DIM",
         "measurement": 338.0,
         "reason": "a measured point lies on no feature",
@@ -64,9 +64,9 @@
       },
       "focus": "dimension_truth",
       "handles": [
-        "3D8"
+        "41C"
       ],
-      "message": "Dimension 3D8 (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
+      "message": "Dimension 41C (Model): not checked against geometry (unknown: a measured point lies on no feature) - never a pass",
       "severity": "info"
     }
   ],
@@ -85,10 +85,10 @@
     "content_check": "acceptance",
     "counts": {
       "reopened": {
-        "Model": 1054
+        "Model": 1144
       },
       "source": {
-        "Model": 1054
+        "Model": 1144
       }
     },
     "differences": [],
@@ -99,10 +99,10 @@
     "summary": {
       "added": 0,
       "changed": 0,
-      "new_entities": 1054,
-      "old_entities": 1054,
+      "new_entities": 1144,
+      "old_entities": 1144,
       "removed": 0,
-      "unchanged": 1054
+      "unchanged": 1144
     },
     "tolerance": 1e-06
   },
@@ -121,14 +121,14 @@
         "detail": {
           "real_dim_count": 9,
           "sample_handles": [
-            "4B9",
-            "4D2",
-            "4E1",
-            "4E2",
-            "4EA"
+            "507",
+            "520",
+            "52A",
+            "539",
+            "53A"
           ]
         },
-        "message": "5 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "message": "7 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
         "severity": "warning"
       }
     ],

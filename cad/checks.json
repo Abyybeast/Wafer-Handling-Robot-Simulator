@@ -1,13 +1,13 @@
 {
  "validity": {
-  "shapes": 491,
+  "shapes": 514,
   "invalid": []
  },
  "assembly_fit": {
-  "pairs_tested": 2003,
+  "pairs_tested": 2113,
   "thread_engagement": 203,
   "interference": [],
-  "elapsed_s": 34.2
+  "elapsed_s": 23.0
  },
  "poses": [],
  "drive": {
@@ -53,7 +53,7 @@
    "brake_Nm": 2.0,
    "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
   },
-  "elapsed_s": 31.4
+  "elapsed_s": 21.6
  },
  "summary": {
   "poses_checked": 212,
@@ -201,10 +201,10 @@
    "PM3/pm_gauge to PM3/pm_lid": 166.016,
    "PM3/pm_gauge to PM2/pm_chamber": 194.947,
    "LL-A/ll_gauge to LL-A/ll_lid": 96.649,
-   "LL-A/ll_gauge to LL-A/ll_door": 121.947,
+   "LL-A/ll_gauge to LL-A/ll_door": 145.794,
    "LL-A/ll_gauge to LL-B/ll_chamber": 380.54,
    "LL-B/ll_gauge to LL-B/ll_lid": 96.649,
-   "LL-B/ll_gauge to LL-B/ll_door": 121.947,
+   "LL-B/ll_gauge to LL-B/ll_door": 145.794,
    "LL-B/ll_gauge to PM3/pm_chamber": 364.978
   },
   "gas_lines": {
@@ -214,6 +214,8 @@
      "horizontal_run_mm": 901.9,
      "clamp_spacing_mm": 914.0,
      "clamps_needed_on_the_run": 0,
+     "clamps_fitted": 0,
+     "longest_free_run_mm": 901.9,
      "tube_mass_kg": 0.163
     },
     "PM2": {
@@ -221,6 +223,8 @@
      "horizontal_run_mm": 580.0,
      "clamp_spacing_mm": 914.0,
      "clamps_needed_on_the_run": 0,
+     "clamps_fitted": 0,
+     "longest_free_run_mm": 580.0,
      "tube_mass_kg": 0.124
     },
     "PM3": {
@@ -228,6 +232,8 @@
      "horizontal_run_mm": 1299.3,
      "clamp_spacing_mm": 914.0,
      "clamps_needed_on_the_run": 1,
+     "clamps_fitted": 1,
+     "longest_free_run_mm": 649.6,
      "tube_mass_kg": 0.211
     }
    },
@@ -267,8 +273,21 @@
     "gas_box and stand to PM2/pm_gauge": 279.0,
     "gas_box and stand to PM1/pm_chamber": 517.868,
     "gas_box and stand to PM1/stand": 623.449,
-    "gas_box and stand to fv_header": 317.3
+    "gas_box and stand to fv_header": 317.3,
+    "gas_clamp to gas_line_PM2": 146.057,
+    "gas_clamp to PM2/pm_gas_adpt": 151.959,
+    "gas_clamp to PM2/pm_eye1": 368.464,
+    "gas_clamp to PM2/pm_eye2": 173.042,
+    "gas_clamp to PM2/pm_eye3": 212.841,
+    "gas_clamp to gas_line_PM1": 713.34,
+    "gas_post to gas_line_PM2": 138.067,
+    "gas_post to PM2/pm_gas_adpt": 124.499,
+    "gas_post to PM2/pm_eye1": 334.116,
+    "gas_post to PM2/pm_eye2": 128.486,
+    "gas_post to PM2/pm_eye3": 171.368,
+    "gas_post to gas_line_PM1": 702.593
    },
+   "clamp_bore_to_tube_mm": 0.05,
    "box_side_to_pm2_viewport_ring_edge_mm": 140.0,
    "runs_over_box_top_mm": 80.0,
    "box_shell_mass_kg": 20.49
@@ -296,12 +315,42 @@
     "efem_frame_LL-B to LL-B/ll_lid": 0.0,
     "efem_enclosure to LL-A/stand": 5.0,
     "efem_enclosure to LL-B/stand": 5.0,
-    "efem_frame_LL-A to LL-A/ll_door": 7.0,
-    "efem_frame_LL-B to LL-B/ll_door": 7.0,
-    "efem_enclosure to LL-A/ll_door": 10.0,
-    "efem_enclosure to LL-B/ll_door": 10.0,
+    "efem_enclosure to LL-A/sig_jb": 23.485,
+    "LL-A/ll_door to LL-A/ll_chamber": 25.0,
+    "LL-B/ll_door to LL-B/ll_chamber": 25.0,
     "efem_enclosure to LL-A/foot3": 25.0,
-    "efem_enclosure to LL-A/foot4": 25.0
+    "efem_enclosure to LL-A/foot4": 25.0,
+    "efem_enclosure to LL-A/ll_chamber": 25.0
+   },
+   "powered_door": {
+    "t_open_s": 1.0,
+    "t_close_s": 1.0,
+    "l_move_mm": 25.0,
+    "drop_mm": 400.0,
+    "LL-A": {
+     "open_gate_to_enclosure_mm": 23.0,
+     "open_gate_to_actuator_mm": 5.0,
+     "open_gate_top_under_opening_mm": 10.0,
+     "open_gate_to_robot_in_lock_mm": 140.0,
+     "actuator_to_robot_in_lock_mm": 90.0,
+     "robot_in_lock_to_door_insert_mm": 130.077,
+     "robot_in_lock_to_enclosure_mm": 98.536,
+     "closed_gate_to_wall_opening_mm": 3.0,
+     "actuator_to_lock_stand_mm": 96.509,
+     "open_gate_interference": []
+    },
+    "LL-B": {
+     "open_gate_to_enclosure_mm": 23.0,
+     "open_gate_to_actuator_mm": 5.0,
+     "open_gate_top_under_opening_mm": 10.0,
+     "open_gate_to_robot_in_lock_mm": 140.0,
+     "actuator_to_robot_in_lock_mm": 90.0,
+     "robot_in_lock_to_door_insert_mm": 116.714,
+     "robot_in_lock_to_enclosure_mm": 138.757,
+     "closed_gate_to_wall_opening_mm": 3.0,
+     "actuator_to_lock_stand_mm": 96.509,
+     "open_gate_interference": []
+    }
    }
   },
   "cables": {
@@ -331,6 +380,43 @@
     "cab_gland to pcb": 1.0,
     "cab_can to cab_pwr": 1.3
    }
+  },
+  "signal_cables": {
+   "n_cables": 12,
+   "n_junction_boxes": 7,
+   "length_mm": {
+    "tc_sig_fr": 1111.8,
+    "tc_sig_cdg": 1150.1,
+    "LL-A/sig_gauge": 672.6,
+    "LL-A/sig_valve": 295.7,
+    "LL-B/sig_gauge": 672.6,
+    "LL-B/sig_valve": 295.7,
+    "PM1/sig_gauge": 1044.0,
+    "PM1/sig_valve": 656.9,
+    "PM2/sig_gauge": 1044.0,
+    "PM2/sig_valve": 656.9,
+    "PM3/sig_gauge": 1044.0,
+    "PM3/sig_valve": 656.9
+   },
+   "total_length_m": 9.3,
+   "total_mass_kg": 0.679,
+   "bend_radius_mm": 45.0,
+   "bend_radius_min_mm": 42.6,
+   "smallest_gaps_mm": {
+    "tc_sig_cdg to tc_sig_jb_cdg": 0.114,
+    "tc_sig_fr to tc_sig_jb_fr": 0.114,
+    "tc_sig_jb_cdg to tc_sig_cdg": 0.114,
+    "tc_sig_jb_fr to tc_sig_fr": 0.114,
+    "LL-A/sig_gauge to LL-A/sig_jb": 0.45,
+    "LL-A/sig_jb to LL-A/sig_gauge": 0.45,
+    "LL-A/sig_jb to LL-A/sig_valve": 0.45,
+    "LL-A/sig_valve to LL-A/sig_jb": 0.45,
+    "LL-B/sig_gauge to LL-B/sig_jb": 0.45,
+    "LL-B/sig_jb to LL-B/sig_gauge": 0.45,
+    "LL-B/sig_jb to LL-B/sig_valve": 0.45,
+    "LL-B/sig_valve to LL-B/sig_jb": 0.45
+   },
+   "note": "contact at the connector faces and the stand / frame faces under the boxes is by design and not listed"
   },
   "lid_lifting": {
    "TC": {
@@ -385,9 +471,9 @@
    },
    "PM2": {
     "parts": 6,
-    "mass_kg": 23.302,
+    "mass_kg": 23.3,
     "com_mm": [
-     0.0,
+     -0.0,
      680.0,
      331.7
     ],
@@ -398,8 +484,8 @@
     ],
     "leg_tension_N": [
      107.8,
-     107.8,
-     107.8
+     107.7,
+     107.7
     ],
     "F3_utilisation": 0.154,
     "niosh_rwl_max_kg": 20.54,
@@ -435,8 +521,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 491,
+  "parts": 514,
   "robot_parts": 200,
-  "elapsed_s": 565.5
+  "elapsed_s": 401.2
  }
 }

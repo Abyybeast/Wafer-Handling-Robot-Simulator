@@ -25,7 +25,7 @@
     "report": {
       "filename": "acceptance.json",
       "format": "json",
-      "sha256": "e52751504cfda95bc71d59227b6655a6a9b68af62608593952c2be03e1fd3a63",
+      "sha256": "1caee7e716687b16d27bc39159de012b890511502b963f19dd6579ec0e6b7086",
       "size_bytes": 5946,
       "status": "created"
     },
@@ -38,22 +38,22 @@
     {
       "filename": "drawing.dxf",
       "format": "dxf",
-      "sha256": "123ae38e57d5d46700ce866aee9e9012b458af7e26f6b5a43521d4d979c159cb",
-      "size_bytes": 185866,
+      "sha256": "4e0109028266bc66c09e3796e0248436c864018bef34a7aa2ab8d1f4d9a98e17",
+      "size_bytes": 185868,
       "status": "created"
     },
     {
       "filename": "drawing.pdf",
       "format": "pdf",
-      "sha256": "490f48eaa9bb6ce723892368099e5078e64012a238b7bed8e6522959f16c5d7d",
-      "size_bytes": 547943,
+      "sha256": "1b24854ccd66e7aa3df8121c2dfc8dd9fa6bd2513102db24b6ea6b7762455b51",
+      "size_bytes": 547955,
       "status": "created"
     },
     {
       "filename": "preview.png",
       "format": "png",
-      "sha256": "3b84c0cc55f6d2b8c4a7687d9052eda82bb9b968db0d91550697520b75a569bb",
-      "size_bytes": 49663,
+      "sha256": "00f4588468aff8d460492d08f3f8ea4b69414817a744fd4d8678daae75fda0f1",
+      "size_bytes": 49661,
       "status": "created"
     }
   ],
@@ -351,14 +351,14 @@
     "document_id": "adab7086e34a4fa19b708b9e70167341",
     "name": "WRH-018_final.dxf",
     "path": "D:\\Wafer Handling\\drawings\\src\\WRH-018_final.dxf",
-    "revision": 1
+    "revision": 2
   },
   "dxf_export": {
     "dxf_version": "AC1032",
     "method": "ezdxf.write",
     "repointed": false
   },
-  "generated_at": "2026-12-04T16:59:59.515654+00:00",
+  "generated_at": "2026-12-08T18:10:47.806656+00:00",
   "git_sha": null,
   "min_score": 90.0,
   "parity": {
@@ -425,7 +425,7 @@
       "Layout1"
     ]
   },
-  "report_hash": "e52751504cfda95bc71d59227b6655a6a9b68af62608593952c2be03e1fd3a63",
+  "report_hash": "1caee7e716687b16d27bc39159de012b890511502b963f19dd6579ec0e6b7086",
   "requested_formats": [
     "dxf",
     "pdf",
@@ -450,13 +450,13 @@
   "status": "success",
   "strict_critique": false,
   "timings_ms": {
-    "acceptance_ms": 953.41,
-    "export_dxf_ms": 437.15,
-    "export_pdf_ms": 13912.03,
-    "export_png_ms": 3394.67,
-    "source_ms": 950.46,
-    "total_ms": 25741.56,
-    "validation_ms": 4802.56
+    "acceptance_ms": 230.8,
+    "export_dxf_ms": 65.14,
+    "export_pdf_ms": 3304.34,
+    "export_png_ms": 1566.03,
+    "source_ms": 193.74,
+    "total_ms": 7552.14,
+    "validation_ms": 2039.07
   },
   "validation_artifact": {
     "filename": "validation.json",
