@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-11T09:33:24.832Z",
+        "reason": "user asked in chat for Helvetica or Arial (factory-standard font)"
+      }
+    ]
+  }
+}

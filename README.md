@@ -46,6 +46,71 @@ What the model shows:
   on its own wrong target), slip shows as jumps after a friction change, and theta encoder drift as a linear
   tangential trend at every PM.
 
+## Host control over SECS/GEM
+
+The robot model also runs as a virtual tool that a host drives over SECS/GEM, the protocol a fab's host
+system uses to start lots on real equipment and collect their events and alarms.
+
+```mermaid
+flowchart LR
+  subgraph EQ["Equipment process (virtual tool)"]
+    M["wafer_sim.cluster<br/>robot + cluster model"] --> G["wafer_gem.gem_model<br/>events, alarms, IDs,<br/>fault rules"]
+    G --> A["wafer_gem.adapter<br/>WhrEquipment (secsgem)<br/>HSMS passive :5000"]
+  end
+  A <-- "HSMS / SECS-II<br/>S1F3 S2F33/35/37 S2F41<br/>S5F1 S5F3 S6F11" --> H
+  subgraph HO["Host process"]
+    H["wafer_gem.adapter<br/>WhrHost, HSMS active"] --> S["wafer_gem.host<br/>log every message"]
+    S --> DB[("SQLite<br/>messages, events,<br/>alarms, SV, commands")]
+    S --> W["host console<br/>PySide6 + VTK desktop app,<br/>S2F41 commands"]
+  end
+```
+
+- `gem_model` holds every ID and turns each step of the cluster model into GEM events. It imports no
+  communication library, so the fault rules are tested without a network. `adapter` is the only module that
+  imports secsgem (pinned to 0.3.0, which its author labels work in progress).
+- **GEM model:** 10 status variables (SVID 1101 to 1110; 1001 to 1005 are secsgem's own clock, control state and
+  alarm lists), 11 data values, 4 equipment constants (AccelMax, PadMuStatic, SlipAwarePlanner, SimSpeed),
+  9 collection events (LotStarted, WaferPicked, WaferPlaced, LotCompleted, SlipRiskHigh, ControlStateChanged,
+  AlarmSet, AlarmCleared, RemoteCommandDone), 5 alarms and 7 remote commands (START, STOP, PAUSE, RESUME, ABORT,
+  SET_ARM_MODE, and INJECT_FAULT, which exists only in the emulator). Remote commands are accepted in
+  ONLINE-REMOTE only.
+- **Alarms are the fault signatures:** 5001 WaferOffCenter (AWC radial > 0.3 mm), 5002 WaferSlipDetected (slip >
+  0.1 mm or wafer lost), 5003 PositionError (> 0.1 mm), 5004 ThetaDriftSuspected (same-sign tangential AWC offset
+  at two or more PMs, radial small), 5005 FrictionMarginLow (a loaded move above 80 % of μ_s g). The host
+  diagnoses a lot from the pattern of its alarms, root cause first: a slipped wafer also arrives off centre,
+  and drift also misplaces wafers. 10 of 10 fault runs (4 faults and nominal, single- and dual-arm) are
+  diagnosed correctly. With the slip-aware planner off, a nominal lot raises 5005 at once: loaded rotations
+  use 83 % of μ_s g.
+- **Pad friction** is still the literature value μ_s = 0.30. With the planner on, throughput is 135.7 WPH at
+  μ_s = 0.15, 139.6 at 0.30 and flat above 0.33 (PM-bound), so a low measured value costs 3 % at most.
+  [`rig/pad_friction/PROCEDURE.md`](rig/pad_friction/PROCEDURE.md) is the tilting-plane procedure (μ = tan θ,
+  n ≥ 10 for new and worn pads, design value mean − 2σ) and `mu_from_tilt.py` the analysis. No measurement yet.
+
+Run the tool and the host console in one process: double-click `WHR Control.bat` (or the `WHR Control.lnk`
+shortcut with the app icon, made per machine by `python tools/make_launcher.py`), or
+
+```bash
+python -m wafer_gem demo
+```
+
+The host console (`wafer_gem/console/`) is a PySide6 desktop app. The Overview page shows the FreeCAD model of the
+cell in VTK, with the arm moved from the WaferPicked and WaferPlaced events through the same inverse kinematics as the
+simulator, and the PM lid rings coloured by state (orange processing, green done, red alarm). Callout cards for
+throughput, friction margin and the last placement error sit beside the model, never over it
+(`tests/test_console.py` checks this). The right column holds lot control (S2F41 START, PAUSE, RESUME, STOP, ABORT,
+SET_ARM_MODE, INJECT_FAULT, and SimSpeed through S2F15), lot progress with the diagnosis, and alarms and events. The
+other pages are Lots (placement error and AWC charts, lot history), Alarms (diagnosis, history, definitions), SECS log
+(every message with a filter, CSV export of each SQLite table) and Equipment (constants, status variables, the GEM
+model). A window smaller than 1240 x 820 scrolls.
+
+Or one lot without communication, with the diagnosis:
+
+```bash
+python -m wafer_gem lot --fault DRIFT --arm DUAL
+```
+
+`python -m wafer_gem equipment` and `python -m wafer_gem host --address <ip>` run the two sides apart.
+
 ## CAD, structure and drawings
 
 The cell and robot were designed in **FreeCAD 1.0** from a design table in which every dimension has a source
@@ -306,6 +371,8 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 | `web/`, `docs/` | Interactive simulator: page sources in `web/`, the built one-file page `docs/index.html`, demo video | `docs/index.html` |
 | `sim/` | Provisional physics-sim lab: the simulator plus an Electronics tab (DC IR drop on the routed board) and a beam cross-check of the FE case | `sim/lab.html` |
 | `studies/`, `report/` | Batch studies (`run_all.py`), the technical report and its figures | `report/report.pdf` |
+| `wafer_gem/` | SECS/GEM virtual tool: GEM model and fault rules, secsgem adapter, host service with SQLite log, desktop host console | `python -m wafer_gem demo` |
+| `rig/` | Pad friction rig: tilting-plane procedure and analysis script | `rig/pad_friction/PROCEDURE.md` |
 | `tests/` | pytest suite and the golden cases shared with the web page | |
 | `tools/` | `record_demo.js` (video and GIF) | |
 

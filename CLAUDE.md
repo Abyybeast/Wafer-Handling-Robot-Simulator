@@ -9,7 +9,9 @@ model of the cell, robot and drive unit, CalculiX FE studies, ISO drawings, and 
 
 - Everything written to files is in English: code, comments, plots, drawings, reports, the web page. Talk to the user in
   Indonesian.
-- Interactive pages look like MATLAB (figure windows, axes with grids, toolstrip-style controls).
+- Interactive simulators look like MATLAB (figure windows, axes with grids, toolstrip-style controls). Control
+  consoles (the SECS/GEM host console in `wafer_gem/console/`) are PySide6 desktop apps in product style: light warm
+  cards, one orange accent, Helvetica/Arial, the FreeCAD model in the centre, and no text over the model.
 - Do not invent data. Every dimension in `cad/design.py` carries its source: a standard, a datasheet, a vendor
   catalogue, a patent, a design choice with its reason, or a derivation with its formula. A new dimension gets a row
   there first. Label estimates as estimates.
@@ -53,7 +55,7 @@ Run that from the repository root. Run the KiCad scripts under WSL2 Ubuntu 24.04
 
 ## Checks before calling anything done
 
-- `python -m pytest` passes (100 tests on 2026-12-09).
+- `python -m pytest` passes (119 tests on 2026-12-11).
 - `cad/checks.json`: no interference, all shapes valid.
 - Every delivered sheet: requirements pass in `acceptance.json`, 0 critique errors, 0 overlaps.
 - Board: `pcb/wrh-e01/drc.json` shows 0 violations and 0 unconnected.

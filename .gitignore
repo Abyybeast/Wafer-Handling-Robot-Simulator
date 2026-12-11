@@ -18,3 +18,7 @@ pcb/wrh-e01/route_report-pw*.json
 pcb/wrh-e01/route_report-fr*.json
 sim/lab.html
 .claude/launch.json
+
+# per-machine shortcut (absolute paths), made by tools/make_launcher.py
+WHR Control.lnk
+.impeccable/hook.cache.json

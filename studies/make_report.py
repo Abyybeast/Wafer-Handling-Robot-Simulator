@@ -37,6 +37,65 @@ def f(x, d=1):
     return f"{x:.{d}f}"
 
 
+gem = R.get("gem")
+mu = R.get("wph_mu")
+if gem:
+    _names = {"NONE": "None", "TEACH": "Mis-teach PM2", "OFFCENTER": "Off-centre wafers", "PADWEAR": "Pad wear",
+              "DRIFT": "Encoder drift"}
+    _rows = []
+    for r in gem["rows"]:
+        if r["arm"] != "SINGLE":
+            continue
+        d = next(x for x in gem["rows"] if x["fault"] == r["fault"] and x["arm"] == "DUAL")
+        t1 = "--" if r["first_t_s"] is None else f"{r['first_t_s']:.1f}"
+        t2 = "--" if d["first_t_s"] is None else f"{d['first_t_s']:.1f}"
+        alids = ", ".join(str(a) for a in r["alarms"]) or "none"
+        _rows.append(f"{_names[r['fault']]} & {alids} & {t1} / {t2} & {esc(r['diagnosis'])} & "
+                     f"{'yes' if r['ok'] and d['ok'] else 'no'}\\\\")
+    n_ok = sum(1 for r in gem["rows"] if r["ok"])
+    gem_tex = rf"""
+A virtual tool lets the robot model be run the way a fab runs it: from a host over SECS/GEM. The package
+\texttt{{wafer\_gem}} has three layers. \texttt{{gem\_model}} turns each step of the cluster model into GEM events and
+alarms and holds every ID; it imports no communication library, so the fault logic is tested without a network.
+\texttt{{adapter}} is the only module that imports secsgem 0.3.0: the equipment side registers {gem['n_sv']} status
+variables, {gem['n_dv']} data values, {gem['n_ec']} equipment constants, {gem['n_ce']} collection events, {gem['n_alarm']}
+alarms and {gem['n_rcmd']} remote commands, listens passively on HSMS (SEMI E37) and paces the model by the constant
+SimSpeed. \texttt{{host}} connects actively, sends S1F13, clears and defines one report per event (S2F33, S2F35, S2F37),
+enables every alarm (S5F3), polls the status variables with S1F3 four times a second and logs every message, event,
+alarm and command to SQLite. A desktop host console (PySide6, VTK) shows the FreeCAD model of the cell with the arm
+moved from the transfer events, the placement errors, the AWC readings and the alarms, and sends S2F41 commands.
+
+The alarms are the fault signatures of Table~\ref{{tab:faults}}, turned into rules on the AWC and placement data:
+5001 WaferOffCenter (AWC radial $>$ 3 tol), 5002 WaferSlipDetected (slip $>$ tol, or wafer lost), 5003 PositionError
+(error $>$ tol), 5004 ThetaDriftSuspected (the last three PM puts at two or more PMs show the same sign of tangential
+offset above tol/2 with radial below tol/2) and 5005 FrictionMarginLow (a loaded move above 1/margin of $\mu_s g$).
+The first alarm is not always the cause: a slipped wafer also arrives off centre, and drift also misplaces wafers. The
+host therefore diagnoses from the pattern of a lot's alarms, root-cause alarms first.
+
+\begin{{table}}[h]\centering\small
+\begin{{tabular}}{{lp{{28mm}}p{{25mm}}ll}}\toprule
+Fault & Alarms (single-arm) & First own alarm (s), single / dual & Diagnosis & Correct\\\midrule
+{chr(10).join(_rows)}
+\bottomrule\end{{tabular}}
+\caption{{Each fault through the GEM layer, 25 wafers, slip-aware planner on. {n_ok} of {len(gem['rows'])} runs diagnosed
+correctly. With the planner off the nominal lot raises {', '.join(str(a) for a in gem['planner_off_alarms'])}, the same
+margin warning as Fig.~\ref{{fig:slip}}.}}\label{{tab:gem}}
+\end{{table}}
+The end-to-end test runs each fault over a real HSMS connection on localhost and checks that the alarm reaches the
+host log and the diagnosis matches.
+"""
+else:
+    gem_tex = "Run studies/run_all.py to fill this section."
+if mu:
+    mu_tex = (rf"Pad friction is still the literature value $\mu_s$ = {f(P['mu_s'], 2)} \cite{{R5}}. With the slip-aware planner on, "
+              rf"a lower measured value costs throughput and a higher one gains nothing: single-arm {f(mu['Single-arm'][0])}\,WPH at "
+              rf"$\mu_s$ = {f(mu['mu_s'][0], 2)}, {f(mu['at_literature']['Single-arm'])}\,WPH at {f(P['mu_s'], 2)} and {f(mu['Single-arm'][-1])}\,WPH at "
+              rf"{f(mu['mu_s'][-1], 2)} (Fig.~\ref{{fig:mu}}). The tool is PM-bound above about 0.33. A tilting-plane rig procedure "
+              r"(rig/pad\_friction) measures $\mu_s$ = tan$\,\theta$ with at least ten trials each for new and worn pads; "
+              r"the design value is mean $-$ 2$\sigma$ of the worn pads.")
+else:
+    mu_tex = ""
+
 cur = R["current"]
 sA, dA = cur["Single-arm"], cur["Dual-arm"]
 W = R["wph_accel"]
@@ -344,6 +403,17 @@ finds {OVL} findings, and each sheet is also rendered white on Prussian blue (bl
 \includegraphics[width=\linewidth]{{figures/fig13_drive_currents.png}}
 \caption{{Motor currents along the loaded moves: arm dynamics from the CAD mapped to the coaxial motors, rotor and shaft
 inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the board.}}\label{{fig:drive}}
+\end{{figure}}
+
+\section{{Host communication (SECS/GEM)}}
+{gem_tex}
+
+\subsection{{Pad friction}}
+{mu_tex}
+
+\begin{{figure}}[h]\centering
+\includegraphics[width=0.62\linewidth]{{figures/fig14_wph_mu.png}}
+\caption{{Throughput vs pad static friction coefficient with the slip-aware planner on.}}\label{{fig:mu}}
 \end{{figure}}
 
 \section{{Verification}}

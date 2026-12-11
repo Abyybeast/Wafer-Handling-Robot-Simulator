@@ -198,6 +198,51 @@ The controller board WRH-E01 carries an STM32G474 microcontroller, three DRV8412
 inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the board.}\label{fig:drive}
 \end{figure}
 
+\section{Host communication (SECS/GEM)}
+
+A virtual tool lets the robot model be run the way a fab runs it: from a host over SECS/GEM. The package
+\texttt{wafer\_gem} has three layers. \texttt{gem\_model} turns each step of the cluster model into GEM events and
+alarms and holds every ID; it imports no communication library, so the fault logic is tested without a network.
+\texttt{adapter} is the only module that imports secsgem 0.3.0: the equipment side registers 10 status
+variables, 11 data values, 4 equipment constants, 9 collection events, 5
+alarms and 7 remote commands, listens passively on HSMS (SEMI E37) and paces the model by the constant
+SimSpeed. \texttt{host} connects actively, sends S1F13, clears and defines one report per event (S2F33, S2F35, S2F37),
+enables every alarm (S5F3), polls the status variables with S1F3 four times a second and logs every message, event,
+alarm and command to SQLite. A desktop host console (PySide6, VTK) shows the FreeCAD model of the cell with the arm
+moved from the transfer events, the placement errors, the AWC readings and the alarms, and sends S2F41 commands.
+
+The alarms are the fault signatures of Table~\ref{tab:faults}, turned into rules on the AWC and placement data:
+5001 WaferOffCenter (AWC radial $>$ 3 tol), 5002 WaferSlipDetected (slip $>$ tol, or wafer lost), 5003 PositionError
+(error $>$ tol), 5004 ThetaDriftSuspected (the last three PM puts at two or more PMs show the same sign of tangential
+offset above tol/2 with radial below tol/2) and 5005 FrictionMarginLow (a loaded move above 1/margin of $\mu_s g$).
+The first alarm is not always the cause: a slipped wafer also arrives off centre, and drift also misplaces wafers. The
+host therefore diagnoses from the pattern of a lot's alarms, root-cause alarms first.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lp{28mm}p{25mm}ll}\toprule
+Fault & Alarms (single-arm) & First own alarm (s), single / dual & Diagnosis & Correct\\\midrule
+None & none & -- / -- & NONE & yes\\
+Mis-teach PM2 & 5003 & 13.4 / 13.4 & TEACH & yes\\
+Off-centre wafers & 5001 & 6.1 / 6.1 & OFFCENTER & yes\\
+Pad wear & 5002, 5001 & 3.6 / 3.6 & PADWEAR & yes\\
+Encoder drift & 5003, 5004 & 113.3 / 143.2 & DRIFT & yes\\
+\bottomrule\end{tabular}
+\caption{Each fault through the GEM layer, 25 wafers, slip-aware planner on. 10 of 10 runs diagnosed
+correctly. With the planner off the nominal lot raises 5005, the same
+margin warning as Fig.~\ref{fig:slip}.}\label{tab:gem}
+\end{table}
+The end-to-end test runs each fault over a real HSMS connection on localhost and checks that the alarm reaches the
+host log and the diagnosis matches.
+
+
+\subsection{Pad friction}
+Pad friction is still the literature value $\mu_s$ = 0.30 \cite{R5}. With the slip-aware planner on, a lower measured value costs throughput and a higher one gains nothing: single-arm 135.7\,WPH at $\mu_s$ = 0.15, 139.6\,WPH at 0.30 and 139.7\,WPH at 0.50 (Fig.~\ref{fig:mu}). The tool is PM-bound above about 0.33. A tilting-plane rig procedure (rig/pad\_friction) measures $\mu_s$ = tan$\,\theta$ with at least ten trials each for new and worn pads; the design value is mean $-$ 2$\sigma$ of the worn pads.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.62\linewidth]{figures/fig14_wph_mu.png}
+\caption{Throughput vs pad static friction coefficient with the slip-aware planner on.}\label{fig:mu}
+\end{figure}
+
 \section{Verification}
 FK/IK round trip $<10^{-12}$\,m; S-curve end point exact and limits respected (pytest suite); slip model vs the
 closed-form lag of a trapezoid move $(a-\mu g)T_a^2a/(2\mu g)$ within 0.2\,\%; time-step halving changes the slip of a
