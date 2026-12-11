@@ -1,13 +1,13 @@
 {
  "validity": {
-  "shapes": 351,
+  "shapes": 514,
   "invalid": []
  },
  "assembly_fit": {
-  "pairs_tested": 1405,
-  "thread_engagement": 161,
+  "pairs_tested": 2113,
+  "thread_engagement": 203,
   "interference": [],
-  "elapsed_s": 27.1
+  "elapsed_s": 23.0
  },
  "poses": [],
  "drive": {
@@ -46,14 +46,14 @@
     "net_up_vacuum_N": 139.9,
     "net_up_vented_N": -337.1
    },
-   "moving_mass_kg": 28.25,
+   "moving_mass_kg": 28.251,
    "max_screw_force_N": 337.1,
    "motor_torque_needed_Nm": 0.298,
    "motor_holding_Nm": 1.26,
    "brake_Nm": 2.0,
    "note": "lead 5 mm, efficiency 0.9 (estimate); holding torque and brake from the 23HS22-2804D-B200 listing"
   },
-  "elapsed_s": 38.3
+  "elapsed_s": 21.6
  },
  "summary": {
   "poses_checked": 212,
@@ -117,6 +117,403 @@
     "pads_to_wafer_on_pins_mm": 5.0
    }
   },
+  "pm_pumping_line_clearance": {
+   "PM1": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   },
+   "PM2": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   },
+   "PM3": {
+    "valve_to_chuck_stem_mm": 32.0,
+    "valve_to_lift_rod_mm": 102.481,
+    "valve_to_stand_mm": 15.861,
+    "actuator_to_turbopump_mm": 11.777,
+    "valve_seat_face_z": -192.0,
+    "turbopump_bottom_z": -474.0
+   }
+  },
+  "roughing_clearance_mm": {
+   "fv_header to PM1/turbo": 85.422,
+   "fv_header to PM1/stand": 191.552,
+   "fv_header to PM1/pm_valve": 69.781,
+   "fv_header to PM2/turbo": 38.3,
+   "fv_header to PM2/stand": 97.3,
+   "fv_header to PM2/pm_valve": 69.781,
+   "fv_header to PM3/turbo": 38.3,
+   "fv_header to PM3/stand": 97.3,
+   "fv_header to PM3/pm_valve": 69.781,
+   "fv_header to tc_frame": 271.428,
+   "fv_tc to tc_frame": 26.847,
+   "fv_tc to LL-B/stand": 35.314,
+   "fv_tc to LL-B/ll_chamber": 87.239,
+   "fv_tc to PM3/pm_valve": 81.424,
+   "fv_tc to PM3/turbo": 174.475,
+   "bp_pump to PM3/stand": 45.208,
+   "bp_pump to LL-B/stand": 126.945,
+   "bp_pump to tc_frame": 261.763,
+   "llr_line to LL-A/ll_elevator": 22.5,
+   "llr_line to LL-A/stand": 30.95,
+   "llr_line to LL-B/ll_elevator": 22.957,
+   "llr_line to LL-B/stand": 30.95,
+   "llr_line to LL-A/ll_rvalve": 34.95,
+   "llr_branch to LL-A/ll_elevator": 22.5,
+   "llr_branch to LL-A/stand": 68.784,
+   "ll_pump to LL-A/stand": 40.849,
+   "ll_pump to PM1/stand": 70.849,
+   "ll_pump to tc_frame": 122.87,
+   "PM1/fv_branch to PM1/pm_valve": 31.568,
+   "PM1/fv_branch to PM1/stand": 165.895,
+   "PM2/fv_branch to PM2/pm_valve": 31.568,
+   "PM2/fv_branch to PM2/stand": 165.895,
+   "PM3/fv_branch to PM3/pm_valve": 31.568,
+   "PM3/fv_branch to PM3/stand": 165.895,
+   "LL-A/ll_rvalve to LL-A/stand": 12.0,
+   "LL-A/ll_rvalve to LL-A/ll_elevator": 33.962,
+   "LL-B/ll_rvalve to LL-B/stand": 12.0,
+   "LL-B/ll_rvalve to LL-B/ll_elevator": 33.962,
+   "header_under_turbopump_electronics": 38.3,
+   "header_over_backing_pump_body": 94.3
+  },
+  "gauge_clearance_mm": {
+   "tc_gauge_fr to tc_ring": 350.89,
+   "tc_gauge_fr to tc_gauge_cdg": 223.78,
+   "tc_gauge_cdg to tc_ring": 337.776,
+   "tc_gauge_cdg to LL-A/ll_lid": 216.746,
+   "tc_gauge_cdg to LL-B/ll_lid": 216.746,
+   "PM1/pm_gauge to PM1/pm_chamber": 40.311,
+   "PM1/pm_gauge to PM1/pm_lid": 166.016,
+   "PM1/pm_gauge to LL-A/ll_chamber": 214.793,
+   "PM2/pm_gauge to PM2/pm_chamber": 40.311,
+   "PM2/pm_gauge to PM2/pm_lid": 166.016,
+   "PM2/pm_gauge to PM1/pm_lid": 233.431,
+   "PM3/pm_gauge to PM3/pm_chamber": 40.311,
+   "PM3/pm_gauge to PM3/pm_lid": 166.016,
+   "PM3/pm_gauge to PM2/pm_chamber": 194.947,
+   "LL-A/ll_gauge to LL-A/ll_lid": 96.649,
+   "LL-A/ll_gauge to LL-A/ll_door": 145.794,
+   "LL-A/ll_gauge to LL-B/ll_chamber": 380.54,
+   "LL-B/ll_gauge to LL-B/ll_lid": 96.649,
+   "LL-B/ll_gauge to LL-B/ll_door": 145.794,
+   "LL-B/ll_gauge to PM3/pm_chamber": 364.978
+  },
+  "gas_lines": {
+   "lines": {
+    "PM1": {
+     "length_mm": 1043.7,
+     "horizontal_run_mm": 901.9,
+     "clamp_spacing_mm": 914.0,
+     "clamps_needed_on_the_run": 0,
+     "clamps_fitted": 0,
+     "longest_free_run_mm": 901.9,
+     "tube_mass_kg": 0.163
+    },
+    "PM2": {
+     "length_mm": 721.8,
+     "horizontal_run_mm": 580.0,
+     "clamp_spacing_mm": 914.0,
+     "clamps_needed_on_the_run": 0,
+     "clamps_fitted": 0,
+     "longest_free_run_mm": 580.0,
+     "tube_mass_kg": 0.124
+    },
+    "PM3": {
+     "length_mm": 1441.1,
+     "horizontal_run_mm": 1299.3,
+     "clamp_spacing_mm": 914.0,
+     "clamps_needed_on_the_run": 1,
+     "clamps_fitted": 1,
+     "longest_free_run_mm": 649.6,
+     "tube_mass_kg": 0.211
+    }
+   },
+   "clearance_mm": {
+    "gas_line_PM1 to PM1/pm_lid": 25.5,
+    "gas_line_PM1 to PM1/pm_eye1": 197.986,
+    "gas_line_PM1 to PM1/pm_eye2": 197.986,
+    "gas_line_PM1 to PM1/pm_eye3": 186.035,
+    "gas_line_PM1 to gas_stand": 513.59,
+    "gas_line_PM1 to PM2/pm_lid": 307.043,
+    "gas_line_PM1 to PM2/pm_eye1": 341.334,
+    "gas_line_PM1 to PM2/pm_eye2": 693.869,
+    "gas_line_PM1 to PM2/pm_eye3": 636.362,
+    "gas_line_PM1 to PM2/pm_gauge": 294.956,
+    "gas_line_PM1 to gas_line_PM2": 93.65,
+    "gas_line_PM1 to gas_line_PM3": 193.65,
+    "gas_line_PM2 to PM2/pm_lid": 25.5,
+    "gas_line_PM2 to PM2/pm_eye1": 176.043,
+    "gas_line_PM2 to PM2/pm_eye2": 197.74,
+    "gas_line_PM2 to PM2/pm_eye3": 197.74,
+    "gas_line_PM2 to gas_stand": 482.088,
+    "gas_line_PM2 to PM2/pm_gauge": 392.507,
+    "gas_line_PM2 to gas_line_PM3": 66.576,
+    "gas_line_PM3 to PM3/pm_lid": 25.5,
+    "gas_line_PM3 to PM3/pm_eye1": 135.935,
+    "gas_line_PM3 to PM3/pm_eye2": 197.986,
+    "gas_line_PM3 to PM3/pm_eye3": 197.986,
+    "gas_line_PM3 to gas_stand": 470.128,
+    "gas_line_PM3 to PM2/pm_lid": 116.73,
+    "gas_line_PM3 to PM2/pm_eye1": 257.474,
+    "gas_line_PM3 to PM2/pm_eye2": 183.136,
+    "gas_line_PM3 to PM2/pm_eye3": 138.54,
+    "gas_line_PM3 to PM2/pm_gauge": 438.472,
+    "gas_box and stand to PM2/pm_vring": 120.806,
+    "gas_box and stand to PM2/pm_chamber": 105.359,
+    "gas_box and stand to PM2/stand": 120.0,
+    "gas_box and stand to PM2/pm_gauge": 279.0,
+    "gas_box and stand to PM1/pm_chamber": 517.868,
+    "gas_box and stand to PM1/stand": 623.449,
+    "gas_box and stand to fv_header": 317.3,
+    "gas_clamp to gas_line_PM2": 146.057,
+    "gas_clamp to PM2/pm_gas_adpt": 151.959,
+    "gas_clamp to PM2/pm_eye1": 368.464,
+    "gas_clamp to PM2/pm_eye2": 173.042,
+    "gas_clamp to PM2/pm_eye3": 212.841,
+    "gas_clamp to gas_line_PM1": 713.34,
+    "gas_post to gas_line_PM2": 138.067,
+    "gas_post to PM2/pm_gas_adpt": 124.499,
+    "gas_post to PM2/pm_eye1": 334.116,
+    "gas_post to PM2/pm_eye2": 128.486,
+    "gas_post to PM2/pm_eye3": 171.368,
+    "gas_post to gas_line_PM1": 702.593
+   },
+   "clamp_bore_to_tube_mm": 0.05,
+   "box_side_to_pm2_viewport_ring_edge_mm": 140.0,
+   "runs_over_box_top_mm": 80.0,
+   "box_shell_mass_kg": 20.49
+  },
+  "efem": {
+   "wrist_reach_from_track_mm": {
+    "LL-A": 457.2,
+    "LL-B": 457.2,
+    "FOUP1": 457.5,
+    "FOUP2": 457.5,
+    "FOUP3": 457.5
+   },
+   "reach_limit_mm": 480.0,
+   "reach_margin_mm": 22.5,
+   "track_stroke_needed_mm": 1152.1,
+   "track_stroke_available_mm": 1200.0,
+   "wafer_turn_radius_about_wrist_mm": 450.0,
+   "interior_depth_mm": 916.0,
+   "turn_clearance_each_side_mm": 8.0,
+   "dock_table_z_mm": 0.0,
+   "smallest_gaps_mm": {
+    "efem_frame_LL-A to LL-A/ll_chamber": 0.0,
+    "efem_frame_LL-A to LL-A/ll_lid": 0.0,
+    "efem_frame_LL-B to LL-B/ll_chamber": 0.0,
+    "efem_frame_LL-B to LL-B/ll_lid": 0.0,
+    "efem_enclosure to LL-A/stand": 5.0,
+    "efem_enclosure to LL-B/stand": 5.0,
+    "efem_enclosure to LL-A/sig_jb": 23.485,
+    "LL-A/ll_door to LL-A/ll_chamber": 25.0,
+    "LL-B/ll_door to LL-B/ll_chamber": 25.0,
+    "efem_enclosure to LL-A/foot3": 25.0,
+    "efem_enclosure to LL-A/foot4": 25.0,
+    "efem_enclosure to LL-A/ll_chamber": 25.0
+   },
+   "powered_door": {
+    "t_open_s": 1.0,
+    "t_close_s": 1.0,
+    "l_move_mm": 25.0,
+    "drop_mm": 400.0,
+    "LL-A": {
+     "open_gate_to_enclosure_mm": 23.0,
+     "open_gate_to_actuator_mm": 5.0,
+     "open_gate_top_under_opening_mm": 10.0,
+     "open_gate_to_robot_in_lock_mm": 140.0,
+     "actuator_to_robot_in_lock_mm": 90.0,
+     "robot_in_lock_to_door_insert_mm": 130.077,
+     "robot_in_lock_to_enclosure_mm": 98.536,
+     "closed_gate_to_wall_opening_mm": 3.0,
+     "actuator_to_lock_stand_mm": 96.509,
+     "open_gate_interference": []
+    },
+    "LL-B": {
+     "open_gate_to_enclosure_mm": 23.0,
+     "open_gate_to_actuator_mm": 5.0,
+     "open_gate_top_under_opening_mm": 10.0,
+     "open_gate_to_robot_in_lock_mm": 140.0,
+     "actuator_to_robot_in_lock_mm": 90.0,
+     "robot_in_lock_to_door_insert_mm": 116.714,
+     "robot_in_lock_to_enclosure_mm": 138.757,
+     "closed_gate_to_wall_opening_mm": 3.0,
+     "actuator_to_lock_stand_mm": 96.509,
+     "open_gate_interference": []
+    }
+   }
+  },
+  "cables": {
+   "length_mm": {
+    "can": 277.8,
+    "pwr": 291.8
+   },
+   "mass_kg": {
+    "can": 0.0117,
+    "pwr": 0.016
+   },
+   "supply_loop_resistance_ohm": 0.01517,
+   "supply_drop_at_fuse_current_V": 0.0759,
+   "bend_radius_mm": 46.0,
+   "bend_radius_min_mm": 45.6,
+   "smallest_gaps_mm": {
+    "cab_gland to ebox": 0.0,
+    "cab_tbox to tc_frame": 0.0,
+    "cab_can to cab_gland": 0.15,
+    "cab_gland to cab_can": 0.15,
+    "cab_gland to cab_pwr": 0.15,
+    "cab_pwr to cab_gland": 0.15,
+    "cab_can to cab_tbox": 0.4,
+    "cab_pwr to cab_tbox": 0.4,
+    "cab_tbox to cab_can": 0.4,
+    "cab_tbox to cab_pwr": 0.4,
+    "cab_gland to pcb": 1.0,
+    "cab_can to cab_pwr": 1.3
+   }
+  },
+  "signal_cables": {
+   "n_cables": 12,
+   "n_junction_boxes": 7,
+   "length_mm": {
+    "tc_sig_fr": 1111.8,
+    "tc_sig_cdg": 1150.1,
+    "LL-A/sig_gauge": 672.6,
+    "LL-A/sig_valve": 295.7,
+    "LL-B/sig_gauge": 672.6,
+    "LL-B/sig_valve": 295.7,
+    "PM1/sig_gauge": 1044.0,
+    "PM1/sig_valve": 656.9,
+    "PM2/sig_gauge": 1044.0,
+    "PM2/sig_valve": 656.9,
+    "PM3/sig_gauge": 1044.0,
+    "PM3/sig_valve": 656.9
+   },
+   "total_length_m": 9.3,
+   "total_mass_kg": 0.679,
+   "bend_radius_mm": 45.0,
+   "bend_radius_min_mm": 42.6,
+   "smallest_gaps_mm": {
+    "tc_sig_cdg to tc_sig_jb_cdg": 0.114,
+    "tc_sig_fr to tc_sig_jb_fr": 0.114,
+    "tc_sig_jb_cdg to tc_sig_cdg": 0.114,
+    "tc_sig_jb_fr to tc_sig_fr": 0.114,
+    "LL-A/sig_gauge to LL-A/sig_jb": 0.45,
+    "LL-A/sig_jb to LL-A/sig_gauge": 0.45,
+    "LL-A/sig_jb to LL-A/sig_valve": 0.45,
+    "LL-A/sig_valve to LL-A/sig_jb": 0.45,
+    "LL-B/sig_gauge to LL-B/sig_jb": 0.45,
+    "LL-B/sig_jb to LL-B/sig_gauge": 0.45,
+    "LL-B/sig_jb to LL-B/sig_valve": 0.45,
+    "LL-B/sig_valve to LL-B/sig_jb": 0.45
+   },
+   "note": "contact at the connector faces and the stand / frame faces under the boxes is by design and not listed"
+  },
+  "lid_lifting": {
+   "TC": {
+    "parts": 14,
+    "mass_kg": 50.817,
+    "com_mm": [
+     -1.4,
+     -4.9,
+     218.5
+    ],
+    "eye_vertical_N": [
+     164.0,
+     162.7,
+     171.7
+    ],
+    "leg_tension_N": [
+     232.0,
+     230.1,
+     242.9
+    ],
+    "F3_utilisation": 0.347,
+    "niosh_rwl_max_kg": 14.02,
+    "over_niosh": true,
+    "sling_gap_mm": {
+     "tc_gauge_fr": 157.3,
+     "tc_gauge_cdg": 60.5,
+     "tc_ring": 135.0
+    },
+    "hook_above_lid_mm": 339.2
+   },
+   "PM1": {
+    "parts": 6,
+    "mass_kg": 23.302,
+    "com_mm": [
+     -646.7,
+     210.1,
+     331.7
+    ],
+    "eye_vertical_N": [
+     76.2,
+     76.2,
+     76.2
+    ],
+    "leg_tension_N": [
+     107.8,
+     107.8,
+     107.8
+    ],
+    "F3_utilisation": 0.154,
+    "niosh_rwl_max_kg": 20.54,
+    "over_niosh": true
+   },
+   "PM2": {
+    "parts": 6,
+    "mass_kg": 23.3,
+    "com_mm": [
+     -0.0,
+     680.0,
+     331.7
+    ],
+    "eye_vertical_N": [
+     76.2,
+     76.2,
+     76.2
+    ],
+    "leg_tension_N": [
+     107.8,
+     107.7,
+     107.7
+    ],
+    "F3_utilisation": 0.154,
+    "niosh_rwl_max_kg": 20.54,
+    "over_niosh": true
+   },
+   "PM3": {
+    "parts": 6,
+    "mass_kg": 23.302,
+    "com_mm": [
+     646.7,
+     210.1,
+     331.7
+    ],
+    "eye_vertical_N": [
+     76.2,
+     76.2,
+     76.2
+    ],
+    "leg_tension_N": [
+     107.8,
+     107.8,
+     107.8
+    ],
+    "F3_utilisation": 0.154,
+    "niosh_rwl_max_kg": 20.54,
+    "over_niosh": true
+   }
+  },
   "rotation_clearance_to_tc_wall_mm": 30.858,
   "l_derivation": {
    "r_w_min": 10.0,
@@ -124,8 +521,8 @@
    "theta2_stretched_deg": 70.49501398410521,
    "theta2_folded_deg": 178.09005225243018
   },
-  "parts": 351,
+  "parts": 514,
   "robot_parts": 200,
-  "elapsed_s": 611.9
+  "elapsed_s": 401.2
  }
 }

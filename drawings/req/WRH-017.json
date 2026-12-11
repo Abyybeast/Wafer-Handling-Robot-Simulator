@@ -1,0 +1,110 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "F1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      599.8,
+      2179.8,
+      600.2,
+      3435.5990073
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      2199.8,
+      2179.8,
+      2200.2,
+      3435.5990073
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "efem_w = 1600 (outside width of the enclosure, plan B-B)"
+   },
+   "target": {
+    "nominal": 1600.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "F2",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      1163.8,
+      1686.8,
+      1164.2,
+      2170.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      1668.8,
+      1686.8,
+      1669.2,
+      2170.2
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "efem_lp_pitch = 505 (left edges of load ports 2 and 3, plan B-B)"
+   },
+   "target": {
+    "nominal": 505.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "F3",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      1186.8,
+      1814.8,
+      1187.2,
+      2170.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      1612.8,
+      1814.8,
+      1613.2,
+      2170.2
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "efem_foup_w = 426 (FOUP on load port 2, plan B-B; Entegris A300)"
+   },
+   "target": {
+    "nominal": 426.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

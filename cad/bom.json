@@ -21,6 +21,34 @@
   "qty": 1
  },
  {
+  "group": "cables",
+  "designation": "CAN cable LAPP UNITRONIC BUS CAN 1 x 2 x 0.22",
+  "standard": "",
+  "material": "Cable-CAN",
+  "qty": 1
+ },
+ {
+  "group": "cables",
+  "designation": "Cable gland M20 x 1.5, LAPP SKINTOP ST-M with DIX-M 2 x 6 insert (envelope)",
+  "standard": "",
+  "material": "PA66",
+  "qty": 1
+ },
+ {
+  "group": "cables",
+  "designation": "Supply cable LAPP OLFLEX CLASSIC 110 3 G 0.75",
+  "standard": "",
+  "material": "Cable-PVC",
+  "qty": 1
+ },
+ {
+  "group": "cables",
+  "designation": "Terminal box 120 x 60 x 160 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
   "group": "drive",
   "designation": "Axis controller board WRH-E01, 4 layers 1.6",
   "standard": "",
@@ -301,6 +329,76 @@
   "qty": 1
  },
  {
+  "group": "efem",
+  "designation": "Atmospheric robot Tazmo MTE-D, home pose (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "efem",
+  "designation": "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "efem",
+  "designation": "EFEM enclosure, 2 mm sheet (envelope, estimate)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "FOUP Entegris A300, 25 wafers (envelope)",
+  "standard": "",
+  "material": "PC",
+  "qty": 3
+ },
+ {
+  "group": "efem",
+  "designation": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "efem",
+  "designation": "Fan filter unit 1500 x 800 x 250 (envelope, estimate)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
+  "group": "efem",
+  "designation": "Robot track, linear axis 1500 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "efem",
+  "designation": "Track carriage 300 x 300 x 60 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
   "group": "forearm",
   "designation": "Bearing 61804 (B3a)",
   "standard": "ISO 15 - 61804",
@@ -343,6 +441,41 @@
   "qty": 1
  },
  {
+  "group": "gas",
+  "designation": "Clamp post on the PM2 lid: base plate 60 x 60 x 8, tube 25 x 25 x 2, top plate 40 x 40 x 4",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "gas",
+  "designation": "Gas box enclosure 620 x 300 x 500, 2 mm sheet (envelope, estimate)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "gas",
+  "designation": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "gas",
+  "designation": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+  "standard": "",
+  "material": "SS316",
+  "qty": 3
+ },
+ {
+  "group": "gas",
+  "designation": "Tube clamp STAUFF 106.4-PP-DP-AS-U-W4, group 1, 6.4 mm (body)",
+  "standard": "",
+  "material": "PP",
+  "qty": 1
+ },
+ {
   "group": "hub",
   "designation": "Drive cap",
   "standard": "",
@@ -355,13 +488,6 @@
   "standard": "ISO 4762 - M6 x 45 - A2-70",
   "material": "SS304",
   "qty": 6
- },
- {
-  "group": "ll_body",
-  "designation": "Atmospheric door with handles and hinges",
-  "standard": "",
-  "material": "Al6061-T6",
-  "qty": 2
  },
  {
   "group": "ll_body",
@@ -385,6 +511,27 @@
   "qty": 2
  },
  {
+  "group": "ll_body",
+  "designation": "Sight glass 120 x 10",
+  "standard": "",
+  "material": "Glass-BF33",
+  "qty": 2
+ },
+ {
+  "group": "ll_body",
+  "designation": "Socket head cap screw M5 x 16",
+  "standard": "ISO 4762 - M5 x 16 - A2-70",
+  "material": "SS304",
+  "qty": 12
+ },
+ {
+  "group": "ll_body",
+  "designation": "Viewport clamp ring",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 2
+ },
+ {
   "group": "ll_cassette",
   "designation": "Wafer cassette 25 slots, 10 mm pitch",
   "standard": "",
@@ -397,6 +544,13 @@
   "standard": "",
   "material": "Alumina-99.5",
   "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Lifting eye bolt M8",
+  "standard": "DIN 580 - M8 - A4",
+  "material": "SS316",
+  "qty": 9
  },
  {
   "group": "pm_body",
@@ -415,6 +569,27 @@
  {
   "group": "pm_body",
   "designation": "Showerhead",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Sight glass 120 x 10",
+  "standard": "",
+  "material": "Glass-BF33",
+  "qty": 3
+ },
+ {
+  "group": "pm_body",
+  "designation": "Socket head cap screw M5 x 16",
+  "standard": "ISO 4762 - M5 x 16 - A2-70",
+  "material": "SS304",
+  "qty": 18
+ },
+ {
+  "group": "pm_body",
+  "designation": "Viewport clamp ring",
   "standard": "",
   "material": "Al6061-T6",
   "qty": 3
@@ -445,6 +620,146 @@
   "designation": "Lift pins (3) with hoop and rod",
   "standard": "",
   "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
+  "designation": "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 2
+ },
+ {
+  "group": "pumps",
+  "designation": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 4
+ },
+ {
+  "group": "pumps",
+  "designation": "Conical reducer DN 40 / DN 16 ISO-KF",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
+  "designation": "Dry backing pump, Edwards nXR30i (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Dry load-lock pump, Edwards nXR90i (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Fore-vacuum branch DN16, TC turbopump to header",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Fore-vacuum branch DN16, turbopump outlet to header",
+  "standard": "",
+  "material": "SS304",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
+  "designation": "Fore-vacuum header DN25, 304L tube 25.4 x 1.65, 4 KF16 branch ports",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Full-range gauge Pfeiffer PKR 361, DN 25 ISO-KF (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Load-lock gauge MKS 901P, NW16 KF (envelope)",
+  "standard": "",
+  "material": "SS304",
+  "qty": 2
+ },
+ {
+  "group": "pumps",
+  "designation": "Load-lock roughing branch DN40, LL-A valve to line",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Load-lock roughing line DN40, 304L tube 38.1 x 1.65, KF40 branch port",
+  "standard": "",
+  "material": "SS304",
+  "qty": 1
+ },
+ {
+  "group": "pumps",
+  "designation": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 3
+ },
+ {
+  "group": "pumps",
+  "designation": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 4
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 2
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 3
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 2
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Junction box 120 x 60 x 160 (envelope, estimate)",
+  "standard": "",
+  "material": "Al6061-T6",
+  "qty": 7
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
+  "qty": 2
+ },
+ {
+  "group": "sig_cables",
+  "designation": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+  "standard": "",
+  "material": "Cable-LiYCY",
   "qty": 3
  },
  {
@@ -481,6 +796,41 @@
   "standard": "ISO 4762 - M6 x 60 - A2-70",
   "material": "SS304",
   "qty": 40
+ },
+ {
+  "group": "support",
+  "designation": "Gas box stand, welded SHS 80 x 80 x 4",
+  "standard": "",
+  "material": "Steel-S235",
+  "qty": 1
+ },
+ {
+  "group": "support",
+  "designation": "Levelling foot M16, pad 60",
+  "standard": "",
+  "material": "SS304",
+  "qty": 29
+ },
+ {
+  "group": "support",
+  "designation": "Load lock stand, welded SHS 80 x 80 x 4",
+  "standard": "",
+  "material": "Steel-S235",
+  "qty": 2
+ },
+ {
+  "group": "support",
+  "designation": "Process module stand, welded SHS 80 x 80 x 4",
+  "standard": "",
+  "material": "Steel-S235",
+  "qty": 3
+ },
+ {
+  "group": "support",
+  "designation": "Transfer chamber frame, welded SHS 80 x 80 x 4",
+  "standard": "EN 10219-2 - 80 x 80 x 4 - S235JRH",
+  "material": "Steel-S235",
+  "qty": 1
  },
  {
   "group": "theta1",
@@ -635,6 +985,13 @@
   "standard": "",
   "material": "Al6061-T6",
   "qty": 1
+ },
+ {
+  "group": "transfer_chamber",
+  "designation": "Lifting eye bolt M8",
+  "standard": "DIN 580 - M8 - A4",
+  "material": "SS316",
+  "qty": 3
  },
  {
   "group": "transfer_chamber",

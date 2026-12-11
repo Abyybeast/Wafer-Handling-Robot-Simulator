@@ -207,7 +207,8 @@ def section_faces(shape, z_cut, tol=1e-4):
 def make_view(name, recs, frame, cut=None, clip=None, hidden=False, unsectioned=(), bearings_as_symbols=True,
               c_rmin=0.0, c_rmax=1e9, c_parts=None, c_ext=3.0, extra_whole=()):
     """recs: list of (rec, shape in world coords). cut: z_view of the cutting plane (material z_view <= cut is kept).
-    clip: [x0, y0, x1, y1] in view coordinates (detail view)."""
+    clip: [x0, y0, x1, y1] in view coordinates (detail view). extra_whole: unsectioned parts kept whole although they lie
+    entirely in front of the cut (a part that carries another part crossing the cut)."""
     t0 = time.time()
     shapes, keep_recs, sec, brg = [], [], [], []
     BIG = 1e5
@@ -216,7 +217,7 @@ def make_view(name, recs, frame, cut=None, clip=None, hidden=False, unsectioned=
         is_brg = rec.id.startswith("brg_")
         whole = cut is None or any(f in rec.std for f in FASTENER) or rec.id in SOLID_SHAFTS or rec.id in unsectioned
         piece = sv
-        if cut is not None and whole and sv.BoundBox.ZMin > cut + 1e-6:
+        if cut is not None and whole and sv.BoundBox.ZMin > cut + 1e-6 and rec.id not in extra_whole:
             continue                                 # unsectioned part entirely in front of the cutting plane: removed
         if cut is not None and not whole:
             box = Part.makeBox(2 * BIG, 2 * BIG, BIG, V(-BIG, -BIG, cut - BIG))
@@ -326,17 +327,34 @@ views = {}
 t_all = time.time()
 # -- WRH-001 general arrangement: robot in PM2 at Z high with a wafer; wafers on the PM1/PM3 chucks
 tr_ga, _ = G.pose_transforms(90.0, D["r_st"], D["z_stroke"])
-ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER)]
+ga = [(r, r.shape) for r in cell if not any(f in r.std for f in FASTENER) and r.group not in ("efem", "cables", "sig_cables")]      # the EFEM and the drive cables have their own sheets, WRH-017 and WRH-018; the gauge and valve cables are in the 3D model only
 ga += [(r, s) for r, s in posed_robot(tr_ga) if not any(f in r.std for f in FASTENER) and not r.id.startswith("brg_")]
 for s in G.ST:
     if s["kind"] == "PM" and s["name"] != "PM2":
         w = G.Rec(f"{s['name']}/wafer_pins", "Wafer on the lift pins", "pm_wafer", "Silicon", G.rotz(G.mv(G.wafer(), D["r_st"], 0, D["pin_z1"]), s["angle_deg"]))
         ga.append((w, w.shape))
 robot_ids = {r.id for r in robot}
-views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids, c_rmin=40.0,
+pumps = {r.id for r, _ in ga if r.group in ("pumps", "gas") and not r.id.split("/")[-1].startswith(("fv_", "llr_", "gas_line"))}   # purchased envelopes, drawn
+#   in view (not hatched); the welded fore-vacuum and roughing tube runs are sectioned like made parts
+# the PM gauges (axis z = 150) cross the plan cut and are drawn whole; their reducers, which lie entirely above it, are
+# kept with them so the gauges do not float off the chamber
+pm_reducers = {r.id for r, _ in ga if r.id.endswith("/pm_reducer")}
+views["ga_plan"] = make_view("ga_plan", ga, "top", cut=121.0, unsectioned=robot_ids | pumps, c_rmin=40.0, extra_whole=pm_reducers,
                              c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub",)})
-views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids, c_rmin=40.0,
+views["ga_sec_a"] = make_view("ga_sec_a", ga, "right_x", cut=0.0, unsectioned=robot_ids | pumps, c_rmin=40.0,
                               c_parts={r.id for r, _ in ga if r.id.endswith(("pm_chamber", "pm_puck")) or r.id in ("hub", "drive_housing")})
+# -- WRH-017 EFEM arrangement: the EFEM with the two load locks it serves; plan cut at z = 121 as on WRH-001, section on x = 0
+ef = [(r, r.shape) for r in cell if (r.group == "efem" or (r.station or "").startswith("LL")) and not any(f in r.std for f in FASTENER)]
+ef_uns = {r.id for r, _ in ef if (r.group == "efem" and not r.id.startswith(("efem_enclosure", "efem_frame"))) or r.group == "pumps"}
+views["efem_plan"] = make_view("efem_plan", ef, "top", cut=121.0, unsectioned=ef_uns, c_rmin=40.0)
+views["efem_sec_a"] = make_view("efem_sec_a", ef, "right_x", cut=0.0, unsectioned=ef_uns, c_rmin=40.0)
+# -- WRH-018 drive cable routing: electronics box, gland, the two cables and the terminal box on the frame leg; plan cut at
+#    z = -200 (through the box and the terminal box, above the cables) and the view from +y
+cb_ids = {"drive_housing", "bottom_plate", "ebox", "ebox_lid", "pcb", "tc_frame"} | {f"box_standoff{i}" for i in (1, 2, 3, 4)}
+cb = [(r, r.shape) for r in list(cell) + list(robot) if r.group == "cables" or r.id in cb_ids]
+cb_uns = {"cab_gland", "cab_can", "cab_pwr", "pcb"}
+views["cab_plan"] = make_view("cab_plan", cb, "top", cut=-200.0, unsectioned=cb_uns, clip=[-150.0, -150.0, 330.0, 400.0], c_rmin=3.0)
+views["cab_back"] = make_view("cab_back", cb, "back", hidden=False, clip=[-330.0, -520.0, 150.0, -20.0], c_rmin=3.0)
 # -- WRH-005 arm assembly, links in line
 st = straight_pose()
 arm = posed_robot(st)

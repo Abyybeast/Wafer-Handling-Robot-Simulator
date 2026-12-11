@@ -1,0 +1,166 @@
+{
+ "units": "mm",
+ "items": [
+  {
+   "id": "G1",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      581.2815689192956,
+      2538.1315561749643,
+      925.2815689192956,
+      2882.1315561749643
+     ],
+     "radius_min": 169.9,
+     "radius_max": 170.1
+    },
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      1874.7184310807042,
+      2538.1315561749643,
+      2218.7184310807042,
+      2882.1315561749643
+     ],
+     "radius_min": 169.9,
+     "radius_max": 170.1
+    }
+   ],
+   "provenance": "derived",
+   "source": {
+    "document": "cad/design.py",
+    "label": "r_st = 680, stations 144 deg apart (PM1, PM3): 2 r_st sin 72 = 1293.4"
+   },
+   "target": {
+    "nominal": 1293.4368621614087,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "G2",
+   "quantity": "count",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "region": [
+      399.0,
+      1499.0,
+      2401.0,
+      3501.0
+     ],
+     "radius_min": 169.9,
+     "radius_max": 170.1
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "edge rings 340 visible in full in PM1 and PM3 (PM2 under the robot)"
+   },
+   "target": {
+    "exact": 2
+   }
+  },
+  {
+   "id": "G3",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      1231.8,
+      2879.8,
+      1232.2,
+      2910.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      1567.8,
+      2879.8,
+      1568.2,
+      2910.2
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "SMC XGTP 300 mm slit valve opening 336 (PM2 port in the TC wall)"
+   },
+   "target": {
+    "nominal": 336.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "G4",
+   "quantity": "radius",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "circle",
+     "layer": "PHANTOM",
+     "region": [
+      1039.0,
+      2139.0,
+      1761.0,
+      2861.0
+     ]
+    }
+   ],
+   "provenance": "derived",
+   "source": {
+    "document": "cad/design.py",
+    "label": "swing envelope r_ret + wafer_d / 2 = 350"
+   },
+   "target": {
+    "nominal": 350.0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "G5",
+   "quantity": "distance",
+   "features": [
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      4089.8,
+      3527.8,
+      4120.2,
+      3528.2
+     ]
+    },
+    {
+     "kind": "predicate",
+     "type": "line",
+     "region": [
+      4089.8,
+      3577.8,
+      4120.2,
+      3578.2
+     ]
+    }
+   ],
+   "provenance": "explicit",
+   "source": {
+    "document": "cad/design.py",
+    "label": "SMC XGTP slit opening height 50 (TC wall at PM2, section A-A)"
+   },
+   "target": {
+    "nominal": 50.0,
+    "unit": "mm"
+   }
+  }
+ ]
+}

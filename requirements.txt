@@ -4,3 +4,6 @@ matplotlib>=3.7
 pytest>=7
 ezdxf>=1.4      # drawings (cad/drawings)
 kiutils>=1.4    # schematic generator (cad/electronics/gen_sch.py)
+secsgem==0.3.0  # SECS/GEM virtual tool (wafer_gem); 0.3.0 is work in progress upstream, API pinned
+PySide6>=6.6    # host console desktop app (wafer_gem/console)
+pyvista>=0.43   # 3D view of the FreeCAD meshes in the console (VTK)

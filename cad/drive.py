@@ -11,7 +11,7 @@ Concept (sources in cad/design.py, group "drive"):
   on hubs. Absolute encoders RLS AksIM-2 (BiSS-C) read magnetic rings on hubs.
 - Z: carriage on two HIWIN MGN12H guides; HIWIN R12-05 ball screw on the axis under the carriage; NEMA 23
   stepper with a 24 V brake under the bottom plate; Omron EE-SX672 home sensor.
-- Electronics box with the axis controller board (cad/electronics) on the housing.
+- Electronics box with the axis controller board (pcb) on the housing.
 
 Groups: drive (static), bellows (static, drawn at Z low), drive_z (moves with Z), theta1 / theta2 (move with Z
 and turn with their motor). Machined parts record holes and fits with geometry.feat().
@@ -102,7 +102,7 @@ def arc_plate(ri, ro, arc, t, z0, a_mid=90.0):
 
 
 def board_info():
-    bj = os.path.join(HERE, "electronics", "board.json")
+    bj = os.path.join(os.path.dirname(HERE), "pcb", "board.json")
     info = json.load(open(bj)) if os.path.exists(bj) else {}
     return {"w": info.get("w", 140.0), "h": info.get("h", 100.0)}
 

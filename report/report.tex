@@ -2,10 +2,11 @@
 \usepackage[margin=18mm]{geometry}
 \usepackage{graphicx,booktabs,amsmath,longtable,array,xcolor,url,caption}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Afif Cahya Kautsar}}
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
 \title{\vspace{-12mm}Wafer Handling Robot Simulator:\\ Motion, Slip, Throughput and Troubleshooting of a Vacuum Transfer Robot}
-\author{Technical report, portfolio project (equipment engineering)}
+\author{Afif Cahya Kautsar\\ \small Technical report, portfolio project (equipment engineering)}
 \date{December 2026}
 \begin{document}
 \maketitle
@@ -63,8 +64,10 @@ Optional arm compliance is one lightly damped in-plane mode excited by the comma
 \subsection{Cluster tool and throughput}
 A discrete-event model executes robot visits: rotate the shortest way while the slit valve opens
 (1.0\,s), then extend, Z and retract per handoff. The single-arm robot uses a backward dispatching rule;
-the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Load locks vent and pump
-in 16\,s each \cite{R8} once their 25 wafers are back. Throughput is bounded by
+the dual-arm robot swaps at the PM (get with one blade, rotate 180\,deg, put with the other). Once its 25 wafers are back,
+a load lock vents in 16\,s \cite{R8}, opens its EFEM door (1\,s, VAT series 07.0), exchanges the lot
+with the FOUP in 60\,s (one lumped time: the EFEM robot speed is not published), closes the door
+(1\,s) and pumps down in 22.6\,s, the time derived for the cell's own pump and DN40 line. Throughput is bounded by
 \begin{equation}
 \mathrm{WPH} \le \min\!\left(\frac{3600\,n_{PM}}{t_{proc}+t_{exch}},\ \frac{3600}{t_{robot}}\right)
 \end{equation}
@@ -148,7 +151,7 @@ $(r_{sens}-r_{st})\,\delta\varphi$ into a placement error of the opposite sign.
 \end{figure}
 
 \section{CAD model, structure and drawings}
-The cell and robot are a FreeCAD 1.0 model of 351 parts (200 in the robot) built from a design table in
+The cell and robot are a FreeCAD 1.0 model of 514 parts (200 in the robot) built from a design table in
 which every dimension has a source: SEMI M1 wafer with its notch, SMC XGTP slit opening 50\,$\times$\,336\,mm, SEMI 10\,mm slot
 pitch, ISO 15 bearings 61806/61804 at the joints, ISO 4762/10642 screws, ISO-KF and ISO-K ports, CoorsTek AD-995 alumina
 and Al 6061-T6. The arm is a belt-slaved two-link arm: steel bands over pulleys 1:1 in the upper arm and 1:2 in the forearm
@@ -156,7 +159,7 @@ keep the blade radial. Two findings changed the simulator. First, a real wrist s
 150\,mm in front of it the forearm end and the wrist flange would run under the wafers below in a 10\,mm pitch cassette, so
 $d_w$ was set to 190\,mm (forearm end 8.2\,mm outside them) with $L_1=L_2=300$\,mm
 (elbow 178.1\,deg folded, 70.5\,deg stretched).
-Boolean checks found no interference in the assembly (1405 touching pairs, thread engagement
+Boolean checks found no interference in the assembly (2113 touching pairs, thread engagement
 excluded) and none over 212 working poses including the wafers in the cassettes and on the lift pins;
 the tightest clearances are 2.7\,mm from the blade to the wafer below and
 2.2\,mm from the carried wafer to the wafer above in the load lock, and 3.0\,mm
@@ -170,10 +173,10 @@ screws lumped at the joints, has its first vertical mode at 25.0\,Hz and, second
 80\,Hz, against 120\,Hz in the first model whose links were fused; this is now the arm-compliance frequency of the simulator, an upper bound, since bearing, band and drive compliance, not in the CAD, will lower it on a real robot. Joint torques
 from the CAD inertias peak at 0.46 / 0.57\,N\,m (shoulder / elbow)
 on the loaded extend and 0.86\,N\,m at the shoulder on a 144\,deg rotation.
-The 17 delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 to
+The 21 delivered sheets (cell and arm WRH-001 to 005, drive unit and its parts WRH-006 to 016, board drawings WRH-E02 to
 E04; the schematic is plotted by KiCad) follow ISO 128 (lines, sections, hatching), ISO 129-1, ISO 5457/7200 (sheet, title
 block), ISO 7573/6433 (parts list, balloons), ISO 1101/5459 (GD\&T) and ISO 21920-1 (surface texture), first-angle projection;
-every requirement was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, WRH-006 1/1, WRH-007 3/3, WRH-008 1/1, WRH-009 1/1, WRH-010 1/1, WRH-011 1/1, WRH-012 1/1, WRH-013 1/1, WRH-014 2/2, WRH-015 2/2, WRH-016 1/1, WRH-E02 1/1, with 0 critique
+every requirement was measured on the delivered DXF: WRH-001 5/5, WRH-002 9/9, WRH-003 5/5, WRH-004 5/5, WRH-005 4/4, WRH-006 1/1, WRH-007 3/3, WRH-008 1/1, WRH-009 1/1, WRH-010 1/1, WRH-011 1/1, WRH-012 1/1, WRH-013 1/1, WRH-014 2/2, WRH-015 2/2, WRH-016 1/1, WRH-017 3/3, WRH-018 2/2, WRH-E02 1/1, WRH-E03 1/1, WRH-E04 1/1, with 0 critique
 errors. An overlap check of each delivered sheet (text boxes from the glyph outlines against every other text and every line)
 finds 0 findings, and each sheet is also rendered white on Prussian blue (blueprint style).
 
@@ -193,6 +196,51 @@ The controller board WRH-E01 carries an STM32G474 microcontroller, three DRV8412
 \includegraphics[width=\linewidth]{figures/fig13_drive_currents.png}
 \caption{Motor currents along the loaded moves: arm dynamics from the CAD mapped to the coaxial motors, rotor and shaft
 inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the board.}\label{fig:drive}
+\end{figure}
+
+\section{Host communication (SECS/GEM)}
+
+A virtual tool lets the robot model be run the way a fab runs it: from a host over SECS/GEM. The package
+\texttt{wafer\_gem} has three layers. \texttt{gem\_model} turns each step of the cluster model into GEM events and
+alarms and holds every ID; it imports no communication library, so the fault logic is tested without a network.
+\texttt{adapter} is the only module that imports secsgem 0.3.0: the equipment side registers 10 status
+variables, 11 data values, 4 equipment constants, 9 collection events, 5
+alarms and 7 remote commands, listens passively on HSMS (SEMI E37) and paces the model by the constant
+SimSpeed. \texttt{host} connects actively, sends S1F13, clears and defines one report per event (S2F33, S2F35, S2F37),
+enables every alarm (S5F3), polls the status variables with S1F3 four times a second and logs every message, event,
+alarm and command to SQLite. A desktop host console (PySide6, VTK) shows the FreeCAD model of the cell with the arm
+moved from the transfer events, the placement errors, the AWC readings and the alarms, and sends S2F41 commands.
+
+The alarms are the fault signatures of Table~\ref{tab:faults}, turned into rules on the AWC and placement data:
+5001 WaferOffCenter (AWC radial $>$ 3 tol), 5002 WaferSlipDetected (slip $>$ tol, or wafer lost), 5003 PositionError
+(error $>$ tol), 5004 ThetaDriftSuspected (the last three PM puts at two or more PMs show the same sign of tangential
+offset above tol/2 with radial below tol/2) and 5005 FrictionMarginLow (a loaded move above 1/margin of $\mu_s g$).
+The first alarm is not always the cause: a slipped wafer also arrives off centre, and drift also misplaces wafers. The
+host therefore diagnoses from the pattern of a lot's alarms, root-cause alarms first.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lp{28mm}p{25mm}ll}\toprule
+Fault & Alarms (single-arm) & First own alarm (s), single / dual & Diagnosis & Correct\\\midrule
+None & none & -- / -- & NONE & yes\\
+Mis-teach PM2 & 5003 & 13.4 / 13.4 & TEACH & yes\\
+Off-centre wafers & 5001 & 6.1 / 6.1 & OFFCENTER & yes\\
+Pad wear & 5002, 5001 & 3.6 / 3.6 & PADWEAR & yes\\
+Encoder drift & 5003, 5004 & 113.3 / 143.2 & DRIFT & yes\\
+\bottomrule\end{tabular}
+\caption{Each fault through the GEM layer, 25 wafers, slip-aware planner on. 10 of 10 runs diagnosed
+correctly. With the planner off the nominal lot raises 5005, the same
+margin warning as Fig.~\ref{fig:slip}.}\label{tab:gem}
+\end{table}
+The end-to-end test runs each fault over a real HSMS connection on localhost and checks that the alarm reaches the
+host log and the diagnosis matches.
+
+
+\subsection{Pad friction}
+Pad friction is still the literature value $\mu_s$ = 0.30 \cite{R5}. With the slip-aware planner on, a lower measured value costs throughput and a higher one gains nothing: single-arm 135.7\,WPH at $\mu_s$ = 0.15, 139.6\,WPH at 0.30 and 139.7\,WPH at 0.50 (Fig.~\ref{fig:mu}). The tool is PM-bound above about 0.33. A tilting-plane rig procedure (rig/pad\_friction) measures $\mu_s$ = tan$\,\theta$ with at least ten trials each for new and worn pads; the design value is mean $-$ 2$\sigma$ of the worn pads.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.62\linewidth]{figures/fig14_wph_mu.png}
+\caption{Throughput vs pad static friction coefficient with the slip-aware planner on.}\label{fig:mu}
 \end{figure}
 
 \section{Verification}
@@ -215,7 +263,7 @@ Measure first: the pad friction coefficient on real wafers in vacuum (it scales 
 natural frequency and damping (residual vibration, Fig.~8 in the repository), and the AWC sensor latency and jitter.
 
 \section*{Data provenance and assumptions}
-Parameter sources by class: design 30, scenario 5, estimate 4, CAD 4, patent 3, standard 2, open data 1, study 1, datasheet 1. Estimates (marked $^*$):
+Parameter sources by class: design 29, scenario 5, estimate 4, CAD 4, datasheet 3, standard 2, patent 2, open data 1, study 1, derived 1, no data 1. Estimates (marked $^*$):
 kinetic/static friction ratio, encoder resolution, arm damping ratio, sensor jitter (the arm frequency is now the FE value, an upper bound). Literature values come
 from search-engine extracts of the cited pages and still need to be checked against the originals. Left out: wafer spin
 relative to the blade, Z acceleration on the normal force, motor electrical dynamics and current control, bearing and
@@ -257,9 +305,11 @@ Process time PM1 & 60 & s & design: recipe time \\
 Process time PM2 & 60 & s & design: recipe time \\
 Process time PM3 & 60 & s & design: recipe time \\
 Slit valve open or close time & 1 & s & design: pneumatic gate valve stroke \\
-Load-lock pump-down time & 16 & s & patent: load-lock pump-down \textasciitilde{}16 s, US 7,059,817 B2 [R8] \\
+Load-lock pump-down time & 22.6 & s & derived: pump-down of the load lock to 1 hPa through its DN40 line with the nXR90i, 22.6 s for LL-B (the longer line) and 22.1 s for LL-A (cad/design.py, ll\_pumpdown); was 16 s from US 7,059,817 B2 [R8] \\
 Load-lock vent time & 16 & s & patent: load-lock vent \textasciitilde{}16 s, US 7,059,817 B2 [R8] \\
-Atmospheric exchange time per lot & 60 & s & design: EFEM is out of scope; one lumped time \\
+Load-lock door open time (EFEM side) & 1 & s & datasheet: VAT series 07.0 HV transfer door insert with LINVAT, actuation time opening $\le$ 1 s (vatgroup.com product page); opens after venting (opening differential $\le$ 0.1 bar) \\
+Load-lock door close time (EFEM side) & 1 & s & datasheet: VAT series 07.0 HV transfer door insert with LINVAT, actuation time closing $\le$ 1 s (vatgroup.com product page) \\
+EFEM exchange time per lot (doors open) & 60 & s & no data: EFEM robot cycle time (the Tazmo MTE-D page and the MTQ-D outline drawing give no speeds); one lumped time for the EFEM robot to unload 25 processed wafers to the FOUP and load 25 new ones, project placeholder \\
 Load-lock capacity & 25 & wafers & design: one 25-slot cassette per load lock \\
 Wafers per run & 50 & wafers & design: two lots \\
 Pre-position robot while waiting & On &  & design: robot parks at the next PM to finish \\

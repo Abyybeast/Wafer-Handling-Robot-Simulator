@@ -1,0 +1,626 @@
+{
+  "acceptance": {
+    "accepted": true,
+    "blocking": [],
+    "counts": {
+      "ambiguous": 0,
+      "fail": 0,
+      "pass": 1,
+      "required": 1,
+      "unknown": 0,
+      "unsupported": 0
+    },
+    "coverage": {
+      "measured": 1,
+      "ratio": 1.0,
+      "required": 1
+    },
+    "markdown": {
+      "filename": "acceptance.md",
+      "format": "md",
+      "sha256": "e8c42f584c1b2c19e1eeb1ae3b69c2d8b883de90fbc7afd5fbf16e1606fd033e",
+      "size_bytes": 465,
+      "status": "created"
+    },
+    "report": {
+      "filename": "acceptance.json",
+      "format": "json",
+      "sha256": "b6cbd79b025e42046cf3bc6d6cd6184f5c9e22331376eb1f63c8ef72411c1c56",
+      "size_bytes": 3861,
+      "status": "created"
+    },
+    "requirements_digest": "sha256:48af41ea79fdd4d08e1b33938d4f676e1f46141491b7ee38d5986f06903eae54",
+    "stale": false,
+    "stale_reason": null,
+    "status": "pass"
+  },
+  "artifacts": [
+    {
+      "filename": "drawing.dxf",
+      "format": "dxf",
+      "sha256": "cdf6ff878f4ab0899719d5010d754fb8859f16e5557b2601db40f15837b28dce",
+      "size_bytes": 133888,
+      "status": "created"
+    },
+    {
+      "filename": "drawing.pdf",
+      "format": "pdf",
+      "sha256": "c6f007b639a976b794ab57d4740efa26f9fad44a28debd6d5c4c4552a77da685",
+      "size_bytes": 406595,
+      "status": "created"
+    },
+    {
+      "filename": "preview.png",
+      "format": "png",
+      "sha256": "ae750dbdfc94c33cfb407ec423538ce4740ce549c122266357d427f31b6148b9",
+      "size_bytes": 75445,
+      "status": "created"
+    }
+  ],
+  "backend": "ezdxf",
+  "blocking": [
+    "score: 56.0 < min_score 90.0"
+  ],
+  "build": {
+    "git_sha": null,
+    "version": "1.8.0"
+  },
+  "capabilities": {
+    "backend": "ezdxf",
+    "features": {
+      "audit_detail": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "boundary_trace": {
+        "mode": "computed",
+        "reason": "straight_edges_split_at_intersections;curved_edges_not_split",
+        "supported": true
+      },
+      "checkpoint_restore_in_place": {
+        "mode": "snapshot",
+        "reason": null,
+        "supported": true
+      },
+      "checkpoints": {
+        "mode": "state_dir",
+        "reason": "save_batch_and_label_anchored",
+        "supported": true
+      },
+      "chspace": {
+        "mode": "computed",
+        "reason": "top_view_untwisted_viewports_only;dimensions_refused_unless_frozen;acis_proxy_table_refused;viewport_clipping_reported_not_applied",
+        "supported": true
+      },
+      "delivery": {
+        "mode": "shared",
+        "reason": null,
+        "supported": true
+      },
+      "documents": {
+        "mode": "registry",
+        "reason": null,
+        "supported": true
+      },
+      "drawing_2d": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "dwg": {
+        "mode": null,
+        "reason": "no_dwg_writer_requires_live_autocad",
+        "supported": false
+      },
+      "dwg_read": {
+        "mode": null,
+        "reason": "requires_oda_file_converter_or_accoreconsole:set_ACCORECONSOLE_PATH",
+        "supported": false
+      },
+      "dwg_write": {
+        "mode": null,
+        "reason": "requires_oda_file_converter:https://www.opendesign.com/guestfiles/oda_file_converter",
+        "supported": false
+      },
+      "dwgprops": {
+        "mode": null,
+        "reason": "summary_fields_need_live_autocad;custom_properties_need_r2004_or_newer",
+        "supported": false
+      },
+      "dwt_write": {
+        "mode": null,
+        "reason": "dwt_is_a_dwg_container_requires_live_autocad",
+        "supported": false
+      },
+      "dxf": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "explode_opaque_members": {
+        "mode": null,
+        "reason": "ezdxf_cannot_transform:OLE2FRAME,VIEWPORT,ACAD_PROXY_ENTITY_without_proxy_graphic;refused_before_writing",
+        "supported": false
+      },
+      "handle_overlay": {
+        "mode": "rendered",
+        "reason": null,
+        "supported": true
+      },
+      "hatch_edge_paths": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "hatch_loops": {
+        "mode": "native",
+        "reason": "entity_get_reports_wcs_loops;ellipse_and_spline_edges_sampled_not_exact",
+        "supported": true
+      },
+      "interactive_prompt": {
+        "mode": null,
+        "reason": "no_operator_to_prompt_headlessly",
+        "supported": false
+      },
+      "layer_states": {
+        "mode": "xrecord",
+        "reason": "portable_acadmcp_xrecord;not_listed_in_autocad_layer_states_manager",
+        "supported": true
+      },
+      "lisp": {
+        "mode": null,
+        "reason": "live_com_only",
+        "supported": false
+      },
+      "live_application": {
+        "mode": null,
+        "reason": "headless_engine_has_no_application_to_launch_or_attach",
+        "supported": false
+      },
+      "measure_area_acis": {
+        "mode": null,
+        "reason": "acis_evaluation_requires_live_autocad",
+        "supported": false
+      },
+      "mleader": {
+        "mode": "composite",
+        "reason": null,
+        "supported": true
+      },
+      "mtext_background_color": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "named_views": {
+        "mode": "vport_active",
+        "reason": "restore_sets_the_view_the_file_opens_on;no_live_display",
+        "supported": true
+      },
+      "ocs_normalized": {
+        "mode": "wcs",
+        "reason": "reported_xy_is_wcs;z_component_not_reported;text_rotation_stays_in_entity_frame;hatch_loops_reported_in_wcs",
+        "supported": true
+      },
+      "ocs_tilted_plane": {
+        "mode": null,
+        "reason": "2d_xy_cannot_address_a_tilted_plane",
+        "supported": false
+      },
+      "paper_space": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "pdf": {
+        "mode": "rendered",
+        "reason": null,
+        "supported": true
+      },
+      "png": {
+        "mode": "rendered",
+        "reason": null,
+        "supported": true
+      },
+      "preferences": {
+        "mode": null,
+        "reason": "preferences_live_in_the_running_application_not_in_a_file",
+        "supported": false
+      },
+      "preflight": {
+        "mode": "shared",
+        "reason": null,
+        "supported": true
+      },
+      "refiner": {
+        "mode": "shared",
+        "reason": null,
+        "supported": true
+      },
+      "registry_sysvar": {
+        "mode": null,
+        "reason": "registry_saved_variables_have_no_home_in_a_file",
+        "supported": false
+      },
+      "revcloud": {
+        "mode": "native",
+        "reason": "ezdxf_revcloud_helper",
+        "supported": true
+      },
+      "solid_3d": {
+        "mode": null,
+        "reason": "acis_generation_requires_live_autocad",
+        "supported": false
+      },
+      "table": {
+        "mode": "composite",
+        "reason": null,
+        "supported": true
+      },
+      "transactions": {
+        "mode": "snapshot",
+        "reason": null,
+        "supported": true
+      },
+      "ucs": {
+        "mode": "stored_not_interpreted",
+        "reason": "tool_coordinates_stay_wcs",
+        "supported": true
+      },
+      "undo_history": {
+        "mode": "checkpoint",
+        "reason": "save_batch_and_label_checkpoints;set_EZDXF_UNDO_DEPTH_for_per_operation_steps",
+        "supported": true
+      },
+      "viewport_render": {
+        "mode": "rendered",
+        "reason": "viewport_borders_not_drawn",
+        "supported": true
+      },
+      "wipeout": {
+        "mode": "native",
+        "reason": null,
+        "supported": true
+      },
+      "xlsx_write": {
+        "mode": "openpyxl",
+        "reason": null,
+        "supported": true
+      },
+      "xref_live": {
+        "mode": null,
+        "reason": "reload_and_bind_need_a_live_seat;list_detach_path_are_headless",
+        "supported": false
+      }
+    }
+  },
+  "critique": [
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø48",
+        "displayed_value": 48.0,
+        "geometric_value": 96.0,
+        "handle": "1A5",
+        "layer": "DIM",
+        "measurement": 96.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1A5"
+      ],
+      "message": "Dimension 1A5 (Model): DIMLFAC 0.5 makes it show 'Ø48' over 96 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø18",
+        "displayed_value": 18.0,
+        "geometric_value": 36.0,
+        "handle": "1B4",
+        "layer": "DIM",
+        "measurement": 36.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1B4"
+      ],
+      "message": "Dimension 1B4 (Model): DIMLFAC 0.5 makes it show 'Ø18' over 36 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "3",
+        "displayed_value": 3.0,
+        "geometric_value": 6.0,
+        "handle": "1C3",
+        "layer": "DIM",
+        "measurement": 6.0,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "1C3"
+      ],
+      "message": "Dimension 1C3 (Model): DIMLFAC 0.5 makes it show '3' over 6 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "45°",
+        "displayed_value": 45.0,
+        "geometric_value": null,
+        "handle": "6BE",
+        "layer": "DIM",
+        "measurement": 45.0,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "6BE"
+      ],
+      "message": "Dimension 6BE (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø40",
+        "displayed_value": 40.0,
+        "geometric_value": null,
+        "handle": "847",
+        "layer": "DIM",
+        "measurement": 39.999999999999986,
+        "reason": "2 coincident circles under the dimension",
+        "repairable": false,
+        "space": "Model",
+        "status": "ambiguous"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "847"
+      ],
+      "message": "Dimension 847 (Model): not checked against geometry (ambiguous: 2 coincident circles under the dimension) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 1.0,
+        "display_rounding": null,
+        "displayed_text": "30°",
+        "displayed_value": 30.0,
+        "geometric_value": null,
+        "handle": "854",
+        "layer": "DIM",
+        "measurement": 29.999295385337174,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "854"
+      ],
+      "message": "Dimension 854 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    },
+    {
+      "detail": {
+        "code": "dim_dimlfac_scaled",
+        "dimlfac": 0.5,
+        "display_rounding": 0.0,
+        "displayed_text": "Ø40",
+        "displayed_value": 40.0,
+        "geometric_value": 80.0,
+        "handle": "AA2",
+        "layer": "DIM",
+        "measurement": 79.99999999999999,
+        "repairable": false,
+        "space": "Model"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "AA2"
+      ],
+      "message": "Dimension AA2 (Model): DIMLFAC 0.5 makes it show 'Ø40' over 80 of geometry",
+      "severity": "warning"
+    },
+    {
+      "detail": {
+        "code": "dim_unbound",
+        "dimlfac": 0.5,
+        "display_rounding": null,
+        "displayed_text": "90°",
+        "displayed_value": 90.0,
+        "geometric_value": null,
+        "handle": "B05",
+        "layer": "DIM",
+        "measurement": 90.0,
+        "reason": "dimension type 5 is not bound",
+        "repairable": false,
+        "space": "Model",
+        "status": "unsupported"
+      },
+      "focus": "dimension_truth",
+      "handles": [
+        "B05"
+      ],
+      "message": "Dimension B05 (Model): not checked against geometry (unsupported: dimension type 5 is not bound) - never a pass",
+      "severity": "info"
+    }
+  ],
+  "critique_summary": {
+    "error": 0,
+    "info": 4,
+    "warning": 4
+  },
+  "document": {
+    "backend": "ezdxf",
+    "document_id": "d56da7b50b2b4dafb93537cead4d66d9",
+    "name": "WRH-008_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-008_final.dxf",
+    "revision": 2
+  },
+  "dxf_export": {
+    "dxf_version": "AC1032",
+    "method": "ezdxf.write",
+    "repointed": false
+  },
+  "generated_at": "2026-12-03T14:30:52.038544+00:00",
+  "git_sha": null,
+  "min_score": 90.0,
+  "parity": {
+    "blocks": {
+      "added": [],
+      "changed": [],
+      "compared": true,
+      "removed": []
+    },
+    "content_check": "acceptance",
+    "counts": {
+      "reopened": {
+        "Model": 385
+      },
+      "source": {
+        "Model": 385
+      }
+    },
+    "differences": [],
+    "handles_stable": true,
+    "move_tol": 14.04992526670516,
+    "ok": true,
+    "scope": "export consistency: the delivered DXF read back and compared with a second, private export of the same document over every space and block definition. It detects a difference between the two exports or a change to the file after the export; it cannot detect content the export itself loses, which both sides lose alike - the requirements measured on the delivered file (content_check) are what detect that",
+    "summary": {
+      "added": 0,
+      "changed": 0,
+      "new_entities": 385,
+      "old_entities": 385,
+      "removed": 0,
+      "unchanged": 385
+    },
+    "tolerance": 1e-06
+  },
+  "qa_coverage": {
+    "complete": true,
+    "domain_absent": [
+      "arch_opening_clash",
+      "arch_room_unlabelled",
+      "arch_wall_gap",
+      "gdt",
+      "mech_bom_balloon_mismatch",
+      "mech_duplicate_dimension",
+      "mech_missing_centreline",
+      "mech_thread_unrepresented",
+      "mech_unhatched_section",
+      "mech_view_misaligned",
+      "model_drift",
+      "pid_dangling_line",
+      "pid_duplicate_tag",
+      "pid_illegal_tag",
+      "pid_incompatible_connection",
+      "pid_line_through_symbol",
+      "pid_unconnected_equipment",
+      "pid_untagged_instrument",
+      "topo_dangling_endpoint",
+      "topo_interior_crossing",
+      "topo_near_miss"
+    ],
+    "not_checked": [],
+    "reason": null,
+    "records": 385,
+    "spaces": [
+      "Model",
+      "Layout1"
+    ]
+  },
+  "report_hash": "b6cbd79b025e42046cf3bc6d6cd6184f5c9e22331376eb1f63c8ef72411c1c56",
+  "requested_formats": [
+    "dxf",
+    "pdf",
+    "png"
+  ],
+  "requirements_hash": "sha256:48af41ea79fdd4d08e1b33938d4f676e1f46141491b7ee38d5986f06903eae54",
+  "schema_version": "1.1",
+  "score": {
+    "errors": 0,
+    "grade": "D",
+    "info": 4,
+    "invalidity_ratio": 0.0,
+    "score": 56.0,
+    "warnings": 5
+  },
+  "source_document": {
+    "name": "WRH-008_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-008_final.dxf",
+    "saved": true
+  },
+  "spec_hash": null,
+  "status": "failed_validation",
+  "strict_critique": false,
+  "timings_ms": {
+    "acceptance_ms": 179.13,
+    "export_dxf_ms": 51.46,
+    "export_pdf_ms": 3261.91,
+    "export_png_ms": 1259.95,
+    "source_ms": 190.12,
+    "total_ms": 6689.63,
+    "validation_ms": 1586.96
+  },
+  "validation_artifact": {
+    "filename": "validation.json",
+    "format": "json",
+    "sha256": "e5fca9f7da71244d2e73bd88ccd62b4f172b482873e2bde4ed9795b0ac8efb96",
+    "size_bytes": 7037,
+    "status": "created"
+  },
+  "validator": {
+    "findings": [
+      {
+        "code": "fake_dimension_text",
+        "detail": {
+          "real_dim_count": 17,
+          "sample_handles": [
+            "142",
+            "143",
+            "1E7",
+            "2AB",
+            "2AF"
+          ]
+        },
+        "message": "5 TEXT/MTEXT entities look like dimensions (Ø, ±, R, etc.) — use dimension_* tools instead",
+        "severity": "warning"
+      }
+    ],
+    "ok": true,
+    "summary": {
+      "error": 0,
+      "info": 0,
+      "warning": 1
+    }
+  },
+  "version": "1.8.0"
+}

@@ -1,0 +1,98 @@
+{
+ "title": {
+  "title": "EFEM ARRANGEMENT",
+  "subtitle": "Enclosure, 3 load ports, track robot; front end of WRH-001",
+  "drawing_no": "WRH-017",
+  "scale": "1:10",
+  "material": "see parts list",
+  "mass": "512 kg",
+  "doctype": "General arrangement",
+  "tolerances": "ISO 2768-m, tolerancing ISO 8015",
+  "texture": "-"
+ },
+ "parts": [
+  [
+   "1",
+   "1",
+   "EFEM enclosure, sheet 2 (envelope)",
+   "estimate, cad/design.py",
+   "SS 304"
+  ],
+  [
+   "2",
+   "2",
+   "Door insert 500 \u00d7 470 \u00d7 25, open 380 \u00d7 360",
+   "-",
+   "Al 6061-T6"
+  ],
+  [
+   "3",
+   "3",
+   "FOUP load port (envelope)",
+   "TDK TAS300 Type-E4",
+   "-"
+  ],
+  [
+   "4",
+   "3",
+   "FOUP, 25 wafers (envelope)",
+   "Entegris A300",
+   "PC"
+  ],
+  [
+   "5",
+   "1",
+   "Atmospheric robot, R / T / W / Z (envelope)",
+   "Tazmo MTE-D (candidate)",
+   "-"
+  ],
+  [
+   "6",
+   "1",
+   "Robot track 1500 with carriage (envelope)",
+   "estimate, cad/design.py",
+   "Al 6061-T6"
+  ],
+  [
+   "7",
+   "1",
+   "Fan filter unit 1500 \u00d7 800 \u00d7 250 (envelope)",
+   "estimate, cad/design.py",
+   "SS 304"
+  ],
+  [
+   "8",
+   "2",
+   "Load lock",
+   "WRH-001, items 9 to 13",
+   "see WRH-001"
+  ],
+  [
+   "9",
+   "2",
+   "Door gate 440 \u00d7 420 \u00d7 20, L-motion",
+   "VAT series 07.0 type",
+   "Al 6061-T6"
+  ],
+  [
+   "10",
+   "2",
+   "Door actuator (envelope)",
+   "estimate, cad/design.py",
+   "-"
+  ]
+ ],
+ "notes_width": 74,
+ "notes_at": [
+  255.0,
+  150.0
+ ],
+ "notes": [
+  "1  EFEM in front of the two load locks of the cluster tool WRH-001; plan B-B cut at z = 121 as on WRH-001, section A-A on the plane x = 0. z = 0 on the transfer-chamber floor, floor at z = -900. Robot at its home pose at x = 0, no wafer.",
+  "2  Every EFEM part is an envelope. Load port: TDK TAS300 Type-E4 leaflet (July 2018): width 472, 493 in front of the BOLTS plane, horizontal datum plane 900 above the floor, BOLTS opening 416 \u00d7 1189. FOUP: Entegris A300, 426 \u00d7 355 \u00d7 338, 8.2 kg with 25 wafers. Load-port pitch 505 is an estimate (cad/design.py, efem).",
+  "3  Robot: Tazmo MTE-D as a candidate, arm reach 480 (excluding the end effector), Z stroke 330, independent wrist axis W; body and link sizes are estimates. It rides a track at y = -1250 because the load-lock axes diverge at 72 deg. Wrist to wafer centre 300.",
+  "4  Reach from the track line to the wrist: 457.2 at a load lock (wafer at the cassette centre), 457.5 at a docked FOUP; track stroke needed 1152 of 1200. A wafer turns about the wrist on R450 inside the 916 deep enclosure (cad/checks.json, efem).",
+  "5  The two rear walls lie on the planes r = 925 of the load locks; a 25 door insert closes each to the lock body. Powered door on the EFEM side of each lock: gate 440 \u00d7 420 \u00d7 20 sealing on the insert, L-motion 25 off the seal and 400 down (VAT series 07.0 type, open and close at most 1 s each); open gate 23 from the wall, actuator 90 from the robot reaching into the lock. The end effector, wafer mapping, an aligner, the enclosure frame and the facility connections are not modelled."
+ ],
+ "S": 10.0
+}

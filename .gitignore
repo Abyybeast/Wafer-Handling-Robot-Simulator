@@ -9,10 +9,16 @@ cad/fe/work/
 cad/fe/field_*.json
 shots/
 *.FCBak
-cad/electronics/wrh-e01/wrh-e01-r*.kicad_p*
-cad/electronics/wrh-e01/route_report-r*.json
-cad/electronics/wrh-e01/freerouting/
-cad/electronics/wrh-e01/wrh-e01-pw*.kicad_p*
-cad/electronics/wrh-e01/wrh-e01-fr*.kicad_p*
-cad/electronics/wrh-e01/route_report-pw*.json
-cad/electronics/wrh-e01/route_report-fr*.json
+pcb/wrh-e01/wrh-e01-r*.kicad_p*
+pcb/wrh-e01/route_report-r*.json
+pcb/wrh-e01/freerouting/
+pcb/wrh-e01/wrh-e01-pw*.kicad_p*
+pcb/wrh-e01/wrh-e01-fr*.kicad_p*
+pcb/wrh-e01/route_report-pw*.json
+pcb/wrh-e01/route_report-fr*.json
+sim/lab.html
+.claude/launch.json
+
+# per-machine shortcut (absolute paths), made by tools/make_launcher.py
+WHR Control.lnk
+.impeccable/hook.cache.json

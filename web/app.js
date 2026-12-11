@@ -189,7 +189,8 @@
       if (a > t || b < t0) return;
       const k = 1 + tool.pms.length + tool.lls.findIndex((l) => l.idx === idx);
       const P = tool.P;
-      [[a, a + P.t_vent, "#EDB120", "vent"], [a + P.t_vent, a + P.t_vent + P.t_atm, "#bdbdbd", "exchange"], [a + P.t_vent + P.t_atm, b, "#77AC30", "pump"]].forEach(([u, v, c, lab]) => {
+      const c1 = a + P.t_vent, c2 = c1 + P.t_door_open, c3 = c2 + P.t_atm, c4 = c3 + P.t_door_close;   // vent, door, EFEM exchange, door, pump
+      [[a, c1, "#EDB120", "vent"], [c1, c2, "#A2142F", "door"], [c2, c3, "#bdbdbd", "exchange"], [c3, c4, "#A2142F", "door"], [c4, b, "#77AC30", "pump"]].forEach(([u, v, c, lab]) => {
         if (u > t) return;
         bars.push({ y0: k - 0.35, y1: k + 0.35, x0: Math.max(u, t0), x1: Math.min(v, t), color: c, label: lab, ink: "#262626" });
       });

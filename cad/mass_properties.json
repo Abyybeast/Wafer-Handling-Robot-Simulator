@@ -7,31 +7,31 @@
    "Steel-52100": 0.566396,
    "FR4": 0.060289
   },
-  "volume_cm3": 4405.971529479924,
-  "mass_kg": 13.939278106634765,
+  "volume_cm3": 4405.971529345996,
+  "mass_kg": 13.939278106273155,
   "com_mm": [
-   -0.01793404656406244,
-   5.961595201247903,
-   -321.3149923864688
+   -0.01793404761714442,
+   5.961595199962771,
+   -321.31499238677293
   ],
   "inertia_com_kg_m2": [
    [
-    0.6431544027388224,
-    3.225691856667112e-05,
-    -1.0168981121492804e-05
+    0.6431544027365669,
+    3.225691902204011e-05,
+    -1.0168980711351522e-05
    ],
    [
-    3.225691856667112e-05,
-    0.6411919964464117,
-    0.0024937701227194984
+    3.225691902204011e-05,
+    0.6411919964440508,
+    0.002493770122700415
    ],
    [
-    -1.0168981121492804e-05,
-    0.0024937701227194984,
-    0.11617253385857733
+    -1.0168980711351522e-05,
+    0.002493770122700415,
+    0.11617253385610858
    ]
   ],
-  "Izz_about_origin_kg_m2": 0.11666794889110083,
+  "Izz_about_origin_kg_m2": 0.11666794888840616,
   "components": [
    {
     "id": "drive_housing",
@@ -344,17 +344,17 @@
   "inertia_com_kg_m2": [
    [
     0.0021690619317571024,
-    -2.371692252312041e-20,
+    -3.7269449679189215e-20,
     -3.3373098121819433e-19
    ],
    [
-    -2.371692252312041e-20,
+    -3.7269449679189215e-20,
     0.00216906193175707,
-    7.623296525288703e-21
+    8.470329472543003e-22
    ],
    [
     -3.3373098121819433e-19,
-    7.623296525288703e-21,
+    8.470329472543003e-22,
     0.003087694451255581
    ]
   ],
@@ -420,37 +420,37 @@
   "material": "Al6061-T6",
   "mass_by_material_kg": {
    "SS304": 1.215585,
-   "Al6061-T6": 9.261314,
+   "Al6061-T6": 9.261739,
    "SS430": 0.144784,
    "NdFeB": 0.072241,
    "Steel-52100": 6.408528,
    "FR4": 0.006647
   },
-  "volume_cm3": 4826.3555599850215,
-  "mass_kg": 17.109090553080435,
+  "volume_cm3": 4826.512950007055,
+  "mass_kg": 17.109515506139925,
   "com_mm": [
-   -5.658480060466047e-15,
-   0.01338780612790565,
-   -275.46831526380726
+   -6.488921467277912e-15,
+   0.013387473611817184,
+   -275.47201066698136
   ],
   "inertia_com_kg_m2": [
    [
-    0.18505612151605028,
-    2.4647335276120055e-18,
-    -6.938893903907228e-18
+    0.18506560120811263,
+    2.2437770423868407e-18,
+    -7.48099499014998e-18
    ],
    [
-    2.4647335276120055e-18,
-    0.1863258814185994,
-    1.7585391485425203e-06
+    2.2437770423868407e-18,
+    0.18633536111058557,
+    1.7576927046667684e-06
    ],
    [
-    -6.938893903907228e-18,
-    1.7585391485425203e-06,
-    0.06115214023570894
+    -7.48099499014998e-18,
+    1.7576927046667684e-06,
+    0.06115228088316358
    ]
   ],
-  "Izz_about_origin_kg_m2": 0.0611521433022286,
+  "Izz_about_origin_kg_m2": 0.06115228394960708,
   "components": [
    {
     "id": "bellows_flange_low",
@@ -528,7 +528,7 @@
     "id": "carriage_cap",
     "label": "Z carriage, bearing cap",
     "material": "Al6061-T6",
-    "mass_kg": 0.824072
+    "mass_kg": 0.824497
    },
    {
     "id": "cap_screw1",
@@ -797,23 +797,23 @@
   "volume_cm3": 756.482807839952,
   "mass_kg": 5.448299922348193,
   "com_mm": [
-   -2.7025554895929844e-15,
-   -1.6492975301710249e-15,
+   -2.5497248304265575e-15,
+   -1.7206185044486908e-15,
    -147.68525713080504
   ],
   "inertia_com_kg_m2": [
    [
     0.06142613375411745,
-    1.7575933655526732e-19,
-    -8.978549240895584e-20
+    1.6453615000414784e-19,
+    1.0842021724855044e-19
    ],
    [
-    1.7575933655526732e-19,
+    1.6453615000414784e-19,
     0.06142613375411737,
     -2.0159384144652348e-19
    ],
    [
-    -8.978549240895584e-20,
+    1.0842021724855044e-19,
     -2.0159384144652348e-19,
     0.00478392824703842
    ]
@@ -930,24 +930,24 @@
   "volume_cm3": 500.43049714080774,
   "mass_kg": 3.2536831147713765,
   "com_mm": [
-   -5.843399195942211e-16,
-   1.386207838453444e-17,
+   -6.232603704431062e-16,
+   -4.4785176319265114e-17,
    -203.76775253040563
   ],
   "inertia_com_kg_m2": [
    [
     0.06695831349066024,
-    1.0971723644903359e-20,
-    -5.874173489208573e-19
+    8.768114493062093e-21,
+    -8.389861342553845e-19
    ],
    [
-    1.0971723644903359e-20,
+    8.768114493062093e-21,
     0.06695831349066021,
-    7.411538288475128e-21
+    -1.0587911840678754e-21
    ],
    [
-    -5.874173489208573e-19,
-    7.411538288475128e-21,
+    -8.389861342553845e-19,
+    -1.0587911840678754e-21,
     0.0006857518678762806
    ]
   ],
@@ -1042,28 +1042,28 @@
   "volume_cm3": 830.816219278655,
   "mass_kg": 2.296127139022888,
   "com_mm": [
-   -5.9956460038229235e-15,
-   3.5780468087330346e-15,
-   19.067912374937375
+   -6.043997987724721e-15,
+   2.6593591145988773e-15,
+   19.06791237493738
   ],
   "inertia_com_kg_m2": [
    [
     0.005550346087333336,
-    -2.0328790734103208e-20,
-    9.190307477709159e-20
+    -9.486769009248164e-20,
+    9.359714067160019e-20
    ],
    [
-    -2.0328790734103208e-20,
+    -9.486769009248164e-20,
     0.005550346087333237,
-    -5.505714157152952e-20
+    -6.903318520122548e-20
    ],
    [
-    9.190307477709159e-20,
-    -5.505714157152952e-20,
-    0.010540266961550353
+    9.359714067160019e-20,
+    -6.903318520122548e-20,
+    0.010540266961550351
    ]
   ],
-  "Izz_about_origin_kg_m2": 0.010540266961550353,
+  "Izz_about_origin_kg_m2": 0.010540266961550351,
   "components": [
    {
     "id": "hub",
@@ -1120,23 +1120,23 @@
   "mass_kg": 1.1639757749716737,
   "com_mm": [
    166.96237433379798,
-   5.08335485623554e-15,
+   5.208152107561726e-15,
    61.810230262181086
   ],
   "inertia_com_kg_m2": [
    [
-    0.000856767379843227,
-    1.042488454513524e-18,
-    -4.6633693136877415e-05
+    0.0008567673798432275,
+    1.0519393706748049e-18,
+    -4.6633693136877497e-05
    ],
    [
-    1.042488454513524e-18,
+    1.0519393706748049e-18,
     0.017332961199746498,
-    1.0321404031363388e-19
+    1.1245656180175518e-19
    ],
    [
-    -4.6633693136877415e-05,
-    1.0321404031363388e-19,
+    -4.6633693136877497e-05,
+    1.1245656180175518e-19,
     0.017874881766657802
    ]
   ],
@@ -1318,23 +1318,23 @@
   "mass_kg": 0.570279116546626,
   "com_mm": [
    149.25856919577112,
-   -8.738026742730324e-16,
+   -8.77413823734301e-16,
    89.82698271023656
   ],
   "inertia_com_kg_m2": [
    [
     0.00029041188086782456,
-    1.5643116546323259e-19,
+    1.1365339424787358e-19,
     -0.0001060916093440392
    ],
    [
-    1.5643116546323259e-19,
+    1.1365339424787358e-19,
     0.007164000578741781,
-    -2.4001508845337834e-20
+    -3.9005416438638656e-20
    ],
    [
     -0.0001060916093440392,
-    -2.4001508845337834e-20,
+    -3.9005416438638656e-20,
     0.007354305572456565
    ]
   ],
@@ -1412,24 +1412,24 @@
   "volume_cm3": 35.63228805209768,
   "mass_kg": 0.14132670201979045,
   "com_mm": [
-   -1.2543684038605602e-15,
-   1.227456277677723e-16,
+   -1.3280157805212235e-15,
+   7.364737666066338e-17,
    103.51265935597412
   ],
   "inertia_com_kg_m2": [
    [
     3.9783268991690665e-05,
-    1.0323214044661785e-21,
-    2.6176774531426585e-21
+    9.26442286059391e-22,
+    2.9351490654724654e-21
    ],
    [
-    1.0323214044661785e-21,
+    9.26442286059391e-22,
     3.477340048476209e-05,
-    2.6469779601696886e-22
+    2.117582368135751e-22
    ],
    [
-    2.6176774531426585e-21,
-    2.6469779601696886e-22,
+    2.9351490654724654e-21,
+    2.117582368135751e-22,
     5.480561995418613e-05
    ]
   ],
@@ -1501,23 +1501,23 @@
   "mass_kg": 0.43526098562386895,
   "com_mm": [
    70.26230009435247,
-   1.2517135486126623e-13,
+   1.2517135505658993e-13,
    107.74932442125044
   ],
   "inertia_com_kg_m2": [
    [
     0.003188928597486258,
-    -2.5644574455320215e-18,
+    -2.5644574485746087e-18,
     3.5209238533186916e-08
    ],
    [
-    -2.5644574455320215e-18,
+    -2.5644574485746087e-18,
     0.0028128301164604104,
-    8.800074641788476e-22
+    8.800074161073561e-22
    ],
    [
     3.5209238533186916e-08,
-    8.800074641788476e-22,
+    8.800074161073561e-22,
     0.006001306020726
    ]
   ],
@@ -1553,11 +1553,11 @@
    [
     8.470329472543003e-22,
     7.410706703422497e-06,
-    -9.080454664339448e-22
+    -9.08044968133677e-22
    ],
    [
     -1.3620592653751372e-21,
-    -9.080454664339448e-22,
+    -9.08044968133677e-22,
     1.4821087868402559e-05
    ]
   ],
@@ -1588,31 +1588,31 @@
   "mass_by_material_kg": {
    "Silicon": 0.127584
   },
-  "volume_cm3": 54.780748610651514,
-  "mass_kg": 0.12758436351420738,
+  "volume_cm3": 54.78074861065151,
+  "mass_kg": 0.12758436351420735,
   "com_mm": [
-   1.321161936811776e-14,
-   0.002112687748851725,
-   110.3875
+   1.241470171379034e-14,
+   0.002112687748855444,
+   110.38750000000002
   ],
   "inertia_com_kg_m2": [
    [
-    0.0007176382186543124,
-    4.910533085673829e-20,
-    1.56670620568955e-20
+    0.0007176382186543123,
+    5.561226687967296e-20,
+    1.574628322909555e-20
    ],
    [
-    4.910533085673829e-20,
+    5.561226687967296e-20,
     0.0007176785608662723,
-    -4.7858659918631475e-20
+    -4.781033818090918e-20
    ],
    [
-    1.56670620568955e-20,
-    -4.7858659918631475e-20,
-    0.0014353040077941953
+    1.574628322909555e-20,
+    -4.781033818090918e-20,
+    0.001435304007794195
    ]
   ],
-  "Izz_about_origin_kg_m2": 0.0014353040083636616,
+  "Izz_about_origin_kg_m2": 0.0014353040083636614,
   "components": [
    {
     "id": "wafer",
@@ -1625,35 +1625,36 @@
  "transfer_chamber": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 136.613949,
+   "Al6061-T6": 136.609243,
    "Glass-BF33": 0.252207,
-   "SS304": 0.026646
+   "SS304": 0.026646,
+   "SS316": 0.246
   },
-  "volume_cm3": 50714.18690674416,
-  "mass_kg": 136.89280240808566,
+  "volume_cm3": 50731.37932280693,
+  "mass_kg": 137.1340957493702,
   "com_mm": [
-   -0.03934264121638533,
-   0.043131541233796485,
-   100.41766755229033
+   -0.039273416146457664,
+   0.04305564943140229,
+   100.66828517831829
   ],
   "inertia_com_kg_m2": [
    [
-    10.007264203289534,
-    0.0007661124302559173,
-    -7.15349058758154e-05
+    10.023055242846699,
+    0.0007661128389895842,
+    -7.288466334229348e-05
    ],
    [
-    0.0007661124302559173,
-    10.011091549871738,
-    -0.008795762599976234
+    0.0007661128389895842,
+    10.026882589353624,
+    -0.008794282853877983
    ],
    [
-    -7.15349058758154e-05,
-    -0.008795762599976234,
-    17.08609695904872
+    -7.288466334229348e-05,
+    -0.008794282853877983,
+    17.107835057951675
    ]
   ],
-  "Izz_about_origin_kg_m2": 17.08609742560311,
+  "Izz_about_origin_kg_m2": 17.107835523685143,
   "components": [
    {
     "id": "tc_body",
@@ -1665,7 +1666,7 @@
     "id": "tc_lid",
     "label": "Transfer chamber lid",
     "material": "Al6061-T6",
-    "mass_kg": 48.796725
+    "mass_kg": 48.792019
    },
    {
     "id": "tc_glass",
@@ -1714,6 +1715,24 @@
     "label": "Socket head cap screw M5 x 16",
     "material": "SS304",
     "mass_kg": 0.004441
+   },
+   {
+    "id": "tc_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "tc_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "tc_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
    }
   ]
  },
@@ -2114,45 +2133,48 @@
  "pm_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 350.983758
+   "Al6061-T6": 359.459745,
+   "Glass-BF33": 0.756621,
+   "SS304": 0.079938,
+   "SS316": 0.738
   },
-  "volume_cm3": 129993.98450895344,
-  "mass_kg": 350.9837581741743,
+  "volume_cm3": 133539.33000890622,
+  "mass_kg": 361.03430575742107,
   "com_mm": [
-   -0.061553961254093015,
-   374.4883444431003,
-   151.03704321595356
+   0.06271536769914078,
+   376.3276892975795,
+   151.68138915351906
   ],
   "inertia_com_kg_m2": [
    [
-    33.07535904575579,
-    -0.013673363739832745,
-    -0.0014513685204468052
+    34.38747481355737,
+    0.014632263190740857,
+    0.013774312049334122
    ],
    [
-    -0.013673363739832745,
-    116.86345296087009,
-    0.05159318643607071
+    0.014632263190740857,
+    121.4718579673894,
+    0.025650819550008398
    ],
    [
-    -0.0014513685204468052,
-    0.05159318643607071,
-    136.51892066956339
+    0.013774312049334122,
+    0.025650819550008398,
+    141.86959785575863
    ]
   ],
-  "Izz_about_origin_kg_m2": 185.74141778448956,
+  "Izz_about_origin_kg_m2": 193.0001909772074,
   "components": [
    {
     "id": "PM1/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
-    "mass_kg": 93.992212
+    "mass_kg": 96.472887
    },
    {
     "id": "PM1/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.957716
+    "mass_kg": 19.953009
    },
    {
     "id": "PM1/pm_shower",
@@ -2161,16 +2183,82 @@
     "mass_kg": 3.044658
    },
    {
+    "id": "PM1/pm_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "PM1/pm_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "PM1/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM1/pm_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM1/pm_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM1/pm_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
     "id": "PM2/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
-    "mass_kg": 93.992212
+    "mass_kg": 96.472887
    },
    {
     "id": "PM2/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.957716
+    "mass_kg": 19.951737
    },
    {
     "id": "PM2/pm_shower",
@@ -2179,22 +2267,154 @@
     "mass_kg": 3.044658
    },
    {
+    "id": "PM2/pm_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "PM2/pm_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "PM2/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM2/pm_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM2/pm_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM2/pm_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
     "id": "PM3/pm_chamber",
     "label": "Process chamber body",
     "material": "Al6061-T6",
-    "mass_kg": 93.992212
+    "mass_kg": 96.472887
    },
    {
     "id": "PM3/pm_lid",
     "label": "Process chamber lid with gas inlet",
     "material": "Al6061-T6",
-    "mass_kg": 19.957716
+    "mass_kg": 19.953009
    },
    {
     "id": "PM3/pm_shower",
     "label": "Showerhead",
     "material": "Al6061-T6",
     "mass_kg": 3.044658
+   },
+   {
+    "id": "PM3/pm_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "PM3/pm_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "PM3/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "PM3/pm_eye1",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM3/pm_eye2",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
+   },
+   {
+    "id": "PM3/pm_eye3",
+    "label": "Lifting eye bolt M8",
+    "material": "SS316",
+    "mass_kg": 0.082
    }
   ]
  },
@@ -2207,28 +2427,28 @@
   "volume_cm3": 13542.614248276896,
   "mass_kg": 40.17652782740128,
   "com_mm": [
-   3.678587897715313e-14,
-   366.7543707833095,
+   -4.810461097012332e-14,
+   366.75437078330947,
    35.85755232048328
   ],
   "inertia_com_kg_m2": [
    [
-    2.2846239187918473,
-    9.853229343548264e-16,
-    6.938893903907228e-18
+    2.284623918791848,
+    -8.187894806610529e-16,
+    -7.632783294297951e-17
    ],
    [
-    9.853229343548264e-16,
-    11.515920728054985,
-    -6.852157730108388e-17
+    -8.187894806610529e-16,
+    11.515920728054983,
+    -3.122502256758253e-17
    ],
    [
-    6.938893903907228e-18,
-    -6.852157730108388e-17,
-    13.660254228346016
+    -7.632783294297951e-17,
+    -3.122502256758253e-17,
+    13.660254228346014
    ]
   ],
-  "Izz_about_origin_kg_m2": 19.06434950856019,
+  "Izz_about_origin_kg_m2": 19.064349508560188,
   "components": [
    {
     "id": "PM1/pm_base",
@@ -2302,20 +2522,20 @@
    [
     0.13294532828835526,
     -0.009489743182918176,
-    -0.0009975317068962222
+    -0.0009975317068962248
    ],
    [
     -0.009489743182918176,
     0.7020034576482159,
-    0.0005759251995017169
+    0.0005759251995017161
    ],
    [
-    -0.0009975317068962222,
-    0.0005759251995017169,
-    0.8281052445413222
+    -0.0009975317068962248,
+    0.0005759251995017161,
+    0.8281052445413223
    ]
   ],
-  "Izz_about_origin_kg_m2": 1.161542872749228,
+  "Izz_about_origin_kg_m2": 1.1615428727492283,
   "components": [
    {
     "id": "PM1/pm_lift",
@@ -2340,52 +2560,47 @@
  "ll_body": {
   "material": "Al6061-T6",
   "mass_by_material_kg": {
-   "Al6061-T6": 192.458848,
-   "SS304": 72.096168
+   "Al6061-T6": 166.552194,
+   "SS304": 72.14946,
+   "Glass-BF33": 0.504414
   },
-  "volume_cm3": 80293.07504705589,
-  "mass_kg": 264.5550136578682,
+  "volume_cm3": 70930.8742981989,
+  "mass_kg": 239.20606715570716,
   "com_mm": [
-   0.12378600069455714,
-   -561.9175423839907,
-   7.94675900264366
+   0.02859026826384993,
+   -543.2547575695831,
+   -3.918945234278249
   ],
   "inertia_com_kg_m2": [
    [
-    21.13182981519183,
-    -0.007109757853488219,
-    -0.0016059043735299205
+    19.402213516494445,
+    -0.001677743725675968,
+    0.0006792973975272179
    ],
    [
-    -0.007109757853488219,
-    65.50724913072176,
-    0.32544497144421136
+    -0.001677743725675968,
+    57.23270986117233,
+    -0.22733558263924653
    ],
    [
-    -0.0016059043735299205,
-    0.32544497144421136,
-    54.92772991001889
+    0.0006792973975272179,
+    -0.22733558263924653,
+    46.354819914082235
    ]
   ],
-  "Izz_about_origin_kg_m2": 138.4613299132021,
+  "Izz_about_origin_kg_m2": 116.95068568735621,
   "components": [
    {
     "id": "LL-A/ll_chamber",
     "label": "Load lock body",
     "material": "Al6061-T6",
-    "mass_kg": 66.489263
+    "mass_kg": 66.496609
    },
    {
     "id": "LL-A/ll_lid",
     "label": "Load lock lid",
     "material": "Al6061-T6",
-    "mass_kg": 17.091556
-   },
-   {
-    "id": "LL-A/ll_door",
-    "label": "Atmospheric door with handles and hinges",
-    "material": "Al6061-T6",
-    "mass_kg": 12.648605
+    "mass_kg": 16.429703
    },
    {
     "id": "LL-A/ll_elevator",
@@ -2394,28 +2609,118 @@
     "mass_kg": 36.048084
    },
    {
+    "id": "LL-A/ll_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "LL-A/ll_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "LL-A/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-A/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
     "id": "LL-B/ll_chamber",
     "label": "Load lock body",
     "material": "Al6061-T6",
-    "mass_kg": 66.489263
+    "mass_kg": 66.496609
    },
    {
     "id": "LL-B/ll_lid",
     "label": "Load lock lid",
     "material": "Al6061-T6",
-    "mass_kg": 17.091556
-   },
-   {
-    "id": "LL-B/ll_door",
-    "label": "Atmospheric door with handles and hinges",
-    "material": "Al6061-T6",
-    "mass_kg": 12.648605
+    "mass_kg": 16.429703
    },
    {
     "id": "LL-B/ll_elevator",
     "label": "Cassette elevator (platform, shaft, bellows housing, actuator)",
     "material": "SS304",
     "mass_kg": 36.048084
+   },
+   {
+    "id": "LL-B/ll_glass",
+    "label": "Sight glass 120 x 10",
+    "material": "Glass-BF33",
+    "mass_kg": 0.252207
+   },
+   {
+    "id": "LL-B/ll_vring",
+    "label": "Viewport clamp ring",
+    "material": "Al6061-T6",
+    "mass_kg": 0.349785
+   },
+   {
+    "id": "LL-B/vscrew1",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew2",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew3",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew4",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew5",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
+   },
+   {
+    "id": "LL-B/vscrew6",
+    "label": "Socket head cap screw M5 x 16",
+    "material": "SS304",
+    "mass_kg": 0.004441
    }
   ]
  },
@@ -2461,6 +2766,892 @@
     "label": "Wafer cassette 25 slots, 10 mm pitch",
     "material": "Al6061-T6",
     "mass_kg": 8.425262
+   }
+  ]
+ },
+ "support": {
+  "material": "Steel-S235",
+  "mass_by_material_kg": {
+   "Steel-S235": 333.702121,
+   "SS304": 10.110589
+  },
+  "volume_cm3": 43773.64934652281,
+  "mass_kg": 343.8127211240183,
+  "com_mm": [
+   -74.90906162031389,
+   145.88100362210713,
+   -545.8892762164369
+  ],
+  "inertia_com_kg_m2": [
+   [
+    137.31895920178906,
+    21.54776539198956,
+    -1.0060061973304872
+   ],
+   [
+    21.54776539198956,
+    97.27603756294907,
+    -0.6615309129563631
+   ],
+   [
+    -1.0060061973304872,
+    -0.6615309129563631,
+    186.41631924394954
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 195.66234916888146,
+  "components": [
+   {
+    "id": "tc_frame",
+    "label": "Transfer chamber frame, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 87.475881
+   },
+   {
+    "id": "tc_foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "tc_foot5",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_stand",
+    "label": "Gas box stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 43.10592
+   },
+   {
+    "id": "gas_foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "gas_foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/stand",
+    "label": "Load lock stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "LL-A/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-A/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/stand",
+    "label": "Load lock stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "LL-B/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "LL-B/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/stand",
+    "label": "Process module stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "PM1/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM1/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/stand",
+    "label": "Process module stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "PM2/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM2/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/stand",
+    "label": "Process module stand, welded SHS 80 x 80 x 4",
+    "material": "Steel-S235",
+    "mass_kg": 40.624064
+   },
+   {
+    "id": "PM3/foot1",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/foot2",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/foot3",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   },
+   {
+    "id": "PM3/foot4",
+    "label": "Levelling foot M16, pad 60",
+    "material": "SS304",
+    "mass_kg": 0.348641
+   }
+  ]
+ },
+ "pumps": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "SS304": 14.543649,
+   "Al6061-T6": 116.8
+  },
+  "volume_cm3": 85013.10752104477,
+  "mass_kg": 131.34364843069034,
+  "com_mm": [
+   32.83464247551029,
+   47.93225286629098,
+   -487.3361663820298
+  ],
+  "inertia_com_kg_m2": [
+   [
+    29.680354875190456,
+    -1.6891321117992422,
+    -0.6679799658483351
+   ],
+   [
+    -1.6891321117992422,
+    69.14314825543143,
+    -6.529035189722837
+   ],
+   [
+    -0.6679799658483351,
+    -6.529035189722837,
+    79.97117678809235
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 80.41454232684073,
+  "components": [
+   {
+    "id": "tc_gauge_fr",
+    "label": "Full-range gauge Pfeiffer PKR 361, DN 25 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.28
+   },
+   {
+    "id": "tc_gauge_cdg",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   },
+   {
+    "id": "tc_turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "fv_header",
+    "label": "Fore-vacuum header DN25, 304L tube 25.4 x 1.65, 4 KF16 branch ports",
+    "material": "SS304",
+    "mass_kg": 2.410426
+   },
+   {
+    "id": "fv_tc",
+    "label": "Fore-vacuum branch DN16, TC turbopump to header",
+    "material": "SS304",
+    "mass_kg": 0.677289
+   },
+   {
+    "id": "bp_pump",
+    "label": "Dry backing pump, Edwards nXR30i (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 27.0
+   },
+   {
+    "id": "llr_line",
+    "label": "Load-lock roughing line DN40, 304L tube 38.1 x 1.65, KF40 branch port",
+    "material": "SS304",
+    "mass_kg": 3.142944
+   },
+   {
+    "id": "llr_branch",
+    "label": "Load-lock roughing branch DN40, LL-A valve to line",
+    "material": "SS304",
+    "mass_kg": 0.45186
+   },
+   {
+    "id": "ll_pump",
+    "label": "Dry load-lock pump, Edwards nXR90i (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 29.0
+   },
+   {
+    "id": "LL-A/ll_rvalve",
+    "label": "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)",
+    "material": "SS304",
+    "mass_kg": 1.2
+   },
+   {
+    "id": "LL-A/ll_gauge",
+    "label": "Load-lock gauge MKS 901P, NW16 KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.17
+   },
+   {
+    "id": "LL-B/ll_rvalve",
+    "label": "Angle valve DN40 ISO-KF, pneumatic, Pfeiffer ESV type (envelope)",
+    "material": "SS304",
+    "mass_kg": 1.2
+   },
+   {
+    "id": "LL-B/ll_gauge",
+    "label": "Load-lock gauge MKS 901P, NW16 KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.17
+   },
+   {
+    "id": "PM1/pm_valve",
+    "label": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 12.0
+   },
+   {
+    "id": "PM1/turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "PM1/fv_branch",
+    "label": "Fore-vacuum branch DN16, turbopump outlet to header",
+    "material": "SS304",
+    "mass_kg": 0.133323
+   },
+   {
+    "id": "PM1/pm_reducer",
+    "label": "Conical reducer DN 40 / DN 16 ISO-KF",
+    "material": "SS304",
+    "mass_kg": 0.320387
+   },
+   {
+    "id": "PM1/pm_gauge",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   },
+   {
+    "id": "PM2/pm_valve",
+    "label": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 12.0
+   },
+   {
+    "id": "PM2/turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "PM2/fv_branch",
+    "label": "Fore-vacuum branch DN16, turbopump outlet to header",
+    "material": "SS304",
+    "mass_kg": 0.133323
+   },
+   {
+    "id": "PM2/pm_reducer",
+    "label": "Conical reducer DN 40 / DN 16 ISO-KF",
+    "material": "SS304",
+    "mass_kg": 0.320387
+   },
+   {
+    "id": "PM2/pm_gauge",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   },
+   {
+    "id": "PM3/pm_valve",
+    "label": "Pendulum control valve DN100 ISO-F, VAT series 653 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 12.0
+   },
+   {
+    "id": "PM3/turbo",
+    "label": "Turbopump DN100 ISO-K, 250-300 l/s class (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 6.2
+   },
+   {
+    "id": "PM3/fv_branch",
+    "label": "Fore-vacuum branch DN16, turbopump outlet to header",
+    "material": "SS304",
+    "mass_kg": 0.133323
+   },
+   {
+    "id": "PM3/pm_reducer",
+    "label": "Conical reducer DN 40 / DN 16 ISO-KF",
+    "material": "SS304",
+    "mass_kg": 0.320387
+   },
+   {
+    "id": "PM3/pm_gauge",
+    "label": "Capacitance gauge INFICON CDG045D, DN 16 ISO-KF (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.87
+   }
+  ]
+ },
+ "gas": {
+  "material": "SS304",
+  "mass_by_material_kg": {
+   "SS304": 21.091568,
+   "SS316": 0.496828,
+   "PP": 0.039
+  },
+  "volume_cm3": 2720.2491452418685,
+  "mass_kg": 21.627395048437208,
+  "com_mm": [
+   -482.324238874699,
+   1121.544373600022,
+   164.58252227040134
+  ],
+  "inertia_com_kg_m2": [
+   [
+    1.4314501293391544,
+    0.3266791876173603,
+    -0.15215924688584473
+   ],
+   [
+    0.3266791876173603,
+    2.1637467630860274,
+    0.16029135747294104
+   ],
+   [
+    -0.15215924688584473,
+    0.16029135747294104,
+    2.0898739762561163
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 34.32547284615584,
+  "components": [
+   {
+    "id": "gas_box",
+    "label": "Gas box enclosure 620 x 300 x 500, 2 mm sheet (envelope, estimate)",
+    "material": "SS304",
+    "mass_kg": 20.486982
+   },
+   {
+    "id": "gas_line_PM1",
+    "label": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+    "material": "SS316",
+    "mass_kg": 0.161913
+   },
+   {
+    "id": "gas_line_PM2",
+    "label": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+    "material": "SS316",
+    "mass_kg": 0.123534
+   },
+   {
+    "id": "gas_line_PM3",
+    "label": "Process gas line, 316L tube 6.35 x 0.89, VCR female nut",
+    "material": "SS316",
+    "mass_kg": 0.211381
+   },
+   {
+    "id": "gas_clamp",
+    "label": "Tube clamp STAUFF 106.4-PP-DP-AS-U-W4, group 1, 6.4 mm (body)",
+    "material": "PP",
+    "mass_kg": 0.039
+   },
+   {
+    "id": "gas_post",
+    "label": "Clamp post on the PM2 lid: base plate 60 x 60 x 8, tube 25 x 25 x 2, top plate 40 x 40 x 4",
+    "material": "SS304",
+    "mass_kg": 0.431045
+   },
+   {
+    "id": "PM1/pm_gas_adpt",
+    "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.057847
+   },
+   {
+    "id": "PM2/pm_gas_adpt",
+    "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.057847
+   },
+   {
+    "id": "PM3/pm_gas_adpt",
+    "label": "Gas inlet adaptor DN 16 ISO-KF / 1/4 in VCR, INFICON 211-362 (envelope)",
+    "material": "SS304",
+    "mass_kg": 0.057847
+   }
+  ]
+ },
+ "efem": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "SS304": 232.124169,
+   "Al6061-T6": 255.309902,
+   "PC": 24.6
+  },
+  "volume_cm3": 287619.6321612705,
+  "mass_kg": 512.0340701633049,
+  "com_mm": [
+   0.6562855097865452,
+   -1377.4545165190725,
+   46.7129251419097
+  ],
+  "inertia_com_kg_m2": [
+   [
+    311.12819899364905,
+    -0.013915983648405739,
+    -0.0071085982608363185
+   ],
+   [
+    -0.013915983648405739,
+    336.39584631359577,
+    -13.699981695219174
+   ],
+   [
+    -0.0071085982608363185,
+    -13.699981695219174,
+    236.7884538222006
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 1208.31236231973,
+  "components": [
+   {
+    "id": "efem_enclosure",
+    "label": "EFEM enclosure, 2 mm sheet (envelope, estimate)",
+    "material": "SS304",
+    "mass_kg": 175.650057
+   },
+   {
+    "id": "efem_frame_LL-A",
+    "label": "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360",
+    "material": "Al6061-T6",
+    "mass_kg": 6.6285
+   },
+   {
+    "id": "efem_frame_LL-B",
+    "label": "Door insert on the load-lock face, 500 x 470 x 25, opening 380 x 360",
+    "material": "Al6061-T6",
+    "mass_kg": 6.6285
+   },
+   {
+    "id": "efem_lp1",
+    "label": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 38.633134
+   },
+   {
+    "id": "efem_foup1",
+    "label": "FOUP Entegris A300, 25 wafers (envelope)",
+    "material": "PC",
+    "mass_kg": 8.2
+   },
+   {
+    "id": "efem_lp2",
+    "label": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 38.633134
+   },
+   {
+    "id": "efem_foup2",
+    "label": "FOUP Entegris A300, 25 wafers (envelope)",
+    "material": "PC",
+    "mass_kg": 8.2
+   },
+   {
+    "id": "efem_lp3",
+    "label": "FOUP load port TDK TAS300 Type-E4 (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 38.633134
+   },
+   {
+    "id": "efem_foup3",
+    "label": "FOUP Entegris A300, 25 wafers (envelope)",
+    "material": "PC",
+    "mass_kg": 8.2
+   },
+   {
+    "id": "efem_track",
+    "label": "Robot track, linear axis 1500 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 14.0319
+   },
+   {
+    "id": "efem_carriage",
+    "label": "Track carriage 300 x 300 x 60 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 14.58
+   },
+   {
+    "id": "efem_robot",
+    "label": "Atmospheric robot Tazmo MTE-D, home pose (envelope)",
+    "material": "Al6061-T6",
+    "mass_kg": 60.0
+   },
+   {
+    "id": "efem_ffu",
+    "label": "Fan filter unit 1500 x 800 x 250 (envelope, estimate)",
+    "material": "SS304",
+    "mass_kg": 56.474112
+   },
+   {
+    "id": "LL-A/ll_door",
+    "label": "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)",
+    "material": "Al6061-T6",
+    "mass_kg": 10.2708
+   },
+   {
+    "id": "LL-A/ll_door_act",
+    "label": "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 8.5
+   },
+   {
+    "id": "LL-B/ll_door",
+    "label": "Powered door gate 440 x 420 x 20 with actuator lug, L-motion (closed)",
+    "material": "Al6061-T6",
+    "mass_kg": 10.2708
+   },
+   {
+    "id": "LL-B/ll_door_act",
+    "label": "Door actuator, guided pneumatic cylinder with retract slide (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 8.5
+   }
+  ]
+ },
+ "cables": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "PA66": 0.016507,
+   "Cable-CAN": 0.01167,
+   "Cable-PVC": 0.016048,
+   "Al6061-T6": 0.373926
+  },
+  "volume_cm3": 167.50755836629145,
+  "mass_kg": 0.41815106615870923,
+  "com_mm": [
+   200.18579533226477,
+   272.45186591848034,
+   -234.1627509525704
+  ],
+  "inertia_com_kg_m2": [
+   [
+    0.0027616535532584176,
+    -0.00010477173702176028,
+    -0.00030461924660250876
+   ],
+   [
+    -0.00010477173702176028,
+    0.002527188831863295,
+    -0.0005840879229935891
+   ],
+   [
+    -0.00030461924660250876,
+    -0.0005840879229935891,
+    0.0016533927544771826
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 0.04944988772908718,
+  "components": [
+   {
+    "id": "cab_gland",
+    "label": "Cable gland M20 x 1.5, LAPP SKINTOP ST-M with DIX-M 2 x 6 insert (envelope)",
+    "material": "PA66",
+    "mass_kg": 0.016507
+   },
+   {
+    "id": "cab_can",
+    "label": "CAN cable LAPP UNITRONIC BUS CAN 1 x 2 x 0.22",
+    "material": "Cable-CAN",
+    "mass_kg": 0.01167
+   },
+   {
+    "id": "cab_pwr",
+    "label": "Supply cable LAPP OLFLEX CLASSIC 110 3 G 0.75",
+    "material": "Cable-PVC",
+    "mass_kg": 0.016048
+   },
+   {
+    "id": "cab_tbox",
+    "label": "Terminal box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373926
+   }
+  ]
+ },
+ "sig_cables": {
+  "material": "Al6061-T6",
+  "mass_by_material_kg": {
+   "Al6061-T6": 2.616736,
+   "Cable-LiYCY": 0.679048
+  },
+  "volume_cm3": 1337.4074794272703,
+  "mass_kg": 3.2957817459922807,
+  "com_mm": [
+   -51.08800995289392,
+   -52.01205255154843,
+   -295.50099546227665
+  ],
+  "inertia_com_kg_m2": [
+   [
+    1.1230538343551268,
+    -0.01191328093792781,
+    0.01939596174193777
+   ],
+   [
+    -0.01191328093792781,
+    1.1605871424510825,
+    0.030521639289059835
+   ],
+   [
+    0.01939596174193777,
+    0.030521639289059835,
+    2.1149982594887726
+   ]
+  ],
+  "Izz_about_origin_kg_m2": 2.1325161250893974,
+  "components": [
+   {
+    "id": "tc_sig_jb_fr",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.374013
+   },
+   {
+    "id": "tc_sig_fr",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.081169
+   },
+   {
+    "id": "tc_sig_jb_cdg",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.374013
+   },
+   {
+    "id": "tc_sig_cdg",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, TC lid gauge to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.083966
+   },
+   {
+    "id": "LL-A/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "LL-A/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.049102
+   },
+   {
+    "id": "LL-A/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.021586
+   },
+   {
+    "id": "LL-B/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "LL-B/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, 901P to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.049102
+   },
+   {
+    "id": "LL-B/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, angle valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.021586
+   },
+   {
+    "id": "PM1/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "PM1/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.076223
+   },
+   {
+    "id": "PM1/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.047956
+   },
+   {
+    "id": "PM2/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "PM2/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.076223
+   },
+   {
+    "id": "PM2/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.047956
+   },
+   {
+    "id": "PM3/sig_jb",
+    "label": "Junction box 120 x 60 x 160 (envelope, estimate)",
+    "material": "Al6061-T6",
+    "mass_kg": 0.373742
+   },
+   {
+    "id": "PM3/sig_gauge",
+    "label": "Gauge cable LAPP UNITRONIC LiYCY 8 x 0.25, CDG045D to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.076223
+   },
+   {
+    "id": "PM3/sig_valve",
+    "label": "Valve cable LAPP UNITRONIC LiYCY 8 x 0.25, pendulum valve to junction box",
+    "material": "Cable-LiYCY",
+    "mass_kg": 0.047956
    }
   ]
  },

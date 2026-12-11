@@ -1,0 +1,155 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-013\\drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "503b050ade935b97751b4b828678331dca36d9f7331504e2c15124cadad5f08b",
+    "size_bytes": 100110
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 30.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 30.0
+      },
+      "changed": false,
+      "id": "S1"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 1,
+    "required": 1,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 1,
+    "ratio": 1.0,
+    "required": 1
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-013\\drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "aae2390be2c54afa81e4821e0ccdaece",
+    "measured_at": "2026-12-03T14:34:36.671957+00:00",
+    "revision": 2,
+    "source": "D:\\Wafer Handling\\cad\\drawings\\WRH-013\\drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 267,
+    "handles_stable": true,
+    "matched": 267,
+    "share": 1.0,
+    "source_entities": 267,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "S1",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:b2008b3c6b3cdb55374171a9a84e4e5bc7f606e62dcd32b6e47f7e10143631f0",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "4F"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "50"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "4F",
+        "50"
+      ],
+      "id": "S1",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 5.94e-07,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 30.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "shaft2 diameter 30 (bearing bores 6006 / 61806)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 30.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "aae2390be2c54afa81e4821e0ccdaece",
+    "name": "WRH-013_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-013_final.dxf",
+    "revision": 2
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

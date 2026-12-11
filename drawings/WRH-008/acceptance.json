@@ -1,0 +1,155 @@
+{
+  "accepted": true,
+  "artifact": {
+    "dxf_version": "AC1032",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-008\\drawing.dxf",
+    "read": "ezdxf.readfile",
+    "sha256": "cdf6ff878f4ab0899719d5010d754fb8859f16e5557b2601db40f15837b28dce",
+    "size_bytes": 133888
+  },
+  "blocking": [],
+  "comparison": [
+    {
+      "after": {
+        "status": "pass",
+        "value": 236.0
+      },
+      "before": {
+        "status": "pass",
+        "value": 236.0
+      },
+      "changed": false,
+      "id": "P1"
+    }
+  ],
+  "counts": {
+    "ambiguous": 0,
+    "fail": 0,
+    "pass": 1,
+    "required": 1,
+    "unknown": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "measured": 1,
+    "ratio": 1.0,
+    "required": 1
+  },
+  "document": {
+    "backend": "file",
+    "document_id": null,
+    "name": "drawing.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\WRH-008\\drawing.dxf",
+    "revision": null
+  },
+  "evidence": {
+    "document_id": "d56da7b50b2b4dafb93537cead4d66d9",
+    "measured_at": "2026-12-03T14:30:52.019037+00:00",
+    "revision": 2,
+    "source": "D:\\Wafer Handling\\cad\\drawings\\WRH-008\\drawing.dxf"
+  },
+  "findings": [],
+  "legacy": null,
+  "provenance": {
+    "artifact_entities": 385,
+    "handles_stable": true,
+    "matched": 385,
+    "share": 1.0,
+    "source_entities": 385,
+    "source_matches": true,
+    "threshold": 0.5
+  },
+  "rebinding": {
+    "handles_stable": true,
+    "rows": [
+      {
+        "id": "P1",
+        "method": "handle",
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      }
+    ]
+  },
+  "requirements_digest": "sha256:48af41ea79fdd4d08e1b33938d4f676e1f46141491b7ee38d5986f06903eae54",
+  "rows": [
+    {
+      "binding": {
+        "candidates": [],
+        "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+        "status": "bound"
+      },
+      "datum": null,
+      "delta": 0.0,
+      "features": [
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "53"
+          ],
+          "space": "Model"
+        },
+        {
+          "block_path": [],
+          "feature": null,
+          "handles": [
+            "54"
+          ],
+          "space": "Model"
+        }
+      ],
+      "handles": [
+        "53",
+        "54"
+      ],
+      "id": "P1",
+      "kind": null,
+      "measured": {
+        "detail": {
+          "basis": "verification_epsilon",
+          "drawing_unit": "mm",
+          "epsilon": 5.94e-07,
+          "unit_source": "declared"
+        },
+        "method": "line_line",
+        "residual": 0.0,
+        "unit": "mm",
+        "value": 236.0
+      },
+      "provenance": "explicit",
+      "quantity": "distance",
+      "reason": "re-bound on the saved file by handle; the selectors resolve to the same features afresh",
+      "source": {
+        "document": "cad/design.py",
+        "label": "bottom plate OD 236 (foot of the housing)"
+      },
+      "stale": false,
+      "status": "pass",
+      "target": {
+        "nominal": 236.0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "manufacturing_tolerance": null,
+        "verification_epsilon": null
+      },
+      "tolerance_basis": "verification_epsilon"
+    }
+  ],
+  "schema_version": 1,
+  "source_document": {
+    "backend": "ezdxf",
+    "document_id": "d56da7b50b2b4dafb93537cead4d66d9",
+    "name": "WRH-008_final.dxf",
+    "path": "D:\\Wafer Handling\\cad\\drawings\\src\\WRH-008_final.dxf",
+    "revision": 2
+  },
+  "stale": false,
+  "stale_reason": null,
+  "status": "pass",
+  "units": {
+    "declared": "mm",
+    "inferred": "mm",
+    "requirements": "mm"
+  }
+}

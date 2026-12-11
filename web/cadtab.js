@@ -41,7 +41,7 @@
     box.append(el("h3", {}, "1. Design table (cad/design.py): every dimension with its source"));
     box.append(tbl(["Group", "Key", "Value", "Unit", "Source"], D.map((r) => [r.group, r.key, String(r.value), r.unit, r.source])));
     box.append(el("h3", {}, "2. Parts from the CAD: material, mass and inertia"));
-    const parts = ["upper_arm", "forearm", "wrist", "blade", "pads", "wafer", "hub", "drive", "transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "ll_body", "ll_cassette"];
+    const parts = ["upper_arm", "forearm", "wrist", "blade", "pads", "wafer", "hub", "drive", "transfer_chamber", "slit_valve", "pm_body", "pm_chuck", "ll_body", "ll_cassette", "support", "pumps"];
     box.append(tbl(["Part", "Material", "Volume (cm3)", "Mass (kg)", "Izz about CoM (kg m2)"], parts.filter((k) => M[k]).map((k) => [k, M[k].material, f(M[k].volume_cm3, 1), f(M[k].mass_kg, 4), M[k].inertia_com_kg_m2[2][2].toExponential(3)]), [2, 3, 4]));
     box.append(el("h3", {}, "3. Interference and clearance over the working poses (FreeCAD booleans)"));
     const sc = K.slit_and_pin_clearance;
@@ -74,7 +74,7 @@
       T.rows.map((r) => [r.move, f(r.T, 3), f(r.peak[0], 3), f(r.peak[1], 3), f(r.rms[0], 3), f(r.rms[1], 3), f(r.speed[0], 2), f(r.speed[1], 2)]), [1, 2, 3, 4, 5, 6, 7]));
     box.append(el("p", { class: "note" }, "Link inertia only: bearing and belt friction, motor and coupling inertia and joint compliance are not in the CAD and are left out. Payload (wrist, blade, pads, wafer) " + f(T.payload_kg, 3) + " kg."));
     box.append(el("h3", {}, "6. Drawings (2D CAD from the 3D model, checked by measurement on the delivered DXF)"));
-    box.append(tbl(["Sheet", "Title", "Scale", "Requirements measured", "Critique errors / warnings", "Overlaps", "Files"], C.drawings.map((d) => [d.id, d.title, d.scale, d.pass + " / " + d.required + " pass", d.errors + " / " + d.warnings, d.overlaps === null ? "-" : String(d.overlaps), "cad/drawings/" + d.id + "/"])));
+    box.append(tbl(["Sheet", "Title", "Scale", "Requirements measured", "Critique errors / warnings", "Overlaps", "Files"], C.drawings.map((d) => [d.id, d.title, d.scale, d.pass + " / " + d.required + " pass", d.errors + " / " + d.warnings, d.overlaps === null ? "-" : String(d.overlaps), "drawings/" + d.id + "/"])));
     box.append(el("p", { class: "note" }, "ISO 128 lines (0.5 / 0.25, ISO 128-20 patterns), ISO 129-1 dimensions, ISO 128-50 hatching, ISO 5457 frame, ISO 7200 title block, ISO 7573 parts list, ISO 6433 balloons, ISO 1101 / 5459 GD&T, ISO 21920-1 surface texture, ISO 6410 threads, ISO 8826-1 bearings, ISO 3098 lettering. The remaining critique warnings flag sub-millimetre features (0.2 mm bands, 0.5 mm pulley lips) as possible untrimmed corners and the enlarged detail views dimensioned at true size (DIMLFAC)."));
     box.append(el("p", { class: "note" }, "Sheets shown in blueprint style (white on Prussian blue); the DXF and PDF files are standard black on white."));
     for (const d of C.drawings) if (d.img) box.append(el("img", { src: d.img, alt: d.id, style: "max-width:100%;border:1px solid #ccc;margin:6px 0" }));

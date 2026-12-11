@@ -431,11 +431,55 @@ def fig_drive():
     R["drive"] = {"rows": rows, "J_kgm2": [J1, J2], "z": dyn.z_axis_loads(P), "data": dyn.DRIVE}
 
 
+def fig_mu_tradeoff():
+    """F5: what the pad friction coefficient is worth in throughput, with the slip-aware planner on.
+
+    mu_s = 0.30 is a literature value (US 9,698,035 B2). The planner scales each loaded move so it uses at most
+    1 / slip_margin of mu_s g, so a lower measured mu_s costs throughput and a higher one gains it.
+    """
+    P0 = params.load()
+    mus = np.round(np.arange(0.15, 0.501, 0.025), 3)
+    fig, ax = plt.subplots(figsize=(5.8, 3.6))
+    res = {"mu_s": mus.tolist()}
+    for robot, c in (("Single-arm", MATLAB[0]), ("Dual-arm", MATLAB[1])):
+        w = [cluster.run(params.load(robot=robot, mu_s=float(m), slip_aware="On")).metrics()["wph"] for m in mus]
+        ax.plot(mus, w, "o-", ms=3, color=c, label=f"{robot}, slip-aware planner")
+        res[robot] = w
+    ax.axvline(P0["mu_s"], color="#7f7f7f", ls="--", lw=1, label=f"literature mu_s = {P0['mu_s']:.2f}")
+    ax.axvspan(0.2, 0.5, color="#0072bd", alpha=0.05, label="recommended range 0.2 to 0.5")
+    ax.set_xlabel("pad static friction coefficient mu_s (-)"); ax.set_ylabel("throughput (WPH)")
+    ax.set_title("Throughput vs pad friction, 3 PMs x 60 s, every loaded move <= 80 % of mu_s g")
+    ax.legend(loc="lower right", fontsize=6.8)
+    save(fig, "fig14_wph_mu.png")
+    i = int(np.argmin(np.abs(mus - P0["mu_s"])))
+    res["at_literature"] = {"Single-arm": res["Single-arm"][i], "Dual-arm": res["Dual-arm"][i]}
+    R["wph_mu"] = res
+
+
+def gem_faults():
+    """F3: each fault scenario through the GEM layer, no communication: first alarm and diagnosis per fault."""
+    from wafer_gem import gem_model as gm
+    rows = []
+    for fault in gm.FAULTS:
+        for arm in ("SINGLE", "DUAL"):
+            evs, sv = gm.run_lot({2003: 1}, arm, fault, 25, "STUDY")
+            al = [(e.id, e.ctx.get(3003, ""), e.t) for e in evs if e.kind == "alarm_set"]
+            diag = gm.diagnose([(a, s) for a, s, _ in al])
+            first = next(((a, t) for a, _, t in al if a == gm.FAULT_ALARM.get(fault)), (None, None))
+            rows.append({"fault": fault, "arm": arm, "alarms": [a for a, _, _ in al], "first_alid": first[0],
+                         "first_t_s": first[1], "diagnosis": diag[0], "wph": sv["Throughput"],
+                         "ok": diag[0] == fault})
+    evs, _ = gm.run_lot({}, "SINGLE", "NONE", 25, "STUDY")
+    R["gem"] = {"rows": rows, "planner_off_alarms": [e.id for e in evs if e.kind == "alarm_set"],
+                "n_sv": len(gm.STATUS_VARIABLES), "n_dv": len(gm.DATA_VALUES), "n_ec": len(gm.EQUIPMENT_CONSTANTS),
+                "n_ce": len(gm.COLLECTION_EVENTS), "n_alarm": len(gm.ALARMS), "n_rcmd": len(gm.REMOTE_COMMANDS)}
+
+
 def main():
     print("running studies ...")
     fig_kinematics(); fig_scurve(); fig_slip(); fig_wph_accel()
     tools = fig_wph_proc(); fig_gantt(tools)
-    fig_faults(); fig_vibration(); fig_awc(); fig_torques(); fig_drive()
+    fig_faults(); fig_vibration(); fig_awc(); fig_torques(); fig_drive(); fig_mu_tradeoff(); gem_faults()
     fe = ROOT / "cad" / "fe" / "results.json"
     if fe.exists():
         R["fe"] = json.loads(fe.read_text())
