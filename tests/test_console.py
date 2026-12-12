@@ -220,3 +220,27 @@ def test_console_shows_no_dual_arm(console):
         texts += [tb.item(r, c).text() for r in range(tb.rowCount()) for c in range(tb.columnCount()) if tb.item(r, c)]
     low = " ".join(texts).lower()
     assert "dual" not in low and "armmode" not in low and "set_arm_mode" not in low and "single-arm" not in low
+
+
+def test_a_lot_in_ll_b_shows_on_its_tile_and_in_the_3d_view(tmp_path):
+    """The tool loads every second lot into LL-B. Its tile must show the lot and the arm must reach into LL-B."""
+    from wafer_gem import gem_model as gm
+    app = QApplication.instance() or QApplication([])
+    w = Console(HostService(tmp_path / "b.sqlite", "127.0.0.1", 1), operator_view=True)
+    w.show()
+    app.processEvents()
+    try:
+        w.link = "ONLINE-REMOTE"
+        run = gm.LotRun(gm.lot_params({}, "SINGLE", "NONE", 25), "LB", 1)
+        evs = list(run.events())
+        picks = []
+        orig = w.scene.pick
+        w.scene.pick = lambda st, wf: (picks.append(st), orig(st, wf))
+        _feed(w, evs, 95.0)
+        w._refresh_all()
+        assert w.lot["ll"] == "LL-B"
+        assert w.tiles["LL-B"].state == "At vacuum" and w.tiles["LL-A"].state == "Empty"
+        assert picks and picks[0] == "LL-B"
+        assert w.tiles["PM3"].state == "Processing" and w.tiles["PM3"].wafer == "W04"   # mirror of PM1 for LL-A
+    finally:
+        w.close()

@@ -4,7 +4,7 @@
 
 Writes
   wafer_gem/console/whr.ico   the app icon (the console's logo, 16 to 256 px)
-  WHR Control.bat             double-click: starts `python -m wafer_gem demo` without a console window
+  WHR Control.bat             double-click: starts `python -m wafer_gem demo --operator-view` without a console window
   WHR Control.lnk             Windows shortcut with the icon (absolute paths, so it is made per machine, not committed)
 
 The .bat finds pythonw.exe next to python.exe, so no terminal stays open; errors go to wafer_gem/runs/console.log.
@@ -22,12 +22,12 @@ BAT = ROOT / "WHR Control.bat"
 LNK = ROOT / "WHR Control.lnk"
 
 BAT_TEXT = r"""@echo off
-rem WHR Control: SECS/GEM host console with the virtual wafer handling robot (python -m wafer_gem demo).
+rem WHR Control: SECS/GEM host console with the virtual wafer handling robot (python -m wafer_gem demo --operator-view, the console as for a real tool).
 rem Made by tools/make_launcher.py. Log: wafer_gem\runs\console.log
 cd /d "%~dp0"
-where pythonw >nul 2>nul && (start "" pythonw -m wafer_gem demo & exit /b)
+where pythonw >nul 2>nul && (start "" pythonw -m wafer_gem demo --operator-view & exit /b)
 rem no pythonw on PATH: run with python and keep the window open on an error
-python -m wafer_gem demo || pause
+python -m wafer_gem demo --operator-view || pause
 """
 
 
@@ -56,7 +56,7 @@ def make_shortcut():
     pyw = Path(sys.executable).with_name("pythonw.exe")
     target = pyw if pyw.exists() else Path(sys.executable)
     ps = (f"$s = (New-Object -ComObject WScript.Shell).CreateShortcut('{LNK}');"
-          f"$s.TargetPath = '{target}'; $s.Arguments = '-m wafer_gem demo';"
+          f"$s.TargetPath = '{target}'; $s.Arguments = '-m wafer_gem demo --operator-view';"
           f"$s.WorkingDirectory = '{ROOT}'; $s.IconLocation = '{ICO},0';"
           f"$s.Description = 'WHR Control: SECS/GEM host console'; $s.Save()")
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)

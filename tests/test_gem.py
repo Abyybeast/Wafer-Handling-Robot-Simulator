@@ -254,3 +254,22 @@ def test_host_log_equals_the_model_report_by_report(tmp_path):
                    "LastAwcRadial", "LastAwcTangential"):
             assert got[sv] == pytest.approx(e.sv[sv], abs=1e-9), (e.t, sv)
         assert got["SimTime"] == pytest.approx(e.t, abs=1e-6)
+
+
+def test_lot_in_ll_b_mirrors_ll_a():
+    """The host runs one lot per model and the EFEM alternates the load locks. A lot in LL-B fills the PMs in the
+    mirrored order (PM3 first, the nearest to LL-B) and runs exactly like the same lot in LL-A: the cell is
+    symmetric about the load-lock axis. Before the fix PM1 was always filled first, 144 deg from LL-B: 130.4 WPH."""
+    res = []
+    for ll in (0, 1):
+        run = gm.LotRun(gm.lot_params({}, "SINGLE", "NONE", 25), "MIRROR", ll)
+        evs = list(run.events())
+        started = next(e for e in evs if e.kind == "ce" and e.id == gm.LOT_STARTED)
+        picked = {e.ctx[3003] for e in evs if e.kind == "ce" and e.id == gm.WAFER_PICKED}
+        order = [run.ct.P["stations"][p]["name"] for p, _, _, _ in run.ct.pm_log[:3]]
+        res.append((started.ctx[3003], picked, order, run.sv["Throughput"], run.sv["SimTime"]))
+    (a_ll, a_pick, a_order, a_wph, a_t), (b_ll, b_pick, b_order, b_wph, b_t) = res
+    assert (a_ll, b_ll) == ("LL-A", "LL-B")
+    assert "LL-B" not in a_pick and "LL-A" not in b_pick
+    assert a_order == ["PM1", "PM2", "PM3"] and b_order == ["PM3", "PM2", "PM1"]
+    assert abs(a_wph - b_wph) < 1e-6 and abs(a_t - b_t) < 1e-6
