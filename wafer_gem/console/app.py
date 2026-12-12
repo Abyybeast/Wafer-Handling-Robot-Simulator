@@ -23,12 +23,13 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QComboBox, QDoub
                                QPushButton, QScrollArea, QSizePolicy, QSpinBox, QStackedWidget, QTableWidget,
                                QTableWidgetItem, QVBoxLayout, QWidget)
 
-from wafer_sim import params
+from wafer_sim import cluster, params
 
 from .. import gem_model as gm
 from . import theme as T
-from .scene import ToolScene, style_plotter
-from .widgets import (Card, Chart, EventList, Gauge, InfoRow, KpiCard, Segmented, View3D, WaferMap, muted, shadow)
+from .scene import ISO, ToolScene, style_plotter
+from .widgets import (Card, Chart, EventList, Gauge, InfoRow, KpiCard, ModuleTile, Segmented, View3D, WaferMap, muted,
+                      shadow)
 
 AUTHOR = "Afif Cahya Kautsar"
 FAULT_TEXT = {"NONE": "None", "TEACH": "Mis-taught PM2 (+0.30, -0.15 mm)", "OFFCENTER": "Off-centre wafers (0.5 mm)",
@@ -84,10 +85,22 @@ def cell(text, align=Qt.AlignLeft, colour=None) -> QTableWidgetItem:
     return it
 
 
+# Equipment constants that only the virtual tool has: SimSpeed paces the emulator's model clock. A real tool has no
+# such constant, so the operator view leaves its row out.
+EMULATOR_ONLY_EC = {2004}
+# The robot in the CAD is single-arm. The GEM model keeps a dual-arm mode for the throughput study
+# (python -m wafer_gem lot --arm DUAL), but the console monitors the tool that exists, so it hides that mode.
+MODEL_ONLY_SV = {1104}                     # ArmMode
+MODEL_ONLY_RCMD = {"SET_ARM_MODE"}
+
+
 class Console(QMainWindow):
-    def __init__(self, svc):
+    def __init__(self, svc, operator_view: bool = False):
         super().__init__()
         self.svc = svc
+        # operator_view: the console as it would run a real tool. The emulator-only controls (simulation speed, fault
+        # injection, the SimSpeed constant) are hidden and model time is shown as lot time.
+        self.operator_view = operator_view
         self.q = svc.subscribe()
         self.bridge = Bridge()
         self.bridge.done.connect(self._on_done)
@@ -133,6 +146,9 @@ class Console(QMainWindow):
         self.timer.start(33)
         self._last_tick = time.perf_counter()
         self._last_refresh = 0.0
+        self._force_refresh = False
+        self._last_event = None
+        self._sv_names = {v.name for v in gm.STATUS_VARIABLES}
         self._refresh_all()
 
     # ------------------------------------------------------------------ layout
@@ -163,6 +179,14 @@ class Console(QMainWindow):
             self.nav.append(b)
         self.nav_alarm_badge = self.nav[2]
         h.addStretch(1)
+        self.e10_pill = QLabel()
+        self.e10_pill.setFont(T.font(9))
+        self.e10_pill.setToolTip("SEMI E10 equipment state, from the process state and the active fault alarms:\n"
+                                 "Productive = running a lot; Standby = idle or paused, no fault alarm;\n"
+                                 "Unscheduled down = not running with a fault alarm (5001 to 5004) standing;\n"
+                                 "the tool clears its alarms when the next lot starts")
+        h.addWidget(self.e10_pill)
+        h.addSpacing(14)
         self.link_pill = QLabel()
         self.link_pill.setFont(T.font(9))
         h.addWidget(self.link_pill)
@@ -192,7 +216,8 @@ class Console(QMainWindow):
         # header
         head = QVBoxLayout()
         head.setSpacing(2)
-        crumbs = muted("Virtual tool   /   Cluster tool, 3 PM + 2 LL   /   Transfer robot", 9)
+        crumbs = muted(("" if self.operator_view else "Virtual tool   /   ")
+                       + "Cluster tool, 3 PM + 2 LL   /   Transfer robot", 9)
         title = QLabel("Tool Overview")
         title.setFont(T.font(19, 500))
         head.addWidget(crumbs)
@@ -201,12 +226,9 @@ class Console(QMainWindow):
         hrow.addLayout(head)
         hrow.addStretch(1)
         self.chip_lot = QLabel()
-        self.chip_arm = QLabel()
         self.chip_lot.setStyleSheet(f"background:white; border:1px solid {T.LINE}; border-radius:10px; padding:6px 12px;")
-        self.chip_arm.setStyleSheet(f"background:{T.INK}; color:white; border-radius:10px; padding:6px 12px; font-weight:600;")
-        for c in (self.chip_lot, self.chip_arm):
-            c.setFont(T.font(9.5))
-            hrow.addWidget(c, 0, Qt.AlignBottom)
+        self.chip_lot.setFont(T.font(9.5))
+        hrow.addWidget(self.chip_lot, 0, Qt.AlignBottom)
         g.addLayout(hrow, 0, 0)
         # hero: 3D view
         hero = Card(pad=10)
@@ -235,41 +257,47 @@ class Console(QMainWindow):
         hl.addWidget(self.view, 1)
         hero.body.addLayout(hl)
         g.addWidget(hero, 1, 0)
-        # bottom row: KPIs + lot activity
+        # module row: each load lock, process module and the transfer robot, as the tool reports them
+        mods = Card(pad=9)
+        shadow(mods, 18, 3, 12)
+        mrow = QHBoxLayout()
+        mrow.setSpacing(8)
+        self.tiles = {}
+        for st in [s_ for s_ in self.stations if s_["kind"] == "LL"] + [s_ for s_ in self.stations if s_["kind"] == "PM"]:
+            self.tiles[st["name"]] = ModuleTile(st["name"])
+        self.tiles["TM"] = ModuleTile("TM robot")
+        for t in self.tiles.values():
+            mrow.addWidget(t)
+        mods.body.addLayout(mrow)
+        mods.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
+        g.addWidget(mods, 2, 0)
+        # bottom row: KPIs + slot map
+        # one row, so the 3D view gets the height (the per-wafer charts are on the Lots page)
         bottom = QHBoxLayout()
-        bottom.setSpacing(12)
-        kg = QGridLayout()
-        kg.setSpacing(10)
-        self.k_wph = KpiCard("Throughput", "wafers/h", "last 10 wafers")
+        bottom.setSpacing(10)
+        self.k_wph = KpiCard("Throughput", "wafers/h", f"last {gm.THROUGHPUT_WAFERS} wafers")
         self.k_err = KpiCard("Placement error", "mm", "last wafer at a PM", "ok")
         self.k_fm = KpiCard("Friction margin", "%", "last loaded move", "grad")
-        self.k_time = KpiCard("Model time", "", "since lot start", "accent")
-        for i, k in enumerate((self.k_wph, self.k_err, self.k_fm, self.k_time)):
+        for k in (self.k_wph, self.k_err, self.k_fm):
             shadow(k, 18, 3, 12)
-            kg.addWidget(k, i // 2, i % 2)
-        bottom.addLayout(kg, 3)
-        act = Card("Lot activity")
+            bottom.addWidget(k, 10)
+        self.act_sub = muted("no lot yet", 9)
+        act = Card("Slot map", right=self.act_sub)
         shadow(act, 18, 3, 12)
-        top = QHBoxLayout()
-        self.act_big = QLabel("0")
-        self.act_big.setFont(T.font(20, 500))
-        top.addWidget(self.act_big)
-        top.addSpacing(6)
-        self.act_sub = muted("wafers back in the load lock", 9)
-        top.addWidget(self.act_sub, 0, Qt.AlignBottom)
-        top.addStretch(1)
+        self.wmap = WaferMap()
+        self.wmap.setFixedHeight(32)
+        act.body.addWidget(self.wmap)
+        leg = QHBoxLayout()
+        leg.setSpacing(10)
         for name, col in (("Waiting", "#e9e4dd"), ("On blade", "#f6c4a5"), ("In PM", T.ACCENT), ("Done", T.OK),
                           ("Alarm", T.BAD)):
-            top.addWidget(QLabel(f"<span style='color:{col}'>●</span> <span style='color:{T.MUTED}'>{name}</span>"))
-        act.body.addLayout(top)
-        self.wmap = WaferMap()
-        self.wmap.setFixedHeight(30)
-        act.body.addWidget(self.wmap)
-        self.ch_mini = Chart("wafer number in the lot", "placement error at the PM (mm)")
-        self.ch_mini.setMinimumHeight(90)
-        act.body.addWidget(self.ch_mini, 1)
-        bottom.addWidget(act, 4)
-        g.addLayout(bottom, 2, 0)
+            lb = QLabel(f"<span style='color:{col}'>●</span> <span style='color:{T.MUTED}'>{name}</span>")
+            lb.setFont(T.font(8.5))
+            leg.addWidget(lb)
+        leg.addStretch(1)
+        act.body.addLayout(leg)
+        bottom.addWidget(act, 17)
+        g.addLayout(bottom, 3, 0)
         # right column
         right = QVBoxLayout()
         right.setSpacing(10)
@@ -283,6 +311,7 @@ class Console(QMainWindow):
         prog.body.addWidget(self.gauge)
         self.rows = {}
         for key, label, glyph in (("state", "Process state", "◉"), ("wafers", "Wafers back in load lock", "◎"),
+                                  ("time", "Lot time" if self.operator_view else "Model time", "◷"),
                                   ("diag", "Diagnosis", "⚑")):
             r = InfoRow(label, glyph)
             prog.body.addWidget(r)
@@ -297,9 +326,10 @@ class Console(QMainWindow):
         rw = QWidget()
         rw.setLayout(right)
         rw.setFixedWidth(390)
-        g.addWidget(rw, 0, 1, 3, 1)
+        g.addWidget(rw, 0, 1, 4, 1)
         g.setRowStretch(1, 1)
         g.setRowStretch(2, 0)
+        g.setRowStretch(3, 0)
         g.setColumnStretch(0, 1)
         return page
 
@@ -337,21 +367,22 @@ class Console(QMainWindow):
         grid = QGridLayout()
         grid.setHorizontalSpacing(10)
         grid.setVerticalSpacing(8)
-        grid.addWidget(muted("Robot", 9), 0, 0)
-        self.seg_arm = Segmented([("SINGLE", "Single-arm"), ("DUAL", "Dual-arm")], "SINGLE")
-        self.seg_arm.changed.connect(lambda k: self._rcmd("SET_ARM_MODE", {"MODE": k}))
-        grid.addWidget(self.seg_arm, 0, 1)
-        grid.addWidget(muted("Speed", 9), 1, 0)
+        lab_speed = muted("Speed", 9)
+        grid.addWidget(lab_speed, 0, 0)
         self.seg_speed = Segmented([("1", "1×"), ("20", "20×"), ("60", "60×"), ("200", "200×")], "20")
         self.seg_speed.changed.connect(lambda k: self._set_ec(2004, float(k)))
-        grid.addWidget(self.seg_speed, 1, 1)
-        grid.addWidget(muted("Fault", 9), 2, 0)
+        grid.addWidget(self.seg_speed, 0, 1)
+        lab_fault = muted("Fault", 9)
+        grid.addWidget(lab_fault, 1, 0)
         self.c_fault = QComboBox()
         for k in gm.FAULTS:
             self.c_fault.addItem(FAULT_TEXT[k], k)
         self.c_fault.setToolTip("Emulator only: S2F41 INJECT_FAULT, applies to the next lot")
         self.c_fault.activated.connect(lambda _i: self._rcmd("INJECT_FAULT", {"FAULT": self.c_fault.currentData()}))
-        grid.addWidget(self.c_fault, 2, 1)
+        grid.addWidget(self.c_fault, 1, 1)
+        if self.operator_view:                               # emulator-only: a real tool has neither
+            for wd in (lab_speed, self.seg_speed, lab_fault, self.c_fault):
+                wd.hide()
         grid.setColumnStretch(1, 1)
         c.body.addLayout(grid)
         self.l_cmd = muted("", 8.5)
@@ -370,10 +401,11 @@ class Console(QMainWindow):
         self.ch_err = Chart("wafer number in the lot", "placement error (mm)")
         c1.body.addWidget(self.ch_err)
         c2 = Card("AWC reading at each PM put, current lot")
-        self.ch_awc = Chart("model time (s)", "AWC offset (mm)")
+        self.ch_awc = Chart(("lot" if self.operator_view else "model") + " time (s)", "AWC offset (mm)")
         c2.body.addWidget(self.ch_awc)
         c3 = Card("Lot history")
-        self.t_lots = table(["Lot", "Started", "Arm", "Wafers", "Throughput (1/h)", "Model time (s)", "Alarms",
+        self.t_lots = table(["Lot", "Started", "Result", "Wafers back", "Throughput (1/h)",
+                             ("Lot" if self.operator_view else "Model") + " time (s)", "Alarms",
                              "Diagnosis"])
         c3.body.addWidget(self.t_lots)
         for c in (c1, c2, c3):
@@ -404,7 +436,8 @@ class Console(QMainWindow):
         d.body.addWidget(self.diag_text)
         d.body.addStretch(1)
         a = Card("Alarm history")
-        self.t_alarms = table(["Time", "Lot", "Model t (s)", "ALID", "Name", "State"])
+        self.t_alarms = table(["Time", "Lot", ("Lot" if self.operator_view else "Model") + " t (s)", "ALID", "Name",
+                               "State"])
         a.body.addWidget(self.t_alarms)
         defs = Card("Alarm definitions (S5F1, enabled by S5F3)")
         t = table(["ALID", "Name", "Raised when", "Fault it points to"])
@@ -478,7 +511,8 @@ class Console(QMainWindow):
         for i, h in enumerate(("ECID", "Name", "Value", "Range", "")):
             lab = muted(h, 8.5)
             grid.addWidget(lab, 0, i)
-        for r, cdef in enumerate(gm.EQUIPMENT_CONSTANTS, start=1):
+        shown = [c for c in gm.EQUIPMENT_CONSTANTS if not (self.operator_view and c.id in EMULATOR_ONLY_EC)]
+        for r, cdef in enumerate(shown, start=1):
             grid.addWidget(QLabel(str(cdef.id)), r, 0)
             nm = QLabel(f"{cdef.name}  <span style='color:{T.MUTED}'>{cdef.unit}</span>")
             nm.setToolTip(cdef.desc)
@@ -500,7 +534,8 @@ class Console(QMainWindow):
         ec.body.addStretch(1)
         sv = Card("Status variables (S1F3, polled 4 times a second)")
         self.t_sv = table(["SVID", "Name", "Value", "Unit"])
-        for v in gm.STATUS_VARIABLES:
+        self.sv_shown = [v for v in gm.STATUS_VARIABLES if v.id not in MODEL_ONLY_SV]
+        for v in self.sv_shown:
             r = self.t_sv.rowCount()
             self.t_sv.insertRow(r)
             self.t_sv.setItem(r, 0, cell(v.id))
@@ -521,7 +556,8 @@ class Console(QMainWindow):
         ce.body.addWidget(tce)
         rc = Card("Remote commands (S2F41, ONLINE-REMOTE only)")
         trc = table(["RCMD", "Parameters"])
-        for nm, prm in gm.REMOTE_COMMANDS.items():
+        hidden = MODEL_ONLY_RCMD | ({"INJECT_FAULT"} if self.operator_view else set())
+        for nm, prm in ((n, p) for n, p in gm.REMOTE_COMMANDS.items() if n not in hidden):
             r = trc.rowCount()
             trc.insertRow(r)
             trc.setItem(r, 0, cell(nm))
@@ -556,10 +592,6 @@ class Console(QMainWindow):
         threading.Thread(target=run, daemon=True).start()
 
     def _rcmd(self, name, prm=None):
-        if name == "SET_ARM_MODE":
-            self.arm_mode = prm["MODE"]
-            self.scene.set_dual(self.arm_mode == "DUAL")
-            self.view.dirty = True
         self._async(name, lambda: self.svc.command(name, {k: str(v) for k, v in (prm or {}).items()}))
 
     def _set_ec(self, ecid, value):
@@ -596,7 +628,7 @@ class Console(QMainWindow):
     def _set_view(self, key):
         for k, b in self.view_btns.items():
             b.setChecked(k == key)
-        cam = {"iso": [(1.55, -3.05, 2.85), (0.0, 0.12, -0.32), (0, 0, 1)],
+        cam = {"iso": ISO,
                "top": [(0.0, 0.0, 4.6), (0.0, 0.0, -0.2), (0, 1, 0)],
                "front": [(0.0, -4.2, 0.35), (0.0, 0.0, -0.25), (0, 0, 1)]}[key]
         self.plotter.camera_position = cam
@@ -607,7 +639,10 @@ class Console(QMainWindow):
     # ------------------------------------------------------------------ model of what the host knows
     def _reset_lot(self, lot_id, size):
         self.lot = dict(id=lot_id, size=size, waf={}, places=[], awc=[], alarms=[], diag=["NONE", "no diagnostic alarm"],
-                        back=set(), t0=time.time(), arm=getattr(self, "arm_mode", "SINGLE"), done=False, active={})
+                        back=set(), t0=time.time(), arm=getattr(self, "arm_mode", "SINGLE"), done=False, active={},
+                        ll="", out=0, blade=[], last="", stopped=False, moves=0,
+                        pm={s["name"]: dict(state="idle", wafer=None, t0=0.0, T=0.0, n=0, err=None, alarm=None)
+                            for s in self.stations if s["kind"] == "PM"})
 
     def _pump(self):
         n = 0
@@ -641,61 +676,113 @@ class Console(QMainWindow):
         if self.pages.currentIndex() == 0 and self.view.dirty:
             self._update_callouts()
             self.view.render()
-        if changed and now - self._last_refresh > 0.25:      # widgets at 4 Hz, the 3D view at the timer rate
+        if changed and (self._force_refresh or now - self._last_refresh > 0.25):   # widgets at 4 Hz, 3D at 30 Hz
             self._last_refresh = now
+            self._force_refresh = False
             self._refresh_all()
 
     def _on_event(self, e):
         d, name, t = e["data"], e["name"], float(e.get("t_sim") or 0)
+        # each report carries the status variables as they were at the event: newer than the last 4 Hz poll
+        self.sv = dict(self.sv, **{k: v for k, v in d.items() if k in self._sv_names})
+        if name in ("LotStarted", "LotCompleted", "AlarmSet", "AlarmCleared"):
+            self._force_refresh = True             # a state change is shown at once, never half old, half new
         L = self.lot
         if name == "LotStarted":
             self._reset_lot(d.get("LotID", ""), int(d.get("LotSize") or 0))
             L = self.lot
             L["arm"] = d.get("ArmMode", self.arm_mode)
+            L["ll"] = d.get("Station") or next((s["name"] for s in self.stations if s["kind"] == "LL"), "")
             self.scene.reset()
             self.scene.set_dual(L["arm"] == "DUAL")
             for i in range(1, L["size"] + 1):
                 L["waf"][i] = "wait"
             self.lots.append(dict(id=L["id"], start=datetime.now().strftime("%H:%M:%S"), arm=L["arm"], size=L["size"],
-                                  wph=None, t=None, alarms=[], diag="–"))
-            self.events.push("info", f"Lot {L['id']} started", f"{L['size']} wafers, {L['arm'].lower()}-arm",
+                                  wph=None, t=None, alarms=[], diag="–", result="running", back=0))
+            self.events.push("info", f"Lot {L['id']} started", f"{L['size']} wafers in {L['ll'] or 'the load lock'}",
                              datetime.now().strftime("%H:%M:%S"))
         elif name == "WaferPicked":
-            w = int(d.get("WaferID") or 0)
+            w, st = int(d.get("WaferID") or 0), d.get("Station", "")
             L["waf"][w] = "out" if L["waf"].get(w) != "alarm" else "alarm"
-            self.scene.pick(d.get("Station", ""), w)
+            L["blade"].append(w)
+            L["moves"] += 1
+            L["last"] = f"got W{w:02d} from {st} at {self._mmss(t)}"
+            if st in L["pm"]:
+                L["pm"][st].update(state="idle", wafer=None)
+            else:
+                L["out"] += 1
+            self.scene.pick(st, w)
         elif name == "WaferPlaced":
             w, st = int(d.get("WaferID") or 0), d.get("Station", "")
+            if w in L["blade"]:
+                L["blade"].remove(w)
+            L["moves"] += 1
+            L["last"] = f"put W{w:02d} in {st} at {self._mmss(t)}"
+            err = float(d.get("PositionError") or 0)
+            if st in L["pm"]:
+                L["pm"][st].update(state="loading", wafer=w, err=err)
             if st.startswith("PM"):
-                if L["waf"].get(w) != "alarm":
+                # The tool sends alarm 5003 once per lot; every later wafer that lands outside the tolerance is
+                # found here, from the error the tool reports with the hand-off.
+                if err > self.tol:
+                    L["waf"][w] = "alarm"
+                    self.scene.set_ring(st, "alarm")
+                elif L["waf"].get(w) != "alarm":
                     L["waf"][w] = "pm"
-                L["places"].append((w, st, float(d.get("PositionError") or 0), t))
+                L["places"].append((w, st, err, t))
                 L["awc"].append((t, float(d.get("AwcRadial") or 0), float(d.get("AwcTangential") or 0)))
             else:
                 L["back"].add(w)
                 if L["waf"].get(w) != "alarm":
                     L["waf"][w] = "done"
             self.scene.place(st, w)
+        elif name == "ProcessStarted":
+            st = d.get("Station", "")
+            if st in L["pm"]:
+                L["pm"][st].update(state="proc", wafer=int(d.get("WaferID") or 0), t0=t, T=float(d.get("ProcessTime") or 0))
+        elif name == "ProcessCompleted":
+            st = d.get("Station", "")
+            if st in L["pm"]:
+                m = L["pm"][st]
+                m.update(state="done", n=m["n"] + 1)
+                if m["alarm"] is None:
+                    self.scene.set_ring(st, "done")
+                    self.view.dirty = True
         elif name == "AlarmSet":
             alid, st = int(d.get("AlarmID") or 0), d.get("Station", "")
             L["alarms"].append((alid, st))
-            if alid != 5005 and L["places"]:
-                L["waf"][L["places"][-1][0]] = "alarm"
-            if st.startswith("PM"):
-                self.scene.set_ring(st, "alarm")
-                self.view.dirty = True
+            if alid != 5005:                   # 5005 is a warning about a move, not a fault of a module or a wafer
+                if st in L["pm"]:
+                    L["pm"][st]["alarm"] = alid
+                if alid == 5002:               # a slip happens on the blade, between two stations
+                    for w in L["blade"]:
+                        L["waf"][w] = "alarm"
+                elif L["places"] and L["places"][-1][1] == st:
+                    L["waf"][L["places"][-1][0]] = "alarm"
+                if st.startswith("PM"):
+                    self.scene.set_ring(st, "alarm")
+                    self.view.dirty = True
         elif name == "LotCompleted":
             L["done"] = True
+            L["stopped"] = len(L["back"]) < L["size"]
+            for m in L["pm"].values():                     # a stopped lot leaves wafers where they are
+                if L["stopped"] and m["state"] in ("loading", "proc"):
+                    m["state"] = "held"
             if self.lots:
                 lo = self.lots[-1]
-                lo.update(wph=self.sv.get("Throughput"), t=self.sv.get("SimTime"), alarms=sorted({a for a, _ in L["alarms"]}),
-                          diag=DIAG_TEXT.get(L["diag"][0], L["diag"][0]))
-            self.events.push("ok" if not L["alarms"] else "warn", f"Lot {L['id']} completed",
-                             f"{int(self.sv.get('WaferCount') or 0)} wafers, "
-                             f"{float(self.sv.get('Throughput') or 0):.1f} wafers/h", datetime.now().strftime("%H:%M:%S"))
+                lo.update(wph=self._wph() or None, t=self.sv.get("SimTime"), alarms=sorted({a for a, _ in L["alarms"]}),
+                          diag=DIAG_TEXT.get(L["diag"][0], L["diag"][0]), back=len(L["back"]),
+                          result="stopped" if L["stopped"] else "completed")
+            n_back = len(L["back"])
+            if L["stopped"]:
+                head, note = f"Lot {L['id']} stopped", f"{n_back} of {L['size']} wafers back in {L['ll'] or 'the load lock'}"
+            else:
+                head = f"Lot {L['id']} completed"
+                note = f"{n_back} wafers" + (f", {self._wph():.1f} wafers/h" if self._wph() else "")
+            self.events.push("ok" if not L["alarms"] else "warn", head, note, datetime.now().strftime("%H:%M:%S"))
         if e.get("diagnosis"):
             L["diag"] = e["diagnosis"]
-        self.st_left.setText(f"messages {self.n_msg}   ·   last event {name} at t = {t:.1f} s")
+        self._last_event = (name, t)             # shown by the next refresh, with the widgets it belongs to
 
     def _on_alarm(self, a):
         L = self.lot
@@ -724,7 +811,46 @@ class Console(QMainWindow):
         elif i == 4:
             self._refresh_equipment()
 
+    def _wph(self):
+        """Throughput SV: 0 (shown as a dash) until 12 wafers are back (gm.THROUGHPUT_WAFERS)."""
+        return float(self.sv.get("Throughput") or 0)
+
+    def _fm_min(self):
+        """Lowest friction margin of the loaded moves of this lot, or None before the first loaded move. The
+        margin of the last move alone hides the worst one: an extension (68 % of mu_s g) follows every turn."""
+        v = self.sv.get("FrictionMarginMin")
+        return float(v) if self.lot["id"] and isinstance(v, (int, float)) and v < 100.0 else None
+
+    def _bound(self):
+        """(name, WPH) of the throughput bound for the tool's present constants, from the planned move times."""
+        key = tuple(self.ec.get(k) for k in (2001, 2002, 2003))
+        if key != getattr(self, "_bound_key", None):
+            P = gm.lot_params({k: v for k, v in self.ec.items() if v is not None}, "SINGLE", "NONE", 25)
+            pm, rb = cluster.bounds(P)[:2]
+            self._bound_key, self._bound_val = key, (("PM-bound", pm) if pm <= rb else ("robot-bound", rb))
+        return self._bound_val
+
+    @staticmethod
+    def _mmss(t):
+        return f"{int(t // 60)}:{int(t % 60):02d}"
+
+    def e10_state(self):
+        """SEMI E10 state from what the host knows: the process state and the fault alarms standing (5005 is a
+        warning, not a fault). Returns (state, colour)."""
+        if self.link != "ONLINE-REMOTE":
+            return "–", T.MUTED                       # no link: the host cannot know the state
+        st = self.sv.get("ProcessState", "IDLE") or "IDLE"
+        fault = any(a in (5001, 5002, 5003, 5004) for a in self.lot["active"])
+        if st == "RUNNING":
+            return "Productive", T.ACCENT
+        if st == "ALARM" or fault:
+            return "Unscheduled down", T.BAD
+        return "Standby", T.OK
+
     def _refresh_header(self):
+        e10, ecol = self.e10_state()
+        self.e10_pill.setText(f"<span style='color:{T.MUTED}'>E10</span>&nbsp;&nbsp;"
+                              f"<span style='color:{ecol}'>●</span>&nbsp;{e10}")
         ok = self.link == "ONLINE-REMOTE"
         col = T.OK if ok else (T.BAD if self.link == "DISCONNECTED" else T.WARN)
         txt = "HSMS communicating · ONLINE-REMOTE" if ok else f"HSMS {self.link.lower()}"
@@ -738,23 +864,28 @@ class Console(QMainWindow):
         self.b_resume.setEnabled(ok and st == "PAUSED")
         self.b_stop.setEnabled(ok and running)
         self.b_abort.setEnabled(ok and running)
-        self.seg_arm.setEnabled(ok and not running)
         self.c_fault.setEnabled(ok and not running)
+        if self._last_event is not None:
+            name, t = self._last_event
+            self.st_left.setText(f"messages {self.n_msg}   ·   last event {name} at t = {t:.1f} s")
+            self._last_event = None
 
     def _update_callouts(self):
         sv = self.sv
-        fm = float(sv.get("FrictionMargin") or 0)
+        fm = self._fm_min()
         err = float(sv.get("LastPlaceError") or 0)
         last_pm = self.lot["places"][-1][1] if self.lot["places"] else "PM2"
         s = next(x for x in self.stations if x["name"] == last_pm)
         a = math.radians(s["angle"])
         pm_xyz = (self.P["r_st"] * math.cos(a), self.P["r_st"] * math.sin(a), 0.33)
-        wph = float(sv.get("Throughput") or 0)
+        wph = self._wph()
         self.view.callouts = [
-            dict(title="Throughput", sub="last 10 wafers", value=f"{wph:.1f}" if wph else "–", unit="wafers/h",
+            dict(title="Throughput", sub=f"last {gm.THROUGHPUT_WAFERS} wafers" if wph else f"after {gm.THROUGHPUT_WAFERS} wafers",
+                 value=f"{wph:.1f}" if wph else "–",
+                 unit="wafers/h",
                  anchor=(0.0, 0.0, 0.16), side="l", dy=0),
-            dict(title="Friction margin", sub=f"limit {self.margin_lim:.0f} %, last loaded move",
-                 value=f"{fm:.1f}" if self.lot["id"] else "–", unit="%", bad=bool(self.lot["id"]) and fm < self.margin_lim,
+            dict(title="Friction margin", sub=f"lowest this lot, limit {self.margin_lim:.0f} %",
+                 value="–" if fm is None else f"{fm:.1f}", unit="%", bad=fm is not None and fm < self.margin_lim - 1e-3,
                  anchor=(-0.15, -0.25, 0.12), side="l", dy=0),
             dict(title=f"Placement error, {last_pm}", sub=f"tolerance {self.tol:.2f} mm",
                  value=f"{err:.3f}" if self.lot["places"] else "–", unit="mm", bad=err > self.tol, anchor=pm_xyz, side="auto",
@@ -764,40 +895,91 @@ class Console(QMainWindow):
     def _refresh_overview(self):
         sv, L = self.sv, self.lot
         st = sv.get("ProcessState", "IDLE") or "IDLE"
-        self.chip_lot.setText(f"Lot&nbsp;&nbsp;<b>{L['id'] or 'none'}</b>")
-        self.chip_arm.setText("Dual-arm" if self.arm_mode == "DUAL" else "Single-arm")
-        wph = float(sv.get("Throughput") or 0)
-        self.k_wph.set(f"{wph:.1f}" if wph else "–", "last 10 wafers", "PM-bound 145.1", frac=wph / 170.0,
-                       mark=145.1 / 170.0)
+        self.chip_lot.setText(f"Lot&nbsp;&nbsp;<b>{L['id'] or 'none'}</b>"
+                              + (f"&nbsp;&nbsp;<span style='color:{T.MUTED}'>in {L['ll']}</span>" if L["ll"] else ""))
+        wph = self._wph()
+        bname, bound = self._bound()
+        self.k_wph.set(f"{wph:.1f}" if wph else "–",
+                       f"last {gm.THROUGHPUT_WAFERS} wafers" if wph else f"after {gm.THROUGHPUT_WAFERS} wafers",
+                       f"{bname} {bound:.1f}", frac=0.85 * wph / bound, mark=0.85)
         err = float(sv.get("LastPlaceError") or 0)
         self.k_err.set(f"{err:.3f}" if L["places"] else "–", "last wafer at a PM", f"tolerance {self.tol:.2f}",
                        frac=err / (3 * self.tol), mark=1 / 3, bad=err > self.tol)
-        fm = float(sv.get("FrictionMargin") or 0)
-        self.k_fm.set(f"{fm:.1f}" if L["id"] else "–", "last loaded move", f"limit {self.margin_lim:.0f} %",
-                      frac=fm / 100, mark=self.margin_lim / 100, bad=bool(L["id"]) and fm < self.margin_lim)
+        fm = self._fm_min()
+        self.k_fm.set("–" if fm is None else f"{fm:.1f}", "lowest loaded move, this lot", f"limit {self.margin_lim:.0f} %",
+                      frac=(fm or 0) / 100, mark=self.margin_lim / 100, bad=fm is not None and fm < self.margin_lim - 1e-3)
         t = float(sv.get("SimTime") or 0)
         spd = self.ec.get(2004)
-        self.k_time.set(f"{int(t // 60)}:{int(t % 60):02d}", f"{spd:g}× real time" if spd else "", "min:s",
-                        frac=0 if not L["size"] else min(1, int(sv.get("WaferCount") or 0) / L["size"]))
+        tt = f"{int(t // 60)}:{int(t % 60):02d}" if L["id"] else "–"
+        if L["id"] and not self.operator_view and spd:
+            tt += f"  ({spd:g}× real time)"
+        self.rows["time"].set(tt)
         n_done = len(L["back"])
-        self.act_big.setText(f"{n_done}")
-        self.act_sub.setText(f"of {L['size']} wafers back in the load lock" if L["size"] else "no lot yet")
+        self.act_sub.setText(f"{L['ll'] or 'load lock'} · {n_done} of {L['size']} back" if L["size"] else "no lot yet")
+        self._refresh_modules(t)
         self.wmap.set([L["waf"].get(i, "wait") for i in range(1, L["size"] + 1)])
-        cols = {"PM1": "#3b82c4", "PM2": T.ACCENT, "PM3": "#7e57c2"}
-        self.ch_mini.set([(pm, c, [(w, e) for w, s_, e, _ in L["places"] if s_ == pm], "dot") for pm, c in cols.items()],
-                         hlines=[(self.tol, T.BAD)], bands=[(self.tol, 1e9, T.BAD)], xr=(0, max(L["size"], 5) + 1),
-                         yr=(0, max([self.tol * 2.5] + [e * 1.15 for _, _, e, _ in L["places"]])))
         frac = n_done / L["size"] if L["size"] else 0
         self.gauge.set(frac, f"{100 * frac:.0f} %", f"lot {L['id']}" if L["id"] else "no lot yet")
         col = {"RUNNING": T.ACCENT, "PAUSED": T.WARN, "ALARM": T.BAD, "STOPPED": T.WARN}.get(st)
         self.rows["state"].set(st.capitalize(), col)
-        self.rows["wafers"].set(f"{n_done} / {L['size']}")
+        self.rows["wafers"].set(f"{n_done} / {L['size']}" if L["size"] else "–")
         code = L["diag"][0]
         self.rows["diag"].set(DIAG_TEXT.get(code, code), T.BAD if code not in ("NONE",) else T.OK)
         sp = self.ec.get(2004)
         if sp:
             self.seg_speed.set(str(int(sp)))
         self.view.dirty = True
+
+    def _refresh_modules(self, t_now):
+        """Module tiles from the tool's events: what each load lock, PM and the robot holds and does."""
+        L = self.lot
+        for name, tile in self.tiles.items():
+            if name == "TM":
+                held = ", ".join(f"W{w:02d}" for w in L["blade"])
+                arm = f"{L['moves']} hand-offs" if L["id"] else ""
+                if not L["id"]:
+                    tile.set("Idle", T.MUTED, "–", arm, None, foot="no lot yet")
+                elif held:
+                    tile.set("Carrying", T.ACCENT, held, arm, None, foot=L["last"])
+                else:
+                    tile.set("Blade empty", T.MUTED, "–", arm, None, foot=L["last"] or "waiting for the first move")
+            elif name in L["pm"]:
+                m = L["pm"][name]
+                err = "–" if m["err"] is None else f"{m['err']:.3f} mm"
+                foot = f"{m['n']} done · last {err}"
+                bad = m["alarm"] is not None or (m["err"] is not None and m["err"] > self.tol)
+                if m["alarm"] is not None:
+                    foot = f"alarm {m['alarm']} · last {err}"
+                elif bad:
+                    foot = f"off target · last {err}"
+                w = f"W{m['wafer']:02d}" if m["wafer"] else "–"
+                if m["state"] == "proc":
+                    left = max(0.0, m["t0"] + m["T"] - t_now)
+                    tile.set("Processing", T.ACCENT, w, f"{left:.0f} s left", 1.0 - left / m["T"] if m["T"] else 0,
+                             foot=foot, foot_bad=bad)
+                elif m["state"] == "loading":
+                    tile.set("Loading", T.ACCENT, w, "wafer placed", 0.0, foot=foot, foot_bad=bad)
+                elif m["state"] == "done":
+                    tile.set("Done", T.OK, w, "waits for robot", 1.0, T.OK, foot=foot, foot_bad=bad)
+                elif m["state"] == "held":
+                    tile.set("Stopped", T.WARN, w, "wafer inside", None, foot=foot, foot_bad=bad)
+                else:
+                    tile.set("Idle", T.MUTED, "–", "", None, foot=foot if L["id"] else "no lot yet", foot_bad=bad)
+            else:                                              # load lock
+                if L["id"] and name == L["ll"]:
+                    inside = L["size"] - L["out"] + len(L["back"])
+                    frac = len(L["back"]) / L["size"] if L["size"] else 0
+                    if not L["done"]:              # the robot only reaches into a load lock that is at vacuum
+                        tile.set("At vacuum", T.OK, f"{inside} / {L['size']}", "wafers in slots", frac, T.OK,
+                                 foot=f"lot {L['id']}")
+                    elif L["stopped"]:
+                        tile.set("Lot stopped", T.WARN, f"{inside} / {L['size']}", "wafers in slots", frac, T.WARN,
+                                 foot=f"lot {L['id']} · {L['size'] - inside} not back")
+                    else:                          # the tool vents it next for the EFEM; the host is not told when
+                        tile.set("Lot complete", T.OK, f"{inside} / {L['size']}", "wafers in slots", frac, T.OK,
+                                 foot=f"lot {L['id']} · ready to unload")
+                else:
+                    tile.set("Empty", T.MUTED, "–", "", None, foot="no lot loaded")
 
     def _refresh_lots(self):
         L = self.lot
@@ -817,12 +999,13 @@ class Console(QMainWindow):
         for lo in reversed(self.lots):
             r = t.rowCount()
             t.insertRow(r)
-            vals = (lo["id"], lo["start"], lo["arm"].capitalize(), lo["size"],
-                    f"{lo['wph']:.1f}" if lo["wph"] else "running", f"{lo['t']:.0f}" if lo["t"] else "–",
+            vals = (lo["id"], lo["start"], lo["result"].capitalize(), f"{lo['back']} / {lo['size']}",
+                    f"{lo['wph']:.1f}" if lo["wph"] else "–", f"{lo['t']:.0f}" if lo["t"] else "–",
                     ", ".join(map(str, lo["alarms"])) or "none", lo["diag"])
             for k, v in enumerate(vals):
                 t.setItem(r, k, cell(v, Qt.AlignRight if k in (3, 4, 5) else Qt.AlignLeft,
-                                     T.BAD if (k == 7 and v not in ("No diagnostic alarm", "–")) else None))
+                                     T.BAD if (k == 7 and v not in ("No diagnostic alarm", "–")) else
+                                     T.WARN if (k == 2 and v == "Stopped") else None))
 
     def _refresh_alarms(self):
         code, reason = self.lot["diag"]
@@ -863,7 +1046,7 @@ class Console(QMainWindow):
         t.setUpdatesEnabled(True)
 
     def _refresh_equipment(self):
-        for i, v in enumerate(gm.STATUS_VARIABLES):
+        for i, v in enumerate(self.sv_shown):
             x = self.sv.get(v.name, "–")
             s = (f"{x}" if isinstance(x, int) else f"{x:.4f}") if isinstance(x, (int, float)) else (x or "–")
             self.t_sv.item(i, 2).setText(str(s))
@@ -879,7 +1062,7 @@ class Console(QMainWindow):
         super().closeEvent(e)
 
 
-def run(svc, eq=None, screenshot: Path | None = None):
+def run(svc, eq=None, screenshot: Path | None = None, operator_view: bool = False):
     QLocale.setDefault(QLocale.c())                          # decimal point, not the system's comma
     if sys.platform == "win32":                               # own taskbar group and icon, not python.exe's
         import ctypes
@@ -888,7 +1071,7 @@ def run(svc, eq=None, screenshot: Path | None = None):
     app.setStyle("Fusion")
     app.setStyleSheet(T.QSS)
     app.setFont(T.font(9.5))
-    w = Console(svc)
+    w = Console(svc, operator_view)
     w.showMaximized()
     if screenshot:
         QTimer.singleShot(4000, lambda: (w.grab().save(str(screenshot)), app.quit()))

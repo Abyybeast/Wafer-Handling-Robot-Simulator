@@ -18,6 +18,7 @@ The last two are model truth used in place of sensors the tool does not have yet
 from __future__ import annotations
 
 import math
+import heapq
 from collections import deque
 from dataclasses import dataclass, field
 
@@ -44,13 +45,17 @@ STATUS_VARIABLES = [
     Var(1102, "WaferCount", "", "U4", "wafers returned to their load-lock slot in this lot"),
     Var(1103, "LastPlaceError", "mm", "F8", "placement error of the last wafer put in a PM"),
     Var(1104, "ArmMode", "", "A", "SINGLE or DUAL"),
-    Var(1105, "Throughput", "1/h", "F8", "wafers per hour over the last 10 completed wafers"),
+    Var(1105, "Throughput", "1/h", "F8", "wafers per hour: the rate over 10 completed wafers, averaged over the "
+                                        "last 3 completions (one per PM); 0 until 12 wafers are back"),
     Var(1106, "FrictionMargin", "%", "F8", "100 (1 - a_wafer / (mu_s g)) of the last loaded move, mu_s = PadMuStatic"),
     Var(1107, "SimTime", "s", "F8", "model time since LotStarted"),
     Var(1108, "LastAwcRadial", "mm", "F8", "radial wafer offset read by AWC at the last PM put"),
     Var(1109, "LastAwcTangential", "mm", "F8", "tangential wafer offset read by AWC at the last PM put"),
     Var(1110, "LotID", "", "A", "lot being run"),
+    Var(1111, "FrictionMarginMin", "%", "F8", "lowest FrictionMargin of the loaded moves of this lot (100 before any)"),
 ]
+
+REPORT_SVIDS = tuple(v.id for v in STATUS_VARIABLES if v.id != 1104)     # status sent with every event report
 
 DATA_VALUES = [
     Var(3001, "LotID", "", "A", "lot identifier from START"),
@@ -64,6 +69,7 @@ DATA_VALUES = [
     Var(3009, "AlarmID", "", "U4", "alarm that was set or cleared"),
     Var(3010, "ControlState", "", "A", "new control state"),
     Var(3011, "LotSize", "", "U4", "wafers in the lot"),
+    Var(3012, "ProcessTime", "s", "F8", "process time of the step that started (params.json t_proc of the PM)"),
 ]
 
 
@@ -88,16 +94,20 @@ EQUIPMENT_CONSTANTS = [
           "loaded wafer acceleration limit of the planner (params.json a_max, design 2.0 m/s2)"),
     Const(2002, "PadMuStatic", "", *_row("mu_s")["phys"], _row("mu_s")["value"], "mu_s",
           "pad friction the tool is configured with; literature 0.30 until the rig measures it"),
-    Const(2003, "SlipAwarePlanner", "", 0, 1, 1 if _row("slip_aware")["value"] == "On" else 0, "slip_aware",
-          "1 = time-scale loaded moves to a_wafer <= mu_s g / slip_margin"),
+    # The tool ships with the planner on. Off (the simulator baseline in params.json) limits r phi'' and phi'
+    # separately, so their vector sum on the wafer reaches 2.437 m/s2 = 82.8 % of mu_s g in a loaded turn of
+    # 108 deg or more: above the 80 % that slip_margin 1.25 allows. On costs 0.1 WPH (139.7 to 139.6, README).
+    Const(2003, "SlipAwarePlanner", "", 0, 1, 1, "slip_aware",
+          "1 = time-scale loaded moves to a_wafer <= mu_s g / slip_margin (tool default); 0 = simulator baseline"),
     Const(2004, "SimSpeed", "", 1, 10000, 20, None, "emulator: model seconds per wall-clock second"),
 ]
 
 LOT_STARTED, WAFER_PICKED, WAFER_PLACED, LOT_COMPLETED, SLIP_RISK_HIGH, CONTROL_STATE_CHANGED = 201, 202, 203, 204, 205, 206
 ALARM_SET_CE, ALARM_CLEARED_CE, RCMD_DONE = 207, 208, 209
+PROCESS_STARTED, PROCESS_COMPLETED = 210, 211
 
 COLLECTION_EVENTS = {
-    LOT_STARTED: ("LotStarted", [3001, 3011, 1104]),
+    LOT_STARTED: ("LotStarted", [3001, 3011, 3003]),         # 3003: the load lock that holds the lot
     WAFER_PICKED: ("WaferPicked", [3005, 3002, 3003]),
     WAFER_PLACED: ("WaferPlaced", [3005, 3002, 3003, 3004, 3006, 3007]),
     LOT_COMPLETED: ("LotCompleted", [3001, 1102, 1105]),
@@ -106,6 +116,8 @@ COLLECTION_EVENTS = {
     ALARM_SET_CE: ("AlarmSet", [3009, 3003]),
     ALARM_CLEARED_CE: ("AlarmCleared", [3009]),
     RCMD_DONE: ("RemoteCommandDone", []),
+    PROCESS_STARTED: ("ProcessStarted", [3005, 3002, 3003, 3012]),     # PM slit valve closed behind the wafer
+    PROCESS_COMPLETED: ("ProcessCompleted", [3005, 3002, 3003]),       # PM step done, wafer waits for the robot
 }
 
 
@@ -155,6 +167,13 @@ FAULTS = {
 FAULT_ALARM = {"TEACH": 5003, "OFFCENTER": 5001, "PADWEAR": 5002, "DRIFT": 5004}
 
 PROCESS_STATES = ("IDLE", "RUNNING", "PAUSED", "ALARM", "STOPPED")
+# Throughput (SV 1105). One rate is taken over 10 completed wafers: 9 intervals, 3 returns of each PM. Such a
+# window starts and ends on wafers of the same PM, so it reads that PM alone: 141.6 WPH on PM1 (cycle 76.28 s),
+# 140.7 on PM2 and PM3 (76.75 s). The mean of the rates at the last 3 completions, one per PM, is the tool:
+# 141.0 WPH. It needs 10 + 3 - 1 = 12 wafers.
+THROUGHPUT_WINDOW = 10
+N_PM = sum(1 for _s in params.load()["stations"] if _s["kind"] == "PM")
+THROUGHPUT_WAFERS = THROUGHPUT_WINDOW + N_PM - 1
 
 
 # -- lot runner -----------------------------------------------------------------------------------------------
@@ -199,14 +218,30 @@ class LotRun:
         self.ext_peak = motion.plan_extend(P, P["r_st"] - P["r_ret"], True)[1]
         self.sv = dict(ProcessState="RUNNING", WaferCount=0, LastPlaceError=0.0,
                        ArmMode="DUAL" if self.ct.nb == 2 else "SINGLE", Throughput=0.0, FrictionMargin=100.0,
+                       FrictionMarginMin=100.0,
                        SimTime=0.0, LastAwcRadial=0.0, LastAwcTangential=0.0, LotID=lot_id)
         self.alarms_set: set[int] = set()
         self._done_times: list[float] = []
         self._pm_awc = deque(maxlen=3)
-        self._idx = dict(picks=0, places=0, slips=0, segments=0)
+        self._idx = dict(picks=0, places=0, slips=0, segments=0, pm=0)
+        self._ahead: list = []           # heap of (t, rank, seq, fn): what the model listed, run in time order
+        self._seq = 0
 
     def _ev(self, t, kind, id_, ctx=None):
+        """An event with the status variables as they are at its time t (see _at: items run in time order)."""
+        self.sv["SimTime"] = max(float(self.sv["SimTime"]), float(t))
         return GemEvent(t, kind, id_, ctx or {}, dict(self.sv))
+
+    def _at(self, t, rank, fn):
+        """Schedule fn at model time t. fn updates the status variables and returns the events of that moment.
+
+        One model step yields its moves, hand-offs and PM steps in lists, not in time order, and a PM step ends
+        60 s after the robot has gone on. Running every item when the clock reaches it keeps each event's status
+        snapshot true for its time: a snapshot taken when the item was listed would carry the placement error or
+        the wafer count of an earlier moment and write it back over the newer value. rank orders items of the
+        same instant: hand-off, move, slip, PM step."""
+        self._seq += 1
+        heapq.heappush(self._ahead, (float(t), rank, self._seq, fn))
 
     # stations and wafers ---------------------------------------------------------------------------------
     def _wafer_ctx(self, wid, station):
@@ -222,25 +257,33 @@ class LotRun:
     # the main generator ---------------------------------------------------------------------------------
     def events(self):
         ct = self.ct
-        yield self._ev(0.0, "ce", LOT_STARTED, {3001: self.lot_id, 3011: self.n})
+        ll = next((l["name"] for l in ct.lls if l["lot"] is not None), "")
+        yield self._ev(0.0, "ce", LOT_STARTED, {3001: self.lot_id, 3011: self.n, 3003: ll})
         while True:
             more = ct.step()
-            batch = []
+            for pm_idx, wid, t0, t1 in ct.pm_log[self._idx["pm"]:]:
+                ctx = self._wafer_ctx(wid, self.P["stations"][pm_idx]["name"])
+                self._at(t0, 3, lambda ctx=ctx, t0=t0, t1=t1:
+                         [self._ev(t0, "ce", PROCESS_STARTED, {**ctx, 3012: round(t1 - t0, 3)})])
+                self._at(t1, 3, lambda ctx=ctx, t1=t1: [self._ev(t1, "ce", PROCESS_COMPLETED, ctx)])
+            self._idx["pm"] = len(ct.pm_log)
             for seg in ct.segments[self._idx["segments"]:]:
-                batch += self._from_segment(seg)
+                self._at(seg["t0"], 1, lambda seg=seg: self._from_segment(seg))
             self._idx["segments"] = len(ct.segments)
-            for s in ct.slips[self._idx["slips"]:]:
-                batch += self._from_slip(s)
+            for sl in ct.slips[self._idx["slips"]:]:
+                self._at(sl["t"], 2, lambda sl=sl: self._from_slip(sl))
             self._idx["slips"] = len(ct.slips)
-            for p in ct.picks[self._idx["picks"]:]:
-                batch.append(self._ev(p["t"], "ce", WAFER_PICKED, self._wafer_ctx(p["wafer"], p["station"])))
+            for pk in ct.picks[self._idx["picks"]:]:
+                self._at(pk["t"], 0, lambda pk=pk: [self._ev(pk["t"], "ce", WAFER_PICKED,
+                                                             self._wafer_ctx(pk["wafer"], pk["station"]))])
             self._idx["picks"] = len(ct.picks)
             for pl in ct.places[self._idx["places"]:]:
-                batch += self._from_place(pl)
+                self._at(pl["t"], 0, lambda pl=pl: self._from_place(pl))
             self._idx["places"] = len(ct.places)
-            batch.sort(key=lambda e: e.t)
-            for e in batch:
-                yield e
+            # run what the model clock has passed; later steps only add items at or after ct.t. What is left
+            # when the run ends is a PM step the lot stopped before (alarm): it never ends.
+            while self._ahead and self._ahead[0][0] <= ct.t + 1e-9:
+                yield from heapq.heappop(self._ahead)[3]()
             if not more:
                 break
         t_end = ct.t
@@ -265,6 +308,7 @@ class LotRun:
             return []
         util = peak / (self.mu_cfg * self.g)
         self.sv["FrictionMargin"] = 100.0 * (1.0 - util)
+        self.sv["FrictionMarginMin"] = min(self.sv["FrictionMarginMin"], self.sv["FrictionMargin"])
         out = []
         if util > self.util_max + 1e-6 and 5005 not in self.alarms_set:
             st = seg.get("note") or seg.get("station") or ""
@@ -302,9 +346,11 @@ class LotRun:
         else:
             self._done_times.append(pl["t"])
             self.sv["WaferCount"] = len(self._done_times)
-            k = min(10, len(self._done_times))
-            if k >= 2 and self._done_times[-1] > self._done_times[-k]:
-                self.sv["Throughput"] = 3600.0 * (k - 1) / (self._done_times[-1] - self._done_times[-k])
+            # A rate over fewer wafers is not the tool's rate: the 3 PMs hand back their first wafers in a
+            # burst (3 wafers in 23 s reads 312 WPH), so the value starts with the first full set of windows.
+            k, d = THROUGHPUT_WINDOW, self._done_times
+            if len(d) >= THROUGHPUT_WAFERS:
+                self.sv["Throughput"] = sum(3600.0 * (k - 1) / (d[-1 - j] - d[-k - j]) for j in range(N_PM)) / N_PM
         out.insert(0, self._ev(pl["t"], "ce", WAFER_PLACED, ctx))
         return out
 
@@ -343,6 +389,6 @@ def diagnose(alarm_events: list[tuple[int, str]]) -> tuple[str, str]:
 
 def run_lot(ec=None, arm_mode="SINGLE", fault="NONE", n_wafers=25, lot_id="LOT"):
     """Run a lot without any communication. Returns (events, final status variables)."""
-    run = LotRun(lot_params(ec or {}, arm_mode, fault, n_wafers), lot_id)
+    run = LotRun(lot_params(ec or {}, arm_mode, fault, n_wafers), lot_id)      # ec omitted: the tool defaults
     evs = list(run.events())
     return evs, run.sv

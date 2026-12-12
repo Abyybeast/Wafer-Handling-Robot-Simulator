@@ -25,6 +25,8 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=5000, help="HSMS port")
     ap.add_argument("--db", type=Path, default=ROOT / "wafer_gem" / "runs" / "whr_log.sqlite")
     ap.add_argument("--screenshot", type=Path, help="save a window screenshot after 4 s and quit (checks)")
+    ap.add_argument("--operator-view", action="store_true",
+                    help="console as for a real tool: hide simulation speed, fault injection and SimSpeed")
     ap.add_argument("--fault", default="NONE", help="lot mode: NONE, TEACH, OFFCENTER, PADWEAR, DRIFT")
     ap.add_argument("--arm", default="SINGLE", help="lot mode: SINGLE or DUAL")
     ap.add_argument("--wafers", type=int, default=25, help="lot mode: wafers in the lot")
@@ -80,7 +82,7 @@ def main(argv=None):
         from .host import HostService
         svc = HostService(a.db, a.address, a.port)
         svc.start()
-        raise SystemExit(run(svc, eq, a.screenshot))
+        raise SystemExit(run(svc, eq, a.screenshot, a.operator_view))
     try:
         while True:
             time.sleep(1)

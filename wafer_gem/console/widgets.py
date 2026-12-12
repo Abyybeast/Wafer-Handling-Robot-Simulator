@@ -243,7 +243,7 @@ class WaferMap(QWidget):
         cols = 25
         rows = math.ceil(n / cols)
         w, h = self.width(), self.height()
-        d = min((w - 4) / cols, (h - 4) / max(rows, 2))
+        d = min((w - 4) / cols, (h - 4) / rows)
         r = d * 0.36
         for i in range(n):
             st = self.state[i] if i < len(self.state) else None
@@ -252,6 +252,66 @@ class WaferMap(QWidget):
             p.setPen(Qt.NoPen)
             p.setBrush(T.qc(self.COL[st]) if st else T.qc("#f4f1ec"))
             p.drawEllipse(QPointF(x, y), r, r)
+
+
+class ModuleTile(QWidget):
+    """One module of the tool, as a tool's own status screen shows it: name, state with its colour, the wafer in
+    it, a time or fill bar and a footer line. Painted, so six of them fit in one row on a laptop screen."""
+
+    def __init__(self, name: str):
+        super().__init__()
+        self.name = name
+        self.state, self.col, self.wafer, self.note = "–", T.MUTED, "–", ""
+        self.frac, self.bar_col, self.foot, self.foot_bad = None, T.ACCENT, "", False
+        self.setMinimumSize(136, 82)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+
+    def sizeHint(self):
+        return QSize(170, 82)
+
+    def set(self, state, col, wafer="–", note="", frac=None, bar_col=None, foot="", foot_bad=False):
+        new = (state, col, wafer, note, None if frac is None else round(frac, 3), bar_col or col, foot, foot_bad)
+        old = (self.state, self.col, self.wafer, self.note, None if self.frac is None else round(self.frac, 3),
+               self.bar_col, self.foot, self.foot_bad)
+        if new != old:
+            (self.state, self.col, self.wafer, self.note, self.frac, self.bar_col, self.foot, self.foot_bad) = new
+            self.update()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        w, h = self.width(), self.height()
+        p.setPen(QPen(T.qc(T.LINE), 1))
+        p.setBrush(T.qc(T.CARD_WARM))
+        p.drawRoundedRect(QRectF(0.5, 0.5, w - 1, h - 1), 10, 10)
+        x0, x1 = 11, w - 11
+        p.setPen(T.qc(T.INK))
+        p.setFont(T.font(9.5, 600))
+        p.drawText(QRectF(x0, 6, x1 - x0, 18), Qt.AlignLeft | Qt.AlignVCenter, self.name)
+        f = T.font(8.5)
+        p.setFont(f)
+        tw = p.fontMetrics().horizontalAdvance(self.state)
+        p.drawText(QRectF(x1 - tw, 6, tw, 18), Qt.AlignRight | Qt.AlignVCenter, self.state)
+        p.setPen(Qt.NoPen)
+        p.setBrush(T.qc(self.col))
+        p.drawEllipse(QPointF(x1 - tw - 8, 15), 3.6, 3.6)
+        p.setPen(T.qc(T.INK))
+        p.setFont(T.font(12.5, 500))
+        p.drawText(QRectF(x0, 25, x1 - x0, 22), Qt.AlignLeft | Qt.AlignVCenter, self.wafer)
+        if self.note:
+            p.setPen(T.qc(T.MUTED))
+            p.setFont(T.font(8.5))
+            p.drawText(QRectF(x0, 25, x1 - x0, 22), Qt.AlignRight | Qt.AlignVCenter, self.note)
+        p.setPen(Qt.NoPen)
+        p.setBrush(T.qc("#ece6de"))
+        p.drawRoundedRect(QRectF(x0, 51, x1 - x0, 5), 2.5, 2.5)
+        if self.frac is not None and self.frac > 0:
+            p.setBrush(T.qc(self.bar_col))
+            p.drawRoundedRect(QRectF(x0, 51, max(5.0, (x1 - x0) * min(1.0, self.frac)), 5), 2.5, 2.5)
+        p.setPen(T.qc(T.BAD if self.foot_bad else T.MUTED))
+        p.setFont(T.font(8))
+        p.drawText(QRectF(x0, 60, x1 - x0, 16), Qt.AlignLeft | Qt.AlignVCenter,
+                   p.fontMetrics().elidedText(self.foot, Qt.ElideRight, int(x1 - x0)))
 
 
 class Chart(QWidget):
@@ -356,9 +416,11 @@ class View3D(QWidget):
         self.img: QImage | None = None
         self.callouts: list[dict] = []        # {title, value, unit, sub, anchor (x,y,z), side: 'l'|'r', dy}
         self._drag = None
+        self._turned = False                     # the view was turned in this drag: fit it again on release
         self.dirty = True
         self.need_fit = True
         self.card_rects: list[QRectF] = []
+        self.sil: QRectF | None = None           # the tool's silhouette in the last frame, logical px
         self.cw, self.ch = 176, 78               # callout card size
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.setMinimumSize(520, 250)
@@ -375,6 +437,7 @@ class View3D(QWidget):
             self.fit()
         self.pl.render()
         a = np.ascontiguousarray(self.pl.screenshot(return_img=True))
+        self.sil = self._silhouette(a)
         self.img = QImage(a.data, a.shape[1], a.shape[0], 3 * a.shape[1], QImage.Format_RGB888).copy()
         self.img.setDevicePixelRatio(dpr)
         self.dirty = False
@@ -388,29 +451,57 @@ class View3D(QWidget):
         dpr = self.devicePixelRatioF()
         return QPointF(x / dpr, self.height() - y / dpr)
 
+    def _silhouette(self, a) -> QRectF | None:
+        """Rectangle (logical px) of the pixels that are not background. The background is a vertical gradient, so
+        each row is compared with its own first pixel. Every second pixel is enough for a bounding box."""
+        b = a[::2, ::2].astype(np.int16)
+        m = np.abs(b - b[:, :1, :]).sum(axis=2) > 18
+        rows, cols = np.flatnonzero(m.sum(axis=1) > 1), np.flatnonzero(m.sum(axis=0) > 1)
+        if not len(rows) or not len(cols):
+            return None
+        k = 2 / self.devicePixelRatioF()
+        return QRectF(cols[0] * k, rows[0] * k, (cols[-1] - cols[0] + 1) * k, (rows[-1] - rows[0] + 1) * k)
+
+    def _pan(self, dx, dy):
+        """Move the camera sideways so the image shifts by (-dx, -dy) logical px; the orbit centre moves with it."""
+        cam = self.pl.camera
+        pos, foc, up = (np.array(v, float) for v in (cam.position, cam.focal_point, cam.up))
+        d = np.linalg.norm(foc - pos)
+        per_px = 2 * d * math.tan(math.radians(cam.view_angle) / 2) / max(1, self.height())
+        fwd = (foc - pos) / d
+        rt = np.cross(fwd, up)
+        rt /= np.linalg.norm(rt)
+        shift = (rt * dx - np.cross(rt, fwd) * dy) * per_px
+        cam.position, cam.focal_point = tuple(pos + shift), tuple(foc + shift)
+
     def tool_rect(self) -> QRectF:
-        """Screen rectangle of the whole tool (projected corners of the scene bounds)."""
+        """Screen rectangle of the tool: its silhouette in the last frame, else the projected scene bounds."""
+        if self.sil is not None and not self.need_fit:
+            return self.sil
         b = self.pl.renderer.ComputeVisiblePropBounds()
         pts = [self.project((x, y, z)) for x in b[:2] for y in b[2:4] for z in b[4:]]
         xs, ys = [p.x() for p in pts], [p.y() for p in pts]
         return QRectF(min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))
 
     def fit(self):
-        """Zoom so the tool sits in the middle band and both side gutters stay free for the callout cards."""
+        """Centre the tool and zoom until its silhouette fills the height, with both side gutters left free for the
+        callout cards. Measured on the rendered image, so the tool is as large as the card allows."""
         self.need_fit = False
-        self.pl.render()
         w, h = self.width(), self.height()
-        free_w = w - 2 * (self.cw + 36)
-        for _ in range(3):
-            r = self.tool_rect()
-            if r.width() <= 0:
-                return
-            k = max(0.5, min(2.0, min(free_w / r.width(), (h - 24) / r.height())))
-            cx = (r.center().x() - w / 2)
-            if abs(k - 1) < 0.02 and abs(cx) < 4:
-                break
-            self.pl.camera.Zoom(k * 0.98)
+        free_w = w - 2 * (self.cw + 40)
+        for _ in range(5):
             self.pl.render()
+            r = self._silhouette(np.ascontiguousarray(self.pl.screenshot(return_img=True)))
+            if r is None or r.width() <= 0:
+                return
+            k = max(0.5, min(2.5, min(free_w / r.width(), (h - 26) / r.height())))
+            dx, dy = r.center().x() - w / 2, r.center().y() - h / 2
+            if abs(k - 1) < 0.015 and abs(dx) < 3 and abs(dy) < 3:
+                break
+            self._pan(dx, dy)
+            self.pl.camera.Zoom(k * 0.995)
+        self.pl.render()
+        self.sil = self._silhouette(np.ascontiguousarray(self.pl.screenshot(return_img=True)))
 
     def showEvent(self, e):
         self.need_fit = True                     # sizes taken while the page was hidden are not the real ones
@@ -421,24 +512,51 @@ class View3D(QWidget):
         self.dirty = True
         super().resizeEvent(e)
 
+    EL_MIN, EL_MAX = math.radians(2.0), math.radians(89.0)     # camera above the floor plane and off the pole
+
+    def orbit(self, d_az, d_el):
+        """Turntable: turn the camera about the vertical through the focal point and tilt it within EL_MIN..EL_MAX,
+        with z kept up (angles in rad).
+
+        VTK's Azimuth and Elevation with an orthogonalised view-up make a trackball: each tilt changes the axis of
+        the next turn, so the horizon rolls and the tool ends up on its side or seen from under the floor."""
+        cam = self.pl.camera
+        foc, pos, up = (np.array(v, float) for v in (cam.focal_point, cam.position, cam.up))
+        v = pos - foc
+        r = float(np.linalg.norm(v))
+        if math.hypot(v[0], v[1]) > 1e-3 * r:
+            az = math.atan2(v[1], v[0])
+        else:                                    # top view: the up direction of the screen points away from the camera
+            az = math.atan2(-up[1], -up[0])
+        az += d_az
+        el = min(self.EL_MAX, max(self.EL_MIN, math.asin(max(-1.0, min(1.0, v[2] / r))) + d_el))
+        cam.position = tuple(foc + r * np.array([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az),
+                                                 math.sin(el)]))
+        cam.up = (0.0, 0.0, 1.0)
+        self.pl.renderer.ResetCameraClippingRange()
+        self.dirty = True
+
     def mousePressEvent(self, e):
         self._drag = e.position()
+        self._turned = False
         self.setCursor(Qt.ClosedHandCursor)
 
     def mouseReleaseEvent(self, e):
         self._drag = None
+        if self._turned:                         # the silhouette changed with the angle: centre and size it again
+            self._turned = False
+            self.need_fit = True
+            self.dirty = True
         self.setCursor(Qt.OpenHandCursor)
+        self.update()
 
     def mouseMoveEvent(self, e):
         if self._drag is None:
             return
         d = e.position() - self._drag
         self._drag = e.position()
-        cam = self.pl.camera
-        cam.Azimuth(-d.x() * 0.35)
-        cam.Elevation(d.y() * 0.25)
-        cam.OrthogonalizeViewUp()
-        self.dirty = True
+        self._turned = True
+        self.orbit(-math.radians(d.x() * 0.35), math.radians(d.y() * 0.25))
         self.viewChanged.emit()
 
     def wheelEvent(self, e):
@@ -460,6 +578,8 @@ class View3D(QWidget):
         # cards live in the side gutters, outside the tool's silhouette, stacked without overlap
         tr = self.tool_rect()
         self.card_rects = []
+        if self._turned:                          # while the view is turned the tool is not fitted to the gutters:
+            return                                # no card until the release, so no text ever lies over the tool
         for c in self.callouts:                   # card on the side of the tool where its point is
             if c.get("side") in (None, "auto"):
                 c["side_now"] = "l" if self.project(c["anchor"]).x() < tr.center().x() else "r"

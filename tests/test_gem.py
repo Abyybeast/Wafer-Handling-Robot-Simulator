@@ -31,10 +31,45 @@ def test_nominal_lot_is_clean_with_planner_on():
     assert 135 < sv["Throughput"] < 150          # 139.7 wafers/h single-arm in README
 
 
-def test_default_design_raises_friction_margin_low():
-    # README: loaded rotation uses 83 % of mu g with the planner off, margin limit 20 %
-    al, _ = _alarms("NONE", ec={})
-    assert [a for a, _ in al] == [5005]
+def test_tool_default_is_planner_on_and_holds_the_margin():
+    # the tool ships with EC 2003 = 1: every loaded move is time-scaled to a_wafer <= mu_s g / 1.25
+    assert next(c for c in gm.EQUIPMENT_CONSTANTS if c.id == 2003).default == 1
+    al, sv = _alarms("NONE", ec={})
+    assert al == []
+    assert sv["FrictionMarginMin"] == pytest.approx(20.0, abs=1e-6)       # exactly at the limit, never under it
+    assert sv["FrictionMargin"] >= sv["FrictionMarginMin"]
+
+
+def test_planner_off_raises_friction_margin_low():
+    # simulator baseline: r phi'' and phi' are limited one by one, their vector sum on the wafer is 2.437 m/s2,
+    # 82.8 % of mu_s g = 2.942 m/s2 (README: 83 %), so the margin is 17.2 % against a limit of 20 %
+    evs, sv = gm.run_lot({2003: 0}, "SINGLE", "NONE", 25, "T")
+    al = [(e.id, e.t) for e in evs if e.kind == "alarm_set"]
+    assert [a for a, _ in al] == [5005] and al[0][1] < 5.0               # on the first loaded turn of the lot
+    assert sv["FrictionMarginMin"] == pytest.approx(100.0 * (1.0 - 2.437 / (0.3 * 9.80665)), abs=0.02)
+    on = gm.run_lot({2003: 1}, "SINGLE", "NONE", 25, "T")[1]
+    assert abs(on["Throughput"] - sv["Throughput"]) < 0.5                # the planner costs under 0.5 WPH
+
+
+def test_throughput_does_not_depend_on_which_pm_closes_the_window():
+    from wafer_sim import cluster
+    evs, sv = gm.run_lot({}, "SINGLE", "NONE", 25, "T")
+    back = [e for e in evs if e.kind == "ce" and e.id == gm.WAFER_PLACED and str(e.ctx.get(3003, "")).startswith("LL")]
+    t = [e.t for e in back]
+    assert len(back) == 25 and gm.THROUGHPUT_WAFERS == 12
+    # 3 PMs hand their first wafers back in a burst (312 WPH over 3 wafers): no value before 12 wafers
+    assert 3600 * 2 / (t[2] - t[0]) > 300
+    assert all(e.sv["Throughput"] == 0.0 for e in back[:11]) and back[11].sv["Throughput"] > 0
+    # one 10-wafer window reads one PM: 141.6 WPH when it closes on a PM1 wafer, 140.7 on PM2 and PM3
+    one = [3600 * 9 / (t[i] - t[i - 9]) for i in range(14, 25)]
+    assert max(one) - min(one) > 0.8
+    # the reported rate is their mean over one wafer per PM: steady once the start-up cycle has left the windows
+    rate = [e.sv["Throughput"] for e in back[14:]]
+    assert max(rate) - min(rate) < 0.01 and rate[-1] == pytest.approx(141.01, abs=0.01)
+    assert rate[-1] == pytest.approx(sum(one[-3:]) / 3, abs=1e-9) and sv["Throughput"] == rate[-1]
+    pm_bound, robot_bound = cluster.bounds(gm.lot_params({}, "SINGLE", "NONE", 25))[:2]
+    assert pm_bound < robot_bound                    # 60 s recipes: the PMs are the bottleneck
+    assert 0.95 * pm_bound < rate[-1] < pm_bound     # 141.0 against a bound of 145.0
 
 
 def test_teach_error_shows_at_one_pm_only():
@@ -47,6 +82,30 @@ def test_events_are_time_ordered():
     t = [e.t for e in evs]
     assert t == sorted(t)
     assert evs[0].id == gm.LOT_STARTED and evs[-1].id == gm.LOT_COMPLETED
+
+
+def test_process_events_bracket_each_pm_step():
+    """ProcessStarted/ProcessCompleted per wafer, t_proc apart, and in the order a PM sees them."""
+    from wafer_sim import params
+    evs, _ = gm.run_lot(PLANNER_ON, "SINGLE", "NONE", 25, "P")
+    started = [e for e in evs if e.id == gm.PROCESS_STARTED and e.kind == "ce"]
+    done = {(e.ctx[3003], e.ctx[3005]): e.t for e in evs if e.id == gm.PROCESS_COMPLETED and e.kind == "ce"}
+    assert len(started) == len(done) == 25
+    P = params.load()
+    t_proc = {f"PM{i}": P[f"t_proc{i}"] for i in (1, 2, 3)}
+    for e in started:
+        assert e.ctx[3012] == pytest.approx(t_proc[e.ctx[3003]], abs=1e-3)
+        assert done[(e.ctx[3003], e.ctx[3005])] - e.t == pytest.approx(t_proc[e.ctx[3003]], abs=1e-6)
+    nxt = {"WaferPlaced": "ProcessStarted", "ProcessStarted": "ProcessCompleted", "ProcessCompleted": "WaferPicked",
+           "WaferPicked": "WaferPlaced"}
+    last = {}
+    for e in evs:
+        if e.kind == "ce" and str(e.ctx.get(3003, "")).startswith("PM") and e.id in gm.COLLECTION_EVENTS:
+            name = gm.COLLECTION_EVENTS[e.id][0]
+            if name in nxt:
+                st = e.ctx[3003]
+                assert last.get(st, "WaferPicked") == {v: k for k, v in nxt.items()}[name], (st, name, e.t)
+                last[st] = name
 
 
 def _free_port():
@@ -116,3 +175,82 @@ def test_tilt_rig_analysis():
     assert abs(r["new"]["mean"] - math.tan(math.radians(16.7))) < 1e-3
     assert r["new"]["design"] < r["new"]["mean"]
     assert "error" in r["worn"]                     # fewer than 10 trials is refused
+
+
+
+@pytest.mark.parametrize("fault,arm", [("NONE", "SINGLE"), ("DRIFT", "SINGLE"), ("DRIFT", "DUAL"), ("PADWEAR", "SINGLE")])
+def test_every_event_carries_the_status_of_its_own_moment(fault, arm):
+    # a PM step ends 60 s after it was listed: its report must not carry the wafer count or the placement error
+    # of the moment it started
+    evs, _ = gm.run_lot({}, arm, fault, 25, "T")
+    back, last, fmin = 0, 0.0, 100.0
+    for e in evs:
+        if e.kind == "ce" and e.id == gm.WAFER_PLACED:
+            if str(e.ctx[3003]).startswith("PM"):
+                last = e.ctx[3004]
+            else:
+                back += 1
+        assert e.sv["WaferCount"] == back
+        assert e.sv["LastPlaceError"] == pytest.approx(last, abs=1e-12)
+        assert e.sv["SimTime"] == pytest.approx(e.t, abs=1e-9)
+        assert e.sv["FrictionMarginMin"] <= fmin + 1e-12
+        fmin = e.sv["FrictionMarginMin"]
+
+
+@pytest.mark.filterwarnings("ignore::pytest.PytestUnhandledThreadExceptionWarning")
+def test_host_log_equals_the_model_report_by_report(tmp_path):
+    """What the host stores from the HSMS link is the model, value for value: every S6F11 report of a drift lot
+    has the data values of the model event and the status variables of that moment."""
+    pytest.importorskip("secsgem")
+    import json
+
+    from wafer_gem.adapter import WhrEquipment
+    from wafer_gem.host import HostService
+
+    port = _free_port()
+    eq = WhrEquipment("127.0.0.1", port)
+    eq.enable()
+    svc = None
+    try:
+        db = tmp_path / "log.sqlite"
+        svc = HostService(db, "127.0.0.1", port)
+        svc.start()
+        t0 = time.time()
+        while svc.state["link"] != "ONLINE-REMOTE" and time.time() - t0 < 20:
+            time.sleep(0.1)
+        assert svc.state["link"] == "ONLINE-REMOTE"
+        assert svc.set_ec(2004, 10000) == 0                       # the tool's own constants otherwise
+        assert svc.command("INJECT_FAULT", {"FAULT": "DRIFT"}) in (0, 4)
+        assert svc.command("START", {"LOTID": "CMP", "NWAFERS": "12"}) in (0, 4)
+        con = sqlite3.connect(db)
+        t0 = time.time()
+        while time.time() - t0 < 60:
+            if con.execute("select count(*) from events where ceid = ?", (gm.LOT_COMPLETED,)).fetchone()[0]:
+                break
+            time.sleep(0.2)
+        time.sleep(0.5)
+        ids = (gm.LOT_STARTED, gm.WAFER_PICKED, gm.WAFER_PLACED, gm.PROCESS_STARTED, gm.PROCESS_COMPLETED,
+               gm.SLIP_RISK_HIGH, gm.LOT_COMPLETED)
+        rows = [(c, json.loads(d)) for c, d in con.execute("select ceid, data from events order by id") if c in ids]
+        alarms = [r[0] for r in con.execute("select alid from alarms where state = 'SET' order by id")]
+        con.close()
+    finally:
+        if svc is not None:
+            svc.stop()
+        eq.disable()
+    evs, _ = gm.run_lot({}, "SINGLE", "DRIFT", 12, "CMP")
+    model = [e for e in evs if e.kind == "ce"]
+    assert [c for c, _ in rows] == [e.id for e in model]
+    assert alarms == [e.id for e in evs if e.kind == "alarm_set"]
+    names = {v.id: v.name for v in gm.DATA_VALUES}
+    for (_, got), e in zip(rows, model):
+        for k, val in e.ctx.items():                              # the data values of the event
+            g = got[names[k]]
+            assert (g == pytest.approx(val, abs=1e-9)) if isinstance(val, float) else (g == val), (e.t, names[k])
+        if e.id == gm.LOT_COMPLETED:
+            continue
+        assert "ArmMode" not in got
+        for sv in ("WaferCount", "Throughput", "FrictionMargin", "FrictionMarginMin", "LastPlaceError",
+                   "LastAwcRadial", "LastAwcTangential"):
+            assert got[sv] == pytest.approx(e.sv[sv], abs=1e-9), (e.t, sv)
+        assert got["SimTime"] == pytest.approx(e.t, abs=1e-6)

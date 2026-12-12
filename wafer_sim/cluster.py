@@ -498,3 +498,28 @@ DONE = 99
 
 def run(P, physics=False):
     return ClusterTool(P, physics=physics).run()
+
+
+def bounds(P):
+    """Perkinson-style throughput bounds from the planned move times.
+
+    Returns (PM-bound WPH, robot-bound WPH, PM exchange time s, robot cycle time s). PM-bound: 3 PMs, each
+    needing its process time plus the time the robot takes to exchange its wafer. Robot-bound: one robot cycle
+    per wafer. The tool cannot exceed the smaller of the two.
+    """
+    stroke = P["r_st"] - P["r_ret"]
+    tL = motion.plan_extend(P, stroke, True)[0].T; tE = motion.plan_extend(P, stroke, False)[0].T
+    tZ = motion.plan_z(P, P["z_stroke"]).T
+    get, put = tE + tZ + tL, tL + tZ + tE
+    pm = [s["angle"] for s in P["stations"] if s["kind"] == "PM"]; ll = [s["angle"] for s in P["stations"] if s["kind"] == "LL"]
+    rot = float(np.mean([motion.plan_rotate(P, abs(motion.wrap(a - b)), True)[0].T for a in pm for b in ll]))
+    r180 = motion.plan_rotate(P, math.pi, True)[0].T
+    tv = P["t_valve"]; vo = max(0.0, tv - rot)
+    if P["robot"] == "Single-arm":
+        tex = tv + get + rot + vo + put + get + rot + vo + put + tv
+        trc = get + rot + vo + put + get + rot + vo + put
+    else:
+        tex = tv + get + r180 + put + tv
+        trc = get + r180 + put + rot + vo + put + get + rot + vo
+    tp = (P["t_proc1"] + P["t_proc2"] + P["t_proc3"]) / 3
+    return 3600 * 3 / (tp + tex), 3600 / trc, tex, trc
