@@ -16,15 +16,49 @@ import numpy as np
 import pyvista as pv
 
 ROOT = Path(__file__).resolve().parents[2]
-MESH = ROOT / "cad" / "mesh" / "parts.json"
+MESH = ROOT / "cad" / "mesh" / "parts.json"       # arm lengths, heights and the wafer (the web page's mesh file)
+PARTS = ROOT / "cad" / "mesh" / "console.npz"     # every part of the BOM, one by one (cad/export_console_mesh.py)
 
 ACCENT = "#f26a1b"          # orange accent of the console theme
-STATIC = {                  # part: (opacity, colour override or None)
-    "support": (1.0, "#4a4e55"), "drive": (1.0, "#d9dadc"), "bellows": (1.0, None), "hub": (1.0, "#e4e5e7"),
-    "transfer_chamber": (0.10, "#cfd3d8"), "slit_valve": (0.55, "#c9ccd0"),
-    "pm_body": (0.16, "#cfd3d8"), "pm_chuck": (1.0, "#e9e6df"), "pm_pins": (1.0, None),
-    "ll_body": (0.16, "#cfd3d8"), "ll_cassette": (1.0, "#b8bcc2"),
+# Every part of the CAD is drawn, in its material colour (as in FreeCAD). Enclosures are see-through so the wafer
+# path stays in view: transfer chamber, process modules, load locks, and the EFEM enclosure with its fan filter unit.
+# Mechanisms, stands, pumps, valves, cables, load ports and FOUPs are solid.
+SEE_THROUGH = {             # group: (opacity, colour of the group's main material)
+    "transfer_chamber": (0.10, "#cfd3d8"), "pm_body": (0.16, "#cfd3d8"), "ll_body": (0.16, "#cfd3d8"),
+    "slit_valve": (0.55, "#c9ccd0"),
 }
+PART_STYLE = {              # part name (last item of its id): (opacity, colour or None for the material colour)
+    "efem_enclosure": (0.12, "#cfd3d8"), "efem_ffu": (0.12, "#cfd3d8"), "gas_box": (0.55, None),
+}
+GROUP_COLOUR = {            # colour of a group's main material where the material colour reads badly on screen
+    "support": "#4a4e55", "drive": "#d9dadc", "hub": "#e4e5e7", "pm_chuck": "#e9e6df", "ll_cassette": "#b8bcc2",
+}
+MOVING = ("upper_arm", "forearm", "wrist", "blade", "pads")
+# default view: from behind PM3, 30 deg from +x and 33 deg up, so the cluster and robot are in front and the EFEM
+# stands behind them on the left (from the front the 1.2 m EFEM hides the load locks and the robot)
+ISO = [(3.78, 1.73, 2.73), (0.0, -0.45, -0.10), (0, 0, 1)]
+
+
+def load_parts():
+    """[(index entry, vertices (n, 3) m, triangles (m, 3))] of cad/mesh/console.npz."""
+    z = np.load(PARTS)
+    index = json.loads(str(z["index"]))
+    return [(p, z[f"v_{i}"].astype(float), z[f"f_{i}"].astype(np.int64)) for i, p in enumerate(index)]
+
+
+def part_style(p: dict, main: str):
+    """(opacity, colour or None) of one part; main is the main material of its group."""
+    name = p["id"].split("/")[-1]
+    if name in PART_STYLE:
+        return PART_STYLE[name]
+    op, col = SEE_THROUGH.get(p["group"], (1.0, GROUP_COLOUR.get(p["group"])))
+    return op, (col if p["material"] == main else None)
+
+
+def _tri(v, f):
+    return pv.PolyData(v, np.hstack([np.full((len(f), 1), 3, np.int64), f]).ravel())
+
+
 ARM_COLOURS = {"upper_arm": ACCENT, "forearm": "#eceae6", "wrist": "#dadbdd", "blade": "#f4f1ea", "pads": "#f4f1ea"}
 ARM_B_COLOURS = {"upper_arm": "#f7a26e", "forearm": "#f3f1ee", "wrist": "#e4e5e7", "blade": "#f4f1ea", "pads": "#f4f1ea"}
 
@@ -61,30 +95,41 @@ class ToolScene:
         self.pl = plotter
         data = json.loads(MESH.read_text())
         self.meta = data["_meta"]
-        subs = self.meta.get("subs", {})
         self.L1, self.L2, self.dw = self.meta["L1_m"], self.meta["L2_m"], self.meta["d_w_m"]
         self.z_tp = self.meta["z_tp_m"]
         self.r_ret, self.r_st = r_ret, r_st
         self.stations = {s["name"]: s for s in stations}
         self.station_actor_tint = {}
-        polys = {k: _poly(v) for k, v in data.items() if not k.startswith("_")}
-        colour = {k: v["color"] for k, v in data.items() if not k.startswith("_")}
+        polys = {"wafer": _poly(data["wafer"])}
+        main = {k: v["material"] for k, v in data.items() if not k.startswith("_") and "~" not in k}
 
-        for part, (op, col) in STATIC.items():
-            for k in [part] + subs.get(part, []):
-                if k in polys:
-                    c = col if (k == part and col) else colour[k]
-                    self.pl.add_mesh(polys[k], color=c, opacity=op, smooth_shading=False, specular=0.25,
-                                     specular_power=20, ambient=0.18, diffuse=0.85)
+        # static parts, merged by look (about 60 actors for 463 parts); normals split at sharp edges
+        looks, self.drawn = {}, {}           # self.drawn: part id -> (opacity, colour) on screen
+        arm_parts, mat_colour = {}, {}
+        for p, v, f in load_parts():
+            g = p["group"]
+            mat_colour[p["material"]] = p["color"]
+            if g in MOVING:
+                arm_parts.setdefault((g, p["material"]), []).append(_tri(v, f))
+                self.drawn[p["id"]] = (1.0, "arm")
+                continue
+            op, col = part_style(p, main.get(g, ""))
+            col = col or p["color"]
+            looks.setdefault((op, col), []).append(_tri(v, f))
+            self.drawn[p["id"]] = (op, col)
+        for (op, col), ps in looks.items():
+            self.pl.add_mesh(pv.merge(ps) if len(ps) > 1 else ps[0], color=col, opacity=op, smooth_shading=True,
+                             split_sharp_edges=True, feature_angle=30, specular=0.3, specular_power=24, ambient=0.18,
+                             diffuse=0.85)
         # robot arms: one set always, a second set for the dual-arm robot
         self.arms = []
         for b, cols in enumerate((ARM_COLOURS, ARM_B_COLOURS)):
-            acts = {}
-            for part in ("upper_arm", "forearm", "wrist", "blade", "pads"):
-                acts[part] = [self.pl.add_mesh(polys[part].copy(), color=cols[part], specular=0.45, specular_power=30,
-                                               ambient=0.2, diffuse=0.85)]
-                for k in subs.get(part, []):
-                    acts[part].append(self.pl.add_mesh(polys[k].copy(), color=colour[k], specular=0.4, ambient=0.2))
+            acts = {g: [] for g in MOVING}
+            for (g, mat), ps in arm_parts.items():
+                col = cols[g] if mat == main.get(g) else mat_colour[mat]
+                acts[g].append(self.pl.add_mesh(pv.merge(ps) if len(ps) > 1 else ps[0], color=col, smooth_shading=True,
+                                                split_sharp_edges=True, feature_angle=30, specular=0.45,
+                                                specular_power=30, ambient=0.2, diffuse=0.85))
             self.arms.append(acts)
         # wafers: one per PM, one per blade
         self.wafer_poly = polys["wafer"]
@@ -102,6 +147,7 @@ class ToolScene:
             a.SetVisibility(False)
         # status rings on the PM lids: orange = processing, green = done, red = alarm
         self.rings = {}
+        self.ring_alarm: set[str] = set()
         for name, s in self.stations.items():
             if s["kind"] != "PM":
                 continue
@@ -132,6 +178,7 @@ class ToolScene:
         self.r = [self.r_ret, self.r_ret]
         for a in self.pm_wafer.values():
             a.SetVisibility(False)
+        self.ring_alarm = set()
         for name in self.rings:
             self.set_ring(name, "idle")
         self._apply()
@@ -143,6 +190,12 @@ class ToolScene:
         self._enqueue("place", station, wafer)
 
     def set_ring(self, station: str, state: str):
+        """Lid ring colour. An alarm at a PM latches red until the next lot: the animation lags the events, and a
+        later hand-over must not paint it orange again."""
+        if state == "alarm":
+            self.ring_alarm.add(station)
+        elif station in getattr(self, "ring_alarm", ()):
+            state = "alarm"
         col = {"idle": "#d0d0d0", "busy": ACCENT, "done": "#2e9e5b", "alarm": "#d64534"}[state]
         if station in self.rings:
             self.rings[station].prop.color = col
@@ -249,5 +302,12 @@ def style_plotter(pl: pv.Plotter):
         pl.enable_anti_aliasing("ssaa")
     except Exception:                                            # noqa: BLE001 - older VTK
         pass
-    pl.camera_position = [(1.55, -3.05, 2.85), (0.0, 0.12, -0.32), (0, 0, 1)]
+    # depth peeling sorts the see-through enclosures correctly; ambient occlusion darkens the gaps between parts.
+    # Measured offscreen at 1270 x 505 px: 8 ms a frame plain, 34 ms with both (the view renders only on change).
+    try:
+        pl.enable_depth_peeling(number_of_peels=6)
+        pl.enable_ssao(radius=0.06, bias=0.004, kernel_size=64, blur=True)
+    except Exception:                                            # noqa: BLE001 - older VTK
+        pass
+    pl.camera_position = ISO
     pl.camera.view_angle = 30

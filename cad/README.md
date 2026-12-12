@@ -141,7 +141,8 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 |---|---|---|
 | 3D model | `freecadcmd cad/build_model.py` | `WaferRobotCell.FCStd`, `step/assembly.step`, `step/<group>.step`, `step/parts/*.step`, `step/fe/*.step`, `bom.json`, `features.json`, `mass_properties.json`, `checks.json` |
 | Colours and visibility | `xvfb-run -a freecad cad/style_model.py` (Linux) or `freecad.exe cad\\style_model.py` (Windows), after `build_model.py` | material colours, see-through lid and glass, "Flat Lines" display, written by FreeCAD itself into `WaferRobotCell.FCStd` (FreeCAD 1.0 ignores a hand-written `GuiDocument.xml`, which left every part hidden). `STYLE_SHOTS=<dir>` also saves four views as PNG |
-| Web meshes | run by `build_model.py` ([`export_web_mesh.py`](export_web_mesh.py)) | `mesh/parts.json` (one sub-mesh per material, 1.8 MB) |
+| Web meshes | run by `build_model.py` ([`export_web_mesh.py`](export_web_mesh.py)) | `mesh/parts.json` (one sub-mesh per material, 4.0 MB) |
+| Console meshes | run by `build_model.py` ([`export_console_mesh.py`](export_console_mesh.py)) | `mesh/console.npz` (every BOM part, 463 parts, 0.63 M triangles, 4.3 MB) |
 | Projections | `freecadcmd cad/make_projections.py` | `proj/views.json`: every view of the five sheets as HLR visible and hidden edges, section faces and hatch regions (plan section at z = 121, sections, details) |
 | FE | `python cad/fe/fe.py` then `python cad/fe/plot_fe.py` | `fe/results.json`, `fe/*.json` fields, report figures 11 and 12 |
 | Sheet bases | `python ../drawings/sheets.py` | `../drawings/src/WRH-00x_base.dxf` (views, sections, hatching, dimensions, parts list, balloons, title block), `src/WRH-00x_mcp.json` (GD&T and texture placements), `req/WRH-00x.json` (requirements to measure) |

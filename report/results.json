@@ -1115,7 +1115,7 @@
     "first_alid": null,
     "first_t_s": null,
     "diagnosis": "NONE",
-    "wph": 141.5853352754652,
+    "wph": 141.00641616051942,
     "ok": true
    },
    {
@@ -1125,7 +1125,7 @@
     "first_alid": null,
     "first_t_s": null,
     "diagnosis": "NONE",
-    "wph": 160.63869710267994,
+    "wph": 160.49702286016998,
     "ok": true
    },
    {
@@ -1137,7 +1137,7 @@
     "first_alid": 5003,
     "first_t_s": 13.429563466692814,
     "diagnosis": "TEACH",
-    "wph": 141.5853352754652,
+    "wph": 141.00641616051942,
     "ok": true
    },
    {
@@ -1149,7 +1149,7 @@
     "first_alid": 5003,
     "first_t_s": 13.429563466692814,
     "diagnosis": "TEACH",
-    "wph": 160.63869710267994,
+    "wph": 160.49702286016998,
     "ok": true
    },
    {
@@ -1161,7 +1161,7 @@
     "first_alid": 5001,
     "first_t_s": 6.054657340538832,
     "diagnosis": "OFFCENTER",
-    "wph": 141.5853352754652,
+    "wph": 141.00641616051942,
     "ok": true
    },
    {
@@ -1173,7 +1173,7 @@
     "first_alid": 5001,
     "first_t_s": 6.054657340538832,
     "diagnosis": "OFFCENTER",
-    "wph": 160.63869710267994,
+    "wph": 160.49702286016998,
     "ok": true
    },
    {
@@ -1186,7 +1186,7 @@
     "first_alid": 5002,
     "first_t_s": 3.569771560359221,
     "diagnosis": "PADWEAR",
-    "wph": 141.5853352754652,
+    "wph": 141.00641616051942,
     "ok": true
    },
    {
@@ -1199,7 +1199,7 @@
     "first_alid": 5002,
     "first_t_s": 3.569771560359221,
     "diagnosis": "PADWEAR",
-    "wph": 160.63869710267994,
+    "wph": 160.49702286016998,
     "ok": true
    },
    {
@@ -1212,7 +1212,7 @@
     "first_alid": 5004,
     "first_t_s": 113.26168661730954,
     "diagnosis": "DRIFT",
-    "wph": 141.5853352754652,
+    "wph": 141.00641616051942,
     "ok": true
    },
    {
@@ -1225,17 +1225,17 @@
     "first_alid": 5004,
     "first_t_s": 143.21156438763427,
     "diagnosis": "DRIFT",
-    "wph": 160.63869710267994,
+    "wph": 160.49702286016998,
     "ok": true
    }
   ],
   "planner_off_alarms": [
    5005
   ],
-  "n_sv": 10,
-  "n_dv": 11,
+  "n_sv": 11,
+  "n_dv": 12,
   "n_ec": 4,
-  "n_ce": 9,
+  "n_ce": 11,
   "n_alarm": 5,
   "n_rcmd": 7
  },

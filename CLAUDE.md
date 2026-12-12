@@ -55,7 +55,7 @@ Run that from the repository root. Run the KiCad scripts under WSL2 Ubuntu 24.04
 
 ## Checks before calling anything done
 
-- `python -m pytest` passes (119 tests on 2026-12-11).
+- `python -m pytest` passes (132 tests on 2026-12-11).
 - `cad/checks.json`: no interference, all shapes valid.
 - Every delivered sheet: requirements pass in `acceptance.json`, 0 critique errors, 0 overlaps.
 - Board: `pcb/wrh-e01/drc.json` shows 0 violations and 0 unconnected.

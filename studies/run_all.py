@@ -185,24 +185,7 @@ def fig_wph_accel():
     R["wph_accel"] = res
 
 
-def bounds(P):
-    """Perkinson-style bounds from the planned move times."""
-    stroke = P["r_st"] - P["r_ret"]
-    tL = motion.plan_extend(P, stroke, True)[0].T; tE = motion.plan_extend(P, stroke, False)[0].T
-    tZ = motion.plan_z(P, P["z_stroke"]).T
-    get, put = tE + tZ + tL, tL + tZ + tE
-    pm = [s["angle"] for s in P["stations"] if s["kind"] == "PM"]; ll = [s["angle"] for s in P["stations"] if s["kind"] == "LL"]
-    rot = float(np.mean([motion.plan_rotate(P, abs(motion.wrap(a - b)), True)[0].T for a in pm for b in ll]))
-    r180 = motion.plan_rotate(P, math.pi, True)[0].T
-    tv = P["t_valve"]; vo = max(0.0, tv - rot)
-    if P["robot"] == "Single-arm":
-        tex = tv + get + rot + vo + put + get + rot + vo + put + tv
-        trc = get + rot + vo + put + get + rot + vo + put
-    else:
-        tex = tv + get + r180 + put + tv
-        trc = get + r180 + put + rot + vo + put + get + rot + vo
-    tp = (P["t_proc1"] + P["t_proc2"] + P["t_proc3"]) / 3
-    return 3600 * 3 / (tp + tex), 3600 / trc, tex, trc
+bounds = cluster.bounds      # Perkinson-style bounds; the host console uses the same function
 
 
 def fig_wph_proc():
@@ -469,7 +452,7 @@ def gem_faults():
             rows.append({"fault": fault, "arm": arm, "alarms": [a for a, _, _ in al], "first_alid": first[0],
                          "first_t_s": first[1], "diagnosis": diag[0], "wph": sv["Throughput"],
                          "ok": diag[0] == fault})
-    evs, _ = gm.run_lot({}, "SINGLE", "NONE", 25, "STUDY")
+    evs, _ = gm.run_lot({2003: 0}, "SINGLE", "NONE", 25, "STUDY")      # planner off on purpose (the tool default is on)
     R["gem"] = {"rows": rows, "planner_off_alarms": [e.id for e in evs if e.kind == "alarm_set"],
                 "n_sv": len(gm.STATUS_VARIABLES), "n_dv": len(gm.DATA_VALUES), "n_ec": len(gm.EQUIPMENT_CONSTANTS),
                 "n_ce": len(gm.COLLECTION_EVENTS), "n_alarm": len(gm.ALARMS), "n_rcmd": len(gm.REMOTE_COMMANDS)}

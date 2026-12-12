@@ -203,8 +203,8 @@ inertia, seal drag 0.44\,N\,m per seal; dashed: 3\,A phase-current limit of the 
 A virtual tool lets the robot model be run the way a fab runs it: from a host over SECS/GEM. The package
 \texttt{wafer\_gem} has three layers. \texttt{gem\_model} turns each step of the cluster model into GEM events and
 alarms and holds every ID; it imports no communication library, so the fault logic is tested without a network.
-\texttt{adapter} is the only module that imports secsgem 0.3.0: the equipment side registers 10 status
-variables, 11 data values, 4 equipment constants, 9 collection events, 5
+\texttt{adapter} is the only module that imports secsgem 0.3.0: the equipment side registers 11 status
+variables, 12 data values, 4 equipment constants, 11 collection events, 5
 alarms and 7 remote commands, listens passively on HSMS (SEMI E37) and paces the model by the constant
 SimSpeed. \texttt{host} connects actively, sends S1F13, clears and defines one report per event (S2F33, S2F35, S2F37),
 enables every alarm (S5F3), polls the status variables with S1F3 four times a second and logs every message, event,

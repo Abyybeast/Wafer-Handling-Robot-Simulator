@@ -9,6 +9,7 @@ Writes:
   cad/step/parts/<id>.step     machined robot parts in their own frames
   cad/step/fe/<link>.step      single solids for the FE studies (housing + cover fused, blade without chamfers)
   cad/mesh/parts.json          tessellated groups for the web page (metres), split by material
+  cad/mesh/console.npz         every part of the BOM, finer, for the host console's 3D view (metres)
   cad/mass_properties.json     mass, centre of mass and inertia per group, with the parts in each group
   cad/bom.json                 parts list (quantity, designation, standard, material) per group
   cad/features.json            holes and threads per machined part, for the drawings
@@ -281,6 +282,7 @@ with open(os.path.join(HERE, "features.json"), "w") as fh:
 # ------------------------------------------------------------------------------------------------ web meshes
 exec(open(os.path.join(HERE, "export_web_mesh.py")).read())        # writes mesh/parts.json from ALL
 meshes = json.load(open(os.path.join(HERE, "mesh", "parts.json")))
+exec(open(os.path.join(HERE, "export_console_mesh.py")).read())    # writes mesh/console.npz (every part) from ALL
 
 # ------------------------------------------------------------------------------------------------ checks
 FASTENER = ("ISO 4762", "ISO 10642", "DIN 580")

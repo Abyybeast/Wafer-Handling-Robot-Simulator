@@ -69,10 +69,11 @@ flowchart LR
 - `gem_model` holds every ID and turns each step of the cluster model into GEM events. It imports no
   communication library, so the fault rules are tested without a network. `adapter` is the only module that
   imports secsgem (pinned to 0.3.0, which its author labels work in progress).
-- **GEM model:** 10 status variables (SVID 1101 to 1110; 1001 to 1005 are secsgem's own clock, control state and
-  alarm lists), 11 data values, 4 equipment constants (AccelMax, PadMuStatic, SlipAwarePlanner, SimSpeed),
-  9 collection events (LotStarted, WaferPicked, WaferPlaced, LotCompleted, SlipRiskHigh, ControlStateChanged,
-  AlarmSet, AlarmCleared, RemoteCommandDone), 5 alarms and 7 remote commands (START, STOP, PAUSE, RESUME, ABORT,
+- **GEM model:** 11 status variables (SVID 1101 to 1111; 1001 to 1005 are secsgem's own clock, control state and
+  alarm lists), 12 data values, 4 equipment constants (AccelMax, PadMuStatic, SlipAwarePlanner, SimSpeed),
+  11 collection events (LotStarted, WaferPicked, WaferPlaced, LotCompleted, SlipRiskHigh, ControlStateChanged,
+  AlarmSet, AlarmCleared, RemoteCommandDone, and ProcessStarted / ProcessCompleted per PM step with the wafer,
+  the PM and its process time from `t_proc`), 5 alarms and 7 remote commands (START, STOP, PAUSE, RESUME, ABORT,
   SET_ARM_MODE, and INJECT_FAULT, which exists only in the emulator). Remote commands are accepted in
   ONLINE-REMOTE only.
 - **Alarms are the fault signatures:** 5001 WaferOffCenter (AWC radial > 0.3 mm), 5002 WaferSlipDetected (slip >
@@ -80,8 +81,28 @@ flowchart LR
   at two or more PMs, radial small), 5005 FrictionMarginLow (a loaded move above 80 % of μ_s g). The host
   diagnoses a lot from the pattern of its alarms, root cause first: a slipped wafer also arrives off centre,
   and drift also misplaces wafers. 10 of 10 fault runs (4 faults and nominal, single- and dual-arm) are
-  diagnosed correctly. With the slip-aware planner off, a nominal lot raises 5005 at once: loaded rotations
-  use 83 % of μ_s g.
+  diagnosed correctly.
+- **The tool runs with the slip-aware planner on** (EC 2003 SlipAwarePlanner, default 1). The simulator baseline
+  (`slip_aware` Off in `params.json`) limits the tangential acceleration r φ'' ≤ a_max = 2.0 m/s² and the speed
+  φ' ≤ 180°/s one by one; close to cruise speed both act on the wafer at once and their vector sum is
+  2.437 m/s² = 82.8 % of μ_s g, above the 80 % that the slip margin 1.25 allows. A nominal lot with the planner
+  off raises 5005 on its first loaded turn (t = 3.6 s). With the planner on, each loaded turn is stretched by
+  1.0 to 1.7 % (0.816 to 0.824 s for 72°, 1.214 to 1.235 s for 144°), the lowest friction margin of the lot is
+  20.0 % (SV 1111 FrictionMarginMin) and the lot raises no alarm; the rate inside a lot stays 141.0 WPH because
+  the tool is PM-bound (bound 145.0 WPH from `cluster.bounds`).
+- **Throughput (SV 1105)** is the rate over 10 completed wafers, averaged over the last 3 completions, one per
+  PM. A single 10-wafer window starts and ends on wafers of the same PM and reads that PM alone: 141.6 WPH on
+  PM1 (cycle 76.28 s), 140.7 on PM2 and PM3 (76.75 s); their mean, 141.0 WPH, is the tool. The value is 0 until
+  12 wafers are back (over fewer it reads the burst of the 3 PMs unloading, 312 WPH over 3 wafers) and is steady
+  from wafer 15, when the start-up cycle has left the windows. The 139.7 WPH of the results table is the
+  simulator's figure over 2 lots of 25 with the load-lock exchange between them.
+- **Every report carries the status of its own moment.** The model lists the moves, hand-offs and PM steps of
+  one robot visit together and a PM step ends 60 s later, so `LotRun` runs each item when the model clock
+  reaches it; a status snapshot taken when the item was listed wrote an older placement error and wafer count
+  back over the newer ones. Each S6F11 report also carries the 10 status variables the console shows (all but
+  ArmMode), so a card never waits for the 4 Hz poll: in a time-lapse the poll is tens of model seconds behind
+  the events. `tests/test_gem.py` compares the host's SQLite log with the model report by report over a real
+  HSMS link.
 - **Pad friction** is still the literature value μ_s = 0.30. With the planner on, throughput is 135.7 WPH at
   μ_s = 0.15, 139.6 at 0.30 and flat above 0.33 (PM-bound), so a low measured value costs 3 % at most.
   [`rig/pad_friction/PROCEDURE.md`](rig/pad_friction/PROCEDURE.md) is the tilting-plane procedure (μ = tan θ,
@@ -96,13 +117,33 @@ python -m wafer_gem demo
 
 The host console (`wafer_gem/console/`) is a PySide6 desktop app. The Overview page shows the FreeCAD model of the
 cell in VTK, with the arm moved from the WaferPicked and WaferPlaced events through the same inverse kinematics as the
-simulator, and the PM lid rings coloured by state (orange processing, green done, red alarm). Callout cards for
-throughput, friction margin and the last placement error sit beside the model, never over it
-(`tests/test_console.py` checks this). The right column holds lot control (S2F41 START, PAUSE, RESUME, STOP, ABORT,
-SET_ARM_MODE, INJECT_FAULT, and SimSpeed through S2F15), lot progress with the diagnosis, and alarms and events. The
-other pages are Lots (placement error and AWC charts, lot history), Alarms (diagnosis, history, definitions), SECS log
-(every message with a filter, CSV export of each SQLite table) and Equipment (constants, status variables, the GEM
-model). A window smaller than 1240 x 820 scrolls.
+simulator, and the PM lid rings coloured by state (orange processing, green done, red alarm, latched until the next
+lot). It draws every part of the BOM one by one (`cad/mesh/console.npz`, 463 parts, 0.63 M triangles, written by
+`cad/export_console_mesh.py`), in its material colour as in FreeCAD: the cluster and its stands, the gas box on its
+stand, pumps, valves, gauges and cables, and the EFEM with three load ports, FOUPs, track and robot. Enclosures
+(transfer chamber, process modules, load locks, EFEM enclosure and fan filter unit) are see-through, so the robot and
+the wafers stay in view; depth peeling and ambient occlusion keep the layers readable. The default view looks from
+behind PM3, with the EFEM behind the cluster: from the front the 1.2 m EFEM hides the load locks. The view is fitted on the rendered silhouette, so the tool
+fills the card height; callout cards for throughput, friction margin and the last placement error sit in the side
+gutters, never over it. Dragging turns the tool as on a turntable: z stays up, the camera stays 2° to 89° above the
+floor plane, the cards are hidden while it turns and the view is fitted again on release (`tests/test_console.py`
+checks all of this). The friction-margin card and callout show the lowest margin of the lot, not the last move (an extension at
+68 % of μ_s g follows every turn and would hide it), and the throughput card takes its bound from
+`cluster.bounds` for the tool's present constants. Under the model, one tile per module as the tool reports it:
+LL-A and LL-B (at vacuum while the lot runs, then lot complete or lot stopped, wafers in the slots, lot),
+PM1 to PM3 (Idle, Loading, Processing with the seconds left from ProcessStarted, Done waiting for the robot, or
+Stopped with the wafer inside, plus the wafer count and the last placement error) and the TM robot (wafer on the
+blade, last hand-off). The top bar carries the SEMI E10 state derived by the host: Productive while a lot runs,
+Standby when idle or paused, Unscheduled down when it is not running and a fault alarm (5001 to 5004) stands
+(the tool clears its alarms when the next lot starts); with no link the pill shows "–". The
+right column holds lot control (S2F41 START, PAUSE, RESUME, STOP, ABORT; in the emulator view also INJECT_FAULT and
+SimSpeed through S2F15), lot progress with the lot time and the diagnosis, and alarms and events. The robot in the
+CAD is single-arm, so the console shows no arm mode: the dual-arm mode of the GEM model (ArmMode, SET_ARM_MODE) is
+kept for the throughput study only. The other pages are Lots (placement error and AWC charts, lot history with the
+result and the wafers back), Alarms (diagnosis, history, definitions), SECS log (every message with a filter, CSV
+export of each SQLite table) and Equipment (constants, status variables, the GEM model). `--operator-view` hides the
+emulator-only controls (SimSpeed, INJECT_FAULT). The Overview fits a 1536 x 816 screen (1920 x 1080 at 125 %)
+without scrolling; a smaller window scrolls.
 
 Or one lot without communication, with the diagnosis:
 

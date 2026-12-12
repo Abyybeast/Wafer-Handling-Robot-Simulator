@@ -53,7 +53,8 @@ class WhrEquipment(secsgem.gem.GemEquipmentHandler):
     def __init__(self, address: str = "127.0.0.1", port: int = 5000):
         super().__init__(settings("equipment", address, port))
         self.sv_values = {v.name: (0.0 if v.kind == "F8" else 0 if v.kind == "U4" else "") for v in gm.STATUS_VARIABLES}
-        self.sv_values.update(ProcessState="IDLE", ArmMode="SINGLE", LotID="")
+        self.sv_values.update(ProcessState="IDLE", ArmMode="SINGLE", LotID="", FrictionMargin=100.0,
+                              FrictionMarginMin=100.0)
         self.arm_mode = "SINGLE"
         self.fault = "NONE"
         for v in gm.STATUS_VARIABLES:
@@ -188,7 +189,7 @@ class WhrEquipment(secsgem.gem.GemEquipmentHandler):
             return
         sv = self.sv_values
         sv.update(LotID=lot_id, ProcessState="RUNNING", WaferCount=0, Throughput=0.0, SimTime=0.0,
-                  ArmMode=self.arm_mode)
+                  ArmMode=self.arm_mode, FrictionMargin=100.0, FrictionMarginMin=100.0)
         t_model = 0.0
         stopped = False
         for e in run.events():
@@ -271,8 +272,12 @@ class WhrHost(secsgem.gem.GemHostHandler):
         """S2F37/S2F33 clear, then define, link and enable one report per collection event, enable alarms."""
         self.clear_collection_events()
         for rptid, (ceid, (_, dvs)) in enumerate(gm.COLLECTION_EVENTS.items(), start=1):
+            # Every report also carries the tool's status variables as they are at the event, so the host never
+            # has to pair an event with a later 4 Hz poll: in a time-lapse the poll is tens of model seconds
+            # behind, and a card fed by it would show another wafer than the tile fed by the event. ArmMode
+            # (1104) is left out: the robot in the CAD has one arm.
             vids = list(dvs)
-            for sv in (1101, 1102, 1105, 1106, 1107):
+            for sv in gm.REPORT_SVIDS:
                 if sv not in vids:
                     vids.append(sv)
             self.subscribe_collection_event(ceid, vids, rptid)
