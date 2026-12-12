@@ -251,6 +251,9 @@ def storyboard(d):
         yield from d.click(w.e_n, lambda: w.e_n.setValue(25), dur=0.5)
         yield from d.wait(0.3)
         yield from d.click(w.b_start, w._start, dur=0.6)
+        yield from d.until(lambda: w.lot["id"] == name, 10)
+        if w.lot["id"] != name:
+            raise RuntimeError(f"storyboard: lot {name} did not start (the tool runs {w.lot['id']!r})")
 
     hero, kpis, mods = card_of(w.view), [w.k_wph, w.k_err, w.k_fm], card_of(w.tiles["PM1"])
     ctl, prog, evc, act = card_of(w.b_start), card_of(w.gauge), card_of(w.events), card_of(w.wmap)
@@ -258,22 +261,19 @@ def storyboard(d):
     d.cur = [d.rect(w.view)[0] + d.rect(w.view)[2] * 0.62, d.rect(w.view)[1] + d.rect(w.view)[3] * 0.72]
     d.log["cursor"].append(dict(t=0.0, dur=0.0, to=d.cur, frm=d.cur))
 
-    # --- the start of the shift: what the screen shows
+    # --- the screen
     d.cam(None)
-    d.say("The tool is online, in remote mode, and runs from this app.", 4.3)
+    d.say("This is the app. The tool is online and takes commands from it.", 4.3)
     yield from d.wait(1.0)
     d.hl(w.link_pill, 3.2, pad=10)
     yield from d.wait(3.4)
-    d.say("The 3D model in the middle moves as the robot reports each step.", 4.4)
-    d.hl(hero, 4.3)
-    yield from d.wait(4.5)
-    d.say("Under it: each load lock, chamber and the robot, live.", 4.2)
-    d.hl(mods, 4.1)
+    d.say("The 3D model in the middle moves with the robot.", 3.9)
+    d.hl(hero, 3.8)
+    yield from d.wait(4.0)
+    d.say("Below: each chamber and load lock, then the key numbers.", 4.2)
+    d.hl([mods] + kpis, 4.1)
     yield from d.wait(4.3)
-    d.say("Then: wafers per hour, placement accuracy and grip margin.", 4.2)
-    d.hl(kpis, 4.1)
-    yield from d.wait(4.3)
-    d.say("On the right: start a lot, follow it, see the alarms.", 3.9)
+    d.say("On the right: start a lot, follow it, read the alarms.", 3.9)
     d.hl(right, 3.8)
     yield from d.wait(4.0)
 
@@ -281,130 +281,108 @@ def storyboard(d):
         if not ok:
             raise RuntimeError(f"storyboard: the screen does not show what the caption says: {what}")
 
-    def mmss(t):
-        return f"{int(t // 60)}:{int(t % 60):02d}"
+    lls = [k for k in w.tiles if k.startswith("LL")]
+    ll_a, ll_b = w.tiles[lls[0]], w.tiles[lls[1]]
 
-    ll_a = w.tiles[next(k for k in w.tiles if k.startswith("LL"))]
-    pm_tiles = [w.tiles[k] for k in w.tiles if k.startswith("PM")]
-
-    # --- lot 1: a normal lot, first in real time, then in time-lapse
+    # --- lot 1: start it and follow it
     d.cam(ctl, margin=70)
-    d.say("A FOUP (a box of 25 wafers) arrives. Enter its lot ID, press Start.", 4.6)
-    d.hl(ctl, 4.5)
+    d.say("To start: type the lot ID, set 25 wafers, press Start.", 4.4)
+    d.hl(ctl, 4.3)
     yield from start_batch("LOT-0412")
     d.mark("lot1_start")
     d.cam([hero, kpis[0]], margin=30)
-    d.say("The robot takes each wafer from a load lock to a chamber, and back.", 4.6)
     yield from d.until(lambda: len(w.lot["places"]) >= 1, 30)
-    yield from d.wait(1.2)
+    yield from d.wait(0.6)
     d.cam(None)
-    check(w.e10_state()[0] == "Productive", "E10 Productive")
-    d.say("The state turns to Productive: the tool is running a lot.", 3.8)
+    check(w.e10_state()[0] == "Productive" and w.lot["ll"] == lls[0], "E10 Productive, lot in LL-A")
+    d.say("The state turns to Productive while the lot runs.", 3.8)
     d.hl(w.e10_pill, 3.7, pad=8)
     yield from d.wait(4.0)
-    yield from d.until(lambda: w._fm_min() is not None, 20)
-    fm = w._fm_min()
-    check(abs(fm - 20.0) < 0.05 and not w.lot["active"], "grip margin 20.0 %, no alarm")
-    d.say(f"Grip margin {fm:.1f} %: no move uses more than {100 - fm:.0f} % of the wafer's grip.", 4.8)
-    d.hl(w.k_fm, 4.7)
-    yield from d.wait(5.0)
+    d.say("Each wafer leaves its slot in LL-A and comes back to the same slot.", 4.6)
+    d.hl(ll_a, 4.5, pad=8)
+    yield from d.wait(4.8)
     d.timelapse(40)
-    d.say("Time-lapse: 60 s in each chamber; 25 wafers take about 11 minutes.", 4.0)
-    yield from d.wait(4.1)
-    d.say("Each chamber shows its wafer and the seconds left.", 3.7)
+    d.say("Each chamber shows its wafer and the time left.", 3.7)
     d.hl(mods, 3.6)
     yield from d.wait(3.8)
-    d.say("Each dot is one wafer of the box: waiting, moving, done.", 3.7)
-    d.hl(act, 3.6)
-    yield from d.wait(3.8)
+    d.say("Each dot is one wafer of the box: waiting, moving or done.", 3.9)
+    d.hl(act, 3.8)
+    yield from d.wait(4.0)
     yield from d.until(lambda: int(w.sv.get("WaferCount") or 0) >= 15 and w._wph() > 0, 30)
-    wph = w._wph()
-    d.say(f"The rate settles at {wph:.1f} wafers per hour: the chambers set the pace.", 4.4)
-    d.hl(w.k_wph, 4.3)
+    d.say("Check the numbers: wafers per hour, placing error, grip.", 4.0)
+    d.hl(kpis, 3.9)
     yield from d.until(done("LOT-0412"), 40)
-    check(abs(w._wph() - wph) < 0.05, "the rate did not move after the caption")
     d.timelapse(1)
     yield from d.wait(1.0)
-    t1 = float(w.sv.get("SimTime") or 0)
     check(len(w.lot["back"]) == 25 and not w.lot["alarms"] and ll_a.state == "Lot complete",
           "25 wafers back, no alarm, load lock complete")
-    d.say(f"Lot done in {mmss(t1)}: 25 of 25 wafers back, and no alarm.", 4.6)
-    d.hl([prog, evc], 4.5)
-    yield from d.wait(4.8)
+    d.say("Lot done: 25 of 25 wafers back, and no alarm.", 4.0)
+    d.hl([prog, evc], 3.9)
+    yield from d.wait(4.2)
 
-    # --- lot 2: the arm's angle sensor drifts (set on the tool, the host is not told)
+    # --- lot 2: it goes into the other load lock; the arm's angle sensor drifts (set on the tool, host not told)
     d.eq.fault = "DRIFT"
     d.cam(ctl, margin=70)
-    d.say("Later in the shift, the next box of wafers starts as usual.", 4.2)
+    d.say("Start the next lot the same way.", 3.0)
     yield from start_batch("LOT-0413")
     d.mark("lot2_start")
+    yield from d.until(lambda: w.lot["id"] == "LOT-0413" and w.lot["ll"] == lls[1], 10)
+    yield from d.wait(0.4)
+    d.cam(None)
+    check(ll_b.state == "At vacuum", "the second lot is in LL-B")
+    d.say("This box goes into LL-B while LL-A is emptied: they take turns.", 4.4)
+    d.hl([ll_a, ll_b], 4.3, pad=8)
+    yield from d.wait(4.6)
     d.timelapse(30)
     d.cam([hero, evc], margin=24)
     yield from d.until(lambda: 5003 in w.lot["active"], 30)
     yield from d.wait(0.3)
     e1 = w.lot["places"][-1][2]
     check(e1 > w.tol, "a wafer over the 0.1 mm tolerance")
-    d.say(f"Alarm: a wafer landed {e1:.2f} mm off target. The limit is {w.tol:.1f} mm.", 4.2)
-    d.hl(evc, 4.1)
+    d.say(f"An alarm: a wafer landed {e1:.2f} mm off target.", 3.8)
+    d.hl(evc, 3.7)
     yield from d.until(lambda: 5004 in w.lot["active"], 20)
     d.timelapse(1)
-    yield from d.wait(3.6)
-    d.say("Second alarm: every chamber shows the same sideways shift.", 4.6)
-    d.hl(evc, 4.5)
-    yield from d.wait(4.8)
+    yield from d.wait(3.0)
     d.cam(None)
     check(w.rows["diag"].value.text() == "Theta encoder drift", "diagnosis Theta encoder drift")
-    d.say("The app names the likely cause: the arm's angle sensor is drifting.", 4.4)
-    d.hl(w.rows["diag"], 4.3, pad=10)
-    yield from d.wait(4.6)
+    d.say("A second alarm. The app names the likely cause.", 3.8)
+    d.hl(w.rows["diag"], 3.7, pad=10)
+    yield from d.wait(4.0)
     d.cam(ctl, margin=70)
-    d.say("The operator stops the lot, so no more wafers land off target.", 4.4)
-    d.hl(w.b_stop, 4.3, pad=6)
+    d.say("Press Stop, so no more wafers land off target.", 3.8)
+    d.hl(w.b_stop, 3.7, pad=6)
     yield from d.wait(0.8)
     yield from d.click(w.b_stop, w.b_stop.click, dur=0.7)
     yield from d.until(done("LOT-0413"), 15)
     yield from d.wait(1.6)
     d.cam(None)
-    held = [t for t in pm_tiles if t.state == "Stopped"]
-    off = [t for t in held if t.foot_bad]
-    words = {1: "One wafer stays", 2: "Two wafers stay", 3: "Three wafers stay"}
-    check(len(held) in words and len(off) == len(held), "every wafer left in a chamber is marked off target")
-    d.say(f"{words[len(held)]} in the chambers, {'all ' if len(held) > 1 else ''}marked off target.", 4.2)
-    d.hl(mods, 4.1)
-    yield from d.wait(4.4)
     check(w.e10_state()[0] == "Unscheduled down", "E10 Unscheduled down")
     d.say("The tool is marked down until it is fixed.", 3.6)
     d.hl(w.e10_pill, 3.5, pad=8)
     yield from d.wait(3.8)
 
-    # --- the evidence, the cause and the record
+    # --- the other pages
     yield from d.click(w.nav[1], w.nav[1].click, dur=0.8)
     yield from d.wait(0.6)
     errs = [e for _, _, e, _ in w.lot["places"]]
-    tang = [a[2] for a in w.lot["awc"]]
     check(len(errs) >= 4 and all(b > a for a, b in zip(errs, errs[1:])), "placement error grows wafer by wafer")
-    check(all(b < a for a, b in zip(tang[1:], tang[2:])), "AWC tangential offset moves one way")
-    d.say("The Lots page shows the proof: each wafer landed further off.", 4.4)
-    d.hl(card_of(w.ch_err), 4.3)
-    yield from d.wait(4.6)
-    d.say("The centering sensors saw it too: the offset grows with every wafer.", 4.4)
-    d.hl(card_of(w.ch_awc), 4.3)
-    yield from d.wait(4.6)
+    d.say("The Lots page: the placing error grew wafer by wafer.", 4.0)
+    d.hl(card_of(w.ch_err), 3.9)
+    yield from d.wait(4.2)
     yield from d.click(w.nav[2], w.nav[2].click, dur=0.8)
     yield from d.wait(0.5)
     diag = card_of(w.diag_title)
     defs = card_titled(2, "Alarm definitions")
     d.cam([diag, defs], margin=30)
     check("re-home the robot" in w.diag_text.text(), "the alarm page says re-home the robot")
-    d.say("The Alarms page gives the cause and the fix: re-home the robot.", 4.4)
-    d.hl(diag, 2.2)
-    yield from d.wait(2.3)
-    d.hl(defs, 2.1)
-    yield from d.wait(2.3)
+    d.say("The Alarms page tells you the fix: re-home the robot.", 4.0)
+    d.hl(diag, 3.9)
+    yield from d.wait(4.2)
     yield from d.click(w.nav[3], w.nav[3].click, dur=0.8)
     yield from d.wait(0.5)
     d.cam(None)
-    d.say("Every message with the tool is saved, for the engineers to check.", 4.4)
+    d.say("The SECS log keeps every message. Export it for the engineers.", 4.4)
     exports = [b for b in w.pages.widget(3).widget().findChildren(type(w.b_start)) if b.text().startswith("Export")]
     d.hl(w.t_log, 2.2)
     yield from d.wait(2.3)
@@ -412,12 +390,12 @@ def storyboard(d):
     yield from d.move(exports[0], 0.8)
     yield from d.wait(1.5)
 
-    # --- lot 3: after the repair at the tool (re-home: the drift is gone), a clean lot
+    # --- lot 3: after the repair at the tool (re-home: the drift is gone)
     d.eq.fault = "NONE"
     yield from d.click(w.nav[0], w.nav[0].click, dur=0.8)
     yield from d.wait(0.4)
     d.cam(ctl, margin=70)
-    d.say("The robot is re-homed at the tool. The next lot can start.", 4.4)
+    d.say("After the robot is re-homed, start the next lot.", 3.8)
     yield from start_batch("LOT-0414")
     d.mark("lot3_start")
     yield from d.until(lambda: w.lot["id"] == "LOT-0414" and not w.lot["active"], 10)
@@ -431,18 +409,9 @@ def storyboard(d):
     yield from d.until(done("LOT-0414"), 30)
     d.timelapse(1)
     yield from d.wait(1.0)
-    wph3 = w._wph()
-    check(len(w.lot["back"]) == 25 and not w.lot["alarms"] and abs(wph3 - wph) < 0.05,
-          "clean lot after the repair, same rate")
-    d.say(f"25 of 25 wafers back, no alarm, {wph3:.1f} wafers per hour.", 5.0)
-    d.hl([w.k_wph, w.k_err, w.k_fm], 4.9)
-    yield from d.wait(5.2)
-
-    # --- back to the tool
-    d.cam(hero, margin=20, dur=1.6)
-    d.orbit = True
-    d.say("One robot model, from the simulator to the control screen.", 4.4)
-    yield from d.move([d.cur[0] + 260, d.cur[1] - 120], 1.2)
+    check(len(w.lot["back"]) == 25 and not w.lot["alarms"], "clean lot after the repair")
+    d.say("25 of 25 wafers back, and no alarm.", 3.6)
+    d.hl([prog] + kpis, 3.5)
     yield from d.wait(3.8)
 
 
@@ -493,6 +462,22 @@ def capture(out: Path, probe=False):
     app.setFont(T.font(9.5))
     w = app_mod.Console(svc, operator_view=True)
     w.setFixedSize(WIN_W, WIN_H)
+    w.setWindowTitle("WHR Control: recording the video tour, input blocked")
+    # The window is on the real desktop for the whole capture. A click or key from the person at the computer would
+    # start a lot (LOT-001, the field's default) or change hover styles in the frames, so every user input event is
+    # swallowed; the storyboard acts through the widgets' own methods, not through input events.
+    from PySide6.QtCore import QEvent, QObject
+
+    class _NoUserInput(QObject):
+        BLOCK = {QEvent.MouseButtonPress, QEvent.MouseButtonRelease, QEvent.MouseButtonDblClick, QEvent.MouseMove,
+                 QEvent.Wheel, QEvent.KeyPress, QEvent.KeyRelease, QEvent.HoverEnter, QEvent.HoverMove,
+                 QEvent.HoverLeave, QEvent.Enter, QEvent.Leave, QEvent.ContextMenu, QEvent.TabletPress}
+
+        def eventFilter(self, obj, ev):          # noqa: N802 - Qt name
+            return ev.type() in self.BLOCK
+
+    no_input = _NoUserInput()
+    app.installEventFilter(no_input)
     w.show()
     real_render = w.view.render
     w.view.render = lambda: None          # the console timer must not render; the capture tick renders before a grab

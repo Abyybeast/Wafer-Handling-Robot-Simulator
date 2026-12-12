@@ -205,10 +205,10 @@ def lot_params(ec: dict, arm_mode: str, fault: str, n_wafers: int) -> dict:
 class LotRun:
     """Runs one lot of the cluster-tool model and yields GEM events in model-time order."""
 
-    def __init__(self, P: dict, lot_id: str):
+    def __init__(self, P: dict, lot_id: str, first_ll: int = 0):
         self.P = P
         self.lot_id = lot_id
-        self.ct = cluster.ClusterTool(P, physics=True)
+        self.ct = cluster.ClusterTool(P, physics=True, first_ll=first_ll)
         self.n = len(self.ct.wafers)
         g = P["g"]
         self.mu_cfg = P["mu_s"]          # what the tool believes (PadMuStatic)

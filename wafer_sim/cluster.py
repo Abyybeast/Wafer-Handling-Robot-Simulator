@@ -32,7 +32,9 @@ PI = math.pi
 
 
 class ClusterTool:
-    def __init__(self, P, physics=True):
+    def __init__(self, P, physics=True, first_ll=0):
+        """first_ll: index (among the load locks) of the one that receives the first lot. The host console runs
+        one lot per model, and the EFEM loads each new FOUP into the load lock the last lot did not use."""
         self.P = P
         self.physics = physics
         self.t = 0.0
@@ -44,7 +46,8 @@ class ClusterTool:
                          valve_free=0.0) for i, s in enumerate(st) if s["kind"] == "LL"]
         self.pms = [dict(name=s["name"], angle=s["angle"], idx=i, wafer=None, state="empty", t_done=0.0,
                          reserved=None, valve_free=0.0, busy=0.0) for i, s in enumerate(st) if s["kind"] == "PM"]
-        self.phi = self.lls[0]["angle"]
+        order = self.lls[first_ll % len(self.lls):] + self.lls[:first_ll % len(self.lls)]
+        self.phi = order[0]["angle"]
         self.rng = Rng(int(P["seed"]))
         n = int(round(P["n_wafers"])); cap = int(round(P["ll_cap"]))
         self.wafers = []
@@ -56,7 +59,7 @@ class ClusterTool:
                 self.wafers.append(dict(id=i, lot=len(self.lots) - 1, ll=None, slot=i - k, stage=0, pm=None,
                                         W=np.zeros(2), p=np.zeros(2), t_start=None, t_end=None, init=False))
         self.next_lot = 0
-        for ll in self.lls:
+        for ll in order:
             self._load_lot(ll, 0.0)
         self.segments = []      # robot motion timeline for animation
         self.events = []        # (t, wafer, location) handoffs
@@ -115,8 +118,22 @@ class ClusterTool:
     def pm_free(self, pm):
         return pm["state"] == "empty" and pm["reserved"] is None
 
-    def first_stage_free(self):
-        cands = self.pms[:1] if self.serial else self.pms
+    def pm_order(self, ll):
+        """PMs in the order a wafer from load lock ll should fill them: the nearest in rotation first; at a tie, the
+        one on the side away from the other load lock, so the arm does not swing across the load locks. LL-A gives
+        PM1, PM2, PM3 and LL-B the mirror, PM3, PM2, PM1 (the cell is symmetric about the load-lock axis)."""
+        if ll is None:
+            return list(self.pms)
+        others = [l for l in self.lls if l is not ll]
+        side = math.copysign(1.0, motion.wrap(others[0]["angle"] - ll["angle"])) if others else 1.0
+
+        def key(pm):
+            d = motion.wrap(pm["angle"] - ll["angle"])
+            return (round(abs(d), 9), 0 if math.copysign(1.0, d) != side else 1, pm["idx"])
+        return sorted(self.pms, key=key)
+
+    def first_stage_free(self, ll=None):
+        cands = self.pms[:1] if self.serial else self.pm_order(ll)
         free = [pm for pm in cands if self.pm_free(pm)]
         return free[0] if free else None
 
@@ -409,7 +426,7 @@ class ClusterTool:
             self._get_from_pm(cands[0], 0)
             return
         ll = self.new_wafer_ll(self.t)
-        pm = self.first_stage_free()
+        pm = self.first_stage_free(ll)
         if ll is not None and pm is not None:
             pm["reserved"] = self._next_new(ll)
             self.visit(ll, [("get", 0)], False)
@@ -431,7 +448,9 @@ class ClusterTool:
                 return
             pm = st
             if pm is None:                                 # parallel: empty PM first, else the next to finish
-                empty = [p for p in self.pms if p["state"] == "empty" and p["reserved"] in (None, wid)]
+                src = self.wafers[wid]["ll"]
+                empty = [p for p in self.pm_order(self._ll_of(src) if src is not None else None)
+                         if p["state"] == "empty" and p["reserved"] in (None, wid)]
                 pm = empty[0] if empty else min((p for p in self.pms if p["state"] in ("proc", "done")),
                                                 key=lambda p: p["t_done"])
             pm["reserved"] = wid

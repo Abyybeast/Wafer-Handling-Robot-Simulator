@@ -108,7 +108,9 @@ flowchart LR
   n ≥ 10 for new and worn pads, design value mean − 2σ) and `mu_from_tilt.py` the analysis. No measurement yet.
 
 Run the tool and the host console in one process: double-click `WHR Control.bat` (or the `WHR Control.lnk`
-shortcut with the app icon, made per machine by `python tools/make_launcher.py`), or
+shortcut with the app icon, made per machine by `python tools/make_launcher.py`). The shortcut opens the console as
+for a real tool (`--operator-view`): the virtual tool runs in real time, 60 s per process step, about 11.5 min for a
+lot of 25. For the emulator view with SimSpeed (default 20 model seconds per second) and fault injection:
 
 ```bash
 python -m wafer_gem demo
@@ -129,7 +131,8 @@ floor plane, the cards are hidden while it turns and the view is fitted again on
 checks all of this). The friction-margin card and callout show the lowest margin of the lot, not the last move (an extension at
 68 % of μ_s g follows every turn and would hide it), and the throughput card takes its bound from
 `cluster.bounds` for the tool's present constants. Under the model, one tile per module as the tool reports it:
-LL-A and LL-B (at vacuum while the lot runs, then lot complete or lot stopped, wafers in the slots, lot),
+LL-A and LL-B (at vacuum while the lot runs, then lot complete or lot stopped, wafers in the slots, lot; the tool
+loads each new lot into the load lock the last lot did not use, as the EFEM does with the next FOUP),
 PM1 to PM3 (Idle, Loading, Processing with the seconds left from ProcessStarted, Done waiting for the robot, or
 Stopped with the wafer inside, plus the wafer count and the last placement error) and the TM robot (wafer on the
 blade, last hand-off). The top bar carries the SEMI E10 state derived by the host: Productive while a lot runs,
@@ -141,7 +144,7 @@ CAD is single-arm, so the console shows no arm mode: the dual-arm mode of the GE
 kept for the throughput study only. The other pages are Lots (placement error and AWC charts, lot history with the
 result and the wafers back), Alarms (diagnosis, history, definitions), SECS log (every message with a filter, CSV
 export of each SQLite table) and Equipment (constants, status variables, the GEM model). `--operator-view` hides the
-emulator-only controls (SimSpeed, INJECT_FAULT). The Overview fits a 1536 x 816 screen (1920 x 1080 at 125 %)
+emulator-only controls (SimSpeed, INJECT_FAULT) and sets SimSpeed to 1, so lot time is real time. The Overview fits a 1536 x 816 screen (1920 x 1080 at 125 %)
 without scrolling; a smaller window scrolls.
 
 Or one lot without communication, with the diagnosis:
@@ -371,7 +374,7 @@ To publish the page with GitHub Pages, set Pages to deploy from the `docs/` fold
 | Dynamics | joint torques by inverse dynamics with the CAD masses and inertias | peak and RMS torque per move |
 | Trajectory | rest-to-rest double-S (7 segments, Biagiotti and Melchiorri 2008, sec. 3.4) on extension r and rotation φ; trapezoid for comparison; time scaling | move times, peak wafer acceleration |
 | Wafer slip | Coulomb stick-slip of the wafer centre on three pads, full blade-frame kinematics A = b'' + 2φ' J b' + φ'' J c − φ'² c; wafer lost when it leaves the pad triangle; optional one-mode arm compliance | slip per move, wafer loss, residual vibration |
-| Throughput | discrete-event model of robot visits (rotate, slit valve, extend, Z, retract), backward dispatching (single-arm), PM swap (dual-arm), load-lock vent/exchange/pump, parallel or serial flow | WPH, utilisation, waits, bottleneck |
+| Throughput | discrete-event model of robot visits (rotate, slit valve, extend, Z, retract), backward dispatching (single-arm), PM swap (dual-arm), a new wafer to the free PM nearest its load lock (LL-A fills PM1, PM2, PM3, LL-B the mirror PM3, PM2, PM1), load-lock vent/exchange/pump, parallel or serial flow | WPH, utilisation, waits, bottleneck |
 | AWC and faults | two through-beam sensors per PM port, edge latching with sensor latency and jitter, chord solution, on-the-fly correction; mis-teach, incoming offset, pad wear, theta encoder drift | placement error per wafer, AWC readings |
 
 The web page runs a line-by-line JavaScript port of the Python package; `web/check.mjs` compares both on

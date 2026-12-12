@@ -57,6 +57,8 @@ class WhrEquipment(secsgem.gem.GemEquipmentHandler):
                               FrictionMarginMin=100.0)
         self.arm_mode = "SINGLE"
         self.fault = "NONE"
+        self.next_ll = 0          # load lock for the next lot: the EFEM alternates LL-A and LL-B, so one lot's load
+        #                           lock vents and takes the next FOUP while the other one serves the robot
         for v in gm.STATUS_VARIABLES:
             self.status_variables[v.id] = secsgem.gem.StatusVariable(v.id, v.name, v.unit, TYPES[v.kind])
         for v in gm.DATA_VALUES:
@@ -183,7 +185,8 @@ class WhrEquipment(secsgem.gem.GemEquipmentHandler):
     def _run_lot(self, lot_id: str, n: int):
         ec = self.ec()
         try:
-            run = gm.LotRun(gm.lot_params(ec, self.arm_mode, self.fault, n), lot_id)
+            run = gm.LotRun(gm.lot_params(ec, self.arm_mode, self.fault, n), lot_id, self.next_ll)
+            self.next_ll ^= 1
         except Exception:                                        # noqa: BLE001
             log.exception("lot set-up failed")
             return

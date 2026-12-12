@@ -266,6 +266,12 @@ class Console(QMainWindow):
         for st in [s_ for s_ in self.stations if s_["kind"] == "LL"] + [s_ for s_ in self.stations if s_["kind"] == "PM"]:
             self.tiles[st["name"]] = ModuleTile(st["name"])
         self.tiles["TM"] = ModuleTile("TM robot")
+        for name, t in self.tiles.items():
+            if name.startswith("LL"):
+                t.setToolTip(f"{name} takes a lot's 25 wafers in and out: each wafer leaves its slot, goes to a chamber\n"
+                             "and comes back to the same slot, so the box goes home in its order. The two load locks\n"
+                             "take turns lot by lot: one serves the robot at vacuum while the other is emptied and\n"
+                             "takes the next box.")
         for t in self.tiles.values():
             mrow.addWidget(t)
         mods.body.addLayout(mrow)
