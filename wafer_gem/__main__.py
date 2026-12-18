@@ -26,7 +26,8 @@ def main(argv=None):
     ap.add_argument("--db", type=Path, default=ROOT / "wafer_gem" / "runs" / "whr_log.sqlite")
     ap.add_argument("--screenshot", type=Path, help="save a window screenshot after 4 s and quit (checks)")
     ap.add_argument("--operator-view", action="store_true",
-                    help="console as for a real tool: hide simulation speed, fault injection and SimSpeed")
+                    help="console as for a real tool: the virtual tool runs in real time (SimSpeed 1), and simulation speed "
+                         "and fault injection are hidden")
     ap.add_argument("--fault", default="NONE", help="lot mode: NONE, TEACH, OFFCENTER, PADWEAR, DRIFT")
     ap.add_argument("--arm", default="SINGLE", help="lot mode: SINGLE or DUAL")
     ap.add_argument("--wafers", type=int, default=25, help="lot mode: wafers in the lot")
@@ -75,6 +76,8 @@ def main(argv=None):
     if a.mode in ("demo", "equipment"):
         from .adapter import WhrEquipment
         eq = WhrEquipment(a.address, a.port)
+        if a.operator_view:     # a real tool runs in real time: the console hides SimSpeed, so it must not be above 1
+            eq.equipment_constants[2004].value = 1.0
         eq.enable()
         logging.info("equipment listening on %s:%d (HSMS passive)", a.address, a.port)
     if a.mode in ("demo", "host"):

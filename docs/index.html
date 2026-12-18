@@ -670,7 +670,16 @@ window.CAD_DATA = {"mesh":{"transfer_chamber":{"v":[0.21195,0.41,0.13956,0.21108
     lastStage() { return this.serial ? 3 : 1; }
     procTime(pm) { return this.P["t_proc" + pm.name.slice(-1)]; }
     pmFree(pm) { return pm.state === "empty" && pm.reserved === null; }
-    firstStageFree() { const c = this.serial ? this.pms.slice(0, 1) : this.pms; return c.find((pm) => this.pmFree(pm)) || null; }
+    // PMs in the order a wafer from load lock ll fills them: nearest in rotation first; at a tie, the side away from
+    // the other load lock (LL-A: PM1, PM2, PM3; LL-B: PM3, PM2, PM1). Same rule as cluster.py pm_order.
+    pmOrder(ll) {
+      if (!ll) return this.pms.slice();
+      const o = this.lls.find((l) => l !== ll);
+      const side = o ? (wrap(o.angle - ll.angle) < 0 ? -1 : 1) : 1;
+      const key = (pm) => { const d = wrap(pm.angle - ll.angle); return [Math.round(Math.abs(d) * 1e9) / 1e9, (d < 0 ? -1 : 1) !== side ? 0 : 1, pm.idx]; };
+      return this.pms.slice().sort((a, b) => { const ka = key(a), kb = key(b); for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i]; return 0; });
+    }
+    firstStageFree(ll = null) { const c = this.serial ? this.pms.slice(0, 1) : this.pmOrder(ll); return c.find((pm) => this.pmFree(pm)) || null; }
     nextDestOk(w) { const s = w.stage + 1; return s >= this.lastStage() ? true : this.pmFree(this.pms[s]); }
 
     // faults
@@ -872,7 +881,7 @@ window.CAD_DATA = {"mesh":{"transfer_chamber":{"v":[0.21195,0.41,0.13956,0.21108
       if (wid !== null) { const [k, st] = this.heldDest(wid); this.visit(st, [["put", 0]], k === "PM"); return; }
       const c = this.unloadCandidates(false);
       if (c.length) { this.getFromPM(c[0], 0); return; }
-      const ll = this.newWaferLL(this.t), pm = this.firstStageFree();
+      const ll = this.newWaferLL(this.t), pm = this.firstStageFree(ll);
       if (ll !== null && pm !== null) { pm.reserved = this.nextNew(ll); this.visit(ll, [["get", 0]], false); return; }
       this.idle();
     }
@@ -889,7 +898,8 @@ window.CAD_DATA = {"mesh":{"transfer_chamber":{"v":[0.21195,0.41,0.13956,0.21108
         }
         let pm = st;
         if (pm === null) {
-          const empty = this.pms.filter((p) => p.state === "empty" && (p.reserved === null || p.reserved === wid));
+          const src = this.wafers[wid].ll;
+          const empty = this.pmOrder(src !== null && src !== undefined ? this.llOf(src) : null).filter((p) => p.state === "empty" && (p.reserved === null || p.reserved === wid));
           if (empty.length) pm = empty[0];
           else {
             const busy = this.pms.filter((p) => p.state === "proc" || p.state === "done");
