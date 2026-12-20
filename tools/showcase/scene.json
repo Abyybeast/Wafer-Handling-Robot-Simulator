@@ -1,0 +1,17 @@
+{
+  "_comment": "Illustrative context around the cluster tool for the showcase page. Generic boxes only, not a real fab, vendor tool or building. Every value here is an illustrative choice (label Illustrative) except floor z, which is the project's design value. Metres; tool axis at x = y = 0; z = 0 on the transfer-chamber floor. The tool itself spans x -1.05 ... 1.01, y -2.31 ... 1.30 (EFEM at the front, -y).",
+  "floor": {"z": -0.9, "label": "Design", "source": "cad/design.py floor_z: fab floor 900 mm under the transfer-chamber floor",
+            "x": [-5.6, 5.6], "y": [-4.4, 3.6], "tile": 0.6, "tile_label": "Illustrative", "tile_source": "illustrative: raised-floor tile grid of 600 mm, not from a fab drawing"},
+  "walls": [
+    {"name": "Bay back wall", "from": [-5.6, 3.6], "to": [5.6, 3.6], "height": 3.4, "label": "Illustrative"},
+    {"name": "Bay side wall", "from": [-5.6, -4.4], "to": [-5.6, 3.6], "height": 3.4, "label": "Illustrative"}
+  ],
+  "boxes": [
+    {"name": "Neighbouring tool, left (generic box)", "centre": [-3.6, -0.4], "size": [2.0, 3.0, 2.1], "label": "Illustrative"},
+    {"name": "Neighbouring tool, right (generic box)", "centre": [3.6, -0.4], "size": [2.0, 3.0, 2.1], "label": "Illustrative"},
+    {"name": "Controls cabinet (generic box)", "centre": [1.7, 2.75], "size": [1.2, 0.6, 2.0], "label": "Illustrative"},
+    {"name": "Utility chase (generic box)", "centre": [-1.9, 3.3], "size": [5.0, 0.5, 3.0], "label": "Illustrative"}
+  ],
+  "person": {"position": [-1.9, -3.3], "height": 1.75, "label": "Illustrative", "source": "generic figure for scale only"},
+  "aisle": {"y": -2.75, "x": [-5.6, 5.6], "label": "Illustrative", "note": "front edge of the operator aisle, in front of the EFEM"}
+}

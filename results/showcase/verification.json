@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-20",
+ "command": "python -m pytest -q -p no:cacheprovider",
+ "summary": "174 passed in 168.01s (0:02:48)",
+ "passed": 174,
+ "failed": 0,
+ "errors": 0,
+ "exit_code": 0
+}
