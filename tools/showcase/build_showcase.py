@@ -35,7 +35,14 @@ SCALE = 1e4                                                # metres -> int16 ste
 
 
 def b64(a):
-    return base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
+    """Base64 with a space after every 16 characters. atob() skips the spaces. Without them the mesh data held a run
+    that GitHub push protection read as a Tencent Cloud Secret ID (AKID + 32 letters and digits, 2026-12-21)."""
+    s = base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
+    return " ".join(s[i:i + 16] for i in range(0, len(s), 16))
+
+
+# key shapes that secret scanners flag; the built page must contain none (a real key never belongs in it either)
+KEY_SHAPES = re.compile(r"sk-ant-|AKID[A-Za-z0-9]{32}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|AIza[0-9A-Za-z_-]{35}")
 
 
 def meshes():
@@ -97,6 +104,9 @@ def main():
     js = (HERE / "showcase.js").read_text(encoding="utf-8")
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*DATA*/", blob).replace("/*JS*/", js.replace("</script", "<\\/script"))
+    hit = KEY_SHAPES.search(html)
+    if hit:
+        raise SystemExit(f"the page holds a string shaped like a key at character {hit.start()}: {hit.group()[:12]}...")
     OUT.write_bytes(html.encode("utf-8"))   # LF line ends on every OS
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} kB, {tri} triangles in {len(mesh)} meshes)")
 

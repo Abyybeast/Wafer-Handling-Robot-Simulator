@@ -179,6 +179,13 @@ Failed
 - My first contrast pass ran with the browser in dark mode and reported 0 failures. A second read of the
   screenshots found the grey notes too light in light mode: 3.1 to 3.7:1. Re-measured in light mode, orange and green
   used as text also failed (2.9 to 3.4:1). Every pass now runs in both modes.
+- The first push of `yai-agent` was refused by GitHub push protection: it read a "Tencent Cloud Secret ID" in
+  `docs/showcase.html`. There was no key. The base64 text of the 3D meshes held 13 runs of `AKID` plus 32 letters
+  and digits, the shape of that key. The build now puts a space after every 16 base64 characters (`atob()` skips
+  them, the page grows from 1,795 to 1,891 kB) and stops if the page holds any key-shaped string. The three local
+  commits that contained the page were rewritten the same way before the push, so no commit on GitHub holds the run.
+- At 1,305 px the sixth KPI card sat alone on a second row. The KPI row is now 6 cards wide, 3 below 1,240 px and 2
+  below 600 px.
 
 Changed
 - Showcase: unit tags show their state by shape as well as colour (circle running, ring idle, diamond out of use,

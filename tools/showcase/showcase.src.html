@@ -31,7 +31,8 @@ section{display:none}section.on{display:block}
 h2.sec{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:6px 0 14px}
 .lead{max-width:75ch;color:var(--ink);margin:0 0 16px}
 .note{color:var(--mut);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:1240px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .kpis .card{padding:12px 14px}
 .kpi > b{display:block;font-size:clamp(21px,1.9vw,28px);line-height:1.1;font-weight:700}
