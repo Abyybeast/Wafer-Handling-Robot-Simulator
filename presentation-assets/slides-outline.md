@@ -198,7 +198,7 @@ If the harness is run again, update the numbers from the same files.
 - **Title:** ABOUT ME
 - **Headline:** Afif Cahya Kautsar; TO FILL IN by me: university, study programme, one line on why I built this.
 - **Points:**
-  - Solo entry, University division, AI Agents track.
+  - Solo entry, University division, AI Robotics & Smart Devices track.
   - What I decided myself and what AI tools did: `docs/ai-tools-used.md`; dated process notes:
     `docs/process-log-notes.md`.
   - Demo without login: `docs/agent.html` (replay) and `docs/showcase.html` (the tool in a fab bay); live mode with

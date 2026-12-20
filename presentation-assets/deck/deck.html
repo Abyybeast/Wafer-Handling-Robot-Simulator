@@ -102,7 +102,7 @@ aside { display: none; }
       <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">9 vs 16</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">faults that stopped the tool</p></div>
       <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">0</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">moves refused or interlocked</p></div>
     </div>
-    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Agents track<br><b style="color:#ffffff">Afif Cahya Kautsar · [University]</b><br>All results: simulation, 24 seeded scenarios (results/summary.csv)</p>
+    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics &amp; Smart Devices track<br><b style="color:#ffffff">Afif Cahya Kautsar · [University]</b><br>All results: simulation, 24 seeded scenarios (results/summary.csv)</p>
   </div>
   <aside>Hello, I am Afif Cahya Kautsar. My project is an AI agent that runs the transfer robot of a semiconductor cluster tool, in simulation. Over 24 seeded test runs it moved more wafers per hour than a fixed-rule scheduler, 102 against 93, and the faults that stopped the tool fell from 16 to 9. When it was unsure, seven rules in plain code stopped it. Everything you will see is simulation, and every number has a source file in the repository.</aside>
 </section>
@@ -117,7 +117,7 @@ aside { display: none; }
       <img class="abs" src="../renders/cad_iso_overview_1920x1080.png" alt="" style="left:0;top:0;width:600px;height:500px;object-fit:cover;object-position:52% 50%">
       <div class="abs" style="left:0;top:500px;width:600px;height:240px;background:var(--ink);padding:26px 34px">
         <p style="font-family:'Oswald';font-weight:700;font-size:112px;line-height:1;color:#ffffff">2026/27</p>
-        <p style="margin-top:14px;font-family:'Oswald';font-weight:600;font-size:24px;letter-spacing:3px;color:var(--acc)">YAI SINGAPORE · AI AGENTS TRACK</p>
+        <p style="margin-top:14px;font-family:'Oswald';font-weight:600;font-size:24px;letter-spacing:3px;color:var(--acc)">YAI SINGAPORE · AI ROBOTICS TRACK</p>
       </div>
     </div>
     <div class="abs" style="left:660px;top:0;width:1068px;height:740px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:40px;row-gap:22px">
@@ -233,8 +233,8 @@ aside { display: none; }
   <p class="lead">The language model is the scheduler: it picks every robot move at run time. Code decides whether the robot may move.</p>
   <div class="main">
     <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-      <div><div class="chev first"><b>01</b>Observe</div><p class="t2" style="margin-top:14px;padding:0 10px">Tracking, sensor readings, chamber timers, the queue and the last 8 steps</p></div>
-      <div><div class="chev b2"><b>02</b>Propose</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">The LLM picks one allowed move and writes a one-line reason and a confidence</p></div>
+      <div><div class="chev first"><b>01</b>Sense</div><p class="t2" style="margin-top:14px;padding:0 10px">Tracking, sensor readings, chamber timers, the queue and the last 8 steps</p></div>
+      <div><div class="chev b2"><b>02</b>Decide</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">The LLM picks one allowed move and writes a one-line reason and a confidence</p></div>
       <div><div class="chev"><b>03</b>Check</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">7 guardrail rules in code; confidence below 0.6 goes to the operator</p></div>
       <div><div class="chev b2"><b>04</b>Act</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">The robot moves, or the tool pauses and the reason is logged</p></div>
     </div>
@@ -263,7 +263,7 @@ aside { display: none; }
       <p class="h red" style="font-size:30px">Tool pauses</p>
       <p class="t2" style="margin-top:4px;font-size:24px">operator asked, reason logged</p>
     </div>
-    <p class="abs t2" style="left:100px;top:672px;width:980px;text-align:center">The new state is the next observation: one decision per robot move.</p>
+    <p class="abs t2" style="left:100px;top:672px;width:980px;text-align:center">The new state is what the next Sense step reads: one decision per robot move.</p>
 
     <div class="abs" style="left:1240px;top:250px;width:488px;height:490px;display:flex;flex-direction:column;justify-content:space-between">
       <div class="card" style="padding:16px 22px"><p class="mid">102.4 <span style="font-size:30px;color:var(--mut)">vs 93.3</span></p><p class="t2" style="margin-top:4px">wafers/h, agent vs baseline</p></div>
@@ -272,7 +272,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/agent.py, wafer_agent/guardrail.py · Simulation · results/summary.csv, run 0</p><p class="pg"></p></div>
-  <aside>The solution in one sentence: the AI is the scheduler. It is not a chatbot next to the tool; it takes every transfer decision while the tool runs. It sees the tool state, proposes one move with a reason and a confidence, and a guardrail written in plain code checks the move before the robot runs it. When the move breaks a rule or the confidence is under 0.6, the tool pauses and asks a person. Result over 24 runs: 102 against 93 wafers per hour, and 12 against 16 operator pauses.</aside>
+  <aside>The solution in one sentence: the AI is the scheduler. It is not a chatbot next to the tool; it takes every transfer decision while the tool runs. It is a sense, decide, check, act loop: it reads the tool state, picks one move with a reason and a confidence, and a guardrail written in plain code checks the move before the robot runs it. A move that breaks a rule is refused and the model is asked again. When the confidence is under 0.6, or three moves in a row are refused, the tool pauses and asks a person. Result over 24 runs: 102 against 93 wafers per hour, and 12 against 16 operator pauses.</aside>
 </section>
 
 <!-- 06 TOOL -->
@@ -529,11 +529,11 @@ aside { display: none; }
         <tr><td>Wafers/h, all scenarios</td><td class="n">93.3</td><td class="n"><b>102.4</b></td><td class="n">100.7 – 102.4</td></tr>
         <tr><td>Wafers/h, no fault (N1–N4)</td><td class="n">114.2</td><td class="n"><b>125.0</b></td><td class="n">118.2 – 125.0</td></tr>
         <tr><td>Wafers/h, 20 fault scenarios</td><td class="n">89.1</td><td class="n"><b>97.8</b></td><td class="n">–</td></tr>
-        <tr><td>Robot idle time</td><td class="n">62.7 %</td><td class="n"><b>60.0 %</b></td><td class="n">–</td></tr>
+        <tr><td>Successful trials of 24 (trials.md)</td><td class="n">12</td><td class="n"><b>17</b></td><td class="n">15 – 17</td></tr>
         <tr><td>Faults recovered without operator</td><td class="n">9</td><td class="n"><b>11</b></td><td class="n">11 – 14</td></tr>
         <tr><td>Faults contained (chamber out of use)</td><td class="n">0</td><td class="n"><b>4</b></td><td class="n">1 – 4</td></tr>
         <tr><td>Faults that stopped the tool</td><td class="n">16</td><td class="n"><b>9</b></td><td class="n">9 – 10</td></tr>
-        <tr><td>Operator pauses (avoidable)</td><td class="n">16 (13)</td><td class="n"><b>12 (9)</b></td><td class="n">12 – 15 (9 – 12)</td></tr>
+        <tr><td>Operator pauses (false alarms)</td><td class="n">16 (13)</td><td class="n"><b>12 (9)</b></td><td class="n">12 – 15 (9 – 12)</td></tr>
         <tr><td>Wafers done of 288</td><td class="n">285</td><td class="n"><b>282</b></td><td class="n">282 – 285</td></tr>
         <tr><td>Wrong decisions (refused or interlocked)</td><td class="n">0</td><td class="n"><b>0</b></td><td class="n">0 in every run</td></tr>
       </table>
@@ -545,8 +545,8 @@ aside { display: none; }
       <div class="panel"><p class="big">16 · 5 · 3</p><p class="t2" style="margin-top:6px">scenarios faster · slower · about equal, run 0</p></div>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/summary.csv, results/repeats/spread.md, docs/project-intro.md</p><p class="pg"></p></div>
-  <aside>The headline numbers. Throughput rose from 93 to 102 wafers per hour, and the gain held in all four agent runs at 8 to 10 percent. Faults that stopped the tool fell from 16 to 9. But look at the wafers done: 282 against 285, because three wafers sat in chambers the agent switched off. The run I publish is the best of the four, so I quote the range.</aside>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/summary.csv, results/repeats/spread.md, results/trials.md</p><p class="pg"></p></div>
+  <aside>The headline numbers. Throughput rose from 93 to 102 wafers per hour, and the gain held in all four agent runs at 8 to 10 percent. Faults that stopped the tool fell from 16 to 9. But look at the wafers done: 282 against 285, because three wafers sat in chambers the agent switched off. The run I publish is the best of the four, so I quote the range. Counted as trials, 17 of 24 runs ended with no false alarm and nothing wrong, against 12 of 24 for the fixed rule; over all four agent runs it is 65 of 96.</aside>
 </section>
 
 <!-- 14 PER SCENARIO -->
@@ -784,7 +784,7 @@ aside { display: none; }
 <section id="about">
   <div class="hd"><h2 class="ttl">Try it without logging in</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
   <div class="rule"></div>
-  <p class="lead">Solo entry · University division · AI Agents track · Afif Cahya Kautsar, [University, study programme]</p>
+  <p class="lead">Solo entry · University division · AI Robotics &amp; Smart Devices track · Afif Cahya Kautsar, [University, study programme]</p>
   <div class="main">
     <div class="abs" style="left:0;top:0;width:400px;height:400px;border:3px dashed var(--line);border-radius:16px;background:var(--pale2);display:flex;align-items:center;justify-content:center"><p class="h" style="color:var(--mut)">[Photo]</p></div>
     <p class="abs h" style="left:0;top:420px;width:400px">Afif Cahya Kautsar</p>
@@ -799,7 +799,7 @@ aside { display: none; }
     <p class="abs k" style="left:1240px;top:440px;width:488px">Results tab of the replay page</p>
     <div class="abs" style="left:0;top:580px;width:1728px;height:160px;background:var(--ink);border-radius:14px;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;gap:40px">
       <div><p style="font-family:'Oswald';font-weight:700;font-size:56px;line-height:1;color:var(--acc);text-transform:uppercase">Thank you</p><p style="margin-top:10px;font-size:22px;color:#cfcfcf">Questions welcome. The demo opens in any browser.</p></div>
-      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br><span style="color:#cfcfcf">AI disclosure: docs/ai-tools-used.md · process notes: docs/process-log-notes.md</span></p>
+      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br>Online demo: abyybeast.github.io/Wafer-Handling-Robot-Simulator/agent.html<br><span style="color:#cfcfcf">AI disclosure: docs/ai-tools-used.md · process notes: docs/process-log-notes.md</span></p>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>
