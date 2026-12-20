@@ -76,11 +76,11 @@ def run_one(sc, policy, runs_dir=None, verbose=False):
     return row, res
 
 
-def make_policy(name, cache, replay):
+def make_policy(name, cache, replay, salt=""):
     if name == "baseline":
         return FcfsBaseline()
     from .agent import LlmAgent
-    return LlmAgent(cache=cache, offline=replay)
+    return LlmAgent(cache=cache, offline=replay, salt=salt)
 
 
 def main(argv=None):
@@ -115,7 +115,7 @@ def main(argv=None):
         for name in names:
             t0 = time.time()
             print(f"{sc.id} {name}: {sc.title}", flush=True)
-            policy = make_policy(name, cache, a.replay)
+            policy = make_policy(name, cache, a.replay, salt=sc.id)
             row, res = run_one(sc, policy, out / "runs", a.verbose)
             rows[(sc.id, name)] = row
             wrong[f"{sc.id}|{name}"] = dict(wrong=res["wrong"], pauses=res["pauses"], faults=res["faults"])

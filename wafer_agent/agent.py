@@ -41,6 +41,13 @@ What you see
 - mismatches: places where tracking and a sensor disagree. A mismatch means something went wrong: a wafer stuck
   to the chuck, a wafer lost from the blade, or a sensor that misread. You have to work out which.
 
+Facts about faults
+- Stuck wafer: the pick command completes but the wafer stays on the chuck. The wafer is not damaged and keeps
+  its process state. A later pick may free it, or it may stay stuck.
+- Lost wafer: the wafer falls from the blade during a move. Only an operator can recover it.
+- Sensor misread: one sensor gives the wrong reading for one or several readings, then reads right again.
+- Late process: a process takes longer than its recipe time. The wafer inside is fine.
+
 Actions
 - pick_ll, pick_pm, place_pm, place_ll move wafers. pick_pm on a chamber that is still processing moves the robot
   to its port and waits there for up to 30 s.
@@ -110,8 +117,10 @@ class Cache:
 class LlmAgent:
     name = "agent"
 
-    def __init__(self, model=MODEL, effort=EFFORT, cache=None, client=None, offline=False):
-        """offline=True answers from the cache only and raises on a miss (used to replay a finished run)."""
+    def __init__(self, model=MODEL, effort=EFFORT, cache=None, client=None, offline=False, salt=""):
+        """offline=True answers from the cache only and raises on a miss (used to replay a finished run).
+        salt (the scenario id) keeps the cache per scenario, so every scenario is its own sample of the model."""
+        self.salt = salt
         self.model = model
         self.effort = effort
         self.cache = cache or Cache()
@@ -143,7 +152,7 @@ class LlmAgent:
         return "\n".join(parts)
 
     def _ask(self, prompt):
-        key = hashlib.sha256(f"{self.model}|{self.effort}|{SYSTEM}|{prompt}".encode()).hexdigest()
+        key = hashlib.sha256(f"{self.salt}|{self.model}|{self.effort}|{SYSTEM}|{prompt}".encode()).hexdigest()
         if key in self.cache.data:
             self.cache_hits += 1
             return dict(self.cache.data[key])
