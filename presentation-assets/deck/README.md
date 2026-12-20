@@ -20,6 +20,10 @@ Oswald (titles), Inter (text) and JetBrains Mono (commands), all SIL Open Font L
 Fonts when the page opens. Without a network connection the browser falls back to Arial and Consolas, and the
 layout check below no longer holds.
 
+Sizes on the 1920 x 1080 slide: lead line 31 px, body text 26 to 28 px, lists and tables 26 px (23 px on
+slide 19, 25 px on slide 18, where four or three columns share the width), notes and sources 22 px, large numbers
+52 and 78 px. Smallest text on any slide: 20 px (the chapter strip and the footer).
+
 ## Colours
 
 Black (#111111) for titles, dark blocks, table heads and the agent's bars in the drawn comparison; orange
@@ -61,6 +65,7 @@ node export_pdf.mjs <abs path>/deck.html export/Wafer_Robot_AI_Agent_Deck.pdf
 python make_pptx.py deck.html <png dir> export/Wafer_Robot_AI_Agent_Deck.pptx --title "An AI agent that runs the wafer robot" --author "<name>"
 ```
 
-Result on 2026-12-21: all 20 slides `ok` (nothing past the right margin, into the footer or off the slide),
-smallest text 20 px; PDF 20 pages at 1440 x 810 pt; PPTX 20 slides, each with its notes. The PPTX holds one picture
+Result on 2026-12-21, after the fill pass (larger text, boxes filled to their height): all 20 slides `ok`
+(nothing past the right margin, into the footer or off the slide), smallest text 20 px, the lowest text of 18
+slides within 42 px of the content area's bottom edge (slide 16, the staircase, 78 px); PDF 20 pages at 1440 x 810 pt; PPTX 20 slides, each with its notes. The PPTX holds one picture
 per slide, so its text cannot be edited in PowerPoint; edit `deck.html` and export again.

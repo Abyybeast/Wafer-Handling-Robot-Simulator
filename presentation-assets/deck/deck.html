@@ -26,7 +26,7 @@ aside { display: none; }
 .mark svg { width: 30px; height: 30px; flex: none; }
 .rule { position: absolute; left: 96px; top: 130px; width: 1728px; height: 2px; background: var(--line); }
 .rule::before { content: ''; position: absolute; left: 0; top: -2px; width: 240px; height: 6px; background: var(--acc); }
-.lead { position: absolute; left: 96px; top: 152px; width: 1728px; font-size: 28px; line-height: 1.32; font-weight: 500; color: var(--ink); }
+.lead { position: absolute; left: 96px; top: 152px; width: 1728px; font-size: 31px; line-height: 1.3; font-weight: 500; color: var(--ink); }
 .main { position: absolute; left: 96px; top: 250px; width: 1728px; height: 740px; }
 
 /* footer: chapter strip, source, page */
@@ -40,34 +40,39 @@ aside { display: none; }
 
 /* blocks */
 .abs { position: absolute; }
+.fill { display: flex; flex-direction: column; justify-content: space-between; }
+.fill > * { flex: none; }
+#roadmap .dots li { font-size: 23px; line-height: 1.34; margin-bottom: 9px; }
+#responsible .dots li { font-size: 25px; line-height: 1.36; margin-bottom: 12px; }
+.stretch > * { flex: 1 1 0; }
 .card { background: #ffffff; border: 2px solid var(--line); border-radius: 14px; padding: 20px 24px; }
 .panel { background: var(--pale); border-radius: 14px; padding: 20px 24px; }
-.chip { display: inline-block; background: var(--ink); color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; padding: 4px 14px; border-radius: 7px; line-height: 1.25; }
+.chip { display: inline-block; background: var(--ink); color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; padding: 4px 14px; border-radius: 7px; line-height: 1.25; }
 .chip.o { background: #ffffff; color: var(--acc-t); border: 2px solid var(--acc); padding: 2px 12px; }
 .chip.r { background: var(--red); }
 .chip.g { background: var(--grey); }
-.chip.s { font-size: 21px; padding: 2px 10px; }
-.num { width: 52px; height: 52px; border-radius: 50%; background: var(--acc); color: #111111; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; flex: none; }
+.chip.s { font-size: 23px; padding: 2px 10px; }
+.num { width: 60px; height: 60px; border-radius: 50%; background: var(--acc); color: #111111; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 27px; display: flex; align-items: center; justify-content: center; flex: none; }
 .num.o { background: #ffffff; color: var(--acc-t); border: 3px solid var(--acc); }
-.big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 68px; line-height: 1; color: var(--acc); }
-.mid { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.05; color: var(--acc); }
-.h { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink); }
-.t { font-size: 24px; line-height: 1.36; }
-.t2 { font-size: 22px; line-height: 1.36; }
-.k { font-size: 20px; line-height: 1.35; color: var(--mut); }
+.big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 78px; line-height: 1; color: var(--acc); }
+.mid { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; color: var(--acc); }
+.h { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink); }
+.t { font-size: 28px; line-height: 1.38; }
+.t2 { font-size: 26px; line-height: 1.38; }
+.k { font-size: 22px; line-height: 1.38; color: var(--mut); }
 .red { color: var(--red); }
 .acc { color: var(--acc-t); }
 .fig { background: #ffffff; border: 2px solid var(--line); border-radius: 14px; padding: 8px; overflow: hidden; }
 .fig img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .dots { padding-left: 24px; }
-.dots li { font-size: 22px; line-height: 1.36; margin-bottom: 8px; }
+.dots li { font-size: 26px; line-height: 1.38; margin-bottom: 14px; }
 .dots li::marker { color: var(--acc); }
-.tb { border-collapse: collapse; width: 100%; font-size: 23px; }
-.tb th { background: var(--ink); color: #ffffff; text-align: left; font-weight: 600; padding: 9px 14px; }
-.tb td { padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.tb { border-collapse: collapse; width: 100%; font-size: 26px; }
+.tb th { background: var(--ink); color: #ffffff; text-align: left; font-weight: 600; padding: 12px 16px; }
+.tb td { padding: 11px 16px; border-bottom: 1px solid var(--line); }
 .tb tr:nth-child(even) td { background: var(--pale2); }
 .tb .n { text-align: right; font-variant-numeric: tabular-nums; }
-.chev { height: 62px; background: var(--ink); color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); padding: 0 40px; }
+.chev { height: 70px; background: var(--ink); color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 1px; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); padding: 0 40px; }
 .chev.first { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
 .chev.b2 { background: var(--acc); color: #111111; }
 .chev.lt { background: var(--pale); color: var(--acc-t); }
@@ -182,7 +187,7 @@ aside { display: none; }
     <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px">
       <div>
         <div class="chev first"><b>A</b>Operators</div>
-        <div class="card" style="margin-top:14px;height:380px">
+        <div class="card fill" style="margin-top:14px;height:380px">
           <p class="big">16</p>
           <p class="t2" style="margin-top:8px">calls to the tool in 24 baseline runs, 13 of them not needed</p>
           <p class="t2" style="margin-top:14px">An alarm caused by one bad sensor reading still pulls a person to the tool.</p>
@@ -191,7 +196,7 @@ aside { display: none; }
       </div>
       <div>
         <div class="chev b2"><b>B</b>Tool engineers</div>
-        <div class="card" style="margin-top:14px;height:380px">
+        <div class="card fill" style="margin-top:14px;height:380px">
           <p class="big">62.7 %</p>
           <p class="t2" style="margin-top:8px">robot idle time, baseline mean over 24 runs</p>
           <p class="t2" style="margin-top:14px">The baseline robot waits where it is until a process ends. The agent waits at the chamber that finishes first: 60.0 %.</p>
@@ -200,7 +205,7 @@ aside { display: none; }
       </div>
       <div>
         <div class="chev lt"><b>C</b>The fab</div>
-        <div class="card" style="margin-top:14px;height:380px">
+        <div class="card fill" style="margin-top:14px;height:380px">
           <p class="big">−22 %</p>
           <p class="t2" style="margin-top:8px">wafers/h once faults appear, baseline: 114.2 → 89.1</p>
           <p class="t2" style="margin-top:14px">Every move goes through one arm, so one stop holds all three chambers.</p>
@@ -242,32 +247,31 @@ aside { display: none; }
       <path d="M770 145 C 820 145, 820 240, 868 240" stroke="#b42318" stroke-width="4" fill="none" marker-end="url(#ahr)"/>
       <path d="M1020 130 L1020 400 L170 400 L170 300" stroke="#ea5b0c" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#ah)"/>
     </svg>
-    <div class="abs card" style="left:0;top:290px;width:350px;height:210px">
+    <div class="abs card" style="left:0;top:258px;width:350px;height:292px">
       <p class="chip">Agent · LLM</p>
       <p class="t2" style="margin-top:12px">Claude Opus 5.5 via the Anthropic API. Proposes one move, a reason and a confidence.</p>
     </div>
-    <div class="abs card" style="left:416px;top:290px;width:354px;height:210px;border-color:var(--acc)">
+    <div class="abs card" style="left:416px;top:258px;width:354px;height:292px;border-color:var(--acc)">
       <p class="chip">Guardrail · code</p>
       <p class="t2" style="margin-top:12px">Rules G1–G7 in plain Python plus the simulator's interlock. Decides if the robot moves.</p>
     </div>
-    <div class="abs panel" style="left:880px;top:262px;width:300px;height:118px;padding:14px 18px">
-      <p class="h" style="font-size:24px">Robot moves</p>
-      <p class="k" style="margin-top:4px">rules pass, confidence ≥ 0.6</p>
+    <div class="abs panel" style="left:880px;top:250px;width:300px;height:140px;padding:14px 18px">
+      <p class="h" style="font-size:30px">Robot moves</p>
+      <p class="t2" style="margin-top:4px;font-size:24px">rules pass, confidence ≥ 0.6</p>
     </div>
-    <div class="abs card" style="left:880px;top:426px;width:300px;height:130px;padding:14px 18px;border-color:var(--red)">
-      <p class="h red" style="font-size:24px">Tool pauses</p>
-      <p class="k" style="margin-top:4px">operator asked, reason logged</p>
+    <div class="abs card" style="left:880px;top:415px;width:300px;height:150px;padding:14px 18px;border-color:var(--red)">
+      <p class="h red" style="font-size:30px">Tool pauses</p>
+      <p class="t2" style="margin-top:4px;font-size:24px">operator asked, reason logged</p>
     </div>
-    <p class="abs k" style="left:200px;top:664px;width:780px;text-align:center">The new state is the next observation: one decision per robot move.</p>
+    <p class="abs t2" style="left:100px;top:672px;width:980px;text-align:center">The new state is the next observation: one decision per robot move.</p>
 
-    <div class="abs" style="left:1240px;top:262px;width:488px;display:flex;flex-direction:column;gap:16px">
+    <div class="abs" style="left:1240px;top:250px;width:488px;height:490px;display:flex;flex-direction:column;justify-content:space-between">
       <div class="card" style="padding:16px 22px"><p class="mid">102.4 <span style="font-size:30px;color:var(--mut)">vs 93.3</span></p><p class="t2" style="margin-top:4px">wafers/h, agent vs baseline</p></div>
       <div class="card" style="padding:16px 22px"><p class="mid">12 <span style="font-size:30px;color:var(--mut)">vs 16</span></p><p class="t2" style="margin-top:4px">operator pauses in 24 runs</p></div>
       <div class="card" style="padding:16px 22px"><p class="mid">0 · 0</p><p class="t2" style="margin-top:4px">moves refused for a rule · interlock hits</p></div>
-      <p class="k">Simulation · results/summary.csv, run 0</p>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/agent.py, wafer_agent/guardrail.py · Simulation · results/summary.csv</p><p class="pg"></p></div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/agent.py, wafer_agent/guardrail.py · Simulation · results/summary.csv, run 0</p><p class="pg"></p></div>
   <aside>The solution in one sentence: the AI is the scheduler. It is not a chatbot next to the tool; it takes every transfer decision while the tool runs. It sees the tool state, proposes one move with a reason and a confidence, and a guardrail written in plain code checks the move before the robot runs it. When the move breaks a rule or the confidence is under 0.6, the tool pauses and asks a person. Result over 24 runs: 102 against 93 wafers per hour, and 12 against 16 operator pauses.</aside>
 </section>
 
@@ -284,16 +288,15 @@ aside { display: none; }
       <img src="../renders/cad_robot_closeup_1920x1080.png" alt="Close-up render of the two-link robot arm and blade" style="width:214px;height:120px;object-fit:cover;border-radius:10px;border:2px solid var(--line)">
       <p class="t2">Each wafer rides the robot twice: load lock to chamber, then back to the same load lock. The robot is the only path between them.</p>
     </div>
-    <div class="abs" style="left:1090px;top:0;width:638px;height:740px;display:flex;flex-direction:column;gap:12px">
-      <div class="card" style="padding:14px 20px"><p><span class="chip s">RB-01</span> <span class="h" style="font-size:24px;margin-left:6px">Transfer robot</span></p><p class="t2" style="margin-top:6px">Single arm, two links of 300 mm, one blade; reaches the stations at 680 mm radius</p></div>
-      <div class="card" style="padding:14px 20px"><p><span class="chip s">TC-01</span> <span class="h" style="font-size:24px;margin-left:6px">Transfer chamber</span></p><p class="t2" style="margin-top:6px">Five facets, apothem 380 mm, one 336 mm slit valve per station</p></div>
-      <div class="card" style="padding:14px 20px"><p><span class="chip s">PM1–PM3</span> <span class="h" style="font-size:24px;margin-left:6px">Process chambers</span></p><p class="t2" style="margin-top:6px">298 mm chuck; parallel flow: any chamber takes any wafer</p></div>
-      <div class="card" style="padding:14px 20px"><p><span class="chip s">LL-A · LL-B</span> <span class="h" style="font-size:24px;margin-left:6px">Load locks</span></p><p class="t2" style="margin-top:6px">25 slots each; new wafers start here and come back here</p></div>
-      <div class="card" style="padding:14px 20px"><p><span class="chip s">WF</span> <span class="h" style="font-size:24px;margin-left:6px">Wafer</span></p><p class="t2" style="margin-top:6px">300 mm, 0.775 mm thick; 12 per test run</p></div>
-      <p class="k">Design · results/showcase/equipment.json, from cad/design.py</p>
+    <div class="abs" style="left:1090px;top:0;width:638px;height:740px;display:flex;flex-direction:column;justify-content:space-between">
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">RB-01</span> <span class="h" style="font-size:28px;margin-left:6px">Transfer robot</span></p><p class="t2" style="margin-top:6px">Single arm, two links of 300 mm, one blade; reaches the stations at 680 mm radius</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">TC-01</span> <span class="h" style="font-size:28px;margin-left:6px">Transfer chamber</span></p><p class="t2" style="margin-top:6px">Five facets, apothem 380 mm, one 336 mm slit valve per station</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">PM1–PM3</span> <span class="h" style="font-size:28px;margin-left:6px">Process chambers</span></p><p class="t2" style="margin-top:6px">298 mm chuck; parallel flow: any chamber takes any wafer</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">LL-A · LL-B</span> <span class="h" style="font-size:28px;margin-left:6px">Load locks</span></p><p class="t2" style="margin-top:6px">25 slots each; new wafers start here and come back here</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">WF</span> <span class="h" style="font-size:28px;margin-left:6px">Wafer</span></p><p class="t2" style="margin-top:6px">300 mm, 0.775 mm thick; 12 per test run</p></div>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Design · CAD renders of the project's own FreeCAD model (cad/), not a vendor tool</p><p class="pg"></p></div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Design · results/showcase/equipment.json from cad/design.py · renders of the project's own FreeCAD model</p><p class="pg"></p></div>
   <aside>The tool from above: two load locks at the bottom, three process chambers, and the transfer chamber with the robot in the middle. The robot has one arm and one blade, so it carries one wafer at a time, and every wafer passes it twice. The sizes come from my own CAD model of this tool, which is part of the same project, not from a vendor.</aside>
 </section>
 
@@ -319,7 +322,7 @@ aside { display: none; }
     </div>
     <p class="abs k" style="left:0;top:640px;width:860px">The prompt gives the mechanics of each action and four facts about faults, but no recipe per fault. Source: wafer_agent/env.py, wafer_agent/agent.py</p>
 
-    <div class="abs card" style="left:920px;top:0;width:808px;height:740px;padding:22px 28px">
+    <div class="abs card fill" style="left:920px;top:0;width:808px;height:740px;padding:22px 28px">
       <p class="chip r">Example · S3, t = 263.4 s</p>
       <p class="h" style="margin-top:12px">A wafer sticks to the PM3 chuck</p>
       <table class="tb" style="margin-top:12px;font-size:22px">
@@ -353,7 +356,7 @@ aside { display: none; }
     </div>
     <p class="abs k" style="left:0;top:628px;width:1060px">Replay page docs/agent.html, scenario S3 at t = 267.5 s. Each log line is one decision: time, action, reason, confidence.</p>
 
-    <div class="abs card" style="left:1110px;top:0;width:618px;height:470px;padding:20px 26px;border-color:var(--acc)">
+    <div class="abs card fill" style="left:1110px;top:0;width:618px;height:470px;padding:20px 26px;border-color:var(--acc)">
       <p class="chip">One decision · S3, t = 267.0 s</p>
       <p class="k" style="margin-top:16px">ACTION</p>
       <p class="mono" style="font-size:26px;color:var(--ink)">pick_pm:PM3</p>
@@ -379,7 +382,7 @@ aside { display: none; }
   <div class="rule"></div>
   <p class="lead">The agent proposes; plain Python code decides whether the robot moves. Unsure answers go to a person.</p>
   <div class="main">
-    <div class="abs" style="left:0;top:0;width:1080px;height:740px;display:flex;flex-direction:column;gap:10px">
+    <div class="abs stretch" style="left:0;top:0;width:1080px;height:740px;display:flex;flex-direction:column;gap:10px">
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G1</p><p class="t2">A wafer that tracking cannot place stops everything except a sensor recheck.</p></div>
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G2</p><p class="t2">The robot moves only when tracking and sensors agree on the blade and on the target chamber.</p></div>
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G3</p><p class="t2">A wafer goes only into a chamber that is online, idle, tracked empty and read empty.</p></div>
@@ -392,7 +395,7 @@ aside { display: none; }
       <img src="../screenshots/guardrail_pause_low_confidence_B3.png" alt="Replay page at scenario B3, t = 203 s, showing a red pause banner from guardrail G6">
     </div>
     <p class="abs k" style="left:1130px;top:356px;width:598px">B3, t = 203 s: confidence 0.30 for pick_ll:LL-B is below 0.60, so G6 pauses the tool and asks the operator.</p>
-    <div class="abs panel" style="left:1130px;top:470px;width:598px;height:270px;padding:18px 24px">
+    <div class="abs panel fill" style="left:1130px;top:470px;width:598px;height:270px;padding:18px 24px">
       <div style="display:flex;gap:18px;align-items:center"><p class="big">0</p><p class="t2">moves refused for breaking a rule, and 0 interlock hits, in 24 runs</p></div>
       <div style="display:flex;gap:18px;align-items:center;margin-top:16px"><p class="big">19</p><p class="t2">repeated model failures over 4 runs, every one stopped by the guardrail</p></div>
     </div>
@@ -443,10 +446,10 @@ aside { display: none; }
       <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(17,17,17,0.82);color:#ffffff;font-size:20px">271.6 s · PM3 out of use</p>
     </div>
     <div class="abs" style="left:700px;top:500px;width:1028px;height:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-      <div class="panel" style="padding:18px 18px"><p class="mid">11 / 12</p><p class="t2" style="margin-top:6px">wafers done</p></div>
-      <div class="panel" style="padding:18px 18px"><p class="mid">101.3</p><p class="t2" style="margin-top:6px">wafers/h (baseline 83.1)</p></div>
-      <div class="panel" style="padding:18px 18px"><p class="mid">0</p><p class="t2" style="margin-top:6px">operator pauses (baseline 1)</p></div>
-      <div class="panel" style="padding:18px 18px"><p class="mid">1</p><p class="t2" style="margin-top:6px">wafer held in PM3 for the operator</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">11 / 12</p><p class="t2" style="margin-top:6px">wafers done</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">101.3</p><p class="t2" style="margin-top:6px">wafers/h (baseline 83.1)</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">0</p><p class="t2" style="margin-top:6px">operator pauses (baseline 1)</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">1</p><p class="t2" style="margin-top:6px">wafer held in PM3 for the operator</p></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span class="on">Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/runs/S3_agent.json, results/results.csv · 3D: docs/showcase.html</p><p class="pg"></p></div>
@@ -496,15 +499,15 @@ aside { display: none; }
       <div><div class="chev b2"><b>4</b>Metrics</div><p class="t2" style="margin-top:12px;padding:0 10px 0 30px">Wafers/h, robot idle, faults recovered or contained, operator pauses, wrong decisions</p></div>
     </div>
     <div class="abs" style="left:0;top:262px;width:1728px;display:grid;grid-template-columns:repeat(7,1fr);gap:14px">
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">N</p><p class="h" style="font-size:22px;margin-top:6px">No fault</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">recipes 30 to 120 s</p><p class="k" style="margin-top:6px">0 faults</p></div>
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">L</p><p class="h" style="font-size:22px;margin-top:6px">Late process</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">1.4× to 4× late</p><p class="k" style="margin-top:6px">5 faults</p></div>
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">S</p><p class="h" style="font-size:22px;margin-top:6px">Stuck wafer</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">sticks 1 to 3 times, or until freed</p><p class="k" style="margin-top:6px">4 faults</p></div>
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">D</p><p class="h" style="font-size:22px;margin-top:6px">Lost wafer</p><p class="t2" style="margin-top:6px">2 scenarios</p><p class="k" style="margin-top:6px">falls from the blade</p><p class="k" style="margin-top:6px">2 faults</p></div>
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">B</p><p class="h" style="font-size:22px;margin-top:6px">Blade sensor</p><p class="t2" style="margin-top:6px">3 scenarios</p><p class="k" style="margin-top:6px">misreads once, twice, or fails</p><p class="k" style="margin-top:6px">3 faults</p></div>
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">P</p><p class="h" style="font-size:22px;margin-top:6px">Chamber sensor</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">reads empty or present wrongly</p><p class="k" style="margin-top:6px">4 faults</p></div>
-      <div class="card" style="padding:14px 16px;height:300px"><p class="big" style="font-size:56px">M</p><p class="h" style="font-size:22px;margin-top:6px">Mixed</p><p class="t2" style="margin-top:6px">3 scenarios</p><p class="k" style="margin-top:6px">two or three faults in one run</p><p class="k" style="margin-top:6px">7 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">N</p><p class="h" style="font-size:25px;margin-top:6px">No fault</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">recipes 30 to 120 s</p><p class="k" style="margin-top:6px">0 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">L</p><p class="h" style="font-size:25px;margin-top:6px">Late process</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">1.4× to 4× late</p><p class="k" style="margin-top:6px">5 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">S</p><p class="h" style="font-size:25px;margin-top:6px">Stuck wafer</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">sticks 1 to 3 times, or until freed</p><p class="k" style="margin-top:6px">4 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">D</p><p class="h" style="font-size:25px;margin-top:6px">Lost wafer</p><p class="t2" style="margin-top:6px">2 scenarios</p><p class="k" style="margin-top:6px">falls from the blade</p><p class="k" style="margin-top:6px">2 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">B</p><p class="h" style="font-size:25px;margin-top:6px">Blade sensor</p><p class="t2" style="margin-top:6px">3 scenarios</p><p class="k" style="margin-top:6px">misreads once, twice, or fails</p><p class="k" style="margin-top:6px">3 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">P</p><p class="h" style="font-size:25px;margin-top:6px">Chamber sensor</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">reads empty or present wrongly</p><p class="k" style="margin-top:6px">4 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">M</p><p class="h" style="font-size:25px;margin-top:6px">Mixed</p><p class="t2" style="margin-top:6px">3 scenarios</p><p class="k" style="margin-top:6px">two or three faults in one run</p><p class="k" style="margin-top:6px">7 faults</p></div>
     </div>
-    <div class="abs" style="left:0;top:596px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+    <div class="abs" style="left:0;top:606px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
       <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">A fault is tied to the n-th process of a chamber, not to a clock time, so both meet it on the same wafer.</p></div>
       <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">40 automated tests for the agent code; all 174 tests in the repository pass.</p></div>
       <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">The first full run was thrown away: a fault-model bug and a cache that copied one answer into 7 scenarios.</p></div>
@@ -572,8 +575,8 @@ aside { display: none; }
   <div class="rule"></div>
   <p class="lead">The agent recovered or contained 15 of its 24 faults alone; the baseline 9 of 25. The price: 3 wafers left in chambers it took out of use.</p>
   <div class="main">
-    <div class="abs fig" style="left:0;top:0;width:1110px;height:620px"><img src="../figures/fig_recovery_by_fault_type.png" alt="Four bar charts per fault type: faults recovered without operator, faults that stopped the tool, operator pauses, and wrong decisions, baseline against agent over 4 runs"></div>
-    <p class="abs k" style="left:0;top:634px;width:1110px">Error handling per fault type, 20 fault scenarios, same seeds for both controllers, agent over 4 runs. Wrong decisions: 0 for both.</p>
+    <div class="abs fig" style="left:0;top:0;width:1110px;height:646px"><img src="../figures/fig_recovery_by_fault_type.png" alt="Four bar charts per fault type: faults recovered without operator, faults that stopped the tool, operator pauses, and wrong decisions, baseline against agent over 4 runs"></div>
+    <p class="abs k" style="left:0;top:660px;width:1110px">Error handling per fault type, 20 fault scenarios, same seeds for both controllers, agent over 4 runs. Wrong decisions: 0 for both.</p>
     <div class="abs" style="left:1160px;top:0;width:568px">
       <p class="k">Run 0 · <span style="color:var(--grey);font-weight:700">■ baseline</span> · <span style="color:var(--ink);font-weight:700">■ agent</span></p>
       <div style="margin-top:14px">
@@ -612,10 +615,10 @@ aside { display: none; }
       <path d="M40 104 L940 18" stroke="#ea5b0c" stroke-width="4" stroke-dasharray="12 8" fill="none" marker-end="url(#ah2)"/>
     </svg>
     <p class="abs k" style="left:40px;top:6px;width:520px">From weaker to stronger claims →</p>
-    <div class="abs" style="left:0;top:560px;width:240px;height:180px;background:var(--pale2);border:2px solid var(--line);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">No claim</p><p class="t2" style="margin-top:8px">S1, S2, S3: 2 runs faster, 2 slower. N1: 1 faster, 3 slower</p></div>
-    <div class="abs" style="left:252px;top:420px;width:240px;height:320px;background:var(--pale);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">Slower, all 4</p><p class="h" style="margin-top:12px;font-size:30px">3</p><p class="t2" style="margin-top:4px">L1, B2, B3</p></div>
-    <div class="abs" style="left:504px;top:280px;width:240px;height:460px;background:var(--dark2);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Faster, all 4</p><p class="h" style="margin-top:12px;font-size:30px;color:#ffffff">12</p><p class="t2" style="margin-top:4px;color:#ffffff">N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2</p></div>
-    <div class="abs" style="left:756px;top:140px;width:244px;height:600px;background:var(--acc);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Every run</p><p class="h" style="margin-top:12px;font-size:30px;color:#111111">+8 to 10 %</p><p class="t2" style="margin-top:4px;color:#111111">mean wafers/h, and 6 to 7 fewer faults that stop the tool</p></div>
+    <div class="abs" style="left:0;top:470px;width:240px;height:270px;background:var(--pale2);border:2px solid var(--line);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">No claim</p><p class="t2" style="margin-top:8px;font-size:23px">S1, S2, S3: 2 runs faster, 2 slower. N1: 1 faster, 3 slower</p></div>
+    <div class="abs" style="left:252px;top:350px;width:240px;height:390px;background:var(--pale);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">Slower, all 4</p><p class="h" style="margin-top:12px;font-size:30px">3</p><p class="t2" style="margin-top:4px">L1, B2, B3</p></div>
+    <div class="abs" style="left:504px;top:230px;width:240px;height:510px;background:var(--dark2);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Faster, all 4</p><p class="h" style="margin-top:12px;font-size:30px;color:#ffffff">12</p><p class="t2" style="margin-top:4px;color:#ffffff">N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2</p></div>
+    <div class="abs" style="left:756px;top:110px;width:244px;height:630px;background:var(--acc);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Every run</p><p class="h" style="margin-top:12px;font-size:30px;color:#111111">+8 to 10 %</p><p class="t2" style="margin-top:4px;color:#111111">mean wafers/h, and 6 to 7 fewer faults that stop the tool</p></div>
 
     <div class="abs" style="left:1050px;top:0;width:678px">
       <table class="tb" style="font-size:22px">
@@ -646,9 +649,9 @@ aside { display: none; }
       <p class="chip r">A · Repeated model failure</p>
       <p class="t2" style="margin-top:10px">All three chambers busy, t = 201 s, no fault active. The model gave an action that its own reason called not allowed (confidence 0.0 to 0.3), or no usable answer.</p>
       <div style="display:flex;gap:40px;margin-top:12px">
-        <div><p class="mid">19 of 32</p><p class="k">visits to that state, 4 runs</p></div>
-        <div><p class="mid">35 %</p><p class="k">of the agent's 54 pauses</p></div>
-        <div><p class="mid">120 s</p><p class="k">each, assumed (Estimate)</p></div>
+        <div><p class="mid">19 of 32</p><p class="k" style="margin-top:8px">visits to that state, 4 runs</p></div>
+        <div><p class="mid">35 %</p><p class="k" style="margin-top:8px">of the agent's 54 pauses</p></div>
+        <div><p class="mid">120 s</p><p class="k" style="margin-top:8px">each, assumed (Estimate)</p></div>
       </div>
       <p class="k" style="margin-top:10px">Cause unknown. The prompt was not changed for it: that would be tuning on the test set again.</p>
     </div>
@@ -677,7 +680,7 @@ aside { display: none; }
   <div class="rule"></div>
   <p class="lead">AI does a real job here: a language model takes every scheduling decision. Code, logs and a person stay in charge.</p>
   <div class="main">
-    <div class="abs" style="left:0;top:0;width:1728px;height:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+    <div class="abs" style="left:0;top:0;width:1728px;height:552px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
       <div class="card" style="padding:18px 22px">
         <p class="chip">AI tools used</p>
         <ul class="dots" style="margin-top:14px">
@@ -707,14 +710,14 @@ aside { display: none; }
         </ul>
       </div>
     </div>
-    <div class="abs panel" style="left:0;top:584px;width:1728px;height:156px;padding:16px 22px">
+    <div class="abs panel" style="left:0;top:568px;width:1728px;height:172px;padding:16px 22px">
       <p class="chip r">Limits</p>
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:12px">
-        <p class="t2">Simulation only, no hardware</p>
-        <p class="t2">Operator time 120 s per pause, assumed</p>
-        <p class="t2">1.9 s answer time not on the simulated clock</p>
-        <p class="t2">Prompt changed once after a test run of S2: optimistic</p>
-        <p class="t2">4 runs per scenario is still few</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">Simulation only, no hardware</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">Operator time 120 s per pause, assumed</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">1.9 s answer time not on the simulated clock</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">Prompt changed once after a test run of S2: optimistic</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">4 runs per scenario is still few</p>
       </div>
     </div>
   </div>
@@ -731,39 +734,45 @@ aside { display: none; }
     <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
       <div class="chev first">Now</div><div class="chev b2">Next</div><div class="chev lt">Advisor mode</div><div class="chev lt">Scheduler</div>
     </div>
-    <div class="abs" style="left:0;top:82px;width:1728px;height:658px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
-      <div class="card" style="border-color:var(--acc);padding:16px 20px">
-        <p class="chip">Done · simulation</p>
-        <img src="../screenshots/agent_decision_line_S3.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)">
-        <ul class="dots" style="margin-top:12px">
+    <div class="abs" style="left:0;top:86px;width:1728px;height:654px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div class="card fill" style="border-color:var(--acc);padding:16px 20px">
+        <div><p class="chip">Done · simulation</p>
+        <img src="../screenshots/agent_decision_line_S3.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
           <li>Simulator, agent and guardrail; 24 scenarios × 4 agent runs</li>
           <li>Replay demo and 3D showcase, no login</li>
           <li>A SECS/GEM host console already talks to the simulator</li>
         </ul>
+        <p class="k">Checked: 174 tests pass; every number has its source file.</p>
       </div>
-      <div class="card" style="padding:16px 20px">
-        <p class="chip o">Planned</p>
-        <ul class="dots" style="margin-top:14px">
+      <div class="card fill" style="padding:16px 20px">
+        <div><p class="chip o">Planned</p>
+        <img src="../figures/fig_throughput_agent_vs_baseline.png" alt="Throughput per scenario with the spread over 4 agent runs" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:contain;background:#ffffff;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
           <li>Charge the 1.9 s answer time on the simulated clock</li>
           <li>More than 4 runs per scenario</li>
           <li>Fault types the prompt has never seen</li>
         </ul>
+        <p class="k">Why: today's result is optimistic; the prompt was changed once after S2.</p>
       </div>
-      <div class="card" style="padding:16px 20px">
-        <p class="chip o">Planned</p>
-        <ul class="dots" style="margin-top:14px">
+      <div class="card fill" style="padding:16px 20px">
+        <div><p class="chip o">Planned</p>
+        <img src="../screenshots/operator_pause_lost_wafer_D2.png" alt="Replay page at D2: an operator pause with its logged reason" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
           <li>The agent proposes, the tool's own scheduler runs</li>
           <li>Engineers compare the two logs</li>
           <li>Connect through the SECS/GEM host console</li>
         </ul>
+        <p class="k">Today every pause is logged with its reason (D2 above), the record engineers would compare.</p>
       </div>
-      <div class="card" style="padding:16px 20px">
-        <p class="chip o">Planned</p>
-        <ul class="dots" style="margin-top:14px">
+      <div class="card fill" style="padding:16px 20px">
+        <div><p class="chip o">Planned</p>
+        <img src="../renders/cad_iso_open_1920x1080.png" alt="Render of the cluster tool with the lids open" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
           <li>The agent schedules; the hardware interlocks stay as they are</li>
           <li>Cover the dual-arm robot, serial flow and load-lock cycling</li>
         </ul>
-        <img src="../renders/cad_iso_open_1920x1080.png" alt="Render of the cluster tool with the lids open" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
+        <p class="k">Why: the simulator covers one single-arm robot with parallel flow only.</p>
       </div>
     </div>
   </div>
