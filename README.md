@@ -330,7 +330,9 @@ python -m wafer_agent.build_demo                  # rebuild docs/agent.html from
 python -m wafer_agent.live S2                     # one scenario live, operator pauses wait in the terminal
 ```
 
-Status 2026-12-20: baseline results are in `results/`; the agent has not been run against the model yet.
+Status 2026-12-20, 24 scenarios: agent 102.4 wafers/h mean against 93.3 for the baseline, 12 operator pauses against 16,
+282 against 285 wafers done, 0 wrong decisions each. Details and failure cases: `docs/project-intro.md`. Presentation
+assets: `presentation-assets/` (built by `tools/presentation/`).
 
 ## Run it
 

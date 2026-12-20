@@ -1,8 +1,8 @@
 # Project intro: a scheduling agent for a wafer handling robot
 
 YAI Singapore 2026/27, University division, AI Agents track. Solo entry.
-Status of this file: 2026-12-20. The agent has been built and tested with a stub; it has **not** been run against
-the model yet. The agent numbers below are marked "pending" until that run is done.
+Status of this file: 2026-12-20. Numbers come from one full harness run on that date (agent model Claude Opus 5.5,
+effort low, 983 model calls).
 
 ## Problem
 
@@ -42,30 +42,57 @@ logged with its reason.
   use).
 - One command: `python -m wafer_agent.harness`. Output: `results/results.csv`, `results/results.md`, three plots,
   and `results/wrong_decisions.md` with every wrong decision and pause.
-- 39 automated tests cover the environment, the guardrail, the baseline and the agent's plumbing (173 tests in the
+- 40 automated tests cover the environment, the guardrail, the baseline and the agent's plumbing (174 tests in the
   repository in total).
 
 ## Results
 
-Baseline, 24 scenarios (run on 2026-12-20):
+24 scenarios, 12 wafers each, run on 2026-12-20 (source: `results/summary.csv`):
 
 | | Baseline | Agent |
 |---|---|---|
-| Wafers done | 285 of 288 | pending |
-| Mean wafers per hour, all scenarios | 93.3 | pending |
-| Mean wafers per hour, no fault (N1 to N4) | 114.2 | pending |
-| Faults injected | 25 | 25 |
-| Recovered without operator | 9 | pending |
-| Tool stopped for operator | 16 | pending |
-| Operator pauses (avoidable) | 16 (13) | pending |
-| Wrong decisions | 0 | pending |
+| Wafers done | 285 of 288 | 282 of 288 |
+| Mean wafers per hour, all scenarios | 93.3 | 102.4 |
+| Mean wafers per hour, no fault (N1 to N4) | 114.2 | 125.0 |
+| Mean wafers per hour, 20 fault scenarios | 89.1 | 97.8 |
+| Robot idle time, mean | 62.7 % | 60.0 % |
+| Faults met | 25 | 24 |
+| Recovered without operator | 9 | 11 |
+| Contained (chamber taken out of use, production went on) | 0 | 4 |
+| Tool stopped for operator | 16 | 9 |
+| Operator pauses (avoidable) | 16 (13) | 12 (9) |
+| Wrong decisions (refused by guardrail or interlock) | 0 | 0 |
 
-The three wafers the baseline did not finish were lost from the blade (scenarios D1, D2, M3); no controller can
+What the numbers say:
+
+- The agent was faster in 16 scenarios, slower in 5 and equal in 3. Without faults it gains about 9 % because it
+  moves the robot to a chamber before the process ends; the baseline waits where it is.
+- It handled sensor misreads the baseline cannot: a single blade or chamber misread was cleared with a second
+  reading (B1, P1, P3), where the baseline always raises an alarm.
+- It finished fewer wafers: 3 wafers were lost from the blade in both cases, and the agent left 3 more inside
+  chambers it took out of use (S2, S3, M2). Those wafers wait for an operator after the run. In S2 the wafer would
+  have come free on a third pick, so taking the chamber out of use cost one wafer there.
+- It met 24 faults, not 25, because in M2 the chamber of the second fault was already out of use.
+
+Where the agent was wrong (all cases are kept in `results/wrong_decisions.md`):
+
+- Four times, in the same state (t = 201 s, all three chambers busy), the model answered with an action it called
+  not allowed in its own reason, with confidence 0.0 to 0.3, or gave no usable answer. The guardrail stopped the
+  tool each time (L2, S2, B2, B3). No fault was active. These are 4 of its 9 avoidable pauses.
+- S1: one stuck wafer. The baseline's single retry freed it; the agent asked the operator. Throughput 91.1 against
+  109.0 wafers per hour.
+- B2, B3, P2: a sensor that kept reading empty was taken for a lost wafer. Asking the operator is the safe answer
+  there, and it cost one pause each.
+- No proposal was refused for breaking a safety rule and the interlock never fired.
+
+The three wafers neither controller finished were lost from the blade (scenarios D1, D2, M3); no controller can
 finish those. A pause counts as avoidable when no wafer was lost and no interlock fired.
 
+Model use: 983 calls, mean answer time 1.9 s (wall clock, not on the simulated clock), about 6 US dollars at list
+price (estimate from the recorded token counts).
+
 For reference, the scheduler already in the simulator (backward rule with pre-positioning) reaches 126 wafers per
-hour on the 12-wafer, 60 s case where the baseline reaches 110. That gap is the room the agent has in the
-no-fault scenarios.
+hour on the 12-wafer, 60 s case where the baseline reaches 110. The agent reaches 124 on that case (N1).
 
 ## Known limits
 

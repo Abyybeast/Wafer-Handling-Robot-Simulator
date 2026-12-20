@@ -6,8 +6,8 @@ Status: 2026-12-20. This file is updated whenever a tool or model is added.
 
 | Tool | Model | Used for | Dates |
 |---|---|---|---|
-| Claude Code (desktop app) | Claude Fable 5.2 | Read the existing simulator, proposed the plan, wrote `wafer_agent/` (environment, faults, guardrail, baseline, agent, scenarios, harness, report, demo build, live mode), `web/agent.js`, `web/agent.src.html`, the tests, and first drafts of the four files in `docs/`. | 2026-12-20 |
-| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. **Not run yet**; no API credentials were on the machine on 2026-12-20. | pending |
+| Claude Code (desktop app) | Claude Fable 5.2 (a short part of the session ran on Claude Sonnet 5.5: answers about login and cost, no code) | Read the existing simulator, proposed the plan, wrote `wafer_agent/` (environment, faults, guardrail, baseline, agent, scenarios, harness, report, demo build, live mode), `web/agent.js`, `web/agent.src.html`, the tests, first drafts of the four files in `docs/`, and the presentation assets (`tools/presentation/`, `presentation-assets/`, `results/showcase/`: renders, figures, screenshots, GIF, slide outline). | 2026-12-20 |
+| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) and the published full run (983 calls). | 2026-12-20 |
 | Claude Code | not recorded in the repository (TO FILL IN by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
 No other AI tool has been used so far. No code was copied from another competition entry or project; the new
@@ -17,7 +17,7 @@ code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py` and `docs/`
 
 The agent is a language model that takes every scheduling decision at run time: it reads the tool state, picks
 the robot's next action, writes the one-line reason, and reports a confidence. The recordings in
-`results/runs/*_agent.json` will hold every prompt answer it gave.
+`results/runs/*_agent.json` hold every answer it gave, and `results/llm_cache.json` replays them.
 
 ## What I decided myself
 
@@ -45,11 +45,14 @@ each line up or rewrite it once checked):
 - The 24 scenarios and their fault parameters.
 - The default model (Claude Opus 5.5) and effort (`low`).
 - The definition of "avoidable pause" and "wrong decision".
-- The wording of the system prompt in `wafer_agent/agent.py`.
+- The wording of the system prompt in `wafer_agent/agent.py`, including the four fault facts added after the first test run.
+- Using the existing FreeCAD model with 3 process chambers for the renders instead of a new OpenSCAD model with 4.
+- Keeping the cache per scenario and discarding the first full run.
 
 ## How AI output was checked
 
-- 39 automated tests for the new code; all 173 tests in the repository pass.
+- 40 automated tests for the new code; all 174 tests in the repository pass.
+- Every agent pause in the published run was read one by one; the findings are in `docs/project-intro.md`.
 - The harness records every wrong decision and every pause with the truth-based judgement.
 - The replay page was opened in a browser and checked for console errors.
 - Not yet checked by me line by line: the code listed above. That review is part of my work before submission.

@@ -56,6 +56,51 @@ Open
 - Review the design choices listed in `docs/ai-tools-used.md` myself.
 - Confirm that this simulator is not part of another competition entry.
 
+## 2026-12-20, session 2: first agent runs, a discarded run, presentation assets
+
+Decided
+- Agent model: Claude Opus 5.5 at low effort. Credentials are read from the user environment; no key is in the
+  repository or the page.
+- After the first live run of S2 the agent called the operator for a stuck wafer. Added four facts about faults to
+  the system prompt (what a stuck wafer, a lost wafer, a misread and a late process are). Facts only, no recipe per
+  fault. The first recording is kept in `results/history/S2_agent_prompt1.json`.
+- The answer cache is now per scenario (the scenario id is part of the key).
+- Presentation renders use the project's own FreeCAD model with 3 process chambers, rendered with Blender 5.3,
+  not a new OpenSCAD model with 4 chambers. The pictures must show the tool the results come from.
+- The replay page takes deep links (`agent.html#sc=S3&pol=agent&t=260`), used for screenshots and for judges.
+
+Failed
+- The first full run (490 model calls, about 3 US dollars) was discarded for two reasons.
+  1. Bug in my fault layer: an operator pause cleared a stuck-wafer fault that had not happened yet, so in S2 and
+     S3 the fault never fired after an early pause. Fixed in `wafer_agent/env.py`, with a regression test.
+  2. The cache was shared across scenarios, so one low-confidence answer at t = 201 s was copied into seven
+     scenarios and counted seven times.
+  Its numbers, for the record only: agent 284 of 288 wafers, 101.9 wafers per hour, 15 pauses.
+- Two runs of S2 with the same prompt ended differently. One run per scenario cannot show the spread.
+- In the published run the model returned, four times in the same state, an action it called not allowed in its
+  own reason (confidence 0.0 to 0.3, or no usable answer). The guardrail paused the tool each time. Kept in the
+  results, cause unknown.
+- S1: the baseline beat the agent. One retry frees the wafer; the agent asked the operator.
+- First renders were overexposed and the cut through the chamber lids was jagged; fixed with lower light and a
+  flat cut plane. The 16:9 top view cropped PM2; widened.
+
+Changed
+- Edited: `wafer_agent/agent.py` (fault facts, cache key), `wafer_agent/harness.py`, `wafer_agent/env.py` (bug
+  fix), `tests/test_agent_env.py` (1 test), `web/agent.js` (deep links), the four files in `docs/`, `README.md`.
+- New: `tools/presentation/` (5 scripts), `presentation-assets/`, `results/showcase/` (4 JSON files),
+  `results/runs/*_agent.json`, `results/llm_cache.json`.
+- Numbers, published run, 24 scenarios: agent 102.4 wafers per hour against 93.3; 282 against 285 wafers done;
+  faults that stopped the tool 9 against 16; operator pauses 12 against 16; 0 wrong decisions each. 983 model
+  calls, mean answer time 1.9 s, about 6 US dollars (estimate from token counts).
+
+Open
+- Several runs per scenario to measure the spread.
+- Charge the model's answer time to the simulated clock.
+- Find out why the model fails in the all-chambers-busy state.
+- Slides 2 and 10 need my own input (an industry number with a source, and the About me text).
+- Review the design choices listed in `docs/ai-tools-used.md` myself.
+- Confirm that this simulator is not part of another competition entry.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

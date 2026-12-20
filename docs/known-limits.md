@@ -6,10 +6,18 @@ Status: 2026-12-20.
 
 - **No real hardware.** Robot, chambers and sensors are simulated (`wafer_sim/cluster.py` plus the fault layer in
   `wafer_agent/env.py`).
-- **The agent has not been run against the model yet.** Until `python -m wafer_agent.harness` has run with API
-  credentials, every statement about the agent's behaviour is a design intent, not a result.
-- **One run per scenario.** A language model can answer differently on another run. The published run is cached
-  (`results/llm_cache.json`) so it can be replayed exactly, but the spread between runs is not measured.
+- **The prompt was changed once after seeing a test scenario.** The first live run of S2 showed the agent calling
+  the operator for a stuck wafer. Four facts about faults were then added to the system prompt (for example: a
+  stuck wafer is not damaged and a later pick may free it). The scenarios used to tune and to test are the same
+  24, so the result is optimistic for unseen fault types. The first recording is kept in
+  `results/history/S2_agent_prompt1.json`.
+- **One run per scenario.** The model does not answer the same way twice: two runs of S2 with the same prompt
+  ended differently (one recovered the wafer, one took the chamber out of use). Each scenario keeps its own answer
+  cache (`results/llm_cache.json`) so the published run can be replayed exactly, but the spread between runs is not
+  measured. Differences of a few wafers per hour between agent and baseline in one scenario are within that spread.
+- **A repeated model failure.** In one state (all chambers busy, t = 201 s) the model returned an action it called
+  not allowed in its own reason, in 4 of the scenarios that reach that state. The guardrail catches it as low
+  confidence and pauses the tool, which is safe but costs 120 s. The cause is not understood.
 - **Dual-arm robot and serial flow** exist in the simulator and are not covered by the agent environment.
 - **Load-lock cycling** (venting, lot exchange, pump-down) is left out: 12 wafers fit in the two load locks.
 
@@ -41,7 +49,11 @@ Status: 2026-12-20.
 - "Avoidable pause" is judged from the simulator's truth: no wafer lost and no interlock. A cautious operator
   might still prefer some of those pauses.
 - "Contained" means production went on without one chamber and a wafer waits inside it. That still needs an
-  operator after the run.
+  operator after the run, and the wafer does not count as done: the agent finished 282 wafers, the baseline 285.
+- "Wrong decisions" counts refused proposals and interlock hits only. A low-confidence answer that pauses a healthy
+  tool is counted as an avoidable pause, not as a wrong decision. Read the two numbers together.
+- An earlier version of the fault layer let an operator pause remove a stuck-wafer fault that had not happened
+  yet. It was found in the first full run, fixed, and covered by a test; that run was discarded.
 
 ## Limits of the guardrail
 
@@ -55,5 +67,5 @@ Status: 2026-12-20.
 ## Cost and dependence
 
 - Live agent runs need Anthropic API credentials and network access. The replay page does not.
-- Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). They will be reported after
-  the first full run.
+- Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). Measured on 2026-12-20: 983 calls for 24 scenarios, mean answer time 1.9 s,
+  about 6 US dollars at list price (estimate from token counts).
