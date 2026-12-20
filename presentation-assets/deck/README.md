@@ -44,9 +44,9 @@ template is used.
 
 ## To fill in before submission
 
-- `[Your name]`, `[University]`, `[University · study programme]`, `[One line: why wafer handling]` and `[Photo]`
-  on slides 1 and 20, and the speaker notes of slide 20.
-- Slide 18: the model used for the earlier simulator (`[TO FILL IN]`, same gap as in `docs/ai-tools-used.md`).
+- `[University]`, `[University · study programme]`, `[One line: why wafer handling]` and `[Photo]` on slides 1
+  and 20, and the same gaps in the speaker notes of slide 20. The name comes from the author credits in the
+  repository.
 - Speaker notes of slide 4: one industry number on tool downtime or operator load, with its source, if wanted.
   None is in the project files, so the slide has none.
 
