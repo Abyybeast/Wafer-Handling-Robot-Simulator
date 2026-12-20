@@ -1,6 +1,6 @@
 """Render the cluster tool from the project's CAD meshes (cad/mesh/parts.json, exported from the FreeCAD model).
 
-Run:  blender -b -P tools/presentation/render_cad.py -- [--turntable]
+Run:  blender -b -P tools/presentation/render_cad.py -- [--turntable <dir> | --top | --hero]
 Writes PNGs to presentation-assets/renders/ and per-part STL (assembled positions, metres) to presentation-assets/cad/.
 The arm pose is a display pose: facing PM2 (90 deg) at 75 % of the station reach, with one wafer on the blade.
 """
@@ -185,6 +185,22 @@ if "--turntable" in ARGS:
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
     sc.render.filepath = os.path.join(ARGS[ARGS.index("--turntable") + 1], "f_")
     bpy.ops.render.render(animation=True)
+elif "--hero" in ARGS:
+    # one presentation hero image: lids open, low three-quarter view toward PM2, focus on the wafer on the blade
+    sc = build(True)
+    world = sc.world.node_tree.nodes["Background"]
+    world.inputs[1].default_value = 0.35
+    ld = bpy.data.lights.new("rim", "AREA"); ld.energy = 180; ld.size = 3; ld.color = (0.85, 0.9, 1.0)
+    lo = bpy.data.objects.new("rim", ld); lo.location = (-2.5, 3.5, 2.2)
+    sc.collection.objects.link(lo)
+    lo.rotation_euler = (Vector((0, 0, 0)) - Vector(lo.location)).to_track_quat("-Z", "Y").to_euler()
+    focus = (REACH * math.cos(PHI), REACH * math.sin(PHI), META["z_tp_m"])
+    cam = camera(sc, (2.45, -2.25, 1.75), (0.0, 0.12, -0.28), lens=30)
+    cam.data.dof.use_dof = True
+    cam.data.dof.focus_distance = (Vector(focus) - cam.location).length
+    cam.data.dof.aperture_fstop = 4.0
+    sc.cycles.samples = 160
+    shot(sc, "cad_hero_1920x1080", (1920, 1080))
 elif "--top" in ARGS:
     sc = build(True)
     camera(sc, (0, 0.05, 8), (0, 0.05, 0), ortho=4.6)

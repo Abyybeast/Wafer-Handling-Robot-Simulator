@@ -1,4 +1,6 @@
-"""Presentation figures from the harness output (results/results.csv, results/runs/*.json), MATLAB look.
+"""Presentation figures from the harness output, MATLAB look. Agent values are the mean over every full agent run
+(run 0 in results/results.csv, repeats in results/repeats/r*/results.csv) with the min-max range as error bars; the
+baseline is deterministic (one run). Timelines use one recording (results/runs/*.json).
 Writes PNG (300 dpi) and SVG to presentation-assets/figures/.   Usage: python tools/presentation/make_figures.py [--run S2]"""
 import csv
 import json
@@ -35,6 +37,26 @@ def rows():
     return rs
 
 
+def agent_runs(rs):
+    """List of {scenario: row} per full agent run: run 0 from results.csv, then results/repeats/r*/results.csv."""
+    runs = [{r["scenario"]: r for r in rs if r["policy"] == "agent"}]
+    for d in sorted((RES / "repeats").glob("r*")):
+        f = d / "results.csv"
+        if f.exists():
+            with open(f, newline="", encoding="utf-8") as fh:
+                run = {}
+                for r in csv.DictReader(fh):
+                    for k, v in r.items():
+                        try:
+                            r[k] = float(v)
+                        except (TypeError, ValueError):
+                            pass
+                    run[r["scenario"]] = r
+            if len(run) == len(runs[0]):
+                runs.append(run)
+    return runs
+
+
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.png", dpi=300)
@@ -43,49 +65,62 @@ def save(fig, name):
     print("wrote", name)
 
 
-def per_scenario(rs, key, ylabel, title, name, box_title):
+def per_scenario(rs, runs, key, ylabel, title, name, box_title):
     ids = list(dict.fromkeys(r["scenario"] for r in rs))
+    n = len(runs)
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw=dict(width_ratios=[4.2, 1]))
-    for j, pol in enumerate(("baseline", "agent")):
-        d = {r["scenario"]: r[key] for r in rs if r["policy"] == pol}
-        ax.bar([i + (j - 0.5) * 0.4 for i in range(len(ids))], [d.get(i, 0) for i in ids], 0.4, color=COLOR[pol], edgecolor="#262626", linewidth=0.5, label=LABEL[pol])
+    base = {r["scenario"]: r[key] for r in rs if r["policy"] == "baseline"}
+    ax.bar([i - 0.2 for i in range(len(ids))], [base[i] for i in ids], 0.4, color=COLOR["baseline"], edgecolor="#262626", linewidth=0.5, label=LABEL["baseline"])
+    vals = [[run[i][key] for run in runs] for i in ids]
+    mean = [sum(v) / n for v in vals]
+    err = [[m - min(v) for m, v in zip(mean, vals)], [max(v) - m for m, v in zip(mean, vals)]]
+    ax.bar([i + 0.2 for i in range(len(ids))], mean, 0.4, yerr=err, capsize=2.5, error_kw=dict(elinewidth=0.9, ecolor="#262626"),
+           color=COLOR["agent"], edgecolor="#262626", linewidth=0.5, label=f"{LABEL['agent']}, mean of {n} runs, bar = min to max")
     ax.set_xticks(range(len(ids))); ax.set_xticklabels(ids); ax.set_xlim(-0.7, len(ids) - 0.3)
     ax.set_xlabel("Scenario (N no fault, L late, S stuck, D lost wafer, B blade sensor, P chamber sensor, M mixed)")
     ax.set_ylabel(ylabel); ax.set_title(title)
-    ax.set_ylim(0, 1.2 * max(r[key] for r in rs)); ax.legend(loc="upper right", ncol=2)
-    data = [[r[key] for r in rs if r["policy"] == p] for p in ("baseline", "agent")]
-    bp = bx.boxplot(data, widths=0.55, patch_artist=True, medianprops=dict(color="#262626"), flierprops=dict(marker="o", markersize=3))
-    for patch, p in zip(bp["boxes"], ("baseline", "agent")):
-        patch.set_facecolor(COLOR[p]); patch.set_alpha(0.85)
-    bx.set_xticks([1, 2]); bx.set_xticklabels(["Baseline", "Agent"]); bx.set_title(box_title)
-    bx.set_ylim(ax.get_ylim())
-    for i, v in enumerate(data):
-        m = sum(v) / len(v)
-        bx.plot(i + 1, m, marker="D", color="white", markeredgecolor="#262626", markersize=6, zorder=5)
-        bx.annotate(f"mean {m:.1f}", (i + 1, m), textcoords="offset points", xytext=(0, 9), ha="center", fontsize=8)
+    top = max(max(base.values()), max(max(v) for v in vals))
+    ax.set_ylim(0, 1.22 * top); ax.legend(loc="upper right", ncol=2)
+    bm = sum(base.values()) / len(base)
+    am = [sum(run[i][key] for i in ids) / len(ids) for run in runs]
+    bx.plot([1], [bm], "o", color=COLOR["baseline"], markeredgecolor="#262626", markersize=8)
+    bx.plot([2] * n, am, "o", color=COLOR["agent"], markeredgecolor="#262626", markersize=7, alpha=0.9)
+    bx.annotate(f"{bm:.1f}", (1, bm), textcoords="offset points", xytext=(10, -3), fontsize=8)
+    bx.annotate(f"{min(am):.1f} to {max(am):.1f}", (2, max(am)), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=8)
+    bx.set_xticks([1, 2]); bx.set_xticklabels(["Baseline\n(1 run)", f"Agent\n({n} runs)"]); bx.set_xlim(0.5, 2.5)
+    bx.set_title(box_title); bx.set_ylabel("mean over 24 scenarios")
+    lo, hi = min([bm] + am), max([bm] + am)
+    bx.set_ylim(lo - 0.25 * (hi - lo) - 1, hi + 0.35 * (hi - lo) + 1)
     fig.tight_layout()
     save(fig, name)
 
 
-def recovery(rs):
+def recovery(rs, runs):
     groups = [g for g in GROUP if g != "normal" and any(r["group"] == g for r in rs)]
     panels = [("recovered", "Faults recovered without operator"), ("needed_operator", "Faults that stopped the tool for the operator"),
               ("operator_pauses", "Operator pauses (all sources)"), ("wrong_decisions", "Wrong decisions (refused or interlocked)")]
+    n = len(runs)
     fig, axs = plt.subplots(2, 2, figsize=(12, 6.6), sharex=True)
     for ax, (key, title) in zip(axs.flat, panels):
-        top = 1
-        for j, pol in enumerate(("baseline", "agent")):
-            v = [sum(r[key] for r in rs if r["policy"] == pol and r["group"] == g) for g in groups]
-            b = ax.bar([i + (j - 0.5) * 0.38 for i in range(len(groups))], v, 0.38, color=COLOR[pol], edgecolor="#262626", linewidth=0.5, label=LABEL[pol])
-            ax.bar_label(b, fmt="%d", fontsize=8, padding=1)
-            top = max(top, max(v))
-        ax.set_title(title); ax.set_ylim(0, top * 1.3 + 0.5); ax.set_ylabel("count")
+        vb = [sum(r[key] for r in rs if r["policy"] == "baseline" and r["group"] == g) for g in groups]
+        b = ax.bar([i - 0.19 for i in range(len(groups))], vb, 0.38, color=COLOR["baseline"], edgecolor="#262626", linewidth=0.5, label=LABEL["baseline"])
+        ax.bar_label(b, fmt="%d", fontsize=8, padding=1)
+        va = [[sum(r[key] for r in run.values() if r["group"] == g) for run in runs] for g in groups]
+        m = [sum(v) / n for v in va]
+        x = [i + 0.19 for i in range(len(groups))]
+        ax.bar(x, m, 0.38, yerr=[[a - min(v) for a, v in zip(m, va)], [max(v) - a for a, v in zip(m, va)]], capsize=2.5,
+               error_kw=dict(elinewidth=0.9, ecolor="#262626"), color=COLOR["agent"], edgecolor="#262626", linewidth=0.5,
+               label=f"{LABEL['agent']}, mean of {n} runs, bar = min to max")
+        for xi, a, v in zip(x, m, va):
+            ax.annotate(f"{min(v):g}-{max(v):g}" if min(v) != max(v) else f"{a:g}", (xi, max(v)), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=7.5)
+        top = max([1] + vb + [max(v) for v in va])
+        ax.set_title(title); ax.set_ylim(0, top * 1.35 + 0.5); ax.set_ylabel("count")
         ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
         ax.set_xticks(range(len(groups)))
-        n = [sum(r["faults"] for r in rs if r["policy"] == "baseline" and r["group"] == g) for g in groups]
-        ax.set_xticklabels([f"{GROUP[g]}\n({int(k)} injected)" for g, k in zip(groups, n)], fontsize=8)
-    axs[0, 0].legend(loc="upper right")
-    fig.suptitle("Error handling per fault type, 20 fault scenarios, same seeds for both controllers", fontweight="bold")
+        k = [sum(r["faults"] for r in rs if r["policy"] == "baseline" and r["group"] == g) for g in groups]
+        ax.set_xticklabels([f"{GROUP[g]}\n({int(c)} injected)" for g, c in zip(groups, k)], fontsize=8)
+    axs[0, 0].legend(loc="upper right", fontsize=8)
+    fig.suptitle(f"Error handling per fault type, 20 fault scenarios, same seeds for both controllers, agent over {n} runs", fontweight="bold")
     fig.tight_layout()
     save(fig, "fig_recovery_by_fault_type")
 
@@ -140,10 +175,12 @@ def timeline(sc, pol="agent"):
 
 if __name__ == "__main__":
     rs = rows()
-    per_scenario(rs, "wph", "Throughput (wafers per hour)", "Throughput per scenario, 12 wafers, operator time (assumed 120 s per pause) included",
-                 "fig_throughput_agent_vs_baseline", "All 24 scenarios")
-    per_scenario(rs, "robot_idle_pct", "Robot idle time (% of run time)", "Robot idle time per scenario", "fig_robot_idle_agent_vs_baseline", "All 24 scenarios")
-    recovery(rs)
+    runs = agent_runs(rs)
+    print(len(runs), "agent runs")
+    per_scenario(rs, runs, "wph", "Throughput (wafers per hour)", "Throughput per scenario, 12 wafers, operator time (assumed 120 s per pause) included",
+                 "fig_throughput_agent_vs_baseline", "Mean per run")
+    per_scenario(rs, runs, "robot_idle_pct", "Robot idle time (% of run time)", "Robot idle time per scenario", "fig_robot_idle_agent_vs_baseline", "Mean per run")
+    recovery(rs, runs)
     for sc in (sys.argv[sys.argv.index("--run") + 1].split(",") if "--run" in sys.argv else ["S2"]):
         for pol in ("agent", "baseline"):
             if (RES / "runs" / f"{sc}_{pol}.json").exists():
