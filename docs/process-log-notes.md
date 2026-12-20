@@ -1,0 +1,288 @@
+# Process log notes
+
+Raw dated notes for my process log. One entry per work session: what was decided, what failed, what changed.
+
+## 2026-12-20 (session 1: plan, environment, baseline, guardrail, harness, demo page)
+
+Decided
+- Build the agent as a new package `wafer_agent/` that wraps `wafer_sim.cluster.ClusterTool` by composition.
+  `cluster.py` was not edited. Reason: the existing scheduler and its 134 tests stay untouched.
+- Scope of the first version: single-arm robot, parallel flow, 12 wafers, no load-lock cycling.
+- Keep three pictures apart: truth (simulator), tracking (what the controller believes from its commands) and
+  sensors (wafer-present readings that can be wrong). A fault is whatever makes them disagree.
+- Tie every fault to the n-th process of a chamber instead of to a clock time, so the agent and the baseline meet
+  the same fault on the same wafer even when their schedules differ.
+- The agent picks from a broad list of commands and a separate code guardrail refuses the unsafe ones. A refused
+  proposal counts as a wrong decision. Reason: this makes the agent's mistakes visible instead of hiding them
+  behind a list that only contains safe moves.
+- The model gets the mechanics of each action and the guardrail rules, and no recovery recipe per fault.
+- Make the baseline fair: it passes through the same guardrail, retries a stuck pick once, and raises an alarm on
+  any other disagreement instead of crashing a wafer.
+- Model output as JSON with a schema (action, reason, confidence). Forced tool choice is not available on the
+  default model, so structured output is used.
+- One forced move (a processed wafer on the blade goes back to its load lock) is made without a model call and is
+  shown as "auto" in the log.
+- Replay page is self-contained and draws its own top view. Reason: the existing `web/view.js` needs a full
+  JavaScript `ClusterTool`; a recording player is smaller than a shim around it. `web/plot.js` and `web/app.css`
+  are reused so the look matches the simulator page.
+
+Failed or went differently than expected
+- No API credentials on the machine, so the agent was not run. Everything about the agent is tested with a stub
+  only. The results table has baseline numbers and "pending" for the agent.
+- First run of the test for a permanently stuck wafer failed: the baseline tried to unload a chamber that had been
+  taken offline, got refused three times and called the operator. Fixed by letting the baseline ignore offline
+  chambers.
+- The baseline reaches 110 wafers per hour on the plain 60 s case; the simulator's own scheduler reaches 126.
+  The baseline is weaker than I expected because it never pre-positions the robot. Kept as is and written down in
+  the limits.
+- Late processes do not separate the two controllers: a first-come-first-served rule simply waits, and that
+  works. The late group (L1 to L4) will probably show no gain for the agent. Kept in the scenario set anyway.
+- A lost wafer and a dead blade sensor cannot be told apart from the data the controller has. Both end in an
+  operator pause for any policy. Written down as a limit instead of being hidden.
+- The legend of the throughput plot covered the bars; moved to the top with head room.
+- On the page, the pause banner covered a chamber label and the decision log did not scroll to the current line.
+  Both fixed after looking at a screenshot.
+
+Changed
+- New: `wafer_agent/` (12 files), `web/agent.js`, `web/agent.src.html`, `docs/agent.html`,
+  `tests/test_agent_env.py`, `tests/test_agent_policy.py`, `results/`, four files in `docs/`.
+- Edited: `requirements.txt` (anthropic), `.gitignore` (live recordings).
+- Numbers: 173 tests pass. Baseline over 24 scenarios: 285 of 288 wafers, 25 faults, 9 recovered, 16 operator
+  pauses of which 13 avoidable, 0 wrong decisions.
+
+Open
+- Run the agent on all 24 scenarios once credentials are set, then fill the "pending" cells.
+- Decide the model. Default is Claude Opus 5.5 at low effort.
+- Review the design choices listed in `docs/ai-tools-used.md` myself.
+- Confirm that this simulator is not part of another competition entry.
+
+## 2026-12-20, session 2: first agent runs, a discarded run, presentation assets
+
+Decided
+- Agent model: Claude Opus 5.5 at low effort. Credentials are read from the user environment; no key is in the
+  repository or the page.
+- After the first live run of S2 the agent called the operator for a stuck wafer. Added four facts about faults to
+  the system prompt (what a stuck wafer, a lost wafer, a misread and a late process are). Facts only, no recipe per
+  fault. The first recording is kept in `results/history/S2_agent_prompt1.json`.
+- The answer cache is now per scenario (the scenario id is part of the key).
+- Presentation renders use the project's own FreeCAD model with 3 process chambers, rendered with Blender 5.3,
+  not a new OpenSCAD model with 4 chambers. The pictures must show the tool the results come from.
+- The replay page takes deep links (`agent.html#sc=S3&pol=agent&t=260`), used for screenshots and for judges.
+
+Failed
+- The first full run (490 model calls, about 3 US dollars) was discarded for two reasons.
+  1. Bug in my fault layer: an operator pause cleared a stuck-wafer fault that had not happened yet, so in S2 and
+     S3 the fault never fired after an early pause. Fixed in `wafer_agent/env.py`, with a regression test.
+  2. The cache was shared across scenarios, so one low-confidence answer at t = 201 s was copied into seven
+     scenarios and counted seven times.
+  Its numbers, for the record only: agent 284 of 288 wafers, 101.9 wafers per hour, 15 pauses.
+- Two runs of S2 with the same prompt ended differently. One run per scenario cannot show the spread.
+- In the published run the model returned, four times in the same state, an action it called not allowed in its
+  own reason (confidence 0.0 to 0.3, or no usable answer). The guardrail paused the tool each time. Kept in the
+  results, cause unknown.
+- S1: the baseline beat the agent. One retry frees the wafer; the agent asked the operator.
+- First renders were overexposed and the cut through the chamber lids was jagged; fixed with lower light and a
+  flat cut plane. The 16:9 top view cropped PM2; widened.
+
+Changed
+- Edited: `wafer_agent/agent.py` (fault facts, cache key), `wafer_agent/harness.py`, `wafer_agent/env.py` (bug
+  fix), `tests/test_agent_env.py` (1 test), `web/agent.js` (deep links), the four files in `docs/`, `README.md`.
+- New: `tools/presentation/` (5 scripts), `presentation-assets/`, `results/showcase/` (4 JSON files),
+  `results/runs/*_agent.json`, `results/llm_cache.json`.
+- Numbers, published run, 24 scenarios: agent 102.4 wafers per hour against 93.3; 282 against 285 wafers done;
+  faults that stopped the tool 9 against 16; operator pauses 12 against 16; 0 wrong decisions each. 983 model
+  calls, mean answer time 1.9 s, about 6 US dollars (estimate from token counts).
+
+Open
+- Several runs per scenario to measure the spread.
+- Charge the model's answer time to the simulated clock.
+- Find out why the model fails in the all-chambers-busy state.
+- Slides 2 and 10 need my own input (an industry number with a source, and the About me text).
+- Review the design choices listed in `docs/ai-tools-used.md` myself.
+- Confirm that this simulator is not part of another competition entry.
+
+## 2026-12-20, session 3: three repeat runs
+
+Decided
+- Run the agent 3 more times on all 24 scenarios (`python -m wafer_agent.repeat run <k>`), each with its own
+  answer cache, and report the published run as run 0 of 4. No run is dropped and the published run stays as it is.
+- Do not change the prompt or the answer format to remove the t = 201 s failure. It stays as a finding.
+
+Failed
+- The published run turned out to be the best of four. Its no-fault mean of 125.0 wafers per hour does not hold:
+  118.2 to 118.3 in the three repeats, because the agent paused a healthy tool in N1 in each of them.
+- The all-chambers-busy failure is common: 19 of 32 visits to that state over 4 runs, 35 % of all agent pauses.
+- S1, S2 and S3 are 2 runs faster and 2 runs slower than the baseline. No claim for stuck wafers per scenario.
+
+Changed
+- New: `wafer_agent/repeat.py`, `results/repeats/` (spread.md, spread.csv, spread_runs.csv, per-run results and
+  pauses; recordings are kept local).
+- Numbers over 4 runs: 100.7 to 102.4 wafers per hour against 93.3; 282 to 285 wafers done against 285; pauses 12
+  to 15 against 16; faults that stopped the tool 9 to 10 against 16; 0 wrong decisions in every run. 2,968 model
+  calls for the repeats, about 18 US dollars (estimate).
+
+Open
+- Test the guess that asking for the reason before the action removes the failure, on scenarios that are not in
+  the test set.
+
+## 2026-12-20 to 2026-12-21, session 4: showcase page, hero render, slide captures
+
+Decided
+- Build one more page, `docs/showcase.html`, that shows the tool in a fab bay: the CAD model in 3D with tags, the
+  KPIs over 4 runs, a 7-step walkthrough of the recorded run S3, the wafer flow diagram, a wafer balance per unit,
+  equipment sheets, every input value with its source, and a report tab. It reads `results/showcase/*.json` and the
+  CAD meshes and adds no model of its own (`tools/showcase/build_showcase.py`).
+- Draw the 3D view with plain WebGL. three.js is not in the repository, and the page must open offline without
+  loading code from the web.
+- The room around the tool (neighbour tools, walls, a person for scale) is illustrative and says so on the page. Its
+  sizes are in `tools/showcase/scene.json`.
+- Rewrite every on-screen text in plain English (no-ai-slop rules) and check that no text overlaps.
+- Add a hero render of the CAD model (`presentation-assets/renders/cad_hero_1920x1080.png`).
+
+Failed
+- The first build stayed on "Loading the CAD model": the data block had the id `data`, the same as the Data tab.
+  Renamed to `payload`.
+- The first flow diagram had a box over a label and two labels over each other. Boxes and labels moved.
+- The overlap check first reported 223 overlaps in walkthrough steps 3 to 7. They were log rows hidden inside the
+  scroll box. The check now clips text to its scroll box; after that, 25 real overlaps were left on phone width (the
+  scenario names under the throughput chart). The chart now scrolls sideways below 700 px.
+- Dimension labels in the 3D view could cover each other. Each label now looks for a free spot along its line and
+  is left out if there is none.
+- A link such as `#about` scrolled the page title out of view, because the sections had the same ids as the
+  links. Sections are now `tab-<name>`. Headless Chrome also left the page top blank after such a jump, so the
+  capture script passes the view as `?route=`.
+- The test run in `tools/showcase/verify.py` stalled for 30 minutes while pytest wrote into a pipe. It now writes
+  to a temporary file, with a 15-minute limit.
+
+Changed
+- New: `tools/showcase/` (scene.json, build_showcase.py, showcase.src.html, showcase.js, verify.py,
+  capture_showcase.py, overlap_check.js), `docs/showcase.html`, `results/showcase/verification.json`,
+  `presentation-assets/showcase/` (30 PNGs, 15 views at 1920 x 1080 and 1080 x 1080, 7.3 MB).
+- Page: 1,792 kB, 130,256 triangles in 46 meshes, not decimated. Checks shown on the page: 18 of 18 balances close,
+  30 of 30 flow totals match the balance, 8 of 8 equipment values match `wafer_sim/data/params.json`, 174 tests
+  pass. Values shown: 213 simulation, 149 design, 2 derived, 13 estimate, 8 illustrative.
+- Text overlap check over 19 views: 0 overlaps at 1440 x 900, 1024 x 768 and 390 x 844.
+
+Open
+- The claude.ai copy of the page is private until I share it, and I have not opened it there yet. For the judges,
+  the file in `docs/` (or GitHub Pages) opens without login.
+- The 13 estimates are listed on the Data tab with what would confirm each one.
+
+## 2026-12-21, session 5: design review of the showcase and replay pages
+
+Decided
+- Review both pages with the `unslop-anything` skill (code detector, page probe in Chrome, screenshots at 1440,
+  1024 and 390 px in light and dark), fix what it found at the source, and keep the look: the lab's product style
+  for the showcase, the MATLAB look for the replay page.
+
+Failed
+- My first contrast pass ran with the browser in dark mode and reported 0 failures. A second read of the
+  screenshots found the grey notes too light in light mode: 3.1 to 3.7:1. Re-measured in light mode, orange and green
+  used as text also failed (2.9 to 3.4:1). Every pass now runs in both modes.
+- The first push of `yai-agent` was refused by GitHub push protection: it read a "Tencent Cloud Secret ID" in
+  `docs/showcase.html`. There was no key. The base64 text of the 3D meshes held 13 runs of `AKID` plus 32 letters
+  and digits, the shape of that key. The build now puts a space after every 16 base64 characters (`atob()` skips
+  them, the page grows from 1,795 to 1,891 kB) and stops if the page holds any key-shaped string. The three local
+  commits that contained the page were rewritten the same way before the push, so no commit on GitHub holds the run.
+- At 1,305 px the sixth KPI card sat alone on a second row. The KPI row is now 6 cards wide, 3 below 1,240 px and 2
+  below 600 px.
+
+Changed
+- Showcase: unit tags show their state by shape as well as colour (circle running, ring idle, diamond out of use,
+  square operator pause) and in words for screen readers; the red part of the fault and pause bars is hatched; a tap
+  on a number or bar shows its source (tooltips need a mouse); grey text #8a847c to #6f6a63 in light mode, and
+  darker text shades of orange, green and red; on a phone, two KPI cards per row (the 3D view moved up from 2,213 px
+  to 882 px) and the open tab stays in view; tags 25 px tall.
+- Replay page: text blue #0072bd to #0062a3 (4.44 to 5.6:1), the title is a heading, controls 24 px tall, a focus
+  ring, the file name of an opened recording no longer cut off.
+- Checks: 0 contrast failures on all 8 tabs in light and dark; 0 text overlaps over 19 views at 1440, 1024 and 390
+  px; 174 tests pass; the 30 slide captures were taken again.
+
+Open
+- The 3D tags still sit over the model where it fills the view; moving them to the margins would change the scene
+  layout, so I left it for now.
+- The interactive simulator page (`docs/index.html`, older than the competition) was not changed.
+
+## 2026-12-21, session 6: pitch deck
+
+Decided
+- Build the deck as HTML with the `pitch-deck-builder` skill and export PDF and PPTX, instead of the Claude Slides
+  artifact started earlier (that artifact holds only a cover and is not used).
+- Follow the story flow of the slide template I picked (cover, contents, hub, cycle, stack, timeline, staircase,
+  roadmap, three columns) and the white and royal-blue theme, at most 20 slides. No image or text of the template
+  is used.
+- Every number comes from `results/` or `docs/`, with the file in the slide footer. Where the strict count gives 17
+  faster and 7 slower scenarios, the deck uses the 16 faster, 5 slower and 3 about equal of `docs/project-intro.md`.
+
+Failed
+- The slide checker passed all 20 slides on the first run, but the contact sheet showed three problems it cannot
+  see: a large "AI" behind the cover title, the cover's event line 0 px below the KPI boxes (the column was 28 px
+  taller than its 930 px box), and the WHY NOW numbers on slide 4 wrapping onto two lines. All three fixed.
+
+Changed
+- New: `presentation-assets/deck/deck.html` (20 slides with speaker notes), two crops of the showcase 3D view, and
+  a README. Exports in `presentation-assets/deck/export/` (git-ignored): PDF 20 pages, PPTX 20 slides with notes.
+- Checks: 20 of 20 slides `ok`, smallest text 20 px; PDF pages 1, 10, 16 and 20 rendered and compared with the
+  slide images.
+- Later the same day I changed the theme to orange, black and white. Red stays for faults and pauses only. In the
+  drawn bars on slide 15 the agent is black and the baseline grey, because the MATLAB plots beside them already use
+  orange for the baseline. Orange text under 24 px uses #c2410c (5.2:1 on white). Checks again: 20 of 20 slides
+  `ok`, 0 contrast failures, PDF 20 pages, PPTX 20 slides with notes. The blue export is kept in
+  `export/v01_blue/`.
+
+Open
+- Name, university, photo and the slide 20 notes are placeholders; the model of the earlier simulator is still
+  "TO FILL IN".
+- The speaker notes are drafts to rewrite in my own words.
+
+## 2026-12-21, session 7: deck fill pass and submission folder
+
+Checked
+- The earlier simulator: nothing in the repository mentions another competition (its README calls it a portfolio
+  piece). Its commits run from 2026-12-02 to 2026-12-12, inside the window of 19 Oct 2026 to 9 Jan 2027. Whether it
+  was entered anywhere else is mine to confirm.
+- Syncthing on this laptop shares one folder, `D:\handoff`. The project folder is not synced, and nothing was sent
+  there.
+- VacuumGuard is a separate folder and repository. Of 822 tracked files here and 142 there, the only shared content
+  is an empty `__init__.py`; the two share no commit.
+- The model behind the earlier simulator: 26 of its 38 non-merge commits (2026-12-02 to 2026-12-11) carry the
+  `Co-Authored-By: Claude Opus 5.5` trailer, 20 of them from one Claude Code web session. The other 12 carry no
+  trailer; `docs/ai-tools-used.md` says so.
+
+Decided
+- Delete the half-finished Claude Slides artifact (a cover only).
+- Fill the author name from the credits already in the repository; university, study programme, photo and the
+  "why wafer handling" line stay mine to write.
+- Text on the slides fills the slide: body 26 to 28 px instead of 22 to 24, every box spread over its height, and
+  the three empty columns of the roadmap filled with an existing image and the reason for each step.
+- The submission folder is built by a script from files already in the repository, next to the repository and
+  outside git: `../submission/Wafer_Robot_AI_Agent_YAI_2026-27/` and its zip.
+
+Failed
+- Spreading the three cards of slide 18 over their height left a gap of about 100 px between each label and its
+  list; the cards went back to top-aligned text at 25 px. The two flow cards of slide 5 at 250 px cut their last
+  line; they are now 292 px.
+- The first placeholder scan of the script also matched the plain words "to write the agent code". The capital
+  markers (TO FILL IN, TO WRITE, TO ADD) now match in capitals only.
+- `docs/demo.mp4` turned out to be the video of the older simulator (worn pads on a dual-arm robot), not of the
+  agent, so it is not in the package. There is no narrated video of the agent yet; the package has the S3 clip.
+
+Changed
+- `tools/make_submission.py`: copies the deck PDF and PPTX, `docs/agent.html`, `docs/showcase.html`, the S3 clip,
+  the results tables and five figures, prints the four documents to PDF with Chrome, writes a README with the
+  headline numbers read from `results/summary.csv` and the list of open placeholders, and zips it all (19.2 MB). It
+  refuses to write inside the repository or a Syncthing folder.
+- Checks: deck 20 of 20 slides `ok`, smallest text 20 px, 0 contrast failures, PDF 20 pages, PPTX 20 slides with
+  notes. Both demo pages opened from the package with the network off: 0 requests outside the file, 0 errors.
+  `python -m wafer_agent.harness --replay --only S3 --policy agent` reproduced 101.34 wafers/h without an API call.
+
+Open
+- University, study programme, photo, the slide 4 industry number, the slide 20 notes and the reflection below;
+  confirming the 12 commits without a trailer; the speaker notes in my own words. Then rebuild the folder.
+- A narrated demo video of the agent, if the competition asks for one.
+- Pushing these commits, merging pull request 7 and turning on GitHub Pages wait for my go-ahead.
+
+## Reflection (to write at the end)
+
+Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
+what I would change in the guardrail; what the assumed operator time does to the result.

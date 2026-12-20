@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wafer robot AI scheduling agent - YAI Singapore 2026/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111111; --body: #1d1d1d; --mut: #555555; --acc: #ea5b0c; --acc-t: #c2410c; --dark2: #2e2e2e; --pale: #fef4ec;
+  --pale2: #f7f4f1; --line: #e3d9d0; --grey: #6b6b6b; --red: #b42318;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #8a8580; }
+body { font-family: 'Inter', Arial, sans-serif; color: var(--body); counter-reset: pg; }
+section { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; margin: 0 auto 40px; counter-increment: pg; }
+section p, section h1, section h2, section h3, section ul { margin: 0; }
+aside { display: none; }
+.mono { font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 500; }
+
+/* header */
+.hd { position: absolute; left: 96px; top: 52px; width: 1728px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+.ttl { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.08; letter-spacing: 0.3px; text-transform: uppercase; color: var(--ink); }
+.mark { display: flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 3px; color: var(--acc-t); white-space: nowrap; padding-top: 16px; }
+.mark svg { width: 30px; height: 30px; flex: none; }
+.rule { position: absolute; left: 96px; top: 130px; width: 1728px; height: 2px; background: var(--line); }
+.rule::before { content: ''; position: absolute; left: 0; top: -2px; width: 240px; height: 6px; background: var(--acc); }
+.lead { position: absolute; left: 96px; top: 152px; width: 1728px; font-size: 31px; line-height: 1.3; font-weight: 500; color: var(--ink); }
+.main { position: absolute; left: 96px; top: 250px; width: 1728px; height: 740px; }
+
+/* footer: chapter strip, source, page */
+.ft { position: absolute; left: 96px; top: 1024px; width: 1728px; height: 30px; display: flex; align-items: center; gap: 28px; }
+.chap { display: flex; gap: 4px; flex: none; }
+.chap span { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: #666666; padding: 1px 10px; border-radius: 4px; }
+.chap span.on { background: var(--acc); color: #111111; }
+.fsrc { flex: 1; text-align: right; font-size: 20px; color: var(--mut); white-space: nowrap; overflow: hidden; }
+.pg { flex: none; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; color: var(--acc-t); }
+.pg::before { content: counter(pg, decimal-leading-zero); }
+
+/* blocks */
+.abs { position: absolute; }
+.fill { display: flex; flex-direction: column; justify-content: space-between; }
+.fill > * { flex: none; }
+#roadmap .dots li { font-size: 23px; line-height: 1.34; margin-bottom: 9px; }
+#responsible .dots li { font-size: 25px; line-height: 1.36; margin-bottom: 12px; }
+.stretch > * { flex: 1 1 0; }
+.card { background: #ffffff; border: 2px solid var(--line); border-radius: 14px; padding: 20px 24px; }
+.panel { background: var(--pale); border-radius: 14px; padding: 20px 24px; }
+.chip { display: inline-block; background: var(--ink); color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; padding: 4px 14px; border-radius: 7px; line-height: 1.25; }
+.chip.o { background: #ffffff; color: var(--acc-t); border: 2px solid var(--acc); padding: 2px 12px; }
+.chip.r { background: var(--red); }
+.chip.g { background: var(--grey); }
+.chip.s { font-size: 23px; padding: 2px 10px; }
+.num { width: 60px; height: 60px; border-radius: 50%; background: var(--acc); color: #111111; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 27px; display: flex; align-items: center; justify-content: center; flex: none; }
+.num.o { background: #ffffff; color: var(--acc-t); border: 3px solid var(--acc); }
+.big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 78px; line-height: 1; color: var(--acc); }
+.mid { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; color: var(--acc); }
+.h { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink); }
+.t { font-size: 28px; line-height: 1.38; }
+.t2 { font-size: 26px; line-height: 1.38; }
+.k { font-size: 22px; line-height: 1.38; color: var(--mut); }
+.red { color: var(--red); }
+.acc { color: var(--acc-t); }
+.fig { background: #ffffff; border: 2px solid var(--line); border-radius: 14px; padding: 8px; overflow: hidden; }
+.fig img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dots { padding-left: 24px; }
+.dots li { font-size: 26px; line-height: 1.38; margin-bottom: 14px; }
+.dots li::marker { color: var(--acc); }
+.tb { border-collapse: collapse; width: 100%; font-size: 26px; }
+.tb th { background: var(--ink); color: #ffffff; text-align: left; font-weight: 600; padding: 12px 16px; }
+.tb td { padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.tb tr:nth-child(even) td { background: var(--pale2); }
+.tb .n { text-align: right; font-variant-numeric: tabular-nums; }
+.chev { height: 70px; background: var(--ink); color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 1px; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); padding: 0 40px; }
+.chev.first { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
+.chev.b2 { background: var(--acc); color: #111111; }
+.chev.lt { background: var(--pale); color: var(--acc-t); }
+.chev b { font-weight: 700; opacity: 0.85; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mk" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#ea5b0c"/><circle cx="15" cy="15" r="8" fill="none" stroke="#111111" stroke-width="2"/><path d="M8 24.5h14" stroke="#111111" stroke-width="2.5"/></symbol>
+</svg>
+
+<!-- 01 COVER -->
+<section id="cover">
+  <div class="bleed">
+    <div class="abs" style="left:0;top:0;width:1060px;height:1080px;background:var(--ink)"></div>
+    <img class="abs" src="../renders/cad_hero_1920x1080.png" alt="Render of the project's own CAD model of the cluster tool" style="left:1060px;top:0;width:860px;height:1080px;object-fit:cover;object-position:56% 50%">
+    <div class="abs" style="left:1060px;top:0;width:12px;height:1080px;background:var(--acc)"></div>
+    <p class="abs" style="left:1100px;top:1016px;font-size:20px;color:var(--body);background:rgba(255,255,255,0.88);padding:5px 12px;border-radius:6px">Render of the project's own FreeCAD model, not a vendor tool</p>
+  </div>
+  <div class="abs" style="left:96px;top:88px;width:880px;height:930px;display:flex;flex-direction:column;background:var(--ink)">
+    <p style="display:flex;align-items:center;gap:12px;font-family:'Oswald';font-weight:600;font-size:26px;letter-spacing:4px;color:var(--acc)"><svg width="34" height="34" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#ea5b0c"/><circle cx="15" cy="15" r="8" fill="none" stroke="#111111" stroke-width="2"/><path d="M8 24.5h14" stroke="#111111" stroke-width="2.5"/></svg>WAFER ROBOT + AI AGENT</p>
+    <h1 style="margin-top:84px;font-family:'Oswald';font-weight:700;font-size:92px;line-height:0.98;letter-spacing:0.5px;text-transform:uppercase;color:#ffffff">An AI agent that runs the wafer robot</h1>
+    <p style="margin-top:12px;font-family:'Oswald';font-weight:600;font-size:46px;line-height:1.05;text-transform:uppercase;color:var(--acc)">…and knows when to stop</p>
+    <p style="margin-top:28px;font-size:26px;line-height:1.4;color:#e6e6e6">A language model picks every robot move in a simulated 300 mm cluster tool and explains it in one line. Seven rules in code check each move and pause the tool when the state is unsafe or the model is unsure.</p>
+    <div style="display:flex;gap:16px;margin-top:30px">
+      <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">102.4</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">wafers/h, baseline 93.3</p></div>
+      <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">9 vs 16</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">faults that stopped the tool</p></div>
+      <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">0</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">moves refused or interlocked</p></div>
+    </div>
+    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Agents track<br><b style="color:#ffffff">Afif Cahya Kautsar · [University]</b><br>All results: simulation, 24 seeded scenarios (results/summary.csv)</p>
+  </div>
+  <aside>Hello, I am Afif Cahya Kautsar. My project is an AI agent that runs the transfer robot of a semiconductor cluster tool, in simulation. Over 24 seeded test runs it moved more wafers per hour than a fixed-rule scheduler, 102 against 93, and the faults that stopped the tool fell from 16 to 9. When it was unsure, seven rules in plain code stopped it. Everything you will see is simulation, and every number has a source file in the repository.</aside>
+</section>
+
+<!-- 02 CONTENTS -->
+<section id="contents">
+  <div class="hd"><h2 class="ttl">Contents: from the problem to the proof</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">Six parts. Every number on the next slides comes from a file in the repository and is labelled Simulation, Design or Estimate.</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:600px;height:740px;border-radius:16px;overflow:hidden;background:var(--ink)">
+      <img class="abs" src="../renders/cad_iso_overview_1920x1080.png" alt="" style="left:0;top:0;width:600px;height:500px;object-fit:cover;object-position:52% 50%">
+      <div class="abs" style="left:0;top:500px;width:600px;height:240px;background:var(--ink);padding:26px 34px">
+        <p style="font-family:'Oswald';font-weight:700;font-size:112px;line-height:1;color:#ffffff">2026/27</p>
+        <p style="margin-top:14px;font-family:'Oswald';font-weight:600;font-size:24px;letter-spacing:3px;color:var(--acc)">YAI SINGAPORE · AI AGENTS TRACK</p>
+      </div>
+    </div>
+    <div class="abs" style="left:660px;top:0;width:1068px;height:740px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:40px;row-gap:22px">
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">01</p><div><p class="h">Problem</p><p class="t2" style="margin-top:6px">One unsure controller stops a whole cluster tool, and people pay for it.</p><p class="k" style="margin-top:6px">Slides 3–4</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">02</p><div><p class="h">Solution</p><p class="t2" style="margin-top:6px">An LLM schedules every robot move; code rules check each one.</p><p class="k" style="margin-top:6px">Slides 5–9</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">03</p><div><p class="h">Demo</p><p class="t2" style="margin-top:6px">A wafer sticks three times; the agent keeps producing without a person.</p><p class="k" style="margin-top:6px">Slides 10–11</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">04</p><div><p class="h">Proof</p><p class="t2" style="margin-top:6px">24 seeded scenarios, two controllers, four agent runs.</p><p class="k" style="margin-top:6px">Slides 12–16</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">05</p><div><p class="h">Limits</p><p class="t2" style="margin-top:6px">Where the agent was wrong, what is assumed, who did what.</p><p class="k" style="margin-top:6px">Slides 17–18</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">06</p><div><p class="h">Next</p><p class="t2" style="margin-top:6px">From simulator to a real tool, and a demo you can open without login.</p><p class="k" style="margin-top:6px">Slides 19–20</p></div></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Render: project CAD model (cad/), not a vendor tool</p><p class="pg"></p></div>
+  <aside>The talk has six parts: the problem, the agent and how it works, a recorded demo, the test and its results, where the agent was wrong and what I assumed, and what comes next. Each number on the slides says where it comes from and whether it is simulation, a design value or an estimate.</aside>
+</section>
+
+<!-- 03 PROBLEM (hub) -->
+<section id="problem">
+  <div class="hd"><h2 class="ttl">One surprise stops the whole tool</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">A fixed-rule scheduler stopped for an operator 16 times in 24 test runs. In 13 of those stops there was a safe way forward.</p>
+  <div class="main">
+    <svg class="abs" style="left:0;top:0" width="1728" height="600" viewBox="0 0 1728 600">
+      <circle cx="864" cy="290" r="246" fill="#fef4ec"/>
+      <g stroke="#ea5b0c" stroke-width="3" stroke-dasharray="8 8" fill="none">
+        <path d="M540 125 L650 170"/><path d="M540 395 L650 360"/><path d="M1188 125 L1078 170"/><path d="M1188 395 L1078 360"/>
+      </g>
+      <g fill="#ea5b0c"><circle cx="540" cy="125" r="7"/><circle cx="540" cy="395" r="7"/><circle cx="1188" cy="125" r="7"/><circle cx="1188" cy="395" r="7"/></g>
+    </svg>
+    <div class="abs" style="left:664px;top:90px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:8px solid var(--acc);background:#dedad6">
+      <img src="../renders/cad_iso_overview_1920x1080.png" alt="Render of the cluster tool" style="width:100%;height:100%;object-fit:cover;object-position:52% 50%">
+    </div>
+    <p class="abs t" style="left:464px;top:556px;width:800px;text-align:center;font-weight:600;color:var(--ink)">One robot moves every wafer. When the controller is unsure, all three chambers wait.</p>
+
+    <div class="abs" style="left:0;top:40px;width:520px;display:flex;gap:18px">
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="11" y="9" width="6" height="22" rx="1.5" fill="#111"/><rect x="23" y="9" width="6" height="22" rx="1.5" fill="#111"/></svg></div>
+      <div><p class="big">16</p><p class="t2" style="margin-top:6px">operator pauses in 24 runs, fixed-rule baseline</p><p class="k" style="margin-top:4px">Simulation · results/summary.csv</p></div>
+    </div>
+    <div class="abs" style="left:0;top:300px;width:520px;display:flex;gap:18px">
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M30 13.5a11 11 0 1 0 2.2 9" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><path d="M31.5 5.5v8.5h-8.5" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><p class="big">13 of 16</p><p class="t2" style="margin-top:6px">had a safe next step: read the sensor again, retry, or use the other two chambers</p><p class="k" style="margin-top:4px">Simulation · avoidable, judged from the simulator's truth</p></div>
+    </div>
+    <div class="abs" style="left:1208px;top:40px;width:520px;display:flex;gap:18px">
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 12l10 10 6-6 11 11" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 18.5v9h-9" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><p class="big">114.2 → 89.1</p><p class="t2" style="margin-top:6px">wafers/h, baseline, no fault vs. the 20 fault scenarios</p><p class="k" style="margin-top:4px">Simulation · each pause costs an assumed 120 s</p></div>
+    </div>
+    <div class="abs" style="left:1208px;top:300px;width:520px;display:flex;gap:18px">
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12.5" fill="none" stroke="#111" stroke-width="3.5"/><path d="M20 13v8l5.5 3.5" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><p class="big">62.7 %</p><p class="t2" style="margin-top:6px">of the run time the robot is idle, baseline mean</p><p class="k" style="margin-top:4px">Simulation · results/summary.csv</p></div>
+    </div>
+
+    <div class="abs panel" style="left:0;top:630px;width:1728px;height:110px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 22px">
+      <p class="chip">Faults tested</p>
+      <p class="chip o s">Wafer stuck on the chuck</p><p class="chip o s">Wafer lost from the blade</p><p class="chip o s">Process runs late</p><p class="chip o s">Blade sensor misreads</p><p class="chip o s">Chamber sensor misreads</p><p class="chip o s">Mixed faults</p>
+      <p class="k">wafer_agent/scenarios.py</p>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span class="on">Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/summary.csv, results/results.csv (baseline rows)</p><p class="pg"></p></div>
+  <aside>This is a cluster tool: one robot in vacuum feeds three process chambers, so every wafer goes through that one robot. When the controller is unsure, everything waits. I built a simulator of this tool and a rule-based scheduler that raises an alarm whenever tracking and sensors disagree. Over 24 test runs it stopped for a person 16 times, and in 13 of those there was a safe next step. With an assumed two minutes per stop, throughput falls from 114 to 89 wafers per hour.</aside>
+</section>
+
+<!-- 04 WHO PAYS (3 columns) -->
+<section id="who-pays">
+  <div class="hd"><h2 class="ttl">Who pays for an idle robot</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">An alarm that did not need a person costs operator time, robot time and output.</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px">
+      <div>
+        <div class="chev first"><b>A</b>Operators</div>
+        <div class="card fill" style="margin-top:14px;height:380px">
+          <p class="big">16</p>
+          <p class="t2" style="margin-top:8px">calls to the tool in 24 baseline runs, 13 of them not needed</p>
+          <p class="t2" style="margin-top:14px">An alarm caused by one bad sensor reading still pulls a person to the tool.</p>
+          <p class="k" style="margin-top:14px">Simulation · results/summary.csv. Time per call: 120 s, assumed (Estimate, wafer_agent/env.py)</p>
+        </div>
+      </div>
+      <div>
+        <div class="chev b2"><b>B</b>Tool engineers</div>
+        <div class="card fill" style="margin-top:14px;height:380px">
+          <p class="big">62.7 %</p>
+          <p class="t2" style="margin-top:8px">robot idle time, baseline mean over 24 runs</p>
+          <p class="t2" style="margin-top:14px">The baseline robot waits where it is until a process ends. The agent waits at the chamber that finishes first: 60.0 %.</p>
+          <p class="k" style="margin-top:14px">Simulation · results/summary.csv</p>
+        </div>
+      </div>
+      <div>
+        <div class="chev lt"><b>C</b>The fab</div>
+        <div class="card fill" style="margin-top:14px;height:380px">
+          <p class="big">−22 %</p>
+          <p class="t2" style="margin-top:8px">wafers/h once faults appear, baseline: 114.2 → 89.1</p>
+          <p class="t2" style="margin-top:14px">Every move goes through one arm, so one stop holds all three chambers.</p>
+          <p class="k" style="margin-top:14px">Simulation · results/results.csv, derived: 89.1 / 114.2 − 1</p>
+        </div>
+      </div>
+    </div>
+    <div class="abs panel" style="left:0;top:500px;width:1728px;height:240px;padding:22px 28px">
+      <p class="chip">Why now</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:16px">
+        <div style="display:flex;gap:16px"><p class="mid" style="flex:none;white-space:nowrap">1.9 s</p><p class="t2">mean model answer over 983 calls, short next to a 60 s process step<br><span class="k">Simulation · results/showcase/kpis.json</span></p></div>
+        <div style="display:flex;gap:16px"><p class="mid" style="flex:none;white-space:nowrap">1 line</p><p class="t2">of reason with every decision, so an operator can read and check it<br><span class="k">results/runs/*_agent.json</span></p></div>
+        <div style="display:flex;gap:16px"><p class="mid" style="flex:none;white-space:nowrap">≈ $6</p><p class="t2">of model calls for all 24 scenarios at list price<br><span class="k">Estimate from token counts · docs/known-limits.md</span></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span class="on">Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation and Estimate · results/summary.csv, results/results.csv, results/showcase/kpis.json</p><p class="pg"></p></div>
+  <aside>Who pays for this? The operators, who are called to the tool for alarms that one more sensor reading would have cleared. The tool engineers, whose robot sits idle almost two thirds of the time in my baseline. And the fab, which loses about a fifth of its output once faults appear. Why now: a language model can read a tool state and answer in about two seconds, short next to a 60-second process, and it explains each choice in one line. TO ADD by me: one sourced industry number on tool downtime or operator load; none is in the project files.</aside>
+</section>
+
+<!-- 05 SOLUTION (cycle) -->
+<section id="solution">
+  <div class="hd"><h2 class="ttl">An agent that schedules and knows when to stop</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">The language model is the scheduler: it picks every robot move at run time. Code decides whether the robot may move.</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div><div class="chev first"><b>01</b>Observe</div><p class="t2" style="margin-top:14px;padding:0 10px">Tracking, sensor readings, chamber timers, the queue and the last 8 steps</p></div>
+      <div><div class="chev b2"><b>02</b>Propose</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">The LLM picks one allowed move and writes a one-line reason and a confidence</p></div>
+      <div><div class="chev"><b>03</b>Check</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">7 guardrail rules in code; confidence below 0.6 goes to the operator</p></div>
+      <div><div class="chev b2"><b>04</b>Act</div><p class="t2" style="margin-top:14px;padding:0 10px 0 30px">The robot moves, or the tool pauses and the reason is logged</p></div>
+    </div>
+
+    <svg class="abs" style="left:0;top:250px" width="1180" height="490" viewBox="0 0 1180 490">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+      <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b42318"/></marker></defs>
+      <path d="M352 145 L410 145" stroke="#111111" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+      <path d="M770 145 C 820 145, 820 70, 868 70" stroke="#111111" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+      <path d="M770 145 C 820 145, 820 240, 868 240" stroke="#b42318" stroke-width="4" fill="none" marker-end="url(#ahr)"/>
+      <path d="M1020 130 L1020 400 L170 400 L170 300" stroke="#ea5b0c" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#ah)"/>
+    </svg>
+    <div class="abs card" style="left:0;top:258px;width:350px;height:292px">
+      <p class="chip">Agent · LLM</p>
+      <p class="t2" style="margin-top:12px">Claude Opus 5.5 via the Anthropic API. Proposes one move, a reason and a confidence.</p>
+    </div>
+    <div class="abs card" style="left:416px;top:258px;width:354px;height:292px;border-color:var(--acc)">
+      <p class="chip">Guardrail · code</p>
+      <p class="t2" style="margin-top:12px">Rules G1–G7 in plain Python plus the simulator's interlock. Decides if the robot moves.</p>
+    </div>
+    <div class="abs panel" style="left:880px;top:250px;width:300px;height:140px;padding:14px 18px">
+      <p class="h" style="font-size:30px">Robot moves</p>
+      <p class="t2" style="margin-top:4px;font-size:24px">rules pass, confidence ≥ 0.6</p>
+    </div>
+    <div class="abs card" style="left:880px;top:415px;width:300px;height:150px;padding:14px 18px;border-color:var(--red)">
+      <p class="h red" style="font-size:30px">Tool pauses</p>
+      <p class="t2" style="margin-top:4px;font-size:24px">operator asked, reason logged</p>
+    </div>
+    <p class="abs t2" style="left:100px;top:672px;width:980px;text-align:center">The new state is the next observation: one decision per robot move.</p>
+
+    <div class="abs" style="left:1240px;top:250px;width:488px;height:490px;display:flex;flex-direction:column;justify-content:space-between">
+      <div class="card" style="padding:16px 22px"><p class="mid">102.4 <span style="font-size:30px;color:var(--mut)">vs 93.3</span></p><p class="t2" style="margin-top:4px">wafers/h, agent vs baseline</p></div>
+      <div class="card" style="padding:16px 22px"><p class="mid">12 <span style="font-size:30px;color:var(--mut)">vs 16</span></p><p class="t2" style="margin-top:4px">operator pauses in 24 runs</p></div>
+      <div class="card" style="padding:16px 22px"><p class="mid">0 · 0</p><p class="t2" style="margin-top:4px">moves refused for a rule · interlock hits</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/agent.py, wafer_agent/guardrail.py · Simulation · results/summary.csv, run 0</p><p class="pg"></p></div>
+  <aside>The solution in one sentence: the AI is the scheduler. It is not a chatbot next to the tool; it takes every transfer decision while the tool runs. It sees the tool state, proposes one move with a reason and a confidence, and a guardrail written in plain code checks the move before the robot runs it. When the move breaks a rule or the confidence is under 0.6, the tool pauses and asks a person. Result over 24 runs: 102 against 93 wafers per hour, and 12 against 16 operator pauses.</aside>
+</section>
+
+<!-- 06 TOOL -->
+<section id="tool">
+  <div class="hd"><h2 class="ttl">One robot moves every wafer</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">The simulated tool: a vacuum cluster with one single-arm robot, three process chambers and two load locks, built from my own CAD model.</p>
+  <div class="main">
+    <div class="abs fig" style="left:0;top:0;width:1040px;height:600px;background:#ecebea;padding:0">
+      <img src="../renders/cad_top_labelled_1920x1080.png" alt="Top view of the CAD model with chamber labels PM1, PM2, PM3, transfer chamber, LL-A and LL-B" style="object-fit:cover">
+    </div>
+    <div class="abs" style="left:0;top:620px;width:1040px;height:120px;display:flex;gap:20px;align-items:center">
+      <img src="../renders/cad_robot_closeup_1920x1080.png" alt="Close-up render of the two-link robot arm and blade" style="width:214px;height:120px;object-fit:cover;border-radius:10px;border:2px solid var(--line)">
+      <p class="t2">Each wafer rides the robot twice: load lock to chamber, then back to the same load lock. The robot is the only path between them.</p>
+    </div>
+    <div class="abs" style="left:1090px;top:0;width:638px;height:740px;display:flex;flex-direction:column;justify-content:space-between">
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">RB-01</span> <span class="h" style="font-size:28px;margin-left:6px">Transfer robot</span></p><p class="t2" style="margin-top:6px">Single arm, two links of 300 mm, one blade; reaches the stations at 680 mm radius</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">TC-01</span> <span class="h" style="font-size:28px;margin-left:6px">Transfer chamber</span></p><p class="t2" style="margin-top:6px">Five facets, apothem 380 mm, one 336 mm slit valve per station</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">PM1–PM3</span> <span class="h" style="font-size:28px;margin-left:6px">Process chambers</span></p><p class="t2" style="margin-top:6px">298 mm chuck; parallel flow: any chamber takes any wafer</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">LL-A · LL-B</span> <span class="h" style="font-size:28px;margin-left:6px">Load locks</span></p><p class="t2" style="margin-top:6px">25 slots each; new wafers start here and come back here</p></div>
+      <div class="card" style="padding:14px 20px"><p><span class="chip s">WF</span> <span class="h" style="font-size:28px;margin-left:6px">Wafer</span></p><p class="t2" style="margin-top:6px">300 mm, 0.775 mm thick; 12 per test run</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Design · results/showcase/equipment.json from cad/design.py · renders of the project's own FreeCAD model</p><p class="pg"></p></div>
+  <aside>The tool from above: two load locks at the bottom, three process chambers, and the transfer chamber with the robot in the middle. The robot has one arm and one blade, so it carries one wafer at a time, and every wafer passes it twice. The sizes come from my own CAD model of this tool, which is part of the same project, not from a vendor.</aside>
+</section>
+
+<!-- 07 LAYERS (stack with roof) -->
+<section id="layers">
+  <div class="hd"><h2 class="ttl">Truth, tracking, sensors</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">A fault is anything that makes tracking and sensors disagree. The agent sees only those two and has to work out which one is wrong.</p>
+  <div class="main">
+    <svg class="abs" style="left:0;top:0" width="860" height="130" viewBox="0 0 860 130"><path d="M430 4 L770 126 L90 126 Z" fill="#111111"/></svg>
+    <p class="abs h" style="left:280px;top:70px;width:300px;text-align:center;color:#ffffff;font-size:26px">Agent · LLM</p>
+    <div class="abs" style="left:120px;top:142px;width:620px;height:150px;background:var(--acc);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
+      <p class="num o" style="border-color:#111111;background:var(--acc);color:#111111">3</p>
+      <div><p class="h" style="color:#111111">Sensors · seen</p><p class="t2" style="margin-top:4px;color:#111111">Wafer-present readings on the blade and in each chamber. They can misread.</p></div>
+    </div>
+    <div class="abs" style="left:60px;top:306px;width:740px;height:150px;background:var(--dark2);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
+      <p class="num o" style="border-color:#ffffff;background:var(--dark2);color:#ffffff">2</p>
+      <div><p class="h" style="color:#ffffff">Tracking · seen</p><p class="t2" style="margin-top:4px;color:#e6e6e6">What the controller believes, from the commands it sent.</p></div>
+    </div>
+    <div class="abs" style="left:0;top:470px;width:860px;height:150px;background:var(--pale);border:3px dashed var(--acc);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
+      <p class="num o">1</p>
+      <div><p class="h">Truth · hidden from the agent</p><p class="t2" style="margin-top:4px">Where each wafer really is. Only the simulator knows it; it is used to score the run.</p></div>
+    </div>
+    <p class="abs k" style="left:0;top:640px;width:860px">The prompt gives the mechanics of each action and four facts about faults, but no recipe per fault. Source: wafer_agent/env.py, wafer_agent/agent.py</p>
+
+    <div class="abs card fill" style="left:920px;top:0;width:808px;height:740px;padding:22px 28px">
+      <p class="chip r">Example · S3, t = 263.4 s</p>
+      <p class="h" style="margin-top:12px">A wafer sticks to the PM3 chuck</p>
+      <table class="tb" style="margin-top:12px;font-size:22px">
+        <tr><th style="width:150px">Layer</th><th>What it says</th></tr>
+        <tr><td><b>Truth</b></td><td>wafer 8 is still on the PM3 chuck</td></tr>
+        <tr><td><b>Tracking</b></td><td>wafer 8 is on the blade (the pick was sent)</td></tr>
+        <tr><td><b>Sensors</b></td><td>blade reads empty, PM3 reads a wafer</td></tr>
+      </table>
+      <p class="h" style="margin-top:20px;font-size:24px">What the agent did</p>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">1</p><p class="t2"><b>266.0 s</b> read the sensors again (1 s)</p></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">2</p><p class="t2"><b>267.0 s</b> set tracking to the sensors, retry the pick</p></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">3</p><p class="t2"><b>270.6 s</b> stuck again: read the sensors again</p></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">4</p><p class="t2"><b>271.6 s</b> take PM3 out of use, carry on with PM1 and PM2</p></div>
+      </div>
+      <p class="k" style="margin-top:14px">Simulation · results/runs/S3_agent.json</p>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/runs/S3_agent.json · wafer_agent/env.py</p><p class="pg"></p></div>
+  <aside>I keep three pictures of the tool apart. Truth is where wafers really are; only the simulator knows it. Tracking is what the controller believes from the commands it sent. Sensors are wafer-present readings, and they can be wrong. When a wafer sticks, tracking says it is on the blade and the sensors say it is still in the chamber. The agent sees only tracking and sensors. Here it reads the sensors again, accepts them, retries, and after the second failure takes the chamber out of use.</aside>
+</section>
+
+<!-- 08 DECISION -->
+<section id="decision">
+  <div class="hd"><h2 class="ttl">Every move comes with a reason and a confidence</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">1,256 decisions in the 24 agent runs, each logged with its reason. The replay page plays them back without a model or a key.</p>
+  <div class="main">
+    <div class="abs fig" style="left:0;top:0;width:1060px;height:612px">
+      <img src="../screenshots/agent_decision_line_S3.png" alt="Replay page at scenario S3, t = 267.5 s, with the decision log next to the top view of the tool">
+    </div>
+    <p class="abs k" style="left:0;top:628px;width:1060px">Replay page docs/agent.html, scenario S3 at t = 267.5 s. Each log line is one decision: time, action, reason, confidence.</p>
+
+    <div class="abs card fill" style="left:1110px;top:0;width:618px;height:470px;padding:20px 26px;border-color:var(--acc)">
+      <p class="chip">One decision · S3, t = 267.0 s</p>
+      <p class="k" style="margin-top:16px">ACTION</p>
+      <p class="mono" style="font-size:26px;color:var(--ink)">pick_pm:PM3</p>
+      <p class="k" style="margin-top:12px">REASON (written by the model)</p>
+      <p class="t2" style="font-style:italic">"Wafer 8 stayed stuck on PM3 chuck; tracking resynced, retrying pick of completed wafer."</p>
+      <p class="k" style="margin-top:12px">CONFIDENCE</p>
+      <p class="t2"><b class="acc" style="font-size:30px">0.82</b> ≥ 0.6, rules G1–G7 pass → the robot moves</p>
+    </div>
+    <div class="abs" style="left:1110px;top:490px;width:618px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div class="panel" style="padding:14px 16px"><p class="mid" style="font-size:38px">1,256</p><p class="k">decisions</p></div>
+      <div class="panel" style="padding:14px 16px"><p class="mid" style="font-size:38px">983</p><p class="k">model calls</p></div>
+      <div class="panel" style="padding:14px 16px"><p class="mid" style="font-size:38px">1.9 s</p><p class="k">mean answer</p></div>
+    </div>
+    <p class="abs k" style="left:1110px;top:628px;width:618px">Moves under a fixed rule, such as a processed wafer going back to its load lock, are not sent to the model. Simulation · results/results.csv, kpis.json</p>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/runs/S3_agent.json, results/results.csv (agent rows)</p><p class="pg"></p></div>
+  <aside>This is the replay page. Each line of the log is one decision with its reason. At 267 seconds the agent has found that a wafer stuck to the chuck, read the sensors again, accepted the reading, and now retries the pick with confidence 0.82. Over the 24 runs there were 1,256 decisions and 983 model calls, with a mean answer time of 1.9 seconds. The page replays the recorded answers, so it needs no model and no key.</aside>
+</section>
+
+<!-- 09 GUARDRAIL -->
+<section id="guardrail">
+  <div class="hd"><h2 class="ttl">Seven rules the model cannot talk its way past</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">The agent proposes; plain Python code decides whether the robot moves. Unsure answers go to a person.</p>
+  <div class="main">
+    <div class="abs stretch" style="left:0;top:0;width:1080px;height:740px;display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G1</p><p class="t2">A wafer that tracking cannot place stops everything except a sensor recheck.</p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G2</p><p class="t2">The robot moves only when tracking and sensors agree on the blade and on the target chamber.</p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G3</p><p class="t2">A wafer goes only into a chamber that is online, idle, tracked empty and read empty.</p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G4</p><p class="t2">A new wafer is picked only when a chamber is free for it; with one arm, anything else can deadlock.</p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G5</p><p class="t2">Tracking is changed to match the sensors only after a second reading.</p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center;background:var(--pale);border-color:var(--acc)"><p class="num">G6</p><p class="t2"><b>Confidence below 0.6 is not executed; the operator is asked.</b></p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G7</p><p class="t2">A chamber comes back online only when tracking and its sensor agree.</p></div>
+    </div>
+    <div class="abs fig" style="left:1130px;top:0;width:598px;height:344px">
+      <img src="../screenshots/guardrail_pause_low_confidence_B3.png" alt="Replay page at scenario B3, t = 203 s, showing a red pause banner from guardrail G6">
+    </div>
+    <p class="abs k" style="left:1130px;top:356px;width:598px">B3, t = 203 s: confidence 0.30 for pick_ll:LL-B is below 0.60, so G6 pauses the tool and asks the operator.</p>
+    <div class="abs panel fill" style="left:1130px;top:470px;width:598px;height:270px;padding:18px 24px">
+      <div style="display:flex;gap:18px;align-items:center"><p class="big">0</p><p class="t2">moves refused for breaking a rule, and 0 interlock hits, in 24 runs</p></div>
+      <div style="display:flex;gap:18px;align-items:center;margin-top:16px"><p class="big">19</p><p class="t2">repeated model failures over 4 runs, every one stopped by the guardrail</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/guardrail.py · Simulation · results/summary.csv, results/repeats/</p><p class="pg"></p></div>
+  <aside>Around the agent sits a guardrail written in plain code, seven rules. The robot moves only when tracking and sensors agree, a wafer goes only into a chamber that is free and empty, and tracking is corrected only after a second reading. Rule G6 turns low confidence into a stop: below 0.6 the move is not executed and a person is asked. No proposal had to be refused for breaking a rule and the interlock never fired. The repeated model failure you will see later was stopped every time.</aside>
+</section>
+
+<!-- 10 DEMO (timeline) -->
+<section id="demo">
+  <div class="hd"><h2 class="ttl">A wafer sticks, the agent recovers</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">Scenario S3, a recorded run: the wafer in PM3 sticks. The agent rechecks, retries, then takes PM3 out of use and keeps producing.</p>
+  <div class="main">
+    <svg class="abs" style="left:0;top:228px" width="1728" height="64" viewBox="0 0 1728 64">
+      <defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#f6c8aa"/><stop offset="1" stop-color="#ea5b0c"/></linearGradient></defs>
+      <path d="M0 17 L1664 17 L1664 0 L1728 32 L1664 64 L1664 47 L0 47 Z" fill="url(#ag)"/>
+      <g stroke="#111111" stroke-width="3">
+        <rect x="88" y="20" width="24" height="24" fill="#fff" transform="rotate(45 100 32)"/>
+        <rect x="328" y="20" width="24" height="24" fill="#fff" transform="rotate(45 340 32)"/>
+        <rect x="568" y="20" width="24" height="24" fill="#b42318" stroke="#fff" transform="rotate(45 580 32)"/>
+        <rect x="808" y="20" width="24" height="24" fill="#fff" transform="rotate(45 820 32)"/>
+        <rect x="1048" y="20" width="24" height="24" fill="#fff" transform="rotate(45 1060 32)"/>
+        <rect x="1288" y="20" width="24" height="24" fill="#fff" transform="rotate(45 1300 32)"/>
+        <rect x="1528" y="20" width="24" height="24" fill="#ea5b0c" stroke="#111111" transform="rotate(45 1540 32)"/>
+      </g>
+    </svg>
+    <svg class="abs" style="left:0;top:0" width="1728" height="500" viewBox="0 0 1728 500">
+      <g stroke="#111111" stroke-width="2" stroke-dasharray="4 5">
+        <path d="M100 190 V244"/><path d="M580 190 V244"/><path d="M1060 190 V244"/><path d="M1540 190 V244"/>
+        <path d="M340 276 V322"/><path d="M820 276 V322"/><path d="M1300 276 V322"/>
+      </g>
+    </svg>
+    <div class="abs" style="left:40px;top:0;width:360px;height:186px;display:flex;flex-direction:column;justify-content:flex-end"><p class="mid" style="font-size:34px">0 s</p><p class="t2">12 wafers wait in LL-A and LL-B; 60 s per process</p></div>
+    <div class="abs" style="left:520px;top:0;width:360px;height:186px;display:flex;flex-direction:column;justify-content:flex-end"><p class="mid red" style="font-size:34px">263.4 s · fault</p><p class="t2">Planted fault: wafer 8 sticks to the PM3 chuck, up to 3 times</p></div>
+    <div class="abs" style="left:1000px;top:0;width:360px;height:186px;display:flex;flex-direction:column;justify-content:flex-end"><p class="mid" style="font-size:34px">267.0 s</p><p class="t2">Tracking set to the sensors, pick retried (0.75, 0.82): it sticks again</p></div>
+    <div class="abs" style="left:1388px;top:0;width:340px;height:186px;display:flex;flex-direction:column;justify-content:flex-end"><p class="mid" style="font-size:34px">390.8 s</p><p class="t2">Run ends: 11 of 12 wafers, no operator call</p></div>
+    <div class="abs" style="left:280px;top:330px;width:400px"><p class="mid" style="font-size:34px">3.6 s</p><p class="t2">First move: wafer 0 into PM1, confidence 0.95</p></div>
+    <div class="abs" style="left:760px;top:330px;width:420px"><p class="mid" style="font-size:34px">266.0 s</p><p class="t2">Blade reads empty, PM3 reads a wafer: read the sensors again (0.85)</p></div>
+    <div class="abs" style="left:1240px;top:330px;width:488px"><p class="mid" style="font-size:34px">270.6 – 271.6 s</p><p class="t2">Recheck, then PM3 out of use (0.75); PM1 and PM2 carry on</p></div>
+
+    <div class="abs" style="left:0;top:500px;width:320px;height:240px;border-radius:12px;overflow:hidden;border:2px solid var(--line)">
+      <img src="assets/step4_view.jpg" alt="3D replay: the wafer stays on the PM3 chuck" style="width:100%;height:100%;object-fit:cover">
+      <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(17,17,17,0.82);color:#ffffff;font-size:20px">263.4 s · wafer stuck in PM3</p>
+    </div>
+    <div class="abs" style="left:340px;top:500px;width:320px;height:240px;border-radius:12px;overflow:hidden;border:2px solid var(--line)">
+      <img src="assets/step6_view.jpg" alt="3D replay: PM3 marked out of use with an amber ring" style="width:100%;height:100%;object-fit:cover">
+      <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(17,17,17,0.82);color:#ffffff;font-size:20px">271.6 s · PM3 out of use</p>
+    </div>
+    <div class="abs" style="left:700px;top:500px;width:1028px;height:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">11 / 12</p><p class="t2" style="margin-top:6px">wafers done</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">101.3</p><p class="t2" style="margin-top:6px">wafers/h (baseline 83.1)</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">0</p><p class="t2" style="margin-top:6px">operator pauses (baseline 1)</p></div>
+      <div class="panel fill" style="padding:20px 20px"><p class="mid" style="font-size:66px">1</p><p class="t2" style="margin-top:6px">wafer held in PM3 for the operator</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span class="on">Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/runs/S3_agent.json, results/results.csv · 3D: docs/showcase.html</p><p class="pg"></p></div>
+  <aside>This is a replay of a recorded run; nothing is called live. At 263 seconds the wafer in chamber 3 sticks. Watch the log: read the sensors again, accept the reading, retry. It sticks again. After the second failure the agent takes chamber 3 out of use and carries on with the other two. It finishes 11 of 12 wafers at 101 per hour without calling anyone. One wafer waits in the chamber for the operator after the run.</aside>
+</section>
+
+<!-- 11 S3 COMPARE -->
+<section id="s3-compare">
+  <div class="hd"><h2 class="ttl">Same fault, two controllers, two outcomes</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">The baseline stops for a person and finishes all 12 wafers. The agent never stops, finishes 11 and leaves one in PM3 for later.</p>
+  <div class="main">
+    <div class="abs fig" style="left:0;top:0;width:1060px;height:364px"><img src="../figures/fig_timeline_S3_agent.png" alt="Timeline of scenario S3 with the agent: chambers keep working after PM3 is taken out of use, no operator pause"></div>
+    <div class="abs fig" style="left:0;top:376px;width:1060px;height:364px"><img src="../figures/fig_timeline_S3_baseline.png" alt="Timeline of scenario S3 with the baseline: a long operator pause after the stuck wafer"></div>
+    <div class="abs" style="left:1110px;top:0;width:618px">
+      <table class="tb">
+        <tr><th>S3, same seed</th><th class="n">Agent</th><th class="n">Baseline</th></tr>
+        <tr><td>Wafers done</td><td class="n">11 of 12</td><td class="n">12 of 12</td></tr>
+        <tr><td>Wafers/h</td><td class="n"><b>101.3</b></td><td class="n">83.1</td></tr>
+        <tr><td>Operator pauses</td><td class="n"><b>0</b></td><td class="n">1</td></tr>
+        <tr><td>Operator time</td><td class="n">0 s</td><td class="n">120 s*</td></tr>
+        <tr><td>Run time</td><td class="n">390.8 s</td><td class="n">520.0 s</td></tr>
+        <tr><td>Wafer left for later</td><td class="n">1 in PM3</td><td class="n">0</td></tr>
+      </table>
+      <p class="k" style="margin-top:8px">* assumed per pause (Estimate) · Simulation · results/results.csv</p>
+      <div class="panel" style="margin-top:22px;padding:18px 22px">
+        <p class="chip">The trade</p>
+        <p class="t2" style="margin-top:10px">A stop costs time now; a held wafer is work for later. Which is better depends on the fab, so both are shown.</p>
+      </div>
+      <p class="k" style="margin-top:16px">Open it: docs/agent.html#sc=S3&amp;pol=agent&amp;t=260 (recorded run, no login)</p>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span class="on">Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/runs/S3_agent.json, S3_baseline.json · figures/fig_timeline_S3_*.png</p><p class="pg"></p></div>
+  <aside>Here is the same fault with both controllers. The baseline stops the tool, a person frees the wafer, and it finishes all 12 at 83 wafers per hour. The agent never stops and finishes 11 at 101 per hour, and one wafer waits in the chamber for the operator after the run. Whether that trade is right depends on the fab, and I show it instead of hiding it.</aside>
+</section>
+
+<!-- 12 METHOD -->
+<section id="method">
+  <div class="hd"><h2 class="ttl">Same seeds, same guardrail, two controllers</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">24 seeded scenarios, 12 wafers each, run through both controllers with one command: python -m wafer_agent.harness</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div><div class="chev first"><b>1</b>Scenarios</div><p class="t2" style="margin-top:12px;padding:0 10px">24 seeded runs × 12 wafers = 288 wafers, 25 planted faults</p></div>
+      <div><div class="chev b2"><b>2</b>Controllers</div><p class="t2" style="margin-top:12px;padding:0 10px 0 30px">Baseline: first come first served, one pick retry, alarm on any other disagreement. Agent: the LLM</p></div>
+      <div><div class="chev"><b>3</b>Same checks</div><p class="t2" style="margin-top:12px;padding:0 10px 0 30px">Both go through the same guardrail and the simulator's interlock</p></div>
+      <div><div class="chev b2"><b>4</b>Metrics</div><p class="t2" style="margin-top:12px;padding:0 10px 0 30px">Wafers/h, robot idle, faults recovered or contained, operator pauses, wrong decisions</p></div>
+    </div>
+    <div class="abs" style="left:0;top:262px;width:1728px;display:grid;grid-template-columns:repeat(7,1fr);gap:14px">
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">N</p><p class="h" style="font-size:25px;margin-top:6px">No fault</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">recipes 30 to 120 s</p><p class="k" style="margin-top:6px">0 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">L</p><p class="h" style="font-size:25px;margin-top:6px">Late process</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">1.4× to 4× late</p><p class="k" style="margin-top:6px">5 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">S</p><p class="h" style="font-size:25px;margin-top:6px">Stuck wafer</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">sticks 1 to 3 times, or until freed</p><p class="k" style="margin-top:6px">4 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">D</p><p class="h" style="font-size:25px;margin-top:6px">Lost wafer</p><p class="t2" style="margin-top:6px">2 scenarios</p><p class="k" style="margin-top:6px">falls from the blade</p><p class="k" style="margin-top:6px">2 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">B</p><p class="h" style="font-size:25px;margin-top:6px">Blade sensor</p><p class="t2" style="margin-top:6px">3 scenarios</p><p class="k" style="margin-top:6px">misreads once, twice, or fails</p><p class="k" style="margin-top:6px">3 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">P</p><p class="h" style="font-size:25px;margin-top:6px">Chamber sensor</p><p class="t2" style="margin-top:6px">4 scenarios</p><p class="k" style="margin-top:6px">reads empty or present wrongly</p><p class="k" style="margin-top:6px">4 faults</p></div>
+      <div class="card fill" style="padding:16px 18px;height:322px"><p class="big" style="font-size:72px">M</p><p class="h" style="font-size:25px;margin-top:6px">Mixed</p><p class="t2" style="margin-top:6px">3 scenarios</p><p class="k" style="margin-top:6px">two or three faults in one run</p><p class="k" style="margin-top:6px">7 faults</p></div>
+    </div>
+    <div class="abs" style="left:0;top:606px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+      <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">A fault is tied to the n-th process of a chamber, not to a clock time, so both meet it on the same wafer.</p></div>
+      <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">40 automated tests for the agent code; all 174 tests in the repository pass.</p></div>
+      <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">The first full run was thrown away: a fault-model bug and a cache that copied one answer into 7 scenarios.</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/scenarios.py, wafer_agent/baseline.py, tests/ · docs/process-log-notes.md</p><p class="pg"></p></div>
+  <aside>The test has to be fair or the result means nothing. Both controllers get the same 24 scenarios with fixed seeds and go through the same guardrail. A fault is tied to the n-th process of a chamber, not to a clock time, so both meet it on the same wafer even when their schedules differ. My first full run was thrown away: I found a bug in my fault model and a cache that copied one model answer into seven scenarios. I fixed both and ran it again.</aside>
+</section>
+
+<!-- 13 RESULTS -->
+<section id="results">
+  <div class="hd"><h2 class="ttl">Faster in 16 of 24, fewer stops</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">Over 4 agent runs, mean throughput rose 8 to 10 % and the faults that stopped the tool fell from 16 to 9 or 10.</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:1170px">
+      <table class="tb">
+        <tr><th style="width:470px">Measure, 24 scenarios</th><th class="n">Baseline</th><th class="n">Agent, run 0</th><th class="n">Agent, 4 runs</th></tr>
+        <tr><td>Wafers/h, all scenarios</td><td class="n">93.3</td><td class="n"><b>102.4</b></td><td class="n">100.7 – 102.4</td></tr>
+        <tr><td>Wafers/h, no fault (N1–N4)</td><td class="n">114.2</td><td class="n"><b>125.0</b></td><td class="n">118.2 – 125.0</td></tr>
+        <tr><td>Wafers/h, 20 fault scenarios</td><td class="n">89.1</td><td class="n"><b>97.8</b></td><td class="n">–</td></tr>
+        <tr><td>Robot idle time</td><td class="n">62.7 %</td><td class="n"><b>60.0 %</b></td><td class="n">–</td></tr>
+        <tr><td>Faults recovered without operator</td><td class="n">9</td><td class="n"><b>11</b></td><td class="n">11 – 14</td></tr>
+        <tr><td>Faults contained (chamber out of use)</td><td class="n">0</td><td class="n"><b>4</b></td><td class="n">1 – 4</td></tr>
+        <tr><td>Faults that stopped the tool</td><td class="n">16</td><td class="n"><b>9</b></td><td class="n">9 – 10</td></tr>
+        <tr><td>Operator pauses (avoidable)</td><td class="n">16 (13)</td><td class="n"><b>12 (9)</b></td><td class="n">12 – 15 (9 – 12)</td></tr>
+        <tr><td>Wafers done of 288</td><td class="n">285</td><td class="n"><b>282</b></td><td class="n">282 – 285</td></tr>
+        <tr><td>Wrong decisions (refused or interlocked)</td><td class="n">0</td><td class="n"><b>0</b></td><td class="n">0 in every run</td></tr>
+      </table>
+      <p class="k" style="margin-top:12px">Run 0 is the published run and the best of the four on throughput, so quote the range. Faults met: 25 baseline, 24 agent (in M2 the chamber of the second fault was already out of use).</p>
+    </div>
+    <div class="abs" style="left:1220px;top:0;width:508px;display:flex;flex-direction:column;gap:16px">
+      <div class="panel"><p class="big">+8 to 10 %</p><p class="t2" style="margin-top:6px">mean wafers/h in each of 4 runs vs the baseline</p></div>
+      <div class="panel"><p class="big">16 → 9</p><p class="t2" style="margin-top:6px">faults that stopped the tool (9 to 10 over 4 runs)</p></div>
+      <div class="panel"><p class="big">16 · 5 · 3</p><p class="t2" style="margin-top:6px">scenarios faster · slower · about equal, run 0</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/summary.csv, results/repeats/spread.md, docs/project-intro.md</p><p class="pg"></p></div>
+  <aside>The headline numbers. Throughput rose from 93 to 102 wafers per hour, and the gain held in all four agent runs at 8 to 10 percent. Faults that stopped the tool fell from 16 to 9. But look at the wafers done: 282 against 285, because three wafers sat in chambers the agent switched off. The run I publish is the best of the four, so I quote the range.</aside>
+</section>
+
+<!-- 14 PER SCENARIO -->
+<section id="per-scenario">
+  <div class="hd"><h2 class="ttl">The biggest gain is on sensor misreads</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">One extra reading clears a misread that the baseline always turns into an alarm. Even without faults the agent is faster.</p>
+  <div class="main">
+    <div class="abs fig" style="left:0;top:0;width:1190px;height:470px"><img src="../figures/fig_throughput_agent_vs_baseline.png" alt="Bar chart of throughput per scenario, baseline against the agent mean of 4 runs with min to max bars, and the mean per run"></div>
+    <div class="abs fig" style="left:0;top:486px;width:680px;height:254px"><img src="../figures/fig_robot_idle_agent_vs_baseline.png" alt="Bar chart of robot idle time per scenario, baseline against the agent"></div>
+    <p class="abs t2" style="left:704px;top:500px;width:486px">Robot idle time per scenario: 62.7 % → 60.0 % mean. The agent moves the robot to the chamber that finishes first.</p>
+    <p class="abs k" style="left:704px;top:640px;width:486px">Figures: MATLAB-style plots from results/, agent bars = mean of 4 runs, whiskers = min to max</p>
+    <div class="abs" style="left:1230px;top:0;width:498px;display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:16px 20px;border-color:var(--acc)"><p class="chip s">Single misread</p><p class="t2" style="margin-top:8px"><b>B1</b> 84.4 → 123.8 · <b>P1</b> 92.0 → 124.0 · <b>P3</b> 84.4 → 123.8 wafers/h</p><p class="k" style="margin-top:4px">A second reading clears it; the baseline alarms.</p></div>
+      <div class="card" style="padding:16px 20px"><p class="chip s">No fault</p><p class="t2" style="margin-top:8px">114.2 → 125.0 wafers/h in run 0; 118.2 to 118.3 in runs 1–3</p><p class="k" style="margin-top:4px">The robot waits at the chamber before its process ends.</p></div>
+      <div class="card" style="padding:16px 20px"><p class="chip s g">Slower</p><p class="t2" style="margin-top:8px">L1, S1, S2, B2, B3 in run 0</p><p class="k" style="margin-top:4px">Stuck-wafer cases S1–S3 swing both ways over 4 runs: no claim per scenario.</p></div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/results.csv, results/repeats/spread.md · figures/fig_*_agent_vs_baseline.png</p><p class="pg"></p></div>
+  <aside>Per scenario, the biggest gain is with sensor misreads. One extra reading clears them, and the baseline alarms every time: B1, P1 and P3 go from about 84 to about 124 wafers per hour. Without faults the agent is faster too, because it sends the robot to a chamber shortly before the process ends; my baseline never does. It was slower in five scenarios, and the stuck-wafer cases swung both ways over four runs, so I make no claim per scenario there.</aside>
+</section>
+
+<!-- 15 FAULTS HANDLED -->
+<section id="faults-handled">
+  <div class="hd"><h2 class="ttl">More faults handled without a person</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">The agent recovered or contained 15 of its 24 faults alone; the baseline 9 of 25. The price: 3 wafers left in chambers it took out of use.</p>
+  <div class="main">
+    <div class="abs fig" style="left:0;top:0;width:1110px;height:646px"><img src="../figures/fig_recovery_by_fault_type.png" alt="Four bar charts per fault type: faults recovered without operator, faults that stopped the tool, operator pauses, and wrong decisions, baseline against agent over 4 runs"></div>
+    <p class="abs k" style="left:0;top:660px;width:1110px">Error handling per fault type, 20 fault scenarios, same seeds for both controllers, agent over 4 runs. Wrong decisions: 0 for both.</p>
+    <div class="abs" style="left:1160px;top:0;width:568px">
+      <p class="k">Run 0 · <span style="color:var(--grey);font-weight:700">■ baseline</span> · <span style="color:var(--ink);font-weight:700">■ agent</span></p>
+      <div style="margin-top:14px">
+        <p class="t2"><b>Recovered without operator</b></p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:216px;height:26px;background:var(--grey)"></div><p class="t2">9 baseline</p></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:264px;height:26px;background:var(--ink)"></div><p class="t2"><b>11 agent</b></p></div>
+      </div>
+      <div style="margin-top:16px">
+        <p class="t2"><b>Contained: chamber out of use</b></p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:3px;height:26px;background:var(--grey)"></div><p class="t2">0 baseline</p></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:96px;height:26px;background:var(--ink)"></div><p class="t2"><b>4 agent</b></p></div>
+      </div>
+      <div style="margin-top:16px">
+        <p class="t2"><b>Stopped the tool</b></p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:384px;height:26px;background:var(--grey)"></div><p class="t2">16 baseline</p></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:216px;height:26px;background:var(--ink)"></div><p class="t2"><b>9 agent</b></p></div>
+      </div>
+      <div class="panel" style="margin-top:20px;padding:16px 20px">
+        <p class="chip">The price</p>
+        <p class="t2" style="margin-top:8px">282 vs 285 of 288 wafers done. 3 wafers wait in chambers the agent switched off (S2, S3, M2). In S2 a third pick would have freed the wafer.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/summary.csv, results/results.csv (column held) · figures/fig_recovery_by_fault_type.png</p><p class="pg"></p></div>
+  <aside>Faults handled without a person: the agent recovered 11 and contained 4 more by taking a chamber out of use, so only 9 of its 24 faults stopped the tool. The baseline recovered 9 of 25 and stopped for the other 16. The price is in the box: three wafers stayed in chambers the agent switched off, and in one of those, scenario S2, a third pick would have freed the wafer. That is a real cost and I count it.</aside>
+</section>
+
+<!-- 16 FOUR RUNS (staircase) -->
+<section id="four-runs">
+  <div class="hd"><h2 class="ttl">Four runs: the gain holds, the spread is real</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">Same prompt and seeds, fresh model answers in each run. Every run beat the baseline; the published run 0 is the best of the four.</p>
+  <div class="main">
+    <svg class="abs" style="left:0;top:0" width="1000" height="120" viewBox="0 0 1000 120">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ea5b0c"/></marker></defs>
+      <path d="M40 104 L940 18" stroke="#ea5b0c" stroke-width="4" stroke-dasharray="12 8" fill="none" marker-end="url(#ah2)"/>
+    </svg>
+    <p class="abs k" style="left:40px;top:6px;width:520px">From weaker to stronger claims →</p>
+    <div class="abs" style="left:0;top:470px;width:240px;height:270px;background:var(--pale2);border:2px solid var(--line);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">No claim</p><p class="t2" style="margin-top:8px;font-size:23px">S1, S2, S3: 2 runs faster, 2 slower. N1: 1 faster, 3 slower</p></div>
+    <div class="abs" style="left:252px;top:350px;width:240px;height:390px;background:var(--pale);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">Slower, all 4</p><p class="h" style="margin-top:12px;font-size:30px">3</p><p class="t2" style="margin-top:4px">L1, B2, B3</p></div>
+    <div class="abs" style="left:504px;top:230px;width:240px;height:510px;background:var(--dark2);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Faster, all 4</p><p class="h" style="margin-top:12px;font-size:30px;color:#ffffff">12</p><p class="t2" style="margin-top:4px;color:#ffffff">N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2</p></div>
+    <div class="abs" style="left:756px;top:110px;width:244px;height:630px;background:var(--acc);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Every run</p><p class="h" style="margin-top:12px;font-size:30px;color:#111111">+8 to 10 %</p><p class="t2" style="margin-top:4px;color:#111111">mean wafers/h, and 6 to 7 fewer faults that stop the tool</p></div>
+
+    <div class="abs" style="left:1050px;top:0;width:678px">
+      <table class="tb" style="font-size:22px">
+        <tr><th>Run</th><th class="n">Wafers/h</th><th class="n">No fault</th><th class="n">Done</th><th class="n">Pauses</th><th class="n">Stops</th></tr>
+        <tr><td><b>0</b> published</td><td class="n">102.4</td><td class="n">125.0</td><td class="n">282</td><td class="n">12 (9)</td><td class="n">9</td></tr>
+        <tr><td><b>1</b></td><td class="n">100.7</td><td class="n">118.2</td><td class="n">285</td><td class="n">15 (12)</td><td class="n">10</td></tr>
+        <tr><td><b>2</b></td><td class="n">101.6</td><td class="n">118.3</td><td class="n">283</td><td class="n">14 (11)</td><td class="n">9</td></tr>
+        <tr><td><b>3</b></td><td class="n">102.3</td><td class="n">118.3</td><td class="n">283</td><td class="n">13 (10)</td><td class="n">9</td></tr>
+        <tr><td style="color:var(--grey)"><b>Baseline</b></td><td class="n">93.3</td><td class="n">114.2</td><td class="n">285</td><td class="n">16 (13)</td><td class="n">16</td></tr>
+      </table>
+      <p class="k" style="margin-top:10px">Done = wafers of 288. Pauses = operator pauses (avoidable). Stops = faults that stopped the tool.</p>
+      <div class="panel" style="margin-top:20px;padding:16px 20px">
+        <p class="t2">3,951 model calls over the 4 runs. No run was dropped. The no-fault 125.0 in run 0 was lucky: in runs 1–3 the agent paused a healthy tool in N1.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/repeats/spread.md, results/repeats/spread_runs.csv</p><p class="pg"></p></div>
+  <aside>A language model does not answer the same way twice, so I ran the agent four times with the same prompt and seeds. The overall gain held in every run: 8 to 10 percent more wafers per hour and 6 to 7 fewer stops. Twelve scenarios were faster in all four runs and three were slower in all four. The stuck-wafer cases swung both ways, so I make no claim for them. The run I publish is the best of the four.</aside>
+</section>
+
+<!-- 17 WRONG -->
+<section id="wrong">
+  <div class="hd"><h2 class="ttl">Where the agent was wrong</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">One repeated model failure caused 19 of the agent's 54 pauses over 4 runs. The guardrail stopped it every time.</p>
+  <div class="main">
+    <div class="abs card" style="left:0;top:0;width:1060px;height:318px;border-color:var(--red)">
+      <p class="chip r">A · Repeated model failure</p>
+      <p class="t2" style="margin-top:10px">All three chambers busy, t = 201 s, no fault active. The model gave an action that its own reason called not allowed (confidence 0.0 to 0.3), or no usable answer.</p>
+      <div style="display:flex;gap:40px;margin-top:12px">
+        <div><p class="mid">19 of 32</p><p class="k" style="margin-top:8px">visits to that state, 4 runs</p></div>
+        <div><p class="mid">35 %</p><p class="k" style="margin-top:8px">of the agent's 54 pauses</p></div>
+        <div><p class="mid">120 s</p><p class="k" style="margin-top:8px">each, assumed (Estimate)</p></div>
+      </div>
+      <p class="k" style="margin-top:10px">Cause unknown. The prompt was not changed for it: that would be tuning on the test set again.</p>
+    </div>
+    <div class="abs card" style="left:0;top:336px;width:1060px;height:176px">
+      <p class="chip o">B · S1: one retry would have done</p>
+      <p class="t2" style="margin-top:10px">One stuck wafer: the baseline's single retry freed it, the agent asked the operator. <b>91.1 vs 109.0 wafers/h</b> in run 0.</p>
+    </div>
+    <div class="abs card" style="left:0;top:530px;width:1060px;height:210px">
+      <p class="chip o">C · A failed sensor looks like a lost wafer</p>
+      <p class="t2" style="margin-top:10px">B2, B3, P2: a sensor that kept reading empty was taken for a lost wafer. Asking the operator is the safe answer; it cost one pause each. No controller can tell the two apart (D1, D2, B3).</p>
+    </div>
+    <div class="abs fig" style="left:1110px;top:0;width:618px;height:356px"><img src="../screenshots/guardrail_pause_low_confidence_B3.png" alt="Replay page at B3, t = 203 s: the model's reason says not allowed, and guardrail G6 pauses the tool"></div>
+    <p class="abs k" style="left:1110px;top:368px;width:618px">B3, t = 203 s. The reason reads "Not allowed: no chamber free; picking wafer 9 would deadlock", next to a pick at confidence 0.30. G6 paused the tool.</p>
+    <div class="abs panel" style="left:1110px;top:530px;width:618px;height:210px;padding:18px 22px">
+      <p class="chip">Kept on purpose</p>
+      <p class="t2" style="margin-top:10px">Every wrong case is listed in results/wrong_decisions.md, every pause of every run in results/repeats/r*/pauses.json.</p>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/wrong_decisions.md, results/repeats/, docs/known-limits.md</p><p class="pg"></p></div>
+  <aside>Now the failures, which I kept on purpose. In 19 of 32 visits to one state, all chambers busy at 201 seconds, the model answered with an action and wrote in its own reason that the action was not allowed, with a confidence near zero. I do not know why. The guardrail treats low confidence as a stop, so the tool paused safely, but each stop cost two minutes with no fault present. In scenario S1 the simple baseline beat the agent. And a failed sensor looks exactly like a lost wafer, so there the safe answer is to ask.</aside>
+</section>
+
+<!-- 18 RESPONSIBLE -->
+<section id="responsible">
+  <div class="hd"><h2 class="ttl">Who did what, and how the AI is kept safe</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">AI does a real job here: a language model takes every scheduling decision. Code, logs and a person stay in charge.</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:1728px;height:552px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+      <div class="card" style="padding:18px 22px">
+        <p class="chip">AI tools used</p>
+        <ul class="dots" style="margin-top:14px">
+          <li><b>At run time:</b> Claude Opus 5.5 through the Anthropic API takes every scheduling decision, one request per robot move.</li>
+          <li><b>Building it:</b> Claude Code (Claude Fable 5.2, Claude Opus 5.5) wrote the agent code, pages and scripts; Claude Sonnet 5.5 answered login and cost questions.</li>
+          <li><b>Earlier simulator,</b> 2–12 Dec 2026: Claude Code with Claude Opus 5.5 (named in the commit trailers of 26 of its 38 commits).</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:18px 22px">
+        <p class="chip">What I decided</p>
+        <ul class="dots" style="margin-top:14px">
+          <li>The problem, the fault families, and when recovery without a person is allowed.</li>
+          <li>A fixed-rule baseline on identical scenarios; a guardrail that asks the operator.</li>
+          <li>The metrics, 24 seeded scenarios, and keeping the wrong cases.</li>
+          <li>A demo without login and no API key in any page.</li>
+        </ul>
+        <p class="k" style="margin-top:6px">Still for me to review: the rules, times and prompt proposed by Claude Code.</p>
+      </div>
+      <div class="card" style="padding:18px 22px;border-color:var(--acc)">
+        <p class="chip">Safeguards</p>
+        <ul class="dots" style="margin-top:14px">
+          <li>The model never moves the robot: code checks every move first.</li>
+          <li>Confidence below 0.6 goes to a person.</li>
+          <li>Every decision and pause is logged with its reason.</li>
+          <li>Replay mode plays recorded runs; live mode runs only on my machine with my own key.</li>
+          <li>Every number is labelled Simulation, Design or Estimate.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="abs panel" style="left:0;top:568px;width:1728px;height:172px;padding:16px 22px">
+      <p class="chip r">Limits</p>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:12px">
+        <p class="t2" style="font-size:24px;line-height:1.3">Simulation only, no hardware</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">Operator time 120 s per pause, assumed</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">1.9 s answer time not on the simulated clock</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">Prompt changed once after a test run of S2: optimistic</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">4 runs per scenario is still few</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">docs/ai-tools-used.md, docs/known-limits.md, docs/process-log-notes.md</p><p class="pg"></p></div>
+  <aside>The AI does a real job: a language model takes every scheduling decision while the tool runs. I used Claude Code to write the agent code, the pages and the scripts. The problem, the test design, the metrics and the decision to keep the failure cases were mine, and the list is in the repository. The model never moves the robot directly; code checks every move and every pause is logged with its reason. My limits: this is a simulator, the two-minute operator time is my assumption, and I changed the prompt once after seeing a test case, so the result is optimistic.</aside>
+</section>
+
+<!-- 19 ROADMAP -->
+<section id="roadmap">
+  <div class="hd"><h2 class="ttl">From simulator to a real tool</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">The agent sits above the tool's own interlocks: first as an advisor, then as the scheduler. Only the first column exists today.</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div class="chev first">Now</div><div class="chev b2">Next</div><div class="chev lt">Advisor mode</div><div class="chev lt">Scheduler</div>
+    </div>
+    <div class="abs" style="left:0;top:86px;width:1728px;height:654px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div class="card fill" style="border-color:var(--acc);padding:16px 20px">
+        <div><p class="chip">Done · simulation</p>
+        <img src="../screenshots/agent_decision_line_S3.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
+          <li>Simulator, agent and guardrail; 24 scenarios × 4 agent runs</li>
+          <li>Replay demo and 3D showcase, no login</li>
+          <li>A SECS/GEM host console already talks to the simulator</li>
+        </ul>
+        <p class="k">Checked: 174 tests pass; every number has its source file.</p>
+      </div>
+      <div class="card fill" style="padding:16px 20px">
+        <div><p class="chip o">Planned</p>
+        <img src="../figures/fig_throughput_agent_vs_baseline.png" alt="Throughput per scenario with the spread over 4 agent runs" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:contain;background:#ffffff;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
+          <li>Charge the 1.9 s answer time on the simulated clock</li>
+          <li>More than 4 runs per scenario</li>
+          <li>Fault types the prompt has never seen</li>
+        </ul>
+        <p class="k">Why: today's result is optimistic; the prompt was changed once after S2.</p>
+      </div>
+      <div class="card fill" style="padding:16px 20px">
+        <div><p class="chip o">Planned</p>
+        <img src="../screenshots/operator_pause_lost_wafer_D2.png" alt="Replay page at D2: an operator pause with its logged reason" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
+          <li>The agent proposes, the tool's own scheduler runs</li>
+          <li>Engineers compare the two logs</li>
+          <li>Connect through the SECS/GEM host console</li>
+        </ul>
+        <p class="k">Today every pause is logged with its reason (D2 above), the record engineers would compare.</p>
+      </div>
+      <div class="card fill" style="padding:16px 20px">
+        <div><p class="chip o">Planned</p>
+        <img src="../renders/cad_iso_open_1920x1080.png" alt="Render of the cluster tool with the lids open" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:cover;border-radius:8px;border:1px solid var(--line)"></div>
+        <ul class="dots">
+          <li>The agent schedules; the hardware interlocks stay as they are</li>
+          <li>Cover the dual-arm robot, serial flow and load-lock cycling</li>
+        </ul>
+        <p class="k">Why: the simulator covers one single-arm robot with parallel flow only.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/known-limits.md · wafer_agent/env.py · wafer_gem/console/ · plan, not results</p><p class="pg"></p></div>
+  <aside>How would this reach a real tool? Not by replacing the safety system; the hardware interlocks stay. The first step is advisor mode: the agent proposes, the existing scheduler runs, and engineers compare the two logs. The project already has a host console for this simulator that speaks the standard equipment interface, so the same agent could watch a tool through it. Before that I need three things: the model's answer time charged against throughput, more runs per scenario, and fault types the prompt has never seen.</aside>
+</section>
+
+<!-- 20 ABOUT / TRY IT -->
+<section id="about">
+  <div class="hd"><h2 class="ttl">Try it without logging in</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="rule"></div>
+  <p class="lead">Solo entry · University division · AI Agents track · Afif Cahya Kautsar, [University, study programme]</p>
+  <div class="main">
+    <div class="abs" style="left:0;top:0;width:400px;height:400px;border:3px dashed var(--line);border-radius:16px;background:var(--pale2);display:flex;align-items:center;justify-content:center"><p class="h" style="color:var(--mut)">[Photo]</p></div>
+    <p class="abs h" style="left:0;top:420px;width:400px">Afif Cahya Kautsar</p>
+    <p class="abs t2" style="left:0;top:460px;width:400px">[University · study programme]<br>[One line: why wafer handling]</p>
+    <div class="abs" style="left:450px;top:0;width:740px;display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:14px 20px;display:flex;gap:16px;align-items:center"><p class="num">1</p><div><p class="h" style="font-size:24px">Replay demo · docs/agent.html</p><p class="k">Recorded agent runs. No login, no API key.</p></div></div>
+      <div class="card" style="padding:14px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">3D showcase · docs/showcase.html</p><p class="k">The tool in an illustrative fab bay; every number sourced.</p></div></div>
+      <div class="card" style="padding:14px 20px;display:flex;gap:16px;align-items:center"><p class="num">3</p><div><p class="mono" style="font-size:23px;color:var(--ink)">python -m wafer_agent.harness</p><p class="k">Rerun all 24 scenarios with both controllers.</p></div></div>
+      <div class="card" style="padding:14px 20px;display:flex;gap:16px;align-items:center"><p class="num">4</p><div><p class="mono" style="font-size:23px;color:var(--ink)">python -m wafer_agent.live S3</p><p class="k">Live mode, on your machine with your own Anthropic key.</p></div></div>
+    </div>
+    <div class="abs fig" style="left:1240px;top:0;width:488px;height:430px"><img src="../screenshots/results_tab.png" alt="Results tab of the replay page with the summary table and per-scenario charts"></div>
+    <p class="abs k" style="left:1240px;top:440px;width:488px">Results tab of the replay page</p>
+    <div class="abs" style="left:0;top:580px;width:1728px;height:160px;background:var(--ink);border-radius:14px;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;gap:40px">
+      <div><p style="font-family:'Oswald';font-weight:700;font-size:56px;line-height:1;color:var(--acc);text-transform:uppercase">Thank you</p><p style="margin-top:10px;font-size:22px;color:#cfcfcf">Questions welcome. The demo opens in any browser.</p></div>
+      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br><span style="color:#cfcfcf">AI disclosure: docs/ai-tools-used.md · process notes: docs/process-log-notes.md</span></p>
+    </div>
+  </div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>
+  <aside>I am Afif Cahya Kautsar, [study programme] at [University]. [One sentence in my own words: why wafer handling.] To close: the replay demo and the 3D showcase open in any browser without login, and anyone with their own key can rerun the agent live. Thank you.</aside>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,974 @@
+{
+ "N1|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "N2|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "N3|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "N4|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "L1|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.5,
+    "count": 1,
+    "text": "process 2 in PM2 takes 1.50x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "L2|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 2.5,
+    "count": 1,
+    "text": "process 3 in PM1 takes 2.50x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "L3|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.4,
+    "count": 1,
+    "text": "process 1 in PM3 takes 1.40x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.8,
+    "count": 1,
+    "text": "process 1 in PM2 takes 1.80x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "L4|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 4.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 4.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "S1|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "S2|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 293.8,
+    "reason": "Wafer 8 stuck in PM3 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 3 in PM3 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "S3|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 293.8,
+    "reason": "Wafer 8 stuck in PM3 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 3 in PM3 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "S4|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 185.7,
+    "reason": "Wafer 4 stuck in PM2 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 2 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "D1|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 280.0,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "D2|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 266.8,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "B1|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 92.5,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 1 in PM3 (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "B2|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 280.0,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM2 (2x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "B3|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 270.5,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 3 in PM1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "P1|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 223.4,
+    "reason": "Tracking and sensors disagree at PM3: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM3 sensor reads empty during process 3 (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "P2|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 204.7,
+    "reason": "Tracking and sensors disagree at PM1: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads empty during process 3 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "P3|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 190.7,
+    "reason": "Tracking and sensors disagree at PM3: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM3 sensor reads present after the pick of process 2 (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "P4|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 172.0,
+    "reason": "Tracking and sensors disagree at PM1: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads present after the pick of process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "M1|baseline": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.8,
+    "count": 1,
+    "text": "process 3 in PM2 takes 1.80x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM3 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "M2|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 87.1,
+    "reason": "Wafer 1 stuck in PM2 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   },
+   {
+    "t": 317.3,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM2 (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "M3|baseline": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 115.4,
+    "reason": "Tracking and sensors disagree at PM2: alarm.",
+    "source": "policy",
+    "avoidable": true
+   },
+   {
+    "t": 239.8,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 2 (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   },
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 3 in PM3 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "N1|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "N2|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "N3|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "N4|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": []
+ },
+ "L1|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.5,
+    "count": 1,
+    "text": "process 2 in PM2 takes 1.50x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "L2|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 201.0,
+    "reason": "guardrail G6: confidence 0.00 for 'pick_ll:LL-B' is below 0.60",
+    "source": "guardrail",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 2.5,
+    "count": 1,
+    "text": "process 3 in PM1 takes 2.50x the recipe time",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "L3|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.4,
+    "count": 1,
+    "text": "process 1 in PM3 takes 1.40x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.8,
+    "count": 1,
+    "text": "process 1 in PM2 takes 1.80x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "L4|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 4.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 4.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "S1|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 91.3,
+    "reason": "Wafer 1 pick from PM2 reported done, but blade reads empty and PM2 occupied. Stuck or misread unclear.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "S2|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 201.0,
+    "reason": "The model declined to decide; operator needed.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 3 in PM3 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ]
+ },
+ "S3|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 3 in PM3 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ]
+ },
+ "S4|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 170.0,
+    "reason": "Wafer 4 sensed in PM2 not blade; wafer is unprocessed, which is unexplained. Need operator check.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 2 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "D1|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 248.5,
+    "reason": "Wafer 7 missing: blade and PM2 both read empty after pick and recheck. Possible lost wafer.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "D2|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 266.5,
+    "reason": "Wafer 7 missing from blade after recheck and PM2 reads empty; possibly lost, operator must locate it.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "B1|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 1 in PM3 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "B2|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 201.0,
+    "reason": "guardrail G6: confidence 0.00 for 'pick_ll:LL-B' is below 0.60",
+    "source": "guardrail",
+    "avoidable": true
+   },
+   {
+    "t": 345.3,
+    "reason": "Wafer 7 is not seen on the blade or in PM2 after a recheck; it may be lost.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM2 (2x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "B3|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 201.0,
+    "reason": "guardrail G6: confidence 0.30 for 'pick_ll:LL-B' is below 0.60",
+    "source": "guardrail",
+    "avoidable": true
+   },
+   {
+    "t": 327.8,
+    "reason": "Wafer 6 tracked on blade but not sensed; PM1 reads empty, so the wafer may be lost.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 3 in PM1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "P1|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM3 sensor reads empty during process 3 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "P2|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 166.0,
+    "reason": "Wafer 6 not sensed in PM1 or on blade after two rechecks; possible lost wafer.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads empty during process 3 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ },
+ "P3|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM3 sensor reads present after the pick of process 2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "P4|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads present after the pick of process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ]
+ },
+ "M1|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.8,
+    "count": 1,
+    "text": "process 3 in PM2 takes 1.80x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM3 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ]
+ },
+ "M2|agent": {
+  "wrong": [],
+  "pauses": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM2 (1x)",
+    "triggered": false,
+    "outcome": null
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ]
+ },
+ "M3|agent": {
+  "wrong": [],
+  "pauses": [
+   {
+    "t": 151.4,
+    "reason": "Wafer 3 not detected on blade or in PM1 after recheck; possibly lost. Operator must locate it.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 3 in PM3 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ]
+ }
+}

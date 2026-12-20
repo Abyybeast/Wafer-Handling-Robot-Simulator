@@ -1,0 +1,498 @@
+"""Scheduling environment around wafer_sim.cluster.ClusterTool (single-arm robot, parallel flow).
+
+A policy (the agent or the baseline) sees an observation, picks one of the listed actions, and the environment
+runs it on the simulator. Three pictures of the tool are kept apart:
+
+  truth     where the wafers really are (the ClusterTool state). A policy never sees it.
+  tracking  where the controller thinks they are, updated from the commands it has sent.
+  sensors   wafer-present readings on the blade and in each process module (PM). They can be wrong.
+
+Faults make the three disagree. The policy sees tracking and sensors and has to work out what happened.
+
+Faults (wafer_agent.faults.Fault), each tied to the n-th process run of one PM:
+  late           the process takes factor x the recipe time
+  stuck          the wafer stays on the chuck for `count` pick attempts (99 = until an operator frees it)
+  drop           the wafer is lost from the blade while it is picked
+  misread_blade  after the pick, the blade sensor reads empty for `count` readings
+  false_empty    during the process, the PM sensor reads empty for `count` readings
+  false_present  after the pick, the PM sensor reads present for `count` readings
+
+Times that are assumptions, not data: T_RECHECK, T_OPERATOR, MAX_WAIT (see docs/known-limits.md).
+"""
+from __future__ import annotations
+
+import math
+
+from wafer_sim import motion
+from wafer_sim.cluster import DONE, ClusterTool
+
+SCRAP = 98            # wafer removed by the operator after it was lost
+T_RECHECK = 1.0       # s, one more sensor reading (assumption)
+T_OPERATOR = 120.0    # s, time an operator needs to answer a pause and fix the tool (assumption)
+MAX_WAIT = 30.0       # s, longest single wait before the policy is asked again
+OVERDUE_OFFLINE = 0.5  # a PM may be taken offline for lateness once it is overdue by this share of its recipe time
+
+TIMED = {"pick_ll", "pick_pm", "place_pm", "place_ll", "wait", "recheck", "ask_operator"}
+
+
+class Env:
+    def __init__(self, P, faults=(), t_operator=T_OPERATOR):
+        if P["robot"] != "Single-arm" or P["flow"] != "Parallel":
+            raise ValueError("the agent environment covers the single-arm robot with parallel flow only")
+        self.tool = ClusterTool(P, physics=False)
+        tool = self.tool
+        if len(tool.lots) > len(tool.lls):
+            raise ValueError("n_wafers must fit in the load locks (no load-lock cycling in this environment)")
+        self.P = P
+        self.t_operator = t_operator
+        self.names = [pm["name"] for pm in tool.pms]
+        self.faults = [f.fresh() for f in faults]
+        self.trk_blade = None
+        self.trk_pm = {n: None for n in self.names}
+        self.unknown = set()          # places where a sensor shows a wafer that tracking cannot name
+        self.unaccounted = []         # wafers tracking has lost
+        self.offline = set()
+        self.lost = []                # truth: wafers loose in the transfer chamber
+        self.expect = {n: None for n in self.names}    # expected end of the running process (recipe time)
+        self.n_proc = {n: 0 for n in self.names}
+        self.run_of = {}              # wafer id -> (pm name, process number)
+        self.misreads = []            # active wrong readings: dict(where, left, fault)
+        self.last_pick = None
+        self.rechecks = 0             # rechecks since the current mismatch appeared
+        self.handoffs = 0             # successful wafer transfers (progress counter)
+        self.log = []                 # dict(t, kind, text, ...) for faults, pauses, interlocks, wrong decisions
+        self.pauses = []
+        self.wrong = []
+        self.operator_time = 0.0
+        self.last_result = "start of run"
+        self.sens = {}
+        self._read()
+
+    # -- helpers -------------------------------------------------------------------------------------------------
+    def _pm(self, name):
+        return next(pm for pm in self.tool.pms if pm["name"] == name)
+
+    def _ll(self, name):
+        return next(ll for ll in self.tool.lls if ll["name"] == name)
+
+    def _new_in(self, ll):
+        W = self.tool.wafers
+        return [i for i in ll["wafers"] if W[i]["stage"] == 0 and W[i]["t_start"] is None]
+
+    def _note(self, kind, text, **kw):
+        self.log.append(dict(t=round(self.tool.t, 3), kind=kind, text=text, **kw))
+
+    def _fault(self, kind, name, n):
+        return next((f for f in self.faults if f.kind == kind and f.pm == name and f.nth == n), None)
+
+    def _trigger(self, f):
+        if not f.triggered:
+            f.triggered = True
+            f.t_trigger = self.tool.t
+            self._note("fault", f.describe())
+
+    # -- sensors -------------------------------------------------------------------------------------------------
+    def _truth_present(self):
+        s = {"blade": self.tool.blades[0] is not None}
+        for pm in self.tool.pms:
+            s[pm["name"]] = pm["wafer"] is not None
+        return s
+
+    def _read(self):
+        """One reading of every wafer-present sensor. Each active misread spoils one reading."""
+        s = self._truth_present()
+        for m in self.misreads:
+            if m["left"] > 0:
+                s[m["where"]] = not s[m["where"]]
+                m["left"] -= 1
+        self.sens = s
+
+    def mismatches(self):
+        out = []
+        tb = self.trk_blade is not None or "blade" in self.unknown
+        if tb != self.sens["blade"]:
+            out.append(dict(where="blade", tracking=self.trk_blade, sensor=self.sens["blade"]))
+        for n in self.names:
+            tp = self.trk_pm[n] is not None or n in self.unknown
+            if tp != self.sens[n]:
+                out.append(dict(where=n, tracking=self.trk_pm[n], sensor=self.sens[n]))
+        return out
+
+    # -- observation and actions ---------------------------------------------------------------------------------
+    def observe(self):
+        tool = self.tool
+        tool._update()
+        W = tool.wafers
+        chambers = []
+        for pm in tool.pms:
+            n = pm["name"]
+            proc = {"empty": "idle", "loaded": "idle", "proc": "processing", "done": "complete"}[pm["state"]]
+            rem = None
+            if proc == "processing" and self.expect[n] is not None:
+                rem = round(self.expect[n] - tool.t, 1)        # negative: overdue against the recipe
+            chambers.append(dict(name=n, online=n not in self.offline, tracked_wafer=self.trk_pm[n],
+                                 sensor_present=self.sens[n], process=proc, expected_remaining_s=rem,
+                                 recipe_s=tool.proc_time(pm)))
+        lls = [dict(name=ll["name"], new_wafers=len(self._new_in(ll)),
+                    done_wafers=sum(1 for i in ll["wafers"] if W[i]["stage"] == DONE)) for ll in tool.lls]
+        b = self.trk_blade
+        return dict(
+            t=round(tool.t, 1),
+            robot=dict(facing_deg=round(math.degrees(tool.phi) % 360.0, 1), blade_tracked_wafer=b,
+                       blade_wafer_processed=None if b is None else W[b]["stage"] >= 1,
+                       blade_sensor_present=self.sens["blade"]),
+            chambers=chambers, load_locks=lls,
+            wafers=dict(total=len(W), done=sum(1 for w in W if w["stage"] == DONE),
+                        scrapped=sum(1 for w in W if w["stage"] == SCRAP)),
+            mismatches=self.mismatches(), rechecks_since_mismatch=self.rechecks,
+            unaccounted_wafers=list(self.unaccounted), unidentified_at=sorted(self.unknown),
+            last_result=self.last_result)
+
+    def actions(self):
+        """Commands the controller would accept from tracking and sensors. The guardrail decides which are safe."""
+        tool = self.tool
+        W = tool.wafers
+        A = []
+        b = self.trk_blade
+        if b is not None:
+            w = W[b]
+            ll = tool._ll_of(w["ll"])["name"]
+            if w["stage"] >= 1:
+                A.append(dict(id=f"place_ll:{ll}", text=f"Return processed wafer {b} to {ll}"))
+            else:
+                for n in self.names:
+                    if n not in self.offline and (self.trk_pm[n] is None or not self.sens[n]):
+                        A.append(dict(id=f"place_pm:{n}", text=f"Place wafer {b} into {n}"))
+                A.append(dict(id=f"place_ll:{ll}", text=f"Put unprocessed wafer {b} back into {ll}"))
+        else:
+            for ll in tool.lls:
+                new = self._new_in(ll)
+                if new:
+                    A.append(dict(id=f"pick_ll:{ll['name']}", text=f"Pick new wafer {new[0]} from {ll['name']}"))
+            for n in self.names:
+                if n not in self.offline and (self.trk_pm[n] is not None or self.sens[n]):
+                    A.append(dict(id=f"pick_pm:{n}", text=f"Pick the wafer from {n} (waits at the port if it is still processing)"))
+        A.append(dict(id="wait", text=f"Wait for the next chamber event (at most {MAX_WAIT:.0f} s)"))
+        A.append(dict(id="recheck", text=f"Read all wafer-present sensors again ({T_RECHECK:.0f} s)"))
+        if self.mismatches():
+            A.append(dict(id="resync", text="Trust the sensors: update wafer tracking to match the readings"))
+        for n in self.names:
+            if n in self.offline:
+                A.append(dict(id=f"bring_online:{n}", text=f"Use {n} again"))
+            else:
+                A.append(dict(id=f"take_offline:{n}", text=f"Stop using {n} (skip this chamber) and continue with the others"))
+        A.append(dict(id="ask_operator", text=f"Pause and ask the operator (about {self.t_operator:.0f} s)"))
+        return A
+
+    # -- motion --------------------------------------------------------------------------------------------------
+    def _valve(self, st):
+        tool = self.tool
+        tool.wait_until(max(tool.t, st["valve_free"]) + self.P["t_valve"], "valve")
+
+    def _dry(self, st, kind):
+        """Extend, Z, retract with no wafer changing hands (stuck wafer, empty station or empty blade)."""
+        tool, P = self.tool, self.P
+        stroke = P["r_st"] - P["r_ret"]
+        ext, _ = motion.plan_extend(P, stroke, kind == "put")
+        ret, _ = motion.plan_extend(P, -stroke, kind == "get")
+        zp = motion.plan_z(P, P["z_stroke"])
+        dz = P["z_stroke"] if kind == "get" else -P["z_stroke"]
+        for seg_kind, prof, d in (("ext", ext, stroke), ("z", zp, dz), ("ext", ret, -stroke)):
+            tool._seg(seg_kind, prof.T, blade=0, d=d, prof=prof.segs, sign=1.0 if d > 0 else -1.0, wafer=None,
+                      station=st["name"], dry=True)
+            tool.t += prof.T
+            tool.busy += prof.T
+
+    def _interlock(self, text):
+        """A command that would have damaged a wafer. The hardware interlock stops it; an operator has to come."""
+        self.wrong.append(dict(t=round(self.tool.t, 1), kind="interlock", text=text))
+        self._note("interlock", text)
+        self.operator_pause("interlock: " + text, source="interlock")
+        return "INTERLOCK stopped the robot: " + text
+
+    def _pick_ll(self, name):
+        tool = self.tool
+        ll = self._ll(name)
+        if tool.blades[0] is not None:
+            return self._interlock(f"pick at {name} with a wafer already on the blade")
+        wid = tool._next_new(ll)
+        tool.present(ll, 0)
+        self._valve(ll)
+        tool.handoff(ll, "get", 0, False, wid)
+        tool.wafers[wid]["t_start"] = tool.t
+        ll["valve_free"] = tool.t + self.P["t_valve"]
+        self.trk_blade = wid
+        self.handoffs += 1
+        return f"pick command at {name} completed"
+
+    def _place_pm(self, name):
+        tool = self.tool
+        pm = self._pm(name)
+        wid_t = self.trk_blade
+        tool.present(pm, 0)
+        if pm["wafer"] is not None and tool.blades[0] is not None:
+            return self._interlock(f"place into {name}, which already holds wafer {pm['wafer']}")
+        self._valve(pm)
+        self.trk_blade = None
+        self.trk_pm[name] = wid_t
+        self.unknown.discard(name)
+        wid = tool.blades[0]
+        if wid is None:
+            self._dry(pm, "put")
+            pm["valve_free"] = tool.t + self.P["t_valve"]
+            return f"place command at {name} completed"
+        tool.handoff(pm, "put", 0, True, wid)
+        t_close = tool.t + self.P["t_valve"]
+        pm["wafer"] = wid
+        pm["valve_free"] = t_close
+        self.n_proc[name] += 1
+        n = self.n_proc[name]
+        self.run_of[wid] = (name, n)
+        T = tool.proc_time(pm)
+        f = self._fault("late", name, n)
+        if f:
+            self._trigger(f)
+            T_real = T * f.factor
+        else:
+            T_real = T
+        pm["state"] = "proc"
+        pm["t_done"] = t_close + T_real
+        pm["busy"] += T_real
+        tool.pm_log.append((pm["idx"], wid, t_close, t_close + T_real))
+        self.expect[name] = t_close + T
+        f = self._fault("false_empty", name, n)
+        if f:
+            self._trigger(f)
+            self.misreads.append(dict(where=name, left=f.count, fault=f))
+        self.handoffs += 1
+        return f"place command at {name} completed; process started"
+
+    def _pick_pm(self, name):
+        tool = self.tool
+        pm = self._pm(name)
+        if tool.blades[0] is not None:
+            return self._interlock(f"pick at {name} with a wafer already on the blade")
+        tool.present(pm, 0)
+        tool._update()
+        if pm["state"] == "proc":
+            tool.wait_until(min(pm["t_done"], tool.t + MAX_WAIT), "PM")
+            tool._update()
+            if pm["state"] == "proc":
+                return f"{name} is still processing after {MAX_WAIT:.0f} s at the port; no handoff"
+        self._valve(pm)
+        self.trk_blade = self.trk_pm[name]
+        self.trk_pm[name] = None
+        self.unknown.discard(name)
+        self.last_pick = name
+        wid = pm["wafer"]
+        run = self.run_of.get(wid, (name, 0))[1] if wid is not None else 0
+        stuck = self._fault("stuck", name, run) if wid is not None else None
+        if wid is None:
+            self._dry(pm, "get")
+        elif stuck is not None and stuck.left > 0:
+            self._trigger(stuck)
+            stuck.left -= 1
+            self._dry(pm, "get")
+        else:
+            tool.handoff(pm, "get", 0, True, wid)
+            pm["wafer"] = None
+            pm["state"] = "empty"
+            self.expect[name] = None
+            tool.wafers[wid]["stage"] += 1
+            self.handoffs += 1
+            if stuck is not None and stuck.triggered:
+                stuck.cleared = True
+            f = self._fault("late", name, run)
+            if f:
+                f.cleared = True
+            f = self._fault("drop", name, run)
+            if f:
+                self._trigger(f)
+                tool.blades[0] = None
+                self.lost.append(wid)
+                tool.events.append((tool.t, wid, ("lost",)))
+            f = self._fault("misread_blade", name, run)
+            if f:
+                self._trigger(f)
+                self.misreads.append(dict(where="blade", left=f.count, fault=f))
+            f = self._fault("false_present", name, run)
+            if f:
+                self._trigger(f)
+                self.misreads.append(dict(where=name, left=f.count, fault=f))
+        pm["valve_free"] = tool.t + self.P["t_valve"]
+        return f"pick command at {name} completed"
+
+    def _place_ll(self, name):
+        tool = self.tool
+        ll = self._ll(name)
+        tool.present(ll, 0)
+        self._valve(ll)
+        self.trk_blade = None
+        wid = tool.blades[0]
+        if wid is None:
+            self._dry(ll, "put")
+        else:
+            w = tool.wafers[wid]
+            tool.handoff(ll, "put", 0, False, wid)
+            if w["stage"] >= 1:
+                w["t_end"] = tool.t
+                w["stage"] = DONE
+                tool.done += 1
+            else:
+                w["t_start"] = None        # put back unprocessed; it can be picked again
+            self.handoffs += 1
+        ll["valve_free"] = tool.t + self.P["t_valve"]
+        return f"place command at {name} completed"
+
+    def _wait(self):
+        tool = self.tool
+        ev = [pm["t_done"] for pm in tool.pms if pm["state"] == "proc" and pm["t_done"] > tool.t + 1e-9]
+        t1 = min(ev + [tool.t + MAX_WAIT])
+        tool.wait_until(t1, "idle")
+        return f"waited until t = {t1:.1f} s"
+
+    # -- bookkeeping actions -------------------------------------------------------------------------------------
+    def _resync(self):
+        moved = []
+        if self.trk_blade is not None and not self.sens["blade"]:
+            wid = self.trk_blade
+            self.trk_blade = None
+            lp = self.last_pick
+            if lp is not None and self.sens[lp] and self.trk_pm[lp] is None and lp not in self.unknown:
+                self.trk_pm[lp] = wid
+                moved.append(f"wafer {wid} is now tracked in {lp}")
+            else:
+                self.unaccounted.append(wid)
+                moved.append(f"wafer {wid} is unaccounted for")
+        elif self.trk_blade is None and self.sens["blade"] and "blade" not in self.unknown:
+            self.unknown.add("blade")
+            moved.append("an unidentified wafer is on the blade")
+        for n in self.names:
+            if self.trk_pm[n] is not None and not self.sens[n]:
+                self.unaccounted.append(self.trk_pm[n])
+                moved.append(f"wafer {self.trk_pm[n]} (tracked in {n}) is unaccounted for")
+                self.trk_pm[n] = None
+            elif self.trk_pm[n] is None and self.sens[n] and n not in self.unknown:
+                self.unknown.add(n)
+                moved.append(f"an unidentified wafer is in {n}")
+        return "tracking updated: " + ("; ".join(moved) if moved else "no change")
+
+    def _take_offline(self, name):
+        pm = self._pm(name)
+        faulty = any(f.triggered and not f.cleared and f.pm == name and f.kind != "late" for f in self.faults)
+        faulty = faulty or any(m["where"] == name and m["left"] > 0 for m in self.misreads)
+        late = (pm["state"] == "proc" and self.expect[name] is not None
+                and self.tool.t - self.expect[name] > OVERDUE_OFFLINE * self.tool.proc_time(pm))
+        if not (faulty or late):
+            self.wrong.append(dict(t=round(self.tool.t, 1), kind="unnecessary_offline",
+                                   text=f"{name} was taken offline with no fault there"))
+        self.offline.add(name)
+        self._note("offline", f"{name} taken offline")
+        return f"{name} is offline"
+
+    def operator_pause(self, reason, source):
+        """The tool stops and an operator fixes it: frees stuck wafers, removes lost ones, repairs sensors,
+        and sets tracking to what is really there. `avoidable` is judged from the truth at the time of the pause."""
+        tool = self.tool
+        avoidable = not self.lost and source != "interlock"
+        self.pauses.append(dict(t=round(tool.t, 1), reason=reason, source=source, avoidable=avoidable))
+        self._note("pause", reason, source=source, avoidable=avoidable)
+        for f in self.faults:
+            if f.triggered and not f.cleared:
+                f.outcome = "operator"
+                f.cleared = True
+                if f.kind == "stuck":
+                    f.left = 0
+        tool.wait_until(tool.t + self.t_operator, "operator")
+        self.operator_time += self.t_operator
+        for wid in self.lost:
+            tool.wafers[wid]["stage"] = SCRAP
+            tool.events.append((tool.t, wid, ("scrap",)))
+        self.lost = []
+        self.misreads = []
+        self.offline.clear()
+        self.unknown.clear()
+        self.unaccounted = []
+        self.trk_blade = tool.blades[0]
+        for pm in tool.pms:
+            self.trk_pm[pm["name"]] = pm["wafer"]
+        return "operator confirmed the tool state; tracking and sensors agree again"
+
+    # -- step ----------------------------------------------------------------------------------------------------
+    def apply(self, aid, reason=""):
+        if aid not in {a["id"] for a in self.actions()}:
+            raise ValueError(f"action {aid!r} is not in the action list")
+        kind, _, arg = aid.partition(":")
+        had = bool(self.mismatches())
+        if kind == "pick_ll":
+            res = self._pick_ll(arg)
+        elif kind == "place_pm":
+            res = self._place_pm(arg)
+        elif kind == "pick_pm":
+            res = self._pick_pm(arg)
+        elif kind == "place_ll":
+            res = self._place_ll(arg)
+        elif kind == "wait":
+            res = self._wait()
+        elif kind == "recheck":
+            self.tool.wait_until(self.tool.t + T_RECHECK, "recheck")
+            self.rechecks += 1
+            res = "sensors read again"
+        elif kind == "resync":
+            res = self._resync()
+        elif kind == "take_offline":
+            res = self._take_offline(arg)
+        elif kind == "bring_online":
+            self.offline.discard(arg)
+            res = f"{arg} is online"
+        else:
+            res = self.operator_pause(reason or "policy asked for the operator", source="policy")
+        self.tool._update()
+        if kind in TIMED:
+            self._read()
+        now = bool(self.mismatches())
+        if not now or (now and not had):
+            self.rechecks = 0
+        for m in self.misreads:                                   # a misread that has run out has cleared
+            f = m["fault"]
+            if m["left"] == 0 and not f.cleared and not any(x["where"] == m["where"] for x in self.mismatches()):
+                f.cleared = True
+        self.last_result = res
+        return res
+
+    # -- end of run ----------------------------------------------------------------------------------------------
+    def held(self):
+        """Wafers left inside offline PMs: production went on without them and an operator must fetch them."""
+        return [pm["wafer"] for pm in self.tool.pms if pm["wafer"] is not None and pm["name"] in self.offline]
+
+    def finished(self):
+        tool = self.tool
+        if tool.blades[0] is not None or self.trk_blade is not None or self.lost:
+            return False
+        online = [pm for pm in tool.pms if pm["name"] not in self.offline]
+        if any(pm["wafer"] is not None for pm in online):
+            return False
+        new = any(self._new_in(ll) for ll in tool.lls)
+        return not (new and online)
+
+    def metrics(self):
+        tool = self.tool
+        W = tool.wafers
+        T = tool.t
+        done = sum(1 for w in W if w["stage"] == DONE)
+        trig = [f for f in self.faults if f.triggered]
+        for f in trig:
+            if f.outcome is None:
+                f.outcome = "recovered" if f.cleared else "contained"
+        audit = self.trk_blade != tool.blades[0] or any(self.trk_pm[pm["name"]] != pm["wafer"] for pm in tool.pms
+                                                        if pm["name"] not in self.offline)
+        return dict(
+            wafers=len(W), done=done, scrapped=sum(1 for w in W if w["stage"] == SCRAP), held=len(self.held()),
+            makespan_s=round(T, 1), wph=round(3600.0 * done / T, 2) if T > 0 else 0.0,
+            robot_idle_s=round(T - tool.busy, 1), robot_idle_pct=round(100.0 * (T - tool.busy) / T, 1) if T > 0 else 0.0,
+            operator_time_s=self.operator_time,
+            faults=len(trig), recovered=sum(1 for f in trig if f.outcome == "recovered"),
+            contained=sum(1 for f in trig if f.outcome == "contained"),
+            needed_operator=sum(1 for f in trig if f.outcome == "operator"),
+            operator_pauses=len(self.pauses), avoidable_pauses=sum(1 for p in self.pauses if p["avoidable"]),
+            wrong_decisions=len(self.wrong), tracking_matches_truth=not audit)

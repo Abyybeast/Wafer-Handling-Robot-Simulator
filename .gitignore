@@ -22,3 +22,19 @@ sim/lab.html
 # per-machine shortcut (absolute paths), made by tools/make_launcher.py
 WHR Control.lnk
 .impeccable/hook.cache.json
+
+# local scratch and design-review records (unslop-anything visits and wiring), kept off GitHub
+.tmp/
+.unslop-anything/
+
+# agent harness: live-mode recordings are per machine
+results/live/
+
+# presentation: third-party style reference, kept local
+presentation-assets/theme-reference.webp
+
+# repeat runs: recordings and caches are large and rebuildable only with API calls; kept local
+results/repeats/r*/runs/
+
+# pitch deck exports (PDF, PPTX, contact sheet), rebuilt from presentation-assets/deck/deck.html
+presentation-assets/deck/export/

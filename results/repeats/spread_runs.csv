@@ -1,0 +1,5 @@
+run,mean_wph,mean_wph_no_fault,done,operator_pauses,avoidable_pauses,recovered,contained,needed_operator,wrong_decisions
+0,102.4,125.0,282,12,9,11,4,9,0
+1,100.7,118.2,285,15,12,14,1,10,0
+2,101.6,118.3,283,14,11,12,3,9,0
+3,102.3,118.3,283,13,10,13,3,9,0

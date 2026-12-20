@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wafer tool showcase</title>
+<meta name="claude:search" content="Deployment showcase of a simulated 300 mm vacuum cluster tool with an LLM scheduling agent, shown in an illustrative fab bay. Orbit the 3D CAD model, step through one recorded run in which a wafer sticks and the agent takes the chamber out of use, and read the KPIs, wafer flows, balances, equipment sheets and data sources. A digital-twin style walkthrough page with product-style charts.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efece8,#1b1a19);--card:light-dark(#ffffff,#262523);--line:light-dark(#e6e1da,#3a3835);
+--ink:light-dark(#1d1d1f,#eceae6);--mut:light-dark(#6f6a63,#a49e95);--acc:#f26a1b;--ok:#2e9e5b;--warn:#e0a320;--alarm:#d64534;
+--soft:light-dark(#f6f4f1,#201f1d);--base:light-dark(#9a948b,#8c867d);
+/* status colours as text: darker shades in light mode so small text keeps 4.5:1 (bars, borders and dots keep the colours above) */
+--acc-t:light-dark(#b84a0c,#f26a1b);--ok-t:light-dark(#1f7342,#3fb36e);--alarm-t:light-dark(#b02f1f,#f08070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;padding:18px max(3vw,16px) 0}
+header h1{font-size:clamp(26px,3.2vw,40px);line-height:1.05;margin:0;font-weight:700}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+header .who{margin-left:auto;color:var(--mut);font-size:14px;text-align:right}
+nav{display:flex;gap:4px;overflow-x:auto;padding:14px max(3vw,16px) 0;border-bottom:1px solid var(--line)}
+nav button{flex:none;font:inherit;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;color:var(--mut);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding:18px max(3vw,16px) 40px;max-width:1500px;margin:0 auto}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);padding:16px}
+.card h2,.card h3{margin:0 0 8px;font-size:17px;font-weight:600}
+h2.sec{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:6px 0 14px}
+.lead{max-width:75ch;color:var(--ink);margin:0 0 16px}
+.note{color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:1240px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.kpis .card{padding:12px 14px}
+.kpi > b{display:block;font-size:clamp(21px,1.9vw,28px);line-height:1.1;font-weight:700}
+.kpi > b small{font-size:15px;font-weight:400;color:var(--mut)}
+.kpi > span{display:block;font-size:14px}
+.kpi > i{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+@media(max-width:980px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:clamp(360px,62vh,720px);border-radius:14px;overflow:hidden;background:var(--soft);border:1px solid var(--line);touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage #ov{pointer-events:none}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px 4px 6px;font-size:13px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08);display:flex;gap:6px;align-items:center}
+.tag.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+/* unit state marks: the shape repeats what the colour says (circle running, ring idle, diamond out of use, square operator pause) */
+/* unslop-anything-ignore status-dot */
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+.dot.warn{background:var(--warn);border-radius:1px;transform:rotate(45deg) scale(.85)}.dot.alarm{background:var(--alarm);border-radius:0}.dot.none{background:none;border:2px solid var(--base)}
+.hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.5) 0 2px,transparent 2px 6px)}
+.srcbox{position:fixed;z-index:20;max-width:min(340px,calc(100vw - 16px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:6px 10px;font-size:13px;overflow-wrap:anywhere}
+.tag.dim{font-size:12px;color:var(--mut);cursor:default;transform:translate(-50%,-50%);padding:1px 6px}
+.ctx{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mut);background:var(--card);padding:2px 8px;border-radius:6px;opacity:.9}
+.tools{position:absolute;right:10px;top:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:end;max-width:70%}
+.tools button,.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.tools button[aria-pressed=true]{border-color:var(--acc);color:var(--acc-t)}
+.views{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:60%}
+#stage{container-type:inline-size}
+@container (max-width:780px){.tools{top:auto;bottom:10px;max-width:100%}.views{max-width:100%}}
+.legend{position:absolute;right:10px;bottom:8px;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:none}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.legend i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.chart{width:100%;height:280px;display:block}
+.grid21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:980px){.grid21{grid-template-columns:minmax(0,1fr)}}
+.bars{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.bar .tr{display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--soft)}
+.bar .tr i{display:block;height:100%}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.gantt{width:100%;height:150px;display:block;margin-top:10px;cursor:pointer}
+.gantt text{fill:var(--ink);font-size:12px}.gantt .mut{fill:var(--mut)}
+.chart text{fill:var(--ink);font-size:12px}
+.chart .mut{fill:var(--mut)}
+.chart .grid{stroke:var(--line)}
+.steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.steps button{width:100%;text-align:left;font:inherit;font-size:15px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.steps button b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:13px}
+.steps button[aria-current=true]{border-color:var(--acc)}
+.steps button[aria-current=true] b{background:var(--acc);color:#1d1d1f;border-color:var(--acc)}
+.panel h3{font-size:19px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.nums div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.nums b{display:block;font-size:20px}
+.nums span{font-size:13px;color:var(--mut)}
+.timebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.timebar input[type=range]{flex:1 1 260px;accent-color:var(--acc);min-height:44px}
+.timebar output{font-variant-numeric:tabular-nums;min-width:9ch}
+select{font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+.log{max-height:230px;overflow:auto;font-size:14px;border-top:1px solid var(--line);margin-top:10px}
+.log div{display:grid;grid-template-columns:5.2em 9.5em minmax(0,1fr);gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.log div.cur{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.log div.blk em{color:var(--alarm-t);font-style:normal}
+.log span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.phone-only{display:none}@media(max-width:700px){.phone-only{display:block}}
+@media(max-width:700px){#pfd,#dfd{min-width:760px}#ch-wph{min-width:620px}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.lab{display:inline-block;font-size:12px;border-radius:6px;padding:1px 6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.lab.Estimate{border-color:var(--warn)}
+.ok{color:var(--ok-t);font-weight:600}.bad{color:var(--alarm-t);font-weight:600}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.eq .card p{margin:4px 0 8px}
+.flow svg{width:100%;height:auto;display:block}
+.flow text{fill:var(--ink);font-size:13px}
+.flow .mut{fill:var(--mut)}
+.switch{display:inline-flex;gap:6px;margin:0 0 10px}
+.switch button[aria-pressed=true]{border-color:var(--acc);color:var(--acc-t)}
+ul.plain{margin:6px 0;padding-left:20px}ul.plain li{margin:4px 0}
+[data-src]{cursor:help}
+footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:1500px;margin:0 auto}
+#loading{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:var(--mut);font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}
+.log div{grid-template-columns:4.6em minmax(0,1fr)}.log div span:nth-child(3){grid-column:1/-1}.views{max-width:100%}.tools{top:auto;bottom:10px;max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Wafer handling cluster tool with a scheduling agent</h1>
+    <p>A 300 mm vacuum cluster tool shown in a fab bay. The tool shape comes from the project CAD and every number from the simulation tests. The room around the tool is illustrative.</p>
+  </div>
+  <div class="who">Solo entry, YAI Singapore 2026/27<br>University division, AI Agents track</div>
+</header>
+<nav id="tabs" role="tablist">
+  <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-tab="walkthrough">Walkthrough</button>
+  <button role="tab" data-tab="flow">Flow diagram</button>
+  <button role="tab" data-tab="balances">Balances</button>
+  <button role="tab" data-tab="equipment">Equipment</button>
+  <button role="tab" data-tab="data">Data and assumptions</button>
+  <button role="tab" data-tab="report">Report</button>
+  <button role="tab" data-tab="about">About</button>
+</nav>
+<main>
+<section id="tab-overview" class="on">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div id="slot-overview">
+      <div id="scene">
+      <div class="stage" id="stage">
+        <div id="loading">Loading the CAD model…</div>
+        <canvas id="gl" aria-label="3D view of the cluster tool in an illustrative fab bay. Drag to orbit, scroll or pinch to zoom."></canvas>
+        <canvas id="ov" aria-hidden="true"></canvas>
+        <div class="tags" id="tags"></div>
+        <div class="views" id="views" role="group" aria-label="Camera view"></div>
+        <div class="tools" id="toggles"></div>
+      </div>
+      <div class="key" id="legend" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="ov-title">What the tool does</h2>
+      <p>New wafers wait in two load locks. A single-arm vacuum robot carries each wafer to one of three process chambers and back. An LLM agent chooses every robot move and writes its reason in one line. A guardrail written in plain code checks each move. It pauses the tool and calls the operator when the state is unsafe or the agent is unsure.</p>
+      <p class="note">Agent numbers show the lowest and highest of <span id="ov-runs"></span> runs over all 24 test scenarios. The baseline is a fixed first-come-first-served rule, so every run gives the same result. Hover over or tap a number to see its source.</p>
+      <h3 style="margin-top:16px">What happened to each fault</h3>
+      <div class="bars" id="ch-fault"></div>
+      <div id="ov-sel"><p class="note">Click or tap a tag in the 3D view for that unit's main dimensions.</p></div>
+    </div>
+  </div>
+  <div class="grid21">
+    <div class="card"><h3>Throughput per scenario, wafers per hour</h3><div class="scroll"><svg class="chart" id="ch-wph" role="img" aria-label="Throughput per scenario, baseline and agent"></svg></div><p class="note phone-only">Swipe sideways to see all scenarios.</p><div class="key"><span><i style="background:var(--base)"></i>Baseline rule, one run</span><span><i style="background:var(--acc)"></i>Agent, mean of 4 runs</span><span><i style="background:var(--ink);width:2px"></i>Lowest to highest run</span></div><p class="note">Source: results/results.csv, results/repeats/spread.csv. Hover over or tap a bar to see its values.</p></div>
+    <div class="card"><h3>Operator pauses per run</h3><div class="bars" id="ch-pause"></div><p class="note">Each pause costs an assumed 120 s of tool time. Source: results/repeats/spread_runs.csv.</p></div>
+  </div>
+</section>
+
+<section id="tab-walkthrough">
+  <h2 class="sec">One recorded run: a wafer sticks three times</h2>
+  <p class="lead" id="wk-lead"></p>
+  <div class="grid2">
+    <div id="slot-walk"></div>
+    <div class="card panel">
+      <ol class="steps" id="steps"></ol>
+      <div id="step-panel"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="timebar">
+      <button class="btn" id="play" aria-label="Play or pause the run">Play</button>
+      <input type="range" id="time" min="0" max="1" step="0.5" value="0" aria-label="Time in the run">
+      <output id="tout">t = 0.0 s</output>
+      <label>Speed <select id="speed"><option value="2">x2</option><option value="5" selected>x5</option><option value="10">x10</option><option value="20">x20</option></select></label>
+    </div>
+    <svg class="gantt" id="gantt" role="img" aria-label="Chamber states over the run"></svg>
+    <div class="nums" id="wk-state"></div>
+    <div class="log" id="wk-log" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="tab-flow">
+  <h2 class="sec">Every wafer goes through the robot</h2>
+  <p class="lead">Each stream counts the wafer moves in all recorded runs (24 runs, 12 wafers each). The numbers match the Balances tab and the moving dots in the 3D view.</p>
+  <div class="switch" id="flow-pol"></div>
+  <p class="note phone-only">Swipe sideways to see the whole diagram.</p>
+  <div class="card flow scroll"><svg id="pfd" viewBox="0 0 1100 470" role="img" aria-label="Block diagram of wafer streams between load locks, robot and process chambers"></svg></div>
+  <div class="card scroll" style="margin-top:14px"><table class="stack" id="stream-table"></table></div>
+  <h2 class="sec" style="margin-top:28px">Decision flow</h2>
+  <div class="card flow scroll"><svg id="dfd" viewBox="0 0 1100 260" role="img" aria-label="Data flow from simulator to agent, guardrail and robot"></svg></div>
+</section>
+
+<section id="tab-balances">
+  <h2 class="sec">Every wafer is accounted for</h2>
+  <p class="lead" id="bal-lead"></p>
+  <div class="grid3" id="bal-cards" style="margin-top:0"></div>
+</section>
+
+<section id="tab-equipment">
+  <h2 class="sec">Equipment sheets</h2>
+  <p class="lead">One sheet per unit. Every dimension comes from the project CAD table <code>cad/design.py</code>. A position is where the wafer centre sits at that station.</p>
+  <div class="eq" id="eq"></div>
+</section>
+
+<section id="tab-data">
+  <h2 class="sec">Data and assumptions</h2>
+  <p class="lead" id="data-lead"></p>
+  <div class="kpis" id="data-counts"></div>
+  <div class="card"><h3>Values that are assumptions</h3><div class="scroll"><table class="stack" id="est-table"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Parameter table <span class="note">wafer_sim/data/params.json</span></h3><div class="scroll"><table class="stack" id="par-table"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Agent and guardrail settings <span class="note">wafer_agent/</span></h3><div class="scroll"><table class="stack" id="agent-table"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>Illustrative context <span class="note">tools/showcase/scene.json</span></h3><div class="scroll"><table class="stack" id="ctx-table"></table></div></div>
+</section>
+
+<section id="tab-report">
+  <h2 class="sec">Report</h2>
+  <div class="grid2">
+    <div class="card" id="rep-sum"></div>
+    <div class="card" id="rep-ver"></div>
+  </div>
+  <div class="grid3">
+    <div class="card" id="rep-lim"></div>
+    <div class="card" id="rep-wrong"></div>
+    <div class="card" id="rep-links"></div>
+  </div>
+</section>
+
+<section id="tab-about">
+  <h2 class="sec">About</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Project</h3>
+      <p>Solo entry to the YAI Singapore Youth AI Hackathon 2026/27, University division, AI Agents track. The agent schedules every robot move of the simulated tool and handles its faults. The test harness compares it with a fixed-rule baseline on the same seeds.</p>
+      <p>Author name, university and photo are added by the author.</p>
+    </div>
+    <div class="card">
+      <h3>AI tools used</h3>
+      <p>The scheduling agent is a language model (<span id="ab-model"></span>). The code, the test harness, the renders and this page were written with an AI coding assistant. <code>docs/ai-tools-used.md</code> in the repository lists what the author decided and checked.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
