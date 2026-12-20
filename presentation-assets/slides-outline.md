@@ -28,7 +28,7 @@ If the harness is run again, update the numbers from the same files.
   - Throughput drops from 114.2 wafers/h without faults to 89.1 with faults (`results/results.csv`, baseline rows;
     each pause is an assumed 120 s, `docs/known-limits.md`).
   - Faults tested: wafer stuck on the chuck, wafer lost, late process, sensor misread (`wafer_agent/scenarios.py`).
-- **Asset:** `renders/cad_iso_overview_1920x1080.png`
+- **Asset:** `renders/cad_iso_overview_1920x1080.png` (or `renders/cad_hero_1920x1080.png`)
 - **Speaker notes (about 60 s):** This is a cluster tool: one robot in vacuum feeds three process chambers. Every
   wafer goes through that one robot, so when the controller is unsure, everything waits. I built a simulator of
   this tool and a simple rule-based scheduler, the kind that raises an alarm whenever tracking and sensors
@@ -84,7 +84,8 @@ If the harness is run again, update the numbers from the same files.
   - Guardrail: 7 rules G1 to G7, confidence threshold 0.6 (`wafer_agent/guardrail.py`).
 - **Asset:** `renders/cad_top_labelled_1920x1080.png` plus a system diagram drawn in the deck: Simulator (truth)
   -> observation (tracking + sensors) -> Agent (LLM) -> proposed action + reason + confidence -> Guardrail (code)
-  -> robot, or operator pause. Second asset: `renders/cad_robot_closeup_1920x1080.png`.
+  -> robot, or operator pause. Second asset: `renders/cad_robot_closeup_1920x1080.png`. Third, for the wafer
+  path: `showcase/showcase_flow_1920x1080.png` (12 streams, every one matched to the wafer balance).
 - **Speaker notes (about 60 s):** The tool from above: load locks at the bottom, three process chambers, the robot
   in the middle. I keep three pictures apart. Truth is where wafers really are; only the simulator knows it.
   Tracking is what the controller believes from the commands it sent. Sensors are wafer-present readings, and they
@@ -103,7 +104,9 @@ If the harness is run again, update the numbers from the same files.
   - S3 baseline: 12 of 12 wafers, 83.1 wafers/h, 1 operator pause (`results/runs/S3_baseline.json`).
   - The demo page opens without login and holds recordings only (`docs/agent.html`, link
     `agent.html#sc=S3&pol=agent&t=260`).
-- **Asset:** `gif/stuck_wafer_recovery_S3_agent.gif`, then `figures/fig_timeline_S3_agent.png`
+- **Asset:** `gif/stuck_wafer_recovery_S3_agent.gif`, then `figures/fig_timeline_S3_agent.png`. Step by step
+  in 3D: `showcase/showcase_walkthrough_step4_1920x1080.png` (the wafer sticks) and
+  `showcase/showcase_walkthrough_step6_1920x1080.png` (PM3 out of use).
 - **Speaker notes (about 60 s):** This is a replay of a recorded run; nothing is called live. At 263 seconds the
   wafer in chamber 3 sticks. Watch the log: read sensors again, accept the reading, retry. It sticks again. After
   the second failure the agent takes chamber 3 out of use and carries on with the other two. The trade is visible
@@ -140,7 +143,8 @@ If the harness is run again, update the numbers from the same files.
     (`results/summary.csv`).
   - Wafers done: 282 against 285 of 288; the agent left 3 in chambers it took out of use (`results/summary.csv`,
     `results/results.csv` column `held`).
-- **Asset:** `figures/fig_recovery_by_fault_type.png`
+- **Asset:** `figures/fig_recovery_by_fault_type.png`; backup: `showcase/showcase_balances_1920x1080.png` (every
+  wafer accounted for, agent and baseline).
 - **Speaker notes (about 60 s):** Headline numbers. Throughput up from 93 to 102 wafers per hour. Even without
   faults the agent is about 9 percent faster, because it sends the robot to a chamber shortly before the process
   ends; my baseline never does. The biggest gain is with sensor misreads: one extra reading clears them, and the
@@ -197,10 +201,18 @@ If the harness is run again, update the numbers from the same files.
   - Solo entry, University division, AI Agents track.
   - What I decided myself and what AI tools did: `docs/ai-tools-used.md`; dated process notes:
     `docs/process-log-notes.md`.
-  - Demo without login: `docs/agent.html`; live mode with own key: `python -m wafer_agent.live S3`.
+  - Demo without login: `docs/agent.html` (replay) and `docs/showcase.html` (the tool in a fab bay); live mode with
+    own key: `python -m wafer_agent.live S3`.
 - **Asset:** photo (TO ADD by me), `screenshots/results_tab.png` as a small inset
 - **Speaker notes (about 60 s):** TO WRITE by me in my own words: who I am, what I study, why wafer handling. Then
   close with the disclosure: I used an AI coding assistant to build the simulator and the agent code, and a
   language model is the agent itself. The problem, the test design, the metrics and the decision to keep the
   failure cases were mine, and the list of what I reviewed is in the repository. Thank you; the demo link opens in
   any browser without login.
+
+## Showcase captures
+
+`showcase/` holds captures of `docs/showcase.html`, each at 1920 x 1080 and 1080 x 1080, made by
+`python tools/showcase/capture_showcase.py`: `overview`, `walkthrough_step1` to `walkthrough_step7`, `view_top`,
+`view_front`, `view_rb-01`, `view_ll-a`, `view_pm3`, `flow`, `balances`. The room around the tool is illustrative;
+say so on any slide that uses one. The square unit views are cropped to the 3D view and the card beside it.
