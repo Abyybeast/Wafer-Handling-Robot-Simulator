@@ -1,0 +1,150 @@
+{
+ "note": "Balance of wafers, not of mass: start + in - out - end = 0 per module; loaded = done + held + lost + not started per tool. 'lost' is a wafer dropped from the blade and removed by the operator; 'held' waits in a chamber taken out of use.",
+ "tolerance": 0,
+ "policies": {
+  "agent": {
+   "window": "24 runs, 12 wafers each",
+   "label": "Simulation",
+   "source": "results/runs/*_agent.json (wafer events)",
+   "tool": {
+    "loaded": 288,
+    "done": 282,
+    "held_in_chamber": 3,
+    "lost": 3,
+    "not_started": 0,
+    "on_blade": 0,
+    "closure": 0
+   },
+   "modules": {
+    "LL-A": {
+     "start": 144,
+     "wafers_in": 142,
+     "wafers_out": 144,
+     "end": 142,
+     "closure": 0
+    },
+    "LL-B": {
+     "start": 144,
+     "wafers_in": 140,
+     "wafers_out": 144,
+     "end": 140,
+     "closure": 0
+    },
+    "RB-01": {
+     "start": 0,
+     "wafers_in": 573,
+     "wafers_out": 573,
+     "end": 0,
+     "closure": 0
+    },
+    "PM1": {
+     "start": 0,
+     "wafers_in": 106,
+     "wafers_out": 106,
+     "end": 0,
+     "closure": 0
+    },
+    "PM2": {
+     "start": 0,
+     "wafers_in": 92,
+     "wafers_out": 91,
+     "end": 1,
+     "closure": 0
+    },
+    "PM3": {
+     "start": 0,
+     "wafers_in": 90,
+     "wafers_out": 88,
+     "end": 2,
+     "closure": 0
+    },
+    "lost": {
+     "start": 0,
+     "wafers_in": 3,
+     "wafers_out": 3,
+     "end": 0,
+     "closure": 0
+    },
+    "removed by operator": {
+     "start": 0,
+     "wafers_in": 3,
+     "wafers_out": 0,
+     "end": 3,
+     "closure": 0
+    }
+   }
+  },
+  "baseline": {
+   "window": "24 runs, 12 wafers each",
+   "label": "Simulation",
+   "source": "results/runs/*_baseline.json (wafer events)",
+   "tool": {
+    "loaded": 288,
+    "done": 285,
+    "held_in_chamber": 0,
+    "lost": 3,
+    "not_started": 0,
+    "on_blade": 0,
+    "closure": 0
+   },
+   "modules": {
+    "LL-A": {
+     "start": 144,
+     "wafers_in": 143,
+     "wafers_out": 144,
+     "end": 143,
+     "closure": 0
+    },
+    "LL-B": {
+     "start": 144,
+     "wafers_in": 142,
+     "wafers_out": 144,
+     "end": 142,
+     "closure": 0
+    },
+    "RB-01": {
+     "start": 0,
+     "wafers_in": 576,
+     "wafers_out": 576,
+     "end": 0,
+     "closure": 0
+    },
+    "PM1": {
+     "start": 0,
+     "wafers_in": 104,
+     "wafers_out": 104,
+     "end": 0,
+     "closure": 0
+    },
+    "PM2": {
+     "start": 0,
+     "wafers_in": 92,
+     "wafers_out": 92,
+     "end": 0,
+     "closure": 0
+    },
+    "PM3": {
+     "start": 0,
+     "wafers_in": 92,
+     "wafers_out": 92,
+     "end": 0,
+     "closure": 0
+    },
+    "lost": {
+     "start": 0,
+     "wafers_in": 3,
+     "wafers_out": 3,
+     "end": 0,
+     "closure": 0
+    },
+    "removed by operator": {
+     "start": 0,
+     "wafers_in": 3,
+     "wafers_out": 0,
+     "end": 3,
+     "closure": 0
+    }
+   }
+  }
+ }
+}

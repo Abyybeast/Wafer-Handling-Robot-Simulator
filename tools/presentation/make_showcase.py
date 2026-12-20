@@ -107,12 +107,66 @@ def kpis():
                                     faults_recovered_without_operator=int(f("recovered")), faults_contained=int(f("contained")),
                                     faults_stopped_for_operator=int(f("needed_operator")), operator_pauses=int(f("operator_pauses")),
                                     avoidable_pauses=int(f("avoidable_pauses")), wrong_decisions=int(f("wrong_decisions")))
+    sp = RES / "repeats" / "spread_runs.csv"
+    if sp.exists():
+        with open(sp, newline="", encoding="utf-8") as fh:
+            rr = list(csv.DictReader(fh))
+        keys = {"mean_wph": "wafers_per_hour_mean", "mean_wph_no_fault": "wafers_per_hour_mean_no_fault", "done": "wafers_done",
+                "operator_pauses": "operator_pauses", "avoidable_pauses": "avoidable_pauses", "recovered": "faults_recovered_without_operator",
+                "contained": "faults_contained", "needed_operator": "faults_stopped_for_operator", "wrong_decisions": "wrong_decisions"}
+        out["agent_runs"] = dict(runs=len(rr), label="Simulation", source="results/repeats/spread_runs.csv (run 0 = results/summary.csv)",
+                                 note="Same prompt and seeds, fresh model answers per run. Run 0 is the published run and the best of the runs on throughput.",
+                                 **{v: dict(min=min(float(x[k]) for x in rr), max=max(float(x[k]) for x in rr), per_run=[float(x[k]) for x in rr]) for k, v in keys.items()})
     if ag:
         n = sum(a["api_calls"] for a in ag)
         out["agent_model"] = dict(model=ag[0]["model"], effort=ag[0]["effort"], api_calls=n,
                                   mean_answer_time_s=round(sum(a["mean_latency_s"] * a["api_calls"] for a in ag if a["mean_latency_s"]) / max(1, n), 2),
                                   label="Simulation", source="results/runs/*_agent.json (agent block), measured wall-clock time of the API calls")
     return out
+
+
+def balances():
+    """Wafer balance per module and for the whole tool, counted from the wafer events of every recorded run."""
+    out = {}
+    for pol in ("agent", "baseline"):
+        rr = runs(pol)
+        mod, tool = {}, dict(loaded=0, done=0, held_in_chamber=0, lost=0, not_started=0, on_blade=0)
+        for r in rr:
+            st = r["stations"]
+            last, visited = {}, {}
+            for t, w, loc in r["events"]:
+                nm = loc_name(st, loc)
+                if w not in last:
+                    tool["loaded"] += 1
+                    m = mod.setdefault(nm, dict(start=0, wafers_in=0, wafers_out=0, end=0))
+                    m["start"] += 1
+                else:
+                    if last[w] != nm:
+                        mod.setdefault(last[w], dict(start=0, wafers_in=0, wafers_out=0, end=0))["wafers_out"] += 1
+                        mod.setdefault(nm, dict(start=0, wafers_in=0, wafers_out=0, end=0))["wafers_in"] += 1
+                last[w] = nm
+                if nm.startswith("PM"):
+                    visited[w] = True
+            for w, nm in last.items():
+                mod[nm]["end"] += 1
+                if nm.startswith("LL"):
+                    tool["done" if visited.get(w) else "not_started"] += 1
+                elif nm.startswith("PM"):
+                    tool["held_in_chamber"] += 1
+                elif nm == "RB-01":
+                    tool["on_blade"] += 1
+                else:
+                    tool["lost"] += 1
+            if sum(1 for w, nm in last.items() if nm.startswith("LL") and visited.get(w)) != r["metrics"]["done"]:
+                raise SystemExit(f"balance: done count differs from the metrics in {r['scenario']['id']} {pol}")
+        for m in mod.values():
+            m["closure"] = m["start"] + m["wafers_in"] - m["wafers_out"] - m["end"]
+        tool["closure"] = tool["loaded"] - tool["done"] - tool["held_in_chamber"] - tool["lost"] - tool["not_started"] - tool["on_blade"]
+        out[pol] = dict(window=f"{len(rr)} runs, 12 wafers each", label="Simulation", source=f"results/runs/*_{pol}.json (wafer events)",
+                        tool=tool, modules=mod)
+    return dict(note="Balance of wafers, not of mass: start + in - out - end = 0 per module; loaded = done + held + lost + not started per tool. "
+                     "'lost' is a wafer dropped from the blade and removed by the operator; 'held' waits in a chamber taken out of use.",
+                tolerance=0, policies=out)
 
 
 def prof_at(prof, tt):
@@ -170,7 +224,8 @@ def timeseries(sc, pol="agent", dt=0.5):
     dec = [dict(t=s["t0"], action=s["executed"], reason=s["reason"], source=s["source"], confidence=s["confidence"],
                 refused=[b["action"] + " (" + b["rule"] + ")" for b in s["blocked"]]) for s in r["steps"]]
     return dict(label="Simulation", source=f"results/runs/{sc}_{pol}.json", scenario=r["scenario"], policy=pol, metrics=r["metrics"], faults=r["faults"],
-                pauses=r["pauses"], dt_s=dt,
+                pauses=r["pauses"], events=r["log"], dt_s=dt, t_operator_s=120.0,
+                slots=[next(loc[2] for _, w2, loc in r["events"] if w2 == w) for w in range(r["scenario"]["n_wafers"])],
                 columns=["t_s", "robot_angle_deg", "wafer_centre_radius_mm", "wafer_location (index = wafer number)", "module_state " + str([st[i]["name"] for i in pm])],
                 stations=[dict(name=s["name"], kind=s["kind"], angle_deg=round(math.degrees(s["angle"]), 1)) for s in st],
                 samples=rows, decisions=dec)
@@ -179,6 +234,6 @@ def timeseries(sc, pol="agent", dt=0.5):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     sc = sys.argv[sys.argv.index("--run") + 1] if "--run" in sys.argv else "S2"
-    for name, data in (("equipment", equipment()), ("streams", streams()), ("kpis", kpis()), ("run_timeseries", timeseries(sc))):
+    for name, data in (("equipment", equipment()), ("streams", streams()), ("kpis", kpis()), ("balances", balances()), ("run_timeseries", timeseries(sc))):
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=None if name == "run_timeseries" else 1, separators=(",", ":") if name == "run_timeseries" else None), encoding="utf-8")
         print("wrote", name, (OUT / f"{name}.json").stat().st_size // 1024, "kB")
