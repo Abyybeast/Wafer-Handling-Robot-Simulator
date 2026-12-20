@@ -1,0 +1,55 @@
+# AI tools used
+
+Status: 2026-12-20. This file is updated whenever a tool or model is added.
+
+## Tools and models
+
+| Tool | Model | Used for | Dates |
+|---|---|---|---|
+| Claude Code (desktop app) | Claude Fable 5.2 | Read the existing simulator, proposed the plan, wrote `wafer_agent/` (environment, faults, guardrail, baseline, agent, scenarios, harness, report, demo build, live mode), `web/agent.js`, `web/agent.src.html`, the tests, and first drafts of the four files in `docs/`. | 2026-12-20 |
+| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. **Not run yet**; no API credentials were on the machine on 2026-12-20. | pending |
+| Claude Code | not recorded in the repository (TO FILL IN by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
+
+No other AI tool has been used so far. No code was copied from another competition entry or project; the new
+code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py` and `docs/`.
+
+## What the AI did in the final project (not only in development)
+
+The agent is a language model that takes every scheduling decision at run time: it reads the tool state, picks
+the robot's next action, writes the one-line reason, and reports a confidence. The recordings in
+`results/runs/*_agent.json` will hold every prompt answer it gave.
+
+## What I decided myself
+
+Decisions I made and gave to the tool as requirements:
+
+- The problem: add a scheduling agent with fault recovery to my cluster-tool simulator.
+- The three fault families to cover (wafer stuck or dropped, late process, sensor misreading) and that the agent
+  must recover without the operator only when that is safe.
+- A fixed-rule baseline with the same interface, run on identical scenarios.
+- A guardrail that pauses and asks the operator, with every pause logged.
+- The metrics: wafers per hour, robot idle time, faults recovered without the operator, operator pauses, wrong
+  decisions; at least 20 seeded scenarios; cases where the agent is wrong are kept.
+- A demo page without login, no API key in the page, replay mode plus a local live mode.
+- English text everywhere and the MATLAB look.
+- Minimum working version first.
+- I approved the plan (file list and order of work) on 2026-12-20 before any code was written.
+
+Design choices proposed by Claude Code that I still have to review and either keep or change (TO DO by me; move
+each line up or rewrite it once checked):
+
+- The action list the agent chooses from and the split into truth, tracking and sensors.
+- The seven guardrail rules G1 to G7 and the confidence threshold of 0.6.
+- The assumed times: operator 120 s, sensor recheck 1 s, longest wait 30 s.
+- The baseline's rules (first come first served, one retry, alarm on any other disagreement).
+- The 24 scenarios and their fault parameters.
+- The default model (Claude Opus 5.5) and effort (`low`).
+- The definition of "avoidable pause" and "wrong decision".
+- The wording of the system prompt in `wafer_agent/agent.py`.
+
+## How AI output was checked
+
+- 39 automated tests for the new code; all 173 tests in the repository pass.
+- The harness records every wrong decision and every pause with the truth-based judgement.
+- The replay page was opened in a browser and checked for console errors.
+- Not yet checked by me line by line: the code listed above. That review is part of my work before submission.

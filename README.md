@@ -316,6 +316,22 @@ python drawings/drive_sheets.py
 The GD&T / texture stamping and the delivery of the sheets run through AutoCAD MCP (`drawings/mcp_steps.py`
 prints the batches); the full pipeline, with the controller board, is in [`cad/README.md`](cad/README.md).
 
+## Scheduling agent (YAI Singapore 2026/27)
+
+`wafer_agent/` adds an LLM agent that schedules the single-arm robot, a fixed-rule baseline, six fault kinds, a
+code guardrail that pauses for the operator, and a test harness over 24 seeded scenarios. Replay page without
+login: `docs/agent.html`. Documents: `docs/project-intro.md`, `docs/known-limits.md`, `docs/ai-tools-used.md`,
+`docs/process-log-notes.md`.
+
+```bash
+python -m wafer_agent.harness --policy baseline   # no API call
+python -m wafer_agent.harness                     # agent and baseline; needs `ant auth login` or ANTHROPIC_API_KEY
+python -m wafer_agent.build_demo                  # rebuild docs/agent.html from results/
+python -m wafer_agent.live S2                     # one scenario live, operator pauses wait in the terminal
+```
+
+Status 2026-12-20: baseline results are in `results/`; the agent has not been run against the model yet.
+
 ## Run it
 
 Open the simulator: double-click `docs/index.html` (no server, no install). Tabs:
