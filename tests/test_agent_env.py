@@ -138,3 +138,13 @@ def test_unnecessary_offline_is_counted():
     env = make()
     env.apply("take_offline:PM2")
     assert env.wrong and env.wrong[0]["kind"] == "unnecessary_offline"
+
+
+def test_operator_pause_does_not_remove_a_fault_that_has_not_happened_yet():
+    env = make([Fault("stuck", "PM1", 2, count=2)])
+    env.operator_pause("early pause, before the fault", "guardrail")
+    f = env.faults[0]
+    assert not f.triggered and f.left == 2
+    res = run_episode(env, FcfsBaseline())
+    assert env.faults[0].triggered
+    assert res["status"] == "complete"
