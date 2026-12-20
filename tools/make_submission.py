@@ -206,7 +206,9 @@ def main(argv=None) -> int:
     ag, bl = sm["agent"], sm["baseline"]
     todo = placeholders()
 
+    rows.sort(key=lambda r: r[0].relative_to(pkg).as_posix())
     table = "\n".join(f"| `{p.relative_to(pkg).as_posix()}` | {size(p)} | {w} |" for p, w in rows)
+    disclosure = "03_documents/ai-tools-used." + ("pdf" if can_pdf else "md")
     readme = f"""# Wafer robot AI agent: YAI Singapore Youth AI Hackathon 2026/27
 
 University division · AI Agents track · solo entry · Afif Cahya Kautsar
@@ -236,7 +238,7 @@ The spread over 4 agent runs is in `04_results/spread.md`; the cases where the a
 2. `02_demo/agent.html`: double-click it. It opens in any browser, offline, without login or API key, and plays the
    recorded runs. Pick a scenario and a controller at the top, then press Play.
 3. `02_demo/showcase.html`: the tool in 3D, with the numbers and their sources.
-4. `03_documents/ai-tools-used`: which AI tools did what, and what I decided myself.
+4. `{disclosure}`: which AI tools did what, and what I decided myself.
 
 ## Files
 
