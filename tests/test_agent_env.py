@@ -117,6 +117,34 @@ def test_guardrail_blocks_deadlock_and_occupied_chamber():
     assert guardrail.check(obs, acts, dict(action="fly", confidence=1.0)).rule == "G0"
 
 
+def test_guardrail_refuses_a_place_into_a_busy_chamber():
+    """G3 is a backstop: the action list only offers a chamber that tracking or its sensor reads empty, so a busy
+    chamber reaches G3 only when both read empty while its process runs. That state is built directly here."""
+    env = make()
+    go(env, "pick_ll:LL-A", "place_pm:PM1", "pick_ll:LL-A")
+    obs, acts = env.observe(), env.actions()
+    pm1 = next(c for c in obs["chambers"] if c["name"] == "PM1")
+    assert pm1["process"] == "processing"
+    pm1.update(tracked_wafer=None, sensor_present=False)          # both say empty, the process still runs
+    acts = acts + [dict(id="place_pm:PM1", text="Place into PM1")]
+    v = guardrail.check(obs, acts, dict(action="place_pm:PM1", confidence=1.0))
+    assert v.kind == "block" and v.rule == "G3"
+    assert guardrail.check(obs, acts, dict(action="place_pm:PM2", confidence=1.0)).kind == "allow"
+
+
+def test_guardrail_keeps_a_chamber_offline_until_its_sensor_agrees():
+    env = make([Fault("false_empty", "PM1", 1, count=PERMANENT)])
+    go(env, "pick_ll:LL-A", "place_pm:PM1")
+    for _ in range(6):
+        if env.observe()["mismatches"]:
+            break
+        env.apply("wait")
+    assert env.observe()["mismatches"] == [dict(where="PM1", tracking=0, sensor=False)]
+    go(env, "take_offline:PM1")
+    v = guardrail.check(env.observe(), env.actions(), dict(action="bring_online:PM1", confidence=1.0))
+    assert v.kind == "block" and v.rule == "G7"
+
+
 def test_interlock_catches_a_place_onto_a_wafer():
     """Without the guardrail, a persistent false-empty reading lets a policy drive a wafer onto another one."""
     env = make([Fault("false_empty", "PM1", 1, count=PERMANENT)])
