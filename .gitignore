@@ -25,3 +25,6 @@ WHR Control.lnk
 
 # agent harness: live-mode recordings are per machine
 results/live/
+
+# presentation: third-party style reference, kept local
+presentation-assets/theme-reference.webp
