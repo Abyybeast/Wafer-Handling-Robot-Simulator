@@ -11,13 +11,17 @@ Status: 2026-12-20.
   stuck wafer is not damaged and a later pick may free it). The scenarios used to tune and to test are the same
   24, so the result is optimistic for unseen fault types. The first recording is kept in
   `results/history/S2_agent_prompt1.json`.
-- **One run per scenario.** The model does not answer the same way twice: two runs of S2 with the same prompt
-  ended differently (one recovered the wafer, one took the chamber out of use). Each scenario keeps its own answer
-  cache (`results/llm_cache.json`) so the published run can be replayed exactly, but the spread between runs is not
-  measured. Differences of a few wafers per hour between agent and baseline in one scenario are within that spread.
+- **Four runs per scenario, which is still few.** The model does not answer the same way twice. Over 4 runs the
+  mean throughput was 100.7 to 102.4 wafers per hour and the pauses 12 to 15 (`results/repeats/spread.md`). The
+  stuck-wafer scenarios S1 to S3 swing by 13 to 18 wafers per hour (standard deviation), so nothing can be said
+  about them per scenario. The published run in `results/` is the best of the four, not a typical one. The
+  repeats were made after the published run and with the same prompt; no run was dropped.
 - **A repeated model failure.** In one state (all chambers busy, t = 201 s) the model returned an action it called
-  not allowed in its own reason, in 4 of the scenarios that reach that state. The guardrail catches it as low
-  confidence and pauses the tool, which is safe but costs 120 s. The cause is not understood.
+  not allowed in its own reason, or no usable answer, in 19 of 32 visits over 4 runs. It also happens in the
+  no-fault scenario N1 (3 of 4 runs). The guardrail catches it as low confidence and pauses the tool, which is
+  safe but costs 120 s. The cause is not known. One guess, not tested: the answer format asks for the action
+  before the reason, so the model commits to an action and then argues against it. The prompt was not changed to
+  remove this, because that would be tuning on the test set again.
 - **Dual-arm robot and serial flow** exist in the simulator and are not covered by the agent environment.
 - **Load-lock cycling** (venting, lot exchange, pump-down) is left out: 12 wafers fit in the two load locks.
 

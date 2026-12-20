@@ -74,7 +74,30 @@ What the numbers say:
   have come free on a third pick, so taking the chamber out of use cost one wafer there.
 - It met 24 faults, not 25, because in M2 the chamber of the second fault was already out of use.
 
-Where the agent was wrong (all cases are kept in `results/wrong_decisions.md`):
+Run-to-run spread (4 agent runs: the published run above and 3 repeats on 2026-12-20, 3,951 model calls in total;
+source: `results/repeats/spread.md`):
+
+| | Baseline | Agent, 4 runs (min to max) |
+|---|---|---|
+| Mean wafers per hour, all scenarios | 93.3 | 100.7 to 102.4 |
+| Mean wafers per hour, no fault | 114.2 | 118.2 to 125.0 |
+| Wafers done of 288 | 285 | 282 to 285 |
+| Faults that stopped the tool | 16 | 9 to 10 |
+| Operator pauses (avoidable) | 16 (13) | 12 to 15 (9 to 12) |
+| Wrong decisions | 0 | 0 in every run |
+
+- The overall gain holds in every run: 8 to 10 % more wafers per hour and 6 to 7 fewer faults that stop the tool.
+- The published run is the best of the four on throughput and pauses. Its no-fault figure of 125.0 was lucky: in
+  the other three runs the agent paused a healthy tool in N1 and the no-fault mean was 118.2 to 118.3.
+- Stable in all 4 runs: faster in 12 scenarios (N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2), slower in 3
+  (L1, B2, B3).
+- Not stable: the stuck-wafer scenarios S1, S2, S3 (2 runs faster, 2 slower each; standard deviation 13 to 18
+  wafers per hour) and N1 (1 faster, 3 slower). No claim can be made for these.
+- The repeated model failure is the main cause of the spread. In the state "all three chambers busy, t = 201 s"
+  the model failed in 19 of 32 visits over the 4 runs (15 low-confidence answers, 4 with no usable answer). Those
+  19 pauses are 35 % of the agent's 54 pauses.
+
+Where the agent was wrong in the published run (all cases are kept in `results/wrong_decisions.md`):
 
 - Four times, in the same state (t = 201 s, all three chambers busy), the model answered with an action it called
   not allowed in its own reason, with confidence 0.0 to 0.3, or gave no usable answer. The guardrail stopped the

@@ -1,7 +1,8 @@
 # Slide outline: Wafer Handling Robot + AI Scheduling Agent
 
 YAI Singapore 2026/27 finals, 10 minutes, 10 slides. The deck is built later from this outline and the files in
-`presentation-assets/`. All numbers are from the harness run of 2026-12-20; the source file is given after each one.
+`presentation-assets/`. Headline numbers are from the published harness run of 2026-12-20 (run 0); ranges over 4
+runs are from `results/repeats/spread.md`. The published run is the best of the four, so quote the range; the source file is given after each one.
 If the harness is run again, update the numbers from the same files.
 
 ## Theme (from `theme-reference.webp`, style only)
@@ -130,9 +131,11 @@ If the harness is run again, update the numbers from the same files.
 ## 7. Results
 
 - **Title:** FASTER IN 16 OF 24, FEWER STOPS
-- **Headline:** The agent raised mean throughput by 10 % and cut the faults that stopped the tool from 16 to 9.
+- **Headline:** Over 4 runs the agent raised mean throughput by 8 to 10 % and cut the faults that stopped the tool
+  from 16 to 9 or 10.
 - **Points:**
-  - Wafers/h: 102.4 against 93.3 overall; 125.0 against 114.2 without faults (`results/summary.csv`).
+  - Wafers/h: 100.7 to 102.4 over 4 runs against 93.3; without faults 118.2 to 125.0 against 114.2
+    (`results/repeats/spread.md`).
   - Faults that stopped the tool: 9 against 16; recovered alone 11 against 9; contained 4 against 0
     (`results/summary.csv`).
   - Wafers done: 282 against 285 of 288; the agent left 3 in chambers it took out of use (`results/summary.csv`,
@@ -143,22 +146,23 @@ If the harness is run again, update the numbers from the same files.
   ends; my baseline never does. The biggest gain is with sensor misreads: one extra reading clears them, and the
   baseline alarms every time. But look at the last line. The agent finished 282 wafers and the baseline 285. Three
   wafers sat in chambers the agent switched off. So it is faster and needs fewer stops, and it also hands the
-  operator some work for later. This is one run per scenario, so small differences are not significant.
+  operator some work for later. I ran the agent four times: the overall gain held every time, but the stuck-wafer cases swung both ways, so I make no claim per scenario there.
 
 ## 8. Limits, failure cases and the guardrail
 
 - **Title:** WHERE THE AGENT WAS WRONG
-- **Headline:** 9 of the agent's 12 pauses were avoidable, and 4 of them came from one repeated model failure that
-  the guardrail caught.
+- **Headline:** One repeated model failure caused 19 of the agent's 54 pauses over 4 runs, and the guardrail caught
+  every one.
 - **Points:**
   - 4 times, in one state at t = 201 s, the model returned an action it called not allowed, confidence 0.0 to 0.3;
-    guardrail rule G6 paused the tool (`results/wrong_decisions.md`: L2, S2, B2, B3).
+    guardrail rule G6 paused the tool (`results/wrong_decisions.md`: L2, S2, B2, B3). Over 4 runs: 19 of 32
+    visits to that state (`results/repeats/r*/pauses.json`).
   - S1: the agent asked the operator for a single stuck wafer the baseline freed with one retry; 91.1 against
     109.0 wafers/h (`results/results.csv`).
-  - Simulation only; operator time is an assumed 120 s; one run per scenario; the prompt was tuned on the test
+  - Simulation only; operator time is an assumed 120 s; 4 runs per scenario; the prompt was tuned on the test
     scenarios (`docs/known-limits.md`).
 - **Asset:** `screenshots/guardrail_pause_low_confidence_B3.png`
-- **Speaker notes (about 60 s):** Now the failures, which I kept on purpose. Four times, always in the same
+- **Speaker notes (about 60 s):** Now the failures, which I kept on purpose. In the run I show, four times, and in 19 of 32 cases over all four runs, always in the same
   situation with all chambers busy, the model answered with an action and wrote in its own reason that the action
   was not allowed, with a confidence near zero. I do not know why. The guardrail treats low confidence as a stop,
   so the tool paused safely, but it cost two minutes with no fault present. In another case the simple baseline
@@ -174,7 +178,7 @@ If the harness is run again, update the numbers from the same files.
 - **Points:**
   - Answer time 1.9 s per decision is not yet on the simulated clock; it has to be charged before any claim about
     a real tool (`results/showcase/kpis.json`, `docs/known-limits.md`).
-  - Next test: several runs per scenario to measure the spread, and fault types the prompt has never seen
+  - Next test: more than 4 runs per scenario, and fault types the prompt has never seen
     (`docs/known-limits.md`).
   - Not covered yet: dual-arm robot, serial flow, load-lock cycling (`wafer_agent/env.py`).
 - **Asset:** `renders/cad_iso_open_1920x1080.png` (and `renders/cad_turntable_5s_1280x720.mp4` if video is allowed)
@@ -182,7 +186,7 @@ If the harness is run again, update the numbers from the same files.
   hardware interlocks stay as they are. The first step is advisor mode: the agent proposes, the existing scheduler
   runs, and engineers compare the two logs. The project already has a host console for this simulator that speaks
   the standard equipment interface, so the same agent could watch a tool through it. Before that I need three
-  things: the model's answer time charged against throughput, several runs per scenario so I can state a spread,
+  things: the model's answer time charged against throughput, more runs so the spread is firm,
   and new fault types to check that the agent is not just fitted to my test set.
 
 ## 10. About me

@@ -101,6 +101,30 @@ Open
 - Review the design choices listed in `docs/ai-tools-used.md` myself.
 - Confirm that this simulator is not part of another competition entry.
 
+## 2026-12-20, session 3: three repeat runs
+
+Decided
+- Run the agent 3 more times on all 24 scenarios (`python -m wafer_agent.repeat run <k>`), each with its own
+  answer cache, and report the published run as run 0 of 4. No run is dropped and the published run stays as it is.
+- Do not change the prompt or the answer format to remove the t = 201 s failure. It stays as a finding.
+
+Failed
+- The published run turned out to be the best of four. Its no-fault mean of 125.0 wafers per hour does not hold:
+  118.2 to 118.3 in the three repeats, because the agent paused a healthy tool in N1 in each of them.
+- The all-chambers-busy failure is common: 19 of 32 visits to that state over 4 runs, 35 % of all agent pauses.
+- S1, S2 and S3 are 2 runs faster and 2 runs slower than the baseline. No claim for stuck wafers per scenario.
+
+Changed
+- New: `wafer_agent/repeat.py`, `results/repeats/` (spread.md, spread.csv, spread_runs.csv, per-run results and
+  pauses; recordings are kept local).
+- Numbers over 4 runs: 100.7 to 102.4 wafers per hour against 93.3; 282 to 285 wafers done against 285; pauses 12
+  to 15 against 16; faults that stopped the tool 9 to 10 against 16; 0 wrong decisions in every run. 2,968 model
+  calls for the repeats, about 18 US dollars (estimate).
+
+Open
+- Test the guess that asking for the reason before the action removes the failure, on scenarios that are not in
+  the test set.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

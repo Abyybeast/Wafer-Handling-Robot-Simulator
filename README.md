@@ -331,7 +331,8 @@ python -m wafer_agent.live S2                     # one scenario live, operator 
 ```
 
 Status 2026-12-20, 24 scenarios: agent 102.4 wafers/h mean against 93.3 for the baseline, 12 operator pauses against 16,
-282 against 285 wafers done, 0 wrong decisions each. Details and failure cases: `docs/project-intro.md`. Presentation
+282 against 285 wafers done, 0 wrong decisions each. Over 4 agent runs: 100.7 to 102.4 wafers/h, 12 to 15 pauses
+(`results/repeats/spread.md`). Details and failure cases: `docs/project-intro.md`. Presentation
 assets: `presentation-assets/` (built by `tools/presentation/`).
 
 ## Run it

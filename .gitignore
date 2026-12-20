@@ -28,3 +28,6 @@ results/live/
 
 # presentation: third-party style reference, kept local
 presentation-assets/theme-reference.webp
+
+# repeat runs: recordings and caches are large and rebuildable only with API calls; kept local
+results/repeats/r*/runs/
