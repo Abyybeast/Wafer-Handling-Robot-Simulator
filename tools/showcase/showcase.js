@@ -421,6 +421,13 @@ function overlay(ps, s, P) {
     el.style.transform = `translate(${-ax * 100}%, -50%)`;
     el.classList.toggle('sel', selTag === t);
     el.firstElementChild.className = 'dot ' + unitStatus(t, s);
+    /* the state in words for screen readers and the tooltip, so the dot's colour and shape are never the only sign */
+    const word = t === 'WF' ? '' : PMS.includes(t) ? STN[pmState(t, T, s)] || '' : inPause(T) ? STN.pause : '';
+    if (el.dataset.word !== word) {
+      el.dataset.word = word;
+      const name = `${t}, ${EQ[t].name}${word ? ': ' + word : ''}`;
+      el.setAttribute('aria-label', name); el.title = name;
+    }
   }
 }
 
@@ -494,7 +501,8 @@ function setOpt(k, v) { opt[k] = v; $('tg-' + k).setAttribute('aria-pressed', v)
 function legend() {
   const items = [
     `<span><i style="background:#2e9e5b"></i>Chamber processing</span>`, `<span><i style="background:#8fcca7"></i>Done, waiting for unload</span>`,
-    `<span><i style="background:#e0a320"></i>Out of use</span>`, `<span><i style="background:#d64534"></i>Operator pause</span>`,
+    `<span><i style="background:#e0a320;border-radius:1px;transform:rotate(45deg) scale(.8)"></i>Out of use</span>`, `<span><i style="background:#d64534;border-radius:0"></i>Operator pause</span>`,
+    `<span><i style="border:2px solid var(--base);border-radius:50%"></i>Idle chamber</span>`,
     `<span><i style="background:#3f4c6b"></i>Wafer, not processed</span>`, `<span><i style="background:#8493b4"></i>Wafer, processed</span>`,
   ];
   if (opt.flows) items.push(`<span><i style="background:#f26a1b;border-radius:50%"></i>Flows: a filled dot is a wafer going to a chamber, an open dot a wafer going back to its load lock. ${COMPRESS} s on screen shows 1 h of tool time. Rates from ${esc(D.streams.policies.agent.window)}.</span>`);
@@ -569,19 +577,20 @@ function drawWph() {
   const R = arun('faults_recovered_without_operator').per_run, C = arun('faults_contained').per_run, O = arun('faults_stopped_for_operator').per_run;
   R.forEach((v, i) => rows.push([`Agent, run ${i}`, v, C[i], O[i], SRC_AR]));
   const mx = Math.max(...rows.map((r) => r[1] + r[2] + r[3]));
-  $('ch-fault').innerHTML = rows.map(([n, a, b, c, src]) => `<div class="bar"><span>${esc(n)}</span><span class="tr">
+  /* the red part is also hatched and every row carries its counts in words, so the split does not rest on colour */
+  $('ch-fault').innerHTML = rows.map(([n, a, b, c, src]) => `<div class="bar"><span>${esc(n)}</span><span class="tr" role="img" aria-label="${esc(`${n}: fixed ${a}, kept to one chamber ${b}, needed the operator ${c}`)}">
     <i style="width:${a / mx * 100}%;background:var(--ok)" title="${esc(`fixed ${a}; Simulation: ${src}`)}"></i>
     <i style="width:${b / mx * 100}%;background:var(--warn)" title="${esc(`kept to one chamber ${b}; Simulation: ${src}`)}"></i>
-    <i style="width:${c / mx * 100}%;background:var(--alarm)" title="${esc(`needed the operator ${c}; Simulation: ${src}`)}"></i></span>${tagged(esc(fmt(a + b + c, 0)), 'Simulation', src)}</div>`).join('') +
-    `<div class="key"><span><i style="background:var(--ok)"></i>Fixed</span><span><i style="background:var(--warn)"></i>Kept to one chamber, taken out of use</span><span><i style="background:var(--alarm)"></i>Needed the operator</span></div>`;
+    <i class="hatch" style="width:${c / mx * 100}%;background-color:var(--alarm)" title="${esc(`needed the operator ${c}; Simulation: ${src}`)}"></i></span>${tagged(esc(fmt(a + b + c, 0)), 'Simulation', src)}</div>`).join('') +
+    `<div class="key"><span><i style="background:var(--ok)"></i>Fixed</span><span><i style="background:var(--warn)"></i>Kept to one chamber, taken out of use</span><span><i class="hatch" style="background-color:var(--alarm)"></i>Needed the operator</span></div>`;
   const pr = [['Baseline', PB.operator_pauses, PB.avoidable_pauses, SRC_K]];
   const P = arun('operator_pauses').per_run, A = arun('avoidable_pauses').per_run;
   P.forEach((v, i) => pr.push([`Agent, run ${i}`, v, A[i], SRC_AR]));
   const pm = Math.max(...pr.map((r) => r[1]));
-  $('ch-pause').innerHTML = pr.map(([n, t, a, src]) => `<div class="bar"><span>${esc(n)}</span><span class="tr">
+  $('ch-pause').innerHTML = pr.map(([n, t, a, src]) => `<div class="bar"><span>${esc(n)}</span><span class="tr" role="img" aria-label="${esc(`${n}: needed ${t - a}, avoidable ${a}`)}">
     <i style="width:${(t - a) / pm * 100}%;background:var(--base)" title="${esc(`needed ${t - a}; Simulation: ${src}`)}"></i>
-    <i style="width:${a / pm * 100}%;background:var(--alarm)" title="${esc(`avoidable ${a}; Simulation: ${src}`)}"></i></span>${tagged(esc(fmt(t, 0)), 'Simulation', src)}</div>`).join('') +
-    `<div class="key"><span><i style="background:var(--base)"></i>Needed: a wafer was lost or an interlock tripped</span><span><i style="background:var(--alarm)"></i>Avoidable: the simulator's true state was safe</span></div>`;
+    <i class="hatch" style="width:${a / pm * 100}%;background-color:var(--alarm)" title="${esc(`avoidable ${a}; Simulation: ${src}`)}"></i></span>${tagged(esc(fmt(t, 0)), 'Simulation', src)}</div>`).join('') +
+    `<div class="key"><span><i style="background:var(--base)"></i>Needed: a wafer was lost or an interlock tripped</span><span><i class="hatch" style="background-color:var(--alarm)"></i>Avoidable: the simulator's true state was safe</span></div>`;
 }
 
 /* ---------- walkthrough ---------- */
@@ -896,7 +905,7 @@ const PARCHK = { n: 0, bad: [] };
   const order = ['Simulation', 'Design', 'Derived', 'Estimate', 'Illustrative'];
   const keys = [...order.filter((k) => c[k]), ...Object.keys(c).filter((k) => !order.includes(k))];
   $('data-counts').innerHTML = keys.map((k) => `<div class="card kpi"><span>${esc(k)}</span><b>${c[k]}</b><i>values shown on this page</i></div>`).join('') + `<p class="note" style="grid-column:1/-1;margin:0">A value shown in two places counts twice.</p>`;
-  $('data-lead').innerHTML = `Hover over any number on this page to see its label and source. Simulation: from the recorded test runs. Design: from <code>cad/design.py</code> or <code>wafer_sim/data/params.json</code>, each with its own source. Derived: computed from those, with the formula in the source. Estimate: an assumption. The ${D.__est} assumptions are listed below, each with what would confirm it. Illustrative: the room around the tool, not a real place.`;
+  $('data-lead').innerHTML = `Hover over or tap any number on this page to see its label and source. Simulation: from the recorded test runs. Design: from <code>cad/design.py</code> or <code>wafer_sim/data/params.json</code>, each with its own source. Derived: computed from those, with the formula in the source. Estimate: an assumption. The ${D.__est} assumptions are listed below, each with what would confirm it. Illustrative: the room around the tool, not a real place.`;
   $('foot').innerHTML = `Built ${esc(D.built)} by tools/showcase/build_showcase.py from the results files. 3D model: ${esc(fmt(D.triangles, 0))} triangles in ${Object.keys(D.mesh).length} meshes from cad/mesh/parts.json, not decimated. The drive parts inside their housing and the thin signal cables are left out. Drawn with WebGL, no outside libraries.`;
 }
 
@@ -909,6 +918,11 @@ function show(tab) {
   if (!TABS.includes(tab)) tab = 'overview';
   const prev = curTab; curTab = tab;
   document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  {
+    /* on a phone the tab row scrolls sideways: keep the open tab in sight */
+    const nv = $('tabs'), b = nv.querySelector(`button[data-tab="${tab}"]`), l = b.offsetLeft - nv.offsetLeft;
+    if (l < nv.scrollLeft || l + b.offsetWidth > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = Math.max(0, l - 16);
+  }
   document.querySelectorAll('main > section').forEach((s) => s.classList.toggle('on', s.id === 'tab-' + tab));
   if (tab === 'walkthrough') { $('slot-walk').appendChild($('scene')); if (prev !== 'walkthrough') { setOpt('flows', false); if (curStep < 0) goStep(0, true); } }
   if (tab === 'overview') { $('slot-overview').appendChild($('scene')); if (prev === 'walkthrough') setOpt('flows', true); }
@@ -917,6 +931,31 @@ function show(tab) {
   dirty = true; kick();
 }
 $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; location.hash = b.dataset.tab; });
+{
+  /* a tooltip needs a mouse: a click or tap on a sourced value, a bar segment or a chart bar shows the same text in a box */
+  const box = document.createElement('div');
+  box.className = 'srcbox'; box.setAttribute('role', 'status'); box.hidden = true;
+  document.body.appendChild(box);
+  const hide = () => { box.hidden = true; };
+  document.addEventListener('click', (e) => {
+    let txt = '';
+    const h = e.target.closest('[data-src], .bar i[title]');
+    if (h) txt = h.title;
+    else if (e.target instanceof SVGElement && !e.target.closest('.gantt')) {
+      /* the nearest SVG group or shape that carries a <title>, below the chart's own root */
+      for (let n = e.target; n instanceof SVGElement && n.tagName !== 'svg'; n = n.parentElement) {
+        const t = n.querySelector(':scope > title'); if (t) { txt = t.textContent; break; }
+      }
+    }
+    if (!txt) { hide(); return; }
+    box.textContent = txt; box.hidden = false;
+    const w = box.offsetWidth, hh = box.offsetHeight;
+    box.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX - w / 2)) + 'px';
+    box.style.top = (e.clientY - hh - 12 < 8 ? e.clientY + 16 : e.clientY - hh - 12) + 'px';
+  });
+  addEventListener('scroll', hide, { passive: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+}
 function route() {
   /* ?route= is for the headless capture script: headless Chrome leaves the page top unpainted after a #fragment jump */
   const h = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('route') || '';
