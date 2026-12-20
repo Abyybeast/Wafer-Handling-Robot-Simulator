@@ -22,3 +22,6 @@ sim/lab.html
 # per-machine shortcut (absolute paths), made by tools/make_launcher.py
 WHR Control.lnk
 .impeccable/hook.cache.json
+
+# agent harness: live-mode recordings are per machine
+results/live/

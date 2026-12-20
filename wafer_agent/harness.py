@@ -41,12 +41,19 @@ def record(sc, res, env, extra=None):
             d["prof"] = [[round(x, 6) for x in p] for p in s["prof"]]
         d["t0"], d["T"], d["phi"] = round(d["t0"], 4), round(d["T"], 4), round(d["phi"], 6)
         segs.append(d)
-    steps = [{k: v for k, v in st.items() if k != "obs"} | {"mismatches": st["obs"]["mismatches"]} for st in res["steps"]]
+    steps = []
+    for st in res["steps"]:
+        o = st["obs"]
+        state = dict(blade=[o["robot"]["blade_tracked_wafer"], o["robot"]["blade_sensor_present"]],
+                     pm=[[c["tracked_wafer"], c["sensor_present"], c["process"], c["expected_remaining_s"], c["online"]]
+                         for c in o["chambers"]],
+                     done=o["wafers"]["done"], unaccounted=o["unaccounted_wafers"], unidentified=o["unidentified_at"])
+        steps.append({k: v for k, v in st.items() if k != "obs"} | {"mismatches": o["mismatches"], "state": state})
     return dict(scenario=sc.to_dict(), policy=res["policy"], status=res["status"], metrics=res["metrics"],
                 steps=steps, log=res["log"], pauses=res["pauses"], wrong=res["wrong"], faults=res["faults"],
                 held=res["held"], t_end=round(tool.t, 3),
                 stations=[dict(name=s["name"], kind=s["kind"], angle=s["angle"]) for s in tool.P["stations"]],
-                geom={k: tool.P[k] for k in ("r_st", "r_ret", "L1", "L2", "R_w") if k in tool.P},
+                geom={k: tool.P[k] for k in ("r_st", "r_ret", "L1", "L2", "R_w", "d_w", "z_stroke")},
                 segments=segs, events=[[round(t, 3), w, list(loc)] for t, w, loc in tool.events],
                 pm_log=[[i, w, round(a, 3), round(b, 3)] for i, w, a, b in tool.pm_log], **(extra or {}))
 
