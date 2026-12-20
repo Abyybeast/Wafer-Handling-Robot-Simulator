@@ -38,8 +38,8 @@ Decisions I made and gave to the tool as requirements:
 - English text everywhere and the MATLAB look.
 - Minimum working version first.
 - I approved the plan (file list and order of work) on 2026-12-20 before any code was written.
-- The deck: a white, royal-blue and light-blue theme from a reference image I chose, the story flow of a slide
-  template I chose, at most 20 slides, full content.
+- The deck: an orange, black and white theme (I changed it from royal blue on 2026-12-21), the story flow of a
+  slide template I chose, at most 20 slides, full content.
 
 Design choices proposed by Claude Code that I still have to review and either keep or change (TO DO by me; move
 each line up or rewrite it once checked):

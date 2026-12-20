@@ -224,6 +224,11 @@ Changed
   a README. Exports in `presentation-assets/deck/export/` (git-ignored): PDF 20 pages, PPTX 20 slides with notes.
 - Checks: 20 of 20 slides `ok`, smallest text 20 px; PDF pages 1, 10, 16 and 20 rendered and compared with the
   slide images.
+- Later the same day I changed the theme to orange, black and white. Red stays for faults and pauses only. In the
+  drawn bars on slide 15 the agent is black and the baseline grey, because the MATLAB plots beside them already use
+  orange for the baseline. Orange text under 24 px uses #c2410c (5.2:1 on white). Checks again: 20 of 20 slides
+  `ok`, 0 contrast failures, PDF 20 pages, PPTX 20 slides with notes. The blue export is kept in
+  `export/v01_blue/`.
 
 Open
 - Name, university, photo and the slide 20 notes are placeholders; the model of the earlier simulator is still
