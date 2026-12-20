@@ -35,3 +35,6 @@ presentation-assets/theme-reference.webp
 
 # repeat runs: recordings and caches are large and rebuildable only with API calls; kept local
 results/repeats/r*/runs/
+
+# pitch deck exports (PDF, PPTX, contact sheet), rebuilt from presentation-assets/deck/deck.html
+presentation-assets/deck/export/
