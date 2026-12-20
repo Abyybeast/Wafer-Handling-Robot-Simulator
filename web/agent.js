@@ -274,7 +274,14 @@
     }));
     root.addEventListener("resize", () => S.run && render());
     document.addEventListener("keydown", (e) => { if (e.code === "Space" && e.target.tagName !== "SELECT" && e.target.tagName !== "INPUT") { e.preventDefault(); $("play").click(); } });
-    buildResults(); buildAbout(); pick();
+    buildResults(); buildAbout();
+    // deep link: agent.html#sc=S2&pol=agent&t=266 opens that scenario, controller and time (used for screenshots too)
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (q.get("sc") && ids.includes(q.get("sc"))) { $("sc").value = q.get("sc"); fillPol(); }
+    if (q.get("pol") && D.runs[$("sc").value + "|" + q.get("pol")]) $("pol").value = q.get("pol");
+    pick();
+    if (q.get("t")) seek(+q.get("t"));
+    if (q.get("tab")) { const b = document.querySelector('#tabs button[data-tab="' + q.get("tab") + '"]'); if (b) b.click(); }
     root.requestAnimationFrame(tick);
   }
   root.AgentDemo = { build, S };

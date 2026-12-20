@@ -1,0 +1,64 @@
+{
+ "test_window": {
+  "scenarios": 24,
+  "wafers_per_run": 12,
+  "seeds": "fixed, wafer_agent/scenarios.py",
+  "generated": "2026-12-20",
+  "command": "python -m wafer_agent.harness",
+  "runs_per_scenario": 1
+ },
+ "label": "Simulation",
+ "source": "results/summary.csv, results/results.csv",
+ "assumptions": [
+  {
+   "key": "operator_time_per_pause_s",
+   "value": 120,
+   "label": "Estimate",
+   "source": "wafer_agent/env.py T_OPERATOR; not measured"
+  },
+  {
+   "key": "model_answer_time",
+   "value": "not on the simulated clock",
+   "label": "Estimate",
+   "source": "docs/known-limits.md"
+  }
+ ],
+ "policies": {
+  "baseline": {
+   "wafers_per_hour_mean": 93.3,
+   "wafers_per_hour_mean_no_fault": 114.2,
+   "robot_idle_pct_mean": 62.7,
+   "wafers_done": 285,
+   "wafers_total": 288,
+   "faults_met": 25,
+   "faults_recovered_without_operator": 9,
+   "faults_contained": 0,
+   "faults_stopped_for_operator": 16,
+   "operator_pauses": 16,
+   "avoidable_pauses": 13,
+   "wrong_decisions": 0
+  },
+  "agent": {
+   "wafers_per_hour_mean": 102.4,
+   "wafers_per_hour_mean_no_fault": 125.0,
+   "robot_idle_pct_mean": 60.0,
+   "wafers_done": 282,
+   "wafers_total": 288,
+   "faults_met": 24,
+   "faults_recovered_without_operator": 11,
+   "faults_contained": 4,
+   "faults_stopped_for_operator": 9,
+   "operator_pauses": 12,
+   "avoidable_pauses": 9,
+   "wrong_decisions": 0
+  }
+ },
+ "agent_model": {
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "api_calls": 983,
+  "mean_answer_time_s": 1.87,
+  "label": "Simulation",
+  "source": "results/runs/*_agent.json (agent block), measured wall-clock time of the API calls"
+ }
+}

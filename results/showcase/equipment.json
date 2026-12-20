@@ -1,0 +1,618 @@
+{
+ "note": "Simulated tool. Dimensions are design values of this project's CAD model (cad/design.py), not a vendor tool. Mesh files: presentation-assets/cad/*.stl, metres, assembled positions.",
+ "units": "mm unless stated",
+ "modules": [
+  {
+   "tag": "TC-01",
+   "name": "Transfer chamber",
+   "role": "Vacuum chamber that holds the robot; five facets, one slit valve per station",
+   "position_mm": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "note": "origin: robot axis, z = 0 on the chamber floor"
+   },
+   "mesh": [
+    "transfer_chamber.stl",
+    "slit_valve.stl"
+   ],
+   "dimensions": [
+    {
+     "key": "tc_apothem",
+     "value": 380.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: derived: swing envelope 350 mm (wafer edge at r_ret + R) + 30 mm"
+    },
+    {
+     "key": "tc_wall",
+     "value": 30.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: Al 6061-T6 wall"
+    },
+    {
+     "key": "tc_h",
+     "value": 200.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: inner height"
+    },
+    {
+     "key": "tc_floor",
+     "value": 30.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "tc_lid",
+     "value": 30.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: lid plate, O-ring sealed, viewport 120 x 10 sight glass"
+    },
+    {
+     "key": "tc_r_in",
+     "value": 25.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: pocket corner radius (end-mill radius)"
+    },
+    {
+     "key": "tc_r_out",
+     "value": 20.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: outer vertical edge radius"
+    },
+    {
+     "key": "slit_w",
+     "value": 336.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: datasheet: SMC XGTP 300 mm slit valve, opening 50 x 336 mm"
+    }
+   ]
+  },
+  {
+   "tag": "RB-01",
+   "name": "Wafer transfer robot",
+   "role": "Single-arm two-link robot with one blade; moves every wafer between load locks and process chambers",
+   "position_mm": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "mesh": [
+    "hub.stl",
+    "upper_arm.stl",
+    "forearm.stl",
+    "wrist.stl",
+    "blade.stl",
+    "pads.stl",
+    "drive.stl",
+    "drive_z.stl",
+    "theta1.stl",
+    "theta2.stl",
+    "bellows.stl"
+   ],
+   "mesh_note": "arm meshes are exported in the display pose of the renders: facing PM2, wafer centre at 75 % of the station radius",
+   "dimensions": [
+    {
+     "key": "z_tp",
+     "value": 110.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: transfer plane (wafer underside on the pads) above the TC floor"
+    },
+    {
+     "key": "L1",
+     "value": 300.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: derived: 2L cos(55.9 deg / 2) = 530 mm wrist reach at r_st; see l_derivation"
+    },
+    {
+     "key": "L2",
+     "value": 300.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: equal links so the slaved wrist keeps the blade radial"
+    },
+    {
+     "key": "d_w",
+     "value": 190.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: wrist 40 mm behind the wafer edge, so the forearm end (R32) stays 8 mm outside the wafers below in a 10 mm pitch cassette"
+    },
+    {
+     "key": "r_ret",
+     "value": 200.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: retracted wafer centre radius (params.json)"
+    },
+    {
+     "key": "r_st",
+     "value": 680.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: station radius, cf. Rorze RR493L180 transfer distance 635 mm"
+    },
+    {
+     "key": "z_stroke",
+     "value": 10.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: handoff Z stroke (params.json)"
+    },
+    {
+     "key": "bl_t",
+     "value": 2.5,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: alumina blade 2.5 mm; vendor range 1.5-4.0 mm (search extract)"
+    },
+    {
+     "key": "bl_w",
+     "value": 256.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: overall width, tines outside the lift pins"
+    },
+    {
+     "key": "bl_gap",
+     "value": 194.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: gap between tines, clears lift pins at y = +/-69 mm"
+    },
+    {
+     "key": "bl_x0",
+     "value": -225.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: palm back edge, from the wafer centre (35 mm behind the wrist axis)"
+    }
+   ]
+  },
+  {
+   "tag": "LL-A",
+   "name": "Load lock LL-A",
+   "role": "Holds the wafers at the vacuum boundary: new wafers start here and processed wafers return to the same load lock",
+   "angle_deg": {
+    "value": 234,
+    "label": "Design",
+    "source": "wafer_sim/data/params.json: stations"
+   },
+   "position_mm": {
+    "x": -399.7,
+    "y": -550.1,
+    "z": 0,
+    "label": "Design",
+    "source": "derived: r_st (cad/design.py) at the station angle; wafer centre at the station"
+   },
+   "mesh": [
+    "ll_body.stl",
+    "ll_cassette.stl"
+   ],
+   "mesh_note": "one mesh file holds all chambers of this kind at their assembled positions",
+   "dimensions": [
+    {
+     "key": "ll_w",
+     "value": 480.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "ll_depth",
+     "value": 440.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "ll_z0",
+     "value": -160.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: room for the 25-slot cassette elevator"
+    },
+    {
+     "key": "ll_z1",
+     "value": 380.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: top of the lid"
+    },
+    {
+     "key": "n_slots",
+     "value": 25,
+     "unit": "-",
+     "label": "Design",
+     "source": "cad/design.py: standard: 25-wafer 300 mm carrier"
+    },
+    {
+     "key": "ll_handoff",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: elevator sets the target wafer 3 mm above the pads; the wafer below is 2.7 mm under the blade"
+    },
+    {
+     "key": "ll_door",
+     "value": "380 x 360",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: atmospheric door opening on the outer face, cassette loading; closed by the powered door (door_*)"
+    },
+    {
+     "key": "ll_view",
+     "value": "120 x 10",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: lid viewport over the cassette, same sight glass and clamp ring as the TC lid"
+    }
+   ]
+  },
+  {
+   "tag": "LL-B",
+   "name": "Load lock LL-B",
+   "role": "Holds the wafers at the vacuum boundary: new wafers start here and processed wafers return to the same load lock",
+   "angle_deg": {
+    "value": 306,
+    "label": "Design",
+    "source": "wafer_sim/data/params.json: stations"
+   },
+   "position_mm": {
+    "x": 399.7,
+    "y": -550.1,
+    "z": 0,
+    "label": "Design",
+    "source": "derived: r_st (cad/design.py) at the station angle; wafer centre at the station"
+   },
+   "mesh": [
+    "ll_body.stl",
+    "ll_cassette.stl"
+   ],
+   "mesh_note": "one mesh file holds all chambers of this kind at their assembled positions",
+   "dimensions": [
+    {
+     "key": "ll_w",
+     "value": 480.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "ll_depth",
+     "value": 440.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "ll_z0",
+     "value": -160.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: room for the 25-slot cassette elevator"
+    },
+    {
+     "key": "ll_z1",
+     "value": 380.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: top of the lid"
+    },
+    {
+     "key": "n_slots",
+     "value": 25,
+     "unit": "-",
+     "label": "Design",
+     "source": "cad/design.py: standard: 25-wafer 300 mm carrier"
+    },
+    {
+     "key": "ll_handoff",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: elevator sets the target wafer 3 mm above the pads; the wafer below is 2.7 mm under the blade"
+    },
+    {
+     "key": "ll_door",
+     "value": "380 x 360",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: atmospheric door opening on the outer face, cassette loading; closed by the powered door (door_*)"
+    },
+    {
+     "key": "ll_view",
+     "value": "120 x 10",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: lid viewport over the cassette, same sight glass and clamp ring as the TC lid"
+    }
+   ]
+  },
+  {
+   "tag": "PM1",
+   "name": "Process chamber PM1",
+   "role": "Runs one process on one wafer (parallel flow: any chamber can take any wafer)",
+   "angle_deg": {
+    "value": 162,
+    "label": "Design",
+    "source": "wafer_sim/data/params.json: stations"
+   },
+   "position_mm": {
+    "x": -646.7,
+    "y": 210.1,
+    "z": 0,
+    "label": "Design",
+    "source": "derived: r_st (cad/design.py) at the station angle; wafer centre at the station"
+   },
+   "mesh": [
+    "pm_body.stl",
+    "pm_chuck.stl",
+    "pm_pins.stl"
+   ],
+   "mesh_note": "one mesh file holds all chambers of this kind at their assembled positions",
+   "dimensions": [
+    {
+     "key": "pm_d",
+     "value": 400.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: chamber bore, 50 mm around the wafer"
+    },
+    {
+     "key": "pm_w",
+     "value": 520.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: derived: bore + 2 x 60 mm wall (outer diameter of the chamber)"
+    },
+    {
+     "key": "pm_z0",
+     "value": -60.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "pm_z1",
+     "value": 320.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: body top; lid 30 mm above"
+    },
+    {
+     "key": "chuck_d",
+     "value": 298.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: electrostatic chuck 1 mm inside the wafer edge"
+    },
+    {
+     "key": "chuck_z1",
+     "value": 70.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: below the lowest blade position (106.5 - 10 mm)"
+    },
+    {
+     "key": "ring_d",
+     "value": "302 / 340",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: edge ring around the chuck, top at z = 68"
+    },
+    {
+     "key": "pin_d",
+     "value": 4.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: lift pin, spherical tip R2"
+    }
+   ]
+  },
+  {
+   "tag": "PM2",
+   "name": "Process chamber PM2",
+   "role": "Runs one process on one wafer (parallel flow: any chamber can take any wafer)",
+   "angle_deg": {
+    "value": 90,
+    "label": "Design",
+    "source": "wafer_sim/data/params.json: stations"
+   },
+   "position_mm": {
+    "x": 0.0,
+    "y": 680.0,
+    "z": 0,
+    "label": "Design",
+    "source": "derived: r_st (cad/design.py) at the station angle; wafer centre at the station"
+   },
+   "mesh": [
+    "pm_body.stl",
+    "pm_chuck.stl",
+    "pm_pins.stl"
+   ],
+   "mesh_note": "one mesh file holds all chambers of this kind at their assembled positions",
+   "dimensions": [
+    {
+     "key": "pm_d",
+     "value": 400.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: chamber bore, 50 mm around the wafer"
+    },
+    {
+     "key": "pm_w",
+     "value": 520.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: derived: bore + 2 x 60 mm wall (outer diameter of the chamber)"
+    },
+    {
+     "key": "pm_z0",
+     "value": -60.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "pm_z1",
+     "value": 320.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: body top; lid 30 mm above"
+    },
+    {
+     "key": "chuck_d",
+     "value": 298.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: electrostatic chuck 1 mm inside the wafer edge"
+    },
+    {
+     "key": "chuck_z1",
+     "value": 70.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: below the lowest blade position (106.5 - 10 mm)"
+    },
+    {
+     "key": "ring_d",
+     "value": "302 / 340",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: edge ring around the chuck, top at z = 68"
+    },
+    {
+     "key": "pin_d",
+     "value": 4.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: lift pin, spherical tip R2"
+    }
+   ]
+  },
+  {
+   "tag": "PM3",
+   "name": "Process chamber PM3",
+   "role": "Runs one process on one wafer (parallel flow: any chamber can take any wafer)",
+   "angle_deg": {
+    "value": 18,
+    "label": "Design",
+    "source": "wafer_sim/data/params.json: stations"
+   },
+   "position_mm": {
+    "x": 646.7,
+    "y": 210.1,
+    "z": 0,
+    "label": "Design",
+    "source": "derived: r_st (cad/design.py) at the station angle; wafer centre at the station"
+   },
+   "mesh": [
+    "pm_body.stl",
+    "pm_chuck.stl",
+    "pm_pins.stl"
+   ],
+   "mesh_note": "one mesh file holds all chambers of this kind at their assembled positions",
+   "dimensions": [
+    {
+     "key": "pm_d",
+     "value": 400.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: chamber bore, 50 mm around the wafer"
+    },
+    {
+     "key": "pm_w",
+     "value": 520.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: derived: bore + 2 x 60 mm wall (outer diameter of the chamber)"
+    },
+    {
+     "key": "pm_z0",
+     "value": -60.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design"
+    },
+    {
+     "key": "pm_z1",
+     "value": 320.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: body top; lid 30 mm above"
+    },
+    {
+     "key": "chuck_d",
+     "value": 298.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: electrostatic chuck 1 mm inside the wafer edge"
+    },
+    {
+     "key": "chuck_z1",
+     "value": 70.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: below the lowest blade position (106.5 - 10 mm)"
+    },
+    {
+     "key": "ring_d",
+     "value": "302 / 340",
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: edge ring around the chuck, top at z = 68"
+    },
+    {
+     "key": "pin_d",
+     "value": 4.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: design: lift pin, spherical tip R2"
+    }
+   ]
+  },
+  {
+   "tag": "WF",
+   "name": "Wafer",
+   "role": "300 mm silicon wafer, 12 per run in the test scenarios",
+   "mesh": [
+    "wafer_blade.stl",
+    "wafer_PM1.stl",
+    "wafer_PM3.stl"
+   ],
+   "dimensions": [
+    {
+     "key": "wafer_d",
+     "value": 300.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: standard: SEMI M1, 300.00 +/- 0.20 mm"
+    },
+    {
+     "key": "wafer_t",
+     "value": 0.775,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: standard: SEMI M1, 775 +/- 25 um"
+    },
+    {
+     "key": "slot_pitch",
+     "value": 10.0,
+     "unit": "mm",
+     "label": "Design",
+     "source": "cad/design.py: standard: SEMI 300 mm carrier slot pitch 10 mm (FOUP, SEMI E1.9 / E47.1)"
+    }
+   ]
+  }
+ ]
+}
