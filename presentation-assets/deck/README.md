@@ -9,7 +9,7 @@ file in the slide footer and is labelled Simulation, Design or Estimate.
 |---|---|
 | `deck.html` | The deck source: one `<section>` per slide, speaker notes in the `<aside>` of each section (about 60 to 80 words per slide, about 10 minutes in total) |
 | `assets/step4_view.jpg`, `assets/step6_view.jpg` | Crops of the 3D view from `../showcase/showcase_walkthrough_step4_1920x1080.png` and `..._step6_...png`, box (272, 366, 1118, 975) |
-| `export/` | PDF, PPTX and contact sheet, rebuilt from `deck.html`; kept out of git |
+| `export/` | PDF, PPTX and contact sheet, rebuilt from `deck.html`; kept out of git. `export/v01_blue/` holds the first, royal-blue version |
 
 All other images are read from the folders next to this one: `../renders/` (CAD renders of the project's own
 FreeCAD model), `../figures/` (plots from `results/`), `../screenshots/` (the replay page `docs/agent.html`).
@@ -19,6 +19,13 @@ FreeCAD model), `../figures/` (plots from `results/`), `../screenshots/` (the re
 Oswald (titles), Inter (text) and JetBrains Mono (commands), all SIL Open Font License 1.1, loaded from Google
 Fonts when the page opens. Without a network connection the browser falls back to Arial and Consolas, and the
 layout check below no longer holds.
+
+## Colours
+
+Black (#111111) for titles, dark blocks, table heads and the agent's bars in the drawn comparison; orange
+(#ea5b0c) for accents, large numbers and borders; a darker orange (#c2410c) for small orange text; grey (#6b6b6b) for
+the baseline; red (#b42318) only for a fault or a pause. The plots in `../figures/` keep their MATLAB colours
+(baseline orange-red, agent blue), and each one has its own legend. Measured text contrast: 0 failures.
 
 ## Story flow
 

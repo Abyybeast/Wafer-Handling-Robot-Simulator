@@ -8,11 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #0e1a3d; --body: #1f2738; --mut: #4a5468; --blue: #1f3fbf; --blue2: #3f5fd9; --pale: #e3eafb;
-  --pale2: #f3f6fd; --line: #b7c5ee; --grey: #5f6673; --red: #b42318;
+  --ink: #111111; --body: #1d1d1d; --mut: #555555; --acc: #ea5b0c; --acc-t: #c2410c; --dark2: #2e2e2e; --pale: #fef4ec;
+  --pale2: #f7f4f1; --line: #e3d9d0; --grey: #6b6b6b; --red: #b42318;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: #8a93a8; }
+html, body { margin: 0; background: #8a8580; }
 body { font-family: 'Inter', Arial, sans-serif; color: var(--body); counter-reset: pg; }
 section { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; margin: 0 auto 40px; counter-increment: pg; }
 section p, section h1, section h2, section h3, section ul { margin: 0; }
@@ -22,82 +22,82 @@ aside { display: none; }
 /* header */
 .hd { position: absolute; left: 96px; top: 52px; width: 1728px; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
 .ttl { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.08; letter-spacing: 0.3px; text-transform: uppercase; color: var(--ink); }
-.mark { display: flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 3px; color: var(--blue); white-space: nowrap; padding-top: 16px; }
+.mark { display: flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 3px; color: var(--acc-t); white-space: nowrap; padding-top: 16px; }
 .mark svg { width: 30px; height: 30px; flex: none; }
 .rule { position: absolute; left: 96px; top: 130px; width: 1728px; height: 2px; background: var(--line); }
-.rule::before { content: ''; position: absolute; left: 0; top: -2px; width: 240px; height: 6px; background: var(--blue); }
+.rule::before { content: ''; position: absolute; left: 0; top: -2px; width: 240px; height: 6px; background: var(--acc); }
 .lead { position: absolute; left: 96px; top: 152px; width: 1728px; font-size: 28px; line-height: 1.32; font-weight: 500; color: var(--ink); }
 .main { position: absolute; left: 96px; top: 250px; width: 1728px; height: 740px; }
 
 /* footer: chapter strip, source, page */
 .ft { position: absolute; left: 96px; top: 1024px; width: 1728px; height: 30px; display: flex; align-items: center; gap: 28px; }
 .chap { display: flex; gap: 4px; flex: none; }
-.chap span { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: #5f6878; padding: 1px 10px; border-radius: 4px; }
-.chap span.on { background: var(--blue); color: #ffffff; }
+.chap span { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: #666666; padding: 1px 10px; border-radius: 4px; }
+.chap span.on { background: var(--acc); color: #111111; }
 .fsrc { flex: 1; text-align: right; font-size: 20px; color: var(--mut); white-space: nowrap; overflow: hidden; }
-.pg { flex: none; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; color: var(--blue); }
+.pg { flex: none; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; color: var(--acc-t); }
 .pg::before { content: counter(pg, decimal-leading-zero); }
 
 /* blocks */
 .abs { position: absolute; }
 .card { background: #ffffff; border: 2px solid var(--line); border-radius: 14px; padding: 20px 24px; }
 .panel { background: var(--pale); border-radius: 14px; padding: 20px 24px; }
-.chip { display: inline-block; background: var(--blue); color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; padding: 4px 14px; border-radius: 7px; line-height: 1.25; }
-.chip.o { background: #ffffff; color: var(--blue); border: 2px solid var(--blue); padding: 2px 12px; }
+.chip { display: inline-block; background: var(--ink); color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; padding: 4px 14px; border-radius: 7px; line-height: 1.25; }
+.chip.o { background: #ffffff; color: var(--acc-t); border: 2px solid var(--acc); padding: 2px 12px; }
 .chip.r { background: var(--red); }
 .chip.g { background: var(--grey); }
 .chip.s { font-size: 21px; padding: 2px 10px; }
-.num { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #ffffff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; flex: none; }
-.num.o { background: #ffffff; color: var(--blue); border: 3px solid var(--blue); }
-.big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 68px; line-height: 1; color: var(--blue); }
-.mid { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.05; color: var(--blue); }
+.num { width: 52px; height: 52px; border-radius: 50%; background: var(--acc); color: #111111; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; flex: none; }
+.num.o { background: #ffffff; color: var(--acc-t); border: 3px solid var(--acc); }
+.big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 68px; line-height: 1; color: var(--acc); }
+.mid { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.05; color: var(--acc); }
 .h { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink); }
 .t { font-size: 24px; line-height: 1.36; }
 .t2 { font-size: 22px; line-height: 1.36; }
 .k { font-size: 20px; line-height: 1.35; color: var(--mut); }
 .red { color: var(--red); }
-.blue { color: var(--blue); }
+.acc { color: var(--acc-t); }
 .fig { background: #ffffff; border: 2px solid var(--line); border-radius: 14px; padding: 8px; overflow: hidden; }
 .fig img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .dots { padding-left: 24px; }
 .dots li { font-size: 22px; line-height: 1.36; margin-bottom: 8px; }
-.dots li::marker { color: var(--blue); }
+.dots li::marker { color: var(--acc); }
 .tb { border-collapse: collapse; width: 100%; font-size: 23px; }
-.tb th { background: var(--blue); color: #ffffff; text-align: left; font-weight: 600; padding: 9px 14px; }
+.tb th { background: var(--ink); color: #ffffff; text-align: left; font-weight: 600; padding: 9px 14px; }
 .tb td { padding: 8px 14px; border-bottom: 1px solid var(--line); }
 .tb tr:nth-child(even) td { background: var(--pale2); }
 .tb .n { text-align: right; font-variant-numeric: tabular-nums; }
-.chev { height: 62px; background: var(--blue); color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); padding: 0 40px; }
+.chev { height: 62px; background: var(--ink); color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 1px; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); padding: 0 40px; }
 .chev.first { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
-.chev.b2 { background: var(--blue2); }
-.chev.lt { background: var(--pale); color: var(--blue); }
+.chev.b2 { background: var(--acc); color: #111111; }
+.chev.lt { background: var(--pale); color: var(--acc-t); }
 .chev b { font-weight: 700; opacity: 0.85; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
-  <symbol id="mk" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#1f3fbf"/><circle cx="15" cy="15" r="8" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M8 24.5h14" stroke="#ffffff" stroke-width="2.5"/></symbol>
+  <symbol id="mk" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#ea5b0c"/><circle cx="15" cy="15" r="8" fill="none" stroke="#111111" stroke-width="2"/><path d="M8 24.5h14" stroke="#111111" stroke-width="2.5"/></symbol>
 </svg>
 
 <!-- 01 COVER -->
 <section id="cover">
   <div class="bleed">
-    <div class="abs" style="left:0;top:0;width:1060px;height:1080px;background:var(--blue)"></div>
+    <div class="abs" style="left:0;top:0;width:1060px;height:1080px;background:var(--ink)"></div>
     <img class="abs" src="../renders/cad_hero_1920x1080.png" alt="Render of the project's own CAD model of the cluster tool" style="left:1060px;top:0;width:860px;height:1080px;object-fit:cover;object-position:56% 50%">
-    <div class="abs" style="left:1060px;top:0;width:12px;height:1080px;background:var(--pale)"></div>
+    <div class="abs" style="left:1060px;top:0;width:12px;height:1080px;background:var(--acc)"></div>
     <p class="abs" style="left:1100px;top:1016px;font-size:20px;color:var(--body);background:rgba(255,255,255,0.88);padding:5px 12px;border-radius:6px">Render of the project's own FreeCAD model, not a vendor tool</p>
   </div>
-  <div class="abs" style="left:96px;top:88px;width:880px;height:930px;display:flex;flex-direction:column;background:var(--blue)">
-    <p style="display:flex;align-items:center;gap:12px;font-family:'Oswald';font-weight:600;font-size:26px;letter-spacing:4px;color:#c9d5f5"><svg width="34" height="34" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#ffffff"/><circle cx="15" cy="15" r="8" fill="none" stroke="#1f3fbf" stroke-width="2"/><path d="M8 24.5h14" stroke="#1f3fbf" stroke-width="2.5"/></svg>WAFER ROBOT + AI AGENT</p>
+  <div class="abs" style="left:96px;top:88px;width:880px;height:930px;display:flex;flex-direction:column;background:var(--ink)">
+    <p style="display:flex;align-items:center;gap:12px;font-family:'Oswald';font-weight:600;font-size:26px;letter-spacing:4px;color:var(--acc)"><svg width="34" height="34" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#ea5b0c"/><circle cx="15" cy="15" r="8" fill="none" stroke="#111111" stroke-width="2"/><path d="M8 24.5h14" stroke="#111111" stroke-width="2.5"/></svg>WAFER ROBOT + AI AGENT</p>
     <h1 style="margin-top:84px;font-family:'Oswald';font-weight:700;font-size:92px;line-height:0.98;letter-spacing:0.5px;text-transform:uppercase;color:#ffffff">An AI agent that runs the wafer robot</h1>
-    <p style="margin-top:12px;font-family:'Oswald';font-weight:600;font-size:46px;line-height:1.05;text-transform:uppercase;color:#c9d5f5">…and knows when to stop</p>
-    <p style="margin-top:28px;font-size:26px;line-height:1.4;color:#eef2ff">A language model picks every robot move in a simulated 300 mm cluster tool and explains it in one line. Seven rules in code check each move and pause the tool when the state is unsafe or the model is unsure.</p>
+    <p style="margin-top:12px;font-family:'Oswald';font-weight:600;font-size:46px;line-height:1.05;text-transform:uppercase;color:var(--acc)">…and knows when to stop</p>
+    <p style="margin-top:28px;font-size:26px;line-height:1.4;color:#e6e6e6">A language model picks every robot move in a simulated 300 mm cluster tool and explains it in one line. Seven rules in code check each move and pause the tool when the state is unsafe or the model is unsure.</p>
     <div style="display:flex;gap:16px;margin-top:30px">
-      <div style="flex:1;border:2px solid #8ea2e6;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:#ffffff">102.4</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#dce4fb">wafers/h, baseline 93.3</p></div>
-      <div style="flex:1;border:2px solid #8ea2e6;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:#ffffff">9 vs 16</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#dce4fb">faults that stopped the tool</p></div>
-      <div style="flex:1;border:2px solid #8ea2e6;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:#ffffff">0</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#dce4fb">moves refused or interlocked</p></div>
+      <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">102.4</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">wafers/h, baseline 93.3</p></div>
+      <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">9 vs 16</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">faults that stopped the tool</p></div>
+      <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">0</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">moves refused or interlocked</p></div>
     </div>
-    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#dce4fb">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Agents track<br><b style="color:#ffffff">[Your name] · [University]</b><br>All results: simulation, 24 seeded scenarios (results/summary.csv)</p>
+    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Agents track<br><b style="color:#ffffff">[Your name] · [University]</b><br>All results: simulation, 24 seeded scenarios (results/summary.csv)</p>
   </div>
   <aside>Hello, I am [name]. My project is an AI agent that runs the transfer robot of a semiconductor cluster tool, in simulation. Over 24 seeded test runs it moved more wafers per hour than a fixed-rule scheduler, 102 against 93, and the faults that stopped the tool fell from 16 to 9. When it was unsure, seven rules in plain code stopped it. Everything you will see is simulation, and every number has a source file in the repository.</aside>
 </section>
@@ -108,20 +108,20 @@ aside { display: none; }
   <div class="rule"></div>
   <p class="lead">Six parts. Every number on the next slides comes from a file in the repository and is labelled Simulation, Design or Estimate.</p>
   <div class="main">
-    <div class="abs" style="left:0;top:0;width:600px;height:740px;border-radius:16px;overflow:hidden;background:var(--blue)">
+    <div class="abs" style="left:0;top:0;width:600px;height:740px;border-radius:16px;overflow:hidden;background:var(--ink)">
       <img class="abs" src="../renders/cad_iso_overview_1920x1080.png" alt="" style="left:0;top:0;width:600px;height:500px;object-fit:cover;object-position:52% 50%">
-      <div class="abs" style="left:0;top:500px;width:600px;height:240px;background:var(--blue);padding:26px 34px">
+      <div class="abs" style="left:0;top:500px;width:600px;height:240px;background:var(--ink);padding:26px 34px">
         <p style="font-family:'Oswald';font-weight:700;font-size:112px;line-height:1;color:#ffffff">2026/27</p>
-        <p style="margin-top:14px;font-family:'Oswald';font-weight:600;font-size:24px;letter-spacing:3px;color:#c9d5f5">YAI SINGAPORE · AI AGENTS TRACK</p>
+        <p style="margin-top:14px;font-family:'Oswald';font-weight:600;font-size:24px;letter-spacing:3px;color:var(--acc)">YAI SINGAPORE · AI AGENTS TRACK</p>
       </div>
     </div>
     <div class="abs" style="left:660px;top:0;width:1068px;height:740px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:40px;row-gap:22px">
-      <div style="border-top:3px solid var(--blue);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--blue);width:92px;flex:none">01</p><div><p class="h">Problem</p><p class="t2" style="margin-top:6px">One unsure controller stops a whole cluster tool, and people pay for it.</p><p class="k" style="margin-top:6px">Slides 3–4</p></div></div>
-      <div style="border-top:3px solid var(--blue);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--blue);width:92px;flex:none">02</p><div><p class="h">Solution</p><p class="t2" style="margin-top:6px">An LLM schedules every robot move; code rules check each one.</p><p class="k" style="margin-top:6px">Slides 5–9</p></div></div>
-      <div style="border-top:3px solid var(--line);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--blue);width:92px;flex:none">03</p><div><p class="h">Demo</p><p class="t2" style="margin-top:6px">A wafer sticks three times; the agent keeps producing without a person.</p><p class="k" style="margin-top:6px">Slides 10–11</p></div></div>
-      <div style="border-top:3px solid var(--line);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--blue);width:92px;flex:none">04</p><div><p class="h">Proof</p><p class="t2" style="margin-top:6px">24 seeded scenarios, two controllers, four agent runs.</p><p class="k" style="margin-top:6px">Slides 12–16</p></div></div>
-      <div style="border-top:3px solid var(--line);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--blue);width:92px;flex:none">05</p><div><p class="h">Limits</p><p class="t2" style="margin-top:6px">Where the agent was wrong, what is assumed, who did what.</p><p class="k" style="margin-top:6px">Slides 17–18</p></div></div>
-      <div style="border-top:3px solid var(--line);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--blue);width:92px;flex:none">06</p><div><p class="h">Next</p><p class="t2" style="margin-top:6px">From simulator to a real tool, and a demo you can open without login.</p><p class="k" style="margin-top:6px">Slides 19–20</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">01</p><div><p class="h">Problem</p><p class="t2" style="margin-top:6px">One unsure controller stops a whole cluster tool, and people pay for it.</p><p class="k" style="margin-top:6px">Slides 3–4</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">02</p><div><p class="h">Solution</p><p class="t2" style="margin-top:6px">An LLM schedules every robot move; code rules check each one.</p><p class="k" style="margin-top:6px">Slides 5–9</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">03</p><div><p class="h">Demo</p><p class="t2" style="margin-top:6px">A wafer sticks three times; the agent keeps producing without a person.</p><p class="k" style="margin-top:6px">Slides 10–11</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">04</p><div><p class="h">Proof</p><p class="t2" style="margin-top:6px">24 seeded scenarios, two controllers, four agent runs.</p><p class="k" style="margin-top:6px">Slides 12–16</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">05</p><div><p class="h">Limits</p><p class="t2" style="margin-top:6px">Where the agent was wrong, what is assumed, who did what.</p><p class="k" style="margin-top:6px">Slides 17–18</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">06</p><div><p class="h">Next</p><p class="t2" style="margin-top:6px">From simulator to a real tool, and a demo you can open without login.</p><p class="k" style="margin-top:6px">Slides 19–20</p></div></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Render: project CAD model (cad/), not a vendor tool</p><p class="pg"></p></div>
@@ -135,31 +135,31 @@ aside { display: none; }
   <p class="lead">A fixed-rule scheduler stopped for an operator 16 times in 24 test runs. In 13 of those stops there was a safe way forward.</p>
   <div class="main">
     <svg class="abs" style="left:0;top:0" width="1728" height="600" viewBox="0 0 1728 600">
-      <circle cx="864" cy="290" r="246" fill="#e3eafb"/>
-      <g stroke="#1f3fbf" stroke-width="3" stroke-dasharray="8 8" fill="none">
+      <circle cx="864" cy="290" r="246" fill="#fef4ec"/>
+      <g stroke="#ea5b0c" stroke-width="3" stroke-dasharray="8 8" fill="none">
         <path d="M540 125 L650 170"/><path d="M540 395 L650 360"/><path d="M1188 125 L1078 170"/><path d="M1188 395 L1078 360"/>
       </g>
-      <g fill="#1f3fbf"><circle cx="540" cy="125" r="7"/><circle cx="540" cy="395" r="7"/><circle cx="1188" cy="125" r="7"/><circle cx="1188" cy="395" r="7"/></g>
+      <g fill="#ea5b0c"><circle cx="540" cy="125" r="7"/><circle cx="540" cy="395" r="7"/><circle cx="1188" cy="125" r="7"/><circle cx="1188" cy="395" r="7"/></g>
     </svg>
-    <div class="abs" style="left:664px;top:90px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:8px solid var(--blue);background:#d9dde4">
+    <div class="abs" style="left:664px;top:90px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:8px solid var(--acc);background:#dedad6">
       <img src="../renders/cad_iso_overview_1920x1080.png" alt="Render of the cluster tool" style="width:100%;height:100%;object-fit:cover;object-position:52% 50%">
     </div>
     <p class="abs t" style="left:464px;top:556px;width:800px;text-align:center;font-weight:600;color:var(--ink)">One robot moves every wafer. When the controller is unsure, all three chambers wait.</p>
 
     <div class="abs" style="left:0;top:40px;width:520px;display:flex;gap:18px">
-      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="11" y="9" width="6" height="22" rx="1.5" fill="#fff"/><rect x="23" y="9" width="6" height="22" rx="1.5" fill="#fff"/></svg></div>
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="11" y="9" width="6" height="22" rx="1.5" fill="#111"/><rect x="23" y="9" width="6" height="22" rx="1.5" fill="#111"/></svg></div>
       <div><p class="big">16</p><p class="t2" style="margin-top:6px">operator pauses in 24 runs, fixed-rule baseline</p><p class="k" style="margin-top:4px">Simulation · results/summary.csv</p></div>
     </div>
     <div class="abs" style="left:0;top:300px;width:520px;display:flex;gap:18px">
-      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M30 13.5a11 11 0 1 0 2.2 9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M31.5 5.5v8.5h-8.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M30 13.5a11 11 0 1 0 2.2 9" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><path d="M31.5 5.5v8.5h-8.5" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><p class="big">13 of 16</p><p class="t2" style="margin-top:6px">had a safe next step: read the sensor again, retry, or use the other two chambers</p><p class="k" style="margin-top:4px">Simulation · avoidable, judged from the simulator's truth</p></div>
     </div>
     <div class="abs" style="left:1208px;top:40px;width:520px;display:flex;gap:18px">
-      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 12l10 10 6-6 11 11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 18.5v9h-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 12l10 10 6-6 11 11" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 18.5v9h-9" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><p class="big">114.2 → 89.1</p><p class="t2" style="margin-top:6px">wafers/h, baseline, no fault vs. the 20 fault scenarios</p><p class="k" style="margin-top:4px">Simulation · each pause costs an assumed 120 s</p></div>
     </div>
     <div class="abs" style="left:1208px;top:300px;width:520px;display:flex;gap:18px">
-      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12.5" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M20 13v8l5.5 3.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="num" style="width:72px;height:72px"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12.5" fill="none" stroke="#111" stroke-width="3.5"/><path d="M20 13v8l5.5 3.5" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><p class="big">62.7 %</p><p class="t2" style="margin-top:6px">of the run time the robot is idle, baseline mean</p><p class="k" style="margin-top:4px">Simulation · results/summary.csv</p></div>
     </div>
 
@@ -235,18 +235,18 @@ aside { display: none; }
     </div>
 
     <svg class="abs" style="left:0;top:250px" width="1180" height="490" viewBox="0 0 1180 490">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3fbf"/></marker>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
       <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b42318"/></marker></defs>
-      <path d="M352 145 L410 145" stroke="#1f3fbf" stroke-width="4" fill="none" marker-end="url(#ah)"/>
-      <path d="M770 145 C 820 145, 820 70, 868 70" stroke="#1f3fbf" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+      <path d="M352 145 L410 145" stroke="#111111" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+      <path d="M770 145 C 820 145, 820 70, 868 70" stroke="#111111" stroke-width="4" fill="none" marker-end="url(#ah)"/>
       <path d="M770 145 C 820 145, 820 240, 868 240" stroke="#b42318" stroke-width="4" fill="none" marker-end="url(#ahr)"/>
-      <path d="M1020 130 L1020 400 L170 400 L170 300" stroke="#1f3fbf" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#ah)"/>
+      <path d="M1020 130 L1020 400 L170 400 L170 300" stroke="#ea5b0c" stroke-width="3" stroke-dasharray="10 8" fill="none" marker-end="url(#ah)"/>
     </svg>
     <div class="abs card" style="left:0;top:290px;width:350px;height:210px">
       <p class="chip">Agent · LLM</p>
       <p class="t2" style="margin-top:12px">Claude Opus 5.5 via the Anthropic API. Proposes one move, a reason and a confidence.</p>
     </div>
-    <div class="abs card" style="left:416px;top:290px;width:354px;height:210px;border-color:var(--blue)">
+    <div class="abs card" style="left:416px;top:290px;width:354px;height:210px;border-color:var(--acc)">
       <p class="chip">Guardrail · code</p>
       <p class="t2" style="margin-top:12px">Rules G1–G7 in plain Python plus the simulator's interlock. Decides if the robot moves.</p>
     </div>
@@ -277,7 +277,7 @@ aside { display: none; }
   <div class="rule"></div>
   <p class="lead">The simulated tool: a vacuum cluster with one single-arm robot, three process chambers and two load locks, built from my own CAD model.</p>
   <div class="main">
-    <div class="abs fig" style="left:0;top:0;width:1040px;height:600px;background:#e9ebef;padding:0">
+    <div class="abs fig" style="left:0;top:0;width:1040px;height:600px;background:#ecebea;padding:0">
       <img src="../renders/cad_top_labelled_1920x1080.png" alt="Top view of the CAD model with chamber labels PM1, PM2, PM3, transfer chamber, LL-A and LL-B" style="object-fit:cover">
     </div>
     <div class="abs" style="left:0;top:620px;width:1040px;height:120px;display:flex;gap:20px;align-items:center">
@@ -303,17 +303,17 @@ aside { display: none; }
   <div class="rule"></div>
   <p class="lead">A fault is anything that makes tracking and sensors disagree. The agent sees only those two and has to work out which one is wrong.</p>
   <div class="main">
-    <svg class="abs" style="left:0;top:0" width="860" height="130" viewBox="0 0 860 130"><path d="M430 4 L770 126 L90 126 Z" fill="#0e1a3d"/></svg>
+    <svg class="abs" style="left:0;top:0" width="860" height="130" viewBox="0 0 860 130"><path d="M430 4 L770 126 L90 126 Z" fill="#111111"/></svg>
     <p class="abs h" style="left:280px;top:70px;width:300px;text-align:center;color:#ffffff;font-size:26px">Agent · LLM</p>
-    <div class="abs" style="left:120px;top:142px;width:620px;height:150px;background:var(--blue);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
-      <p class="num o" style="border-color:#ffffff;background:var(--blue);color:#ffffff">3</p>
-      <div><p class="h" style="color:#ffffff">Sensors · seen</p><p class="t2" style="margin-top:4px;color:#eef2ff">Wafer-present readings on the blade and in each chamber. They can misread.</p></div>
+    <div class="abs" style="left:120px;top:142px;width:620px;height:150px;background:var(--acc);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
+      <p class="num o" style="border-color:#111111;background:var(--acc);color:#111111">3</p>
+      <div><p class="h" style="color:#111111">Sensors · seen</p><p class="t2" style="margin-top:4px;color:#111111">Wafer-present readings on the blade and in each chamber. They can misread.</p></div>
     </div>
-    <div class="abs" style="left:60px;top:306px;width:740px;height:150px;background:var(--blue2);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
-      <p class="num o" style="border-color:#ffffff;background:var(--blue2);color:#ffffff">2</p>
-      <div><p class="h" style="color:#ffffff">Tracking · seen</p><p class="t2" style="margin-top:4px;color:#eef2ff">What the controller believes, from the commands it sent.</p></div>
+    <div class="abs" style="left:60px;top:306px;width:740px;height:150px;background:var(--dark2);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
+      <p class="num o" style="border-color:#ffffff;background:var(--dark2);color:#ffffff">2</p>
+      <div><p class="h" style="color:#ffffff">Tracking · seen</p><p class="t2" style="margin-top:4px;color:#e6e6e6">What the controller believes, from the commands it sent.</p></div>
     </div>
-    <div class="abs" style="left:0;top:470px;width:860px;height:150px;background:var(--pale);border:3px dashed var(--blue);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
+    <div class="abs" style="left:0;top:470px;width:860px;height:150px;background:var(--pale);border:3px dashed var(--acc);border-radius:10px;padding:16px 22px;display:flex;gap:16px">
       <p class="num o">1</p>
       <div><p class="h">Truth · hidden from the agent</p><p class="t2" style="margin-top:4px">Where each wafer really is. Only the simulator knows it; it is used to score the run.</p></div>
     </div>
@@ -353,14 +353,14 @@ aside { display: none; }
     </div>
     <p class="abs k" style="left:0;top:628px;width:1060px">Replay page docs/agent.html, scenario S3 at t = 267.5 s. Each log line is one decision: time, action, reason, confidence.</p>
 
-    <div class="abs card" style="left:1110px;top:0;width:618px;height:470px;padding:20px 26px;border-color:var(--blue)">
+    <div class="abs card" style="left:1110px;top:0;width:618px;height:470px;padding:20px 26px;border-color:var(--acc)">
       <p class="chip">One decision · S3, t = 267.0 s</p>
       <p class="k" style="margin-top:16px">ACTION</p>
       <p class="mono" style="font-size:26px;color:var(--ink)">pick_pm:PM3</p>
       <p class="k" style="margin-top:12px">REASON (written by the model)</p>
       <p class="t2" style="font-style:italic">"Wafer 8 stayed stuck on PM3 chuck; tracking resynced, retrying pick of completed wafer."</p>
       <p class="k" style="margin-top:12px">CONFIDENCE</p>
-      <p class="t2"><b class="blue" style="font-size:30px">0.82</b> ≥ 0.6, rules G1–G7 pass → the robot moves</p>
+      <p class="t2"><b class="acc" style="font-size:30px">0.82</b> ≥ 0.6, rules G1–G7 pass → the robot moves</p>
     </div>
     <div class="abs" style="left:1110px;top:490px;width:618px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
       <div class="panel" style="padding:14px 16px"><p class="mid" style="font-size:38px">1,256</p><p class="k">decisions</p></div>
@@ -385,7 +385,7 @@ aside { display: none; }
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G3</p><p class="t2">A wafer goes only into a chamber that is online, idle, tracked empty and read empty.</p></div>
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G4</p><p class="t2">A new wafer is picked only when a chamber is free for it; with one arm, anything else can deadlock.</p></div>
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G5</p><p class="t2">Tracking is changed to match the sensors only after a second reading.</p></div>
-      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center;background:var(--pale);border-color:var(--blue)"><p class="num">G6</p><p class="t2"><b>Confidence below 0.6 is not executed; the operator is asked.</b></p></div>
+      <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center;background:var(--pale);border-color:var(--acc)"><p class="num">G6</p><p class="t2"><b>Confidence below 0.6 is not executed; the operator is asked.</b></p></div>
       <div class="card" style="padding:12px 18px;display:flex;gap:16px;align-items:center"><p class="num">G7</p><p class="t2">A chamber comes back online only when tracking and its sensor agree.</p></div>
     </div>
     <div class="abs fig" style="left:1130px;top:0;width:598px;height:344px">
@@ -408,20 +408,20 @@ aside { display: none; }
   <p class="lead">Scenario S3, a recorded run: the wafer in PM3 sticks. The agent rechecks, retries, then takes PM3 out of use and keeps producing.</p>
   <div class="main">
     <svg class="abs" style="left:0;top:228px" width="1728" height="64" viewBox="0 0 1728 64">
-      <defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#b7c5ee"/><stop offset="1" stop-color="#1f3fbf"/></linearGradient></defs>
+      <defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#f6c8aa"/><stop offset="1" stop-color="#ea5b0c"/></linearGradient></defs>
       <path d="M0 17 L1664 17 L1664 0 L1728 32 L1664 64 L1664 47 L0 47 Z" fill="url(#ag)"/>
-      <g stroke="#1f3fbf" stroke-width="3">
+      <g stroke="#111111" stroke-width="3">
         <rect x="88" y="20" width="24" height="24" fill="#fff" transform="rotate(45 100 32)"/>
         <rect x="328" y="20" width="24" height="24" fill="#fff" transform="rotate(45 340 32)"/>
         <rect x="568" y="20" width="24" height="24" fill="#b42318" stroke="#fff" transform="rotate(45 580 32)"/>
         <rect x="808" y="20" width="24" height="24" fill="#fff" transform="rotate(45 820 32)"/>
         <rect x="1048" y="20" width="24" height="24" fill="#fff" transform="rotate(45 1060 32)"/>
         <rect x="1288" y="20" width="24" height="24" fill="#fff" transform="rotate(45 1300 32)"/>
-        <rect x="1528" y="20" width="24" height="24" fill="#1f3fbf" stroke="#fff" transform="rotate(45 1540 32)"/>
+        <rect x="1528" y="20" width="24" height="24" fill="#ea5b0c" stroke="#111111" transform="rotate(45 1540 32)"/>
       </g>
     </svg>
     <svg class="abs" style="left:0;top:0" width="1728" height="500" viewBox="0 0 1728 500">
-      <g stroke="#1f3fbf" stroke-width="2" stroke-dasharray="4 5">
+      <g stroke="#111111" stroke-width="2" stroke-dasharray="4 5">
         <path d="M100 190 V244"/><path d="M580 190 V244"/><path d="M1060 190 V244"/><path d="M1540 190 V244"/>
         <path d="M340 276 V322"/><path d="M820 276 V322"/><path d="M1300 276 V322"/>
       </g>
@@ -436,11 +436,11 @@ aside { display: none; }
 
     <div class="abs" style="left:0;top:500px;width:320px;height:240px;border-radius:12px;overflow:hidden;border:2px solid var(--line)">
       <img src="assets/step4_view.jpg" alt="3D replay: the wafer stays on the PM3 chuck" style="width:100%;height:100%;object-fit:cover">
-      <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(14,26,61,0.82);color:#ffffff;font-size:20px">263.4 s · wafer stuck in PM3</p>
+      <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(17,17,17,0.82);color:#ffffff;font-size:20px">263.4 s · wafer stuck in PM3</p>
     </div>
     <div class="abs" style="left:340px;top:500px;width:320px;height:240px;border-radius:12px;overflow:hidden;border:2px solid var(--line)">
       <img src="assets/step6_view.jpg" alt="3D replay: PM3 marked out of use with an amber ring" style="width:100%;height:100%;object-fit:cover">
-      <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(14,26,61,0.82);color:#ffffff;font-size:20px">271.6 s · PM3 out of use</p>
+      <p class="abs" style="left:0;bottom:0;width:100%;padding:6px 12px;background:rgba(17,17,17,0.82);color:#ffffff;font-size:20px">271.6 s · PM3 out of use</p>
     </div>
     <div class="abs" style="left:700px;top:500px;width:1028px;height:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
       <div class="panel" style="padding:18px 18px"><p class="mid">11 / 12</p><p class="t2" style="margin-top:6px">wafers done</p></div>
@@ -557,7 +557,7 @@ aside { display: none; }
     <p class="abs t2" style="left:704px;top:500px;width:486px">Robot idle time per scenario: 62.7 % → 60.0 % mean. The agent moves the robot to the chamber that finishes first.</p>
     <p class="abs k" style="left:704px;top:640px;width:486px">Figures: MATLAB-style plots from results/, agent bars = mean of 4 runs, whiskers = min to max</p>
     <div class="abs" style="left:1230px;top:0;width:498px;display:flex;flex-direction:column;gap:14px">
-      <div class="card" style="padding:16px 20px;border-color:var(--blue)"><p class="chip s">Single misread</p><p class="t2" style="margin-top:8px"><b>B1</b> 84.4 → 123.8 · <b>P1</b> 92.0 → 124.0 · <b>P3</b> 84.4 → 123.8 wafers/h</p><p class="k" style="margin-top:4px">A second reading clears it; the baseline alarms.</p></div>
+      <div class="card" style="padding:16px 20px;border-color:var(--acc)"><p class="chip s">Single misread</p><p class="t2" style="margin-top:8px"><b>B1</b> 84.4 → 123.8 · <b>P1</b> 92.0 → 124.0 · <b>P3</b> 84.4 → 123.8 wafers/h</p><p class="k" style="margin-top:4px">A second reading clears it; the baseline alarms.</p></div>
       <div class="card" style="padding:16px 20px"><p class="chip s">No fault</p><p class="t2" style="margin-top:8px">114.2 → 125.0 wafers/h in run 0; 118.2 to 118.3 in runs 1–3</p><p class="k" style="margin-top:4px">The robot waits at the chamber before its process ends.</p></div>
       <div class="card" style="padding:16px 20px"><p class="chip s g">Slower</p><p class="t2" style="margin-top:8px">L1, S1, S2, B2, B3 in run 0</p><p class="k" style="margin-top:4px">Stuck-wafer cases S1–S3 swing both ways over 4 runs: no claim per scenario.</p></div>
     </div>
@@ -575,21 +575,21 @@ aside { display: none; }
     <div class="abs fig" style="left:0;top:0;width:1110px;height:620px"><img src="../figures/fig_recovery_by_fault_type.png" alt="Four bar charts per fault type: faults recovered without operator, faults that stopped the tool, operator pauses, and wrong decisions, baseline against agent over 4 runs"></div>
     <p class="abs k" style="left:0;top:634px;width:1110px">Error handling per fault type, 20 fault scenarios, same seeds for both controllers, agent over 4 runs. Wrong decisions: 0 for both.</p>
     <div class="abs" style="left:1160px;top:0;width:568px">
-      <p class="k">Run 0 · <span style="color:var(--grey);font-weight:700">■ baseline</span> · <span class="blue" style="font-weight:700">■ agent</span></p>
+      <p class="k">Run 0 · <span style="color:var(--grey);font-weight:700">■ baseline</span> · <span style="color:var(--ink);font-weight:700">■ agent</span></p>
       <div style="margin-top:14px">
         <p class="t2"><b>Recovered without operator</b></p>
         <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:216px;height:26px;background:var(--grey)"></div><p class="t2">9 baseline</p></div>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:264px;height:26px;background:var(--blue)"></div><p class="t2"><b>11 agent</b></p></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:264px;height:26px;background:var(--ink)"></div><p class="t2"><b>11 agent</b></p></div>
       </div>
       <div style="margin-top:16px">
         <p class="t2"><b>Contained: chamber out of use</b></p>
         <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:3px;height:26px;background:var(--grey)"></div><p class="t2">0 baseline</p></div>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:96px;height:26px;background:var(--blue)"></div><p class="t2"><b>4 agent</b></p></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:96px;height:26px;background:var(--ink)"></div><p class="t2"><b>4 agent</b></p></div>
       </div>
       <div style="margin-top:16px">
         <p class="t2"><b>Stopped the tool</b></p>
         <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:384px;height:26px;background:var(--grey)"></div><p class="t2">16 baseline</p></div>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:216px;height:26px;background:var(--blue)"></div><p class="t2"><b>9 agent</b></p></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div style="width:216px;height:26px;background:var(--ink)"></div><p class="t2"><b>9 agent</b></p></div>
       </div>
       <div class="panel" style="margin-top:20px;padding:16px 20px">
         <p class="chip">The price</p>
@@ -608,14 +608,14 @@ aside { display: none; }
   <p class="lead">Same prompt and seeds, fresh model answers in each run. Every run beat the baseline; the published run 0 is the best of the four.</p>
   <div class="main">
     <svg class="abs" style="left:0;top:0" width="1000" height="120" viewBox="0 0 1000 120">
-      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f3fbf"/></marker></defs>
-      <path d="M40 104 L940 18" stroke="#1f3fbf" stroke-width="4" stroke-dasharray="12 8" fill="none" marker-end="url(#ah2)"/>
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ea5b0c"/></marker></defs>
+      <path d="M40 104 L940 18" stroke="#ea5b0c" stroke-width="4" stroke-dasharray="12 8" fill="none" marker-end="url(#ah2)"/>
     </svg>
     <p class="abs k" style="left:40px;top:6px;width:520px">From weaker to stronger claims →</p>
     <div class="abs" style="left:0;top:560px;width:240px;height:180px;background:var(--pale2);border:2px solid var(--line);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">No claim</p><p class="t2" style="margin-top:8px">S1, S2, S3: 2 runs faster, 2 slower. N1: 1 faster, 3 slower</p></div>
     <div class="abs" style="left:252px;top:420px;width:240px;height:320px;background:var(--pale);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s g">Slower, all 4</p><p class="h" style="margin-top:12px;font-size:30px">3</p><p class="t2" style="margin-top:4px">L1, B2, B3</p></div>
-    <div class="abs" style="left:504px;top:280px;width:240px;height:460px;background:var(--blue2);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Faster, all 4</p><p class="h" style="margin-top:12px;font-size:30px;color:#ffffff">12</p><p class="t2" style="margin-top:4px;color:#ffffff">N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2</p></div>
-    <div class="abs" style="left:756px;top:140px;width:244px;height:600px;background:var(--blue);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Every run</p><p class="h" style="margin-top:12px;font-size:30px;color:#ffffff">+8 to 10 %</p><p class="t2" style="margin-top:4px;color:#ffffff">mean wafers/h, and 6 to 7 fewer faults that stop the tool</p></div>
+    <div class="abs" style="left:504px;top:280px;width:240px;height:460px;background:var(--dark2);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Faster, all 4</p><p class="h" style="margin-top:12px;font-size:30px;color:#ffffff">12</p><p class="t2" style="margin-top:4px;color:#ffffff">N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2</p></div>
+    <div class="abs" style="left:756px;top:140px;width:244px;height:600px;background:var(--acc);border-radius:10px 10px 0 0;padding:14px 16px"><p class="chip s o">Every run</p><p class="h" style="margin-top:12px;font-size:30px;color:#111111">+8 to 10 %</p><p class="t2" style="margin-top:4px;color:#111111">mean wafers/h, and 6 to 7 fewer faults that stop the tool</p></div>
 
     <div class="abs" style="left:1050px;top:0;width:678px">
       <table class="tb" style="font-size:22px">
@@ -696,7 +696,7 @@ aside { display: none; }
         </ul>
         <p class="k" style="margin-top:6px">Still for me to review: the rules, times and prompt proposed by Claude Code.</p>
       </div>
-      <div class="card" style="padding:18px 22px;border-color:var(--blue)">
+      <div class="card" style="padding:18px 22px;border-color:var(--acc)">
         <p class="chip">Safeguards</p>
         <ul class="dots" style="margin-top:14px">
           <li>The model never moves the robot: code checks every move first.</li>
@@ -732,7 +732,7 @@ aside { display: none; }
       <div class="chev first">Now</div><div class="chev b2">Next</div><div class="chev lt">Advisor mode</div><div class="chev lt">Scheduler</div>
     </div>
     <div class="abs" style="left:0;top:82px;width:1728px;height:658px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
-      <div class="card" style="border-color:var(--blue);padding:16px 20px">
+      <div class="card" style="border-color:var(--acc);padding:16px 20px">
         <p class="chip">Done · simulation</p>
         <img src="../screenshots/agent_decision_line_S3.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:cover;object-position:0 0;border-radius:8px;border:1px solid var(--line)">
         <ul class="dots" style="margin-top:12px">
@@ -788,9 +788,9 @@ aside { display: none; }
     </div>
     <div class="abs fig" style="left:1240px;top:0;width:488px;height:430px"><img src="../screenshots/results_tab.png" alt="Results tab of the replay page with the summary table and per-scenario charts"></div>
     <p class="abs k" style="left:1240px;top:440px;width:488px">Results tab of the replay page</p>
-    <div class="abs" style="left:0;top:580px;width:1728px;height:160px;background:var(--blue);border-radius:14px;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;gap:40px">
-      <div><p style="font-family:'Oswald';font-weight:700;font-size:56px;line-height:1;color:#ffffff;text-transform:uppercase">Thank you</p><p style="margin-top:10px;font-size:22px;color:#dce4fb">Questions welcome. The demo opens in any browser.</p></div>
-      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br><span style="color:#dce4fb">AI disclosure: docs/ai-tools-used.md · process notes: docs/process-log-notes.md</span></p>
+    <div class="abs" style="left:0;top:580px;width:1728px;height:160px;background:var(--ink);border-radius:14px;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;gap:40px">
+      <div><p style="font-family:'Oswald';font-weight:700;font-size:56px;line-height:1;color:var(--acc);text-transform:uppercase">Thank you</p><p style="margin-top:10px;font-size:22px;color:#cfcfcf">Questions welcome. The demo opens in any browser.</p></div>
+      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br><span style="color:#cfcfcf">AI disclosure: docs/ai-tools-used.md · process notes: docs/process-log-notes.md</span></p>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>
