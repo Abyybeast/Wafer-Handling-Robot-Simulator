@@ -174,7 +174,7 @@ def main(argv=None) -> int:
 
     sha = git("rev-parse", "--short", "HEAD")
     dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
-    stamp = f"commit {sha}{' plus uncommitted changes' if dirty else ''}, built {date.today().isoformat()}"
+    stamp = f"commit {sha}{' plus uncommitted changes' if dirty else ''} on {date.today().isoformat()}"
 
     rows = []
     for src, folder, what in FILES:
