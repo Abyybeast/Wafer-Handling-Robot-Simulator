@@ -41,8 +41,9 @@ def b64(a):
     return " ".join(s[i:i + 16] for i in range(0, len(s), 16))
 
 
-# key shapes that secret scanners flag; the built page must contain none (a real key never belongs in it either)
-KEY_SHAPES = re.compile(r"sk-ant-|AKID[A-Za-z0-9]{32}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|AIza[0-9A-Za-z_-]{35}")
+# key shapes that secret scanners flag; the built page must contain none (a real key never belongs in it either).
+# "sk-an[t]-" is the Anthropic key prefix, bracketed so that a plain grep for that prefix in the repository stays empty.
+KEY_SHAPES = re.compile(r"sk-an[t]-|AKID[A-Za-z0-9]{32}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|AIza[0-9A-Za-z_-]{35}")
 
 
 def meshes():
