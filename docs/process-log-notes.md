@@ -203,6 +203,33 @@ Open
   layout, so I left it for now.
 - The interactive simulator page (`docs/index.html`, older than the competition) was not changed.
 
+## 2026-12-21, session 6: pitch deck
+
+Decided
+- Build the deck as HTML with the `pitch-deck-builder` skill and export PDF and PPTX, instead of the Claude Slides
+  artifact started earlier (that artifact holds only a cover and is not used).
+- Follow the story flow of the slide template I picked (cover, contents, hub, cycle, stack, timeline, staircase,
+  roadmap, three columns) and the white and royal-blue theme, at most 20 slides. No image or text of the template
+  is used.
+- Every number comes from `results/` or `docs/`, with the file in the slide footer. Where the strict count gives 17
+  faster and 7 slower scenarios, the deck uses the 16 faster, 5 slower and 3 about equal of `docs/project-intro.md`.
+
+Failed
+- The slide checker passed all 20 slides on the first run, but the contact sheet showed three problems it cannot
+  see: a large "AI" behind the cover title, the cover's event line 0 px below the KPI boxes (the column was 28 px
+  taller than its 930 px box), and the WHY NOW numbers on slide 4 wrapping onto two lines. All three fixed.
+
+Changed
+- New: `presentation-assets/deck/deck.html` (20 slides with speaker notes), two crops of the showcase 3D view, and
+  a README. Exports in `presentation-assets/deck/export/` (git-ignored): PDF 20 pages, PPTX 20 slides with notes.
+- Checks: 20 of 20 slides `ok`, smallest text 20 px; PDF pages 1, 10, 16 and 20 rendered and compared with the
+  slide images.
+
+Open
+- Name, university, photo and the slide 20 notes are placeholders; the model of the earlier simulator is still
+  "TO FILL IN".
+- The speaker notes are drafts to rewrite in my own words.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

@@ -8,13 +8,14 @@ Status: 2026-12-21. This file is updated whenever a tool or model is added.
 |---|---|---|---|
 | Claude Code (desktop app) | Claude Fable 5.2 (a short part of the session ran on Claude Sonnet 5.5: answers about login and cost, no code) | Read the existing simulator, proposed the plan, wrote `wafer_agent/` (environment, faults, guardrail, baseline, agent, scenarios, harness, report, demo build, live mode), `web/agent.js`, `web/agent.src.html`, the tests, first drafts of the four files in `docs/`, and the presentation assets (`tools/presentation/`, `presentation-assets/`, `results/showcase/`: renders, figures, screenshots, GIF, slide outline). | 2026-12-20 |
 | Claude Code (desktop app) | Claude Opus 5.5 | The showcase page `docs/showcase.html` and its scripts in `tools/showcase/` (scene, build, test record, slide captures, text overlap check), the hero render mode in `tools/presentation/render_cad.py`, and a plain-English pass of the page text. | 2026-12-20 |
-| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21. No code came from them. | 2026-12-20 to 2026-12-21 |
+| Claude Code (desktop app) | Claude Opus 5.5 | The pitch deck `presentation-assets/deck/deck.html` (20 slides, the slide text, layout and speaker notes), its two image crops, its README, and the PDF and PPTX exports. | 2026-12-21 |
+| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck. No code came from them. | 2026-12-20 to 2026-12-21 |
 | Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). | 2026-12-20 |
 | Claude Code | not recorded in the repository (TO FILL IN by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
 No other AI tool has been used so far. No code was copied from another competition entry or project; the new
-code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py`, `tools/presentation/`, `tools/showcase/` and
-`docs/`. The showcase page draws its 3D view with plain WebGL written for this project; it loads no library.
+code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py`, `tools/presentation/`, `tools/showcase/`,
+`presentation-assets/deck/` and `docs/`. The showcase page draws its 3D view with plain WebGL written for this project; it loads no library.
 
 ## What the AI did in the final project (not only in development)
 
@@ -37,6 +38,8 @@ Decisions I made and gave to the tool as requirements:
 - English text everywhere and the MATLAB look.
 - Minimum working version first.
 - I approved the plan (file list and order of work) on 2026-12-20 before any code was written.
+- The deck: a white, royal-blue and light-blue theme from a reference image I chose, the story flow of a slide
+  template I chose, at most 20 slides, full content.
 
 Design choices proposed by Claude Code that I still have to review and either keep or change (TO DO by me; move
 each line up or rewrite it once checked):
@@ -53,6 +56,8 @@ each line up or rewrite it once checked):
 - Keeping the cache per scenario and discarding the first full run.
 - The showcase: the illustrative fab bay around the tool (sizes in `tools/showcase/scene.json`), the camera views,
   the walkthrough steps of S3, and plain WebGL instead of the three.js library.
+- The deck: which numbers and claims go on which slide, the slide titles, and the speaker notes (to be rewritten
+  in my own words before I present).
 
 ## How AI output was checked
 
