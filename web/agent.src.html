@@ -13,7 +13,13 @@
 #cmd { position: absolute; inset: 0; overflow: auto; padding: 4px 0; font: 11.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 #cmd .ln { display: grid; grid-template-columns: 62px 132px minmax(0, 1fr); gap: 8px; padding: 1px 8px; border-left: 3px solid transparent; }
 #cmd .ln .t { color: var(--muted); text-align: right; }
-#cmd .ln .a { color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* text in blue uses a darker blue than the plot colour #0072bd, which is 4.4:1 on the light rows (4.5:1 is the floor) */
+#cmd .ln .a, #status i { color: #0062a3; }
+#cmd .ln .a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#title h1 { font-size: 13px; font-weight: 600; white-space: nowrap; margin: 0; }
+#fig button, #fig select { height: 24px; }
+#scrub { height: 24px; }
+#fig button:focus-visible, #fig select:focus-visible, #fig input:focus-visible { outline: 2px solid #0062a3; outline-offset: 1px; }
 #cmd .ln.auto .a, #cmd .ln.rule .a { color: #444; }
 #cmd .ln.now { background: #e8f1fa; border-left-color: var(--blue); }
 #cmd .ln.blocked { background: #fff5e3; border-left-color: var(--warn); }
@@ -45,7 +51,7 @@
 </head>
 <body>
 <div id="fig">
-  <div id="title"><b>Wafer Handling Robot: Scheduling Agent</b><span>An LLM agent decides every wafer transfer in a simulated 300 mm cluster tool, explains it in one line, and stops for the operator when the state is unsafe. Replay of recorded runs; no login, no API key in this page.</span></div>
+  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An LLM agent decides every wafer transfer in a simulated 300 mm cluster tool, explains it in one line, and stops for the operator when the state is unsafe. Replay of recorded runs; no login, no API key in this page.</span></div>
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
     <button data-tab="p-res">Results</button>
@@ -60,7 +66,7 @@
       <label>Speed <select id="speed"><option value="1">x1</option><option value="5">x5</option><option value="10" selected>x10</option><option value="30">x30</option><option value="100">x100</option></select></label>
       <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
       <span class="sep"></span>
-      <label title="Open a recording made by python -m wafer_agent.live">Open recording <input id="file" type="file" accept=".json" style="width:170px;height:auto;border:none"></label>
+      <label title="Open a recording made by python -m wafer_agent.live">Open recording <input id="file" type="file" accept=".json" style="height:24px;border:none"></label>
     </div>
     <div class="toolbar" data-for="p-res" hidden><span class="note" id="res-note"></span></div>
     <div class="toolbar" data-for="p-abt" hidden><span class="note">Short version of docs/project-intro.md and docs/known-limits.md in the repository.</span></div>
