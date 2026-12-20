@@ -235,6 +235,53 @@ Open
   "TO FILL IN".
 - The speaker notes are drafts to rewrite in my own words.
 
+## 2026-12-21, session 7: deck fill pass and submission folder
+
+Checked
+- The earlier simulator: nothing in the repository mentions another competition (its README calls it a portfolio
+  piece). Its commits run from 2026-12-02 to 2026-12-12, inside the window of 19 Oct 2026 to 9 Jan 2027. Whether it
+  was entered anywhere else is mine to confirm.
+- Syncthing on this laptop shares one folder, `D:\handoff`. The project folder is not synced, and nothing was sent
+  there.
+- VacuumGuard is a separate folder and repository. Of 822 tracked files here and 142 there, the only shared content
+  is an empty `__init__.py`; the two share no commit.
+- The model behind the earlier simulator: 26 of its 38 non-merge commits (2026-12-02 to 2026-12-11) carry the
+  `Co-Authored-By: Claude Opus 5.5` trailer, 20 of them from one Claude Code web session. The other 12 carry no
+  trailer; `docs/ai-tools-used.md` says so.
+
+Decided
+- Delete the half-finished Claude Slides artifact (a cover only).
+- Fill the author name from the credits already in the repository; university, study programme, photo and the
+  "why wafer handling" line stay mine to write.
+- Text on the slides fills the slide: body 26 to 28 px instead of 22 to 24, every box spread over its height, and
+  the three empty columns of the roadmap filled with an existing image and the reason for each step.
+- The submission folder is built by a script from files already in the repository, next to the repository and
+  outside git: `../submission/Wafer_Robot_AI_Agent_YAI_2026-27/` and its zip.
+
+Failed
+- Spreading the three cards of slide 18 over their height left a gap of about 100 px between each label and its
+  list; the cards went back to top-aligned text at 25 px. The two flow cards of slide 5 at 250 px cut their last
+  line; they are now 292 px.
+- The first placeholder scan of the script also matched the plain words "to write the agent code". The capital
+  markers (TO FILL IN, TO WRITE, TO ADD) now match in capitals only.
+- `docs/demo.mp4` turned out to be the video of the older simulator (worn pads on a dual-arm robot), not of the
+  agent, so it is not in the package. There is no narrated video of the agent yet; the package has the S3 clip.
+
+Changed
+- `tools/make_submission.py`: copies the deck PDF and PPTX, `docs/agent.html`, `docs/showcase.html`, the S3 clip,
+  the results tables and five figures, prints the four documents to PDF with Chrome, writes a README with the
+  headline numbers read from `results/summary.csv` and the list of open placeholders, and zips it all (19.2 MB). It
+  refuses to write inside the repository or a Syncthing folder.
+- Checks: deck 20 of 20 slides `ok`, smallest text 20 px, 0 contrast failures, PDF 20 pages, PPTX 20 slides with
+  notes. Both demo pages opened from the package with the network off: 0 requests outside the file, 0 errors.
+  `python -m wafer_agent.harness --replay --only S3 --policy agent` reproduced 101.34 wafers/h without an API call.
+
+Open
+- University, study programme, photo, the slide 4 industry number, the slide 20 notes and the reflection below;
+  confirming the 12 commits without a trailer; the speaker notes in my own words. Then rebuild the folder.
+- A narrated demo video of the agent, if the competition asks for one.
+- Pushing these commits, merging pull request 7 and turning on GitHub Pages wait for my go-ahead.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
