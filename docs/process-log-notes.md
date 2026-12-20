@@ -282,6 +282,54 @@ Open
 - A narrated demo video of the agent, if the competition asks for one.
 - Pushing these commits, merging pull request 7 and turning on GitHub Pages wait for my go-ahead.
 
+## 2026-12-21, session 8: move to the AI Robotics & Smart Devices track
+
+Checked
+- The official rules on yai.sg. The project senses (wafer sensors, tracking, chamber timers), decides (the model) and
+  acts (the robot), which the FAQ places in AI Robotics. The University minimum there: a one-page design note, a test
+  plan written before testing with 20 or more trials against a non-AI version, a fail-safe, safety notes, known
+  limits, at least 3 versions, a process log of 5 or more entries, an intro and a demo.
+- The test plan date: written in session 1 and committed with `wafer_agent/scenarios.py` at 19:21 on 2026-12-20,
+  before any agent run (first agent results at 21:09).
+- The 15 low-confidence answers in the all-chambers-busy state over the 4 runs. All of them are the same state
+  (t = 201.04 s, 6 wafers done, 24 / 42.9 / 61 s left in PM1 / PM2 / PM3) and the same action, `pick_ll:LL-B`, while
+  the reason in the same answer says that move would deadlock and names the right one (wait, or go to PM1). The JSON
+  asks for the action before the reason, so the action is written before the reasoning.
+- The guardrail checks confidence (G6) before the deadlock rule (G4), so these answers pause the tool instead of being
+  refused and asked again.
+
+Decided
+- Move to AI Robotics & Smart Devices (my decision). I still have to email the organisers with my team code by
+  2 Jan 2027.
+- Count each scenario run as one trial: 24 baseline trials and 96 agent trials. A trial succeeds when the lot
+  finishes, no wafer is scrapped except one a planted drop fault threw off the blade, there is no wrong decision,
+  tracking matches the truth and there is no false alarm (avoidable pause). Response time: the model's answer time
+  against the plain-code rule's.
+- The versions so far: the baseline (non-AI), agent v1 (the first prompt, S2 only), agent v2 (four fault facts,
+  published run and 3 repeats). A v3 aimed at the all-chambers-busy failure comes next; I choose the fix.
+
+Failed
+- My first success rule failed D1 and D2 for both controllers, because the wafer the drop fault throws off is
+  scrapped. That wafer is the planted fault, not a controller error, so it is allowed now.
+- G3 and G7 had no direct test. G3 cannot be reached through the action list (a busy chamber is not offered), so its
+  test builds the state by hand; it is a backstop.
+
+Changed
+- New: `docs/design-note.md` (one page when printed), `docs/safety-and-versions.md`, `wafer_agent/trials.py`, `results/trials.md`, `results/trials.csv`, two tests in
+  `tests/test_agent_env.py` (176 tests).
+- Track label in the deck (cover, contents, slide 20), `docs/project-intro.md`, the showcase page and its source,
+  `presentation-assets/slides-outline.md`, `tools/make_submission.py` and `wafer_agent/__init__.py`.
+- Deck: the loop reads Sense, Decide, Check, Act; slide 13 shows successful trials (12, 17, 15 to 17 of 24) and calls
+  avoidable pauses false alarms. Intro: the loop, the test plan date and the trials table. Package: the design note,
+  the trials files and the online links.
+- Numbers: baseline 12 of 24 successful trials (50 %), 13 false alarms, 7 µs per decision; agent 65 of 96 (68 %),
+  9 to 12 false alarms per run, 1.87 s per model answer over 3,951 calls.
+
+Open
+- Choose the v3 fix and approve its API cost; test it on new scenarios outside the test set first.
+- Send the track-change email.
+- Merge `yai-agent` into `main` again so the online showcase shows the new track label.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
