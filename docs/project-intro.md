@@ -120,10 +120,15 @@ hour on the 12-wafer, 60 s case where the baseline reaches 110. The agent reache
 ## Known limits
 
 Simulation only; operator time is an assumed 120 s; the model's answer time is not on the simulated clock; one
-run per scenario; single-arm robot and parallel flow only; the baseline is simple on purpose. Full list in
+4 runs per scenario, and the published run is the best of the four; single-arm robot and parallel flow only; the baseline is simple on purpose. Full list in
 `docs/known-limits.md`.
 
 ## Demo
 
 `docs/agent.html` is one file that opens without login and holds recordings only (no API key, no network
 request). Live mode runs locally: `python -m wafer_agent.live S2`.
+
+`docs/showcase.html` shows the tool in an illustrative fab bay: the CAD model in 3D, the KPIs over 4 runs, a
+step-by-step replay of S3, the wafer flow diagram, the wafer balance per unit, equipment sheets and every input value
+with its source. It also opens without login and makes no network request. Rebuild it with
+`python tools/showcase/build_showcase.py`.

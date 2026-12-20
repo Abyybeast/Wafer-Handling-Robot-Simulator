@@ -7,11 +7,14 @@ Status: 2026-12-20. This file is updated whenever a tool or model is added.
 | Tool | Model | Used for | Dates |
 |---|---|---|---|
 | Claude Code (desktop app) | Claude Fable 5.2 (a short part of the session ran on Claude Sonnet 5.5: answers about login and cost, no code) | Read the existing simulator, proposed the plan, wrote `wafer_agent/` (environment, faults, guardrail, baseline, agent, scenarios, harness, report, demo build, live mode), `web/agent.js`, `web/agent.src.html`, the tests, first drafts of the four files in `docs/`, and the presentation assets (`tools/presentation/`, `presentation-assets/`, `results/showcase/`: renders, figures, screenshots, GIF, slide outline). | 2026-12-20 |
+| Claude Code (desktop app) | Claude Opus 5.5 | The showcase page `docs/showcase.html` and its scripts in `tools/showcase/` (scene, build, test record, slide captures, text overlap check), the hero render mode in `tools/presentation/render_cad.py`, and a plain-English pass of the page text. | 2026-12-20 |
+| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules. No code came from them. | 2026-12-20 |
 | Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). | 2026-12-20 |
 | Claude Code | not recorded in the repository (TO FILL IN by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
 No other AI tool has been used so far. No code was copied from another competition entry or project; the new
-code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py` and `docs/`.
+code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py`, `tools/presentation/`, `tools/showcase/` and
+`docs/`. The showcase page draws its 3D view with plain WebGL written for this project; it loads no library.
 
 ## What the AI did in the final project (not only in development)
 
@@ -48,6 +51,8 @@ each line up or rewrite it once checked):
 - The wording of the system prompt in `wafer_agent/agent.py`, including the four fault facts added after the first test run.
 - Using the existing FreeCAD model with 3 process chambers for the renders instead of a new OpenSCAD model with 4.
 - Keeping the cache per scenario and discarding the first full run.
+- The showcase: the illustrative fab bay around the tool (sizes in `tools/showcase/scene.json`), the camera views,
+  the walkthrough steps of S3, and plain WebGL instead of the three.js library.
 
 ## How AI output was checked
 
@@ -55,4 +60,8 @@ each line up or rewrite it once checked):
 - Every agent pause in the published run was read one by one; the findings are in `docs/project-intro.md`.
 - The harness records every wrong decision and every pause with the truth-based judgement.
 - The replay page was opened in a browser and checked for console errors.
+- The showcase page checks itself on screen: wafer balance per unit (18 of 18 close), flow totals against the
+  balance, and equipment values against `wafer_sim/data/params.json` (8 of 8 match). A text overlap check
+  (`tools/showcase/overlap_check.js`) found 0 overlaps on 19 views at 1440 x 900, 1024 x 768 and 390 x 844.
+  Screenshots of every tab were looked at.
 - Not yet checked by me line by line: the code listed above. That review is part of my work before submission.

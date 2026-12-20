@@ -125,6 +125,49 @@ Open
 - Test the guess that asking for the reason before the action removes the failure, on scenarios that are not in
   the test set.
 
+## 2026-12-20 to 2026-12-21, session 4: showcase page, hero render, slide captures
+
+Decided
+- Build one more page, `docs/showcase.html`, that shows the tool in a fab bay: the CAD model in 3D with tags, the
+  KPIs over 4 runs, a 7-step walkthrough of the recorded run S3, the wafer flow diagram, a wafer balance per unit,
+  equipment sheets, every input value with its source, and a report tab. It reads `results/showcase/*.json` and the
+  CAD meshes and adds no model of its own (`tools/showcase/build_showcase.py`).
+- Draw the 3D view with plain WebGL. three.js is not in the repository, and the page must open offline without
+  loading code from the web.
+- The room around the tool (neighbour tools, walls, a person for scale) is illustrative and says so on the page. Its
+  sizes are in `tools/showcase/scene.json`.
+- Rewrite every on-screen text in plain English (no-ai-slop rules) and check that no text overlaps.
+- Add a hero render of the CAD model (`presentation-assets/renders/cad_hero_1920x1080.png`).
+
+Failed
+- The first build stayed on "Loading the CAD model": the data block had the id `data`, the same as the Data tab.
+  Renamed to `payload`.
+- The first flow diagram had a box over a label and two labels over each other. Boxes and labels moved.
+- The overlap check first reported 223 overlaps in walkthrough steps 3 to 7. They were log rows hidden inside the
+  scroll box. The check now clips text to its scroll box; after that, 25 real overlaps were left on phone width (the
+  scenario names under the throughput chart). The chart now scrolls sideways below 700 px.
+- Dimension labels in the 3D view could cover each other. Each label now looks for a free spot along its line and
+  is left out if there is none.
+- A link such as `#about` scrolled the page title out of view, because the sections had the same ids as the
+  links. Sections are now `tab-<name>`. Headless Chrome also left the page top blank after such a jump, so the
+  capture script passes the view as `?route=`.
+- The test run in `tools/showcase/verify.py` stalled for 30 minutes while pytest wrote into a pipe. It now writes
+  to a temporary file, with a 15-minute limit.
+
+Changed
+- New: `tools/showcase/` (scene.json, build_showcase.py, showcase.src.html, showcase.js, verify.py,
+  capture_showcase.py, overlap_check.js), `docs/showcase.html`, `results/showcase/verification.json`,
+  `presentation-assets/showcase/` (30 PNGs, 15 views at 1920 x 1080 and 1080 x 1080, 7.3 MB).
+- Page: 1,792 kB, 130,256 triangles in 46 meshes, not decimated. Checks shown on the page: 18 of 18 balances close,
+  30 of 30 flow totals match the balance, 8 of 8 equipment values match `wafer_sim/data/params.json`, 174 tests
+  pass. Values shown: 213 simulation, 149 design, 2 derived, 13 estimate, 8 illustrative.
+- Text overlap check over 19 views: 0 overlaps at 1440 x 900, 1024 x 768 and 390 x 844.
+
+Open
+- The claude.ai copy of the page is private until I share it, and I have not opened it there yet. For the judges,
+  the file in `docs/` (or GitHub Pages) opens without login.
+- The 13 estimates are listed on the Data tab with what would confirm each one.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

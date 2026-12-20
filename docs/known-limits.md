@@ -73,3 +73,13 @@ Status: 2026-12-20.
 - Live agent runs need Anthropic API credentials and network access. The replay page does not.
 - Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). Measured on 2026-12-20: 983 calls for 24 scenarios, mean answer time 1.9 s,
   about 6 US dollars at list price (estimate from token counts).
+
+## Limits of the showcase page
+
+- `docs/showcase.html` shows the tool in a fab bay. The neighbour tools, walls, floor and person are illustrative
+  boxes (sizes in `tools/showcase/scene.json`) and copy no real tool or building.
+- The walkthrough replays one recorded run (S3, run 0). The KPI ranges cover all 4 runs.
+- The robot in the 3D view moves by the arm kinematics of the CAD renders, at the angle and reach recorded in the
+  run. The flow dots move at the mean rates of 24 runs, compressed so that 60 s on screen show 1 h of tool time.
+- The page draws with WebGL and no outside library, so it needs a browser with WebGL. The CAD meshes are not
+  decimated: the page is 1.8 MB.

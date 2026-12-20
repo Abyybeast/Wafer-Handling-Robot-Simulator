@@ -320,7 +320,8 @@ prints the batches); the full pipeline, with the controller board, is in [`cad/R
 
 `wafer_agent/` adds an LLM agent that schedules the single-arm robot, a fixed-rule baseline, six fault kinds, a
 code guardrail that pauses for the operator, and a test harness over 24 seeded scenarios. Replay page without
-login: `docs/agent.html`. Documents: `docs/project-intro.md`, `docs/known-limits.md`, `docs/ai-tools-used.md`,
+login: `docs/agent.html`. Showcase of the tool in an illustrative fab bay, with the KPIs, a replay of S3, flows and
+balances: `docs/showcase.html` (`python tools/showcase/build_showcase.py`). Documents: `docs/project-intro.md`, `docs/known-limits.md`, `docs/ai-tools-used.md`,
 `docs/process-log-notes.md`.
 
 ```bash
@@ -333,7 +334,8 @@ python -m wafer_agent.live S2                     # one scenario live, operator 
 Status 2026-12-20, 24 scenarios: agent 102.4 wafers/h mean against 93.3 for the baseline, 12 operator pauses against 16,
 282 against 285 wafers done, 0 wrong decisions each. Over 4 agent runs: 100.7 to 102.4 wafers/h, 12 to 15 pauses
 (`results/repeats/spread.md`). Details and failure cases: `docs/project-intro.md`. Presentation
-assets: `presentation-assets/` (built by `tools/presentation/`).
+assets: `presentation-assets/` (built by `tools/presentation/`; slide captures of the showcase by
+`tools/showcase/capture_showcase.py`).
 
 ## Run it
 
