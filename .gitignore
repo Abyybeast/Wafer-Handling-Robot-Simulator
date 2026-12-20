@@ -23,6 +23,10 @@ sim/lab.html
 WHR Control.lnk
 .impeccable/hook.cache.json
 
+# local scratch and design-review records (unslop-anything visits and wiring), kept off GitHub
+.tmp/
+.unslop-anything/
+
 # agent harness: live-mode recordings are per machine
 results/live/
 

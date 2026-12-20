@@ -168,6 +168,34 @@ Open
   the file in `docs/` (or GitHub Pages) opens without login.
 - The 13 estimates are listed on the Data tab with what would confirm each one.
 
+## 2026-12-21, session 5: design review of the showcase and replay pages
+
+Decided
+- Review both pages with the `unslop-anything` skill (code detector, page probe in Chrome, screenshots at 1440,
+  1024 and 390 px in light and dark), fix what it found at the source, and keep the look: the lab's product style
+  for the showcase, the MATLAB look for the replay page.
+
+Failed
+- My first contrast pass ran with the browser in dark mode and reported 0 failures. A second read of the
+  screenshots found the grey notes too light in light mode: 3.1 to 3.7:1. Re-measured in light mode, orange and green
+  used as text also failed (2.9 to 3.4:1). Every pass now runs in both modes.
+
+Changed
+- Showcase: unit tags show their state by shape as well as colour (circle running, ring idle, diamond out of use,
+  square operator pause) and in words for screen readers; the red part of the fault and pause bars is hatched; a tap
+  on a number or bar shows its source (tooltips need a mouse); grey text #8a847c to #6f6a63 in light mode, and
+  darker text shades of orange, green and red; on a phone, two KPI cards per row (the 3D view moved up from 2,213 px
+  to 882 px) and the open tab stays in view; tags 25 px tall.
+- Replay page: text blue #0072bd to #0062a3 (4.44 to 5.6:1), the title is a heading, controls 24 px tall, a focus
+  ring, the file name of an opened recording no longer cut off.
+- Checks: 0 contrast failures on all 8 tabs in light and dark; 0 text overlaps over 19 views at 1440, 1024 and 390
+  px; 174 tests pass; the 30 slide captures were taken again.
+
+Open
+- The 3D tags still sit over the model where it fills the view; moving them to the margins would change the scene
+  layout, so I left it for now.
+- The interactive simulator page (`docs/index.html`, older than the competition) was not changed.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

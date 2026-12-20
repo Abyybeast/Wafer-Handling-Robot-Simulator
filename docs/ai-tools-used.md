@@ -1,6 +1,6 @@
 # AI tools used
 
-Status: 2026-12-20. This file is updated whenever a tool or model is added.
+Status: 2026-12-21. This file is updated whenever a tool or model is added.
 
 ## Tools and models
 
@@ -8,7 +8,7 @@ Status: 2026-12-20. This file is updated whenever a tool or model is added.
 |---|---|---|---|
 | Claude Code (desktop app) | Claude Fable 5.2 (a short part of the session ran on Claude Sonnet 5.5: answers about login and cost, no code) | Read the existing simulator, proposed the plan, wrote `wafer_agent/` (environment, faults, guardrail, baseline, agent, scenarios, harness, report, demo build, live mode), `web/agent.js`, `web/agent.src.html`, the tests, first drafts of the four files in `docs/`, and the presentation assets (`tools/presentation/`, `presentation-assets/`, `results/showcase/`: renders, figures, screenshots, GIF, slide outline). | 2026-12-20 |
 | Claude Code (desktop app) | Claude Opus 5.5 | The showcase page `docs/showcase.html` and its scripts in `tools/showcase/` (scene, build, test record, slide captures, text overlap check), the hero render mode in `tools/presentation/render_cad.py`, and a plain-English pass of the page text. | 2026-12-20 |
-| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules. No code came from them. | 2026-12-20 |
+| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21. No code came from them. | 2026-12-20 to 2026-12-21 |
 | Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). | 2026-12-20 |
 | Claude Code | not recorded in the repository (TO FILL IN by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
