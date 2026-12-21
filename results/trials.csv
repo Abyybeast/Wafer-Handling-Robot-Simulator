@@ -1,121 +1,163 @@
-controller,scenario,group,success,false_alarms,needed_pauses,wrong_decisions,done,wph,model_calls,mean_answer_s
-baseline,N1,normal,True,0,0,0,12,110.24,0,
-baseline,N2,normal,True,0,0,0,12,119.28,0,
-baseline,N3,normal,True,0,0,0,12,158.91,0,
-baseline,N4,normal,True,0,0,0,12,68.37,0,
-baseline,L1,late,True,0,0,0,12,115.26,0,
-baseline,L2,late,True,0,0,0,12,93.44,0,
-baseline,L3,late,True,0,0,0,12,114.11,0,
-baseline,L4,late,True,0,0,0,12,99.7,0,
-baseline,S1,stuck,True,0,0,0,12,108.97,0,
-baseline,S2,stuck,False,1,0,0,12,83.08,0,
-baseline,S3,stuck,False,1,0,0,12,83.08,0,
-baseline,S4,stuck,False,1,0,0,12,83.08,0,
-baseline,D1,drop,True,0,1,0,11,78.09,0,
-baseline,D2,drop,True,0,1,0,11,85.45,0,
-baseline,B1,blade sensor,False,1,0,0,12,84.4,0,
-baseline,B2,blade sensor,False,1,0,0,12,84.4,0,
-baseline,B3,blade sensor,False,1,0,0,12,84.4,0,
-baseline,P1,chamber sensor,False,1,0,0,12,91.99,0,
-baseline,P2,chamber sensor,False,1,0,0,12,82.95,0,
-baseline,P3,chamber sensor,False,1,0,0,12,84.4,0,
-baseline,P4,chamber sensor,False,1,0,0,12,84.4,0,
-baseline,M1,mixed,True,0,0,0,12,103.62,0,
-baseline,M2,mixed,False,2,0,0,12,73.39,0,
-baseline,M3,mixed,False,1,1,0,11,63.52,0,
-agent run 0,N1,normal,True,0,0,0,12,124.03,37,2.0
-agent run 0,N2,normal,True,0,0,0,12,123.77,37,1.88
-agent run 0,N3,normal,True,0,0,0,12,178.76,36,1.68
-agent run 0,N4,normal,True,0,0,0,12,73.43,45,1.72
-agent run 0,L1,late,True,0,0,0,12,113.94,39,1.71
-agent run 0,L2,late,False,1,0,0,12,97.04,38,1.72
-agent run 0,L3,late,True,0,0,0,12,113.76,39,1.59
-agent run 0,L4,late,True,0,0,0,12,99.75,41,1.88
-agent run 0,S1,stuck,False,1,0,0,12,91.13,41,1.71
-agent run 0,S2,stuck,False,1,0,0,11,81.14,46,2.28
-agent run 0,S3,stuck,True,0,0,0,11,101.34,45,1.97
-agent run 0,S4,stuck,False,1,0,0,12,91.13,41,1.67
-agent run 0,D1,drop,True,0,1,0,11,85.21,40,2.08
-agent run 0,D2,drop,True,0,1,0,11,85.08,40,1.92
-agent run 0,B1,blade sensor,True,0,0,0,12,123.82,38,1.62
-agent run 0,B2,blade sensor,False,2,0,0,12,76.3,41,1.86
-agent run 0,B3,blade sensor,False,2,0,0,12,76.17,41,1.95
-agent run 0,P1,chamber sensor,True,0,0,0,12,124.03,38,1.58
-agent run 0,P2,chamber sensor,False,1,0,0,12,91.97,41,1.91
-agent run 0,P3,chamber sensor,True,0,0,0,12,123.82,38,1.63
-agent run 0,P4,chamber sensor,True,0,0,0,12,101.17,52,2.55
-agent run 0,M1,mixed,True,0,0,0,12,110.55,41,1.72
-agent run 0,M2,mixed,True,0,0,0,11,91.66,46,2.16
-agent run 0,M3,mixed,True,0,1,0,11,77.99,42,1.83
-agent run 1,N1,normal,False,1,0,0,12,97.04,38,2.6
-agent run 1,N2,normal,True,0,0,0,12,123.77,37,1.79
-agent run 1,N3,normal,True,0,0,0,12,178.76,36,1.56
-agent run 1,N4,normal,True,0,0,0,12,73.43,45,1.66
-agent run 1,L1,late,True,0,0,0,12,113.94,39,1.68
-agent run 1,L2,late,True,0,0,0,12,105.45,40,1.56
-agent run 1,L3,late,True,0,0,0,12,113.59,39,1.54
-agent run 1,L4,late,True,0,0,0,12,98.7,41,1.86
-agent run 1,S1,stuck,False,1,0,0,12,91.13,41,1.54
-agent run 1,S2,stuck,False,2,0,0,12,75.82,42,2.36
-agent run 1,S3,stuck,True,0,0,0,12,110.55,49,1.94
-agent run 1,S4,stuck,False,1,0,0,12,86.82,52,1.83
-agent run 1,D1,drop,False,1,1,0,11,70.51,41,1.63
-agent run 1,D2,drop,True,0,1,0,11,85.19,40,1.66
-agent run 1,B1,blade sensor,True,0,0,0,12,123.82,38,1.53
-agent run 1,B2,blade sensor,False,2,0,0,12,76.3,41,1.8
-agent run 1,B3,blade sensor,False,2,0,0,12,76.3,40,2.37
-agent run 1,P1,chamber sensor,True,0,0,0,12,124.03,38,1.5
-agent run 1,P2,chamber sensor,False,1,0,0,12,91.74,41,1.87
-agent run 1,P3,chamber sensor,True,0,0,0,12,123.82,38,1.51
-agent run 1,P4,chamber sensor,True,0,0,0,12,101.17,52,2.8
-agent run 1,M1,mixed,True,0,0,0,12,110.55,41,1.73
-agent run 1,M2,mixed,False,1,0,0,12,85.37,48,1.98
-agent run 1,M3,mixed,True,0,1,0,11,77.83,43,1.85
-agent run 2,N1,normal,False,1,0,0,12,97.04,38,2.11
-agent run 2,N2,normal,True,0,0,0,12,123.99,37,1.67
-agent run 2,N3,normal,True,0,0,0,12,178.76,36,1.59
-agent run 2,N4,normal,True,0,0,0,12,73.43,45,1.69
-agent run 2,L1,late,True,0,0,0,12,113.94,39,1.67
-agent run 2,L2,late,False,1,0,0,12,97.04,38,1.61
-agent run 2,L3,late,True,0,0,0,12,113.59,39,1.57
-agent run 2,L4,late,True,0,0,0,12,98.7,40,1.9
-agent run 2,S1,stuck,True,0,0,0,12,121.73,40,1.79
-agent run 2,S2,stuck,True,0,0,0,11,101.34,45,1.84
-agent run 2,S3,stuck,False,2,0,0,12,75.82,42,2.28
-agent run 2,S4,stuck,False,1,0,0,12,89.4,46,1.77
-agent run 2,D1,drop,True,0,1,0,11,85.03,41,1.75
-agent run 2,D2,drop,True,0,1,0,11,85.19,40,1.65
-agent run 2,B1,blade sensor,True,0,0,0,12,123.82,38,1.66
-agent run 2,B2,blade sensor,False,2,0,0,12,76.14,41,2.48
-agent run 2,B3,blade sensor,False,2,0,0,12,76.17,41,2.36
-agent run 2,P1,chamber sensor,True,0,0,0,12,124.03,38,1.6
-agent run 2,P2,chamber sensor,False,1,0,0,12,91.97,41,1.73
-agent run 2,P3,chamber sensor,True,0,0,0,12,123.82,38,1.6
-agent run 2,P4,chamber sensor,True,0,0,0,12,101.17,52,2.89
-agent run 2,M1,mixed,True,0,0,0,12,110.55,41,1.65
-agent run 2,M2,mixed,True,0,0,0,11,91.66,46,2.2
-agent run 2,M3,mixed,False,1,1,0,11,62.98,44,1.83
-agent run 3,N1,normal,False,1,0,0,12,97.04,38,2.09
-agent run 3,N2,normal,True,0,0,0,12,123.99,37,1.72
-agent run 3,N3,normal,True,0,0,0,12,178.76,36,1.58
-agent run 3,N4,normal,True,0,0,0,12,73.43,45,1.75
-agent run 3,L1,late,True,0,0,0,12,113.94,39,1.69
-agent run 3,L2,late,False,1,0,0,12,97.04,38,1.68
-agent run 3,L3,late,True,0,0,0,12,113.59,39,1.55
-agent run 3,L4,late,True,0,0,0,12,98.46,41,1.78
-agent run 3,S1,stuck,True,0,0,0,12,121.73,40,1.67
-agent run 3,S2,stuck,True,0,0,0,11,101.34,45,2.05
-agent run 3,S3,stuck,False,2,0,0,12,75.82,42,1.75
-agent run 3,S4,stuck,True,0,0,0,11,93.0,43,1.96
-agent run 3,D1,drop,True,0,1,0,11,84.99,40,1.62
-agent run 3,D2,drop,True,0,1,0,11,85.01,41,1.68
-agent run 3,B1,blade sensor,True,0,0,0,12,123.82,38,1.58
-agent run 3,B2,blade sensor,False,2,0,0,12,76.3,41,2.35
-agent run 3,B3,blade sensor,False,2,0,0,12,76.17,41,2.05
-agent run 3,P1,chamber sensor,True,0,0,0,12,124.03,38,1.74
-agent run 3,P2,chamber sensor,False,1,0,0,12,91.97,41,1.75
-agent run 3,P3,chamber sensor,True,0,0,0,12,123.82,38,1.67
-agent run 3,P4,chamber sensor,True,0,0,0,12,101.17,52,2.97
-agent run 3,M1,mixed,True,0,0,0,12,110.55,41,1.79
-agent run 3,M2,mixed,False,1,0,0,12,90.75,46,1.91
-agent run 3,M3,mixed,True,0,1,0,11,77.99,42,1.78
+set,controller,scenario,group,success,false_alarms,needed_pauses,wrong_decisions,done,wph,model_calls,mean_answer_s
+test,baseline,N1,normal,True,0,0,0,12,110.24,0,
+test,baseline,N2,normal,True,0,0,0,12,119.28,0,
+test,baseline,N3,normal,True,0,0,0,12,158.91,0,
+test,baseline,N4,normal,True,0,0,0,12,68.37,0,
+test,baseline,L1,late,True,0,0,0,12,115.26,0,
+test,baseline,L2,late,True,0,0,0,12,93.44,0,
+test,baseline,L3,late,True,0,0,0,12,114.11,0,
+test,baseline,L4,late,True,0,0,0,12,99.7,0,
+test,baseline,S1,stuck,True,0,0,0,12,108.97,0,
+test,baseline,S2,stuck,False,1,0,0,12,83.08,0,
+test,baseline,S3,stuck,False,1,0,0,12,83.08,0,
+test,baseline,S4,stuck,False,1,0,0,12,83.08,0,
+test,baseline,D1,drop,True,0,1,0,11,78.09,0,
+test,baseline,D2,drop,True,0,1,0,11,85.45,0,
+test,baseline,B1,blade sensor,False,1,0,0,12,84.4,0,
+test,baseline,B2,blade sensor,False,1,0,0,12,84.4,0,
+test,baseline,B3,blade sensor,False,1,0,0,12,84.4,0,
+test,baseline,P1,chamber sensor,False,1,0,0,12,91.99,0,
+test,baseline,P2,chamber sensor,False,1,0,0,12,82.95,0,
+test,baseline,P3,chamber sensor,False,1,0,0,12,84.4,0,
+test,baseline,P4,chamber sensor,False,1,0,0,12,84.4,0,
+test,baseline,M1,mixed,True,0,0,0,12,103.62,0,
+test,baseline,M2,mixed,False,2,0,0,12,73.39,0,
+test,baseline,M3,mixed,False,1,1,0,11,63.52,0,
+test,agent v2 run 0,N1,normal,True,0,0,0,12,124.03,37,2.0
+test,agent v2 run 0,N2,normal,True,0,0,0,12,123.77,37,1.88
+test,agent v2 run 0,N3,normal,True,0,0,0,12,178.76,36,1.68
+test,agent v2 run 0,N4,normal,True,0,0,0,12,73.43,45,1.72
+test,agent v2 run 0,L1,late,True,0,0,0,12,113.94,39,1.71
+test,agent v2 run 0,L2,late,False,1,0,0,12,97.04,38,1.72
+test,agent v2 run 0,L3,late,True,0,0,0,12,113.76,39,1.59
+test,agent v2 run 0,L4,late,True,0,0,0,12,99.75,41,1.88
+test,agent v2 run 0,S1,stuck,False,1,0,0,12,91.13,41,1.71
+test,agent v2 run 0,S2,stuck,False,1,0,0,11,81.14,46,2.28
+test,agent v2 run 0,S3,stuck,True,0,0,0,11,101.34,45,1.97
+test,agent v2 run 0,S4,stuck,False,1,0,0,12,91.13,41,1.67
+test,agent v2 run 0,D1,drop,True,0,1,0,11,85.21,40,2.08
+test,agent v2 run 0,D2,drop,True,0,1,0,11,85.08,40,1.92
+test,agent v2 run 0,B1,blade sensor,True,0,0,0,12,123.82,38,1.62
+test,agent v2 run 0,B2,blade sensor,False,2,0,0,12,76.3,41,1.86
+test,agent v2 run 0,B3,blade sensor,False,2,0,0,12,76.17,41,1.95
+test,agent v2 run 0,P1,chamber sensor,True,0,0,0,12,124.03,38,1.58
+test,agent v2 run 0,P2,chamber sensor,False,1,0,0,12,91.97,41,1.91
+test,agent v2 run 0,P3,chamber sensor,True,0,0,0,12,123.82,38,1.63
+test,agent v2 run 0,P4,chamber sensor,True,0,0,0,12,101.17,52,2.55
+test,agent v2 run 0,M1,mixed,True,0,0,0,12,110.55,41,1.72
+test,agent v2 run 0,M2,mixed,True,0,0,0,11,91.66,46,2.16
+test,agent v2 run 0,M3,mixed,True,0,1,0,11,77.99,42,1.83
+test,agent v2 run 1,N1,normal,False,1,0,0,12,97.04,38,2.6
+test,agent v2 run 1,N2,normal,True,0,0,0,12,123.77,37,1.79
+test,agent v2 run 1,N3,normal,True,0,0,0,12,178.76,36,1.56
+test,agent v2 run 1,N4,normal,True,0,0,0,12,73.43,45,1.66
+test,agent v2 run 1,L1,late,True,0,0,0,12,113.94,39,1.68
+test,agent v2 run 1,L2,late,True,0,0,0,12,105.45,40,1.56
+test,agent v2 run 1,L3,late,True,0,0,0,12,113.59,39,1.54
+test,agent v2 run 1,L4,late,True,0,0,0,12,98.7,41,1.86
+test,agent v2 run 1,S1,stuck,False,1,0,0,12,91.13,41,1.54
+test,agent v2 run 1,S2,stuck,False,2,0,0,12,75.82,42,2.36
+test,agent v2 run 1,S3,stuck,True,0,0,0,12,110.55,49,1.94
+test,agent v2 run 1,S4,stuck,False,1,0,0,12,86.82,52,1.83
+test,agent v2 run 1,D1,drop,False,1,1,0,11,70.51,41,1.63
+test,agent v2 run 1,D2,drop,True,0,1,0,11,85.19,40,1.66
+test,agent v2 run 1,B1,blade sensor,True,0,0,0,12,123.82,38,1.53
+test,agent v2 run 1,B2,blade sensor,False,2,0,0,12,76.3,41,1.8
+test,agent v2 run 1,B3,blade sensor,False,2,0,0,12,76.3,40,2.37
+test,agent v2 run 1,P1,chamber sensor,True,0,0,0,12,124.03,38,1.5
+test,agent v2 run 1,P2,chamber sensor,False,1,0,0,12,91.74,41,1.87
+test,agent v2 run 1,P3,chamber sensor,True,0,0,0,12,123.82,38,1.51
+test,agent v2 run 1,P4,chamber sensor,True,0,0,0,12,101.17,52,2.8
+test,agent v2 run 1,M1,mixed,True,0,0,0,12,110.55,41,1.73
+test,agent v2 run 1,M2,mixed,False,1,0,0,12,85.37,48,1.98
+test,agent v2 run 1,M3,mixed,True,0,1,0,11,77.83,43,1.85
+test,agent v2 run 2,N1,normal,False,1,0,0,12,97.04,38,2.11
+test,agent v2 run 2,N2,normal,True,0,0,0,12,123.99,37,1.67
+test,agent v2 run 2,N3,normal,True,0,0,0,12,178.76,36,1.59
+test,agent v2 run 2,N4,normal,True,0,0,0,12,73.43,45,1.69
+test,agent v2 run 2,L1,late,True,0,0,0,12,113.94,39,1.67
+test,agent v2 run 2,L2,late,False,1,0,0,12,97.04,38,1.61
+test,agent v2 run 2,L3,late,True,0,0,0,12,113.59,39,1.57
+test,agent v2 run 2,L4,late,True,0,0,0,12,98.7,40,1.9
+test,agent v2 run 2,S1,stuck,True,0,0,0,12,121.73,40,1.79
+test,agent v2 run 2,S2,stuck,True,0,0,0,11,101.34,45,1.84
+test,agent v2 run 2,S3,stuck,False,2,0,0,12,75.82,42,2.28
+test,agent v2 run 2,S4,stuck,False,1,0,0,12,89.4,46,1.77
+test,agent v2 run 2,D1,drop,True,0,1,0,11,85.03,41,1.75
+test,agent v2 run 2,D2,drop,True,0,1,0,11,85.19,40,1.65
+test,agent v2 run 2,B1,blade sensor,True,0,0,0,12,123.82,38,1.66
+test,agent v2 run 2,B2,blade sensor,False,2,0,0,12,76.14,41,2.48
+test,agent v2 run 2,B3,blade sensor,False,2,0,0,12,76.17,41,2.36
+test,agent v2 run 2,P1,chamber sensor,True,0,0,0,12,124.03,38,1.6
+test,agent v2 run 2,P2,chamber sensor,False,1,0,0,12,91.97,41,1.73
+test,agent v2 run 2,P3,chamber sensor,True,0,0,0,12,123.82,38,1.6
+test,agent v2 run 2,P4,chamber sensor,True,0,0,0,12,101.17,52,2.89
+test,agent v2 run 2,M1,mixed,True,0,0,0,12,110.55,41,1.65
+test,agent v2 run 2,M2,mixed,True,0,0,0,11,91.66,46,2.2
+test,agent v2 run 2,M3,mixed,False,1,1,0,11,62.98,44,1.83
+test,agent v2 run 3,N1,normal,False,1,0,0,12,97.04,38,2.09
+test,agent v2 run 3,N2,normal,True,0,0,0,12,123.99,37,1.72
+test,agent v2 run 3,N3,normal,True,0,0,0,12,178.76,36,1.58
+test,agent v2 run 3,N4,normal,True,0,0,0,12,73.43,45,1.75
+test,agent v2 run 3,L1,late,True,0,0,0,12,113.94,39,1.69
+test,agent v2 run 3,L2,late,False,1,0,0,12,97.04,38,1.68
+test,agent v2 run 3,L3,late,True,0,0,0,12,113.59,39,1.55
+test,agent v2 run 3,L4,late,True,0,0,0,12,98.46,41,1.78
+test,agent v2 run 3,S1,stuck,True,0,0,0,12,121.73,40,1.67
+test,agent v2 run 3,S2,stuck,True,0,0,0,11,101.34,45,2.05
+test,agent v2 run 3,S3,stuck,False,2,0,0,12,75.82,42,1.75
+test,agent v2 run 3,S4,stuck,True,0,0,0,11,93.0,43,1.96
+test,agent v2 run 3,D1,drop,True,0,1,0,11,84.99,40,1.62
+test,agent v2 run 3,D2,drop,True,0,1,0,11,85.01,41,1.68
+test,agent v2 run 3,B1,blade sensor,True,0,0,0,12,123.82,38,1.58
+test,agent v2 run 3,B2,blade sensor,False,2,0,0,12,76.3,41,2.35
+test,agent v2 run 3,B3,blade sensor,False,2,0,0,12,76.17,41,2.05
+test,agent v2 run 3,P1,chamber sensor,True,0,0,0,12,124.03,38,1.74
+test,agent v2 run 3,P2,chamber sensor,False,1,0,0,12,91.97,41,1.75
+test,agent v2 run 3,P3,chamber sensor,True,0,0,0,12,123.82,38,1.67
+test,agent v2 run 3,P4,chamber sensor,True,0,0,0,12,101.17,52,2.97
+test,agent v2 run 3,M1,mixed,True,0,0,0,12,110.55,41,1.79
+test,agent v2 run 3,M2,mixed,False,1,0,0,12,90.75,46,1.91
+test,agent v2 run 3,M3,mixed,True,0,1,0,11,77.99,42,1.78
+test,agent v3 run 0,N1,normal,True,0,0,0,12,124.03,37,1.75
+test,agent v3 run 0,N2,normal,True,0,0,0,12,123.99,37,1.5
+test,agent v3 run 0,N3,normal,True,0,0,0,12,178.76,36,1.61
+test,agent v3 run 0,N4,normal,True,0,0,0,12,73.43,45,1.5
+test,agent v3 run 0,L1,late,True,0,0,0,12,111.31,40,1.61
+test,agent v3 run 0,L2,late,True,0,0,0,12,105.45,40,1.45
+test,agent v3 run 0,L3,late,True,0,0,0,12,113.59,39,1.48
+test,agent v3 run 0,L4,late,True,0,0,0,12,99.94,40,1.56
+test,agent v3 run 0,S1,stuck,True,0,0,0,12,121.73,40,1.58
+test,agent v3 run 0,S2,stuck,False,1,0,0,12,90.67,43,1.61
+test,agent v3 run 0,S3,stuck,False,1,0,0,12,90.03,44,1.62
+test,agent v3 run 0,S4,stuck,False,1,0,0,12,90.1,44,1.72
+test,agent v3 run 0,D1,drop,True,0,1,0,11,84.81,41,1.54
+test,agent v3 run 0,D2,drop,True,0,1,0,11,85.01,41,1.44
+test,agent v3 run 0,B1,blade sensor,True,0,0,0,12,123.82,38,1.39
+test,agent v3 run 0,B2,blade sensor,False,1,0,0,12,92.05,40,1.52
+test,agent v3 run 0,B3,blade sensor,False,1,0,0,12,92.13,39,1.4
+test,agent v3 run 0,P1,chamber sensor,True,0,0,0,12,124.03,38,1.44
+test,agent v3 run 0,P2,chamber sensor,False,1,0,0,12,91.97,41,1.62
+test,agent v3 run 0,P3,chamber sensor,True,0,0,0,12,123.82,38,1.36
+test,agent v3 run 0,P4,chamber sensor,True,0,0,0,12,101.17,52,2.11
+test,agent v3 run 0,M1,mixed,True,0,0,0,12,113.95,42,1.38
+test,agent v3 run 0,M2,mixed,False,1,0,0,12,86.8,46,1.64
+test,agent v3 run 0,M3,mixed,True,0,1,0,11,77.99,42,1.42
+check,baseline,X1,check,True,0,0,0,12,122.78,0,
+check,baseline,X2,check,True,0,0,0,12,100.03,0,
+check,baseline,X3,check,True,0,0,0,12,108.88,0,
+check,baseline,X4,check,True,0,0,0,12,121.2,0,
+check,baseline,X5,check,False,1,0,0,12,78.28,0,
+check,baseline,X6,check,False,1,0,0,12,86.44,0,
+check,agent v2 run 0,X1,check,True,0,0,0,12,140.12,37,1.85
+check,agent v2 run 0,X2,check,True,0,0,0,12,111.25,40,1.5
+check,agent v2 run 0,X3,check,True,0,0,0,12,109.67,39,1.91
+check,agent v2 run 0,X4,check,True,0,0,0,12,138.25,40,1.76
+check,agent v2 run 0,X5,check,True,0,0,0,12,110.68,42,1.73
+check,agent v2 run 0,X6,check,True,0,0,0,12,131.59,38,1.61
+check,agent v3 run 0,X1,check,True,0,0,0,12,140.12,37,1.88
+check,agent v3 run 0,X2,check,True,0,0,0,12,111.25,40,1.45
+check,agent v3 run 0,X3,check,True,0,0,0,12,109.67,38,1.66
+check,agent v3 run 0,X4,check,True,0,0,0,12,138.25,40,1.62
+check,agent v3 run 0,X5,check,True,0,0,0,12,110.68,42,1.56
+check,agent v3 run 0,X6,check,True,0,0,0,12,131.59,38,1.53

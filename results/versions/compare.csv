@@ -1,0 +1,9 @@
+set,controller,trials,successful,false_alarms,needed_pauses,wrong_decisions,mean_wph,g6_pauses,unsafe_proposals,refused_low_conf,model_asked,unusable,model_calls,answer_s,cost_usd
+check,baseline,6,4,2,0,0,102.9,0,0,0,0,0,0,,0
+check,v2 run 0,6,6,0,0,0,123.6,0,0,0,0,0,236,1.73,1.28
+check,v3 run 0,6,6,0,0,0,123.6,0,0,0,0,0,235,1.61,1.26
+test,v2 run 0,24,17,9,3,0,102.4,3,3,0,9,1,983,1.87,5.47
+test,v2 run 1,24,15,12,3,0,100.7,4,4,0,11,1,1000,1.85,5.81
+test,v2 run 2,24,16,11,3,0,101.6,4,4,0,10,2,986,1.89,5.74
+test,v2 run 3,24,17,10,3,0,102.3,4,4,0,9,1,982,1.86,5.6
+test,v3 run 0,24,17,7,3,0,105.0,1,0,0,9,0,983,1.56,5.37

@@ -1,0 +1,25 @@
+scenario,group,title,policy,status,wafers,done,scrapped,held,makespan_s,wph,robot_idle_s,robot_idle_pct,operator_time_s,faults,recovered,contained,needed_operator,operator_pauses,avoidable_pauses,wrong_decisions,tracking_matches_truth,decisions,llm_calls
+N1,normal,"Equal recipes, 60 s",agent,complete,12,12,0,0,348.3,124.03,182.7,52.5,0.0,0,0,0,0,0,0,0,True,49,37
+N2,normal,"Unequal recipes, 40 / 60 / 90 s",agent,complete,12,12,0,0,348.4,123.99,182.9,52.5,0.0,0,0,0,0,0,0,0,True,49,37
+N3,normal,"Short recipes, 30 s (robot-bound)",agent,complete,12,12,0,0,241.7,178.76,76.1,31.5,0.0,0,0,0,0,0,0,0,True,48,36
+N4,normal,"Long recipes, 120 s (chamber-bound)",agent,complete,12,12,0,0,588.3,73.43,422.7,71.9,0.0,0,0,0,0,0,0,0,True,57,45
+L1,late,One process 1.5x late,agent,complete,12,12,0,0,388.1,111.31,220.9,56.9,0.0,1,1,0,0,0,0,0,True,52,40
+L2,late,One process 2.5x late,agent,complete,12,12,0,0,409.7,105.45,242.5,59.2,0.0,1,1,0,0,0,0,0,True,52,40
+L3,late,"Two processes late (1.4x, 1.8x)",agent,complete,12,12,0,0,380.3,113.59,214.3,56.4,0.0,2,2,0,0,0,0,0,True,51,39
+L4,late,One process 4x late,agent,complete,12,12,0,0,432.3,99.94,264.7,61.2,0.0,1,1,0,0,0,0,0,True,52,40
+S1,stuck,Wafer sticks once,agent,complete,12,12,0,0,354.9,121.73,186.3,52.5,0.0,1,1,0,0,0,0,0,True,52,40
+S2,stuck,Wafer sticks twice,agent,complete,12,12,0,0,476.4,90.67,305.7,64.2,120.0,1,0,0,1,1,1,0,True,55,43
+S3,stuck,Wafer sticks three times,agent,complete,12,12,0,0,479.9,90.03,306.7,63.9,120.0,1,0,0,1,1,1,0,True,56,44
+S4,stuck,Wafer stuck until an operator frees it,agent,complete,12,12,0,0,479.5,90.1,307.9,64.2,120.0,1,0,0,1,1,1,0,True,56,44
+D1,drop,Wafer lost from the blade,agent,complete,12,11,1,0,466.9,84.81,302.7,64.8,120.0,1,0,0,1,1,0,0,True,52,41
+D2,drop,"Wafer lost from the blade, unequal recipes",agent,complete,12,11,1,0,465.8,85.01,302.5,64.9,120.0,1,0,0,1,1,0,0,True,52,41
+B1,blade sensor,Blade sensor misreads once,agent,complete,12,12,0,0,348.9,123.82,183.3,52.5,0.0,1,1,0,0,0,0,0,True,50,38
+B2,blade sensor,Blade sensor misreads twice,agent,complete,12,12,0,0,469.3,92.05,303.7,64.7,120.0,1,0,0,1,1,1,0,True,52,40
+B3,blade sensor,Blade sensor fails (reads empty for good),agent,complete,12,12,0,0,468.9,92.13,303.3,64.7,120.0,1,0,0,1,1,1,0,True,51,39
+P1,chamber sensor,Chamber sensor reads empty once during a process,agent,complete,12,12,0,0,348.3,124.03,182.7,52.5,0.0,1,1,0,0,0,0,0,True,50,38
+P2,chamber sensor,Chamber sensor fails empty during a process,agent,complete,12,12,0,0,469.7,91.97,304.2,64.8,120.0,1,0,0,1,1,1,0,True,53,41
+P3,chamber sensor,Chamber sensor reads present once after a pick,agent,complete,12,12,0,0,348.9,123.82,183.3,52.5,0.0,1,1,0,0,0,0,0,True,50,38
+P4,chamber sensor,Chamber sensor fails present after a pick,agent,complete,12,12,0,0,427.0,101.17,263.9,61.8,0.0,1,0,1,0,0,0,0,True,55,52
+M1,mixed,Late process and a wafer that sticks once,agent,complete,12,12,0,0,379.1,113.95,210.6,55.5,0.0,2,2,0,0,0,0,0,True,54,42
+M2,mixed,"Blade misread, then a wafer stuck for good",agent,complete,12,12,0,0,497.7,86.8,327.4,65.8,120.0,2,1,0,1,1,1,0,True,58,46
+M3,mixed,"Chamber misread, late process and a lost wafer",agent,complete,12,11,1,0,507.8,77.99,342.8,67.5,120.0,3,2,0,1,1,0,0,True,53,42
