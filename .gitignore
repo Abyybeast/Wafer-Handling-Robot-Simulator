@@ -38,6 +38,8 @@ results/repeats/r*/runs/
 
 # pitch deck exports (PDF, PPTX, contact sheet), rebuilt from presentation-assets/deck/deck.html
 presentation-assets/deck/export/
+# poster exports (PNG, PDF), rebuilt from presentation-assets/poster/poster.html
+presentation-assets/poster/export/
 
 # agent versions: recordings are rebuildable offline from each llm_cache.json (versions.py --replay); kept local
 results/versions/*/runs/

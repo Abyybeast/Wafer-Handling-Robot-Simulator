@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wafer Robot + AI Agent, poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root{--o:#EA5B0C;--od:#9E3A04;--ol:#FFB27E;--k:#111111;--k2:#1D1D1D;--k3:#2A2A2A;--pale:#F3EFEB;--tint:#FDEBDD;--line:#D8D2CC;--ink:#111111;--soft:#4A4A4A;
+  --r1:12px;--r2:24px;--r3:44px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#888;font-family:'Inter',sans-serif;font-weight:400;color:var(--ink)}
+h1,h2,h3,.ribbon,.num,.tab,.big,.badge{font-family:'Oswald',sans-serif}
+.poster{width:2100px;height:2970px;margin:0 auto;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+p,li{font-size:20px;line-height:1.4}
+.band{position:relative;padding:0 60px;flex:none}
+.band>*{position:relative;z-index:2}
+.band>.edge{position:absolute;left:0;right:0;top:-58px;height:60px;width:100%;z-index:1}
+.band>.blob{position:absolute;border-radius:50%;z-index:0}
+/* header */
+.hd{position:relative;height:436px;overflow:hidden;background:var(--k);color:#fff;flex:none}
+.hd .photo{position:absolute;right:-60px;top:-10px;width:1180px;height:664px;background:url(../renders/cad_hero_1920x1080.png) center/cover;opacity:.95}
+.hd .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 0%,var(--k) 44%,rgba(17,17,17,.55) 62%,rgba(17,17,17,0) 82%)}
+.hd .in{position:relative;padding:26px 60px 0;width:1240px;z-index:2}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.brand b{font-family:Oswald;font-size:28px;letter-spacing:.5px;font-weight:700;color:var(--o)}
+.brand span{font-size:21px;border-left:3px solid var(--o);padding-left:16px;font-weight:500}
+h1{font-size:104px;line-height:.98;font-weight:700;color:#fff;letter-spacing:-1px;text-shadow:0 5px 0 var(--o),0 12px 22px rgba(0,0,0,.5)}
+.ribbon{display:inline-block;margin-top:16px;background:var(--o);color:var(--k);font-weight:700;font-size:34px;line-height:1.2;padding:10px 54px 10px 60px;margin-left:-60px;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 50%,100% 100%,0 100%)}
+.author{font-size:21px;line-height:1.35;margin-top:16px;max-width:1100px;color:#E8E8E8}
+.author b{color:#fff}
+.tagr{position:absolute;right:60px;bottom:26px;z-index:4;background:#fff;color:var(--k);border-radius:var(--r1);padding:8px 16px;font-size:16px;font-weight:600}
+/* section tab */
+.tab{display:inline-flex;align-items:center;gap:12px;background:var(--k);color:#fff;padding:7px 46px 7px 8px;border-radius:999px 0 0 999px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%);margin-bottom:14px}
+.tab .num{width:46px;height:46px;border-radius:50%;background:var(--o);color:var(--k);font-weight:700;font-size:25px;display:flex;align-items:center;justify-content:center;flex:none}
+.tab h2{font-size:31px;font-weight:600;letter-spacing:.3px}
+.dark .tab{background:var(--o);color:var(--k)}
+.dark .tab .num{background:var(--k);color:var(--o)}
+h3{font-size:26px;font-weight:600;color:var(--k)}
+.lead{font-size:24px;line-height:1.32;font-weight:500;max-width:1080px;margin-bottom:16px}
+.lead b{font-weight:800}
+.ring-photo{border-radius:50%;object-fit:cover;border:8px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.28);display:block}
+.float-photo{position:absolute !important;z-index:6 !important;display:flex;flex-direction:column;align-items:center}
+.float-photo span{display:block;white-space:nowrap;margin-top:-14px;position:relative;background:var(--k);color:#fff;font-size:15px;font-weight:600;padding:3px 12px;border-radius:999px}
+/* band 1 */
+.b1{padding-top:14px;padding-bottom:46px}
+.rowA{display:grid;grid-template-columns:1fr 860px;gap:44px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:4px}
+.fact{display:flex;align-items:center;gap:16px}
+.fact .badge{flex:none;width:130px;height:130px;padding:0 12px;border-radius:50%;background:var(--k);color:var(--o);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:38px;line-height:1}
+.fact .badge small{font-family:Inter;font-size:15px;font-weight:700;color:#fff;margin-top:4px}
+.fact .badge.or{background:var(--o);color:var(--k)}
+.fact .badge.or small{color:var(--k)}
+.fact p{font-size:20px;line-height:1.28;font-weight:500}
+.fact p i{display:block;font-style:normal;font-size:16px;color:var(--soft);margin-top:3px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.strip figure{position:relative;border-radius:var(--r2);overflow:hidden;height:112px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:18px;font-weight:600;padding:22px 14px 8px}
+.strip-t{font-size:18px;font-weight:600;color:var(--soft);margin-top:20px}
+.strip-t+.strip{margin-top:8px}
+.wheel{position:relative;background:var(--k);border-radius:var(--r3);color:#fff;height:572px}
+.wheel svg.ringline{position:absolute;inset:0;width:100%;height:100%}
+.wheel .center{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:268px;height:268px;border:10px solid var(--o);border-radius:50%;overflow:hidden;background:#fff}
+.wheel .center img{width:100%;height:100%;object-fit:cover;display:block}
+.wheel .t{position:absolute;left:34px;top:24px;right:34px}
+.wheel .t .tab{margin-bottom:6px}
+.wheel .t small{display:block;font-size:19px;font-weight:500;color:#DDD;line-height:1.3}
+.node{position:absolute;width:230px;text-align:center;transform:translate(-50%,-50%)}
+.node img{width:118px;height:118px;margin:0 auto;display:block;border-radius:50%;object-fit:cover;border:6px solid var(--o);background:#fff}
+.node b{display:inline-block;font-size:20px;font-weight:700;line-height:1.2;margin-top:6px;background:var(--o);color:var(--k);padding:3px 12px;border-radius:999px}
+.node span{display:table;margin:4px auto 0;font-size:17px;line-height:1.25;color:#E4E4E4;background:var(--k);padding:1px 10px;border-radius:999px}
+.rowB{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:50px;margin-top:34px}
+.qa{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.qa .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--o);color:var(--k);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;margin-top:0}
+.qa p{font-size:20.5px;line-height:1.32;font-weight:500}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.checks div{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:500;line-height:1.25}
+.fair{grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 40px;margin-bottom:12px}
+.checks div:before{content:"✓";flex:none;width:32px;height:32px;border-radius:50%;background:var(--k);color:var(--o);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
+.arch{display:flex;align-items:center;gap:10px;margin-top:16px}
+.arch span{border-radius:var(--r1);padding:7px 14px;font-weight:600;font-size:18px;background:var(--pale)}
+.arch .to{background:var(--o);color:var(--k)}
+.arch i{font-style:normal;color:var(--o);font-weight:900;font-size:22px}
+.arch .fork{display:flex;flex-direction:column;gap:6px}
+/* band 2: how it works */
+.b2{background:var(--k);color:#fff;padding-top:6px;padding-bottom:58px}
+.b2 .bgphoto{position:absolute;inset:0;z-index:0;background:url(../renders/cad_top_labelled_1080x1080.png) right -120px center/900px auto no-repeat;opacity:.08}
+.b2 .sub{font-size:21px;color:#E0E0E0;margin:-4px 0 6px;max-width:1500px}
+.road{position:relative;height:268px;margin-top:6px}
+.road>svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:370px;transform:translateX(-50%);text-align:center}
+.stop .ico{width:132px;height:132px;margin:0 auto;display:block;background:#fff;border-radius:50%;padding:14px;border:7px solid var(--o)}
+.stop .num{position:absolute;left:calc(50% + 44px);top:-6px;width:42px;height:42px;border-radius:50%;background:var(--o);color:var(--k);font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center;border:3px solid var(--k)}
+.stop b{display:inline-block;font-family:Oswald;font-size:28px;font-weight:600;color:var(--k);margin-top:8px;background:var(--o);padding:0 16px;border-radius:999px}
+.stop>span:last-child{display:block;font-size:20px;line-height:1.3;margin-top:6px;font-weight:500}
+.rules{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:6px}
+.rule{background:var(--k3);border-radius:var(--r2);padding:12px 14px;font-size:18.5px;line-height:1.28;font-weight:500}
+.rule b{display:flex;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--k);font-family:Oswald;font-size:24px;font-weight:700;align-items:center;justify-content:center;margin-bottom:8px}
+.rule.g6{background:var(--o);color:var(--k)}
+.rule.g6 b{background:var(--k);color:var(--o)}
+.rules-t{display:flex;align-items:center;gap:16px;margin-top:10px;margin-bottom:10px}
+.rules-t h3{color:var(--o)}
+.rules-t span{font-size:19px;color:#DDD}
+/* band 3 */
+.b3{padding-top:12px;padding-bottom:40px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:16px 64px}
+.chart h3{margin-bottom:0}
+.chart .sub{font-size:18px;color:var(--soft);margin-bottom:10px}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.bar label{width:178px;font-size:20px;font-weight:600}
+.bar .t{flex:1;height:48px;background:var(--pale);border-radius:999px;overflow:hidden}
+.bar .f{height:100%;background:var(--o);color:var(--k);font-family:Oswald;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;border-radius:999px}
+.bar .f.base{background:#BDB5AD;color:var(--k)}
+.badges{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:8px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .big{flex:none;width:98px;height:98px;border-radius:50%;background:var(--k);color:var(--o);font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center}
+.stat .big small{font-size:20px}
+.stat span{font-size:19px;line-height:1.25;font-weight:500}
+.verdict{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:6px}
+.verdict p{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:600;line-height:1.3}
+.verdict p:before{flex:none;width:34px;height:34px;border-radius:50%;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.verdict .ok:before{content:"✓";background:var(--o);color:var(--k)}
+.verdict .lim:before{content:"!";background:var(--k);color:var(--o)}
+.demo{margin-top:14px}
+.story{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:16px}
+.story div{padding:10px 40px 12px 50px;margin-left:-22px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%);background:var(--pale)}
+.story div:first-child{margin-left:0;padding-left:24px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.story div.f{background:var(--k);color:#fff}
+.story div.e{background:var(--o);color:var(--k)}
+.story small{font-family:Oswald;font-size:21px;font-weight:600;display:block}
+.story span{font-size:18.5px;line-height:1.25;display:block;font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding-bottom:18px}
+.gallery figure{text-align:center}
+.gallery figure:nth-child(even){transform:translateY(18px)}
+.gallery .scr{border:6px solid var(--k);border-radius:var(--r2);overflow:hidden;height:134px;background:#fff}
+.gallery img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.gallery figcaption{font-weight:700;font-size:19px;color:var(--k);margin-top:6px}
+.stages{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:16px}
+.stages .tab{margin-bottom:0}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.chain div{padding:10px 40px 10px 52px;margin-left:-22px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%)}
+.chain div:first-child{margin-left:0;padding-left:26px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.chain .s1{background:var(--o);color:var(--k)}
+.chain .s2{background:var(--k);color:#fff}
+.chain .s3{background:#3A3A3A;color:#fff}
+.chain .s4{background:var(--pale);color:var(--k)}
+.chain small{font-size:16px;font-weight:700;display:block}
+.chain b{font-family:Oswald;font-weight:600;font-size:25px;display:block;line-height:1.15}
+.chain span{font-size:18px;line-height:1.25;display:block}
+/* band 4 */
+.b4{background:var(--k);color:#fff;padding-top:8px;margin-top:auto}
+.rowF{display:grid;grid-template-columns:1fr 1.1fr 470px;gap:50px}
+.concl p{font-size:22px;line-height:1.3;margin-bottom:10px;font-weight:500}
+.concl p b{font-family:Oswald;font-weight:700;color:var(--o);font-size:27px;margin-right:8px}
+.wrong p{font-size:20.5px;line-height:1.3;margin-bottom:10px;padding-left:46px;position:relative}
+.wrong p:before{content:"!";position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:var(--o);color:var(--k);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
+.wrong p b{color:var(--ol)}
+.qr{display:flex;gap:18px;align-items:center;background:var(--o);color:var(--k);border-radius:var(--r2);padding:18px 20px}
+.qr img{width:170px;height:170px;border-radius:var(--r1);background:#fff;padding:8px;flex:none}
+.qr b{font-family:Oswald;font-size:31px;font-weight:700;display:block;line-height:1.1}
+.qr p{font-size:18px;line-height:1.3;margin-top:5px;font-weight:600}
+.repo{font-size:17px;line-height:1.35;margin-top:10px;color:#DDD}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:30px;font-size:16px;line-height:1.35;padding:10px 0 12px;margin-top:8px;border-top:2px solid rgba(255,255,255,.22)}
+.ft b{color:var(--o)}
+.credits{font-size:14px;line-height:1.3;text-align:right;max-width:620px}
+</style></head><body>
+<div class="poster">
+  <header class="hd">
+    <div class="photo"></div><div class="shade"></div>
+    <div class="in">
+      <div class="brand"><b>WAFER ROBOT + AI AGENT</b><span>YAI Singapore 2026/27 · University · AI Robotics &amp; Smart Devices</span></div>
+      <h1>An AI agent that runs<br>the wafer robot</h1>
+      <div class="ribbon">and knows when to stop</div>
+      <p class="author"><b>Afif Cahya Kautsar</b> · solo entry · [University, study programme]</p>
+    </div>
+    <div class="tagr">Render of the project's own FreeCAD model</div>
+  </header>
+
+  <section class="band b1">
+    <svg class="edge" viewBox="0 0 2100 60" preserveAspectRatio="none"><path d="M0 34 C 350 0 700 60 1050 32 S 1750 0 2100 30 V60 H0Z" fill="#FFFFFF"/></svg>
+    <div class="blob" style="width:640px;height:640px;left:-300px;top:380px;background:#FDEBDD"></div>
+    <div class="rowA">
+      <div>
+        <div class="tab"><span class="num">1</span><h2>Problem</h2></div>
+        <p class="lead">One robot moves every wafer. When a fixed-rule scheduler is unsure, it stops the tool and <b>all three chambers wait</b> for a person.</p>
+        <div class="facts">
+          <div class="fact"><div class="badge">16<small>stops</small></div><p>operator calls in 24 runs, fixed-rule baseline</p></div>
+          <div class="fact"><div class="badge or">13<small>of 16</small></div><p>had a safe next step</p></div>
+          <div class="fact"><div class="badge">−22<small>%</small></div><p>wafers/h once faults appear</p></div>
+          <div class="fact"><div class="badge">62.7<small>% idle</small></div><p>robot idle, baseline mean</p></div>
+        </div>
+        <p class="strip-t">Faults planted in the tests (all numbers: Simulation)</p>
+        <div class="strip">
+          <figure><img src="assets/n_pm3.jpg" alt=""><figcaption>Wafer stuck on chuck</figcaption></figure>
+          <figure><img src="assets/n_robot.jpg" alt=""><figcaption>Wafer lost from blade</figcaption></figure>
+          <figure><img src="assets/n_chuck.jpg" alt=""><figcaption>Process runs late</figcaption></figure>
+          <figure><img src="assets/n_ll.jpg" alt=""><figcaption>Sensor misreads</figcaption></figure>
+        </div>
+      </div>
+      <div class="wheel dark">
+        <svg class="ringline" viewBox="0 0 860 572" preserveAspectRatio="none"><ellipse cx="430" cy="330" rx="318" ry="176" fill="none" stroke="#EA5B0C" stroke-width="5" stroke-dasharray="14 12"/></svg>
+        <div class="t"><div class="tab"><span class="num">2</span><h2>The simulated tool</h2></div><small>300 mm cluster tool, from my own CAD model</small></div>
+        <div class="center"><img src="../renders/cad_top_labelled_1080x1080.png" alt="Top view of the cluster tool"></div>
+        <div class="node" style="left:18%;top:38%"><img src="assets/n_tc.jpg" alt=""><b>RB-01 robot</b><span>one arm, one blade</span></div>
+        <div class="node" style="left:82%;top:38%"><img src="assets/n_pm3.jpg" alt=""><b>PM1–PM3</b><span>3 process chambers</span></div>
+        <div class="node" style="left:17%;top:76%"><img src="assets/n_ll.jpg" alt=""><b>LL-A · LL-B</b><span>load locks</span></div>
+        <div class="node" style="left:83%;top:76%"><img src="assets/n_chuck.jpg" alt=""><b>Wafer</b><span>12 per test run</span></div>
+        <div class="node" style="left:50%;top:93%;width:420px"><span style="display:inline-block;font-size:19px;background:#fff;color:#111;font-weight:700;padding:4px 14px;border-radius:999px;margin:0">Agent: Claude Opus 5.5 (Anthropic API)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band b2 dark">
+    <svg class="edge" viewBox="0 0 2100 60" preserveAspectRatio="none"><path d="M0 28 C 300 60 650 0 1050 30 S 1800 60 2100 24 V60 H0Z" fill="#111111"/></svg>
+    <div class="tab"><span class="num">3</span><h2>How it works: one loop per robot move</h2></div>
+    <div class="road">
+      <svg viewBox="0 0 1980 330" preserveAspectRatio="none"><path d="M20 70 C 220 70 260 200 450 200 S 720 70 940 70 S 1200 200 1420 200 S 1700 70 1960 70" fill="none" stroke="#2A2A2A" stroke-width="44" stroke-linecap="round"/><path d="M20 70 C 220 70 260 200 450 200 S 720 70 940 70 S 1200 200 1420 200 S 1700 70 1960 70" fill="none" stroke="#EA5B0C" stroke-width="5" stroke-dasharray="22 18"/></svg>
+      <div class="stop" style="left:8%;top:0"><svg class="ico" viewBox="0 0 100 100"><circle cx="50" cy="50" r="9" fill="#EA5B0C"/><path d="M32 32a25 25 0 0 0 0 36M68 32a25 25 0 0 1 0 36M20 20a42 42 0 0 0 0 60M80 20a42 42 0 0 1 0 60" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/></svg><span class="num">1</span><b>Sense</b><span>tracking, sensors, chamber timers</span></div>
+      <div class="stop" style="left:29%;top:34px"><svg class="ico" viewBox="0 0 100 100"><path d="M16 24h68a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H46l-18 14V70H16a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/><path d="M26 42h48M26 54h30" stroke="#EA5B0C" stroke-width="7" stroke-linecap="round"/></svg><span class="num">2</span><b>Decide</b><span>LLM: move, reason, confidence</span></div>
+      <div class="stop" style="left:50%;top:0"><svg class="ico" viewBox="0 0 100 100"><path d="M50 10l34 12v26c0 22-15 36-34 42C31 84 16 70 16 48V22z" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/><path d="M34 50l11 11 22-24" fill="none" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="num">3</span><b>Check</b><span>7 rules in plain code decide</span></div>
+      <div class="stop" style="left:71%;top:34px"><svg class="ico" viewBox="0 0 100 100"><circle cx="26" cy="74" r="10" fill="none" stroke="#111" stroke-width="7"/><path d="M26 74L52 40L80 54" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="40" r="6" fill="#EA5B0C"/><path d="M76 46h14M76 62h14" stroke="#EA5B0C" stroke-width="7" stroke-linecap="round"/></svg><span class="num">4</span><b>Act</b><span>robot moves, or tool pauses</span></div>
+      <div class="stop" style="left:91%;top:0"><svg class="ico" viewBox="0 0 100 100"><rect x="18" y="12" width="64" height="76" rx="8" fill="none" stroke="#111" stroke-width="7"/><path d="M32 34h36M32 50h36M32 66h22" stroke="#EA5B0C" stroke-width="7" stroke-linecap="round"/></svg><span class="num">5</span><b>Log</b><span>every reason kept</span></div>
+    </div>
+    <div class="rules-t"><h3>Seven rules the model cannot talk its way past</h3></div>
+    <div class="rules">
+      <div class="rule"><b>G1</b>Lost track: recheck only</div>
+      <div class="rule"><b>G2</b>Tracking and sensors agree</div>
+      <div class="rule"><b>G3</b>Target chamber empty, online</div>
+      <div class="rule"><b>G4</b>No pick without a free chamber</div>
+      <div class="rule"><b>G5</b>Second reading before a fix</div>
+      <div class="rule g6"><b>G6</b>Confidence below 0.6: ask a person</div>
+      <div class="rule"><b>G7</b>Chamber back only when readings agree</div>
+    </div>
+  </section>
+
+  <section class="band b3">
+    <svg class="edge" viewBox="0 0 2100 60" preserveAspectRatio="none"><path d="M0 30 C 400 0 800 60 1200 30 S 1850 0 2100 34 V60 H0Z" fill="#FFFFFF"/></svg>
+    <div class="blob" style="width:620px;height:620px;right:-260px;top:120px;background:#FDEBDD"></div>
+    <div class="tab"><span class="num">4</span><h2>Results: agent vs fixed-rule baseline</h2></div>
+    <div class="checks fair"><div>24 seeded scenarios, 288 wafers</div><div>Same faults and guardrail for both</div><div>4 agent runs, none dropped</div><div>185 tests pass</div></div>
+    <div class="res">
+      <div class="chart"><h3>Wafers per hour, higher is better</h3><p class="sub">faster in 16 of 24 scenarios · 4 runs: 100.7 to 102.4</p>
+        <div class="bar"><label>Agent (LLM)</label><div class="t"><div class="f" style="width:89.6%">102.4</div></div></div>
+        <div class="bar"><label>Baseline</label><div class="t"><div class="f base" style="width:81.6%">93.3</div></div></div></div>
+      <div class="chart"><h3>Faults that stopped the tool, lower is better</h3><p class="sub">run 0 · 4 runs: 9 to 10</p>
+        <div class="bar"><label>Agent (LLM)</label><div class="t"><div class="f" style="width:56.3%">9</div></div></div>
+        <div class="bar"><label>Baseline</label><div class="t"><div class="f base" style="width:100%">16</div></div></div></div>
+      <div class="badges">
+        <div class="stat"><span class="big" style="flex-direction:column;font-size:28px">+8–10<small style="font-size:17px;margin-top:2px">%</small></span><span>wafers/h, every run</span></div>
+        <div class="stat"><span class="big">17<small>/24</small></span><span>successful trials, baseline 12</span></div>
+        <div class="stat"><span class="big">15<small>/24</small></span><span>faults handled alone, baseline 9/25</span></div>
+        <div class="stat"><span class="big">0</span><span>unsafe moves executed</span></div>
+        <div class="stat"><span class="big">1.9<small>s</small></span><span>mean model answer</span></div>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="tab"><span class="num">5</span><h2>Demo: a wafer sticks three times (scenario S3)</h2></div>
+      <div class="story">
+        <div class="f"><small>263.4 s</small><span>Wafer 8 sticks to the PM3 chuck</span></div>
+        <div><small>266.0 s</small><span>Sensors disagree: read again</span></div>
+        <div><small>267.0 s</small><span>Retry: sticks again</span></div>
+        <div><small>271.6 s</small><span>PM3 out of use, others go on</span></div>
+        <div class="e"><small>390.8 s</small><span>11 of 12 done, no operator</span></div>
+      </div>
+      <div class="gallery">
+        <figure><div class="scr"><img src="../screenshots/agent_decision_line_S3.png" alt=""></div><figcaption>Replay page</figcaption></figure>
+        <figure><div class="scr"><img src="../screenshots/guardrail_pause_low_confidence_B3.png" alt="" style="object-position:center bottom"></div><figcaption>G6 pause at 0.30</figcaption></figure>
+        <figure><div class="scr"><img src="../figures/fig_timeline_S3_agent.png" alt="" style="object-fit:contain;background:#fff"></div><figcaption>S3 timeline</figcaption></figure>
+        <figure><div class="scr"><img src="../showcase/showcase_overview_1920x1080.png" alt="" style="object-position:center"></div><figcaption>3D showcase</figcaption></figure>
+        <figure><div class="scr"><img src="../figures/fig_recovery_by_fault_type.png" alt="" style="object-fit:contain;background:#fff"></div><figcaption>Faults by type</figcaption></figure>
+      </div>
+    </div>
+    <div class="stages">
+      <div class="tab"><span class="num">6</span><h2>Roadmap</h2></div>
+      <div class="chain">
+        <div class="s1"><small>Done · simulation</small><b>Simulator + agent</b><span>replay demo, 3D showcase</span></div>
+        <div class="s2"><small>Planned</small><b>Harder tests</b><span>unseen faults and states</span></div>
+        <div class="s3"><small>Planned</small><b>Advisor mode</b><span>agent proposes, tool decides</span></div>
+        <div class="s4"><small>Not built</small><b>Scheduler on a tool</b><span>hardware interlocks stay</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band b4 dark">
+    <svg class="edge" viewBox="0 0 2100 60" preserveAspectRatio="none"><path d="M0 30 C 350 60 700 0 1050 28 S 1750 60 2100 26 V60 H0Z" fill="#111111"/></svg>
+    <div class="rowF">
+      <div class="concl fit">
+        <div class="tab"><span class="num">7</span><h2>Conclusion</h2></div>
+        <p><b>AI</b>takes every scheduling decision</p>
+        <p><b>+8–10 %</b>wafers/h, and 16 → 9 tool stops</p>
+        <p><b>0</b>unsafe moves: code checks each</p>
+      </div>
+      <div class="wrong fit">
+        <div class="tab"><span class="num">8</span><h2>Where it was wrong</h2></div>
+        <p>All chambers busy: unsafe answer in <b>19 of 32</b> visits, each paused</p>
+        <p>Version 3, reason first: safe in <b>8 of 8</b></p>
+        <p><b>3 wafers</b> left in chambers it switched off</p>
+      </div>
+      <div style="align-self:center">
+        <div class="qr"><img src="assets/qr_demo.png" alt="QR code to the replay demo"><div><b>Open the demo</b><p>Recorded agent runs. No login, no API key.</p></div></div>
+        <p class="repo">Code: github.com/Abyybeast/<br>Wafer-Handling-Robot-Simulator</p>
+      </div>
+    </div>
+    <footer class="ft"><span><b>Status:</b> simulation, no hardware; prompt tuned on test cases, so results are optimistic; numbers from results/. <b>AI used:</b> Claude Opus 5.5 schedules; Claude Code helped build (docs/ai-tools-used.md).</span><span class="credits">Pictures: the project's own CAD renders, plots and pages.</span></footer>
+  </section>
+</div>
+<script>
+(async () => {
+  await document.fonts.ready;
+  const end = () => document.querySelector('.b4').getBoundingClientRect().bottom;
+  for (const b of document.querySelectorAll('.fit')) {
+    const els = [...b.querySelectorAll('*')].filter(e => !e.closest('.tab') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+    if (!els.length) continue;
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize)), h0 = b.parentElement.offsetHeight, e0 = end();
+    let s = 1;
+    while (s < 1.25) {
+      const n = +(s + 0.02).toFixed(2);
+      els.forEach((e, i) => (e.style.fontSize = base[i] * n + 'px'));
+      if (b.parentElement.offsetHeight > h0 + 1 || end() > e0 + 1) { els.forEach((e, i) => (e.style.fontSize = base[i] * s + 'px')); break; }
+      s = n;
+    }
+  }
+  document.body.dataset.fitted = 1;
+})();
+</script>
+</body></html>

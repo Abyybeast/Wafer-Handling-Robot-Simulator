@@ -375,6 +375,38 @@ Open
 - More runs of version 3, and states it has not met, before any claim about it.
 - Push, then merge `yai-agent` into `main` again.
 
+## 2026-12-21, session 10: competition poster
+
+Decided
+- One A-ratio poster (2100 x 2970 px, prints A2 to A0) built as HTML with the `competition-poster-builder` skill,
+  in the deck's orange, black and white with Oswald and Inter. The YAI rules ask for no poster, so it is extra
+  material for the presentation, not a required item.
+- Eight numbered sections: problem, the simulated tool, how it works (sense, decide, check, act, log, and G1 to G7),
+  results, the S3 demo, roadmap, conclusion, where it was wrong. Every number is copied from the deck, which takes
+  it from `results/`. Only the project's own CAD renders, plots and page screenshots are used; no outside photos.
+- The questions and objectives blocks were cut to fit the sheet and to stay near 500 words.
+
+Failed
+- The first render ran 897 px past the sheet with 739 words. The road icons also covered the step labels: the CSS
+  rule for the road's background curve matched every `svg` inside the road, the icons included.
+- The dashed orbit of the tool diagram crossed two node labels, the "+8-10 %" badge spilled out of its circle, and
+  the rule cards touched the wave below them. All fixed after looking at zoomed crops.
+
+Changed
+- New: `presentation-assets/poster/poster.html` and its pictures in `assets/`. Exports in
+  `presentation-assets/poster/export/` (git-ignored): PNG 4200 x 5940 px and a one-page PDF.
+- Checks: render script reports 0 issues, 510 body words, smallest text 14 px (credits); the PDF rendered back to
+  an image matches the PNG.
+
+Open
+- University and study programme are still a placeholder on the poster.
+- The QR code points to the replay page; scan it with a phone before printing. Colours need a test print.
+- Later the same session I asked for a different, denser design. Version 2 (`poster_v2.html`, exports `_v02`) keeps
+  every number but changes the layout: an orange title band with a round render, a black band of five key numbers,
+  three reading columns (problem and tool, how it works and the rules, results and the S3 demo), a row of five page
+  screenshots, and a black closing band. It adds the four-run table, a real logged decision and the B3 log line
+  where G6 paused the tool. 717 body words, 0 render issues. Version 1 is kept.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
