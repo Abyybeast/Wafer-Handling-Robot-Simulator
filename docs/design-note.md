@@ -31,9 +31,8 @@ Without faults it also sends the robot to the chamber that finishes first, where
 | Wrong decisions (refused or interlocked) | 0 | 0 |
 | Response time per decision | 7 µs | 1.87 s |
 
-The rule does as well on late processes (waiting is right) and on S1 (one retry frees the wafer). The model's own
-failure: in the all-chambers-busy state it named an unsafe action, or gave no answer, in 19 of 32 visits over 4 runs.
-The guardrail paused the tool each time. Version 3 asks for the reason before the action: in its test-set run it
-chose a safe move in all 8 visits, with 17 of 24 successful trials and 7 false alarms.
+The rule does as well on late processes and on S1 (one retry frees the wafer). The model's own failure: with all
+chambers busy, version 2 named an unsafe action, or gave no answer, in 19 of 32 visits; the guardrail paused the
+tool each time. Version 3 gives the reason before the action and chose a safe move in 8 of 8 visits (one run).
 
 Fail-safe, safety notes and versions: `docs/safety-and-versions.md`. Limits: `docs/known-limits.md`.
