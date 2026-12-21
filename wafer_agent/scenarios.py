@@ -82,3 +82,17 @@ SCENARIOS = [
        [("false_empty", 1.0, 1), ("late", 2.0, 1), ("drop", 1.0, 1)]),
 ]
 BY_ID = {s.id: s for s in SCENARIOS}
+
+# Check set for agent version 3 (docs/v3-test-plan.md), written on 2026-12-21 before any version-3 run. None of
+# these was run before. The recipe times differ from the test set (no 60 s equal recipes), so the states where all
+# chambers are busy are new states, not copies of the one the version-3 fix was chosen from.
+CHECK = [
+    _s("X1", "check", "Equal recipes, 50 s", 811, t_proc=(50.0, 50.0, 50.0)),
+    _s("X2", "check", "Equal recipes, 70 s", 812, t_proc=(70.0, 70.0, 70.0)),
+    _s("X3", "check", "Near-equal recipes, 60 / 60 / 75 s", 813, t_proc=(60.0, 60.0, 75.0)),
+    _s("X4", "check", "Wafer sticks once, 50 s recipes", 814, [("stuck", 1.0, 1)], (50.0, 50.0, 50.0)),
+    _s("X5", "check", "Blade sensor misreads twice, 70 s recipes", 815, [("misread_blade", 1.0, 2)], (70.0, 70.0, 70.0)),
+    _s("X6", "check", "Chamber sensor reads empty once, 55 s recipes", 816, [("false_empty", 1.0, 1)], (55.0, 55.0, 55.0)),
+]
+CHECK_BY_ID = {s.id: s for s in CHECK}
+ANY_BY_ID = BY_ID | CHECK_BY_ID
