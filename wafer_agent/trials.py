@@ -25,7 +25,7 @@ from pathlib import Path
 
 from .baseline import FcfsBaseline
 from .harness import OUT, run_one
-from .scenarios import BY_ID, SCENARIOS
+from .scenarios import ANY_BY_ID, SCENARIOS
 
 REP = OUT / "repeats"
 
@@ -36,7 +36,7 @@ def _read_rows(path):
 
 
 def drops(sid):
-    return sum(1 for f in BY_ID[sid].faults if f.kind == "drop")
+    return sum(1 for f in ANY_BY_ID[sid].faults if f.kind == "drop")
 
 
 def success(r):

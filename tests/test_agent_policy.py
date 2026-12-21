@@ -10,7 +10,7 @@ from wafer_agent.baseline import FcfsBaseline
 from wafer_agent.env import Env
 from wafer_agent.harness import record, run_one
 from wafer_agent.runner import run_episode
-from wafer_agent.scenarios import SCENARIOS
+from wafer_agent.scenarios import CHECK, SCENARIOS
 from wafer_sim import params
 
 
@@ -110,10 +110,76 @@ def test_low_confidence_pauses_for_the_operator():
     assert res["pauses"] and res["pauses"][0]["source"] == "guardrail" and "G6" in res["pauses"][0]["reason"]
 
 
+def test_version_2_keeps_its_cache_key():
+    """The published run replays from results/llm_cache.json: version 2's key must stay what it was."""
+    import hashlib
+    from wafer_agent.agent import EFFORT, MODEL, SYSTEM
+    old = hashlib.sha256(f"N1|{MODEL}|{EFFORT}|{SYSTEM}|p".encode()).hexdigest()
+    cache = Cache()
+    cache.data[old] = dict(action="wait", reason="r", confidence=0.9)
+    assert LlmAgent(cache=cache, offline=True, salt="N1")._ask("p")["action"] == "wait"
+    with pytest.raises(KeyError):                       # version 3 has its own answers
+        LlmAgent(cache=cache, offline=True, salt="N1", version="v3")._ask("p")
+
+
+def test_version_3_asks_for_the_reason_first():
+    seen = {}
+
+    class Spy(StubClient):
+        def _create(self, **kw):
+            seen.update(kw)
+            return super()._create(**kw)
+    agent = LlmAgent(client=Spy(lambda p: dict(reason="r", action="wait", confidence=0.9)), version="v3")
+    agent._ask("p")
+    schema = seen["output_config"]["format"]["schema"]
+    assert list(schema["properties"]) == ["reason", "action", "confidence"]
+    text = seen["system"][0]["text"]
+    assert "in this order:\n- reason:" in text and "checked last" in text
+    assert agent.rules_first and not LlmAgent().rules_first
+    from wafer_agent.agent import SCHEMA, SYSTEM
+    assert list(SCHEMA["properties"]) == ["action", "reason", "confidence"] and "checked last" not in SYSTEM
+
+
+def test_version_3_refuses_a_low_confidence_unsafe_move_and_asks_again():
+    """All chambers busy: a low-confidence pick_ll pauses under version 2's rule order, and is refused (G4) and asked
+    again under version 3's. A safe move with low confidence still pauses in both."""
+    from wafer_agent import guardrail
+    env = Env(params.load(n_wafers=6, ll_cap=3))
+    for aid in ("pick_ll:LL-A", "place_pm:PM1", "pick_ll:LL-A", "place_pm:PM2", "pick_ll:LL-A", "place_pm:PM3"):
+        env.apply(aid)
+    obs, acts = env.observe(), env.actions()
+    unsafe = dict(action="pick_ll:LL-B", confidence=0.2)
+    assert guardrail.check(obs, acts, unsafe).rule == "G6"
+    v = guardrail.check(obs, acts, unsafe, rules_first=True)
+    assert v.kind == "block" and v.rule == "G4"
+    for rf in (False, True):
+        v = guardrail.check(obs, acts, dict(action="wait", confidence=0.2), rules_first=rf)
+        assert v.kind == "pause" and v.rule == "G6"
+
+    def brain(prompt):
+        if "The guardrail refused" in prompt:
+            return dict(reason="no chamber is free; wait for PM1", action="wait", confidence=0.9)
+        return dict(reason="unsure", action="pick_ll:LL-B", confidence=0.2)
+    agent = LlmAgent(client=StubClient(brain), version="v3")
+    res = run_episode(env, agent, max_steps=1)
+    st = res["steps"][0]
+    assert st["executed"] == "wait" and st["blocked"][0]["rule"] == "G4" and not res["pauses"]
+    assert res["wrong"][0]["confidence"] == 0.2            # counted as a wrong decision, with its confidence
+
+
 def test_scenario_set():
     assert len(SCENARIOS) >= 20 and len({s.id for s in SCENARIOS}) == len(SCENARIOS)
     assert len({s.seed for s in SCENARIOS}) == len(SCENARIOS)
     assert sum(1 for s in SCENARIOS if s.group == "normal") >= 4
+    assert not {s.id for s in CHECK} & {s.id for s in SCENARIOS}
+    assert not {s.seed for s in CHECK} & {s.seed for s in SCENARIOS}
+    assert all(s.t_proc != (60.0, 60.0, 60.0) for s in CHECK)   # new all-busy states, not the one v3 was built on
+
+
+@pytest.mark.parametrize("sc", CHECK, ids=lambda s: s.id)
+def test_baseline_finishes_every_check_scenario(sc):
+    row, _ = run_one(sc, FcfsBaseline())
+    assert row["status"] == "complete" and row["faults"] == len(sc.faults)
 
 
 @pytest.mark.parametrize("sc", SCENARIOS, ids=lambda s: s.id)

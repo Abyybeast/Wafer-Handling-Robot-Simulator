@@ -12,6 +12,10 @@ Settings (environment variables):
 Credentials come from the SDK defaults (`ant auth login` or ANTHROPIC_API_KEY). No key is stored in this repo.
 
 A decision cache (prompt hash -> answer) makes a finished run repeatable without calling the API again.
+
+Versions (VERSIONS below): v2 is the published run. v3 asks for the reason before the action and has the guardrail
+check its hard rules before the confidence rule (docs/v3-test-plan.md). The system prompt is part of the cache key,
+so each version has its own answers and v2 still replays from its cache.
 """
 from __future__ import annotations
 
@@ -89,6 +93,30 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
+# Version 3 (docs/v3-test-plan.md): A) the reason is written before the action, B) the guardrail checks its hard
+# rules before the confidence rule. Only the two lines below differ from version 2's system prompt.
+_G6_V2 = "- confidence below 0.6 stops the tool for the operator."
+_G6_V3 = ("- confidence below 0.6 stops the tool for the operator. This is checked last: a proposal that breaks a rule\n"
+          "  above is refused first.")
+_ANSWER_V2 = """Answer with JSON only:
+- action: one id from the action list, copied exactly.
+- reason: one short line (at most 20 words) an operator can read on the screen.
+- confidence"""
+_ANSWER_V3 = """Answer with JSON only, in this order:
+- reason: one short line (at most 20 words) an operator can read on the screen: why you choose the action.
+- action: one id from the action list, copied exactly. It must follow from your reason.
+- confidence"""
+assert SYSTEM.count(_G6_V2) == 1 and SYSTEM.count(_ANSWER_V2) == 1
+SYSTEM_V3 = SYSTEM.replace(_G6_V2, _G6_V3).replace(_ANSWER_V2, _ANSWER_V3)
+SCHEMA_V3 = dict(SCHEMA, properties={k: SCHEMA["properties"][k] for k in ("reason", "action", "confidence")},
+                 required=["reason", "action", "confidence"])
+
+# version -> system prompt, answer schema, and whether the guardrail checks its hard rules before confidence
+VERSIONS = {
+    "v2": dict(system=SYSTEM, schema=SCHEMA, rules_first=False),
+    "v3": dict(system=SYSTEM_V3, schema=SCHEMA_V3, rules_first=True),
+}
+
 
 def compact(obs):
     """Observation as the model sees it (same content, shorter keys left out when empty)."""
@@ -117,12 +145,17 @@ class Cache:
 class LlmAgent:
     name = "agent"
 
-    def __init__(self, model=MODEL, effort=EFFORT, cache=None, client=None, offline=False, salt=""):
+    def __init__(self, model=MODEL, effort=EFFORT, cache=None, client=None, offline=False, salt="", version="v2"):
         """offline=True answers from the cache only and raises on a miss (used to replay a finished run).
-        salt (the scenario id) keeps the cache per scenario, so every scenario is its own sample of the model."""
+        salt (the scenario id) keeps the cache per scenario, so every scenario is its own sample of the model.
+        version picks the system prompt, answer schema and guardrail order from VERSIONS; v2 is the published run."""
         self.salt = salt
         self.model = model
         self.effort = effort
+        self.version = version
+        self.system = VERSIONS[version]["system"]
+        self.schema = VERSIONS[version]["schema"]
+        self.rules_first = VERSIONS[version]["rules_first"]     # read by the runner for the guardrail order
         self.cache = cache or Cache()
         self.offline = offline
         self._client = client
@@ -130,7 +163,7 @@ class LlmAgent:
         self.calls = 0
         self.cache_hits = 0
         self.latency = []
-        self.usage = dict(input_tokens=0, output_tokens=0, cache_read_input_tokens=0)
+        self.usage = dict(input_tokens=0, output_tokens=0, cache_read_input_tokens=0, cache_creation_input_tokens=0)
 
     @property
     def client(self):
@@ -152,7 +185,7 @@ class LlmAgent:
         return "\n".join(parts)
 
     def _ask(self, prompt):
-        key = hashlib.sha256(f"{self.salt}|{self.model}|{self.effort}|{SYSTEM}|{prompt}".encode()).hexdigest()
+        key = hashlib.sha256(f"{self.salt}|{self.model}|{self.effort}|{self.system}|{prompt}".encode()).hexdigest()
         if key in self.cache.data:
             self.cache_hits += 1
             return dict(self.cache.data[key])
@@ -164,8 +197,8 @@ class LlmAgent:
             max_tokens=4000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
-            output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": SCHEMA}},
+            system=[{"type": "text", "text": self.system, "cache_control": {"type": "ephemeral"}}],
+            output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": self.schema}},
             messages=[{"role": "user", "content": prompt}],
         )
         self.latency.append(time.time() - t0)
@@ -205,5 +238,6 @@ class LlmAgent:
 
     def stats(self):
         n = len(self.latency)
-        return dict(model=self.model, effort=self.effort, api_calls=self.calls, cache_hits=self.cache_hits,
+        return dict(model=self.model, effort=self.effort, version=self.version, api_calls=self.calls,
+                    cache_hits=self.cache_hits,
                     mean_latency_s=round(sum(self.latency) / n, 2) if n else None, **self.usage)
