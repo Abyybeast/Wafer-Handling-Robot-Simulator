@@ -129,6 +129,23 @@ Where the agent was wrong in the published run (all cases are kept in `results/w
   there, and it cost one pause each.
 - No proposal was refused for breaking a safety rule and the interlock never fired.
 
+Version 3 (2026-12-21, `docs/v3-test-plan.md`, written before its runs). Two changes: the answer gives the reason
+before the action, and the guardrail checks its hard rules before the confidence rule. It ran once on 6 new check
+scenarios, with version 2 alongside, and once on the 24 (source: `results/versions/compare.md`):
+
+| | Version 2 | Version 3 |
+|---|---|---|
+| Check set, successful trials | 6 of 6 | 6 of 6 |
+| Test set, successful trials | 15 to 17 of 24 (4 runs) | 17 of 24 (1 run) |
+| Test set, false alarms | 9 to 12 | 7 |
+| Test set, unsafe proposals | 3 to 4 | 0 |
+| Test set, mean wafers per hour | 100.7 to 102.4 | 105.0 |
+
+- In the all-chambers-busy state at t = 201 s, version 3 chose a safe move in all 8 visits (version 2 failed in 19
+  of 32). The rule-order change never fired, because no proposal broke a rule.
+- The check scenarios never reached that state, so the fix is shown only on the test set it was chosen from. Version
+  3 tied version 2 on the check set; by the rule written before the runs, the online demo stays on version 2.
+
 The three wafers neither controller finished were lost from the blade (scenarios D1, D2, M3); no controller can
 finish those. A pause counts as avoidable when no wafer was lost and no interlock fired.
 

@@ -330,6 +330,51 @@ Open
 - Send the track-change email.
 - Merge `yai-agent` into `main` again so the online showcase shows the new track label.
 
+## 2026-12-21, session 9: agent version 3
+
+Decided
+- Version 3 gets two changes, out of the four options Claude Code proposed (my choice): A, the answer gives the
+  reason before the action; B, the guardrail checks its hard rules (G1 to G5, G7) before the confidence rule G6.
+  Not chosen: effort medium (slower, costlier) and a prompt fact about the all-busy state (a recipe for one state).
+- Budget: about 1,500 model calls, about US$9 (my approval).
+- The test plan `docs/v3-test-plan.md` was written and committed (f8bdd26) before any version-3 run. It adds a check
+  set of 6 new scenarios (X1 to X6, recipe times 50, 55, 70 and 60 / 60 / 75 s), because the fix was chosen from
+  version 2's failures on the test set. The demo switches to version 3 only if it beats version 2 on the check set.
+- Version 2 stays selectable and replays unchanged: the system prompt is part of the cache key, so version 3 has its
+  own answers, and the guardrail order is a switch. A refused proposal still counts as a wrong decision.
+
+Checked
+- Replaying the published version-2 run with the new code gives identical metrics in all 24 scenarios.
+- Version 2's 4 runs, replayed from their caches: 15 low-confidence pauses, all of them unsafe proposals; no
+  proposal was ever refused.
+
+Result (`results/versions/compare.md`)
+- Check set, one run each: version 2 and version 3 both 6 of 6 successful, 0 pauses, 0 unsafe proposals, 123.6
+  wafers/h (baseline 4 of 6, 2 false alarms). Same moves in 3 of 6 scenarios.
+- Test set, one run of version 3: 17 of 24 successful, 7 false alarms, 0 wrong decisions, 0 unsafe proposals, 105.0
+  wafers/h, 1.56 s per answer. Version 2 over 4 runs: 15 to 17, 9 to 12, 0, 3 to 4, 100.7 to 102.4, 1.87 s.
+- In the old failure state (t = 201.04 s, all chambers busy) version 3 chose a safe move in 8 of 8 visits (go to
+  PM1, confidence 0.85 to 0.9); version 2 failed in 19 of 32.
+- Cost: 1,454 model calls, about US$7.9 (estimate from token counts).
+
+Failed
+- The check set never reached the all-chambers-busy failure, for either version. So it shows version 3 is not
+  worse on new states, but not that the fix works on them.
+- Change B never fired: with A in place, no proposal broke a rule. Its effect on a real run is untested.
+- By my own rule the demo stays on version 2: version 3 tied, and the rule asked for better on the check set.
+
+Changed
+- `wafer_agent/agent.py` (versions v2 and v3, cache-write tokens counted), `wafer_agent/guardrail.py` (`rules_first`),
+  `wafer_agent/runner.py`, `wafer_agent/scenarios.py` (check set), new `wafer_agent/versions.py`, `wafer_agent/live.py`
+  (`--version`), `wafer_agent/trials.py` (v3 rows, the check set), 9 new tests (185 pass).
+- `results/versions/` (runs, caches, `compare.md`), `results/trials.md` (162 trials), the versions table, the
+  design note, known limits, the intro, `docs/ai-tools-used.md`, deck slides 12, 17, 18 and 19, the slide outline
+  and the package README.
+
+Open
+- More runs of version 3, and states it has not met, before any claim about it.
+- Push, then merge `yai-agent` into `main` again.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

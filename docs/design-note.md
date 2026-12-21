@@ -33,6 +33,7 @@ Without faults it also sends the robot to the chamber that finishes first, where
 
 The rule does as well on late processes (waiting is right) and on S1 (one retry frees the wafer). The model's own
 failure: in the all-chambers-busy state it named an unsafe action, or gave no answer, in 19 of 32 visits over 4 runs.
-The guardrail paused the tool each time.
+The guardrail paused the tool each time. Version 3 asks for the reason before the action: in its test-set run it
+chose a safe move in all 8 visits, with 17 of 24 successful trials and 7 false alarms.
 
 Fail-safe, safety notes and versions: `docs/safety-and-versions.md`. Limits: `docs/known-limits.md`.

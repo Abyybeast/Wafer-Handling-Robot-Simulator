@@ -509,7 +509,7 @@ aside { display: none; }
     </div>
     <div class="abs" style="left:0;top:606px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
       <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">A fault is tied to the n-th process of a chamber, not to a clock time, so both meet it on the same wafer.</p></div>
-      <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">40 automated tests for the agent code; all 174 tests in the repository pass.</p></div>
+      <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">51 automated tests for the agent code; all 185 tests in the repository pass.</p></div>
       <div style="display:flex;gap:14px"><p class="num" style="width:44px;height:44px;font-size:22px">✓</p><p class="t2">The first full run was thrown away: a fault-model bug and a cache that copied one answer into 7 scenarios.</p></div>
     </div>
   </div>
@@ -653,7 +653,7 @@ aside { display: none; }
         <div><p class="mid">35 %</p><p class="k" style="margin-top:8px">of the agent's 54 pauses</p></div>
         <div><p class="mid">120 s</p><p class="k" style="margin-top:8px">each, assumed (Estimate)</p></div>
       </div>
-      <p class="k" style="margin-top:10px">Cause unknown. The prompt was not changed for it: that would be tuning on the test set again.</p>
+      <p class="k" style="margin-top:10px">Cause: the action came before the reason. Version 3 swapped them: safe in 8 of 8 visits.</p>
     </div>
     <div class="abs card" style="left:0;top:336px;width:1060px;height:176px">
       <p class="chip o">B · S1: one retry would have done</p>
@@ -670,8 +670,8 @@ aside { display: none; }
       <p class="t2" style="margin-top:10px">Every wrong case is listed in results/wrong_decisions.md, every pause of every run in results/repeats/r*/pauses.json.</p>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/wrong_decisions.md, results/repeats/, docs/known-limits.md</p><p class="pg"></p></div>
-  <aside>Now the failures, which I kept on purpose. In 19 of 32 visits to one state, all chambers busy at 201 seconds, the model answered with an action and wrote in its own reason that the action was not allowed, with a confidence near zero. I do not know why. The guardrail treats low confidence as a stop, so the tool paused safely, but each stop cost two minutes with no fault present. In scenario S1 the simple baseline beat the agent. And a failed sensor looks exactly like a lost wafer, so there the safe answer is to ask.</aside>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/wrong_decisions.md, results/repeats/, results/versions/, docs/known-limits.md</p><p class="pg"></p></div>
+  <aside>Now the failures, which I kept on purpose. In 19 of 32 visits to one state, all chambers busy at 201 seconds, the model answered with an action and wrote in its own reason that the action was not allowed, with a confidence near zero. The guardrail treats low confidence as a stop, so the tool paused safely, but each stop cost two minutes with no fault present. The cause: the answer asked for the action before the reason. Version 3 asks for the reason first, and in its test run it chose a safe move in all 8 visits to that state. That is one run on the same scenarios, so I keep version 2 in the demo. In scenario S1 the simple baseline beat the agent. And a failed sensor looks exactly like a lost wafer, so there the safe answer is to ask.</aside>
 </section>
 
 <!-- 18 RESPONSIBLE -->
@@ -716,13 +716,13 @@ aside { display: none; }
         <p class="t2" style="font-size:24px;line-height:1.3">Simulation only, no hardware</p>
         <p class="t2" style="font-size:24px;line-height:1.3">Operator time 120 s per pause, assumed</p>
         <p class="t2" style="font-size:24px;line-height:1.3">1.9 s answer time not on the simulated clock</p>
-        <p class="t2" style="font-size:24px;line-height:1.3">Prompt changed once after a test run of S2: optimistic</p>
+        <p class="t2" style="font-size:24px;line-height:1.3">Prompt changed after seeing test cases (v2, v3): optimistic</p>
         <p class="t2" style="font-size:24px;line-height:1.3">4 runs per scenario is still few</p>
       </div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">docs/ai-tools-used.md, docs/known-limits.md, docs/process-log-notes.md</p><p class="pg"></p></div>
-  <aside>The AI does a real job: a language model takes every scheduling decision while the tool runs. I used Claude Code to write the agent code, the pages and the scripts. The problem, the test design, the metrics and the decision to keep the failure cases were mine, and the list is in the repository. The model never moves the robot directly; code checks every move and every pause is logged with its reason. My limits: this is a simulator, the two-minute operator time is my assumption, and I changed the prompt once after seeing a test case, so the result is optimistic.</aside>
+  <aside>The AI does a real job: a language model takes every scheduling decision while the tool runs. I used Claude Code to write the agent code, the pages and the scripts. The problem, the test design, the metrics and the decision to keep the failure cases were mine, and the list is in the repository. The model never moves the robot directly; code checks every move and every pause is logged with its reason. My limits: this is a simulator, the two-minute operator time is my assumption, and I changed the prompt after seeing test cases, once for version 2 and once for version 3, so the result is optimistic.</aside>
 </section>
 
 <!-- 19 ROADMAP -->
@@ -743,17 +743,17 @@ aside { display: none; }
           <li>Replay demo and 3D showcase, no login</li>
           <li>A SECS/GEM host console already talks to the simulator</li>
         </ul>
-        <p class="k">Checked: 174 tests pass; every number has its source file.</p>
+        <p class="k">Checked: 185 tests pass; every number has its source file.</p>
       </div>
       <div class="card fill" style="padding:16px 20px">
         <div><p class="chip o">Planned</p>
         <img src="../figures/fig_throughput_agent_vs_baseline.png" alt="Throughput per scenario with the spread over 4 agent runs" style="display:block;margin-top:12px;width:100%;height:180px;object-fit:contain;background:#ffffff;border-radius:8px;border:1px solid var(--line)"></div>
         <ul class="dots">
           <li>Charge the 1.9 s answer time on the simulated clock</li>
-          <li>More than 4 runs per scenario</li>
+          <li>More runs of version 3, on states it has not met</li>
           <li>Fault types the prompt has never seen</li>
         </ul>
-        <p class="k">Why: today's result is optimistic; the prompt was changed once after S2.</p>
+        <p class="k">Why: today's result is optimistic; the prompt was changed after test cases.</p>
       </div>
       <div class="card fill" style="padding:16px 20px">
         <div><p class="chip o">Planned</p>
@@ -777,7 +777,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/known-limits.md · wafer_agent/env.py · wafer_gem/console/ · plan, not results</p><p class="pg"></p></div>
-  <aside>How would this reach a real tool? Not by replacing the safety system; the hardware interlocks stay. The first step is advisor mode: the agent proposes, the existing scheduler runs, and engineers compare the two logs. The project already has a host console for this simulator that speaks the standard equipment interface, so the same agent could watch a tool through it. Before that I need three things: the model's answer time charged against throughput, more runs per scenario, and fault types the prompt has never seen.</aside>
+  <aside>How would this reach a real tool? Not by replacing the safety system; the hardware interlocks stay. The first step is advisor mode: the agent proposes, the existing scheduler runs, and engineers compare the two logs. The project already has a host console for this simulator that speaks the standard equipment interface, so the same agent could watch a tool through it. Before that I need three things: the model's answer time charged against throughput, more runs of version 3 on states it has not met, and fault types the prompt has never seen.</aside>
 </section>
 
 <!-- 20 ABOUT / TRY IT -->

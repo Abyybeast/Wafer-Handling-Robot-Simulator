@@ -88,3 +88,35 @@ Added for this test, to see which change did what:
 - The online demo keeps replaying version 2 unless version 3 does at least as well on both sets: more successful
   check-set trials than version 2 (or as many, with fewer false alarms plus wrong decisions), and at least 17 of 24
   on the test set. Switching the demo is a separate step that I decide.
+
+## Result (added after the runs, 2026-12-21)
+
+Everything above was written before the runs. The full tables are in `results/versions/compare.md`.
+
+| | Check set, v2 | Check set, v3 | Test set, v2 (4 runs) | Test set, v3 (1 run) |
+|---|---|---|---|---|
+| Successful trials | 6 of 6 | 6 of 6 | 15 to 17 of 24 | 17 of 24 |
+| False alarms | 0 | 0 | 9 to 12 | 7 |
+| Wrong decisions | 0 | 0 | 0 | 0 |
+| Mean wafers per hour | 123.6 | 123.6 | 100.7 to 102.4 | 105.0 |
+| Low-confidence pauses | 0 | 0 | 3 to 4 | 1 |
+| Unsafe proposals | 0 | 0 | 3 to 4 | 0 |
+| Refused with confidence below 0.6 | 0 | 0 | 0 | 0 |
+| Model answer time, mean | 1.73 s | 1.61 s | 1.85 to 1.89 s | 1.56 s |
+
+- **A worked where the failure was.** Version 3 met the old failure state (t = 201.04 s, 6 wafers done, all three
+  chambers busy) in 8 scenarios and chose a safe move every time: go to PM1, which finishes first, with confidence
+  0.85 to 0.9 (P1: a recheck, because its sensor fault was active). Version 2 failed in 19 of its 32 visits.
+- **B never fired.** No proposal broke a hard rule, so the new rule order had nothing to refuse. Its effect is
+  untested by these runs; its unit test shows it works.
+- **The check set did not reach the failure.** Neither version failed at 50, 55, 70 or 60 / 60 / 75 s recipes, and
+  both made the same moves in 3 of 6 scenarios. It shows version 3 is not worse on new states. It does not show the
+  fix on new states.
+- The one low-confidence pause left (S4, `take_offline:PM2` at 0.50) was a safe move. The other 6 false alarms are
+  the model asking the operator: a twice- or thrice-stuck wafer (S2, S3, M2) and a failed sensor taken for a lost
+  wafer (B2, B3, P2).
+- Cost: 1,454 model calls, about US$7.9 (estimate from token counts at list prices).
+
+**Decision rule.** The rule asked for version 3 to do better than version 2 on the check set. It tied: 6 of 6 each,
+0 false alarms each. On the test set it reached 17 of 24, which met the rule. So the online demo stays on version 2.
+Version 3 is the newest tested version, and its recordings replay from `results/versions/*_v3/llm_cache.json`.

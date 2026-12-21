@@ -1,12 +1,14 @@
 # Known limits
 
-Status: 2026-12-20.
+Status: 2026-12-21.
 
 ## What was not tested
 
 - **No real hardware.** Robot, chambers and sensors are simulated (`wafer_sim/cluster.py` plus the fault layer in
   `wafer_agent/env.py`).
-- **The prompt was changed once after seeing a test scenario.** The first live run of S2 showed the agent calling
+- **The prompt was changed after seeing test scenarios: once for version 2, again for version 3.** Version 3's
+  change came from reading version 2's failures on the 24 test scenarios, so its test-set score is optimistic too;
+  6 new check scenarios were added for it (`docs/v3-test-plan.md`). For version 2: the first live run of S2 showed the agent calling
   the operator for a stuck wafer. Four facts about faults were then added to the system prompt (for example: a
   stuck wafer is not damaged and a later pick may free it). The scenarios used to tune and to test are the same
   24, so the result is optimistic for unseen fault types. The first recording is kept in
@@ -16,12 +18,14 @@ Status: 2026-12-20.
   stuck-wafer scenarios S1 to S3 swing by 13 to 18 wafers per hour (standard deviation), so nothing can be said
   about them per scenario. The published run in `results/` is the best of the four, not a typical one. The
   repeats were made after the published run and with the same prompt; no run was dropped.
-- **A repeated model failure.** In one state (all chambers busy, t = 201 s) the model returned an action it called
-  not allowed in its own reason, or no usable answer, in 19 of 32 visits over 4 runs. It also happens in the
-  no-fault scenario N1 (3 of 4 runs). The guardrail catches it as low confidence and pauses the tool, which is
-  safe but costs 120 s. The cause is not known. One guess, not tested: the answer format asks for the action
-  before the reason, so the model commits to an action and then argues against it. The prompt was not changed to
-  remove this, because that would be tuning on the test set again.
+- **A repeated model failure in version 2.** In one state (all chambers busy, t = 201 s) the model returned an
+  action it called not allowed in its own reason, or no usable answer, in 19 of 32 visits over 4 runs. It also
+  happens in the no-fault scenario N1 (3 of 4 runs). The guardrail catches it as low confidence and pauses the
+  tool, which is safe but costs 120 s. The guess from session 3: the answer format asks for the action before the
+  reason, so the model commits to an action and then argues against it. Version 3 asks for the reason first and
+  chose a safe move in all 8 of its visits to that state (`docs/v3-test-plan.md`). That is one run, on the test set
+  the change was chosen from; the 6 new check scenarios never reached the state, so the fix is not shown on new
+  states.
 - **Dual-arm robot and serial flow** exist in the simulator and are not covered by the agent environment.
 - **Load-lock cycling** (venting, lot exchange, pump-down) is left out: 12 wafers fit in the two load locks.
 
