@@ -1,4 +1,5 @@
-"""Build the one-file simulator page docs/index.html from web/*.js, web/app.css and the parameter table.
+"""Build the one-file simulator page docs/sim.html from web/*.js, web/app.css and the parameter table.
+(docs/index.html is the start page since 2026-12-22, built by tools/build_start.py.)
 
 Runs the JS-vs-Python golden check first (tests/golden.py + web/check.mjs) and writes its result into the page.
 Usage: python web/build.py [--skip-check]
@@ -12,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
-OUT = ROOT / "docs" / "index.html"
+OUT = ROOT / "docs" / "sim.html"
 JS = ["physics.js", "plot.js", "view.js", "cad3d.js", "app.js", "studies.js", "cadtab.js"]
 
 
@@ -96,6 +97,9 @@ def main():
     init = f'\nwindow.PARITY = {json.dumps(par)};\nInteractiveApp.build();\nStudies.build();\n'
     html = html.replace("/*CSS*/", css).replace("/*PARAMS*/", json.dumps(table, separators=(",", ":")) + ";\nwindow.CAD_DATA = " + json.dumps(cdat, separators=(",", ":")))
     html = html.replace("<script>/*JS*/</script>", "<script>\n" + js.replace("</script", "<\\/script") + init + "</script>")
+    sys.path.insert(0, str(WEB))
+    import sitenav
+    html = sitenav.insert(html, "sim")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(html) / 1024:.0f} kB); parity: {par}")

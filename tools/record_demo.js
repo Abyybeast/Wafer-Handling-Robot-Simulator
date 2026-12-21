@@ -12,7 +12,7 @@ const TMP = fs.mkdtempSync(path.join(require("os").tmpdir(), "demo-"));
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 }, recordVideo: { dir: TMP, size: { width: 1600, height: 900 } } });
   const page = await ctx.newPage();
-  await page.goto("file://" + path.join(OUT, "index.html"));
+  await page.goto("file://" + path.join(OUT, "sim.html"));
   await page.addStyleTag({ content: "#cap{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(20,20,20,.82);color:#fff;font:600 17px Segoe UI,Arial;padding:7px 14px;border-radius:4px;z-index:99;max-width:90%;text-align:center}" });
   const cap = (t) => page.evaluate((t) => { let c = document.getElementById("cap"); if (!c) { c = document.createElement("div"); c.id = "cap"; document.body.append(c); } c.textContent = t; c.style.display = t ? "block" : "none"; }, t);
   const wait = (s) => page.waitForTimeout(s * 1000);
