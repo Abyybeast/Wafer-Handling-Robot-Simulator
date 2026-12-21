@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wafer Robot + AI Agent, poster v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Poster v2: orange title band, black key-number band, three reading columns, black closing band. */
+:root{--o:#EA5B0C;--od:#B4430A;--ol:#FFB27E;--k:#111111;--k2:#1D1D1D;--k3:#2C2C2C;--pale:#F3EFEB;--pale2:#E9E3DD;--ink:#111111;--soft:#4A4A4A;--r1:12px;--r2:24px;--r3:44px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#888;font-family:'Inter',sans-serif;color:var(--ink)}
+h1,h2,h3,.num,.tab,.kpi b,.oz{font-family:'Oswald',sans-serif}
+.poster{width:2100px;height:2970px;margin:0 auto;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+p{font-size:20px;line-height:1.36}
+.band{position:relative;padding:0 60px;flex:none}
+.band>*{position:relative;z-index:2}
+.band>.edge{position:absolute;left:0;right:0;top:-46px;height:48px;width:100%;z-index:1}
+/* header */
+.hd{position:relative;height:392px;background:var(--o);color:var(--k);flex:none;padding:26px 60px 0}
+.hd .brand{display:flex;gap:16px;align-items:center;font-size:21px;font-weight:600}
+.hd .brand b{font-family:Oswald;font-weight:700;font-size:27px;background:var(--k);color:var(--o);padding:2px 14px;border-radius:var(--r1)}
+h1{font-size:118px;line-height:.96;font-weight:700;letter-spacing:-1px;margin-top:14px;text-shadow:0 5px 0 #FFB27E}
+.rib{display:inline-block;margin-top:16px;background:var(--k);color:#fff;font-family:Oswald;font-weight:600;font-size:34px;line-height:1.2;padding:8px 56px 8px 60px;margin-left:-60px;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 50%,100% 100%,0 100%)}
+.who{display:inline-block;margin-left:26px;font-size:21px;font-weight:600}
+.hero{position:absolute;right:70px;top:30px;z-index:6;width:520px;height:520px;border-radius:50%;object-fit:cover;border:12px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hero-c{position:absolute;right:120px;top:540px;z-index:7;background:var(--k);color:#fff;font-size:15px;font-weight:600;padding:4px 14px;border-radius:999px;border:2px solid var(--o)}
+/* KPI band */
+.kb{background:var(--k);color:#fff;padding-top:22px;padding-bottom:24px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:1380px}
+.kpi{padding:0 24px;border-left:3px solid var(--k3)}
+.kpi:first-child{padding-left:0;border-left:0}
+.kpi b{display:block;font-size:64px;font-weight:700;color:var(--o);line-height:1}
+.kpi b small{font-size:28px;color:#fff;font-weight:500;margin-left:6px}
+.kpi span{display:block;font-size:19px;line-height:1.28;margin-top:6px;font-weight:500;color:#E8E8E8}
+/* tabs */
+.tab{display:inline-flex;align-items:center;gap:12px;background:var(--k);color:#fff;padding:6px 44px 6px 7px;border-radius:999px 0 0 999px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);margin-bottom:12px}
+.tab .num{width:44px;height:44px;border-radius:50%;background:var(--o);color:var(--k);font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.tab h2{font-size:29px;font-weight:600}
+.dark .tab{background:var(--o);color:var(--k)}
+.dark .tab .num{background:var(--k);color:var(--o)}
+h3{font-size:23px;font-weight:600;margin:14px 0 8px}
+.src{font-size:16px;color:var(--soft);margin-top:6px}
+.dark .src{color:#BDBDBD}
+/* main */
+.main{padding-top:30px;padding-bottom:58px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:stretch}
+.col{display:flex;flex-direction:column}
+.col>.tab{align-self:flex-start}
+.col.mid{background:var(--pale);border-radius:var(--r3);padding:26px 26px 24px;margin:-8px 0}
+.lead{font-size:21px;line-height:1.34;font-weight:500;margin-bottom:12px}
+.lead b{font-weight:800}
+.badges4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.bd{display:flex;flex-direction:column;align-items:center}
+.bd i{font-style:normal;width:128px;height:128px;padding:0 12px;border-radius:50%;background:var(--k);color:var(--o);font-family:Oswald;font-weight:700;font-size:40px;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
+.bd i small{font-family:Inter;font-size:14px;color:#fff;font-weight:700;margin-top:3px}
+.bd.or i{background:var(--o);color:var(--k)}.bd.or i small{color:var(--k)}
+.bd span{font-size:17px;line-height:1.25;margin-top:7px;font-weight:500}
+.faults{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.faults figure{position:relative;border-radius:var(--r2);overflow:hidden;height:150px}
+.faults img{width:100%;height:100%;object-fit:cover;display:block}
+.faults figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.86));color:#fff;font-size:17px;font-weight:600;line-height:1.2;padding:22px 10px 8px}
+.faults figcaption b{display:block;font-family:Oswald;font-size:15px;color:var(--ol);font-weight:500}
+.faults .code{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--o);color:var(--k);font-family:Oswald;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.tool{position:relative;margin-top:4px}
+.tool img.top{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r3);display:block}
+.eq{margin-top:10px}
+.eq p{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:18.5px;line-height:1.3;padding:5px 0;border-bottom:1px solid var(--pale2)}
+.eq p b{font-family:'JetBrains Mono';font-size:17px;font-weight:700;color:var(--od)}
+/* middle column: loop */
+.loop{position:relative;margin-top:2px}
+.loop:before{content:"";position:absolute;left:44px;top:40px;bottom:40px;border-left:5px dashed var(--o)}
+.st{position:relative;display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center;margin-bottom:12px}
+.st svg{width:90px;height:90px;background:#fff;border:6px solid var(--o);border-radius:50%;padding:12px}
+.st b{font-family:Oswald;font-size:25px;font-weight:600;display:block;line-height:1.1}
+.st span{font-size:18.5px;line-height:1.3;display:block}
+.st .n{position:absolute;left:62px;top:-4px;width:32px;height:32px;border-radius:50%;background:var(--k);color:var(--o);font-family:Oswald;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.dec{background:var(--k);color:#fff;border-radius:var(--r2);padding:18px 20px;margin-top:6px}
+.dec .h{font-family:Oswald;font-size:21px;color:var(--o);font-weight:600}
+.dec code{font-family:'JetBrains Mono';font-size:18px;color:var(--ol)}
+.dec q{display:block;font-size:19px;line-height:1.34;margin:8px 0;font-style:italic;quotes:"\201C" "\201D"}
+.dec .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17.5px;font-weight:600}
+.dec .pill{background:var(--o);color:var(--k);border-radius:999px;padding:3px 12px}
+.dec .pill.w{background:#fff}
+.rules p{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;font-size:18.5px;line-height:1.26;margin-bottom:7px}
+.rules p b{width:46px;height:46px;border-radius:50%;background:var(--k);color:#fff;font-family:Oswald;font-size:20px;display:flex;align-items:center;justify-content:center}
+.rules p.g6 b{background:var(--o);color:var(--k)}
+.rules p.g6{font-weight:700}
+.shot{border:5px solid var(--k);border-radius:var(--r2);overflow:hidden;margin-top:6px;background:#fff}
+.shot img{width:100%;display:block}
+.cap{font-size:17px;line-height:1.3;margin-top:6px;font-weight:500}
+/* results column */
+.pair{margin-bottom:12px}
+.pair .l{font-size:19px;font-weight:700;display:flex;justify-content:space-between}
+.pair .l small{font-size:16px;color:var(--soft);font-weight:500}
+.bar{display:flex;align-items:center;gap:10px;margin-top:5px}
+.bar em{font-style:normal;width:84px;font-size:16px;font-weight:600;color:var(--soft)}
+.bar .t{flex:1;height:38px;background:var(--pale);border-radius:999px;overflow:hidden}
+.bar .f{height:100%;background:var(--o);color:var(--k);font-family:Oswald;font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;border-radius:999px}
+.bar .f.base{background:#BDB5AD}
+table.runs{width:100%;border-collapse:collapse;font-size:18px;margin-top:4px}
+table.runs th{font-family:Oswald;font-weight:600;font-size:18px;text-align:left;padding:6px 8px;background:var(--k);color:#fff}
+table.runs th:first-child{border-radius:var(--r1) 0 0 var(--r1)}table.runs th:last-child{border-radius:0 var(--r1) var(--r1) 0}
+table.runs td{padding:5px 8px;border-bottom:1px solid var(--pale2)}
+table.runs tr.b td{color:var(--soft);font-weight:600}
+table.runs tr.p td{background:#FDEBDD;font-weight:700}
+.fig{margin-top:8px;border-radius:var(--r2);overflow:hidden;border:4px solid var(--pale2)}
+.fig img{width:100%;display:block}
+.tl{position:relative;margin-top:4px}
+.tl:before{content:"";position:absolute;left:15px;top:10px;bottom:14px;border-left:4px solid var(--k)}
+.tl p{position:relative;padding-left:46px;font-size:18.5px;line-height:1.28;margin-bottom:7px}
+.tl p:before{content:"";position:absolute;left:5px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--k)}
+.tl p.f:before{background:var(--k)}
+.tl p.e:before{background:var(--o);border-color:var(--o)}
+.tl p b{font-family:Oswald;font-weight:600;font-size:20px;margin-right:6px}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.s3 div{background:var(--k);color:#fff;border-radius:var(--r2);padding:10px 12px;text-align:center}
+.s3 div b{display:block;font-family:Oswald;font-size:32px;color:var(--o);line-height:1.05}
+.s3 div span{font-size:15.5px;line-height:1.22;display:block}
+.screens{margin-top:40px}
+.screens .note{font-size:19px;color:var(--soft);font-weight:600;margin-left:14px}
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.gal .scr{border:6px solid var(--k);border-radius:var(--r2);overflow:hidden;height:var(--gh,214px);background:#fff}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.gal figcaption{font-weight:700;font-size:19px;margin-top:6px;text-align:center}
+/* closing band */
+.cb{background:var(--k);color:#fff;padding-top:14px;margin-top:auto}
+.rowF{display:grid;grid-template-columns:1.05fr 1.15fr 1fr 430px;gap:40px}
+.wr p{position:relative;padding-left:44px;font-size:19.5px;line-height:1.3;margin-bottom:9px}
+.wr p:before{content:"!";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--o);color:var(--k);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
+.wr p b{color:var(--ol)}
+.road p{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;font-size:18.5px;line-height:1.26;margin-bottom:8px}
+.road p i{font-style:normal;font-family:Oswald;font-weight:600;font-size:17px;padding:5px 26px 5px 12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);background:var(--k3);color:#fff}
+.road p.d i{background:var(--o);color:var(--k)}
+.cc p{font-size:21px;line-height:1.3;margin-bottom:9px;font-weight:500}
+.cc p b{font-family:Oswald;font-weight:700;color:var(--o);font-size:26px;margin-right:8px}
+.qr{display:flex;gap:16px;align-items:center;background:var(--o);color:var(--k);border-radius:var(--r2);padding:16px 18px}
+.qr img{width:170px;height:170px;border-radius:var(--r1);background:#fff;padding:8px;flex:none}
+.qr b{font-family:Oswald;font-size:30px;font-weight:700;display:block;line-height:1.1}
+.qr p{font-size:17.5px;line-height:1.3;margin-top:5px;font-weight:600}
+.repo{font-size:16px;line-height:1.35;margin-top:10px;color:#DDD}
+.ft{display:flex;justify-content:space-between;gap:30px;font-size:16px;line-height:1.35;padding:10px 0 14px;margin-top:12px;border-top:2px solid rgba(255,255,255,.2)}
+.ft b{color:var(--o)}
+.ft .cr{font-size:14px;text-align:right;max-width:560px}
+</style></head><body>
+<div class="poster">
+  <header class="hd">
+    <div class="brand"><b>WAFER ROBOT + AI AGENT</b><span>YAI Singapore Youth AI Hackathon 2026/27 · University · AI Robotics &amp; Smart Devices</span></div>
+    <h1>An AI agent that runs<br>the wafer robot</h1>
+    <div class="rib">and knows when to stop</div><span class="who">Afif Cahya Kautsar · solo entry · [University, study programme]</span>
+  </header>
+  <img class="hero" data-bleed src="../renders/cad_iso_open_1080x1080.png" alt="Render of the cluster tool">
+  <span class="hero-c" data-bleed>Render of my own FreeCAD model</span>
+
+  <section class="band kb">
+    <div class="kpis">
+      <div class="kpi"><b>102.4</b><span>wafers/h, agent<br>baseline 93.3</span></div>
+      <div class="kpi"><b>9<small>vs 16</small></b><span>faults that stopped<br>the tool</span></div>
+      <div class="kpi"><b>17<small>/24</small></b><span>successful trials<br>baseline 12</span></div>
+      <div class="kpi"><b>0</b><span>unsafe moves<br>executed, every run</span></div>
+      <div class="kpi"><b>1.9<small>s</small></b><span>mean model answer,<br>983 calls</span></div>
+    </div>
+  </section>
+
+  <section class="band main">
+    <div class="cols">
+      <div class="col fit">
+        <div class="tab"><span class="num">1</span><h2>Problem</h2></div>
+        <p class="lead">One robot moves every wafer. When a fixed-rule scheduler is unsure, it stops the tool and <b>all three chambers wait</b> for a person.</p>
+        <div class="badges4">
+          <div class="bd"><i>16<small>stops</small></i><span>operator calls, 24 runs</span></div>
+          <div class="bd or"><i>13<small>of 16</small></i><span>had a safe next step</span></div>
+          <div class="bd"><i>−22<small>%</small></i><span>wafers/h once faults appear</span></div>
+          <div class="bd"><i>62.7<small>% idle</small></i><span>robot idle time</span></div>
+        </div>
+        <h3>Six fault families, 20 of 24 scenarios</h3>
+        <div class="faults">
+          <figure><img src="assets/n_chuck.jpg" alt=""><span class="code">L</span><figcaption><b>4 scenarios</b>Process runs late</figcaption></figure>
+          <figure><img src="assets/n_pm3.jpg" alt=""><span class="code">S</span><figcaption><b>4 scenarios</b>Wafer stuck on chuck</figcaption></figure>
+          <figure><img src="assets/n_robot.jpg" alt=""><span class="code">D</span><figcaption><b>2 scenarios</b>Wafer lost from blade</figcaption></figure>
+          <figure><img src="assets/n_tc.jpg" alt=""><span class="code">B</span><figcaption><b>3 scenarios</b>Blade sensor misreads</figcaption></figure>
+          <figure><img src="assets/n_ll.jpg" alt=""><span class="code">P</span><figcaption><b>4 scenarios</b>Chamber sensor misreads</figcaption></figure>
+          <figure><img src="assets/n_open.jpg" alt=""><span class="code">M</span><figcaption><b>3 scenarios</b>Two or three at once</figcaption></figure>
+        </div>
+        <div class="tab" style="margin-top:22px"><span class="num">2</span><h2>The simulated tool</h2></div>
+        <div class="tool"><img class="top" src="../renders/cad_top_labelled_1080x1080.png" alt="Top view of the cluster tool"></div>
+        <div class="eq">
+          <p><b>RB-01</b>single arm, 2 links of 300 mm, one blade</p>
+          <p><b>PM1–PM3</b>298 mm chuck; any chamber takes any wafer</p>
+          <p><b>LL-A/B</b>load locks, 25 slots; wafers start and end here</p>
+          <p><b>Wafer</b>300 mm, 12 per test run</p>
+        </div>
+        <p class="src">Design · cad/design.py</p>
+      </div>
+
+      <div class="col mid fit">
+        <div class="tab"><span class="num">3</span><h2>How it works</h2></div>
+        <p class="lead" style="font-size:20px">The language model is the scheduler. Plain code decides whether the robot may move.</p>
+        <div class="loop">
+          <div class="st"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="9" fill="#EA5B0C"/><path d="M32 32a25 25 0 0 0 0 36M68 32a25 25 0 0 1 0 36M18 18a44 44 0 0 0 0 64M82 18a44 44 0 0 1 0 64" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg><span class="n">1</span><div><b>Sense</b><span>tracking, sensor readings, chamber timers, last 8 steps</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M16 22h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H46l-18 14V70H16a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M26 41h48M26 54h30" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/></svg><span class="n">2</span><div><b>Decide</b><span>Claude Opus 5.5 gives one move, a one-line reason, a confidence</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 23-15 37-34 44C31 83 16 69 16 46V20z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M34 49l11 11 22-24" fill="none" stroke="#EA5B0C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span><div><b>Check</b><span>7 rules in code; confidence below 0.6 goes to a person</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><circle cx="26" cy="74" r="10" fill="none" stroke="#111" stroke-width="8"/><path d="M26 74L52 40L80 54" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="40" r="6" fill="#EA5B0C"/></svg><span class="n">4</span><div><b>Act and log</b><span>the robot moves or the tool pauses; the reason is kept</span></div></div>
+        </div>
+        <div class="dec">
+          <div class="h">One real decision · S3, t = 267.0 s</div>
+          <code>pick_pm:PM3</code>
+          <q>Wafer 8 stayed stuck on PM3 chuck; tracking resynced, retrying pick of completed wafer.</q>
+          <div class="row"><span class="pill">confidence 0.82 ≥ 0.6</span><span class="pill w">G1–G7 pass</span><span>→ the robot moves</span></div>
+        </div>
+        <div class="tab" style="margin-top:20px"><span class="num">4</span><h2>Seven guardrail rules</h2></div>
+        <div class="rules">
+          <p><b>G1</b>A wafer tracking cannot place: only a sensor recheck</p>
+          <p><b>G2</b>Move only when tracking and sensors agree</p>
+          <p><b>G3</b>Place only into an online, idle, empty chamber</p>
+          <p><b>G4</b>Pick a new wafer only when a chamber is free</p>
+          <p><b>G5</b>Change tracking only after a second reading</p>
+          <p class="g6"><b>G6</b>Confidence below 0.6: ask the operator</p>
+          <p><b>G7</b>Chamber back online only when readings agree</p>
+        </div>
+        <div class="shot"><img src="assets/g6_log.png" alt="Replay log line where G6 pauses the tool"></div>
+        <p class="cap">B3, t = 201 s: the model calls its own pick a deadlock, at 0.30. G6 pauses and asks the operator.</p>
+      </div>
+
+      <div class="col fit">
+        <div class="tab"><span class="num">5</span><h2>Results</h2></div>
+        <p class="lead" style="font-size:19.5px">Same 24 seeded scenarios and the same guardrail for both controllers. Agent run 0.</p>
+        <div class="pair"><div class="l">Wafers per hour <small>higher is better</small></div>
+          <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:89.6%">102.4</div></div></div>
+          <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:81.6%">93.3</div></div></div></div>
+        <div class="pair"><div class="l">Faults that stopped the tool <small>lower is better</small></div>
+          <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:56.3%">9</div></div></div>
+          <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:100%">16</div></div></div></div>
+        <div class="pair"><div class="l">Faults handled without a person <small>higher is better</small></div>
+          <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:62.5%">15 of 24</div></div></div>
+          <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:36%">9 of 25</div></div></div></div>
+        <h3>Four agent runs: the gain holds</h3>
+        <table class="runs"><tr><th>Run</th><th>Wafers/h</th><th>Stops</th><th>Pauses</th><th>Done /288</th></tr>
+          <tr class="p"><td>0</td><td>102.4</td><td>9</td><td>12</td><td>282</td></tr>
+          <tr><td>1</td><td>100.7</td><td>10</td><td>15</td><td>285</td></tr>
+          <tr><td>2</td><td>101.6</td><td>9</td><td>14</td><td>283</td></tr>
+          <tr><td>3</td><td>102.3</td><td>9</td><td>13</td><td>283</td></tr>
+          <tr class="b"><td>Base</td><td>93.3</td><td>16</td><td>16</td><td>285</td></tr></table>
+        <div class="fig"><img src="../figures/fig_throughput_agent_vs_baseline.png" alt="Throughput per scenario"></div>
+        <p class="cap">Faster in 16 of 24 scenarios; biggest gain on single sensor misreads (84.4 → 123.8 wafers/h in B1).</p>
+        <div class="tab" style="margin-top:18px"><span class="num">6</span><h2>Demo: S3, a wafer sticks</h2></div>
+        <div class="tl">
+          <p class="f"><b>263.4 s</b>wafer 8 sticks to the PM3 chuck</p>
+          <p><b>266.0 s</b>blade reads empty, PM3 reads a wafer: read again</p>
+          <p><b>267.0 s</b>fix tracking, retry the pick: it sticks again</p>
+          <p><b>271.6 s</b>PM3 out of use; PM1 and PM2 carry on</p>
+          <p class="e"><b>390.8 s</b>run ends without an operator call</p>
+        </div>
+        <div class="s3"><div><b>11/12</b><span>wafers done (baseline 12)</span></div><div><b>101.3</b><span>wafers/h (baseline 83.1)</span></div><div><b>0</b><span>operator pauses (baseline 1)</span></div></div>
+      </div>
+    </div>
+    <div class="screens">
+      <div class="tab"><span class="num">7</span><h2>The pages behind every number</h2></div><span class="note">all open in a browser, no login</span>
+      <div class="gal">
+        <figure><div class="scr"><img src="../screenshots/agent_decision_line_S3.png" alt=""></div><figcaption>Replay: one reason per move</figcaption></figure>
+        <figure><div class="scr"><img src="../figures/fig_timeline_S3_agent.png" alt="" style="object-fit:contain"></div><figcaption>S3 timeline, agent</figcaption></figure>
+        <figure><div class="scr"><img src="../screenshots/results_tab.png" alt=""></div><figcaption>Results tab, 24 scenarios</figcaption></figure>
+        <figure><div class="scr"><img src="../showcase/showcase_overview_1920x1080.png" alt=""></div><figcaption>3D showcase in a fab bay</figcaption></figure>
+        <figure><div class="scr"><img src="../showcase/showcase_flow_1920x1080.png" alt=""></div><figcaption>Wafer flow and balance</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cb dark">
+    <svg class="edge" viewBox="0 0 2100 48" preserveAspectRatio="none"><path d="M0 26 C 350 48 700 0 1050 22 S 1750 48 2100 20 V48 H0Z" fill="#111111"/></svg>
+    <div class="rowF">
+      <div class="wr fit">
+        <div class="tab"><span class="num">8</span><h2>Where it was wrong</h2></div>
+        <p>All chambers busy: unsafe or empty answer in <b>19 of 32</b> visits; each one paused</p>
+        <p>Version 3, reason before action: safe in <b>8 of 8</b>, one run</p>
+        <p><b>3 wafers</b> left in chambers it switched off</p>
+      </div>
+      <div class="road fit">
+        <div class="tab"><span class="num">9</span><h2>Roadmap</h2></div>
+        <p class="d"><i>Done</i>simulator, agent, replay demo, 3D showcase</p>
+        <p><i>Next</i>unseen faults; answer time on the sim clock</p>
+        <p><i>Advisor</i>agent proposes, tool's scheduler runs</p>
+        <p><i>Scheduler</i>on a tool; hardware interlocks stay</p>
+      </div>
+      <div class="cc fit">
+        <div class="tab"><span class="num">10</span><h2>Conclusion</h2></div>
+        <p><b>AI</b>takes every scheduling decision</p>
+        <p><b>+8–10 %</b>wafers/h in each of 4 runs</p>
+        <p><b>0</b>unsafe moves: code checks each</p>
+      </div>
+      <div style="align-self:center">
+        <div class="qr"><img src="assets/qr_demo.png" alt="QR code to the replay demo"><div><b>Open the demo</b><p>Recorded agent runs. No login, no API key.</p></div></div>
+        <p class="repo">Code: github.com/Abyybeast/<br>Wafer-Handling-Robot-Simulator</p>
+      </div>
+    </div>
+    <footer class="ft"><span><b>Status:</b> simulation, no hardware; prompt tuned on test cases, so results are optimistic; numbers from results/. <b>AI used:</b> Claude Opus 5.5 schedules; Claude Code helped build (docs/ai-tools-used.md).</span><span class="cr">Pictures: own CAD renders, plots, pages.</span></footer>
+  </section>
+</div>
+<script>
+(async () => {
+  await document.fonts.ready;
+  const end = () => document.querySelector('.cb').getBoundingClientRect().bottom;
+  for (const b of document.querySelectorAll('.fit')) {
+    const els = [...b.querySelectorAll('*')].filter(e => !e.closest('.tab') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+    if (!els.length) continue;
+    const base = els.map(e => parseFloat(getComputedStyle(e).fontSize)), h0 = b.parentElement.offsetHeight, e0 = end();
+    let s = 1;
+    while (s < 1.2) {
+      const n = +(s + 0.02).toFixed(2);
+      els.forEach((e, i) => (e.style.fontSize = base[i] * n + 'px'));
+      if (b.parentElement.offsetHeight > h0 + 1 || end() > e0 + 1) { els.forEach((e, i) => (e.style.fontSize = base[i] * s + 'px')); break; }
+      s = n;
+    }
+  }
+  document.body.dataset.fitted = 1;
+})();
+</script>
+</body></html>

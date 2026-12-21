@@ -1,0 +1,7 @@
+scenario,group,title,policy,status,wafers,done,scrapped,held,makespan_s,wph,robot_idle_s,robot_idle_pct,operator_time_s,faults,recovered,contained,needed_operator,operator_pauses,avoidable_pauses,wrong_decisions,tracking_matches_truth,decisions,llm_calls
+X1,check,"Equal recipes, 50 s",agent,complete,12,12,0,0,308.3,140.12,142.7,46.3,0.0,0,0,0,0,0,0,0,True,49,37
+X2,check,"Equal recipes, 70 s",agent,complete,12,12,0,0,388.3,111.25,222.7,57.4,0.0,0,0,0,0,0,0,0,True,52,40
+X3,check,"Near-equal recipes, 60 / 60 / 75 s",agent,complete,12,12,0,0,393.9,109.67,228.7,58.1,0.0,0,0,0,0,0,0,0,True,50,38
+X4,check,"Wafer sticks once, 50 s recipes",agent,complete,12,12,0,0,312.5,138.25,144.3,46.2,0.0,1,1,0,0,0,0,0,True,52,40
+X5,check,"Blade sensor misreads twice, 70 s recipes",agent,complete,12,12,0,0,390.3,110.68,224.7,57.6,0.0,1,1,0,0,0,0,0,True,54,42
+X6,check,"Chamber sensor reads empty once, 55 s recipes",agent,complete,12,12,0,0,328.3,131.59,162.7,49.6,0.0,1,1,0,0,0,0,0,True,50,38

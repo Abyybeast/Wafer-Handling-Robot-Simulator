@@ -14,6 +14,10 @@ Rules:
   G5  Tracking is changed to match the sensors only after the sensors were read a second time.
   G6  A decision with confidence below CONF_MIN is not executed; the operator is asked.
   G7  A chamber comes back online only when tracking and its sensor agree.
+
+Order: by default G6 comes before G1 to G5 and G7 (agent version 2). With rules_first=True (agent version 3) the
+hard rules come first and G6 last, so an unsafe proposal made with low confidence is refused and the policy asked
+again, instead of stopping the tool.
 """
 from __future__ import annotations
 
@@ -33,7 +37,7 @@ def _free(c):
     return c["online"] and c["tracked_wafer"] is None and not c["sensor_present"] and c["process"] == "idle"
 
 
-def check(obs, actions, decision) -> Verdict:
+def check(obs, actions, decision, rules_first=False) -> Verdict:
     aid = decision.get("action")
     if aid not in {a["id"] for a in actions}:
         return Verdict("block", "G0", f"'{aid}' is not one of the listed actions")
@@ -43,8 +47,16 @@ def check(obs, actions, decision) -> Verdict:
     conf = decision.get("confidence")
     if conf is None or not 0.0 <= float(conf) <= 1.0:
         return Verdict("block", "G6", "confidence must be a number from 0 to 1")
+    low = None
     if float(conf) < CONF_MIN:
-        return Verdict("pause", "G6", f"confidence {float(conf):.2f} for '{aid}' is below {CONF_MIN:.2f}")
+        low = Verdict("pause", "G6", f"confidence {float(conf):.2f} for '{aid}' is below {CONF_MIN:.2f}")
+        if not rules_first:
+            return low
+    return _rules(obs, kind, arg) or low or Verdict("allow")
+
+
+def _rules(obs, kind, arg):
+    """G1 to G5 and G7: the verdict of the first rule that refuses or pauses the action, else None."""
     ch = {c["name"]: c for c in obs["chambers"]}
     rb = obs["robot"]
     if (obs["unaccounted_wafers"] or obs["unidentified_at"]) and kind != "recheck":
@@ -65,4 +77,4 @@ def check(obs, actions, decision) -> Verdict:
         return Verdict("block", "G5", "read the sensors again before trusting them over tracking")
     if kind == "bring_online" and (ch[arg]["tracked_wafer"] is not None) != ch[arg]["sensor_present"]:
         return Verdict("block", "G7", f"tracking and the {arg} sensor still disagree")
-    return Verdict("allow")
+    return None

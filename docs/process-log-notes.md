@@ -282,6 +282,131 @@ Open
 - A narrated demo video of the agent, if the competition asks for one.
 - Pushing these commits, merging pull request 7 and turning on GitHub Pages wait for my go-ahead.
 
+## 2026-12-21, session 8: move to the AI Robotics & Smart Devices track
+
+Checked
+- The official rules on yai.sg. The project senses (wafer sensors, tracking, chamber timers), decides (the model) and
+  acts (the robot), which the FAQ places in AI Robotics. The University minimum there: a one-page design note, a test
+  plan written before testing with 20 or more trials against a non-AI version, a fail-safe, safety notes, known
+  limits, at least 3 versions, a process log of 5 or more entries, an intro and a demo.
+- The test plan date: written in session 1 and committed with `wafer_agent/scenarios.py` at 19:21 on 2026-12-20,
+  before any agent run (first agent results at 21:09).
+- The 15 low-confidence answers in the all-chambers-busy state over the 4 runs. All of them are the same state
+  (t = 201.04 s, 6 wafers done, 24 / 42.9 / 61 s left in PM1 / PM2 / PM3) and the same action, `pick_ll:LL-B`, while
+  the reason in the same answer says that move would deadlock and names the right one (wait, or go to PM1). The JSON
+  asks for the action before the reason, so the action is written before the reasoning.
+- The guardrail checks confidence (G6) before the deadlock rule (G4), so these answers pause the tool instead of being
+  refused and asked again.
+
+Decided
+- Move to AI Robotics & Smart Devices (my decision). I still have to email the organisers with my team code by
+  2 Jan 2027.
+- Count each scenario run as one trial: 24 baseline trials and 96 agent trials. A trial succeeds when the lot
+  finishes, no wafer is scrapped except one a planted drop fault threw off the blade, there is no wrong decision,
+  tracking matches the truth and there is no false alarm (avoidable pause). Response time: the model's answer time
+  against the plain-code rule's.
+- The versions so far: the baseline (non-AI), agent v1 (the first prompt, S2 only), agent v2 (four fault facts,
+  published run and 3 repeats). A v3 aimed at the all-chambers-busy failure comes next; I choose the fix.
+
+Failed
+- My first success rule failed D1 and D2 for both controllers, because the wafer the drop fault throws off is
+  scrapped. That wafer is the planted fault, not a controller error, so it is allowed now.
+- G3 and G7 had no direct test. G3 cannot be reached through the action list (a busy chamber is not offered), so its
+  test builds the state by hand; it is a backstop.
+
+Changed
+- New: `docs/design-note.md` (one page when printed), `docs/safety-and-versions.md`, `wafer_agent/trials.py`, `results/trials.md`, `results/trials.csv`, two tests in
+  `tests/test_agent_env.py` (176 tests).
+- Track label in the deck (cover, contents, slide 20), `docs/project-intro.md`, the showcase page and its source,
+  `presentation-assets/slides-outline.md`, `tools/make_submission.py` and `wafer_agent/__init__.py`.
+- Deck: the loop reads Sense, Decide, Check, Act; slide 13 shows successful trials (12, 17, 15 to 17 of 24) and calls
+  avoidable pauses false alarms. Intro: the loop, the test plan date and the trials table. Package: the design note,
+  the trials files and the online links.
+- Numbers: baseline 12 of 24 successful trials (50 %), 13 false alarms, 7 µs per decision; agent 65 of 96 (68 %),
+  9 to 12 false alarms per run, 1.87 s per model answer over 3,951 calls.
+
+Open
+- Choose the v3 fix and approve its API cost; test it on new scenarios outside the test set first.
+- Send the track-change email.
+- Merge `yai-agent` into `main` again so the online showcase shows the new track label.
+
+## 2026-12-21, session 9: agent version 3
+
+Decided
+- Version 3 gets two changes, out of the four options Claude Code proposed (my choice): A, the answer gives the
+  reason before the action; B, the guardrail checks its hard rules (G1 to G5, G7) before the confidence rule G6.
+  Not chosen: effort medium (slower, costlier) and a prompt fact about the all-busy state (a recipe for one state).
+- Budget: about 1,500 model calls, about US$9 (my approval).
+- The test plan `docs/v3-test-plan.md` was written and committed (f8bdd26) before any version-3 run. It adds a check
+  set of 6 new scenarios (X1 to X6, recipe times 50, 55, 70 and 60 / 60 / 75 s), because the fix was chosen from
+  version 2's failures on the test set. The demo switches to version 3 only if it beats version 2 on the check set.
+- Version 2 stays selectable and replays unchanged: the system prompt is part of the cache key, so version 3 has its
+  own answers, and the guardrail order is a switch. A refused proposal still counts as a wrong decision.
+
+Checked
+- Replaying the published version-2 run with the new code gives identical metrics in all 24 scenarios.
+- Version 2's 4 runs, replayed from their caches: 15 low-confidence pauses, all of them unsafe proposals; no
+  proposal was ever refused.
+
+Result (`results/versions/compare.md`)
+- Check set, one run each: version 2 and version 3 both 6 of 6 successful, 0 pauses, 0 unsafe proposals, 123.6
+  wafers/h (baseline 4 of 6, 2 false alarms). Same moves in 3 of 6 scenarios.
+- Test set, one run of version 3: 17 of 24 successful, 7 false alarms, 0 wrong decisions, 0 unsafe proposals, 105.0
+  wafers/h, 1.56 s per answer. Version 2 over 4 runs: 15 to 17, 9 to 12, 0, 3 to 4, 100.7 to 102.4, 1.87 s.
+- In the old failure state (t = 201.04 s, all chambers busy) version 3 chose a safe move in 8 of 8 visits (go to
+  PM1, confidence 0.85 to 0.9); version 2 failed in 19 of 32.
+- Cost: 1,454 model calls, about US$7.9 (estimate from token counts).
+
+Failed
+- The check set never reached the all-chambers-busy failure, for either version. So it shows version 3 is not
+  worse on new states, but not that the fix works on them.
+- Change B never fired: with A in place, no proposal broke a rule. Its effect on a real run is untested.
+- By my own rule the demo stays on version 2: version 3 tied, and the rule asked for better on the check set.
+
+Changed
+- `wafer_agent/agent.py` (versions v2 and v3, cache-write tokens counted), `wafer_agent/guardrail.py` (`rules_first`),
+  `wafer_agent/runner.py`, `wafer_agent/scenarios.py` (check set), new `wafer_agent/versions.py`, `wafer_agent/live.py`
+  (`--version`), `wafer_agent/trials.py` (v3 rows, the check set), 9 new tests (185 pass).
+- `results/versions/` (runs, caches, `compare.md`), `results/trials.md` (162 trials), the versions table, the
+  design note, known limits, the intro, `docs/ai-tools-used.md`, deck slides 12, 17, 18 and 19, the slide outline
+  and the package README.
+
+Open
+- More runs of version 3, and states it has not met, before any claim about it.
+- Push, then merge `yai-agent` into `main` again.
+
+## 2026-12-21, session 10: competition poster
+
+Decided
+- One A-ratio poster (2100 x 2970 px, prints A2 to A0) built as HTML with the `competition-poster-builder` skill,
+  in the deck's orange, black and white with Oswald and Inter. The YAI rules ask for no poster, so it is extra
+  material for the presentation, not a required item.
+- Eight numbered sections: problem, the simulated tool, how it works (sense, decide, check, act, log, and G1 to G7),
+  results, the S3 demo, roadmap, conclusion, where it was wrong. Every number is copied from the deck, which takes
+  it from `results/`. Only the project's own CAD renders, plots and page screenshots are used; no outside photos.
+- The questions and objectives blocks were cut to fit the sheet and to stay near 500 words.
+
+Failed
+- The first render ran 897 px past the sheet with 739 words. The road icons also covered the step labels: the CSS
+  rule for the road's background curve matched every `svg` inside the road, the icons included.
+- The dashed orbit of the tool diagram crossed two node labels, the "+8-10 %" badge spilled out of its circle, and
+  the rule cards touched the wave below them. All fixed after looking at zoomed crops.
+
+Changed
+- New: `presentation-assets/poster/poster.html` and its pictures in `assets/`. Exports in
+  `presentation-assets/poster/export/` (git-ignored): PNG 4200 x 5940 px and a one-page PDF.
+- Checks: render script reports 0 issues, 510 body words, smallest text 14 px (credits); the PDF rendered back to
+  an image matches the PNG.
+
+Open
+- University and study programme are still a placeholder on the poster.
+- The QR code points to the replay page; scan it with a phone before printing. Colours need a test print.
+- Later the same session I asked for a different, denser design. Version 2 (`poster_v2.html`, exports `_v02`) keeps
+  every number but changes the layout: an orange title band with a round render, a black band of five key numbers,
+  three reading columns (problem and tool, how it works and the rules, results and the S3 demo), a row of five page
+  screenshots, and a black closing band. It adds the four-run table, a real logged decision and the B3 log line
+  where G6 paused the tool. 717 body words, 0 render issues. Version 1 is kept.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

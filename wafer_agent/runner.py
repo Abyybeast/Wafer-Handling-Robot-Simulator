@@ -11,6 +11,7 @@ STALL_STEPS = 12      # decisions without a wafer transfer while no chamber is p
 def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
     steps = []
     stall = 0
+    rules_first = getattr(policy, "rules_first", False)     # agent version 3: guardrail hard rules before G6
     while not env.finished() and len(steps) < max_steps:
         obs = env.observe()
         actions = env.actions()
@@ -21,13 +22,13 @@ def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
         decision = None
         for _ in range(MAX_ASKS):
             decision = policy.decide(obs, actions, feedback)
-            verdict = guardrail.check(obs, actions, decision)
+            verdict = guardrail.check(obs, actions, decision, rules_first=rules_first)
             if verdict.kind != "block":
                 break
             feedback.append(dict(action=decision.get("action"), rule=verdict.rule, reason=verdict.reason))
             env.wrong.append(dict(t=round(t0, 1), kind="blocked_by_guardrail", rule=verdict.rule,
                                   text=f"{decision.get('action')}: {verdict.reason}",
-                                  agent_reason=decision.get("reason", "")))
+                                  agent_reason=decision.get("reason", ""), confidence=decision.get("confidence")))
         if verdict.kind == "allow":
             result = env.apply(decision["action"], decision.get("reason", ""))
             executed = decision["action"]

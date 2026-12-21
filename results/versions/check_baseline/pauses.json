@@ -1,0 +1,91 @@
+{
+ "X1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "mech": {},
+  "agent": null
+ },
+ "X2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "mech": {},
+  "agent": null
+ },
+ "X3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "mech": {},
+  "agent": null
+ },
+ "X4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "mech": {},
+  "agent": null
+ },
+ "X5": {
+  "pauses": [
+   {
+    "t": 83.7,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 1 in PM1 (2x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "mech": {},
+  "agent": null
+ },
+ "X6": {
+  "pauses": [
+   {
+    "t": 8.0,
+    "reason": "Tracking and sensors disagree at PM1: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM1 sensor reads empty during process 1 (1x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "mech": {},
+  "agent": null
+ }
+}

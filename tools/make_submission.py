@@ -35,6 +35,7 @@ MARKER = ".made_by_make_submission"
 REPO_URL = "https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator"
 BRANCH = "yai-agent"
 PR_URL = REPO_URL + "/pull/7"
+PAGES_URL = "https://abyybeast.github.io/Wafer-Handling-Robot-Simulator"
 
 # (source in the repository, folder in the package, what it is)
 FILES = [
@@ -55,6 +56,11 @@ FILES = [
     ("results/results.csv", "04_results", "One row per scenario and controller."),
     ("results/results.md", "04_results", "The same table as text."),
     ("results/repeats/spread.md", "04_results", "Spread over the 4 agent runs."),
+    ("results/trials.md", "04_results", "Test plan and the 162 trials: success rate, false alarms and response time, "
+     "agent versions 2 and 3 against the fixed-rule baseline, on the 24 test scenarios and the 6 check scenarios."),
+    ("results/versions/compare.md", "04_results", "Agent version 2 against version 3: trials, low-confidence pauses, "
+     "unsafe proposals and cost per run."),
+    ("results/trials.csv", "04_results", "One row per trial."),
     ("results/wrong_decisions.md", "04_results", "Every case where the agent was wrong, kept on purpose."),
     ("presentation-assets/figures/fig_throughput_agent_vs_baseline.png", "04_results/figures", "Wafers/h per scenario."),
     ("presentation-assets/figures/fig_robot_idle_agent_vs_baseline.png", "04_results/figures", "Robot idle time per scenario."),
@@ -66,6 +72,10 @@ FILES = [
 # Markdown documents: printed to PDF in 03_documents (and copied as .md when no converter is available)
 DOCS = [
     ("docs/project-intro.md", "Project intro: problem, what the AI does, how it was tested."),
+    ("docs/design-note.md", "One-page design note: the sense, decide, check, act loop, why a fixed rule is not "
+     "enough."),
+    ("docs/safety-and-versions.md", "The fail-safe, the safety rules with the test for each, and the versions."),
+    ("docs/v3-test-plan.md", "Test plan for agent version 3, written before its runs, with the result added after."),
     ("docs/ai-tools-used.md", "Every AI tool and model used, what it did, and what I decided myself."),
     ("docs/process-log-notes.md", "Dated process notes: what was decided, what failed, what changed."),
     ("docs/known-limits.md", "Known limits and assumptions."),
@@ -81,6 +91,8 @@ REFLECTION = re.compile(r"\(to write at the end\)")
 # unwritten reflection counts there.
 SCAN = [("presentation-assets/deck/deck.html", PLACEHOLDER), ("docs/ai-tools-used.md", PLACEHOLDER),
         ("docs/project-intro.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
+        ("docs/design-note.md", PLACEHOLDER), ("docs/safety-and-versions.md", PLACEHOLDER),
+        ("docs/v3-test-plan.md", PLACEHOLDER),
         ("docs/process-log-notes.md", REFLECTION)]
 
 CSS = """
@@ -204,6 +216,17 @@ def main(argv=None) -> int:
     with open(REPO / "results/summary.csv", newline="", encoding="utf-8") as f:
         sm = {r["policy"]: r for r in csv.DictReader(f)}
     ag, bl = sm["agent"], sm["baseline"]
+    with open(REPO / "results/trials.csv", newline="", encoding="utf-8") as f:
+        tr = [r for r in csv.DictReader(f) if r["set"] == "test"]
+    ok = {c: sum(1 for r in tr if r["controller"] == c and r["success"] == "True")
+          for c in ("baseline", "agent v2 run 0")}
+    agent_all = [r for r in tr if r["controller"].startswith("agent v2")]
+    ok_all = sum(1 for r in agent_all if r["success"] == "True")
+    timed = [r for r in tr if r["controller"] == "agent v2 run 0" and r["mean_answer_s"]]
+    calls0 = sum(int(r["model_calls"]) for r in timed)
+    answer0 = sum(int(r["model_calls"]) * float(r["mean_answer_s"]) for r in timed) / calls0
+    v3 = [r for r in tr if r["controller"] == "agent v3 run 0"]
+    ok3, fa3 = sum(1 for r in v3 if r["success"] == "True"), sum(int(r["false_alarms"]) for r in v3)
     todo = placeholders()
 
     rows.sort(key=lambda r: r[0].relative_to(pkg).as_posix())
@@ -211,7 +234,7 @@ def main(argv=None) -> int:
     disclosure = "03_documents/ai-tools-used." + ("pdf" if can_pdf else "md")
     readme = f"""# Wafer robot AI agent: YAI Singapore Youth AI Hackathon 2026/27
 
-University division · AI Agents track · solo entry · Afif Cahya Kautsar
+University division · AI Robotics & Smart Devices track · solo entry · Afif Cahya Kautsar
 
 A language model (Claude Opus 5.5 through the Anthropic API) schedules every move of the transfer robot in a
 simulated 300 mm cluster tool and gives a one-line reason and a confidence for each move. Seven rules in plain
@@ -224,13 +247,20 @@ Over the 24 scenarios (simulation, `04_results/summary.csv`, run 0):
 | | Fixed-rule baseline | Agent |
 |---|---|---|
 | Mean wafers/h | {bl["mean_wph"]} | {ag["mean_wph"]} |
-| Operator pauses (avoidable) | {bl["operator_pauses"]} ({bl["avoidable_pauses"]}) | {ag["operator_pauses"]} ({ag["avoidable_pauses"]}) |
+| Operator pauses (false alarms) | {bl["operator_pauses"]} ({bl["avoidable_pauses"]}) | {ag["operator_pauses"]} ({ag["avoidable_pauses"]}) |
 | Faults that stopped the tool | {bl["needed_operator"]} of {bl["faults"]} | {ag["needed_operator"]} of {ag["faults"]} |
 | Wrong decisions (refused or interlocked) | {bl["wrong_decisions"]} | {ag["wrong_decisions"]} |
 | Wafers done | {bl["wafers_done"]} of {bl["wafers_total"]} | {ag["wafers_done"]} of {ag["wafers_total"]} |
+| Successful trials (no false alarm, nothing wrong) | {ok["baseline"]} of 24 | {ok["agent v2 run 0"]} of 24 ({ok_all} of {len(agent_all)} over 4 runs) |
+| Response time per decision | under 1 ms (plain code) | {answer0:.2f} s mean model answer ({calls0} calls) |
 
-The spread over 4 agent runs is in `04_results/spread.md`; the cases where the agent was wrong are in
-`04_results/wrong_decisions.md`. All results come from the simulator; no hardware was used.
+The agent above is version 2, which the demo replays. Version 3 gives the reason before the action
+(`03_documents/v3-test-plan.{"pdf" if can_pdf else "md"}`): {ok3} of {len(v3)} successful trials with {fa3} false alarms in one
+run. It tied version 2 on 6 new check scenarios, so the demo stays on version 2 (`04_results/compare.md`).
+
+The test plan and every trial are in `04_results/trials.md`, the spread over 4 agent runs in
+`04_results/spread.md`, and the cases where the agent was wrong in `04_results/wrong_decisions.md`. All results
+come from the simulator; no hardware was used.
 
 ## Open first
 
@@ -238,7 +268,11 @@ The spread over 4 agent runs is in `04_results/spread.md`; the cases where the a
 2. `02_demo/agent.html`: double-click it. It opens in any browser, offline, without login or API key, and plays the
    recorded runs. Pick a scenario and a controller at the top, then press Play.
 3. `02_demo/showcase.html`: the tool in 3D, with the numbers and their sources.
-4. `{disclosure}`: which AI tools did what, and what I decided myself.
+4. `03_documents/design-note.{"pdf" if can_pdf else "md"}`: the loop on one page and why a fixed rule is not enough.
+5. `{disclosure}`: which AI tools did what, and what I decided myself.
+
+The two demo pages are also online, without login: {PAGES_URL}/agent.html and {PAGES_URL}/showcase.html
+(GitHub Pages, served from the `main` branch).
 
 ## Files
 

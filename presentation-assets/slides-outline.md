@@ -161,18 +161,23 @@ If the harness is run again, update the numbers from the same files.
   - 4 times, in one state at t = 201 s, the model returned an action it called not allowed, confidence 0.0 to 0.3;
     guardrail rule G6 paused the tool (`results/wrong_decisions.md`: L2, S2, B2, B3). Over 4 runs: 19 of 32
     visits to that state (`results/repeats/r*/pauses.json`).
+  - Cause: the answer asked for the action before the reason. Version 3 asks for the reason first and chose a safe
+    move in 8 of 8 visits in its one test-set run (`docs/v3-test-plan.md`, `results/versions/compare.md`). The demo
+    stays on version 2: version 3 only tied it on the 6 new check scenarios.
   - S1: the agent asked the operator for a single stuck wafer the baseline freed with one retry; 91.1 against
     109.0 wafers/h (`results/results.csv`).
-  - Simulation only; operator time is an assumed 120 s; 4 runs per scenario; the prompt was tuned on the test
-    scenarios (`docs/known-limits.md`).
+  - Simulation only; operator time is an assumed 120 s; 4 runs per scenario; the prompt was changed after seeing
+    test scenarios, for version 2 and for version 3 (`docs/known-limits.md`).
 - **Asset:** `screenshots/guardrail_pause_low_confidence_B3.png`
 - **Speaker notes (about 60 s):** Now the failures, which I kept on purpose. In the run I show, four times, and in 19 of 32 cases over all four runs, always in the same
   situation with all chambers busy, the model answered with an action and wrote in its own reason that the action
-  was not allowed, with a confidence near zero. I do not know why. The guardrail treats low confidence as a stop,
-  so the tool paused safely, but it cost two minutes with no fault present. In another case the simple baseline
+  was not allowed, with a confidence near zero. The guardrail treats low confidence as a stop, so the tool paused
+  safely, but it cost two minutes with no fault present. The cause: the answer asked for the action before the
+  reason. Version 3 asks for the reason first and chose a safe move in all 8 visits in its test run; that is one
+  run on the same scenarios, so the demo stays on version 2. In another case the simple baseline
   beat the agent: one retry would have freed the wafer and the agent called a person. And my limits: this is a
-  simulator, the two-minute operator time is my assumption, and I changed the prompt once after seeing a test
-  case, so the result is optimistic. Responsible use here means the model never moves the robot directly; code
+  simulator, the two-minute operator time is my assumption, and I changed the prompt after seeing test cases,
+  once for version 2 and once for version 3, so the result is optimistic. Responsible use here means the model never moves the robot directly; code
   checks every move, and every pause is logged with its reason.
 
 ## 9. Industry use and next steps
@@ -182,7 +187,7 @@ If the harness is run again, update the numbers from the same files.
 - **Points:**
   - Answer time 1.9 s per decision is not yet on the simulated clock; it has to be charged before any claim about
     a real tool (`results/showcase/kpis.json`, `docs/known-limits.md`).
-  - Next test: more than 4 runs per scenario, and fault types the prompt has never seen
+  - Next test: more runs of version 3 on states it has not met, and fault types the prompt has never seen
     (`docs/known-limits.md`).
   - Not covered yet: dual-arm robot, serial flow, load-lock cycling (`wafer_agent/env.py`).
 - **Asset:** `renders/cad_iso_open_1920x1080.png` (and `renders/cad_turntable_5s_1280x720.mp4` if video is allowed)
@@ -190,7 +195,7 @@ If the harness is run again, update the numbers from the same files.
   hardware interlocks stay as they are. The first step is advisor mode: the agent proposes, the existing scheduler
   runs, and engineers compare the two logs. The project already has a host console for this simulator that speaks
   the standard equipment interface, so the same agent could watch a tool through it. Before that I need three
-  things: the model's answer time charged against throughput, more runs so the spread is firm,
+  things: the model's answer time charged against throughput, more runs of version 3 on states it has not met,
   and new fault types to check that the agent is not just fitted to my test set.
 
 ## 10. About me
@@ -198,7 +203,7 @@ If the harness is run again, update the numbers from the same files.
 - **Title:** ABOUT ME
 - **Headline:** Afif Cahya Kautsar; TO FILL IN by me: university, study programme, one line on why I built this.
 - **Points:**
-  - Solo entry, University division, AI Agents track.
+  - Solo entry, University division, AI Robotics & Smart Devices track.
   - What I decided myself and what AI tools did: `docs/ai-tools-used.md`; dated process notes:
     `docs/process-log-notes.md`.
   - Demo without login: `docs/agent.html` (replay) and `docs/showcase.html` (the tool in a fab bay); live mode with
