@@ -105,6 +105,9 @@ def main():
     js = (HERE / "showcase.js").read_text(encoding="utf-8")
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     html = html.replace("/*DATA*/", blob).replace("/*JS*/", js.replace("</script", "<\\/script"))
+    sys.path.insert(0, str(ROOT / "web"))
+    import sitenav
+    html = sitenav.insert(html, "showcase", "prod")
     hit = KEY_SHAPES.search(html)
     if hit:
         raise SystemExit(f"the page holds a string shaped like a key at character {hit.start()}: {hit.group()[:12]}...")

@@ -78,6 +78,54 @@ here with <i>Open recording</i>.</p>
 """
 
 
+def story(runs: dict) -> dict | None:
+    """Chapters of the guided story: scenario S3, where a wafer sticks to the PM3 chuck. Every time, action,
+    confidence and total below is read from the two recordings; the text only explains them."""
+    a, b = runs.get("S3|agent"), runs.get("S3|baseline")
+    if not a or not b:
+        return None
+    steps = a["steps"]
+    first = next(s for s in steps if s["source"] == "llm" and s["executed"].startswith("place_pm"))
+    sense = next(s for s in steps if s["mismatches"] and s["executed"] == "recheck")
+    retry = next(s for s in steps if s["t0"] >= sense["t0"] and s["executed"].startswith("pick_pm"))
+    off = next(s for s in steps if s["executed"].startswith("take_offline"))
+    alarm = next(s for s in b["steps"] if s["executed"] == "ask_operator")
+    pm = off["executed"].split(":")[1]
+    ma, mb = a["metrics"], b["metrics"]
+    conf = guardrail.CONF_MIN
+    ch = [
+        dict(pol="agent", t=0.0, title="The setup",
+             text=f"Scenario S3: {ma['wafers']} wafers, three process chambers. A fault is planted: "
+                  f"{a['faults'][0]['text']}. The language model chooses every robot move. Seven rules in plain code "
+                  "(G1 to G7) check each move before the robot moves."),
+        dict(pol="agent", t=first["t0"], i=first["i"], title="One turn of the loop",
+             text=f"Sense: tracking and sensors agree. Decide: the model proposes {first['proposed']} with a one-line "
+                  f"reason and a confidence of {first['confidence']:.2f}. Check: the rules pass. Act: the robot places "
+                  "the wafer. The panel on the right shows these four parts for every step."),
+        dict(pol="agent", t=sense["t0"], i=sense["i"], title="The sensors disagree",
+             text="After the pick the blade reads empty, but the chamber still reads a wafer (red cells in the table). "
+                  "The model does not guess. It asks for a second sensor reading first."),
+        dict(pol="agent", t=retry["t0"], i=retry["i"], title="Second reading, then one retry",
+             text="Rule G5 lets tracking change only after a second reading. The reading confirms the wafer is still "
+                  f"in {pm}, so tracking is corrected and the model retries the pick (confidence {retry['confidence']:.2f})."),
+        dict(pol="agent", t=off["t0"], i=off["i"], title=f"{pm} out of use, the line keeps running",
+             text=f"The retry fails too. The model takes {pm} out of use (confidence {off['confidence']:.2f}, above the "
+                  f"{conf:.1f} floor of rule G6) and goes on with the other two chambers. The stuck wafer waits in {pm} "
+                  "for the operator after the run."),
+        dict(pol="baseline", t=alarm["t0"], i=alarm["i"], title="The fixed rule meets the same fault",
+             text=f"Same scenario, same wafer, fixed-rule scheduler. It retries once, then raises an alarm at "
+                  f"t = {alarm['t0']:.1f} s and the whole tool waits for the operator (assumed {T_OPERATOR:.0f} s)."),
+        dict(pol="agent", t=a["t_end"], title="Result for S3",
+             text=f"Agent: {ma['done']} of {ma['wafers']} wafers out, {ma['wph']:.1f} wafers/h, "
+                  f"{ma['operator_pauses']} operator pauses, one wafer left in {pm}. Fixed rule: {mb['done']} of "
+                  f"{mb['wafers']}, {mb['wph']:.1f} wafers/h, {mb['operator_pauses']} pause. All from the simulator. "
+                  "Pick any other scenario above, or open the Results tab for all 24."),
+    ]
+    for c in ch:
+        c["sc"] = "S3"
+    return dict(sc="S3", chapters=ch)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = None
@@ -96,13 +144,17 @@ def main(argv=None):
         summary = list(csv.DictReader(fh))
     figs = {p.stem: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() for p in RES.glob("fig_*.png")}
     wrong = json.loads((RES / "wrong_decisions.json").read_text(encoding="utf-8"))
-    data = dict(runs=runs, results=results, summary=summary, wrong=wrong, figs=figs, about=ABOUT,
-                built=datetime.date.today().isoformat(), start="S2" if "S2|agent" in runs else next(iter(runs)).split("|")[0])
+    st = story(runs)
+    data = dict(runs=runs, results=results, summary=summary, wrong=wrong, figs=figs, about=ABOUT, story=st,
+                built=datetime.date.today().isoformat(), start="S3" if st else next(iter(runs)).split("|")[0])
     html = (WEB / "agent.src.html").read_text(encoding="utf-8")
     js = (WEB / "plot.js").read_text(encoding="utf-8") + "\n" + (WEB / "agent.js").read_text(encoding="utf-8") + "\nAgentDemo.build();\n"
     html = html.replace("/*CSS*/", (WEB / "app.css").read_text(encoding="utf-8"))
     html = html.replace("/*DATA*/", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     html = html.replace("<script>/*JS*/</script>", "<script>\n" + js.replace("</script", "<\\/script") + "</script>")
+    sys.path.insert(0, str(WEB))
+    import sitenav
+    html = sitenav.insert(html, "replay")
     OUT.write_text(html, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(html) / 1024:.0f} kB, {len(runs)} recordings)")
 

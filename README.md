@@ -9,7 +9,8 @@ reference package with tests, a technical report and a demo video.
 
 | | |
 |---|---|
-| Interactive simulator | [`docs/index.html`](docs/index.html), one file, opens offline in any browser |
+| Online pages (GitHub Pages, no login) | [start page](https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/) with the guided story, replay, 3D showcase and simulator |
+| Interactive simulator | [`docs/sim.html`](docs/sim.html), one file, opens offline in any browser |
 | Technical report (8 pages) | [`report/report.pdf`](report/report.pdf), LaTeX source [`report/report.tex`](report/report.tex) |
 | Demo video (2 min) | [`docs/demo.mp4`](docs/demo.mp4) |
 | Portfolio and explainer videos (release [videos-2026-12-11](https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator/releases/tag/videos-2026-12-11)) | [portfolio](https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator/releases/download/videos-2026-12-11/WaferRobot_portfolio.mp4) (64 MB; [small](https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator/releases/download/videos-2026-12-11/WaferRobot_portfolio_small.mp4), 28 MB), [60 s explainer](https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator/releases/download/videos-2026-12-11/WaferRobot_explainer_60s.mp4), [30 s simulator demo](https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator/releases/download/videos-2026-12-11/WaferRobot_sim_demo_30s.mp4), [SECS/GEM demo](https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator/releases/download/videos-2026-12-11/WaferRobot_secsgem_demo.mp4) |
@@ -320,7 +321,8 @@ prints the batches); the full pipeline, with the controller board, is in [`cad/R
 
 `wafer_agent/` adds an LLM agent that schedules the single-arm robot, a fixed-rule baseline, six fault kinds, a
 code guardrail that pauses for the operator, and a test harness over 24 seeded scenarios. Replay page without
-login: `docs/agent.html`. Showcase of the tool in an illustrative fab bay, with the KPIs, a replay of S3, flows and
+login: `docs/agent.html`, with a sense-decide-check-act panel for every step and a guided story of scenario S3
+(`agent.html#story`). Start page at the site root: `docs/index.html` (`python tools/build_start.py`). Showcase of the tool in an illustrative fab bay, with the KPIs, a replay of S3, flows and
 balances: `docs/showcase.html` (`python tools/showcase/build_showcase.py`). Documents: `docs/project-intro.md`, `docs/known-limits.md`, `docs/ai-tools-used.md`,
 `docs/process-log-notes.md`.
 
@@ -328,6 +330,8 @@ balances: `docs/showcase.html` (`python tools/showcase/build_showcase.py`). Docu
 python -m wafer_agent.harness --policy baseline   # no API call
 python -m wafer_agent.harness                     # agent and baseline; needs `ant auth login` or ANTHROPIC_API_KEY
 python -m wafer_agent.build_demo                  # rebuild docs/agent.html from results/
+python tools/build_start.py                       # rebuild the start page docs/index.html from results/
+node tools/record_story.js                        # judge video, 2 min at most (Playwright + ffmpeg)
 python -m wafer_agent.live S2                     # one scenario live, operator pauses wait in the terminal
 ```
 
@@ -339,7 +343,7 @@ assets: `presentation-assets/` (built by `tools/presentation/`; slide captures o
 
 ## Run it
 
-Open the simulator: double-click `docs/index.html` (no server, no install). Tabs:
+Open the simulator: double-click `docs/sim.html` (no server, no install). Tabs:
 
 - **Interactive**: live run of the tool in top view or a 3D view of the FreeCAD model (WebGL, drag to rotate), plots of wafer acceleration
   against μ g, joint angles, placement error and a Gantt chart. Every parameter is a row with a typed value,
@@ -434,7 +438,7 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 | `cad/` | 3D design: the FreeCAD model of the cell, robot and drive unit (`WaferRobotCell.FCStd`), the design table `design.py`, the solids `geometry.py` and `drive.py`, STEP files in `step/`, web meshes, BOM, mass properties, `checks.json`, FE studies in `fe/` | `cad/WaferRobotCell.FCStd`, `cad/README.md` |
 | `drawings/` | 2D CAD: the ISO sheets WRH-001 to WRH-018 and WRH-E02 to WRH-E04, one folder per sheet with DXF, PDF, PNG, blueprint render, acceptance and overlap reports; sheet scripts beside them | `drawings/WRH-001/WRH-001_sheet.pdf` |
 | `pcb/` | PCB: the axis controller board WRH-E01. Netlist in code, KiCad 7 schematic and routed six-layer board in `wrh-e01/`, DRC, Gerbers, drill files, BOM and pick-and-place in `wrh-e01/fab/` | `pcb/wrh-e01/wrh-e01.kicad_pcb` |
-| `web/`, `docs/` | Interactive simulator: page sources in `web/`, the built one-file page `docs/index.html`, demo video | `docs/index.html` |
+| `web/`, `docs/` | Published pages: sources in `web/`, built one-file pages in `docs/` (start page `index.html`, simulator `sim.html`, replay `agent.html`, showcase `showcase.html`), demo video | `docs/index.html` |
 | `sim/` | Provisional physics-sim lab: the simulator plus an Electronics tab (DC IR drop on the routed board) and a beam cross-check of the FE case | `sim/lab.html` |
 | `studies/`, `report/` | Batch studies (`run_all.py`), the technical report and its figures | `report/report.pdf` |
 | `wafer_gem/` | SECS/GEM virtual tool: GEM model and fault rules, secsgem adapter, host service with SQLite log, desktop host console | `python -m wafer_gem demo` |

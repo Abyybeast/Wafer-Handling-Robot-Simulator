@@ -407,6 +407,49 @@ Open
   screenshots, and a black closing band. It adds the four-run table, a real logged decision and the B3 log line
   where G6 paused the tool. 717 body words, 0 render issues. Version 1 is kept.
 
+## 2026-12-22, session 11: merge to main and the submission folder
+
+Decided
+- `yai-agent` merged into `main` through pull request 8, so GitHub Pages shows the AI Robotics track. The
+  submission README now points to `main` instead of the branch.
+- The poster PDF goes into the package as `05_extra`, marked as not a required item.
+- The package README gets a table that maps each "Minimum to qualify" item of the AI Robotics brief to its file.
+
+Failed
+- Nothing failed. The pull request merged cleanly; `main` had only the merge commits of pull requests 6 and 7.
+
+Changed
+- `tools/make_submission.py`: branch `main`, both pull requests listed, poster added, poster placeholders scanned,
+  required-item table. Rebuilt package: 27 files, zip 22.9 MB, 12 open placeholders (university and study programme,
+  photo, why wafer handling, one sourced industry number, one disclosure line to confirm, the reflection).
+
+## 2026-12-22, session 12: a clear path for judges
+
+Decided
+- I asked for upgrades that make the entry easier to judge. Claude looked at the three online pages first and found
+  that the site root opened the physics simulator from before the competition, with no link to the agent pages,
+  and that the replay did not show the Boss Check (the loop works, and why AI beats a simple rule) without
+  explanation. I approved the plan and chose to make the root a start page.
+- The desktop console was left as it is: judges will not install it, and the replay shows the same decisions.
+- Start page (`docs/index.html`, built by `tools/build_start.py`): what the project is, five numbers, the loop,
+  and two lists side by side, where the agent is better and where it is not. Every number is read from `results/`.
+- Replay: a panel with the four parts of the loop for the step on screen (sensor disagreement, the model's proposal
+  and confidence, the guardrail verdict, the result), a line with the other controller at the same time, and a
+  guided story of S3 in 7 chapters. The chapter times and confidences come from the recordings; I checked the text.
+- A video of 116.5 s (limit 120 s), recorded from the pages by `tools/record_story.js`, for the submission folder.
+
+Failed
+- The first layout of the loop panel left the decision log one line high at 908 px window height. The file input,
+  the comparison text and the timeline were made smaller, and the panel cells shortened, so the log shows about ten
+  lines again.
+- Three steps of S3 share t = 271.6 s, so seeking to that time showed the step after "take PM3 offline". Each
+  chapter now names its step.
+
+Changed
+- The simulator page moved to `docs/sim.html`. One navigation bar on every page (`web/sitenav.py`).
+- Checks: pytest 185 passed; simulator parity 1678/1678; headless run of all four pages at 1440 x 900 and 390 x 844
+  with no console errors and no sideways scrolling; each story chapter lands on its step.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

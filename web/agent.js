@@ -8,7 +8,8 @@
   const POL = { agent: "Agent (LLM)", baseline: "Baseline (fixed rules)" };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const S = { run: null, t: 0, playing: false, last: 0, shown: -1 };
+  const S = { run: null, t: 0, playing: false, last: 0, shown: -1, pin: null, target: null, targetPin: null, rate: 10 };
+  const ST = { on: false, i: 0 };                    // guided story
 
   // ---------------------------------------------------------------- robot pose from the recorded motion segments
   function profAt(prof, tt) {                       // pieces of (duration, a0, jerk); returns distance travelled
@@ -165,12 +166,97 @@
     }
     h += "</table>";
     const done = st ? st.done : 0;
-    h += '<div class="kv"><span>t = <b>' + S.t.toFixed(1) + " s</b> of " + run.t_end.toFixed(0) + " s</span><span>wafers done <b>" + done + "/" + m.wafers + "</b></span>" +
-      "<span>run total: <b>" + m.wph.toFixed(1) + "</b> wafers/h, <b>" + m.operator_pauses + "</b> operator pauses, <b>" + m.wrong_decisions + "</b> wrong decisions</span></div>";
+    h += '<div class="kv"><span>t = <b>' + S.t.toFixed(1) + " s</b> of " + run.t_end.toFixed(0) + " s, wafers done <b>" + done + "/" + m.wafers + "</b></span>" +
+      "<span>run total <b>" + m.wph.toFixed(1) + "</b> wafers/h, <b>" + m.operator_pauses + "</b> operator pauses, <b>" + m.wrong_decisions + "</b> wrong decisions</span></div>";
     const f = run.faults.map((x) => x.text + " &rarr; " + (x.outcome || "not triggered")).join("; ");
     h += '<div class="note" style="margin-top:4px">' + (f ? "Injected: " + f : "No fault injected.") + "</div>";
     $("state").innerHTML = h;
   }
+
+  // ---------------------------------------------------------------- Boss Check: sense, decide, check, act
+  const where = (x) => x.where + ": tracking " + (x.tracking === null ? "empty" : "wafer " + x.tracking) + ", sensor " + (x.sensor ? "wafer" : "empty");
+  function drawLoop(k) {
+    const run = S.run, st = k >= 0 ? run.steps[k] : null, code = (a) => "<code>" + esc(a) + "</code>";
+    let cells;
+    if (!st) cells = [["", "Sense", "first reading at t = 0"], ["", "Decide", "&ndash;"], ["", "Check", "&ndash;"], ["", "Act", "&ndash;"]];
+    else {
+      const sense = st.mismatches.length ? ["bad", "Sense", "Disagree at " + st.mismatches.map((m) => esc(m.where)).join(" and ") + " (red in the table)"]
+        : ["ok", "Sense", "Tracking and sensors agree"];
+      const conf = st.confidence != null ? ", confidence " + Number(st.confidence).toFixed(2) : "";
+      const decide = st.source === "llm" ? ["", "Decide", "Model: " + code(st.proposed) + conf]
+        : st.source === "rule" ? ["", "Decide", "Fixed rule: " + code(st.proposed)]
+        : ["", "Decide", "Plain code: " + code(st.proposed) + " (only move)"];
+      const check = st.verdict !== "allow" ? ["bad", "Check", esc(st.rule) + ": " + esc(st.guardrail_reason || "unsafe state") + ", operator asked"]
+        : st.blocked.length ? ["warn", "Check", "Refused " + st.blocked.map((b) => esc(b.rule) + " " + code(b.action)).join(", ") + ", next one passed"]
+        : ["ok", "Check", "Rules G1 to G7 pass"];
+      const act = st.executed === "ask_operator" ? ["bad", "Act", "Tool paused: " + esc(st.result)]
+        : ["", "Act", esc(st.result)];
+      cells = [sense, decide, check, act];
+    }
+    $("loop").innerHTML = '<div class="lh"><span><b>Sense &rarr; decide &rarr; check &rarr; act</b> for the step on screen</span><span>' +
+      (st ? "step " + (k + 1) + " of " + run.steps.length + ", t = " + st.t0.toFixed(1) + " s" : "") + "</span></div>" +
+      '<div class="cells">' + cells.map(([c, h, t], i) => '<div class="lp ' + c + '"' + (st ? ' title="' + esc(i === 0 ? st.mismatches.map(where).join("; ") || "no disagreement" : i === 1 ? st.reason : i === 3 ? st.executed : "") + '"' : "") + "><b>" + (i + 1) + ". " + h + "</b><span>" + t + "</span></div>").join("") + "</div>" +
+      '<div id="vs"></div>';
+    drawVs();
+  }
+  function counts(run, t) {
+    const k = stepAt(run, t);
+    return { done: k >= 0 ? run.steps[k].state.done : 0, pauses: run.ops.filter(([a]) => a <= t).length,
+      paused: run.ops.some(([a, b]) => t >= a && t < b), end: t >= run.t_end };
+  }
+  function otherRun() {
+    const o = D.runs[S.run.scenario.id + "|" + (S.run.policy === "agent" ? "baseline" : "agent")];
+    if (o && !o.ops) prep(o);
+    return o;
+  }
+  function drawVs() {
+    const o = otherRun(), el = $("vs");
+    if (!el) return;
+    if (!o) { el.innerHTML = ""; return; }
+    const t = S.t, W = S.run.scenario.n_wafers;
+    const line = (run) => { const c = counts(run, t), now = c.end ? "finished at " + run.t_end.toFixed(0) + " s" : c.paused ? '<span class="fail">waiting for the operator</span>' : "running";
+      return "<span><b>" + (run.policy === "agent" ? "agent" : "fixed rule") + "</b> " + c.done + " of " + W + " done, " + c.pauses + " pause" + (c.pauses === 1 ? "" : "s") + ", " + now + "</span>"; };
+    el.innerHTML = "<span>Same time, other controller:</span>" + line(o) +
+      '<button id="vs-go" title="Same scenario and time, other controller">Show ' + (o.policy === "agent" ? "agent" : "fixed rule") + "</button>";
+    $("vs-go").onclick = () => { storyExit(); const t0 = S.t; $("pol").value = o.policy; load(o); seek(Math.min(t0, o.t_end)); };
+  }
+
+  // ---------------------------------------------------------------- guided story (chapters made by build_demo.py from the S3 recordings)
+  function storyIdle() {
+    if (!D.story) { $("storybar").hidden = true; return; }
+    $("storytxt").innerHTML = "<b>New here?</b> The guided story takes about one minute. In scenario S3 a wafer sticks in a chamber: " +
+      "watch the agent check, retry and work around it, then watch the fixed rule stop the tool on the same fault.";
+    $("storyctl").innerHTML = '<button class="go" id="st-go">Start the guided story</button>';
+    $("st-go").onclick = () => storyGo(0);
+  }
+  function storyShow() {
+    const chs = D.story.chapters, ch = chs[ST.i], n = chs.length;
+    $("storytxt").innerHTML = "<b>" + (ST.i + 1) + ". " + esc(ch.title) + ".</b> " + esc(ch.text);
+    $("storyctl").innerHTML = "<span>" + (ST.i + 1) + " / " + n + '</span><button id="st-prev"' + (ST.i ? "" : " disabled") + '>&lt; Back</button>' +
+      '<button class="go" id="st-next">' + (ST.i + 1 < n ? "Next &gt;" : "Finish") + '</button><button id="st-x">Exit</button>';
+    $("st-prev").onclick = () => storyGo(ST.i - 1);
+    $("st-next").onclick = () => (ST.i + 1 < n ? storyGo(ST.i + 1) : storyExit());
+    $("st-x").onclick = storyExit;
+    $("st-next").focus({ preventScroll: true });
+  }
+  function storyGo(i) {
+    if (!D.story) return;
+    const ch = D.story.chapters[i], key = ch.sc + "|" + ch.pol, fwd = i > ST.i || !ST.on;
+    showTab("p-replay");
+    ST.on = true; ST.i = i;
+    let from = S.t;
+    if (S.run !== D.runs[key]) {
+      $("sc").value = ch.sc; fillPol(); $("pol").value = ch.pol;
+      load(D.runs[key]);                                  // load() starts at t = 0
+      if (!fwd) from = ch.t;
+    }
+    S.pin = null; S.target = null;
+    if (fwd && ch.t > from + 0.01 && ch.t - from <= 600) {   // play forward to the chapter in about 3 s
+      S.t = from; S.target = ch.t; S.targetPin = ch.i == null ? null : ch.i; S.rate = Math.max(10, (ch.t - from) / 3); setPlay(true); render();
+    } else { setPlay(false); S.t = ch.t; S.pin = ch.i == null ? null : ch.i; render(); }
+    storyShow();
+  }
+  function storyExit() { if (!ST.on) return; ST.on = false; S.target = null; storyIdle(); }
 
   // ---------------------------------------------------------------- timeline
   function drawTimeline() {
@@ -189,17 +275,18 @@
 
   // ---------------------------------------------------------------- playback
   function render() {
-    const k = stepAt(S.run, S.t);
-    drawView(); updateLog(k); drawState(k); drawTimeline();
+    const k = S.pin != null ? S.pin : stepAt(S.run, S.t);
+    drawView(); updateLog(k); drawState(k); drawLoop(k); drawTimeline();
     $("scrub").value = String(Math.round(1000 * S.t / S.run.t_end));
     const st = k >= 0 ? S.run.steps[k] : null;
     $("status").innerHTML = "<span><b>" + esc(S.run.scenario.id) + "</b> " + esc(POL[S.run.policy]) + "</span><span>t = " + S.t.toFixed(1) + " s</span>" +
       (st ? "<span>" + esc(st.executed) + ": <i>" + esc(st.reason) + "</i></span>" : "") + "<small>Replay of a recorded run. Built " + esc(D.built) + ".</small>";
   }
-  function seek(t) { S.t = Math.max(0, Math.min(S.run.t_end, t)); render(); }
+  function seek(t) { S.pin = null; S.target = null; S.t = Math.max(0, Math.min(S.run.t_end, t)); render(); }
   function tick(now) {
     if (S.playing) {
-      S.t = Math.min(S.run.t_end, S.t + ((now - S.last) / 1000) * (+$("speed").value));
+      S.t = Math.min(S.run.t_end, S.t + ((now - S.last) / 1000) * (S.target != null ? S.rate : +$("speed").value));
+      if (S.target != null && S.t >= S.target) { S.t = S.target; S.pin = S.targetPin; S.target = null; setPlay(false); }
       if (S.t >= S.run.t_end) setPlay(false);
       render();
     }
@@ -209,6 +296,13 @@
   function setPlay(on) { S.playing = on; $("play").textContent = on ? "Pause" : "Play"; $("play").classList.toggle("on", on); }
   function load(run) { S.run = prep(run); S.t = 0; setPlay(false); buildLog(); render(); }
   function pick() { const r = D.runs[$("sc").value + "|" + $("pol").value]; if (r) load(r); }
+  function showTab(id) {
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.tab === id));
+    document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === id));
+    document.querySelectorAll(".toolbar").forEach((tb) => (tb.hidden = tb.dataset.for !== id));
+    $("storybar").hidden = id !== "p-replay" || !D.story;
+    if (id === "p-replay" && S.run) render();
+  }
   function fillPol() {
     const sc = $("sc").value, keep = $("pol").value, have = ["agent", "baseline"].filter((p) => D.runs[sc + "|" + p]);
     $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + POL[p] + "</option>").join("");
@@ -258,20 +352,18 @@
     $("sc").innerHTML = ids.map((i) => '<option value="' + i + '">' + i + ": " + esc(title[i]) + "</option>").join("");
     if (ids.includes(D.start)) $("sc").value = D.start;
     fillPol();
-    $("sc").onchange = () => { fillPol(); pick(); };
-    $("pol").onchange = pick;
-    $("play").onclick = () => { if (!S.playing && S.t >= S.run.t_end) S.t = 0; setPlay(!S.playing); };
+    $("sc").onchange = () => { storyExit(); fillPol(); pick(); };
+    $("pol").onchange = () => { storyExit(); pick(); };
+    $("play").onclick = () => { S.pin = null; S.target = null; if (!S.playing && S.t >= S.run.t_end) S.t = 0; setPlay(!S.playing); };
+    $("storybtn").onclick = () => storyGo(0);
+    document.querySelectorAll('.sitenav a[href="agent.html#story"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); storyGo(0); }));
     $("restart").onclick = () => { setPlay(false); seek(0); };
     $("next").onclick = () => { const k = stepAt(S.run, S.t); if (k + 1 < S.run.steps.length) seek(S.run.steps[k + 1].t0 > S.t ? S.run.steps[k + 1].t0 : S.run.t_end); else seek(S.run.t_end); };
     $("prev").onclick = () => { const k = stepAt(S.run, S.t - 1e-6); seek(k > 0 ? S.run.steps[S.run.steps[k].t0 < S.t - 1e-6 ? k : k - 1].t0 : 0); };
     $("scrub").oninput = () => { setPlay(false); seek(S.run.t_end * (+$("scrub").value) / 1000); };
+    $("openrec").onclick = () => $("file").click();
     $("file").onchange = (e) => { const f = e.target.files[0]; if (!f) return; f.text().then((txt) => { try { load(JSON.parse(txt)); } catch (err) { $("status").textContent = "Not a recording file: " + err.message; } }); };
-    document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => {
-      document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-      document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === b.dataset.tab));
-      document.querySelectorAll(".toolbar").forEach((tb) => (tb.hidden = tb.dataset.for !== b.dataset.tab));
-      if (b.dataset.tab === "p-replay") render();
-    }));
+    document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
     root.addEventListener("resize", () => S.run && render());
     document.addEventListener("keydown", (e) => { if (e.code === "Space" && e.target.tagName !== "SELECT" && e.target.tagName !== "INPUT") { e.preventDefault(); $("play").click(); } });
     buildResults(); buildAbout();
@@ -280,9 +372,12 @@
     if (q.get("sc") && ids.includes(q.get("sc"))) { $("sc").value = q.get("sc"); fillPol(); }
     if (q.get("pol") && D.runs[$("sc").value + "|" + q.get("pol")]) $("pol").value = q.get("pol");
     pick();
+    storyIdle();
     if (q.get("t")) seek(+q.get("t"));
     if (q.get("tab")) { const b = document.querySelector('#tabs button[data-tab="' + q.get("tab") + '"]'); if (b) b.click(); }
+    if (q.has("story")) storyGo(0);
+    root.addEventListener("hashchange", () => { if (location.hash === "#story") storyGo(0); });
     root.requestAnimationFrame(tick);
   }
-  root.AgentDemo = { build, S };
+  root.AgentDemo = { build, S, ST, storyGo, storyExit };
 })(window);
