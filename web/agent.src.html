@@ -7,8 +7,8 @@
 <style>/*CSS*/</style>
 <style>
 #p-rep2, #p-res, #p-abt { grid-template-columns: minmax(0, 1fr); padding: 6px; min-height: 0; }
-#p-replay { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 150px; gap: 6px; padding: 6px; min-height: 0; }
-#p-replay #side { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; min-height: 0; }
+#p-replay { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 128px; gap: 6px; padding: 6px; min-height: 0; }
+#p-replay #side { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; }
 #p-replay #gantt { grid-column: 1 / -1; }
 #cmd { position: absolute; inset: 0; overflow: auto; padding: 4px 0; font: 11.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 #cmd .ln { display: grid; grid-template-columns: 62px 132px minmax(0, 1fr); gap: 8px; padding: 1px 8px; border-left: 3px solid transparent; }
@@ -40,7 +40,31 @@
 .doc code { font: 11.5px Consolas, monospace; background: #f6f6f6; padding: 0 3px; }
 .doc .tbl { max-width: 1250px; margin-bottom: 10px; }
 .doc .warnbox { border: 1px solid var(--warn); background: #fff5e3; padding: 6px 10px; max-width: 980px; }
+/* Boss Check: the four parts of the loop for the step on screen */
+#loop { background: var(--panel); border: 1px solid var(--line); padding: 5px 6px 6px; }
+#loop .lh { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; margin: 0 2px 4px; }
+#loop .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+#loop .lp { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--blue); padding: 2px 6px 3px; font-size: 11.5px; line-height: 1.3; }
+#loop .lp span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+#loop .lp b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+#loop .lp code { font: 11px Consolas, "Cascadia Mono", monospace; color: #0062a3; }
+#loop .lp.ok { border-top-color: var(--ok); } #loop .lp.warn { border-top-color: var(--warn); background: #fff5e3; } #loop .lp.bad { border-top-color: var(--bad); background: #fdecec; }
+#loop .lp.warn span { color: #8a4600; } #loop .lp.bad span { color: var(--bad); }
+#vs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+#vs button { height: 22px; }
+/* guided story bar, above the replay */
+#storybar { display: flex; align-items: flex-start; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: #eef5fb; }
+#storybar[hidden] { display: none; }
+#storybar .txt { flex: 1 1 auto; min-width: 0; font-size: 12.5px; line-height: 1.4; max-width: 1100px; }
+#storybar .txt b { font-size: 13px; }
+#storybar .ctl { display: flex; gap: 4px; flex: none; align-items: center; }
+#storybar .ctl span { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
+#storybar button.go { font-weight: 600; border-color: var(--blue); background: linear-gradient(#e6f1fa, #cde2f3); }
+#storybtn { font-weight: 600; }
 @media (max-width: 900px) {
+  #loop .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #storybar { flex-direction: column; }
+
   html, body { overflow: auto; height: auto; }
   #fig { position: static; display: block; }
   #p-replay.on { display: flex; flex-direction: column; }
@@ -51,7 +75,7 @@
 </head>
 <body>
 <div id="fig">
-  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An LLM agent decides every wafer transfer in a simulated 300 mm cluster tool, explains it in one line, and stops for the operator when the state is unsafe. Replay of recorded runs; no login, no API key in this page.</span></div>
+  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An LLM agent decides every wafer transfer in a simulated 300 mm cluster tool, explains it in one line, and stops for the operator when the state is unsafe. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
     <button data-tab="p-res">Results</button>
@@ -59,6 +83,8 @@
   </div>
   <div>
     <div class="toolbar" data-for="p-replay">
+      <button id="storybtn" title="One-minute walk through scenario S3">Guided story</button>
+      <span class="sep"></span>
       <label>Scenario <select id="sc"></select></label>
       <label>Controller <select id="pol"></select></label>
       <span class="sep"></span>
@@ -66,15 +92,17 @@
       <label>Speed <select id="speed"><option value="1">x1</option><option value="5">x5</option><option value="10" selected>x10</option><option value="30">x30</option><option value="100">x100</option></select></label>
       <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
       <span class="sep"></span>
-      <label title="Open a recording made by python -m wafer_agent.live">Open recording <input id="file" type="file" accept=".json" style="height:24px;border:none"></label>
+      <button id="openrec" title="Open a recording made by python -m wafer_agent.live">Open recording</button><input id="file" type="file" accept=".json" hidden>
     </div>
     <div class="toolbar" data-for="p-res" hidden><span class="note" id="res-note"></span></div>
+    <div id="storybar" role="region" aria-label="Guided story" aria-live="polite"><div class="txt" id="storytxt"></div><div class="ctl" id="storyctl"></div></div>
     <div class="toolbar" data-for="p-abt" hidden><span class="note">Short version of docs/project-intro.md and docs/known-limits.md in the repository.</span></div>
   </div>
   <div id="main">
     <div id="p-replay" class="page on">
       <div class="box" id="viewbox"><canvas id="view"></canvas><div id="banner" hidden></div></div>
       <div id="side">
+        <div id="loop"></div>
         <div class="box" id="cmdbox"><div id="cmd"></div></div>
         <div id="state"></div>
       </div>
