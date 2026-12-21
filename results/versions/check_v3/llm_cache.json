@@ -1,0 +1,1412 @@
+{
+"c8091cae14505c915bbb0b622a830578261f49408f5bb4fcd9f3c290b55b5d9e": {
+"reason": "Start of run, all chambers idle and empty, sensors agree. Pick first new wafer from LL-A.",
+"action": "pick_ll:LL-A",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"6d004792198b7ac1475a748c26a8890f3e4c83b126d7ba34649cf07e2efcf741": {
+"reason": "Wafer 0 on blade, sensors agree, all chambers empty and idle; place into PM1 to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"bffe0f180b9c81a556cb2d30cb996d7cf50745ba91649679cae98963bd6d4458": {
+"reason": "All sensors agree with tracking; PM2 and PM3 idle and empty. Load next new wafer to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"1bfaeb63bfea0c467f99be9bfe0e1785c9717f99a28d0e660b3f1ecaba615512": {
+"reason": "Wafer 1 on blade, sensors agree; PM2 idle and empty. Place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"d3e7ac0b817ef337b6c52b1905f8992f7bb3084fee1c6a2bfffe79685e9bb19c": {
+"reason": "All sensors agree with tracking; PM3 idle and empty, so load a new wafer to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"7c1590cb3b1bb448743bb5b3a3d06e4697ed3116081136769b8c6f6705eeb8be": {
+"reason": "Blade holds wafer 2, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"640a834ac162f251c8a30611176554686d0d48376208d76bc99610045f5595f1": {
+"reason": "All chambers processing, blade empty, no mismatches. PM1 finishes first; go wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"da5ce63e6b222b4023ff0ee1b57c9418995bb00cf39b6ab3b0b334188db5dfd7": {
+"reason": "PM1 finishes in about 1 s; the robot is already at its port, so pick the wafer from PM1.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"e9879436f0ce382125bedd7bfb36e5777d6afbdf5d389d6a047dabbc8365962e": {
+"reason": "PM1 idle and empty, blade empty, no mismatches: load next new wafer from LL-A for PM1.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"1c14b63121abf6e23e4ad759d0814e83ef634c73ba27af909a25d3feffd229b4": {
+"reason": "Blade holds wafer 3, sensors agree; PM1 idle and empty. Place to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"6da0d6c639eff6fe9925f4b780fe14aec5f17a32621cc9bac3564b58c63d9f36": {
+"reason": "PM2 complete with wafer 1; tracking and sensors agree. Unload it to free PM2 for the next wafer.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"261465539c574efe373d908fdbddef13bb125bd39e952c306fa10d4082bebd80": {
+"reason": "PM2 idle and empty, no mismatches; load new wafer 4 from LL-A to keep PM2 busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"e196fc6ccf38dd42743be77702b50ffb29c5fcad10a8b3c36ab9a3a2f165384a": {
+"reason": "Wafer 4 on blade, PM2 idle and empty per tracking and sensor; place it to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"76951a87dd6f7a54b9ca92ba716fe4d9caf2b26d3c27f09fb2b2289f6e821eb3": {
+"reason": "PM3 complete, all sensors agree with tracking; unload wafer 2 from PM3 to free it.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"8bcb5949b8b944f6b27e087e9513c039b87d71130f5c69bb6f1557f1747e1168": {
+"reason": "PM3 is idle and empty, blade empty, no mismatches; load new wafer 5 from LL-A for PM3.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"0b01a27827f893fd67f1e8ff7046fb6226d48e38c4c270aff17f25580ed674a5": {
+"reason": "Blade holds wafer 5, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"33f84df85e69bedbca97b4023212bbffe08339ae33a5b75241c5b02f6a343f41": {
+"reason": "All chambers busy, no mismatches. PM1 finishes first in 14 s; go wait at its port to unload.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"ee946d06d689eb2852706589a7668a5710b172b9406650fd54c54d95a95e1b79": {
+"reason": "PM1 idle and empty, no mismatches; pick new wafer 6 from LL-B to load PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"ac22211240b4de9d83f9fc200aee62e65c313ff08a7f3b6cac6678fa9b998cb0": {
+"reason": "Wafer 6 is on the blade and PM1 is idle and empty; tracking and sensors agree. Place it now.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"a62812d5c871f23c2d38af8ffdee29775035933453a610e76c0d2390f3cd21b7": {
+"reason": "All chambers busy, no mismatches. PM2 finishes in about 1.4 s, so go pick its wafer next.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"1f00b71df21a9fa1a266c6d8f2f1e83e4f6134fc0b4ab3a980a9eb72fa61378e": {
+"reason": "No mismatches; PM2 idle and empty, blade empty. Load new wafer 7 into PM2.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"0a30b60868c76b8b8bbb05b082856c309c347535a739c8268d781d2c1a34e797": {
+"reason": "Blade holds wafer 7, sensors agree; PM2 is idle, empty and online. Place wafer 7 into PM2.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"a21f183f34d76f1a7bcffab83a10e7d50cbee634183b16c268f526b053c7e3d8": {
+"reason": "All consistent; PM3 finishes in 1 s, go pick wafer 5 from PM3 now.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"3d5a0c0ab1856bf30923dcf0c9592db030983bd2469b15283d241fafe38c8ca4": {
+"reason": "All sensors agree with tracking; PM3 idle and empty, so pick new wafer 8 from LL-B for it.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"e2317619c3b79120315451d2757adf667f03b35b6941999be72414096008fdfa": {
+"reason": "Blade holds wafer 8 per tracking and sensor; PM3 idle, empty and online. Place it to start processing.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"87186d0c20aa85d530956b8a52a25a347e1e0a575872ec63f576ee1d09cbdf48": {
+"reason": "All chambers busy, no mismatches. Go to PM1 early; it finishes in 14 s.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"d58515c008bc5e44f7ffbd009ec06e04ab1c06296036942a67f51adbadfcf952": {
+"reason": "PM1 idle and empty, sensors agree; pick new wafer 9 from LL-B to load PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"a0763da73321dceccf081bf50da09d301dda45cdf5073271cb81a14a8d8e8608": {
+"reason": "Wafer 9 on blade, sensors agree; PM1 idle, tracked and read empty. Place wafer 9 into PM1.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"fd1f563b5d43c7e01906d06bd6dbc45d865e052b73b069b1c7c9227e63624e51": {
+"reason": "All sensors agree with tracking. PM2 finishes in about 1 s; go pick it to keep the chambers cycling.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"7bbf429869157280f0f55b404f453a9898869fc36dcebb26ca6314c7682edf3e": {
+"reason": "PM2 idle and empty, sensors agree; load new wafer 10 from LL-B into PM2.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"d7d7858499f02772abeef32f4ac35264d9e9f57c3c69a78149b95087a40da447": {
+"reason": "Blade holds wafer 10, sensors agree; PM2 idle and empty, so place it there.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"608fbcf0bea43741a3ef536e4505c7cca0767f4c80d7c93cd41bce787360fe71": {
+"reason": "PM3 finishes in 0.4 s; no free chamber for wafer 11, so unload PM3 first.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"12d139f00cea5142b603b937abaf9363912e5023a348f2187c5070a3034be54a": {
+"reason": "All sensors agree with tracking; PM3 idle and empty, so load new wafer 11 from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"10fff5da2c324c368ab03a1fd255c4cccf2977773a8e3cf50149e35059890fc8": {
+"reason": "Blade holds wafer 11, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"c1f00e3fc07532d5effbecf94dd2e2c6780a05d9ed85676c058eda8fb5451c42": {
+"reason": "All sensors agree with tracking. PM1 finishes first in 14 s, so go to its port and wait to pick.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"8ac68e885a4fe8fa8bf70204fe529822f288179deedad3c775e35a36c5e01389": {
+"reason": "All consistent. PM2 finishes first in about 11 s, so go to its port and pick when done.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"a6ce02ebe08ff4f8c0e8e1c44698833779c86cf2f4292651abb12c11840d6719": {
+"reason": "Last wafer 11 in PM3 finishes in about 9 s; no mismatches. Go to the port and pick it when done.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"1d51ea0f31bf4cec7803fac4af4ea5dd134c6888bcf651bc1ca671fcd487d796": {
+"reason": "Start of run, all chambers idle and empty, sensors agree. Pick first new wafer from LL-A.",
+"action": "pick_ll:LL-A",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"a556fc8e305892728311267a30f4f9e9535048c4a56f67644d5e7025488e76c8": {
+"reason": "Wafer 0 on blade confirmed by sensor; PM1 idle and empty, start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"fcaeecf4dea063cc24b7700d59c81d30a65879143d8508c66098e1d9f4fb1318": {
+"reason": "PM1 processing, PM2 and PM3 idle and empty, no mismatches; load next wafer to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"e1f1673d52360e3228a6a60fc8ba092bc1828e34ec11ad2deefcfee0fa36af5c": {
+"reason": "Blade holds wafer 1, sensors agree; PM2 is idle and empty, so place wafer 1 there.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"fb376a73b9fadbac90dd5973d98d1eb76e3f67f2c7168ac1d3c16cbc439f615e": {
+"reason": "All sensors agree with tracking; PM3 idle and empty, so pick a new wafer to load it.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"17e108e71df02b6d707743ff0357858431bf666af7be24d8fb641ba905920c60": {
+"reason": "Blade holds wafer 2, sensors agree; PM3 idle, tracked and read empty. Place to start processing.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"c78bf22e26772b74e1852adc623c0c99525764308ad074670aaae370070434ae": {
+"reason": "All chambers processing, blade empty and consistent; no chamber free, so wait for next completion.",
+"action": "wait",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f2eb5dc6be819fe71468570f261f27acb321ab74252d91e7cb24d1f644fba7ed": {
+"reason": "All chambers busy, no mismatches. Picking new wafer would deadlock; PM1 finishes first in 22 s.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"617df5be40759597f0a49afd60b4c14f08ad9fb40fd49c5f20a681c2aa6716cd": {
+"reason": "PM1 is idle and empty, no mismatches. Load a new wafer into PM1 to keep it busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"d60f5ff1d202db68a0f23a4051f0d597a4809b9a10cf45aeed076ca0560704d0": {
+"reason": "Blade holds new wafer 3, PM1 is idle and empty, and tracking agrees with sensors. Place it to keep PM1 busy.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"68866c009327314dfe5f45f295560772815119fc1e8c23a6477add4a8c14e9c9": {
+"reason": "PM2 wafer 1 complete, sensors agree; unload it to free PM2 for next wafer.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"6fc335b6a55c23175933e6bde6b9dd3ea4ad2a215141de09f4f6f97f2e1a3193": {
+"reason": "No mismatches. PM2 is idle and empty, so load a new wafer while PM3 is complete and PM1 is processing.",
+"action": "pick_ll:LL-A",
+"confidence": 0.75,
+"model": "claude-opus-5-5"
+},
+"6f536d256bea9e89cb568f6423862fd0abff355d308d0a322013a7dbde659367": {
+"reason": "Blade holds unprocessed wafer 4, sensors agree; PM2 idle and empty, so place it there.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"60d9f6642c9eb2af6999dcbdea2794ed30c13064b3ba96dadc3876e8f577b648": {
+"reason": "PM3 wafer 2 is complete and blade is empty; sensors agree. Unload PM3 to free it.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"eb564e3456c80f8d75e13a0a765e15a0e8414fd8d8c43d66849be9584c812c84": {
+"reason": "PM3 idle and empty, all sensors agree; pick next new wafer 5 from LL-A to load PM3.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f24956993f0fb160d45b761b531dfc66fbe29698b4886ea4124ecdd1d91989a0": {
+"reason": "Tracking and sensors agree; PM3 is idle and empty. Placing wafer 5 there keeps all chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"bb7e35370fa8b0f56b4f8cb07d241fa68ec3237051a6abaf3c902b60d44c1c68": {
+"reason": "All chambers processing, sensors agree, no free chamber for new wafer. Pre-position at PM1, finishing first in 34 s.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"ba571c0df540794b78a8f9ec3d85cf63b93a9f773179221cf67de1a603f5289d": {
+"reason": "PM1 shows 2.7 s left and all sensors agree; wait at the port again to pick its wafer.",
+"action": "pick_pm:PM1",
+"confidence": 0.8,
+"model": "claude-opus-5-5"
+},
+"0b8a1fdaf599508ad0d0fa714b980ed73cdc4380d50a0de292c71a2706f39faf": {
+"reason": "PM1 idle and empty, no mismatches; pick new wafer 6 from LL-B to feed PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"b660c6c063e9700288cf7cf58035fe4ac886dfae778ad68345a12c8aa9c73e72": {
+"reason": "Blade holds wafer 6, sensors agree; PM1 idle, tracked and read empty. Place to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"bbc1ab690782e1d7e617419b95991ef0231ad4415624757a74f6aad2a5e8776d": {
+"reason": "All consistent; PM2 finishes in 1.4 s, go pick its wafer while the robot is free.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"111125d95196cf0c46c4b441c68769786106aef7948fda3503c289c4ce81b6ad": {
+"reason": "No mismatches; PM2 idle and empty, blade empty. Load new wafer 7 into PM2 to keep chambers busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"1627e128ebfe6bee071c103d6ea9cc9aff0b5fe8e497b963062eba65ae76ca12": {
+"reason": "Wafer 7 on blade, tracking and sensors agree; PM2 idle and empty, place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"0dad969b29d8252bf4be9842c602d62ed082b27ca1648518e4a9c4cd5d7e67be": {
+"reason": "No mismatches. PM3 finishes in about 1 s; pick its wafer 5 next. Cannot pick new wafer, all chambers full.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"f4855d760800d5a9e5421c35eea2e1c96e752efdfd0463897cae19f31ae23d56": {
+"reason": "PM3 idle and empty, sensors agree everywhere; pick new wafer 8 from LL-B for PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"64b78621e5fb201053278be50d9e69dbeed17a33f0903b8a52776cc415b6019f": {
+"reason": "Wafer 8 on blade, PM3 idle and empty, sensors agree; place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"8a9982de4261ba0048b570ee0c696f03bae1e05095880a8f5ca1d8d82766fa0e": {
+"reason": "All chambers busy, no mismatches. Picking new wafer would deadlock; pre-position at PM1, done first in 34 s.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"bedc8b2e44b77670e403867d5d9ae6f9b50b1cdfbcecd691cd9e6adc8703d51e": {
+"reason": "PM1 nearly done (2.7 s left), sensors agree, no mismatches; pick its wafer when complete.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"094fa0eeb26fe742f9aeb4467f6af8041b35a1a94d749b56b1670dfef73cc307": {
+"reason": "PM1 idle and empty, sensors agree; load new wafer 9 from LL-B to keep PM1 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"494ca393e055fcff66db93d12195745f40d0a9631f3a1ad322f76a140cb5a817": {
+"reason": "Wafer 9 on blade, sensors agree; PM1 idle, empty and online. Place it to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"00dac514be64344399613010b3df40b43e224089e9e657923f8e9f6638d45f4b": {
+"reason": "No mismatches. PM2 finishes in about 1 s, so go to PM2 and pick its wafer next.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"df659fe61ad01581583c6345cb3bd8e0444fb3514ae207d20d2730d91f8831d7": {
+"reason": "PM2 idle and empty, no mismatches; load new wafer 10 to keep PM2 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"128e160df9364941241cee5e6512b576711e164ffebf9321ebf414ae176503d5": {
+"reason": "Wafer 10 on blade, sensors agree; PM2 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"4c243e70ae772e3e7b4c9351361fdf576eb57250d4989ccffe91cc1f73c44632": {
+"reason": "PM3 finishes in 0.4 s; all chambers busy, so pick wafer 8 from PM3 next.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"b58a6a7eabb54a8208da72271a0387da9e60ed51d8e885ed1a21473f811f445b": {
+"reason": "No mismatches; PM3 idle and empty, blade empty. Pick last new wafer 11 from LL-B for PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"805ab38e9fc7b8317f9f4766e05b3ddf4507f746239a9058c411011cd613792f": {
+"reason": "Wafer 11 on blade, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"7f1828f08e938d5680f1aacdb77993d58852b0eb78a6f547624df674b3bd2f1a": {
+"reason": "All consistent, no new wafers left. PM1 finishes first in 34 s; go wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"fa065fc247bb3332eef5ebf226f6cd18357200ad1fca7d6d060c5c010776f228": {
+"reason": "PM1 running late but due in ~3 s; wafer is fine. All sensors agree. Pick from PM1 when it completes.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"29b11a9eb5164d6619e3a2c46cc98da3e48839b48ebb659d28dd8f30adead995": {
+"reason": "No mismatches; PM2 finishes first in about 11 s, so go to its port and pick wafer 10.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"c9d760905ddde05acf13cc8fc59030fbd8af5ef5ae7bd78353c76fb2294a48e7": {
+"reason": "Last wafer in PM3 finishes in about 9 s; tracking and sensors agree, so move to the port and pick it.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"166eb7624dd7e8fab03b9c01dc96856e3a82a9657e9e834f3f5cac3f5109071a": {
+"reason": "Start of run, all chambers idle and empty, no mismatches; pick first new wafer from LL-A.",
+"action": "pick_ll:LL-A",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"439008b35737be316899407c57fa6f7c4c2d642f111623901a04abf6127f9e24": {
+"reason": "Wafer 0 on blade, sensors agree, all chambers idle and empty; place into PM3 (longest recipe) first.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f228fedb53fea0d1bdd0cb5c7652df12ce78450e56ae335e51b498ea1e7a72e7": {
+"reason": "No mismatches; PM1 and PM2 idle and empty. Pick next new wafer to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"d6a00d6d06644e0873ae142d028cdb77003bb88a4d868a803d89d769a6444072": {
+"reason": "Wafer 1 on blade, sensors agree; PM1 idle and empty, place it to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"451e687ef4dae755aacab957c6d2f47ed6e20b61b99dda8818acc28535629700": {
+"reason": "PM2 idle and empty, no mismatches; pick next new wafer from LL-A to load PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"6a0d4eb27dfc2f5ee21e308d81f4d39280d37ed0ac7c9cd56158fc7d4dcbcfae": {
+"reason": "Blade holds wafer 2, sensors agree; PM2 is idle, online and empty, so place it there.",
+"action": "place_pm:PM2",
+"confidence": 0.97,
+"model": "claude-opus-5-5"
+},
+"728ff07a8a26093b8afc6c0a1482b3cbcb269db37a9eb22624fe84a8ca1f94a4": {
+"reason": "All chambers processing, blade empty, sensors agree. No chamber free, so wait for next completion.",
+"action": "wait",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"1be58e9293f2f10489a90400c4e80d1a8f7aa426ccd8c770d509ac247604ae11": {
+"reason": "All chambers busy, no mismatches. PM1 finishes first (~22 s); move robot to PM1 port and wait.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"d89ff456fe1ca94a407155761420edffa70e41e56f777ba88834d95518a0445f": {
+"reason": "Blade empty and PM1 idle with a free slot; load new wafer 3 from LL-A to keep PM1 busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.8,
+"model": "claude-opus-5-5"
+},
+"46562e1531f249eea9057a62dd1ba0b12bf6e760ee423dbee2fbd03e03a5ec0e": {
+"reason": "Wafer 3 on blade, sensors agree; PM1 idle and empty. Place to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"654d0799bbce49bf9ae513f2a446babef9ee146a8618cf446bb4d5eb36106ab3": {
+"reason": "No mismatches; PM2 and PM3 complete. Unload PM3 (longer waiting, wafer 0) to free it for next wafer.",
+"action": "pick_pm:PM3",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"08244473986e174cd0b33e70b41a1fb84400c5aeaf9278eeb32fca587a57e56f": {
+"reason": "No mismatches. PM3 is idle and empty, so load a new wafer there before unloading the finished PM2 wafer.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"af3f5bc45b642b8f5d1107c050765ae09109188980ca7e9762efc03fa544c06c": {
+"reason": "Blade holds wafer 4, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"3be61799c53e965404d0de66eb5d12ff06fa8a014b8a72d1ac8aac2a8bc13a1b": {
+"reason": "PM2 complete with wafer 2; sensors agree, no mismatches. Unload it to free PM2.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"dc2985afa4359d171bad024e13313b65a9725a0308529ed8946841c46d6ef903": {
+"reason": "PM2 idle and empty, all sensors agree; load new wafer 5 from LL-A to keep PM2 busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"acac3a2b5b9e135f371021146aebe727ec68d452bad6c3b14f5f96e8e29bb6f6": {
+"reason": "Blade holds wafer 5, sensors agree; PM2 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"14a766ec0c7ea37761d673cab7ce304ec38a6517b7d32eda01c361d113486de0": {
+"reason": "All chambers processing, no mismatches. PM1 finishes first in 23.6 s; move there and wait to pick.",
+"action": "pick_pm:PM1",
+"confidence": 0.88,
+"model": "claude-opus-5-5"
+},
+"29861c19ff9f053235c6f4b65c6f94940944ebb858b8bc8b8e15d2c4b887ee52": {
+"reason": "PM1 idle and empty, sensors agree; pick new wafer 6 from LL-B to keep PM1 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"deb2c50e31baeb6e2354c232b186f353898d8c9652248feb6fe72c4c8da5f2c6": {
+"reason": "Wafer 6 on blade, sensors agree; PM1 idle, empty and online. Place it to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"1a28ca03ec7149f4d5ca1ef181c4c4bb376fdce58a87b25809445df031c37d69": {
+"reason": "All chambers busy, no mismatches. PM3 finishes first (~17 s), so pre-position the robot at its port.",
+"action": "pick_pm:PM3",
+"confidence": 0.88,
+"model": "claude-opus-5-5"
+},
+"0a4cbd88ef835d7ae1dc1c742c3c530f05f5b8b839924099be4c34aaee95b0d7": {
+"reason": "All sensors agree with tracking. PM3 is idle and empty, so load new wafer 7 there; PM2 is unloaded next.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"01b94a2013246038159e801eb46355d5b5ad4cc7d84ec59c5a798df806b05efb": {
+"reason": "Wafer 7 on blade, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"b29dc138df6c583ab1245ede56ef3ff2d53fa5af089074373bda4bbc86a4e2ce": {
+"reason": "PM2 wafer 5 is complete and its sensor agrees with tracking; unload it to free PM2 for the next wafer.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"99fbde1d6b7e9de1df04813bc11f9c2734c48d6b91e22f10072862faa616d88e": {
+"reason": "All sensors agree with tracking; PM2 idle and empty, so pick new wafer 8 for PM2.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"7bdd4ad43eed54c8bb06be1f20163ed396f2ecf8bc02bb378eb4ae5853c03a58": {
+"reason": "Wafer 8 on blade, confirmed by sensor. PM2 is idle, tracked empty and read empty. No mismatches.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"eb1f2e4463c026cb345288be46ac4a58d0192fec3812d8e98e0ea67e2e193ca9": {
+"reason": "All consistent; PM1 finishes in about 9 s and no chamber is free for a new wafer. Pre-position at PM1.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"1b765797e4eae28932c2f0936ca0f0840cea2626891d4a322e3d31241640e10c": {
+"reason": "PM1 idle and empty, sensors agree; load new wafer 9 from LL-B to keep PM1 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"cc09832fc8600d03901f261786db063ce81e84ff19abfcc95cd257acbaa78840": {
+"reason": "Wafer 9 on blade, sensors agree; PM1 idle, empty and online. Place to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"a4792456f54e1ad51ae0d1933181bc470088a510b0a7d69e7cbbbd6818280e7f": {
+"reason": "All chambers busy, no mismatches. Pre-position at PM3, finishing first in ~31 s.",
+"action": "pick_pm:PM3",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"1073ff7412a6cfcb822859a700f6e96652648ee46fb158874670f5a09c093215": {
+"reason": "No mismatches. PM3 is idle and free, so load new wafer 10 to keep chambers busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.8,
+"model": "claude-opus-5-5"
+},
+"86f23ab778291855ffd3bfff7ac42b8e71c27eac17c10cc07a28019651427edc": {
+"reason": "Blade holds wafer 10, sensors agree; PM3 is idle, empty and online. Place wafer 10 there.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"ef5885488072089b949e6c7b66d26f543c2340782c6ea1b98cfe1c0a54f5cc9e": {
+"reason": "PM2 complete, sensors agree with tracking; pick wafer 8 to free PM2 for wafer 11.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"4aea9eff155ef51975b7cac3ba2dac2ea3f4eb82a53f43ba87865715a9849c17": {
+"reason": "No mismatches; PM2 idle and empty, so pick last new wafer 11 from LL-B for PM2.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"1be3e83dd45facbe24551caf813abba92fe1084b42c2c8ca1abf7e633444df03": {
+"reason": "Blade holds unprocessed wafer 11, sensors agree; PM2 idle, empty in tracking and sensor. Place it there.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"1bb6757e1e9c8e3a442dd011ab27ac10be5a386ad1665dc7f86b6eda40051dd7": {
+"reason": "PM1 wafer 9 complete; tracking and sensors agree, blade empty. Pick it to unload.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"628c87f60221bfb225c95fccab89c4a75972cc8fe9a43337e75078d3d3d4c3cd": {
+"reason": "No mismatches; two wafers processing, nothing to load. Wait for next chamber event.",
+"action": "wait",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"aa763534d46fd1eb31edd8502ead7b204d5601fd0505318e0521044bfb72eb88": {
+"reason": "No mismatches. PM3 finishes first (18.3 s); wait at its port to unload wafer 10 promptly.",
+"action": "pick_pm:PM3",
+"confidence": 0.88,
+"model": "claude-opus-5-5"
+},
+"f916ee0bb0518b8e038e32e9096dc87cc95bf49621b16a29687b2fad44814f61": {
+"reason": "PM2 finished wafer 11; tracking and sensors agree, blade empty. Pick last wafer.",
+"action": "pick_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"e449376968a4b429d786b4f4cec9a69b1c2fca2ed038bb38fd926965f3618895": {
+"reason": "Start of run, all chambers idle and empty, sensors agree. Pick first new wafer from LL-A.",
+"action": "pick_ll:LL-A",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"80bb1b03cfbc17f3401bbe4be7a0195748bad2665a16cb523c76c70b5c64610b": {
+"reason": "Wafer 0 on blade, sensors agree, all chambers idle and empty; place into PM1 to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"407629a9b6872842957fcfd4b2af59ccfb13d1ea9c426ae08d8c36a8d9fadc16": {
+"reason": "PM1 processing, PM2 and PM3 idle and empty; load next wafer from LL-A to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"47e284490fbf87315c21f7d5fd9f790605bde7f5fa60e25d169c106c8b53209c": {
+"reason": "Wafer 1 on blade confirmed by sensor; PM2 idle and empty, place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"328bda3582718de52bb3298ce3ebd6d29b089471e6a3dfb8bc3639f7a1fb98ff": {
+"reason": "All sensors match tracking; PM3 is idle and empty, so load a new wafer to keep it busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"499d4a1c768df20cf22e830dd2f1ff9c00d37487ac9726559103ee0b8ebab5ec": {
+"reason": "Blade and PM3 sensors agree with tracking; PM3 idle and empty. Place wafer 2 to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"dc2d1dde5ac4a22e7abcb37cc885311e3f2757a297a8113405baf3605403100f": {
+"reason": "All chambers busy, blade empty, no mismatches. Go wait at PM1 port, which finishes first.",
+"action": "pick_pm:PM1",
+"confidence": 0.8,
+"model": "claude-opus-5-5"
+},
+"cf7de45e77d44ca25c8e7652d5d4152c801bb07ef4fb3e8d76e7428780eaa9c8": {
+"reason": "PM1 finishes in about 1 s; no mismatches. Robot is already at the PM1 port, so pick its wafer.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"59ccd4df21c224a02276583ca942537bafb0618f314c953672a23da36973b4ce": {
+"reason": "PM1 is idle and empty and no mismatches. Load a new wafer into PM1 to keep it busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"a8bae2492ad961232d3a574b63178be103ddcfd429ad9340c6bdaa78fa71a897": {
+"reason": "Blade holds unprocessed wafer 3; PM1 is idle, empty and agrees on sensor and tracking. Place it there.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"676177474735e80835c8672ba0a903330ef0e38a867dc29d7a48085edf624468": {
+"reason": "PM2 wafer 1 complete, sensors agree; unload it so PM2 can be reloaded while PM3 finishes.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f8f7bbd3e044e858f17aecca233cf7fdda4f9671b8f12ab6283ac25fdc415021": {
+"reason": "PM2 idle and empty, all sensors agree; load a new wafer to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"aff1a61015226dbd294ca48fe259071a9cc50c52dd72074955469dea2fec2f48": {
+"reason": "Blade holds new wafer 4, sensors agree; PM2 idle, tracked and read empty. Place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"46d93785bddbb5003ebc16bc7eda253f2573943bbd681fde96587d52fe7281dd": {
+"reason": "PM3 complete, sensors agree everywhere; unload wafer 2 to free PM3 for the next wafer.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"fd5ae9f457615122a9978d218cfacfed05554d94f4871c39ceb37c95c1834f52": {
+"reason": "PM3 idle and empty, all sensors agree; load new wafer 5 from LL-A into PM3.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"e4de956d5b33607564735999a373040abc2f5bd41a3c0f7ef6aa3afecd7fe23d": {
+"reason": "Blade holds wafer 5, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"92f3c0f72f265af65f1301a04568bf9cee1c4fda2f931ebb9f164332d6577e2b": {
+"reason": "All chambers busy, no mismatches. PM1 finishes first in 14 s; go wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"b88fbabdc1b21dd67f5a942710f5ba2d6e8815fd7d2d3255000a3422c9c50c00": {
+"reason": "Blade reads empty, PM1 reads wafer after pick: likely stuck wafer or misread. Recheck sensors first.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f57c9ec86654271a6aefaac13325166436736fa0afdbeb4c87ed5d264d934aff": {
+"reason": "Pick at PM1 likely left wafer 3 stuck on chuck; recheck confirms blade empty, PM1 occupied. Resync tracking.",
+"action": "resync",
+"confidence": 0.7,
+"model": "claude-opus-5-5"
+},
+"8f0c40fd84d3d63a811245850fb4a975369ac7b2e4aff99dfcabadd17cec8a68": {
+"reason": "Wafer 3 stuck on PM1 chuck at last pick; tracking now resynced and agrees. Retry pick once.",
+"action": "pick_pm:PM1",
+"confidence": 0.75,
+"model": "claude-opus-5-5"
+},
+"c641279df34cd7dabdb5ec300c6ee5d5fa4d47a79cafa5529112d726c50caf55": {
+"reason": "PM1 idle and empty, all sensors agree; pick new wafer 6 from LL-B to load PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"40eaf34b9d57827b3c0a116276432fed478d66962ac4e28e49ee2dc1e5b9fcb9": {
+"reason": "Wafer 6 on blade, confirmed by sensor; PM1 idle, tracked and read empty. Place it to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"d621fd9f07d7eca37b04a1a2fe32f18d28321b8295c9330071041e464e5d4512": {
+"reason": "PM2 wafer 4 complete; tracking and sensors agree. Pick it to return to LL-B and free PM2.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f66d07f824e16c7e9dd181ff89f02a151d3111aee95e9b60e3a1b649be0d3d3f": {
+"reason": "PM2 idle and empty, sensors agree; load new wafer 7 into PM2 to keep chambers busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"639ffa26e2fab7ad47eda4d00955d3092312d1d76cac57474effc48d24cc79b5": {
+"reason": "Wafer 7 on blade, sensors agree; PM2 idle and empty on both tracking and sensor. Place it there.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"abe9302eaa23107699054425c453150c4acfc6d7ce82d375a6a6042ee3772c7f": {
+"reason": "PM3 complete with wafer 5, sensors agree; unload it to free chamber for next wafer.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"1d136ada1e7bff7960ca3b609de54335052c7d041c870b231bd4be40bf20d982": {
+"reason": "PM3 idle and empty, sensors agree; pick new wafer 8 from LL-B to load PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"d9b4fd8729d8fa394ce034b9045f8ff0e9af8479a8b0573f79b6a81b27cbff62": {
+"reason": "Blade holds wafer 8, sensors agree; PM3 is idle, empty and online. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"6c30a91a175ed141c2190836f44d4c875669a6e67d149eeaa7d8a64170294bc2": {
+"reason": "All chambers busy, no mismatches. Move to PM1, due first in about 15 s, and pick when done.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"3dbac6e27d71413af2e2ed913e29c3d3f60bc8d39d2c7f29a745c34fb26e8633": {
+"reason": "PM1 idle and empty, all sensors agree; pick new wafer 9 from LL-B to load PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"ce6cdf0e036b21d6786ed663a5a2ee07aff767e8785cba0027dbd3026c2d69b6": {
+"reason": "Blade holds unprocessed wafer 9, sensors agree; PM1 idle and read empty. Place to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"5951bcfafc36c582bc13d8760a2cadde9b38371ab0ff84bc6bf54964e2edbb66": {
+"reason": "All sensors agree with tracking. PM2 finishes in under 1 s, so pick its wafer next.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"8d610e5f929f7d44fbe93d8782058b8092d45e1fb2a4d101cb0132e78acebc2e": {
+"reason": "PM2 idle and empty, all sensors agree; load wafer 10 into PM2 to keep chambers busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"d0d18bc56d59ab08d3e755b2fd65506474802f649ad68756af26e71c87ce8dd4": {
+"reason": "Blade holds new wafer 10, sensors agree; PM2 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"bf4fe177ed0c084ae55b1ccd9822bdecbfb451fb679d52dad10d4f273198a9d6": {
+"reason": "PM3 wafer 8 completes now; pick it and return it to its load lock. All chambers are busy, so no new wafer yet.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"afd196e4f281523a5eb393d43a4183878a512877634f0f372529fba34961d73d": {
+"reason": "All sensors agree with tracking; PM3 idle and empty, so pick last new wafer 11 for PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"672822dc536fbbc33a37f001933a14d558a08fa0d71f6534ae2a7deb5f23cee9": {
+"reason": "Blade holds wafer 11, sensors agree; PM3 idle and empty both tracked and sensed. Place it.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"7db9fab216ac54039e259da6cec9d65e05d360510732b62d725282151c8f7631": {
+"reason": "All consistent, no mismatches. PM1 finishes first (14.7 s); move there and wait to unload.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"171aa0820bebd4794ba3a60d96ed6965443b1e3b659b4ec97b41780e6d91acf2": {
+"reason": "No mismatches. PM2 finishes in about 10 s, so go to its port now and pick wafer 10 when done.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"9e5bb3ff40971e95a75e41845f389ecb88362fb071588ce59eab1e955214c4db": {
+"reason": "All sensors agree with tracking. Last wafer 11 finishes in PM3 in about 9 s; pre-position to pick it.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"20dbcd4762a0a47ab2a0d09b6f02496149f92a46ed5fa4c65331a96b9080df62": {
+"reason": "Start of run, all chambers idle and empty, sensors agree; load first new wafer from LL-A.",
+"action": "pick_ll:LL-A",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"6df92221840b1941d99b7d30a3fa8e43fd7f8a6f50b69886e02928834d02101b": {
+"reason": "Wafer 0 on blade, sensors agree; all chambers idle and empty. Place into PM1 to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"dd3e5a37bf2863cdd69c3e275f6db0b1e8bb273d63f601ae1cb92e327a9c42dd": {
+"reason": "Tracking and sensors agree; PM2 and PM3 idle and empty. Pick next new wafer to load PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"90d4cc2fcce450ecd9ad06956070e6c1db23ce9411de510e13c19eaaf8e74d50": {
+"reason": "Wafer 1 on blade, sensors agree; PM2 idle and empty, place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"d9ca4aac3237e690f80ddd3ec94732368aacf36eb5e3a88eb01e9d52b3324795": {
+"reason": "All sensors agree with tracking; PM3 idle and empty, so load next wafer to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"9bd5c29e5d9a302af52c73419b7fc9fdf926d700b95ccd3687cb052dcd2e51f0": {
+"reason": "Blade holds wafer 2, sensors agree; PM3 idle, empty and online. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"86a620af380421c7744d8c4bcc51ec83ae6598d2272c123e25ce8026216fe0e9": {
+"reason": "All three chambers processing, blade empty, no mismatches; no free chamber for a new wafer. Wait.",
+"action": "wait",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"c621247c9001099f998336c520bbb94eb683a40ed0f66ef6947e17412938c456": {
+"reason": "All chambers processing, no free chamber; PM1 finishes first in 22 s, so pre-position at PM1 port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"e9ed2db462973ccb0ffbd999686d1aaea243e465f9db20749acc5c5aa41f967d": {
+"reason": "Blade reads empty after PM1 pick; PM1 also reads empty. Recheck sensors before deciding stuck, lost or misread.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"bd388071a1a66d4c6538ac377d2801d2b305e7b74c91ef2bc789a0284f4f8f62": {
+"reason": "Blade reads empty after the PM1 pick, and PM1 also reads empty. Recheck once more to rule out a sensor misread.",
+"action": "recheck",
+"confidence": 0.7,
+"model": "claude-opus-5-5"
+},
+"9abd2c5128166bcba48eeb19afcfda160a588ca7528a14731bfa8eca178e65ab": {
+"reason": "PM1 is idle and empty, and the blade is empty. Load a new wafer into PM1 before unloading PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"929324f5d389198545097ad0ad4ec5c9af5777802da9b49bdab5c3524495dc47": {
+"reason": "Blade holds wafer 3, tracking and sensors agree; PM1 idle and empty. Place to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"cdf751f3820960d3f0e93507ac4969cba23a1a7698abb567e2ba94e7c2b1ae6a": {
+"reason": "PM2 and PM3 are complete and the sensors agree with tracking. Unload PM2 first to free a chamber for the next wafer.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"c151ee3f908c88f03731cd66f26edd0f36b8ed9267ff4e1dec197bbd87b5223a": {
+"reason": "No mismatches. PM2 is idle and empty, so load a new wafer to keep it busy; PM3 unloads next.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"85c3d89bcd686ef067cf21efc8cd9ab481fa0b632d6c08b845b46f53a3996238": {
+"reason": "Blade holds new wafer 4, sensors agree; PM2 is idle and empty, so place it there to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"3f1d350a1546e87d80617e0aeecf5378d68be993f08cf8202fa829875fcda119": {
+"reason": "PM3 complete with wafer 2; sensors agree, blade empty. Unload it to free PM3.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"3d984ef38c8007bacc3b528a93153eff6d820c66a355d9647ee20030e4df9cfc": {
+"reason": "All sensors agree with tracking; PM3 is idle and empty, so pick new wafer 5 from LL-A for it.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"e49814cf55e5186b392a574076272da5cd258faba7aace36c02cfc7f78918c2e": {
+"reason": "Blade holds unprocessed wafer 5, sensors agree; PM3 idle and empty. Place it to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"c6e028b3ffd0dc470fbe07660def0f8d18877e1ef1b849db1f20476a12ea4b00": {
+"reason": "All chambers busy, no mismatches. Move to PM1 port, finishing first in 34 s, to unload promptly.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"b55bd75d7d3fad48d69469e7a6c584156c318476e3404253b1291d543f4efb62": {
+"reason": "PM1 nearly done (2.7 s left), no mismatches; robot at its port, pick wafer 3 when ready.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"92770c12ced46c7adb531c478662d9e78e1765c4680616f5ef3f457b462cb159": {
+"reason": "PM1 idle and empty, all sensors agree; load new wafer 6 from LL-B to keep PM1 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"bf41128fe8791b44b5354f0c2ab1a1deac37a70aff661e02d61c5b23c4da958f": {
+"reason": "Blade holds wafer 6, sensors agree; PM1 idle and empty on both tracking and sensor. Place to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"0a8bc39f305aef7b499a210a2b7acf9ff87f32eb7b045d78971c0a6c392795f8": {
+"reason": "All states agree; PM2 finishes in 1.4 s, so go pick its wafer and keep the chamber turning.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"c8a379c932c6a0a7f225a5bac066ee3bd22086ce636e8d7a45017dcdd5bc398c": {
+"reason": "No mismatches; PM2 idle and empty, blade empty. Load new wafer 7 into PM2.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"7028d4c1eb8418fcc336b159988f55a355889909d89557133c21d6f3daf582d8": {
+"reason": "Wafer 7 on blade, sensors agree; PM2 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"83c664f86d118717af2b3d3570497b99fe4f3f9f77c0564cb15caffbfd1f89aa": {
+"reason": "PM3 finishes in about 1 s, so pick wafer 5 now. All chambers busy, so no new wafer can be picked.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"77bdc9bb9835af2f741fb55879e00ad4c287dbde69a9f8b20e83bf2d7de21f3f": {
+"reason": "All sensors agree with tracking; PM3 idle and empty. Pick new wafer 8 from LL-B for PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"130317023bdaa07139db7a93856bf7ebc4e896c2b446758d9c911207404a10ef": {
+"reason": "Blade holds unprocessed wafer 8; PM3 idle, tracked and read empty. Placing to keep chamber busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"32eea438a9b36f6527998d0346c695e792a9b429d28d8675bf234cebbe053b95": {
+"reason": "All chambers busy, no mismatches. PM1 finishes first in 34 s; go wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"911d7ce9841ed0abad8840d5dee8142751eb3b6f848637f5b30db0b1e14b57d1": {
+"reason": "PM1 shows 2.7 s left with sensors and tracking agreeing; pick its wafer when it completes.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"ea354d721144f8c8430d356b998205b1aea8026177b7e4a8098b8ef838182060": {
+"reason": "PM1 idle and empty, all sensors agree; pick new wafer 9 from LL-B to feed PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"12f51a7461d941b24872dbf655801ab15a811b019e7410f457cdca299bd60206": {
+"reason": "Wafer 9 on blade, sensors agree; PM1 idle, empty and online. Place to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"88638b5de27c5fe2a6c74891e9228904337363a841bc791192a3280a5e3c7992": {
+"reason": "PM2 finishes in about 1 s; all sensors agree. Go to PM2 and pick its wafer.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"d806cf005ac1c797e5f63266ff6734f626e5af6808744208ba24ba997e35698d": {
+"reason": "No mismatches, PM2 idle and empty: pick new wafer 10 from LL-B to keep PM2 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"e8d50d61be725d3a413ca8ddceb4a06ee2d14567f21e029ce91612c241030da0": {
+"reason": "Blade holds wafer 10, sensors agree; PM2 is idle and empty on both tracking and sensor. Place it there.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"2fc3b87c45eaa877e8558692f0ba8822e2e89952f7186bbe8aa0c478b4be98a5": {
+"reason": "PM3 finishes in 0.4 s; no free chamber for wafer 11. Pick wafer 8 from PM3.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"a6b44961f22710bf64a1a48305d69c5f31824c7a566f3fd82ba3bf273fded807": {
+"reason": "All sensors match tracking; PM3 is idle and empty, so load new wafer 11 from LL-B for PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"54cded9478526e3f469055a891db6136e4fff7696f9fde391b7a731c9bc280e0": {
+"reason": "Blade holds wafer 11, sensors agree; PM3 idle, tracked and read empty. Place it to start processing.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"d127e69cc557e7ff3cdae675c2c4bd6115996679a4b41efc1d102efb04080933": {
+"reason": "All three chambers processing, no mismatches; PM1 finishes first in 34 s, so wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"a4fc698385db90875fbfa698b4a4ee49e09174b6f464da541874cc45668cdcb0": {
+"reason": "PM1 due in about 3 s and all sensors agree; pick it next, no other work is pending.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"c85efcabb629a1437aab1fc531b78878e4bc9f843f3dda208ff4f18e1f51fd02": {
+"reason": "All states consistent; PM2 finishes in about 11 s, so go to its port and pick when complete.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"f985adef364968c91c4b85c770ec813465c6b1c3ba9aab4a8b585abe981ead0a": {
+"reason": "Last wafer 11 in PM3 finishes in about 9 s; no mismatches. Move to the port and pick it.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"13d912fac9212c13071c2ec4f12faeabf9ef0120bd06d006962c15c231670c4a": {
+"reason": "Start of run, all chambers idle and empty, sensors agree; load first new wafer from LL-A.",
+"action": "pick_ll:LL-A",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"638ccc916752f8450452f8d904c262fbade492ff7f7bdd66e1749dcf7edd46aa": {
+"reason": "Wafer 0 on blade, sensors agree; all chambers idle and empty. Place into PM1 to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"daff4ceea275ebcff0760183418968a30883ff4c502109dcfdc5f2d09d62af78": {
+"reason": "PM1 sensor reads empty just after wafer 0 was placed and processing started; recheck sensors before acting.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"8e3f4fe8a9483abfccbd127878fc3ce1ec386f32094c28cf47786e02fb4a4b7c": {
+"reason": "All sensors agree with tracking; PM2 and PM3 idle and empty. Pick next new wafer to load PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"a45d33865902f93de90d00516d08005b9bccc0bfede9c277941b7631b3c0bf47": {
+"reason": "Wafer 1 on blade confirmed by sensor; PM2 idle and empty. Place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"6e4b7aa405add6f569413be6f56b587837f0c370e3c647e3d519d36ee16479c7": {
+"reason": "Tracking and sensors agree; PM3 idle and empty, so load next wafer from LL-A to keep chambers busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"d586f075bc1c02ab708f02c4853754c09be2d81eb539fb91201c798dea243342": {
+"reason": "Blade holds wafer 2, sensors agree; PM3 idle, tracked and read empty. Place to start processing.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"3991608de3730a65300320f979c603462bec9b895bdc4c20b6b8de2db73b88a8": {
+"reason": "All chambers processing, sensors agree, no free chamber; picking new wafer would deadlock. Wait at PM1 port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"ec1ff98686aeb9c2877f318bd7f167c09bba014e663b2162411127d4711f7c92": {
+"reason": "PM1 finishes in about 5 s, sensors agree, no mismatches; wait at its port and pick when done.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"447dfb3225103568b433d22b860cbde5389e2210caea3c9edee81439a0eb97a7": {
+"reason": "PM1 is idle and empty with no mismatches. Load new wafer 3 from LL-A to keep PM1 busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"41b5d940dfba87a994aabe9987d60695830e7731c057ff2b73b562ca2b76f881": {
+"reason": "Wafer 3 on blade, sensors agree; PM1 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"ca5d1c7f037b2cc4d1dcb8fb7b78ceced0ac7b2366de2085104a6d3e9eec81ce": {
+"reason": "PM2 is complete and its sensors agree with tracking; pick wafer 1 now, then return it to LL-A.",
+"action": "pick_pm:PM2",
+"confidence": 0.88,
+"model": "claude-opus-5-5"
+},
+"5f1131c21e3285f944d8522ca6f27c1b89b9000c312d0d6c3d80eb7e59746758": {
+"reason": "No mismatches; PM2 idle and empty. Load new wafer 4 to keep PM2 busy before unloading PM3.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"677b551262cd6b454e3670ea265a5860879a81017f486afeca4b6afcf2eb39f4": {
+"reason": "Blade holds wafer 4, PM2 idle and empty in both tracking and sensor; place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"accdb9d690e6857532a31f443f000e01cff8c45483b7da8052fd1ce97a156bdc": {
+"reason": "PM3 wafer 2 is complete; sensors agree with tracking. Unload PM3 so it can be refilled.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"ed5c507fc339ba944508bf250b63fb3c7a18f0ea551fb02fe748c3b0ff559aa5": {
+"reason": "All sensors agree with tracking; PM3 is idle and empty, so pick new wafer 5 from LL-A for it.",
+"action": "pick_ll:LL-A",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"ac11c7a59b7b41ab611bddb2332124824cfb3ccfdd3d5ef673bb1aa25233c393": {
+"reason": "Blade holds unprocessed wafer 5; PM3 is idle, tracked empty and read empty. No mismatches, so place it.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"058458cba430661d562d9cec5c26a1ed324acceb2dd065863c3c54691d167d64": {
+"reason": "All chambers busy, no mismatches. Go to PM1, due first in 19 s, and wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.88,
+"model": "claude-opus-5-5"
+},
+"c6579718526dd7597b8876d70f5ee5ae94a8a5711c820564b496af9509edc61b": {
+"reason": "PM1 idle and empty, all sensors agree; load new wafer 6 from LL-B to keep PM1 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"c239f622907b835dda1195a5aca440e683b8bb274ef73251b071655c891ab42b": {
+"reason": "Blade holds unprocessed wafer 6, sensors agree; PM1 is idle, empty and online. Place it to keep chambers busy.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"8c66619a7aa5665473e3970708a2a04387ddb596805d93989861bbfd2b58b78d": {
+"reason": "All chambers busy, no mismatches. PM2 finishes in about 1 s, so go pick its wafer next.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"56d6cef897e6fd494d0dca0329c08a53e42b5b0ea050b11f66d0448ad707b881": {
+"reason": "All sensors match tracking; PM2 is idle and empty, so load new wafer 7 from LL-B for it.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"48431075b6e402364e486becab25a6d4258c1ce80dbdab9a1e7fa126e30af171": {
+"reason": "Wafer 7 on blade, sensors agree; PM2 idle, empty, online. Place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"f2037b90661e5156b5033805f91c7c037b1757bbf7ee5cf9891b8cb4b37eacad": {
+"reason": "PM3 finishes in about 1 s and sensors agree; picking wafer 5 next keeps flow moving.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"add149ae924789e4ac4e68266f25b9ca614e693bd41408b9a25918fdb82ad3f7": {
+"reason": "PM3 is idle and empty, and tracking agrees with all sensors. Picking new wafer 8 from LL-B to load PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"7d1f4c9a1ae70a172099a472e65ab63f2efb8b0e8abb09d5f7e48d2d9a6e162c": {
+"reason": "Blade holds wafer 8, PM3 idle and empty, all sensors agree; place wafer 8 into PM3.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"86572e14be7f081bb6f0325e20b74ed249d32d5eafb305d81c0cea4321f450d2": {
+"reason": "All chambers busy, sensors agree with tracking. PM1 finishes first in 19 s; go wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5"
+},
+"b6b3ddc52ae9069b9bf99ac05cc6adfcd377e8538ca40c67373347ab0b7be473": {
+"reason": "PM1 idle and empty, no mismatches; load new wafer 9 to keep PM1 busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"6e8102589069e7d2b6494951205af26cbad4e5b2937b23a9c8d2d827a2b65220": {
+"reason": "Wafer 9 on blade, sensors agree; PM1 idle, empty and online. Place wafer 9 to start processing.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"45b56408847435b2dae0e8b13d90238515ceed9e0b5bcd4dd5ace26e23f87646": {
+"reason": "All states agree. PM2 finishes in about 1 s; pick its wafer next to keep the chambers busy.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"585a7a4161b687807d470aab2120c4e7f948548e650cc2ceb8db8caf6a05567c": {
+"reason": "PM2 idle and empty, all sensors agree; load new wafer 10 into PM2 to keep chambers busy.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"879142f36616ff6540c2f5ee29418e91928c5e10eea64a53124b02a88ab8e66e": {
+"reason": "Wafer 10 on blade, sensors agree; PM2 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM2",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"2608b2bbddc05e13df57c89cd91ae0a6eecac72701c95fe9f34871425fd4d37a": {
+"reason": "PM3 finishes in 0.4 s and all sensors agree with tracking; pick wafer 8 to free PM3 for wafer 11.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"703b4b38ee6975d87aa828e11441229fcf54e9d9c57ee01c8f05050c9b0eb454": {
+"reason": "All sensors agree with tracking; PM3 is idle and empty, so load new wafer 11 from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.93,
+"model": "claude-opus-5-5"
+},
+"5d739d65796664a6ef3c18aae00c532ada947c445a6b3e7d9bd922f7fc4a1090": {
+"reason": "Blade holds wafer 11, sensors agree; PM3 idle, tracked and read empty. Place to keep chambers busy.",
+"action": "place_pm:PM3",
+"confidence": 0.95,
+"model": "claude-opus-5-5"
+},
+"15b8ee60c1d47e1d72def80c9899588a50e80cbf3b9a2927573c1b456294a584": {
+"reason": "All sensors agree with tracking. PM1 finishes first in 19 s, so go to PM1 and wait at its port.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"54811064241277316baee032190e78d5bff107269d58c95d4de1ba1c45a136af": {
+"reason": "All sensors agree with tracking. PM2 finishes first in about 11 s, so go wait at its port.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+},
+"ad222864cc6b6d19f228b52b1f7e7d4aaa871c740b0e7722a84739e181338de8": {
+"reason": "Last wafer 11 in PM3, finishing in ~9 s; sensors agree. Move to port and pick when done.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5"
+}
+}
