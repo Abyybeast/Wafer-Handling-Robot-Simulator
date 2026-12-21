@@ -5,7 +5,7 @@ One page, `sim/lab.html`, built from the files the project already has. It is th
 
 | Tab | What it shows | Source of the data |
 |---|---|---|
-| Interactive, Motion & slip, Throughput, Faults | unchanged from `docs/index.html` | `wafer_sim/data/params.json` |
+| Interactive, Motion & slip, Throughput, Faults | unchanged from `docs/sim.html` | `wafer_sim/data/params.json` |
 | 3D study | the FreeCAD assembly, CalculiX results, and an editable beam cross-check of the FE verification case | `cad/mesh/parts.json`, `cad/fe/results.json`, alumina card in `cad/design.py` |
 | Electronics | the routed board drawn layer by layer, with a DC IR-drop study of one net: drop, resistance, loss, current density, IPC-2221 temperature rise | `pcb/wrh-e01/wrh-e01.kicad_pcb` (1568 track segments, 403 vias, 872 pads) |
 | Report | the report of the simulator plus the current electronics result | |

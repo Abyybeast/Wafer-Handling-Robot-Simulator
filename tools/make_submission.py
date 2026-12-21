@@ -43,12 +43,22 @@ FILES = [
      "The 20-slide deck."),
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pptx", "01_slides",
      "The same 20 slides for PowerPoint, one picture per slide, with the speaker notes."),
+    ("docs/index.html", "02_demo",
+     "Start page: what the project is, the headline numbers, the loop, where the agent beats the fixed rule and "
+     "where it does not. Links to the other pages in the same folder."),
+    ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "02_demo",
+     "Video, under 2 minutes, recorded from these pages by tools/record_story.js: start page, the guided story of "
+     "scenario S3, the results, the 3D showcase."),
     ("docs/agent.html", "02_demo",
      "Replay demo. Opens in any browser without login or API key and plays the recorded agent and baseline runs "
-     "of all 24 scenarios."),
+     "of all 24 scenarios. Press Guided story for a one-minute walk through scenario S3, with the sense, decide, "
+     "check and act panel for every step."),
     ("docs/showcase.html", "02_demo",
      "3D showcase: the tool from the project's own CAD model in an illustrative fab bay, with the KPIs over 4 runs. "
      "Links to agent.html in the same folder."),
+    ("docs/sim.html", "02_demo",
+     "Physics simulator of the robot and the tool (motion, wafer slip, throughput). Built before the competition "
+     "window; the agent runs on its models. Included so the links between the pages work offline."),
     ("presentation-assets/gif/stuck_wafer_recovery_S3_agent.gif", "02_demo",
      "Short clip of scenario S3: a wafer sticks to the PM3 chuck, the agent rechecks, retries and takes PM3 out "
      "of use."),
@@ -268,14 +278,15 @@ come from the simulator; no hardware was used.
 ## Open first
 
 1. `01_slides/Wafer_Robot_AI_Agent_Deck.pdf`: the deck, 20 slides.
-2. `02_demo/agent.html`: double-click it. It opens in any browser, offline, without login or API key, and plays the
-   recorded runs. Pick a scenario and a controller at the top, then press Play.
-3. `02_demo/showcase.html`: the tool in 3D, with the numbers and their sources.
-4. `03_documents/design-note.{"pdf" if can_pdf else "md"}`: the loop on one page and why a fixed rule is not enough.
-5. `{disclosure}`: which AI tools did what, and what I decided myself.
+2. `02_demo/Wafer_Robot_AI_Agent_story.mp4`: the video, under 2 minutes.
+3. `02_demo/index.html`: double-click it. It opens in any browser, offline, without login or API key. Press
+   "Watch the guided story", or open the replay (`agent.html`) and pick any scenario and controller.
+4. `02_demo/showcase.html`: the tool in 3D, with the numbers and their sources.
+5. `03_documents/design-note.{"pdf" if can_pdf else "md"}`: the loop on one page and why a fixed rule is not enough.
+6. `{disclosure}`: which AI tools did what, and what I decided myself.
 
-The two demo pages are also online, without login: {PAGES_URL}/agent.html and {PAGES_URL}/showcase.html
-(GitHub Pages, served from the `main` branch).
+The pages are also online, without login: {PAGES_URL}/ (start page; GitHub Pages, served from the `main`
+branch). The guided story opens directly at {PAGES_URL}/agent.html#story.
 
 ## Where each required item is
 
@@ -283,7 +294,8 @@ University, AI Robotics & Smart Devices ("Minimum to qualify" on yai.sg, read 20
 
 | Required item | Where |
 |---|---|
-| Demo judges can open | `02_demo/agent.html` (offline), {PAGES_URL}/agent.html (online) |
+| Demo judges can open | `02_demo/index.html` and `02_demo/agent.html` (offline), {PAGES_URL}/ (online), video `02_demo/Wafer_Robot_AI_Agent_story.mp4` |
+| Boss Check: the loop works, and why AI beats a simple rule | Guided story and the sense, decide, check, act panel in `02_demo/agent.html`; "Why not a fixed rule?" on `02_demo/index.html` |
 | Short project intro | `03_documents/project-intro.{"pdf" if can_pdf else "md"}` |
 | One-page design note: inputs, model, decision, outputs; why a fixed rule is not enough | `03_documents/design-note.{"pdf" if can_pdf else "md"}` |
 | Test plan written before testing | `04_results/trials.md` (section "Test plan"), `03_documents/v3-test-plan.{"pdf" if can_pdf else "md"}` |

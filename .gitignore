@@ -43,3 +43,5 @@ presentation-assets/poster/export/
 
 # agent versions: recordings are rebuildable offline from each llm_cache.json (versions.py --replay); kept local
 results/versions/*/runs/
+# judge video, rebuilt by tools/record_story.js
+presentation-assets/video/export/
