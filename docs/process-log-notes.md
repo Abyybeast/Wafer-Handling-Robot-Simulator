@@ -407,6 +407,22 @@ Open
   screenshots, and a black closing band. It adds the four-run table, a real logged decision and the B3 log line
   where G6 paused the tool. 717 body words, 0 render issues. Version 1 is kept.
 
+## 2026-12-22, session 11: merge to main and the submission folder
+
+Decided
+- `yai-agent` merged into `main` through pull request 8, so GitHub Pages shows the AI Robotics track. The
+  submission README now points to `main` instead of the branch.
+- The poster PDF goes into the package as `05_extra`, marked as not a required item.
+- The package README gets a table that maps each "Minimum to qualify" item of the AI Robotics brief to its file.
+
+Failed
+- Nothing failed. The pull request merged cleanly; `main` had only the merge commits of pull requests 6 and 7.
+
+Changed
+- `tools/make_submission.py`: branch `main`, both pull requests listed, poster added, poster placeholders scanned,
+  required-item table. Rebuilt package: 27 files, zip 22.9 MB, 12 open placeholders (university and study programme,
+  photo, why wafer handling, one sourced industry number, one disclosure line to confirm, the reflection).
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

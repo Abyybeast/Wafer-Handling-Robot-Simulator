@@ -33,8 +33,8 @@ REPO = Path(__file__).resolve().parents[1]
 PACKAGE = "Wafer_Robot_AI_Agent_YAI_2026-27"
 MARKER = ".made_by_make_submission"
 REPO_URL = "https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator"
-BRANCH = "yai-agent"
-PR_URL = REPO_URL + "/pull/7"
+BRANCH = "main"
+PR_URLS = (REPO_URL + "/pull/7", REPO_URL + "/pull/8")
 PAGES_URL = "https://abyybeast.github.io/Wafer-Handling-Robot-Simulator"
 
 # (source in the repository, folder in the package, what it is)
@@ -67,6 +67,9 @@ FILES = [
     ("presentation-assets/figures/fig_recovery_by_fault_type.png", "04_results/figures", "Faults handled per fault type."),
     ("presentation-assets/figures/fig_timeline_S3_agent.png", "04_results/figures", "Timeline of S3, agent."),
     ("presentation-assets/figures/fig_timeline_S3_baseline.png", "04_results/figures", "Timeline of S3, baseline."),
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v02.pdf", "05_extra",
+     "One-page poster (A-series, extra material, not a required item). Rebuild with "
+     "presentation-assets/poster/README.md."),
 ]
 
 # Markdown documents: printed to PDF in 03_documents (and copied as .md when no converter is available)
@@ -92,7 +95,7 @@ REFLECTION = re.compile(r"\(to write at the end\)")
 SCAN = [("presentation-assets/deck/deck.html", PLACEHOLDER), ("docs/ai-tools-used.md", PLACEHOLDER),
         ("docs/project-intro.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
         ("docs/design-note.md", PLACEHOLDER), ("docs/safety-and-versions.md", PLACEHOLDER),
-        ("docs/v3-test-plan.md", PLACEHOLDER),
+        ("docs/v3-test-plan.md", PLACEHOLDER), ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
         ("docs/process-log-notes.md", REFLECTION)]
 
 CSS = """
@@ -274,6 +277,23 @@ come from the simulator; no hardware was used.
 The two demo pages are also online, without login: {PAGES_URL}/agent.html and {PAGES_URL}/showcase.html
 (GitHub Pages, served from the `main` branch).
 
+## Where each required item is
+
+University, AI Robotics & Smart Devices ("Minimum to qualify" on yai.sg, read 2026-12-21):
+
+| Required item | Where |
+|---|---|
+| Demo judges can open | `02_demo/agent.html` (offline), {PAGES_URL}/agent.html (online) |
+| Short project intro | `03_documents/project-intro.{"pdf" if can_pdf else "md"}` |
+| One-page design note: inputs, model, decision, outputs; why a fixed rule is not enough | `03_documents/design-note.{"pdf" if can_pdf else "md"}` |
+| Test plan written before testing | `04_results/trials.md` (section "Test plan"), `03_documents/v3-test-plan.{"pdf" if can_pdf else "md"}` |
+| 20+ trials: success rate, response time, false alarms against a simple non-AI version | `04_results/trials.md`, `04_results/trials.csv` |
+| Fail-safe, safety notes, at least 3 versions | `03_documents/safety-and-versions.{"pdf" if can_pdf else "md"}` |
+| Known limits | `03_documents/known-limits.{"pdf" if can_pdf else "md"}` |
+| Dated process log with individual reflection | `03_documents/process-log-notes.{"pdf" if can_pdf else "md"}` |
+| Disclosure of AI tools | `{disclosure}` |
+| Proof of eligibility | Sent separately through the submission form |
+
 ## Files
 
 | File | Size | What it is |
@@ -282,7 +302,8 @@ The two demo pages are also online, without login: {PAGES_URL}/agent.html and {P
 
 ## Code and running it yourself
 
-Repository: {REPO_URL} (public), branch `{BRANCH}`, pull request {PR_URL}. This package was built from {stamp}.
+Repository: {REPO_URL} (public), branch `{BRANCH}`; the agent work came in through pull requests
+{" and ".join(PR_URLS)}. This package was built from {stamp}.
 
 ```
 git clone {REPO_URL}
