@@ -53,7 +53,7 @@ rules with their tests, and the versions.
   and 96 for the agent, and reports the success rate, false alarms and response time.
 - One command: `python -m wafer_agent.harness`. Output: `results/results.csv`, `results/results.md`, three plots,
   and `results/wrong_decisions.md` with every wrong decision and pause.
-- 40 automated tests cover the environment, the guardrail, the baseline and the agent's plumbing (174 tests in the
+- 51 automated tests cover the environment, the guardrail, the baseline and the agent's plumbing (185 tests in the
   repository in total).
 
 ## Results
@@ -163,10 +163,12 @@ Simulation only; operator time is an assumed 120 s; the model's answer time is n
 
 ## Demo
 
-`docs/agent.html` is one file that opens without login and holds recordings only (no API key, no network
-request). Live mode runs locally: `python -m wafer_agent.live S2`.
+Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
-`docs/showcase.html` shows the tool in an illustrative fab bay: the CAD model in 3D, the KPIs over 4 runs, a
-step-by-step replay of S3, the wafer flow diagram, the wafer balance per unit, equipment sheets and every input value
-with its source. It also opens without login and makes no network request. Rebuild it with
-`python tools/showcase/build_showcase.py`.
+- Guided story (`agent.html#story`): scenario S3 in 7 short chapters, a wafer that sticks and how the agent handles it.
+- Replay (`agent.html`): every recorded run of the 24 scenarios, with the sense, decide, check and act panel for each
+  step and the other controller at the same time.
+- 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and
+  its source.
+
+The pages hold recordings only. Live mode runs locally with your own key: `python -m wafer_agent.live S2`.

@@ -1,6 +1,6 @@
 # AI tools used
 
-Status: 2026-12-21. This file is updated whenever a tool or model is added.
+Status: 2026-12-22. This file is updated whenever a tool or model is added.
 
 ## Tools and models
 
@@ -11,7 +11,9 @@ Status: 2026-12-21. This file is updated whenever a tool or model is added.
 | Claude Code (desktop app) | Claude Opus 5.5 | The pitch deck `presentation-assets/deck/deck.html` (20 slides, the slide text, layout and speaker notes), its two image crops, its README, and the PDF and PPTX exports; later the larger text and filled boxes I asked for, and `tools/make_submission.py`, which builds the submission folder and zip. | 2026-12-21 |
 | Claude Code (desktop app) | Claude Opus 5.5 | For the move to the AI Robotics & Smart Devices track (2026-12-21): the one-page design note `docs/design-note.md` and `docs/safety-and-versions.md`, the trials table `wafer_agent/trials.py` with `results/trials.md` and `results/trials.csv` (built from the finished runs, no model call), two guardrail tests (G3, G7) in `tests/test_agent_env.py`, the track label in the deck, intro, showcase and package, and a check of the 15 low-confidence answers in the all-chambers-busy state | 2026-12-21 |
 | Claude Code (desktop app) | Claude Opus 5.5 | Agent version 3 (2026-12-21): found in the recordings that the 15 low-confidence answers name an unsafe action while their own reason names the right one, proposed four fixes (I chose two), wrote the v3 test plan `docs/v3-test-plan.md`, the check set X1 to X6 in `wafer_agent/scenarios.py`, the version switch in `wafer_agent/agent.py`, the guardrail order option in `wafer_agent/guardrail.py`, `wafer_agent/versions.py` with `results/versions/compare.md`, the `--version` option of live mode, nine tests, the v3 rows in the trials table, and the v3 text in the docs, deck and package | 2026-12-21 |
-| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck. No code came from them. | 2026-12-20 to 2026-12-21 |
+| Claude Code (desktop app) | Claude Opus 5.5 | The poster (`presentation-assets/poster/`), the start page (`docs/index.html`, `tools/build_start.py`), the shared page navigation, the sense, decide, check and act panel and the guided story in the replay page, and the video script `tools/record_story.js` | 2026-12-21 to 2026-12-22 |
+| Claude Code (desktop app) | Claude Opus 5.6 (a short part ran on Claude Sonnet 5.5: file listing and cleanup, no project code) | New poster pictures (fault drawings, plots at poster size, new page captures: `tools/presentation/poster_figures.py`, `tools/presentation/capture_poster.js`) and the smaller submission package, after my review of both | 2026-12-22 |
+| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck; `competition-poster-builder` (my own poster workflow: layout rules and a render check) did the same for the poster. No code came from them. | 2026-12-20 to 2026-12-21 |
 | Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). Version 3 tests on 2026-12-21: versions 2 and 3 on the 6 check scenarios and version 3 on the 24 (1,454 calls, about 7.9 US dollars, estimate). | 2026-12-20 to 2026-12-21 |
 | Claude Code | Claude Opus 5.5, named in the `Co-Authored-By` trailer of 26 of the 38 commits of 2026-12-02 to 2026-12-11 (20 of them from one Claude Code web session); the other 12 commits, 2026-12-03 to 2026-12-12, carry no trailer, so the tool behind them is not recorded (to confirm by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
@@ -72,7 +74,7 @@ each line up or rewrite it once checked):
 
 ## How AI output was checked
 
-- 51 automated tests for the new code; all 185 tests in the repository pass (2026-12-21).
+- 51 automated tests for the new code; all 185 tests in the repository pass (2026-12-22).
 - Before version 3 was run, the published version-2 run was replayed from its cache with the new code: the metrics
   of all 24 scenarios are identical.
 - Every agent pause in the published run was read one by one; the findings are in `docs/project-intro.md`.

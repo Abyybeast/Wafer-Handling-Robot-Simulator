@@ -450,6 +450,29 @@ Changed
 - Checks: pytest 185 passed; simulator parity 1678/1678; headless run of all four pages at 1440 x 900 and 390 x 844
   with no console errors and no sideways scrolling; each story chapter lands on its step.
 
+## 2026-12-22, session 13: a smaller package and clearer poster pictures
+
+Decided
+- I opened the package on my phone and found too many files: the deck twice (PDF and PPTX), copies of the online
+  pages, result tables that are already in the repository, and the poster in a folder of its own. The package now has
+  a one-page start sheet, six main files and one folder, `Supporting_Files`, with five documents the brief asks for.
+- One poster file, as PNG. The PDF showed dark spots on my phone, most likely the shadows and see-through layers,
+  which PDF viewers draw differently.
+- The demo is the online site only. The code and raw results stay in the public repository.
+
+Failed
+- The poster pictures were cut: close-up renders that did not show the fault, a caption cut by a rounded corner, and
+  page screenshots cropped until they could not be read. Two of them were old and still named the AI Agents track.
+- The first new layout ran 116 px past the sheet; shorter text and a lower plot fixed it.
+
+Changed
+- Poster: a drawing for each fault family, the whole tool in the round picture and in the top view, the B3 stop as
+  text instead of a screenshot, both S3 timelines side by side, new captures of the replay and the 3D page.
+- `tools/presentation/poster_figures.py` and `tools/presentation/capture_poster.js` make these pictures.
+- `tools/make_submission.py`: 12 files instead of 30. The list of gaps I still have to fill is printed on the
+  console and no longer goes into the package.
+- Checks: poster render script 0 issues, 750 body words; pytest 185 passed.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
