@@ -38,7 +38,7 @@ h3{font-size:23px;font-weight:600;margin:14px 0 8px}
 .src{font-size:16px;color:var(--soft);margin-top:6px}
 .dark .src{color:#BDBDBD}
 /* main */
-.main{padding-top:30px;padding-bottom:58px}
+.main{padding-top:28px;padding-bottom:54px}
 .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:stretch}
 .col{display:flex;flex-direction:column}
 .col>.tab{align-self:flex-start}
@@ -52,13 +52,13 @@ h3{font-size:23px;font-weight:600;margin:14px 0 8px}
 .bd.or i{background:var(--o);color:var(--k)}.bd.or i small{color:var(--k)}
 .bd span{font-size:17px;line-height:1.25;margin-top:7px;font-weight:500}
 .faults{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.faults figure{position:relative;border-radius:var(--r2);overflow:hidden;height:150px}
-.faults img{width:100%;height:100%;object-fit:cover;display:block}
-.faults figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.86));color:#fff;font-size:17px;font-weight:600;line-height:1.2;padding:22px 10px 8px}
-.faults figcaption b{display:block;font-family:Oswald;font-size:15px;color:var(--ol);font-weight:500}
-.faults .code{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--o);color:var(--k);font-family:Oswald;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.faults figure{background:var(--pale);border-radius:var(--r2);overflow:hidden;position:relative}
+.faults svg{width:100%;display:block}
+.faults figcaption{font-size:17px;font-weight:700;line-height:1.2;padding:0 8px 10px;text-align:center}
+.faults figcaption b{display:block;font-size:15px;color:var(--soft);font-weight:500;margin-top:2px}
+.faults .code{position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;background:var(--k);color:#fff;font-family:Oswald;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
 .tool{position:relative;margin-top:4px}
-.tool img.top{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r3);display:block}
+.tool img.top{width:100%;border-radius:var(--r2);display:block}
 .eq{margin-top:10px}
 .eq p{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:18.5px;line-height:1.3;padding:5px 0;border-bottom:1px solid var(--pale2)}
 .eq p b{font-family:'JetBrains Mono';font-size:17px;font-weight:700;color:var(--od)}
@@ -77,12 +77,11 @@ h3{font-size:23px;font-weight:600;margin:14px 0 8px}
 .dec .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17.5px;font-weight:600}
 .dec .pill{background:var(--o);color:var(--k);border-radius:999px;padding:3px 12px}
 .dec .pill.w{background:#fff}
+.dec.stop{background:#fff;color:var(--k);border:5px solid var(--k);margin-top:10px}.dec.stop .h,.dec.stop code{color:var(--od)}.dec.stop .pill.w{background:var(--k);color:#fff}
 .rules p{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;font-size:18.5px;line-height:1.26;margin-bottom:7px}
 .rules p b{width:46px;height:46px;border-radius:50%;background:var(--k);color:#fff;font-family:Oswald;font-size:20px;display:flex;align-items:center;justify-content:center}
 .rules p.g6 b{background:var(--o);color:var(--k)}
 .rules p.g6{font-weight:700}
-.shot{border:5px solid var(--k);border-radius:var(--r2);overflow:hidden;margin-top:6px;background:#fff}
-.shot img{width:100%;display:block}
 .cap{font-size:17px;line-height:1.3;margin-top:6px;font-weight:500}
 /* results column */
 .pair{margin-bottom:12px}
@@ -99,7 +98,7 @@ table.runs th:first-child{border-radius:var(--r1) 0 0 var(--r1)}table.runs th:la
 table.runs td{padding:5px 8px;border-bottom:1px solid var(--pale2)}
 table.runs tr.b td{color:var(--soft);font-weight:600}
 table.runs tr.p td{background:#FDEBDD;font-weight:700}
-.fig{margin-top:8px;border-radius:var(--r2);overflow:hidden;border:4px solid var(--pale2)}
+.fig{margin-top:8px;border-radius:var(--r2);overflow:hidden}
 .fig img{width:100%;display:block}
 .tl{position:relative;margin-top:4px}
 .tl:before{content:"";position:absolute;left:15px;top:10px;bottom:14px;border-left:4px solid var(--k)}
@@ -112,11 +111,10 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 .s3 div{background:var(--k);color:#fff;border-radius:var(--r2);padding:10px 12px;text-align:center}
 .s3 div b{display:block;font-family:Oswald;font-size:32px;color:var(--o);line-height:1.05}
 .s3 div span{font-size:15.5px;line-height:1.22;display:block}
-.screens{margin-top:40px}
+.screens{margin-top:18px}
 .screens .note{font-size:19px;color:var(--soft);font-weight:600;margin-left:14px}
-.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
-.gal .scr{border:6px solid var(--k);border-radius:var(--r2);overflow:hidden;height:var(--gh,214px);background:#fff}
-.gal img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.gal{display:grid;grid-template-columns:1.316fr 3.516fr 1.558fr;gap:28px;align-items:start}
+.gal img{width:100%;display:block;border-radius:var(--r1)}
 .gal figcaption{font-weight:700;font-size:19px;margin-top:6px;text-align:center}
 /* closing band */
 .cb{background:var(--k);color:#fff;padding-top:14px;margin-top:auto}
@@ -144,7 +142,7 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
     <h1>An AI agent that runs<br>the wafer robot</h1>
     <div class="rib">and knows when to stop</div><span class="who">Afif Cahya Kautsar · solo entry · [University, study programme]</span>
   </header>
-  <img class="hero" data-bleed src="../renders/cad_iso_open_1080x1080.png" alt="Render of the cluster tool">
+  <img class="hero" data-bleed src="assets/p_hero.jpg" alt="Render of the cluster tool">
   <span class="hero-c" data-bleed>Render of my own FreeCAD model</span>
 
   <section class="band kb">
@@ -161,7 +159,7 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
     <div class="cols">
       <div class="col fit">
         <div class="tab"><span class="num">1</span><h2>Problem</h2></div>
-        <p class="lead">One robot moves every wafer. When a fixed-rule scheduler is unsure, it stops the tool and <b>all three chambers wait</b> for a person.</p>
+        <p class="lead">One robot moves every wafer. When a fixed-rule scheduler is unsure, <b>the whole tool waits</b> for a person.</p>
         <div class="badges4">
           <div class="bd"><i>16<small>stops</small></i><span>operator calls, 24 runs</span></div>
           <div class="bd or"><i>13<small>of 16</small></i><span>had a safe next step</span></div>
@@ -170,22 +168,21 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
         </div>
         <h3>Six fault families, 20 of 24 scenarios</h3>
         <div class="faults">
-          <figure><img src="assets/n_chuck.jpg" alt=""><span class="code">L</span><figcaption><b>4 scenarios</b>Process runs late</figcaption></figure>
-          <figure><img src="assets/n_pm3.jpg" alt=""><span class="code">S</span><figcaption><b>4 scenarios</b>Wafer stuck on chuck</figcaption></figure>
-          <figure><img src="assets/n_robot.jpg" alt=""><span class="code">D</span><figcaption><b>2 scenarios</b>Wafer lost from blade</figcaption></figure>
-          <figure><img src="assets/n_tc.jpg" alt=""><span class="code">B</span><figcaption><b>3 scenarios</b>Blade sensor misreads</figcaption></figure>
-          <figure><img src="assets/n_ll.jpg" alt=""><span class="code">P</span><figcaption><b>4 scenarios</b>Chamber sensor misreads</figcaption></figure>
-          <figure><img src="assets/n_open.jpg" alt=""><span class="code">M</span><figcaption><b>3 scenarios</b>Two or three at once</figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Chamber busy longer than planned"><circle cx="102" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="102" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M102 60V42M102 60L115 67" stroke="#111" stroke-width="5" stroke-linecap="round"/><rect x="22" y="113" width="62" height="11" fill="#111"/><rect x="84" y="113" width="98" height="11" fill="#EA5B0C"/></svg><span class="code">L</span><figcaption>Process runs late<b>4 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Blade leaves empty, wafer stays in the chamber"><circle cx="146" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="146" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M-6 60H38" stroke="#7A736C" stroke-width="13"/><path d="M34 40H84V52H62V68H84V80H34Z" fill="#7A736C"/><path d="M66 104H26M38 94L26 104l12 10" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="code">S</span><figcaption>Wafer sticks to the chuck<b>4 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Wafer falls off the blade"><path d="M-6 60H66" stroke="#7A736C" stroke-width="13"/><path d="M62 40H112V52H90V68H112V80H62Z" fill="#7A736C"/><circle cx="86" cy="60" r="28" fill="none" stroke="#EA5B0C" stroke-width="4" stroke-dasharray="7 6"/><path d="M116 72Q134 80 142 86" fill="none" stroke="#EA5B0C" stroke-width="5"/><circle cx="168" cy="92" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/></svg><span class="code">D</span><figcaption>Wafer lost from the blade<b>2 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Wafer on the blade, sensor reads empty"><path d="M-6 60H84" stroke="#7A736C" stroke-width="13"/><path d="M80 40H130V52H108V68H130V80H80Z" fill="#7A736C"/><circle cx="106" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><rect x="48" y="100" width="112" height="24" rx="12" fill="#111"/><text x="104.0" y="117" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">sensor: empty</text></svg><span class="code">B</span><figcaption>Blade sensor misreads<b>3 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Wafer in the chamber, sensor reads empty"><circle cx="102" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="102" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><rect x="46" y="107" width="112" height="24" rx="12" fill="#111"/><text x="102.0" y="124" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">sensor: empty</text></svg><span class="code">P</span><figcaption>Chamber sensor misreads<b>4 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Late and stuck; blade misread and stuck; chamber misread, late and lost"><circle cx="74" cy="26" r="15" fill="#111"/><text x="74" y="32" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">L</text><path d="M94 26h12M100 20v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="126" cy="26" r="15" fill="#111"/><text x="126" y="32" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">S</text><circle cx="74" cy="66" r="15" fill="#111"/><text x="74" y="72" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">B</text><path d="M94 66h12M100 60v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="126" cy="66" r="15" fill="#111"/><text x="126" y="72" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">S</text><circle cx="48" cy="106" r="15" fill="#111"/><text x="48" y="112" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">P</text><path d="M68 106h12M74 100v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="100" cy="106" r="15" fill="#111"/><text x="100" y="112" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">L</text><path d="M120 106h12M126 100v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="152" cy="106" r="15" fill="#111"/><text x="152" y="112" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">D</text></svg><span class="code">M</span><figcaption>Two or three at once<b>3 scenarios</b></figcaption></figure>
         </div>
-        <div class="tab" style="margin-top:22px"><span class="num">2</span><h2>The simulated tool</h2></div>
-        <div class="tool"><img class="top" src="../renders/cad_top_labelled_1080x1080.png" alt="Top view of the cluster tool"></div>
+        <div class="tab" style="margin-top:14px"><span class="num">2</span><h2>The simulated tool</h2></div>
+        <div class="tool"><img class="top" src="assets/p_top.jpg" alt="Top view of the cluster tool"></div>
         <div class="eq">
           <p><b>RB-01</b>single arm, 2 links of 300 mm, one blade</p>
           <p><b>PM1–PM3</b>298 mm chuck; any chamber takes any wafer</p>
-          <p><b>LL-A/B</b>load locks, 25 slots; wafers start and end here</p>
-          <p><b>Wafer</b>300 mm, 12 per test run</p>
+          <p><b>LL-A/B</b>load locks; 12 wafers of 300 mm start here</p>
         </div>
-        <p class="src">Design · cad/design.py</p>
+        <p class="src">Own CAD model, chamber lids off · cad/design.py</p>
       </div>
 
       <div class="col mid fit">
@@ -213,13 +210,17 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
           <p class="g6"><b>G6</b>Confidence below 0.6: ask the operator</p>
           <p><b>G7</b>Chamber back online only when readings agree</p>
         </div>
-        <div class="shot"><img src="assets/g6_log.png" alt="Replay log line where G6 pauses the tool"></div>
-        <p class="cap">B3, t = 201 s: the model calls its own pick a deadlock, at 0.30. G6 pauses and asks the operator.</p>
+        <div class="dec stop">
+          <div class="h">One real stop · B3, t = 201.0 s</div>
+          <code>pick_ll:LL-B</code>
+          <q>Not allowed: no chamber free; picking wafer 9 would deadlock. Moving to PM1 port, done in 24 s.</q>
+          <div class="row"><span class="pill">confidence 0.30 &lt; 0.6</span><span class="pill w">G6 stops it</span><span>→ the tool asks the operator</span></div>
+        </div>
       </div>
 
       <div class="col fit">
         <div class="tab"><span class="num">5</span><h2>Results</h2></div>
-        <p class="lead" style="font-size:19.5px">Same 24 seeded scenarios and the same guardrail for both controllers. Agent run 0.</p>
+        <p class="lead" style="font-size:19.5px">Same 24 scenarios, same guardrail. Agent run 0.</p>
         <div class="pair"><div class="l">Wafers per hour <small>higher is better</small></div>
           <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:89.6%">102.4</div></div></div>
           <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:81.6%">93.3</div></div></div></div>
@@ -236,12 +237,12 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
           <tr><td>2</td><td>101.6</td><td>9</td><td>14</td><td>283</td></tr>
           <tr><td>3</td><td>102.3</td><td>9</td><td>13</td><td>283</td></tr>
           <tr class="b"><td>Base</td><td>93.3</td><td>16</td><td>16</td><td>285</td></tr></table>
-        <div class="fig"><img src="../figures/fig_throughput_agent_vs_baseline.png" alt="Throughput per scenario"></div>
-        <p class="cap">Faster in 16 of 24 scenarios; biggest gain on single sensor misreads (84.4 → 123.8 wafers/h in B1).</p>
+        <div class="fig"><img src="assets/p_throughput.png" alt="Throughput per scenario"></div>
+        <p class="cap">Run 0: faster in 16 of 24 scenarios; biggest gain on single sensor misreads (84.4 → 123.8 wafers/h in B1).</p>
         <div class="tab" style="margin-top:18px"><span class="num">6</span><h2>Demo: S3, a wafer sticks</h2></div>
         <div class="tl">
           <p class="f"><b>263.4 s</b>wafer 8 sticks to the PM3 chuck</p>
-          <p><b>266.0 s</b>blade reads empty, PM3 reads a wafer: read again</p>
+          <p><b>266.0 s</b>blade empty, PM3 full: read again</p>
           <p><b>267.0 s</b>fix tracking, retry the pick: it sticks again</p>
           <p><b>271.6 s</b>PM3 out of use; PM1 and PM2 carry on</p>
           <p class="e"><b>390.8 s</b>run ends without an operator call</p>
@@ -250,13 +251,11 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
       </div>
     </div>
     <div class="screens">
-      <div class="tab"><span class="num">7</span><h2>The pages behind every number</h2></div><span class="note">all open in a browser, no login</span>
+      <div class="tab"><span class="num">7</span><h2>See it run</h2></div><span class="note">scenario S3, recorded run; the pages open online without login</span>
       <div class="gal">
-        <figure><div class="scr"><img src="../screenshots/agent_decision_line_S3.png" alt=""></div><figcaption>Replay: one reason per move</figcaption></figure>
-        <figure><div class="scr"><img src="../figures/fig_timeline_S3_agent.png" alt="" style="object-fit:contain"></div><figcaption>S3 timeline, agent</figcaption></figure>
-        <figure><div class="scr"><img src="../screenshots/results_tab.png" alt=""></div><figcaption>Results tab, 24 scenarios</figcaption></figure>
-        <figure><div class="scr"><img src="../showcase/showcase_overview_1920x1080.png" alt=""></div><figcaption>3D showcase in a fab bay</figcaption></figure>
-        <figure><div class="scr"><img src="../showcase/showcase_flow_1920x1080.png" alt=""></div><figcaption>Wafer flow and balance</figcaption></figure>
+        <figure><img src="assets/p_replay_view.png" alt="Replay page, top view of the tool at t = 268 s in scenario S3"><figcaption>Replay, S3 at 268 s: wafer 8 is still in PM3</figcaption></figure>
+        <figure><img src="assets/p_timelines.png" alt="Timelines of scenario S3 for the agent and the fixed rule"><figcaption>Same fault, two controllers: the agent keeps going, the fixed rule waits for a person</figcaption></figure>
+        <figure><img src="assets/p_scene.png" alt="3D showcase of the tool in an illustrative fab bay"><figcaption>3D showcase in an illustrative fab bay</figcaption></figure>
       </div>
     </div>
   </section>
@@ -296,7 +295,7 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
   await document.fonts.ready;
   const end = () => document.querySelector('.cb').getBoundingClientRect().bottom;
   for (const b of document.querySelectorAll('.fit')) {
-    const els = [...b.querySelectorAll('*')].filter(e => !e.closest('.tab') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+    const els = [...b.querySelectorAll('*')].filter(e => !e.closest('.tab') && !e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
     if (!els.length) continue;
     const base = els.map(e => parseFloat(getComputedStyle(e).fontSize)), h0 = b.parentElement.offsetHeight, e0 = end();
     let s = 1;
