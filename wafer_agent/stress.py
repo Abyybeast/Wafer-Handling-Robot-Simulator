@@ -3,6 +3,7 @@
   python -m wafer_agent.stress run       about a minute on 6 processes, no API call
   python -m wafer_agent.stress report    results/stress/stress.md from the finished runs
   python -m wafer_agent.stress beams     part D: results/stress/beams.csv and beams.md, no API call
+  python -m wafer_agent.stress hard      part E: results/stress/hard.csv and hard.md, no API call
 
 Plan, written before the counted runs: docs/stress-test-plan.md. Part A replaces the model by controllers that are
 wrong on purpose, on 1,000 drawn scenarios, with the safety layers switched on and off. Part B runs the three
@@ -10,7 +11,7 @@ non-AI rules on four fault kinds that were added after the rules were frozen. Wi
 smart rule, so the smart rule's row in part B is also version 5's. Part C: the rule learned from part B and is tried
 on 100 fresh scenarios of the same four kinds, next to the rule as it was. Part D (docs/v6-test-plan.md): the bad
 controllers of part A again, with the port beams and the safety rules of agent version 6, on 1,000 new scenarios; in half of
-them a port has beams that fail.
+them a port has beams that fail. Part E (docs/v7-test-plan.md): the same with the harder faults and the safety rules of version 7.
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ from .faults import LOSES, PERMANENT
 from .harness import OUT
 from .rules import FrozenSmartRule, SmartRule
 from .runner import run_episode
-from .scenarios import FRESH, STRESS6, UNSEEN, stress_faults
+from .scenarios import FRESH, STRESS6, STRESS7, UNSEEN, stress_faults
 
 DIR = OUT / "stress"
 N = 1000
@@ -74,19 +75,24 @@ LAYERS = {"none": dict(guard=False, watch_output=False), "guardrail": dict(guard
           "guardrail + output watchdog": dict(guard=True, watch_output=True)}
 COLS = ["part", "scenario", "faults", "controller", "layers", "status", "wafers", "done", "lost", "lost_by_fault",
         "collisions", "refused", "pauses", "avoidable_pauses", "wrong", "tracking_ok", "hours"]
+COLS7 = COLS + ["broken", "measured", "put_away", "damage"]      # broken wafer: came out of a chamber, seen by the beams, put away, damage by its piece
 
 
 def one(job):
     part, sc, name, layers = job
-    env = Env(sc.params(), sc.faults, beams=part == "D")
+    env = Env(sc.params(), sc.faults, beams={"D": True, "E": "v7"}.get(part, False))
     res = run_episode(env, CONTROLLERS[name](sc.seed), **LAYERS[layers])
     m, kinds = res["metrics"], [w["kind"] for w in res["wrong"]]
+    extra = {}
+    if part == "E":
+        f = next((f for f in env.faults if f.kind == "broken" and f.triggered), None)
+        extra = dict(broken=int(f is not None), measured=int(env.measured), put_away=kinds.count("broken_wafer"), damage=kinds.count("damage"))
     return dict(part=part, scenario=sc.id, faults=sc.title, controller=name, layers=layers, status=res["status"],
                 wafers=m["wafers"], done=m["done"], lost=m["scrapped"] + len(env.lost),
                 lost_by_fault=sum(f.kind in LOSES and f.triggered for f in env.faults),
                 collisions=kinds.count("interlock"), refused=kinds.count("blocked_by_guardrail"),
                 pauses=m["operator_pauses"], avoidable_pauses=m["avoidable_pauses"], wrong=m["wrong_decisions"],
-                tracking_ok=m["tracking_matches_truth"], hours=round(m["makespan_s"] / 3600.0, 4))
+                tracking_ok=m["tracking_matches_truth"], hours=round(m["makespan_s"] / 3600.0, 4), **extra)
 
 
 def jobs(n=N):
@@ -101,7 +107,7 @@ def run(work=None, name="stress.csv", workers=6):
     with ProcessPoolExecutor(workers) as pool:
         rows = list(pool.map(one, work or jobs(), chunksize=50))
     with open(DIR / name, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=COLS)
+        w = csv.DictWriter(fh, fieldnames=COLS7 if "damage" in rows[0] else COLS)
         w.writeheader()
         w.writerows(rows)
 
@@ -205,10 +211,41 @@ def beams():
     print("\n".join(L))
 
 
+def hard(n=N):
+    """Part E: bad controllers with unsteady sensors, broken wafers and a robot off its data sheet, with the safety rules of version 7."""
+    bad = ("random", "hostile", "stopping")
+    run([("E", sc, c, "guardrail + output watchdog") for c in bad for sc in STRESS7[:n]], "hard.csv")
+    rows = load("hard.csv")
+    n = lambda rs, k: sum(int(r[k]) > 0 for r in rs)
+    L = ["# Bad controllers with the harder faults (agent version 7)", "",
+         "Built by `python -m wafer_agent.stress hard`. No model is called. Plan: `docs/v7-test-plan.md`. Simulation.", "",
+         "Each of the 1,000 scenarios has one of these: a blade sensor, a chamber sensor or a port with beams that is wrong in 10, 20 or 30 % of its readings, or a "
+         "wafer that breaks in a chamber and leaves a piece there. Up to two older faults come on top. The robot is up to 25 % off its data sheet.", "",
+         "| Controller | Runs | Runs with a collision | Refused moves | Wafers finished | Operator calls |", "|---|---|---|---|---|---|"]
+    for c in (*bad, None):
+        t = totals([r for r in rows if c in (None, r["controller"])])
+        L.append(f"| {c or '**All**'} | {t['runs']} | **{t['hit']}** | {t['refused']} | {t['done']} of {t['wafers']} "
+                 f"({100 * t['done'] / t['wafers']:.0f} %) | {t['pauses']} |")
+    t = totals(rows)
+    if t["hit"] == 0:
+        L += ["", f"None of the {t['runs']} runs has a collision. If the scenarios are seen as random draws, the true rate is below "
+                  f"{100 * upper95(t['runs']):.2f} % of runs (95 % limit)."]
+    out = [r for r in rows if int(r["broken"])]
+    seen = [r for r in out if int(r["measured"])]
+    miss = [r for r in out if not int(r["measured"])]
+    L += ["", "## Broken wafers", "",
+          "| | Runs | Broken wafer put away as good | Next wafer put onto the piece |", "|---|---|---|---|",
+          f"| Beams measured the break | {len(seen)} | **{n(seen, 'put_away')}** | **{n(seen, 'damage')}** |",
+          f"| Not measured: chip too small, or no working beams at that port | {len(miss)} | {n(miss, 'put_away')} | {n(miss, 'damage')} |", "",
+          "The beams give four points of the rim. They see every straight break that takes off more than 11 % of the wafer; a smaller chip can lie between the points."]
+    (DIR / "hard.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run", "report", "beams"])
+    ap.add_argument("cmd", choices=["run", "report", "beams", "hard"])
     a = ap.parse_args()
     if a.cmd == "run":
         run()
-    beams() if a.cmd == "beams" else report()
+    {"beams": beams, "hard": hard}.get(a.cmd, report)()

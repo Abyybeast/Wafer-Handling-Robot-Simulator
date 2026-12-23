@@ -79,6 +79,7 @@ class Env:
         self.unaccounted = []         # wafers tracking has lost
         self.offline = set()
         self.lost = []                # truth: wafers loose in the transfer chamber
+        self.measured = False         # the beams found a broken wafer, for the results
         self.pieces = {}              # truth: chamber -> wafer of which a piece still lies there
         self.broken = {}              # truth: broken wafer not yet removed -> its Fault
         self.expect = {n: None for n in self.names}    # expected end of the running process (recipe time)
@@ -434,6 +435,7 @@ class Env:
                 self.broken[wid], self.pieces[name] = f, wid
                 if self.v7:
                     self.beams.shape(name, seen_break(self.P, f.factor, f.seed))
+                    self.measured |= self.beams.damaged is not None
             f = self._fault("misread_blade", name, run)
             if f:
                 self._trigger(f)
