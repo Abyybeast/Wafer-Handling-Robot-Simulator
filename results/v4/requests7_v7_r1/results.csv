@@ -1,0 +1,13 @@
+scenario,group,title,policy,status,wafers,done,scrapped,held,makespan_s,wph,robot_idle_s,robot_idle_pct,operator_time_s,faults,recovered,contained,needed_operator,operator_pauses,avoidable_pauses,wrong_decisions,tracking_matches_truth,decisions,llm_calls,notes,notes_broken,think_time_s
+E1,note: new kind,Send-ahead wafer runs alone first,agent,complete,12,12,0,0,428.1,100.9,267.4,62.4,0.0,0,0,0,0,0,0,0,True,50,38,1,0,63.7
+E2,note: new kind,Three wafers back before a deadline,agent,complete,12,12,0,0,365.5,118.2,199.5,54.6,0.0,0,0,0,0,0,0,0,True,48,36,1,0,69.4
+E3,note: new kind,Finished wafers return in number order,agent,complete,12,12,0,0,420.2,102.81,258.6,61.6,0.0,0,0,0,0,0,0,0,True,49,30,1,0,115.8
+E4,note: new kind,"Cool-down in the chamber, later made longer",agent,complete,12,12,0,0,557.0,77.56,390.1,70.0,0.0,0,0,0,0,0,0,0,True,63,45,2,0,147.7
+E5,note: new kind,Robot stands still in a moved time window,agent,complete,12,12,0,0,401.9,107.49,238.7,59.4,0.0,0,0,0,0,0,0,0,True,50,34,2,0,77.0
+E6,note: new kind,Fixed split of wafers over the chambers,agent,complete,12,12,0,0,517.1,83.54,351.5,68.0,0.0,0,0,0,0,0,0,0,True,52,33,1,0,106.5
+E7,note: new kind,No chamber sees both products,agent,complete,12,12,0,0,439.9,98.21,281.6,64.0,0.0,0,0,0,0,0,0,0,True,50,38,1,0,99.4
+E8,note: new kind,Minimum time between process starts,agent,complete,12,12,0,0,508.5,84.96,341.1,67.1,0.0,0,0,0,0,0,0,0,True,52,33,1,0,124.0
+E9,note: new kind,Hands off PM2 while PM1 strikes,agent,complete,12,12,0,0,381.2,113.33,215.6,56.6,0.0,0,0,0,0,0,0,0,True,49,30,1,0,70.5
+E10,note: new kind,Matched pair back to back in one chamber,agent,complete,12,12,0,0,371.4,116.32,208.6,56.2,0.0,0,0,0,0,0,0,0,True,49,30,1,0,73.5
+E11,note: new kind,Blade cools before touching a new wafer,agent,complete,12,12,0,0,517.1,83.54,347.5,67.2,0.0,0,0,0,0,0,0,0,True,54,34,1,0,62.2
+E12,note: new kind,Finished wafers must come out quickly,agent,complete,12,12,0,0,425.2,101.59,259.6,61.1,0.0,0,0,0,0,0,0,0,True,48,34,1,0,131.4

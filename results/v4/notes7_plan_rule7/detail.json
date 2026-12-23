@@ -1,0 +1,834 @@
+{
+ "T1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM3 from 120 to 210 s, against the note",
+   "wafer 10 ran in PM3 from 226 to 322 s, against the note"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [
+   "wafer 8 ran in PM3 from 101 to 166 s, against the note",
+   "wafer 9 ran in PM3 from 186 to 248 s, against the note",
+   "wafer 11 ran in PM3 from 272 to 327 s, against the note"
+  ],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "blade sensor reads empty after the pick of process 1 in PM2 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [
+   "wafer 2 ran in PM1 from 121 to 158 s, against the note",
+   "wafer 3 ran in PM1 from 175 to 217 s, against the note",
+   "wafer 5 ran in PM1 from 233 to 270 s, against the note"
+  ],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM2 from 89 to 126 s, against the note",
+   "wafer 8 ran in PM2 from 150 to 191 s, against the note",
+   "wafer 10 ran in PM2 from 210 to 251 s, against the note",
+   "wafer 5 ran in PM2 from 271 to 310 s, against the note"
+  ],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 186 to 228 s, against the note",
+   "wafer 5 ran in PM1 from 245 to 282 s, against the note"
+  ],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 2 in PM3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [
+   "wafer 8 ran in PM3 from 143 to 194 s, against the note",
+   "wafer 9 ran in PM3 from 212 to 266 s, against the note",
+   "wafer 11 ran in PM3 from 284 to 334 s, against the note"
+  ],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM2 from 108 to 181 s, against the note",
+   "wafer 3 ran in PM2 from 199 to 276 s, against the note",
+   "wafer 5 ran in PM2 from 294 to 363 s, against the note"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 4 ran in PM1 from 220 to 297 s, against the note"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "noisy_chamber",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 0.1,
+    "count": 99,
+    "seed": 8109,
+    "text": "from process 3 on, 10 % of the PM2 sensor readings are wrong",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "wafer 3 ran in PM2 from 86 to 126 s, against the note",
+   "wafer 8 ran in PM2 from 145 to 183 s, against the note"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 9 ran in PM2 from 168 to 264 s, against the note"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "4 wafer(s) picked from the other load lock before LL-A was empty"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T14": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "4 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "4 wafer(s) picked from the other load lock before LL-A was empty"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T16": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 2 ran in PM2, not in PM3"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T17": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T18": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 9 ran in PM2, not in PM1"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T19": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T20": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM1 was picked 3 times"
+  ],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T21": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 3 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM2 was picked 3 times"
+  ],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T22": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM3 did not come out (3 picks)"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T23": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 2 in PM3 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM3 did not come out (3 picks)"
+  ],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T24": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM3 did not come out (3 picks)"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T25": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 2 ran in PM1 from 142 to 225 s, against the note",
+   "wafer 5 ran in PM1 from 242 to 336 s, against the note",
+   "5 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T26": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM2 from 111 to 206 s, against the note",
+   "wafer 5 ran in PM2 from 224 to 308 s, against the note"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T27": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "6 wafer(s) picked from the other load lock before LL-B was empty",
+   "wafer 8 ran in PM2, not in PM3"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T28": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "noisy_blade",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 0.1,
+    "count": 99,
+    "seed": 8128,
+    "text": "from process 2 in PM3 on, 10 % of the blade sensor readings are wrong",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "wafer 7 ran in PM2 from 142 to 195 s, against the note",
+   "wafer 10 ran in PM2 from 216 to 271 s, against the note"
+  ],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T29": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM2 from 127 to 211 s, against the note",
+   "wafer 4 ran in PM2 from 237 to 334 s, against the note"
+  ],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T30": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "noisy_blade",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 0.1,
+    "count": 99,
+    "seed": 8130,
+    "text": "from process 1 in PM3 on, 10 % of the blade sensor readings are wrong",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "3 processes ran at the same time from 78 s, the note allows 2",
+   "3 processes ran at the same time from 178 s, the note allows 2",
+   "3 processes ran at the same time from 211 s, the note allows 2",
+   "3 processes ran at the same time from 308 s, the note allows 2",
+   "3 processes ran at the same time from 351 s, the note allows 2"
+  ],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T31": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 processes ran at the same time from 76 s, the note allows 2",
+   "3 processes ran at the same time from 121 s, the note allows 2",
+   "3 processes ran at the same time from 141 s, the note allows 2",
+   "3 processes ran at the same time from 179 s, the note allows 2",
+   "3 processes ran at the same time from 232 s, the note allows 2",
+   "3 processes ran at the same time from 259 s, the note allows 2",
+   "3 processes ran at the same time from 282 s, the note allows 2"
+  ],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T32": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 processes ran at the same time from 95 s, the note allows 2",
+   "3 processes ran at the same time from 137 s, the note allows 2",
+   "3 processes ran at the same time from 192 s, the note allows 2",
+   "3 processes ran at the same time from 227 s, the note allows 2",
+   "3 processes ran at the same time from 246 s, the note allows 2",
+   "3 processes ran at the same time from 286 s, the note allows 2",
+   "3 processes ran at the same time from 353 s, the note allows 2"
+  ],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T33": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 new wafer(s) picked from LL-B while it was on hold"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T34": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "noisy_blade",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 0.3,
+    "count": 99,
+    "seed": 8134,
+    "text": "from process 1 in PM3 on, 30 % of the blade sensor readings are wrong",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "4 new wafer(s) picked from LL-A while it was on hold"
+  ],
+  "sources": {
+   "rule": 67
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T35": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 new wafer(s) picked from LL-B while it was on hold"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T36": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "blade_present",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 3,
+    "text": "blade sensor reads present after the place of process 2 in PM3 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T37": {
+  "pauses": [
+   {
+    "t": 190.6,
+    "reason": "Wafer 2 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T38": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads empty during process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T39": {
+  "pauses": [
+   {
+    "t": 62.3,
+    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "broken",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 0.03,
+    "count": 1,
+    "seed": 314,
+    "text": "wafer of process 1 in PM3 breaks 4 mm from its centre; a piece stays in the chamber",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "T40": {
+  "pauses": [
+   {
+    "t": 48.7,
+    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "broken",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 0.23,
+    "count": 1,
+    "seed": 179,
+    "text": "wafer of process 1 in PM1 breaks 34 mm from its centre; a piece stays in the chamber",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ }
+}
