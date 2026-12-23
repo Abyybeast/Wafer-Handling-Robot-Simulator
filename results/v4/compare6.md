@@ -38,6 +38,13 @@ The keyword reader's wafers per hour include runs that broke a note.
 
 Without a note version 5 is the smart rule and version 6 the planner with the beams; no model is called.
 
+On the older fault scenarios, which were known when the planner was written:
+
+| Set | Smart rule | Planner and port beams (v6) |
+|---|---|---|
+| Test set, 24 scenarios | 23 of 24, 106.3 wafers/h | 24 of 24, 110.7 wafers/h |
+| Random faults, 40 scenarios | 39 of 40, 96.5 wafers/h | 40 of 40, 104.8 wafers/h |
+
 ## Third set, scenario by scenario
 
 | Scenario | smart | keyword | planner + keyword | v6 r1 |

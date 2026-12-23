@@ -114,3 +114,14 @@ def test_a_move_is_planned_for_the_time_after_the_answer():
                                  dict(expected_remaining_s=-3.0)])
     o = later(obs, 2.0)
     assert o["t"] == 12.0 and [c["expected_remaining_s"] for c in o["chambers"]] == [3.0, 0.0, None, -3.0]
+
+
+@pytest.mark.parametrize("sid", ["G8", "G39", "G89", "B3", "S2"])
+def test_without_a_note_it_is_the_planner(sid):
+    """The fault scenarios of the replay page are played by the planner: the agent makes the same moves and asks no model."""
+    from wafer_agent.harness import run_one
+    from wafer_agent.planner import PlanRule
+    agent = PlanAgent(client=object())                     # any call to the model would fail
+    a, b = run_one(ANY_BY_ID[sid], agent)[1], run_one(ANY_BY_ID[sid], PlanRule())[1]
+    assert [s["executed"] for s in a["steps"]] == [s["executed"] for s in b["steps"]]
+    assert agent.stats()["api_calls"] == 0

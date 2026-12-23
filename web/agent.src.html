@@ -9,7 +9,9 @@
 <style>
 #p-rep2, #p-res, #p-abt { grid-template-columns: minmax(0, 1fr); padding: 6px; min-height: 0; }
 #p-replay { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 128px; gap: 6px; padding: 6px; min-height: 0; }
-#p-replay #side { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; }
+#tabs { overflow: auto hidden; } #sc { max-width: 330px; }
+@media (min-width: 901px) { #ptext .tbl td:last-child, #ptext .tbl td:first-child { white-space: nowrap; } }
+#p-replay #side { display: flex; flex-direction: column; gap: 6px; min-height: 0; } #p-replay #cmdbox { flex: 1 1 0; min-height: 60px; } #side > :not(#cmdbox) { flex: none; }
 #p-replay #gantt { grid-column: 1 / -1; }
 #cmd { position: absolute; inset: 0; overflow: auto; padding: 4px 0; font: 11.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 #cmd .ln { display: grid; grid-template-columns: 62px 132px minmax(0, 1fr); gap: 8px; padding: 1px 8px; border-left: 3px solid transparent; }
@@ -50,11 +52,11 @@
 #loop .lp b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
 #loop .lp code { font: 11px Consolas, "Cascadia Mono", monospace; color: #0062a3; }
 #loop .lp.ai { border-top-color: #7e2f8e; background: #f8f1fa; }
-#notes { background: #fff; border: 1px solid var(--line); border-left: 4px solid #7e2f8e; padding: 5px 9px 6px; font-size: 12.5px; line-height: 1.4; max-height: 190px; overflow: auto; }
+#notes { background: #fff; border: 1px solid var(--line); border-left: 4px solid #7e2f8e; padding: 5px 9px 6px; font-size: 12px; line-height: 1.35; max-height: 200px; overflow: auto; }
 #notes[hidden] { display: none; }
 #notes .nt { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; margin-top: 3px; }
 #notes .tm, #notes .none { color: var(--muted); font-variant-numeric: tabular-nums; }
-#notes .rd { margin: 1px 0 0 48px; color: #5b2168; }
+#notes .rd { margin: 1px 0 0 48px; color: #5b2168; } #notes .ord { color: var(--ink, #262626); }
 #notes .good { color: #1f6b1f; margin-top: 3px; } #notes .fail { margin-top: 3px; }
 #cmd .ln .sub.read { color: #5b2168; }
 #loop .lp.ok { border-top-color: var(--ok); } #loop .lp.warn { border-top-color: var(--warn); background: #fff5e3; } #loop .lp.bad { border-top-color: var(--bad); background: #fdecec; }
@@ -94,13 +96,13 @@
   #p-play #pviewbox { height: 80vw; min-height: 320px; max-height: 480px; flex: none; } #ptext { padding: 12px; }
   #p-play #ptext { order: -1; }
   #p-replay #viewbox { height: 70vw; min-height: 320px; }
-  #p-replay #cmdbox { height: 300px; } #p-replay #gantt { height: 150px; }
+  #p-replay #cmdbox { height: 300px; flex: none; } #notes { max-height: none; } #p-replay #gantt { height: 150px; }
 }
 </style>
 </head>
 <body>
 <div id="fig">
-  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An AI agent reads the notes people on shift type and runs a simulated 300 mm cluster tool by them. Seven safety rules check every move. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
+  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An AI reads the notes people on shift type and turns them into orders. A planner runs a simulated 300 mm cluster tool by them, and seven safety rules check every move. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
     <button data-tab="p-play">You decide</button>
@@ -109,7 +111,7 @@
   </div>
   <div>
     <div class="toolbar" data-for="p-replay">
-      <button id="storybtn" title="One-minute walk through a note, a rule and an unsafe request">Guided story</button>
+      <button id="storybtn" title="One-minute walk through a note, its correction, an unsafe request and a broken sensor">Guided story</button>
       <span class="sep"></span>
       <label>Scenario <select id="sc"></select></label>
       <label>Controller <select id="pol"></select></label>

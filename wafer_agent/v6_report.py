@@ -73,7 +73,13 @@ def summary6():
     for c, name in FAULT_WHO:
         f = N["faults"][c]
         L.append(f"| {name} | {f['ok']} of {f['n']} | {f['calls']} | {f['needless']} | {f['wph']:.1f} |")
-    L += ["", "Without a note version 5 is the smart rule and version 6 the planner with the beams; no model is called.", "", "## Third set, scenario by scenario", ""]
+    L += ["", "Without a note version 5 is the smart rule and version 6 the planner with the beams; no model is called.", "",
+          "On the older fault scenarios, which were known when the planner was written:", "", "| Set | Smart rule | Planner and port beams (v6) |", "|---|---|---|"]
+    for which, name in (("test", "Test set, 24 scenarios"), ("random", "Random faults, 40 scenarios")):
+        a, b = (load(which, c)[0].values() for c in ("smart_rule", "plan_rule"))
+        f = lambda rows: f"{sum(map(success, rows))} of {len(rows)}, {st.mean(float(r['wph']) for r in rows):.1f} wafers/h"
+        L.append(f"| {name} | {f(a)} | {f(b)} |")
+    L += ["", "## Third set, scenario by scenario", ""]
     runs = [(c, k, *load("notes3", c, k)) for c, k, _ in WHO if load("notes3", c, k)]
     L += [x.replace("plan_keyword r0", "planner + keyword") for x in _by_scenario(runs, NOTES3)]
     L += ["", f"fa = needless call to a person. All live runs of version 6, practice included: about US${N['usd']:.2f} (estimate from token counts and list prices)."]
@@ -115,6 +121,7 @@ def plots6(N):
     ax.set_ylabel("Scenarios passed (%)")
     ax.set_title("Operator notes: scenarios passed (simulation)")
     ax.grid(axis="x", visible=False)
+    ax.tick_params(axis="x", length=0)
     h, la = ax.get_legend_handles_labels()
     order = [la.index(n) for _, _, n in WHO if n in la]
     ax.legend([h[i] for i in order], [la[i] for i in order], loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=5, fontsize=8)
@@ -133,6 +140,7 @@ def plots6(N):
     ax.set_ylabel("Seconds per lot")
     ax.set_title("Time the robot stands still for the model (same notes, simulation)")
     ax.grid(axis="x", visible=False)
+    ax.tick_params(axis="x", length=0)
     ax.legend(loc="upper left")
     fig.tight_layout()
     fig.savefig(V4 / "fig_v6_wait.png", dpi=150)

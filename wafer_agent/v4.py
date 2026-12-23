@@ -189,9 +189,11 @@ if __name__ == "__main__":
             ap.error("run needs a set and a controller")
         run(a.set, a.controller, a.k, a.replay, only=a.only and a.only.split(","))
     elif a.cmd == "recordings":
-        for which, c in (("notes", "v5"), ("notes", "keyword_rule"), ("notes2", "v5"), ("notes2", "keyword_rule"), ("messy", "v5"), ("messy", "keyword_rule"),
-                         ("test", "v5"), ("test", "baseline")):
-            run(which, c, 1, replay=True, quiet=True)
+        for which in ("notes3", "notes", "notes2", "messy"):
+            for c in ("v6", "plan_keyword"):
+                run(which, c, 1, replay=True, quiet=True)
+        for which, c in (("test", "plan_rule"), ("test", "baseline"), ("random", "plan_rule"), ("faults6", "plan_rule"), ("faults6", "smart_rule")):
+            run(which, c, quiet=True)
     elif a.cmd == "rules":
         for which in ("test", "random", "notes", "notes2", "messy"):
             for c in RULES:
