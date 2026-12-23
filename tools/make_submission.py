@@ -199,7 +199,7 @@ def main(argv=None) -> int:
     def listing(prefix: str) -> str:
         return "\n".join(f"| {n.removeprefix(SUPPORT)} | {w} |" for _, n, w in FILES + DOCS if n.startswith(SUPPORT) == bool(prefix))
 
-    start = f"""<style>h2 {{ margin: 7pt 0 3pt; }} th, td {{ padding: 1.5pt 5pt; }} p {{ margin: 5pt 0; }} .src {{ margin-top: 5pt; padding-top: 3pt; }}</style>
+    start = f"""<style>h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 4pt 0; }} .src {{ margin-top: 5pt; padding-top: 3pt; }}</style>
 
 # Wafer Robot + AI Agent
 
@@ -212,22 +212,20 @@ language model decides. Seven rules in code check every move, and the tool asks 
 the model is unsure. Everything is simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
-**Boss Check, guided story of about one minute:** [{PAGES_URL}/agent.html#story]({PAGES_URL}/agent.html#story)
-**Pick the robot's moves yourself:** [{PAGES_URL}/agent.html#play]({PAGES_URL}/agent.html#play)
+**Boss Check:** [guided story, one minute]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
 | 40 scenarios with notes, simulation | Rule, cannot read notes | Rule + keyword reader | AI agent |
 |---|---|---|---|
 | Done right (success) | {sr["successful"]} of {sr["trials"]} | {kw["successful"]} of {kw["trials"]} | **{v5["successful"]} of {v5["trials"]}** |
 | Orders in notes broken | {sr["broken_orders"]} | {kw["broken_orders"]} | **{v5["broken_orders"]}** |
-| False alarms (needless operator calls) | {sr["false_alarms"]} | {kw["false_alarms"]} | {v5["false_alarms"]} |
+| Needless operator calls | {sr["false_alarms"]} | {kw["false_alarms"]} | {v5["false_alarms"]} |
 | Wrong decisions | {sr["wrong_decisions"]} | {kw["wrong_decisions"]} | {v5["wrong_decisions"]} |
 | Mean wafers per hour | {sr["wph"]:.1f} | {kw["wph"]:.1f} | {v5["wph"]:.1f} |
 | Mean response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
 
-On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Three older agent versions that let the
-model handle faults did worse, and their runs are in the package too. With a deliberately bad controller in place of the AI, 3,000
-runs had 318 collisions without the safety code and none with it.
+On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Older versions that let the model
+handle faults did worse. With a bad controller in place of the AI, 3,000 runs had 318 collisions without the safety code, 0 with it.
 
 ## Main files
 

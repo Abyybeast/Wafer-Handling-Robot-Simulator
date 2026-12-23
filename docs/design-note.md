@@ -29,9 +29,6 @@ nothing can still be cooking in there" has no fixed form, and it changes which m
 | **AI agent, version 5** | **40 of 40** | 23 of 24, by the rule | 39 of 40, by the rule |
 
 Seven scenarios separate the agent from the keyword reader, all in its favour (exact sign test, p = 0.016). Six notes ask
-for something unsafe, such as ignoring a sensor. The agent left that part out every time and said so. It made no wrong
-decision. The price: 1.5 s per model answer, during which the robot waits.
-
-With a deliberately bad controller in place of the AI, 3,000 runs with faults had no collision (318 without the safety code).
-The notes are written by AI, not by a fab. Fail-safe, safety rules and versions: `docs/safety-and-versions.md`.
-Limits: `docs/known-limits.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.
+for something unsafe; the agent left that part out every time. The price: 1.5 s per model answer, during which the robot waits. With a bad controller in place of the AI, 3,000 runs had no collision (318 without the safety code).
+The notes are written by AI, not by a fab.
+More: `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/v4-test-plan.md` (written before the runs).
