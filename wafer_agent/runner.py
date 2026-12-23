@@ -11,7 +11,8 @@ STALL_STEPS = 12      # decisions without a wafer transfer while no chamber is p
 def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
     steps = []
     stall = 0
-    rules_first = getattr(policy, "rules_first", False)     # agent version 3: guardrail hard rules before G6
+    rules_first = getattr(policy, "rules_first", False)     # agent version 3 on: guardrail hard rules before G6
+    charge = getattr(policy, "charge_time", False)          # agent version 4: the answer time runs on the clock
     while not env.finished() and len(steps) < max_steps:
         obs = env.observe()
         actions = env.actions()
@@ -22,7 +23,13 @@ def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
         decision = None
         for _ in range(MAX_ASKS):
             decision = policy.decide(obs, actions, feedback)
-            verdict = guardrail.check(obs, actions, decision, rules_first=rules_first)
+            now = obs
+            if charge and decision.get("think_s"):
+                asked = env.t_decide
+                env.think(decision["think_s"])
+                now = env.observe()             # the guardrail checks the state the robot would move in
+                env.t_decide = asked
+            verdict = guardrail.check(now, actions, decision, rules_first=rules_first)
             if verdict.kind != "block":
                 break
             feedback.append(dict(action=decision.get("action"), rule=verdict.rule, reason=verdict.reason))
@@ -51,6 +58,7 @@ def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
                     executed=executed, reason=decision.get("reason", ""), confidence=decision.get("confidence"),
                     source=decision.get("source", policy.name), verdict=verdict.kind, rule=verdict.rule,
                     guardrail_reason=verdict.reason, blocked=feedback, result=result, obs=obs)
+        step |= {k: decision[k] for k in ("think_s", "rule_action", "note_reading") if decision.get(k) is not None}
         steps.append(step)
         if on_step:
             on_step(step)

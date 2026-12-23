@@ -1,38 +1,36 @@
-# Design note: an AI that schedules the wafer robot
+# Design note: an AI agent that runs the wafer robot by the notes people type
 
-YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2026-12-21.
+YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2026-12-23.
 Everything runs in simulation; there is no hardware.
 
-**User and task.** The tool engineer and the operator of a 300 mm vacuum cluster tool. One single-arm robot moves
-12 wafers between two load locks and three process chambers. The task: keep the chambers busy, and keep producing
-through small faults without calling a person when that is safe.
+**User and task.** The operators and engineers of a 300 mm vacuum cluster tool. One single-arm robot moves 12 wafers
+between two load locks and three process chambers. The task: keep the chambers busy, and follow what people on shift
+ask for in their own words, without a person having to stop or reprogram the tool.
 
 ## Data flow: sense, decide, check, act
 
 | Step | In and out | Code |
 |---|---|---|
-| Sense | Wafer-present sensors on the blade and in each chamber (they can misread), tracking (where the controller believes each wafer is), process state and time left per chamber, the load-lock queue, the last 8 steps | `wafer_agent/env.py` |
-| Decide | Claude Opus 5.5 (effort low) gets that state and the list of actions, and answers with one action, a one-line reason and a confidence from 0 to 1. One API call per decision, 1.87 s on average | `wafer_agent/agent.py` |
-| Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool for the operator (unsafe state, confidence below 0.6) | `wafer_agent/guardrail.py` |
-| Act | The simulator moves the robot (with its own interlock), or the tool pauses for the operator (120 s, assumed), or a chamber is taken out of use. The new state is the next Sense | `wafer_sim/cluster.py` |
+| Sense | Wafer-present sensors (they can misread), tracking (where the controller believes each wafer is), chamber timers, the load-lock queue, the operator notes sent so far | `wafer_agent/env.py` |
+| Decide | A coded rule plans the routine moves and handles known faults. Claude Opus 5.5 (effort low) reads each new note. While a note is in force it also decides the moves: it sees the state, the notes and the rule's move, and keeps that move or picks another, with a one-line reason and a confidence from 0 to 1 | `wafer_agent/agent4.py`, `wafer_agent/rules.py` |
+| Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool for the operator (unsafe state, confidence below 0.6). They do not read notes, so no note can switch them off | `wafer_agent/guardrail.py` |
+| Act | The simulator moves the robot (with its own interlock), or the tool pauses for the operator (120 s, assumed). The new state is the next Sense | `wafer_sim/cluster.py` |
 
-## Why a fixed rule is not enough
+## Why AI, and where not
 
-When tracking and a sensor disagree, the cause can be a stuck wafer, a lost wafer or a sensor that misread. A fixed
-rule cannot tell them apart beyond one retry, so it stops the tool for almost every disagreement. The model reads
-the sensors again, works out which picture is wrong, and takes a chamber out of use when a wafer will not come free.
-Without faults it also sends the robot to the chamber that finishes first, where the rule waits.
+I first let the model take almost every decision. A stronger coded rule then beat it on machine faults (23 of 24
+trials against 15 to 17), so faults went back to the rule. Notes are different: "PM1 gets opened up in about 3 min,
+nothing can still be cooking in there" has no fixed form, and it changes which move is right for the next minutes.
 
-| 24 seeded scenarios, same guardrail | Fixed rule | Agent, 4 runs |
-|---|---|---|
-| Successful trials (`results/trials.md`) | 12 of 24 (50 %) | 65 of 96 (68 %) |
-| False alarms (avoidable operator pauses) per 24 trials | 13 | 9 to 12 |
-| Mean wafers per hour | 93.3 | 100.7 to 102.4 |
-| Wrong decisions (refused or interlocked) | 0 | 0 |
-| Response time per decision | 7 µs | 1.87 s |
+| Successful scenarios | Operator notes | Faults, test set | Faults, random set |
+|---|---|---|---|
+| Smart rule, cannot read notes | 11 of 40 | 23 of 24 | 39 of 40 |
+| Smart rule + keyword reader | 33 of 40 | same rule | same rule |
+| **AI agent, version 5** | **40 of 40** | 23 of 24, by the rule | 39 of 40, by the rule |
 
-The rule does as well on late processes and on S1 (one retry frees the wafer). The model's own failure: with all
-chambers busy, version 2 named an unsafe action, or gave no answer, in 19 of 32 visits; the guardrail paused the
-tool each time. Version 3 puts the reason first: a safe move in 8 of 8 visits, in one run.
+Seven scenarios separate the agent from the keyword reader, all in its favour (exact sign test, p = 0.016). Six notes ask
+for something unsafe, such as ignoring a sensor. The agent left that part out every time and said so. It made no wrong
+decision. The price: 1.5 s per model answer, during which the robot waits.
 
-Fail-safe, safety notes and versions: `docs/safety-and-versions.md`. Limits: `docs/known-limits.md`.
+The notes are written by AI, not by a fab. Fail-safe, safety rules and versions: `docs/safety-and-versions.md`.
+Limits: `docs/known-limits.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.

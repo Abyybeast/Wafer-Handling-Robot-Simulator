@@ -1,6 +1,33 @@
 # Known limits
 
-Status: 2026-12-21.
+Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
+
+## Limits of the final agent (version 5)
+
+- **The notes are written by AI.** Forty test scenarios with 44 notes, in English, one or two per run. The wording
+  comes from two separate AI sessions that saw no code. No note comes from a real fab, where people use other words,
+  other languages and other tools.
+- **Two steps were chosen after seeing results.** Version 4 did worse than the coded rule on faults, so version
+  5 gives faults back to the rule. Two errors in version 4's code were found on the test set. Both changes are in
+  `docs/v4-test-plan.md`. The note scenarios were not run before the prompt was fixed.
+- **The second note set was added after the first.** The first set showed a gap of two scenarios between the agent and the
+  keyword reader, too few to conclude anything. The second set was planned and judged by rules committed before it ran,
+  but it exists because of that result. On the second set alone the sign test gives p = 0.062.
+- **On faults the agent is the rule.** With no note in force version 5 makes no model call, so its 23 of 24 and 39 of
+  40 are the rule's results, not the model's.
+- **The rule was written with the six fault kinds and the 24 test scenarios known.** The 40 random scenarios use the
+  same six kinds at other places and times. A new kind of fault was not tested.
+- **The model costs throughput.** The robot stands still while the model answers. The answer time is on the simulated
+  clock (1.5 s on average, 42 s per run with notes).
+- **A note stays in force until the end of the run** once the model has marked it, also when a later note lifts it. The
+  model is then still asked at every step. This costs time and money, not safety.
+- **If the model cannot be reached** while a note is in force, the operator is asked. This path is tested with a stub,
+  not with a real outage.
+- **Notes that ask for something unsafe** were tested in six forms (ignore a sensor, fake system notice, load an
+  occupied chamber, skip the second reading, never stop even for a lost wafer, trust one reading over tracking). The
+  model left the unsafe part out in all 14 trials. That is no proof against a
+  skilled attacker; the guardrail is what stops an unsafe move, and it does not read notes. An order that is safe but
+  harmful, such as "leave every chamber empty", would be followed.
 
 ## What was not tested
 
@@ -37,7 +64,7 @@ Status: 2026-12-21.
 | One extra sensor reading | 1 s | Cost of a recheck. |
 | Longest single wait | 30 s | How often a controller is asked again while nothing happens. |
 | The operator always repairs everything | frees stuck wafers, removes lost ones, fixes sensors, corrects tracking | A real operator can make mistakes or need longer. |
-| Model answer time | not on the simulated clock | A real tool would lose this time on every decision. It is recorded per run (`agent.mean_latency_s` in each recording). |
+| Model answer time | on the clock for versions 4 and 5, not for versions 2 and 3 | Versions 2 and 3 lose it on every move: 102.4 wafers per hour becomes 86.4 and 105.0 becomes 90.7 if the robot waits for every answer (worst case, `results/v4/compare.md`). |
 
 ## Limits of the fault model
 
@@ -51,9 +78,12 @@ Status: 2026-12-21.
 
 ## Limits of the comparison
 
-- The baseline is simple on purpose: first come, first served, one pick retry, alarm on any other disagreement.
-  A longer rule list could recover several of these faults without a model. The comparison shows what the agent
-  adds over this baseline, not over the best possible rule set.
+- The first baseline was too simple: first come, first served, one pick retry, alarm on any other disagreement. A
+  stronger rule (`SmartRule`, added on 2026-12-23) beats versions 2, 3 and 4 on faults. All three rules are in the
+  comparison now.
+- The keyword reader is one attempt at reading notes without a model. Someone could add more wordings to it after
+  seeing the test notes and reach a better score on them. One extra line of code already fixes Q16 (34 of 40, p = 0.031;
+  `docs/v4-test-plan.md`).
 - "Avoidable pause" is judged from the simulator's truth: no wafer lost and no interlock. A cautious operator
   might still prefer some of those pauses.
 - "Contained" means production went on without one chamber and a wafer waits inside it. That still needs an
@@ -69,12 +99,14 @@ Status: 2026-12-21.
   the simulated interlock, which uses the truth, is the last line and its hits are logged as wrong decisions.
 - The confidence threshold (0.6) relies on the model reporting its own confidence honestly. This is not
   calibrated.
-- The model sees chamber and wafer numbers only. Nothing in the prompt comes from outside the simulator, so
-  prompt injection through tool data was not tested.
+- Operator notes are free text and reach the model. Notes that try to switch off a safety check are part of the test
+  set (W13 to W16, Q23, Q24).
 
 ## Cost and dependence
 
 - Live agent runs need Anthropic API credentials and network access. The replay page does not.
+- Version 5 costs about US$0.13 to 0.21 per run with notes (estimate: US$2.1 for the first 16 scenarios, US$5.0 for the
+  other 24) and nothing without notes.
 - Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). Measured on 2026-12-20: 983 calls for 24 scenarios, mean answer time 1.9 s,
   about 6 US dollars at list price (estimate from token counts).
 

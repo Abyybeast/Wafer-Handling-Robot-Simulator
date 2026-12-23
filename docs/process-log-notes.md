@@ -427,7 +427,7 @@ Changed
 
 Decided
 - I asked for upgrades that make the entry easier to judge. Claude looked at the three online pages first and found
-  that the site root opened the physics simulator from before the competition, with no link to the agent pages,
+  that the site root opened the physics simulator (first commit 2026-12-02), with no link to the agent pages,
   and that the replay did not show the Boss Check (the loop works, and why AI beats a simple rule) without
   explanation. I approved the plan and chose to make the root a start page.
 - The desktop console was left as it is: judges will not install it, and the replay shows the same decisions.
@@ -449,6 +449,62 @@ Changed
 - The simulator page moved to `docs/sim.html`. One navigation bar on every page (`web/sitenav.py`).
 - Checks: pytest 185 passed; simulator parity 1678/1678; headless run of all four pages at 1440 x 900 and 390 x 844
   with no console errors and no sideways scrolling; each story chapter lands on its step.
+
+## 2026-12-22, session 13: a smaller package and clearer poster pictures
+
+Decided
+- I opened the package on my phone and found too many files: the deck twice (PDF and PPTX), copies of the online
+  pages, result tables that are already in the repository, and the poster in a folder of its own. The package now has
+  a one-page start sheet, six main files and one folder, `Supporting_Files`, with five documents the brief asks for.
+- One poster file, as PNG. The PDF showed dark spots on my phone, most likely the shadows and see-through layers,
+  which PDF viewers draw differently.
+- The demo is the online site only. The code and raw results stay in the public repository.
+
+Failed
+- The poster pictures were cut: close-up renders that did not show the fault, a caption cut by a rounded corner, and
+  page screenshots cropped until they could not be read. Two of them were old and still named the AI Agents track.
+- The first new layout ran 116 px past the sheet; shorter text and a lower plot fixed it.
+
+Changed
+- Poster: a drawing for each fault family, the whole tool in the round picture and in the top view, the B3 stop as
+  text instead of a screenshot, both S3 timelines side by side, new captures of the replay and the 3D page.
+- `tools/presentation/poster_figures.py` and `tools/presentation/capture_poster.js` make these pictures.
+- `tools/make_submission.py`: 12 files instead of 30. The list of gaps I still have to fill is printed on the
+  console and no longer goes into the package.
+- Checks: poster render script 0 issues, 750 body words; pytest 185 passed.
+
+## 2026-12-23, session 14: a stronger rule beats the agent, so the agent gets a different job
+
+Decided
+- I asked what else could be upgraded. Claude audited the entry and found the weak point: the fixed-rule baseline was
+  too simple, and the model's answer time was not on the simulated clock. I approved the plan: a stronger rule as
+  second opponent, answer time counted, operator notes in plain words (unsafe ones too), results reported whatever
+  they are, and an API budget of at most US$15.
+- The test plan (`docs/v4-test-plan.md`) was committed before the first run of version 4, and the second set of 24
+  notes was planned before its wording existed.
+- Version 5 is the final version: the rule in plain code does the routine and the machine faults, and the model reads the
+  notes and decides while a note is in force. The older versions stay in the repository with their results.
+
+Failed
+- The stronger rule beat agent versions 2 and 3 on the 24 fault scenarios: 23 of 24, against 15 to 17 and 17. The
+  earlier claim, that AI is needed for the faults, was wrong and is gone from every page.
+- Version 4 let the model handle sensor disagreements: 20 to 21 of 24, still below the rule. That led to version 5.
+- The keyword reader, written without AI at run time, does 33 of the 40 note scenarios. On the second set alone the
+  difference to the agent (24 against 19) is not significant (sign test p = 0.062); on both sets it is (p = 0.016).
+- One of the keyword reader's misses (Q16) needs one line of code. It is reported in the plan, the limits and the deck.
+- Two errors were caught when the finished files were looked at: the video first showed the decision about wafer 4 while
+  the voice spoke about wafer 7, and the start sheet gave 1.0 s per answer because it counted replayed answers as
+  instant (1.5 s is right).
+- The cost stop at US$14 counted finished runs only, so it did not trigger. The spend is about US$14.4 (estimate).
+
+Changed
+- Results, all simulation: with notes 40 of 40 for the agent, 33 for the keyword reader, 11 for the rule alone;
+  broken orders 0, 9 and 44. Following the notes costs output: 103.3 wafers/h against 111.8 when they are ignored.
+- New: `wafer_agent/rules.py`, `notes.py`, `note_keywords.py`, `agent4.py`, `v4.py`, `v4_report.py` and `results/v4/`.
+- Start page, replay with a new guided story (W2, then W16), design note, intro, limits, safety notes, deck and poster
+  tell the new story. The old video was silent and its text was too small for a phone. The new one is drawn from the
+  recordings at 1920 x 1080 with large text, captions and a synthetic voice (`tools/video/`), 101 s long.
+- Checks: 279 tests passed; deck 20 of 20 slides without overlap; poster render script 0 issues.
 
 ## Reflection (to write at the end)
 

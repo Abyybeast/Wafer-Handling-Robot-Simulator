@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wafer robot scheduling agent: start here</title>
-<meta name="description" content="A language model schedules every move of a wafer-handling robot in a simulated 300 mm cluster tool; plain-code rules check each move. Start page with the guided story, the replay of all 24 test scenarios and the 3D showcase.">
+<title>Wafer robot AI agent: start here</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="An AI agent reads the notes people on shift type and runs a simulated wafer-handling robot by them; plain-code rules check each move. Start page with the guided story, the replay of all recorded runs and the 3D showcase.">
 <style>
 :root{color-scheme:light;--bg:#efece8;--card:#fff;--line:#e6e1da;--ink:#1d1d1f;--mut:#6f6a63;--acc:#f26a1b;--acc-t:#b84a0c;--ok-t:#1f7342;--soft:#f6f4f1}
 *{box-sizing:border-box;min-width:0}
@@ -51,6 +52,15 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
 .go a b{display:block;font-size:18px;color:var(--acc-t);margin-bottom:4px}
 .go a span{font-size:14px}
 .docs{columns:2 300px;column-gap:28px;margin:0;padding-left:20px}.docs li{margin:3px 0;break-inside:avoid}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--soft);font-size:14px}.tbl tr:last-child td{border-bottom:0}
+.tbl .me td{background:#fff4ec;font-weight:700}
+.scroll{overflow-x:auto}
+.say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.say{grid-template-columns:minmax(0,1fr)}}
+.say q{display:block;font-size:17px;line-height:1.35;quotes:"\201C" "\201D"}
+.say p{margin:8px 0 0;font-size:15px}.say p b{color:var(--acc-t)}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 </style>
 </head>
@@ -59,10 +69,10 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <div class="wrap">
 <header>
   <div>
-    <h1>An AI that schedules a wafer-handling robot, and knows when to stop</h1>
-    <p class="lead">A language model chooses every move of the transfer robot in a simulated 300&nbsp;mm cluster tool and gives a one-line reason and a confidence for each. Seven rules in plain code check every move before the robot moves. When the state is unsafe or the model is unsure, the tool stops and asks the operator.</p>
+    <h1>An AI agent that reads shift notes and runs the wafer robot by them</h1>
+    <p class="lead">People on shift tell a machine things in their own words: &ldquo;PM1 gets opened up in about 3&nbsp;min&rdquo;. A control rule cannot read that. This agent can. It changes the robot's schedule to fit the note, refuses the part of a note that is unsafe, and seven rules in plain code check every move before the robot moves.</p>
     <p class="who">{{AUTHOR}} &middot; solo entry &middot; YAI Singapore Youth AI Hackathon 2026/27 &middot; University division, AI Robotics &amp; Smart Devices track</p>
-    <a class="cta" href="agent.html#story">Watch the guided story <small>about 1 minute</small></a><a class="alt" href="agent.html">or open the replay of all 24 scenarios</a>
+    <a class="cta" href="agent.html#story">Watch the guided story <small>about 1 minute</small></a><a class="alt" href="agent.html">or open the replay of all {{NSC}} scenarios</a>
   </div>
   <div>
     <img class="hero" src="{{HERO}}" alt="Render of the cluster tool: a pentagonal transfer chamber with a two-link robot, three process chambers and two load locks">
@@ -70,23 +80,27 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
   </div>
 </header>
 
-<h2>Results over 24 test scenarios</h2>
+<h2>Three notes from the test, and what the agent did</h2>
+<div class="say">{{NOTES}}</div>
+
+<h2>Results</h2>
 <div class="kpis">{{KPIS}}</div>
 <p class="note">{{KPI_NOTE}}</p>
 
 <h2>The loop: sense, decide, check, act</h2>
 <div class="loop">
-  <div><b>1. Sense</b><span>Wafer-present sensors on the blade and in each chamber, next to where the controller thinks each wafer is. A fault makes them disagree.</span></div>
-  <div><b>2. Decide</b><span>{{MODEL}} reads the state and proposes the next move from a fixed list, with a one-line reason and a confidence from 0 to 1.</span></div>
-  <div><b>3. Check</b><span>Rules G1 to G7, plain Python, refuse an unsafe move. A confidence below {{CONF}} is not executed: the operator is asked.</span></div>
+  <div><b>1. Sense</b><span>Wafer-present sensors, the controller's own tracking, chamber timers, and the operator notes sent so far.</span></div>
+  <div><b>2. Decide</b><span>A coded rule plans routine moves. While a note is in force, {{MODEL}} decides: it keeps the rule's move or picks another, with a one-line reason and a confidence from 0 to 1.</span></div>
+  <div><b>3. Check</b><span>Rules G1 to G7, plain Python, refuse an unsafe move, whoever chose it and whatever a note says. A confidence below {{CONF}} is not executed: the operator is asked.</span></div>
   <div><b>4. Act</b><span>The simulated robot makes the move. The result is logged and the next turn starts from the new sensor readings.</span></div>
 </div>
-<p class="note">The replay shows these four parts for every one of the {{CALLS}} model decisions in the published run.</p>
 
-<h2>Why not a fixed rule?</h2>
+<h2>Why AI and not a simple rule?</h2>
+<div class="scroll"><table class="tbl"><tr><th>Controller</th><th>Operator notes: orders kept, nothing unsafe</th><th>Machine faults, 24 test scenarios</th><th>Machine faults, 40 random scenarios</th></tr>{{TABLE}}</table></div>
+<p class="note">{{TABLE_NOTE}}</p>
 <div class="two">
   <div class="card">
-    <h3>Where the agent is better</h3>
+    <h3>Where the AI is needed</h3>
     <ul>{{BETTER}}</ul>
   </div>
   <div class="card">
@@ -97,10 +111,10 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 
 <h2>Explore</h2>
 <div class="go">
-  <a class="card" href="agent.html#story"><b>Guided story</b><span>Scenario S3, seven steps: a wafer sticks in PM3, the agent rechecks, retries, takes PM3 out of use. Then the fixed rule on the same fault.</span></a>
-  <a class="card" href="agent.html"><b>Replay</b><span>All 24 scenarios, agent and fixed rule. Every decision with its reason, every refused move, every operator pause.</span></a>
-  <a class="card" href="showcase.html"><b>3D showcase</b><span>The tool in an illustrative fab bay, with the numbers over four agent runs, flows, balances and data sources.</span></a>
-  <a class="card" href="sim.html"><b>Physics simulator</b><span>Robot motion, wafer slip and throughput models. Built before the competition window; the agent runs on top of it.</span></a>
+  <a class="card" href="agent.html#story"><b>Guided story</b><span>A note says PM1 will be opened in three minutes. Watch the agent plan around it, watch the rule miss it, then see an unsafe note refused.</span></a>
+  <a class="card" href="agent.html"><b>Replay</b><span>All {{NSC}} recorded scenarios with the agent and a rule side by side. Every note, every decision with its reason, every operator pause.</span></a>
+  <a class="card" href="showcase.html"><b>3D showcase</b><span>The tool in an illustrative fab bay, with flows, balances and data sources. It replays an earlier agent version.</span></a>
+  <a class="card" href="sim.html"><b>Physics simulator</b><span>Robot motion, wafer slip and throughput models. The agent runs on top of it.</span></a>
 </div>
 
 <h2>Documents</h2>

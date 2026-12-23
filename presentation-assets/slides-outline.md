@@ -1,5 +1,8 @@
 # Slide outline: Wafer Handling Robot + AI Scheduling Agent
 
+> Outdated. This is the first outline (2026-12-20, agent version 2). The deck that is used now, with the numbers of
+> version 5, is `deck/deck.html`; its story flow is in `deck/README.md`.
+
 YAI Singapore 2026/27 finals, 10 minutes, 10 slides. The deck is built later from this outline and the files in
 `presentation-assets/`. Headline numbers are from the published harness run of 2026-12-20 (run 0); ranges over 4
 runs are from `results/repeats/spread.md`. The published run is the best of the four, so quote the range; the source file is given after each one.

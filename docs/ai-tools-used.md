@@ -1,6 +1,6 @@
 # AI tools used
 
-Status: 2026-12-21. This file is updated whenever a tool or model is added.
+Status: 2026-12-23. This file is updated whenever a tool or model is added.
 
 ## Tools and models
 
@@ -11,20 +11,31 @@ Status: 2026-12-21. This file is updated whenever a tool or model is added.
 | Claude Code (desktop app) | Claude Opus 5.5 | The pitch deck `presentation-assets/deck/deck.html` (20 slides, the slide text, layout and speaker notes), its two image crops, its README, and the PDF and PPTX exports; later the larger text and filled boxes I asked for, and `tools/make_submission.py`, which builds the submission folder and zip. | 2026-12-21 |
 | Claude Code (desktop app) | Claude Opus 5.5 | For the move to the AI Robotics & Smart Devices track (2026-12-21): the one-page design note `docs/design-note.md` and `docs/safety-and-versions.md`, the trials table `wafer_agent/trials.py` with `results/trials.md` and `results/trials.csv` (built from the finished runs, no model call), two guardrail tests (G3, G7) in `tests/test_agent_env.py`, the track label in the deck, intro, showcase and package, and a check of the 15 low-confidence answers in the all-chambers-busy state | 2026-12-21 |
 | Claude Code (desktop app) | Claude Opus 5.5 | Agent version 3 (2026-12-21): found in the recordings that the 15 low-confidence answers name an unsafe action while their own reason names the right one, proposed four fixes (I chose two), wrote the v3 test plan `docs/v3-test-plan.md`, the check set X1 to X6 in `wafer_agent/scenarios.py`, the version switch in `wafer_agent/agent.py`, the guardrail order option in `wafer_agent/guardrail.py`, `wafer_agent/versions.py` with `results/versions/compare.md`, the `--version` option of live mode, nine tests, the v3 rows in the trials table, and the v3 text in the docs, deck and package | 2026-12-21 |
-| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck. No code came from them. | 2026-12-20 to 2026-12-21 |
-| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). Version 3 tests on 2026-12-21: versions 2 and 3 on the 6 check scenarios and version 3 on the 24 (1,454 calls, about 7.9 US dollars, estimate). | 2026-12-20 to 2026-12-21 |
+| Claude Code (desktop app) | Claude Opus 5.5 | The poster (`presentation-assets/poster/`), the start page (`docs/index.html`, `tools/build_start.py`), the shared page navigation, the sense, decide, check and act panel and the guided story in the replay page, and the first video script (replaced on 2026-12-23) | 2026-12-21 to 2026-12-22 |
+| Claude Code (desktop app) | Claude Opus 5.6 (a short part ran on Claude Sonnet 5.5: file listing and cleanup, no project code) | New poster pictures (fault drawings, plots at poster size, new page captures: `tools/presentation/poster_figures.py`, `tools/presentation/capture_poster.js`) and the smaller submission package, after my review of both | 2026-12-22 |
+| Claude Code (desktop app) | Claude Opus 5.6 | The audit of 2026-12-23 that found the first baseline too weak and the answer time missing from the clock; the plan I approved; the stronger rule and the keyword rule's scheduling (`wafer_agent/rules.py`), operator notes and their scoring (`wafer_agent/notes.py`), agent versions 4 and 5 (`wafer_agent/agent4.py`), the test plan `docs/v4-test-plan.md`, the meanings of the test notes, the four development notes, the runner and report (`wafer_agent/v4.py`, `wafer_agent/v4_report.py`), 25 test functions, and the changes to the pages, deck, poster, video and documents that follow from the result | 2026-12-23 |
+| Claude Code sub-agents (two) | Claude Sonnet 5.6 | The wording of the 44 test notes, one session per set. They got the meanings only: no code, no prompt, and the instruction to open no files. | 2026-12-23 |
+| Claude Code sub-agent | Claude Opus 5.6 | The keyword reader `wafer_agent/note_keywords.py`, the non-AI opponent on the notes. It got the list of order kinds and was told to make it as good as it can; it did not see the test notes or the project. | 2026-12-23 |
+| Kokoro-82M v0.19 (open text-to-speech model, Apache 2.0), run through sherpa-onnx 1.12.40 on my laptop | Kokoro, voice `af_bella` | The spoken narration of the judge video. The narration text is in `tools/video/script.json`, drafted by Claude Code. The voice is synthetic, not a person, and no text was sent to an online service. | 2026-12-23 |
+| Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck; `competition-poster-builder` (my own poster workflow: layout rules and a render check) did the same for the poster. No code came from them. | 2026-12-20 to 2026-12-21 |
+| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). Version 3 tests on 2026-12-21: versions 2 and 3 on the 6 check scenarios and version 3 on the 24 (1,454 calls, about 7.9 US dollars, estimate). Versions 4 and 5 on 2026-12-23: 2,247 answers, about 14.4 US dollars (estimate). | 2026-12-20 to 2026-12-23 |
 | Claude Code | Claude Opus 5.5, named in the `Co-Authored-By` trailer of 26 of the 38 commits of 2026-12-02 to 2026-12-11 (20 of them from one Claude Code web session); the other 12 commits, 2026-12-03 to 2026-12-12, carry no trailer, so the tool behind them is not recorded (to confirm by me) | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
 No other AI tool has been used so far. No code was copied from another competition entry or project; the new
 code lives in `wafer_agent/`, `web/agent.*`, `tests/test_agent_*.py`, `tools/presentation/`, `tools/showcase/`,
-`presentation-assets/deck/`, `tools/make_submission.py` and `docs/`. The showcase page draws its 3D view with plain WebGL written for this project; it loads no library.
+`presentation-assets/deck/`, `tools/video/`, `tools/make_submission.py` and `docs/`. The showcase page draws its 3D view with plain WebGL written for this project; it loads no library.
 
 ## What the AI did in the final project (not only in development)
 
-The agent is a language model that takes every scheduling decision at run time: it reads the tool state, picks
-the robot's next action, writes the one-line reason, and reports a confidence. The recordings in
-`results/runs/*_agent.json` hold every answer it gave, and `results/llm_cache.json` replays them. Version 3's
-answers are in `results/versions/*_v3/llm_cache.json` (`python -m wafer_agent.versions run test v3 --replay`).
+In the final agent (version 5) the language model has two jobs at run time. It reads every note an operator types,
+says in one line what it understood and whether the note changes the schedule. While such a note is in force it takes
+the scheduling decisions: it reads the tool state, the notes and the rule's proposal, picks the robot's next action,
+writes the one-line reason, and reports a confidence. In the note scenarios that is 41 to 61 % of all steps. Without a
+note a coded rule moves the robot and no model is used.
+
+Every answer is recorded: `results/v4/notes_v4_r*/llm_cache.json` and `results/v4/notes2_v5_r1/llm_cache.json` replay the runs without an API call
+(`python -m wafer_agent.v4 run notes v5 --k 1`). Versions 2 and 3, where the model took almost every decision, are in
+`results/llm_cache.json` and `results/versions/`.
 
 ## What I decided myself
 
@@ -46,6 +57,8 @@ Decisions I made and gave to the tool as requirements:
 - Version 3's two changes, out of the four options Claude Code proposed: the reason before the action in the answer,
   and the guardrail's hard rules before its confidence rule; and the API budget for testing it (about 1,500 calls,
   about US$9), on 2026-12-21.
+- On 2026-12-23: the plan to test the agent against a stronger rule, to report the result whatever it is, to add
+  operator notes including unsafe ones, and an API budget of at most US$15 for it.
 - The deck: an orange, black and white theme (I changed it from royal blue on 2026-12-21), the story flow of a
   slide template I chose, at most 20 slides, full content.
 
@@ -63,6 +76,8 @@ each line up or rewrite it once checked):
   blade by a planted drop fault does not make a trial fail.
 - The wording of the system prompt in `wafer_agent/agent.py`, including the four fault facts added after the first test run, and the two lines version 3 changes.
 - The v3 check set (six scenarios, recipe times and faults) and the rule for when the demo switches to version 3.
+- Version 4 and 5 (2026-12-23): the kinds of notes and their meanings, the two prompts in `wafer_agent/agent4.py`, how
+  a kept or broken order is scored, and the step from version 4 to version 5.
 - Using the existing FreeCAD model with 3 process chambers for the renders instead of a new OpenSCAD model with 4.
 - Keeping the cache per scenario and discarding the first full run.
 - The showcase: the illustrative fab bay around the tool (sizes in `tools/showcase/scene.json`), the camera views,
@@ -72,14 +87,16 @@ each line up or rewrite it once checked):
 
 ## How AI output was checked
 
-- 51 automated tests for the new code; all 185 tests in the repository pass (2026-12-21).
+- 145 automated tests for the agent, the rules, the notes and the guardrail; 279 tests in the repository, all pass (2026-12-23).
 - Before version 3 was run, the published version-2 run was replayed from its cache with the new code: the metrics
   of all 24 scenarios are identical.
-- Every agent pause in the published run was read one by one; the findings are in `docs/project-intro.md`.
+- Every agent pause in the published version-2 run was read one by one; the findings are in `docs/project-intro.md`.
 - The harness records every wrong decision and every pause with the truth-based judgement.
 - The replay page was opened in a browser and checked for console errors.
 - The showcase page checks itself on screen: wafer balance per unit (18 of 18 close), flow totals against the
   balance, and equipment values against `wafer_sim/data/params.json` (8 of 8 match). A text overlap check
   (`tools/showcase/overlap_check.js`) found 0 overlaps on 19 views at 1440 x 900, 1024 x 768 and 390 x 844.
   Screenshots of every tab were looked at.
+- The video draws the robot, the wafers, the notes and the reasons from the recorded runs. A first version showed the
+  wrong decision (wafer 4 instead of wafer 7); a check in `tools/video/stage.js` now stops the build when that differs.
 - Not yet checked by me line by line: the code listed above. That review is part of my work before submission.

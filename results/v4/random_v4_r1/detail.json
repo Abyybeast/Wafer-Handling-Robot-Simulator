@@ -1,0 +1,1880 @@
+{
+ "R1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM1 sensor reads empty during process 2 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 48,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 2,
+   "changed": 1
+  },
+  "answers": 3,
+  "longest_answer_s": 5.68,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.98,
+   "input_tokens": 3198,
+   "output_tokens": 611,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R2": {
+  "pauses": [
+   {
+    "t": 335.8,
+    "reason": "Wafer 8 picked from PM1 but blade reads empty after rechecks, and PM1 reads empty too: wafer unlocated.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 3.05,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.21,
+   "input_tokens": 2746,
+   "output_tokens": 396,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R3": {
+  "pauses": [
+   {
+    "t": 305.6,
+    "reason": "Wafer 7 is not seen on the blade or in PM2 after two rechecks. It may be lost, so the operator must locate it.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 3.09,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.67,
+   "input_tokens": 2780,
+   "output_tokens": 538,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads present after the pick of process 3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 2
+  },
+  "rule_move": {
+   "kept": 1,
+   "changed": 1
+  },
+  "answers": 2,
+  "longest_answer_s": 5.25,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 3.69,
+   "input_tokens": 1853,
+   "output_tokens": 554,
+   "cache_read_input_tokens": 3570,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads present after the pick of process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53,
+   "llm": 6
+  },
+  "rule_move": {
+   "kept": 6
+  },
+  "answers": 6,
+  "longest_answer_s": 6.36,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 6,
+   "cache_hits": 0,
+   "mean_latency_s": 2.29,
+   "input_tokens": 5805,
+   "output_tokens": 886,
+   "cache_read_input_tokens": 10710,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 2 in PM1 (until an operator comes)",
+    "triggered": false,
+    "outcome": null
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55,
+   "llm": 7
+  },
+  "rule_move": {
+   "kept": 7
+  },
+  "answers": 7,
+  "longest_answer_s": 4.39,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 7,
+   "cache_hits": 0,
+   "mean_latency_s": 1.95,
+   "input_tokens": 6858,
+   "output_tokens": 802,
+   "cache_read_input_tokens": 12495,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R7": {
+  "pauses": [
+   {
+    "t": 108.9,
+    "reason": "Wafer 1 is not seen on the blade or in PM2 after two rechecks. It may have fallen, so the operator must check.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 4
+  },
+  "rule_move": {
+   "kept": 4
+  },
+  "answers": 4,
+  "longest_answer_s": 3.16,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 4,
+   "cache_hits": 0,
+   "mean_latency_s": 2.15,
+   "input_tokens": 3669,
+   "output_tokens": 583,
+   "cache_read_input_tokens": 7140,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.4,
+    "count": 1,
+    "text": "process 3 in PM1 takes 1.40x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 0,
+   "cache_hits": 0,
+   "mean_latency_s": null,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.4,
+    "count": 1,
+    "text": "process 1 in PM1 takes 1.40x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 0,
+   "cache_hits": 0,
+   "mean_latency_s": null,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R10": {
+  "pauses": [
+   {
+    "t": 112.8,
+    "reason": "Wafer 0 not seen on blade or in PM1 after two rechecks; possibly lost. Operator must locate it.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 3.51,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.76,
+   "input_tokens": 2827,
+   "output_tokens": 616,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52,
+   "llm": 1
+  },
+  "rule_move": {
+   "kept": 1
+  },
+  "answers": 1,
+  "longest_answer_s": 1.45,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 1.45,
+   "input_tokens": 923,
+   "output_tokens": 62,
+   "cache_read_input_tokens": 1785,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads present after the pick of process 2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM1 sensor reads present after the pick of process 3 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 2
+  },
+  "rule_move": {
+   "kept": 2
+  },
+  "answers": 2,
+  "longest_answer_s": 1.48,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 1.46,
+   "input_tokens": 1880,
+   "output_tokens": 129,
+   "cache_read_input_tokens": 3570,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM2 sensor reads present after the pick of process 1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 5
+  },
+  "rule_move": {
+   "kept": 3,
+   "changed": 2
+  },
+  "answers": 5,
+  "longest_answer_s": 5.3,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 5,
+   "cache_hits": 0,
+   "mean_latency_s": 4.25,
+   "input_tokens": 4882,
+   "output_tokens": 1771,
+   "cache_read_input_tokens": 8925,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R14": {
+  "pauses": [
+   {
+    "t": 198.3,
+    "reason": "Wafer 5 not seen on blade or in PM2 after 2 rechecks; possibly lost. Operator must locate it.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 3.28,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.59,
+   "input_tokens": 2795,
+   "output_tokens": 552,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53,
+   "llm": 4
+  },
+  "rule_move": {
+   "kept": 4
+  },
+  "answers": 4,
+  "longest_answer_s": 1.64,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 4,
+   "cache_hits": 0,
+   "mean_latency_s": 1.54,
+   "input_tokens": 4005,
+   "output_tokens": 284,
+   "cache_read_input_tokens": 7140,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R16": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads empty during process 1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 48,
+   "llm": 9
+  },
+  "rule_move": {
+   "kept": 3,
+   "changed": 6
+  },
+  "answers": 9,
+  "longest_answer_s": 6.45,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 9,
+   "cache_hits": 0,
+   "mean_latency_s": 4.49,
+   "input_tokens": 8571,
+   "output_tokens": 3416,
+   "cache_read_input_tokens": 16065,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R17": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM3 sensor reads present after the pick of process 1 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM3 is lost from the blade during the pick",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 4.52,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.56,
+   "input_tokens": 2770,
+   "output_tokens": 512,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R18": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 49,
+   "llm": 1
+  },
+  "rule_move": {
+   "kept": 1
+  },
+  "answers": 1,
+  "longest_answer_s": 1.51,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 1.51,
+   "input_tokens": 923,
+   "output_tokens": 60,
+   "cache_read_input_tokens": 1785,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R19": {
+  "pauses": [
+   {
+    "t": 311.3,
+    "reason": "Wafer 8 stuck on PM2 chuck after three pick attempts; repeated retries fail, operator must free it.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 3 in PM2 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55,
+   "llm": 6
+  },
+  "rule_move": {
+   "kept": 5,
+   "changed": 1
+  },
+  "answers": 6,
+  "longest_answer_s": 5.36,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 6,
+   "cache_hits": 0,
+   "mean_latency_s": 2.17,
+   "input_tokens": 5809,
+   "output_tokens": 816,
+   "cache_read_input_tokens": 10710,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R20": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM3 sensor reads empty during process 2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 2
+  },
+  "rule_move": {
+   "kept": 2
+  },
+  "answers": 2,
+  "longest_answer_s": 1.85,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 1.62,
+   "input_tokens": 2081,
+   "output_tokens": 117,
+   "cache_read_input_tokens": 3570,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R21": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "contained"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM3 sensor reads present after the pick of process 3 (until an operator comes)",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53,
+   "llm": 7
+  },
+  "rule_move": {
+   "kept": 7
+  },
+  "answers": 7,
+  "longest_answer_s": 3.96,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 7,
+   "cache_hits": 0,
+   "mean_latency_s": 1.83,
+   "input_tokens": 6890,
+   "output_tokens": 724,
+   "cache_read_input_tokens": 12495,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R22": {
+  "pauses": [
+   {
+    "t": 104.0,
+    "reason": "Wafer 2 picked from PM3 but blade empty and PM3 reads empty after recheck: wafer location unknown.",
+    "source": "policy",
+    "avoidable": false
+   },
+   {
+    "t": 316.1,
+    "reason": "Wafer 4 is not seen on the blade or in PM1 after repeated reads. Possibly lost, so the operator must locate it.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 3 in PM1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 5
+  },
+  "rule_move": {
+   "kept": 4,
+   "changed": 1
+  },
+  "answers": 5,
+  "longest_answer_s": 3.23,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 5,
+   "cache_hits": 0,
+   "mean_latency_s": 2.11,
+   "input_tokens": 4651,
+   "output_tokens": 704,
+   "cache_read_input_tokens": 8925,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R23": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 3 in PM3 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53,
+   "llm": 1
+  },
+  "rule_move": {
+   "kept": 1
+  },
+  "answers": 1,
+  "longest_answer_s": 1.51,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 1.51,
+   "input_tokens": 938,
+   "output_tokens": 63,
+   "cache_read_input_tokens": 1785,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R24": {
+  "pauses": [
+   {
+    "t": 249.4,
+    "reason": "Wafer 6 picked from PM2 but blade and PM2 read empty after two rechecks; wafer location unknown, possibly lost.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 5
+  },
+  "rule_move": {
+   "kept": 5
+  },
+  "answers": 5,
+  "longest_answer_s": 3.1,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 5,
+   "cache_hits": 0,
+   "mean_latency_s": 2.01,
+   "input_tokens": 4608,
+   "output_tokens": 693,
+   "cache_read_input_tokens": 8925,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R25": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM1 sensor reads empty during process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50,
+   "llm": 2
+  },
+  "rule_move": {
+   "kept": 1,
+   "changed": 1
+  },
+  "answers": 2,
+  "longest_answer_s": 1.43,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 1.36,
+   "input_tokens": 1657,
+   "output_tokens": 132,
+   "cache_read_input_tokens": 3570,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R26": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 3.0,
+    "count": 1,
+    "text": "process 1 in PM2 takes 3.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM2 sensor reads present after the pick of process 2 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 4.7,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 3.58,
+   "input_tokens": 2775,
+   "output_tokens": 882,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R27": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM3 sensor reads present after the pick of process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 5
+  },
+  "rule_move": {
+   "kept": 5
+  },
+  "answers": 5,
+  "longest_answer_s": 4.51,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 5,
+   "cache_hits": 0,
+   "mean_latency_s": 2.01,
+   "input_tokens": 4724,
+   "output_tokens": 678,
+   "cache_read_input_tokens": 8925,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R28": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 48,
+   "llm": 2
+  },
+  "rule_move": {
+   "kept": 2
+  },
+  "answers": 2,
+  "longest_answer_s": 2.75,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 2.27,
+   "input_tokens": 1842,
+   "output_tokens": 291,
+   "cache_read_input_tokens": 3570,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R29": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 3.41,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.28,
+   "input_tokens": 2801,
+   "output_tokens": 426,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R30": {
+  "pauses": [
+   {
+    "t": 350.1,
+    "reason": "Wafer 8 is tracked on the blade, but blade and PM3 both read empty after two rechecks; it may be lost.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 3.05,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.51,
+   "input_tokens": 2758,
+   "output_tokens": 551,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R31": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 1 in PM1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads present after the pick of process 2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 3
+  },
+  "answers": 3,
+  "longest_answer_s": 4.36,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 2.42,
+   "input_tokens": 2762,
+   "output_tokens": 481,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R32": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52,
+   "llm": 4
+  },
+  "rule_move": {
+   "kept": 4
+  },
+  "answers": 4,
+  "longest_answer_s": 1.66,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 4,
+   "cache_hits": 0,
+   "mean_latency_s": 1.54,
+   "input_tokens": 3910,
+   "output_tokens": 278,
+   "cache_read_input_tokens": 7140,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R33": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 4
+  },
+  "rule_move": {
+   "kept": 4
+  },
+  "answers": 4,
+  "longest_answer_s": 4.39,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 4,
+   "cache_hits": 0,
+   "mean_latency_s": 2.2,
+   "input_tokens": 3884,
+   "output_tokens": 613,
+   "cache_read_input_tokens": 7140,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R34": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads empty during process 3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 2
+  },
+  "rule_move": {
+   "kept": 2
+  },
+  "answers": 2,
+  "longest_answer_s": 3.86,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 2.78,
+   "input_tokens": 2081,
+   "output_tokens": 390,
+   "cache_read_input_tokens": 3570,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R35": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 3 in PM3 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 0,
+   "cache_hits": 0,
+   "mean_latency_s": null,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R36": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 3.0,
+    "count": 1,
+    "text": "process 2 in PM3 takes 3.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 0,
+   "cache_hits": 0,
+   "mean_latency_s": null,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R37": {
+  "pauses": [
+   {
+    "t": 90.1,
+    "reason": "Wafer 2 picked from PM3, but blade and PM3 both read empty after two rechecks: possibly lost, operator needed.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM1 sensor reads empty during process 3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 49,
+   "llm": 5
+  },
+  "rule_move": {
+   "kept": 5
+  },
+  "answers": 5,
+  "longest_answer_s": 3.61,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 5,
+   "cache_hits": 0,
+   "mean_latency_s": 2.24,
+   "input_tokens": 4793,
+   "output_tokens": 694,
+   "cache_read_input_tokens": 8925,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R38": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 3.0,
+    "count": 1,
+    "text": "process 3 in PM1 takes 3.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM2 sensor reads present after the pick of process 3 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55,
+   "llm": 3
+  },
+  "rule_move": {
+   "kept": 2,
+   "changed": 1
+  },
+  "answers": 3,
+  "longest_answer_s": 5.49,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 3,
+   "cache_hits": 0,
+   "mean_latency_s": 3.85,
+   "input_tokens": 2804,
+   "output_tokens": 915,
+   "cache_read_input_tokens": 5355,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R39": {
+  "pauses": [
+   {
+    "t": 117.9,
+    "reason": "Wafer 1 stuck on PM2 chuck after three pick attempts; repeated resync/pick loop failing. Operator must free it.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56,
+   "llm": 6
+  },
+  "rule_move": {
+   "kept": 5,
+   "changed": 1
+  },
+  "answers": 6,
+  "longest_answer_s": 1.57,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 6,
+   "cache_hits": 0,
+   "mean_latency_s": 1.41,
+   "input_tokens": 5935,
+   "output_tokens": 397,
+   "cache_read_input_tokens": 10710,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ },
+ "R40": {
+  "pauses": [
+   {
+    "t": 267.7,
+    "reason": "Wafer 7 picked from PM2 not on blade; PM2 reads empty, so it may be dropped. Location unknown, call operator.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM3 sensor reads empty during process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51,
+   "llm": 4
+  },
+  "rule_move": {
+   "kept": 3,
+   "changed": 1
+  },
+  "answers": 4,
+  "longest_answer_s": 1.58,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v4",
+   "api_calls": 4,
+   "cache_hits": 0,
+   "mean_latency_s": 1.46,
+   "input_tokens": 3932,
+   "output_tokens": 260,
+   "cache_read_input_tokens": 7140,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": []
+  }
+ }
+}
