@@ -214,3 +214,30 @@ def test_the_sets_do_not_overlap():
     seeds = [s.seed for x in sets for s in x]
     assert len(set(ids)) == len(ids) and len(set(seeds)) == len(seeds) and len(NOTES) == 16 and len(RANDOM) == 40
     assert not {n.text for s in DEV for n in s.notes} & {n.text for s in NOTES for n in s.notes}
+
+
+# -- found in the first test run (S3 and M2, results/v4/test_v4_before-fix) ----------------------------------------------------
+def test_the_rule_forgets_failed_picks_when_someone_else_called_the_operator():
+    n = dict(resync=0)
+
+    def brain(prompt):
+        d = keep_rule(prompt)
+        if d["action"] == "resync":
+            n["resync"] += 1
+            if n["resync"] == 3:                                  # the third failed pick: a person frees the wafer
+                return dict(d, action="ask_operator")
+        return d
+    res = run_episode(env([Fault("stuck", "PM2", 1, count=PERMANENT)]), HybridAgent(client=Stub(brain)))
+    done = [s["executed"] for s in res["steps"]]
+    assert "ask_operator" in done and "take_offline:PM2" not in done
+    assert res["metrics"]["wrong_decisions"] == 0 and res["metrics"]["done"] == 12
+
+
+def test_only_the_model_takes_a_chamber_out_of_use():
+    """Also with a processed wafer on the blade, where every other step is the rule's."""
+    agent = HybridAgent(client=Stub(keep_rule))
+    e = env()
+    obs = e.observe()
+    obs["robot"] = dict(obs["robot"], blade_tracked_wafer=3, blade_wafer_processed=True)
+    assert agent._needs_model(obs, agent.rule._d("take_offline:PM2", "stuck"))
+    assert not agent._needs_model(obs, agent.rule._d("place_ll:LL-A", "return it"))

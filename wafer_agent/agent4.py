@@ -142,9 +142,11 @@ class HybridAgent(LlmAgent):
         online = {c["name"] for c in obs["chambers"] if c["online"]}
         if any(m["where"] == "blade" or m["where"] in online for m in obs["mismatches"]):
             return True
+        if rule["action"].startswith("take_offline") or rule["action"] == "ask_operator":
+            return True
         if obs["robot"]["blade_tracked_wafer"] is not None and obs["robot"]["blade_wafer_processed"]:
             return False                                   # one possible move: back to its load lock
-        return self.in_force() or rule["action"].startswith("take_offline") or rule["action"] == "ask_operator"
+        return self.in_force()
 
     def decide(self, obs, actions, feedback=()):
         if self.history and "result" not in self.history[-1]:

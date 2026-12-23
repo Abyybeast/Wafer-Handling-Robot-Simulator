@@ -95,6 +95,23 @@ wafers per hour, response time. New:
   below the smart rule's.
 - If the smart rule ties or beats version 4 on faults, the documents say so in plain words.
 
+## Change after the first run (2026-12-23)
+
+The first run on the 24 test scenarios (`results/v4/test_v4_before-fix`, code of commit f5fb1cd) finished 21 successfully.
+B3 failed as expected. S3 and M2 failed because of two errors in my code, not in the prompt:
+
+1. The rule counts failed picks of a stuck wafer. It cleared the count only when it had called the operator itself.
+   When the model or the guardrail made the call, the operator freed the wafer, but the rule still wanted to take the
+   chamber out of use.
+2. With a processed wafer on the blade, the rule could take a chamber out of use without asking the model, against
+   the description above.
+
+Both are fixed and have a test. The prompt is unchanged. What this means for the results:
+
+- That first run stays in the repository and is reported as "before the fix". It does not count in the means.
+- The test set gets three new runs. Because the fix comes from this set, its score is no longer blind.
+- The note set and the random set had not been run yet. They are the scores to trust.
+
 ## Budget
 
 About 1,800 model calls, 10 to 12 US dollars (estimate from version 3's cost per call). I approved at most 15 US

@@ -47,7 +47,7 @@ def folder(which, controller, k=0):
 
 def spent():
     out = 0.0
-    for p in V4.glob("*_v4_r*/detail.json"):
+    for p in V4.glob("*_v4_*/detail.json"):
         out += sum(cost(d["agent"]) for d in json.loads(p.read_text(encoding="utf-8")).values() if d.get("agent"))
     return out
 

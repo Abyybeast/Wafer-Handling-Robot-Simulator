@@ -34,6 +34,8 @@ class SmartRule(FcfsBaseline):
     def decide(self, obs, actions, feedback=()):
         ids = [a["id"] for a in actions]
         ch = {c["name"]: c for c in obs["chambers"]}
+        if str(obs["last_result"]).startswith("operator confirmed"):
+            self.fails.clear()      # the operator freed stuck wafers, whoever made the call: old pick counts are void
         if obs["unaccounted_wafers"] or obs["unidentified_at"]:
             return self._alarm("A wafer cannot be placed by tracking: alarm.")
         mm = obs["mismatches"]
@@ -58,7 +60,6 @@ class SmartRule(FcfsBaseline):
         return RETRIES + 1
 
     def _alarm(self, reason):
-        self.fails.clear()          # the operator frees stuck wafers, so old pick counts no longer hold
         return self._d("ask_operator", reason)
 
     def _mismatch(self, obs, mm, ch):
