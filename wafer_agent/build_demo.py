@@ -204,6 +204,32 @@ def short(run):
     return run
 
 
+def breakit():
+    """What the tab "Break it yourself" needs next to the page: the model's answers of the counted run on T1 to T40, the Python sources as one archive, the worker."""
+    import zipfile
+    from . import browser
+    src = V4 / "notes7_v7_r1" / "runs"
+    keep = ("understood", "reply", "orders", "confidence", "stepped")
+    answers = {f.stem.split("_")[0]: [{k: r[k] for k in keep} for r in json.loads(f.read_text(encoding="utf-8"))["agent"]["readings"]]
+               for f in sorted(src.glob("T*_agent.json"), key=lambda p: int(p.stem.split("_")[0][1:]))}
+    if answers:                                              # the recordings are kept local (.gitignore); without them the stored answers stay
+        browser.ANSWERS.write_text(json.dumps(answers, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+    elif not browser.ANSWERS.exists():
+        raise SystemExit(f"{browser.ANSWERS.name} is missing and so are the recordings it is made from ({src.relative_to(ROOT)})")
+    files = sorted([*ROOT.glob("wafer_sim/*.py"), ROOT / "wafer_sim/data/params.json", *ROOT.glob("wafer_agent/*.py"), *ROOT.glob("wafer_agent/*.json")])
+    vendor = OUT.parent / "vendor"
+    with zipfile.ZipFile(vendor / "wafer_py.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for f in files:                                      # a fixed date: the archive only changes when a source file does
+            info = zipfile.ZipInfo(f.relative_to(ROOT).as_posix(), (2026, 12, 24, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, f.read_bytes().replace(b"\r\n", b"\n"))
+    (OUT.parent / "break_worker.mjs").write_bytes((WEB / "break_worker.mjs").read_bytes())
+    lacking = [n for n in ("pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json") if not (vendor / "pyodide" / n).exists()]
+    if lacking:
+        raise SystemExit(f"docs/vendor/pyodide lacks {', '.join(lacking)} (docs/vendor/pyodide/NOTICE.txt says where they come from)")
+    return browser.options()
+
+
 def main(argv=None):
     from .scenarios import FAULTS6, MESSY, NOTES, NOTES2, NOTES3, SCENARIOS
     from .v4 import load, success
@@ -249,7 +275,7 @@ def main(argv=None):
     figs = {p.stem: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() for p in V4.glob("fig_*.png")}
     data = dict(runs=runs, profs=profs, both=both_sets6(N), both5=both_sets5(), v6=dict(sets=N["sets"], outside=N["outside"], faults=N["faults"]), faultWho=FAULT_WHO, fails6=fails,
                 compare=table("compare.csv"), figs=figs, about=ABOUT, story=st, play=json.loads((V4 / "play.json").read_text(encoding="utf-8")),
-                built=datetime.date.today().isoformat(), start="K29")
+                built=datetime.date.today().isoformat(), start="K29", breakit=breakit())
     html = (WEB / "agent.src.html").read_text(encoding="utf-8")
     js = (WEB / "plot.js").read_text(encoding="utf-8") + "\n" + (WEB / "agent.js").read_text(encoding="utf-8") + "\nAgentDemo.build();\n"
     html = html.replace("/*CSS*/", (WEB / "app.css").read_text(encoding="utf-8"))

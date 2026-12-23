@@ -77,6 +77,31 @@
 #ptext button.go { font-weight: 600; border-color: var(--blue); background: linear-gradient(#e6f1fa, #cde2f3); }
 #ptext .tbl { font-size: 13.5px; } #ptext .why { color: #5b2168; margin-top: 2px; }
 #ptext .good { color: #1f6b1f; } #ptext .warntx { color: #8a4600; }
+/* Break it yourself */
+#p-break { grid-template-columns: minmax(330px, 440px) minmax(0, 1fr); gap: 6px; padding: 6px; min-height: 0; }
+#p-break legend { cursor: default; } #p-break legend::before { content: none; }
+#bk-form fieldset { padding: 4px 8px 8px; }
+#bk-form select, #bk-form input[type=text], #bk-form input[type=number], #bk-form button { height: 26px; }
+#bk-form input[type=text] { text-align: left; }
+#bk-form .frow { display: grid; grid-template-columns: minmax(0, 1fr) 62px 96px 26px; gap: 4px; margin-top: 4px; }
+#bk-form .frow .amt { grid-column: 1 / 4; } #bk-form .frow .amt[hidden] + .x { grid-row: 1; grid-column: 4; }
+#bk-form .frow select { width: 100%; min-width: 0; } #bk-form .frow button { padding: 0; }
+#bk-form .pre { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 4px; }
+#bk-form .two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; }
+#bk-form .two label, #bk-form .one label { display: flex; flex-direction: column; gap: 1px; color: var(--muted); font-size: 11px; }
+#bk-form .one { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 6px; margin-top: 4px; }
+#bk-form .radio { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 2px 0 4px; } #bk-form .radio label { display: inline-flex; gap: 4px; align-items: center; }
+#bk-form .trow { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 4px; margin-top: 4px; }
+#bk-form .prev { margin-top: 4px; padding: 5px 8px; background: #f8f1fa; border: 1px solid #d9c4e0; font-size: 12px; line-height: 1.4; }
+#bk-form .prev span { color: #5b2168; font-size: 11px; display: block; }
+#bk-form .prev q { display: block; }
+#bk-go { height: 32px !important; font-weight: 600; font-size: 13px; border-color: var(--blue); background: linear-gradient(#e6f1fa, #cde2f3); min-width: 150px; }
+#bk-form .runrow { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 6px 0 4px; background: var(--win); border-top: 1px solid var(--line); flex-wrap: nowrap; }
+#bk-state { margin-left: 8px; color: var(--muted); white-space: normal; line-height: 1.25; }
+#bk-out .tbl td.bad { background: #fdecec; color: var(--bad); font-weight: 600; } #bk-out .tbl td.good { color: #1f6b1f; font-weight: 600; }
+#bk-out .tbl button { height: 24px; margin-top: 4px; } #bk-out .tw { overflow-x: auto; max-width: 980px; } #bk-out .tbl { min-width: 520px; }
+#p-break, #bk-form, #bk-out { min-width: 0; }
+#bk-out .big { font-size: 14px; max-width: 980px; }
 /* guided story bar, above the replay */
 #storybar { display: flex; align-items: flex-start; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: #eef5fb; }
 #storybar[hidden] { display: none; }
@@ -92,7 +117,8 @@
 
   html, body { overflow: auto; height: auto; }
   #fig { position: static; display: block; }
-  #p-replay.on, #p-play.on { display: flex; flex-direction: column; }
+  #p-replay.on, #p-play.on, #p-break.on { display: flex; flex-direction: column; }
+  #bk-form { overflow: visible; flex: none; } #bk-out { flex: none; }
   #p-play #pviewbox { height: 80vw; min-height: 320px; max-height: 480px; flex: none; } #ptext { padding: 12px; }
   #p-play #ptext { order: -1; }
   #p-replay #viewbox { height: 70vw; min-height: 320px; }
@@ -106,6 +132,7 @@
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
     <button data-tab="p-play">You decide</button>
+    <button data-tab="p-break">Break it yourself</button>
     <button data-tab="p-res">Results</button>
     <button data-tab="p-abt">How it works and limits</button>
   </div>
@@ -123,6 +150,7 @@
       <button id="openrec" title="Open a recording made by python -m wafer_agent.live">Open recording</button><input id="file" type="file" accept=".json" hidden>
     </div>
     <div class="toolbar" data-for="p-play" hidden><span class="note">Read the note, pick the robot's move, and see what it leads to. Every outcome was simulated to the end of the lot.</span></div>
+    <div class="toolbar" data-for="p-break" hidden><span class="note">Break a sensor, a wafer or the light beams, add a note, and run it. The Python code of the repository runs in your browser. No model is called, nothing is sent anywhere.</span></div>
     <div class="toolbar" data-for="p-res" hidden><span class="note" id="res-note"></span></div>
     <div id="storybar" role="region" aria-label="Guided story" aria-live="polite"><div class="txt" id="storytxt"></div><div class="ctl" id="storyctl"></div></div>
     <div class="toolbar" data-for="p-abt" hidden><span class="note">Short version of docs/project-intro.md and docs/known-limits.md in the repository.</span></div>
@@ -141,6 +169,10 @@
     <div id="p-play" class="page">
       <div class="box" id="pviewbox"><canvas id="pview"></canvas><div id="phide" hidden>The picture shows where the wafers really are. In this round the sensors and the tracking do not agree, so it stays hidden until you have decided. The agent does not see it either.</div></div>
       <div class="doc" id="ptext"></div>
+    </div>
+    <div id="p-break" class="page">
+      <div class="panel" id="bk-form"></div>
+      <div class="doc" id="bk-out" aria-live="polite"></div>
     </div>
     <div id="p-res" class="page"><div class="doc" id="res"></div></div>
     <div id="p-abt" class="page"><div class="doc" id="abt"></div></div>

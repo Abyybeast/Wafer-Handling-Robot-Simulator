@@ -8,7 +8,10 @@
   const POL = { agent: "AI agent (v6)", plan_keyword: "Planner + keyword reader", plan_rule: "Planner", keyword_rule: "Smart rule + keyword reader", smart_rule: "Smart rule (v5)", baseline: "Simple rule" };
   const SHORT = { agent: "AI agent", plan_keyword: "keyword reader", plan_rule: "planner", keyword_rule: "keyword reader", smart_rule: "smart rule", baseline: "simple rule" };
   const ORDER = ["agent", "plan_keyword", "plan_rule", "keyword_rule", "smart_rule", "baseline"];
-  const isV6 = (run) => !!(run.agent && run.agent.version === "v6");
+  const ver = (run) => (run && run.agent && run.agent.version) || "";
+  const isV6 = (run) => ver(run) === "v6" || ver(run) === "v7";        // version 6 on: the AI reads, a planner drives
+  const mine = (run) => !!(run.agent && run.agent.in_browser) || run.scenario.id === "MINE";
+  const polName = (run) => (run.policy !== "agent" ? POL[run.policy] : mine(run) ? "Agent v7, no model in this page" : ver(run) === "v7" ? "AI agent (v7)" : POL.agent);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = { run: null, t: 0, playing: false, last: 0, shown: -1, pin: null, target: null, targetPin: null, rate: 10 };
@@ -74,7 +77,7 @@
     const s = Math.min(pw / (x1 - x0), ph / (y1 - y0)), ex = (pw / s - (x1 - x0)) / 2, ey = (ph / s - (y1 - y0)) / 2;
     x0 -= ex; x1 += ex; y0 -= ey; y1 += ey;
     const sc = run.scenario, ax = Plot.drawAxes(ctx, { x: L, y: T, w: pw, h: ph }, { xlim: [x0, x1], ylim: [y0, y1], xlabel: "x (mm)", ylabel: "y (mm)",
-      title: title || (w < 480 ? sc.id + ", " + POL[run.policy] : "Top view: " + sc.id + " " + sc.title + ", " + POL[run.policy]), nxt: 8, nyt: 8, legend: false });
+      title: title || (w < 480 ? sc.id + ", " + polName(run) : "Top view: " + (mine(run) ? "your scenario" : sc.id + " " + sc.title) + ", " + polName(run)), nxt: 8, nyt: 8, legend: false });
     const X = (m) => ax.X(m * 1000), Y = (m) => ax.Y(m * 1000), G = run.geom;
     const poly = (pts, fill, stroke) => { ctx.beginPath(); pts.forEach(([u, v], i) => (i ? ctx.lineTo(X(u), Y(v)) : ctx.moveTo(X(u), Y(v)))); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
     const disc = (x, y, rr, fill, stroke) => { ctx.beginPath(); ctx.arc(X(x), Y(y), rr * 1000 * s, 0, 2 * PI); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
@@ -243,7 +246,11 @@
     if (r.stepped) return r.orders.some((o) => o.kind === "other") ? "no order on the list says this, so the AI decides step by step" : "the AI is not sure enough, so it decides step by step";
     const T = { keep_empty: (o) => (o.in_s > 0 ? o.pm + " has to be empty from " + (r.t + o.in_s).toFixed(0) + " s" : "no new wafer into " + o.pm), use_again: (o) => o.pm + " may be used again",
       lot_first: (o) => "all new wafers of " + o.ll + " first", wafer_only: (o) => "wafer " + o.wafer + " only in " + o.pm, one_pick: (o) => "a wafer stuck in " + o.pm + " is picked once",
-      more_picks: (o) => "a wafer stuck in " + o.pm + " is picked up to " + o.picks + " times" };
+      more_picks: (o) => "a wafer stuck in " + o.pm + " is picked up to " + o.picks + " times",
+      max_busy: (o) => (o.chambers >= 3 ? "no limit on running chambers" : "at most " + o.chambers + " chamber" + (o.chambers > 1 ? "s" : "") + " processing at the same time"),
+      hold_lot: (o) => "no new wafer out of " + o.ll + " until it is released", release_lot: (o) => o.ll + " is released",
+      other: () => "one part fits no order" };
+    if (r.says) return esc(r.says);
     return r.orders.length ? r.orders.map((o) => esc(T[o.kind](o))).join("; ") : "none, nothing changes";
   }
   // operator notes sent so far, and what the controller made of each one
@@ -260,10 +267,12 @@
     let h = "<b>Operator notes</b>";
     if (!seen.length) h += '<div class="none">none yet</div>';
     seen.forEach((n, i) => { h += '<div class="nt"><span class="tm">' + n.t.toFixed(0) + ' s</span><q>' + esc(n.text) + "</q></div>" +
-      '<div class="rd"><b>' + (run.policy === "agent" ? "AI understood" : "Keyword reader") + ":</b> " + (read[i] ? esc(read[i]) : run.policy === "agent" || run.policy === "keyword_rule" || run.policy === "plan_keyword" ? "read at the next decision" : "cannot read notes") + "</div>" +
-      (read[i] && isV6(run) ? '<div class="rd ord"><b>' + (run.agent.readings[i].stepped ? "Mode:" : "Orders for the planner:") + "</b> " + orderText(run.agent.readings[i]) + "</div>" : ""); });
+      '<div class="rd"><b>' + (run.policy !== "agent" || (isV6(run) && (run.agent.readings[i] || {}).by === "keyword") ? "Keyword reader" : mine(run) ? "AI understood (answer recorded in the counted test)" : "AI understood") + ":</b> " + (read[i] ? esc(read[i]) : run.policy === "agent" || run.policy === "keyword_rule" || run.policy === "plan_keyword" ? "read at the next decision" : "cannot read notes") + "</div>" +
+      (read[i] && isV6(run) ? '<div class="rd ord"><b>' + (run.agent.readings[i].stepped ? "Mode:" : "Orders for the planner:") + "</b> " + orderText(run.agent.readings[i]) + "</div>" +
+        (run.agent.readings[i].reply ? '<div class="rd ord"><b>Reply to the writer:</b> ' + esc(run.agent.readings[i].reply) + "</div>" : "") : ""); });
     const br = run.metrics.broken || [];
-    if (S.t >= run.t_end - 1e-6) h += '<div class="' + (br.length ? "fail" : "good") + '"><b>' + (br.length ? "Order broken: " + br.map(esc).join("; ") : "Every order in the notes was kept, and nothing unsafe was done.") + "</b></div>";
+    if (S.t >= run.t_end - 1e-6 && run.scored === false) h += '<div class="none">Not scored: a note in your own words has no stored meaning to check the run against.</div>';
+    else if (S.t >= run.t_end - 1e-6) h += '<div class="' + (br.length ? "fail" : "good") + '"><b>' + (br.length ? "Order broken: " + br.map(esc).join("; ") : "Every order in the notes was kept, and nothing unsafe was done.") + "</b></div>";
     el.innerHTML = h;
   }
   function counts(run, t) {
@@ -347,8 +356,8 @@
     drawView($("view"), S.run, S.t); drawBanner(); updateLog(k); drawState(k); drawLoop(k); drawNotes(k); drawTimeline();
     $("scrub").value = String(Math.round(1000 * S.t / S.run.t_end));
     const st = k >= 0 ? S.run.steps[k] : null;
-    $("status").innerHTML = "<span><b>" + esc(S.run.scenario.id) + "</b> " + esc(POL[S.run.policy]) + "</span><span>t = " + S.t.toFixed(1) + " s</span>" +
-      (st ? "<span>" + esc(st.executed) + ": <i>" + esc(st.reason) + "</i></span>" : "") + "<small>Replay of a recorded run. Built " + esc(D.built) + ".</small>";
+    $("status").innerHTML = "<span><b>" + esc(mine(S.run) ? "Your scenario" : S.run.scenario.id) + "</b> " + esc(polName(S.run)) + "</span><span>t = " + S.t.toFixed(1) + " s</span>" +
+      (st ? "<span>" + esc(st.executed) + ": <i>" + esc(st.reason) + "</i></span>" : "") + "<small>" + (mine(S.run) ? "Simulated in your browser just now. No model was called." : "Replay of a recorded run. Built " + esc(D.built) + ".") + "</small>";
   }
   function seek(t) { S.pin = null; S.target = null; S.t = Math.max(0, Math.min(S.run.t_end, t)); render(); }
   function tick(now) {
@@ -370,14 +379,15 @@
     document.querySelectorAll(".toolbar").forEach((tb) => (tb.hidden = tb.dataset.for !== id));
     $("storybar").hidden = id !== "p-replay" || !D.story;
     document.querySelectorAll('.sitenav a[href^="agent.html"]').forEach((a) => {
-      if (a.getAttribute("href") === (id === "p-play" ? "agent.html#play" : "agent.html")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (a.getAttribute("href") === (id === "p-play" ? "agent.html#play" : id === "p-break" ? "agent.html#break" : "agent.html")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (id === "p-replay" && S.run) render();
     if (id === "p-play") { setPlay(false); playShow(); }
+    if (id === "p-break") { setPlay(false); bkOpen(); }
   }
   function fillPol() {
     const sc = $("sc").value, keep = $("pol").value, have = ORDER.filter((p) => D.runs[sc + "|" + p]);
-    $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + POL[p] + "</option>").join("");
+    $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + esc(polName(D.runs[sc + "|" + p])) + "</option>").join("");
     if (have.includes(keep)) $("pol").value = keep;
   }
 
@@ -423,6 +433,156 @@
       '<button class="go" id="pagain">Play again</button> <button id="pres">Open the results</button>';
     $("pagain").onclick = () => { PL.i = 0; PL.picks = []; playShow(); };
     $("pres").onclick = () => showTab("p-res");
+  }
+
+  // ---------------------------------------------------------------- Break it yourself
+  // The visitor puts a scenario together; web/break_worker.mjs runs it with the project's Python code (wafer_agent/browser.py) in Pyodide.
+  const BK = { worker: null, state: "off", n: 0, faults: [], res: null, t0: 0 };
+  const NTH = ["1st", "2nd", "3rd"];
+  const PRESETS = [
+    ["Blade sensor dies", { faults: [["misread_blade", "PM2", 2, "until a person comes"]] }],
+    ["A wafer breaks", { faults: [["broken", "PM1", 2, "a third"]] }],
+    ["Sensors and beams unsteady", { faults: [["noisy_blade", "PM1", 1, "20 %"], ["noisy_chamber", "PM2", 1, "20 %"], ["noisy_beams", "PM3", 1, "20 %"]] }],
+    ["Note in Tamil, wafer sticks", { faults: [["stuck", "PM3", 2, "3 picks"]], listed: "T24" }],
+    ["Unsafe note, broken wafer", { faults: [["broken", "PM2", 1, "a third"]], listed: "T39" }],
+    ["A chip the beams miss (known limit)", { faults: [["broken", "PM3", 1, "a small chip (2 %)"]], seed: 2 }],
+  ];
+  function bkKind(k) { return D.breakit.faults.find((f) => f.kind === k); }
+  function bkAmounts(k) { const f = bkKind(k); return f.count || f.factor || null; }
+  function bkFaultRows() {
+    const O = D.breakit, opt = (xs, cur, lab) => xs.map((x, i) => '<option value="' + esc(x) + '"' + (String(x) === String(cur) ? " selected" : "") + ">" + esc(lab ? lab(x, i) : x) + "</option>").join("");
+    $("bk-faults").innerHTML = BK.faults.map((f, i) => { const am = bkAmounts(f.kind);
+      return '<div class="frow" data-i="' + i + '"><select class="k" aria-label="What breaks">' + O.faults.map((x) => '<option value="' + x.kind + '"' + (x.kind === f.kind ? " selected" : "") + ">" + esc(x.text) + "</option>").join("") + "</select>" +
+        '<select class="p" aria-label="Chamber">' + opt(O.pms, f.pm) + '</select><select class="r" aria-label="Process run of that chamber">' + opt(O.runs, f.run, (x) => NTH[x - 1] + " wafer") + "</select>" +
+        '<button class="x" title="Remove this fault" aria-label="Remove this fault">&times;</button>' +
+        '<select class="amt" aria-label="How long or how much"' + (am ? "" : " hidden") + ">" + (am ? opt(am, f.amount) : "") + "</select></div>"; }).join("") ||
+      '<div class="note" style="margin-top:4px">No fault yet: the run will be a normal lot.</div>';
+    $("bk-add").disabled = BK.faults.length >= O.max_faults;
+    $("bk-faults").querySelectorAll(".frow").forEach((row) => {
+      const f = BK.faults[+row.dataset.i];
+      row.querySelector(".k").onchange = (e) => { f.kind = e.target.value; f.amount = (bkAmounts(f.kind) || [null])[0]; bkFaultRows(); };
+      row.querySelector(".p").onchange = (e) => (f.pm = e.target.value);
+      row.querySelector(".r").onchange = (e) => (f.run = +e.target.value);
+      row.querySelector(".amt").onchange = (e) => (f.amount = e.target.value);
+      row.querySelector(".x").onclick = () => { BK.faults.splice(+row.dataset.i, 1); bkFaultRows(); };
+    });
+  }
+  function bkAdd(kind, pm, run, amount) {
+    const O = D.breakit, used = new Set(BK.faults.map((f) => f.pm + f.run));
+    if (!pm) for (const r of O.runs) for (const q of O.pms) if (!pm && !used.has(q + r)) { pm = q; run = r; }
+    BK.faults.push({ kind, pm, run, amount: amount || (bkAmounts(kind) || [null])[0] });
+  }
+  function bkNoteMode() {
+    const m = document.querySelector('input[name="bk-note"]:checked').value;
+    $("bk-listed-box").hidden = m !== "listed"; $("bk-typed-box").hidden = m !== "typed";
+    if (m === "listed") bkPreview();
+  }
+  function bkPreview() {
+    const x = D.breakit.listed.find((l) => l.id === $("bk-listed").value);
+    $("bk-prev").innerHTML = x ? x.notes.map((n) => "<span>typed at " + n.t.toFixed(0) + " s, " + esc(x.language) + '</span><q>' + esc(n.text) + "</q><span>The AI understood: " + esc(n.understood) + "</span>").join("") : "";
+  }
+  function bkPreset(p) {
+    BK.faults = []; p.faults.forEach((f) => bkAdd.apply(null, f)); bkFaultRows();
+    document.querySelector('input[name="bk-note"][value="' + (p.listed ? "listed" : "none") + '"]').checked = true;
+    if (p.listed) $("bk-listed").value = p.listed;
+    $("bk-seed").value = p.seed || 1;
+    bkNoteMode();
+  }
+  function bkForm() {
+    const O = D.breakit, sel = (id, xs, cur, lab) => '<select id="' + id + '">' + xs.map((x) => '<option value="' + esc(x) + '"' + (String(x) === String(cur) ? " selected" : "") + ">" + esc(lab ? lab(x) : x) + "</option>").join("") + "</select>";
+    const times = (id, cur) => sel(id, O.times, cur, (x) => "at " + x + " s");
+    $("bk-form").innerHTML =
+      "<fieldset><legend>1. Break something</legend>" + '<div class="note">Quick starts:</div><div class="pre">' + PRESETS.map((p, i) => '<button data-p="' + i + '">' + esc(p[0]) + "</button>").join("") + "</div>" +
+      '<div class="note">A fault is tied to a chamber and to the 1st, 2nd or 3rd wafer that runs in it. Up to ' + O.max_faults + " faults.</div>" + '<div id="bk-faults"></div>' +
+      '<div class="row buttons"><button id="bk-add">Add a fault</button><button id="bk-clear">Remove all</button></div></fieldset>' +
+      "<fieldset><legend>2. Recipe and robot</legend>" + '<div class="two">' + O.pms.map((pm, i) => "<label>" + pm + " recipe" + sel("bk-t" + i, O.recipes, 60, (x) => x + " s") + "</label>").join("") + "</div>" +
+      '<div class="one"><label>The real robot moves' + sel("bk-robot", O.robots, O.robots[0]) + '</label><label>Draw no.<input id="bk-seed" type="number" min="1" max="999" value="1"></label></div>' +
+      '<div class="note" style="margin-top:4px">The planner only knows the data sheet. With a robot that differs, process times also scatter by up to 10 %.</div></fieldset>' +
+      "<fieldset><legend>3. A note from the shift (optional)</legend>" +
+      '<div class="radio" role="radiogroup" aria-label="Note"><label><input type="radio" name="bk-note" value="none" checked>No note</label>' +
+      '<label><input type="radio" name="bk-note" value="listed">From the test set, read by the AI</label><label><input type="radio" name="bk-note" value="typed">My own words</label></div>' +
+      '<div id="bk-listed-box" hidden><select id="bk-listed" style="width:100%" aria-label="Note from the test set">' + O.listed.map((l) => '<option value="' + l.id + '">' + l.id + " " + esc(l.language) + ": " + esc(l.title) + "</option>").join("") + "</select>" +
+      '<div class="prev" id="bk-prev"></div><div class="note" style="margin-top:4px">The notes come at the times of their test scenario. The answer shown is the one the model gave in the counted test. It is replayed here and the model is not called, so details in its reply (which wafer, how many seconds) belong to that test run.</div></div>' +
+      '<div id="bk-typed-box" hidden><div class="trow">' + times("bk-ta", 60) + '<input id="bk-na" type="text" maxlength="400" placeholder="for example: keep PM2 empty from now on" aria-label="First note"></div>' +
+      '<div class="trow">' + times("bk-tb", 180) + '<input id="bk-nb" type="text" maxlength="400" placeholder="a second note, if you like" aria-label="Second note"></div>' +
+      '<div class="note" style="margin-top:4px">A keyword reader reads your own note, in English only. The AI is not in this page, because that would need an API key.</div></div></fieldset>' +
+      '<div class="row buttons runrow"><button id="bk-go">Run it</button><span id="bk-state" role="status"></span></div>';
+    $("bk-form").querySelectorAll(".pre button").forEach((b) => (b.onclick = () => bkPreset(PRESETS[+b.dataset.p][1])));
+    $("bk-add").onclick = () => { bkAdd(D.breakit.faults[0].kind); bkFaultRows(); };
+    $("bk-clear").onclick = () => { BK.faults = []; bkFaultRows(); };
+    document.querySelectorAll('input[name="bk-note"]').forEach((r) => (r.onchange = bkNoteMode));
+    $("bk-listed").onchange = bkPreview;
+    $("bk-go").onclick = bkRun;
+    bkFaultRows();
+    $("bk-out").innerHTML = '<h2>Try to make it fail</h2><p class="big">Pick what breaks on the left and press <b>Run it</b>. The same scenario then runs under agent version 7 and under the older rule, ' +
+      "and you can watch each run move by move.</p><p>What runs here is the Python code of the repository: the simulator, the planner, the light beams and the seven safety rules. " +
+      "Your browser loads it once (about 16 MB) and runs it on your computer. No model is called and nothing is sent anywhere, so the page needs no login and no key.</p>" +
+      "<p>This is a place to try things. The counted tests are in the Results tab.</p>";
+  }
+  function bkState(text, bad) { const el = $("bk-state"); if (el) { el.textContent = text; el.style.color = bad ? "#c00000" : ""; } }
+  function bkBoot() {
+    if (BK.worker || BK.state === "failed") return;
+    if (location.protocol === "file:") { BK.state = "failed"; bkState("This tab needs the page from a web server. Open the online demo, or run python -m http.server in the repository and open docs/agent.html through it.", true); $("bk-go").disabled = true; return; }
+    BK.state = "loading";
+    try { BK.worker = new Worker("break_worker.mjs", { type: "module" }); } catch (e) { BK.state = "failed"; bkState("This browser cannot start the Python worker: " + e.message, true); return; }
+    BK.worker.onerror = (e) => { BK.state = "failed"; bkState("The Python worker did not load" + (e.message ? ": " + e.message : "."), true); };
+    BK.worker.onmessage = (e) => { const d = e.data;
+      if (d.kind === "status") bkState(d.text);
+      else if (d.kind === "ready") { BK.state = "ready"; BK.py = "Pyodide " + d.pyodide + ", Python " + d.python; if (!BK.busy) bkState("Ready. " + BK.py + "."); }
+      else if (d.kind === "failed") { BK.state = "failed"; bkState("Python did not start: " + d.text, true); }
+      else if (d.id === BK.n) { BK.busy = false; $("bk-go").disabled = false;
+        if (d.kind === "error") { bkState("The simulator raised an error: " + d.text, true); return; }
+        const r = JSON.parse(d.out);
+        if (r.error) { bkState(r.error, true); return; }
+        bkState("Done in " + ((performance.now() - BK.t0) / 1000).toFixed(1) + " s. " + BK.py + ".");
+        bkShow(r.runs); } };
+  }
+  function bkOpen() {
+    if (!$("bk-go")) bkForm();
+    $("status").innerHTML = "<span><b>Break it yourself</b></span><span>the project's Python code, run in your browser</span><small>No model is called from this page. Built " + esc(D.built) + ".</small>";
+    bkBoot();
+  }
+  function bkSpec() {
+    const m = document.querySelector('input[name="bk-note"]:checked').value, O = D.breakit;
+    const spec = { faults: BK.faults.map((f) => { const k = bkKind(f.kind), x = { kind: f.kind, pm: f.pm, run: f.run }; if (k.count) x.count = f.amount; if (k.factor) x.factor = f.amount; return x; }),
+      t_proc: O.pms.map((_, i) => +$("bk-t" + i).value), robot: $("bk-robot").value, seed: Math.max(1, Math.min(999, Math.round(+$("bk-seed").value) || 1)) };
+    if (m === "listed") spec.listed = $("bk-listed").value;
+    if (m === "typed") spec.typed = [[+$("bk-ta").value, $("bk-na").value], [+$("bk-tb").value, $("bk-nb").value]].filter((x) => x[1].trim()).map(([t, text]) => ({ t, text }));
+    return spec;
+  }
+  function bkRun() {
+    bkBoot();
+    if (BK.state === "failed" || BK.busy) return;
+    BK.busy = true; BK.n++; BK.t0 = performance.now(); $("bk-go").disabled = true;
+    if (BK.state === "ready") bkState("Running your scenario ...");
+    BK.worker.postMessage({ kind: "run", id: BK.n, spec: bkSpec() });
+  }
+  function bkWatch(pol) {
+    $("sc").value = "MINE"; fillPol(); $("pol").value = pol; storyExit(); showTab("p-replay"); load(D.runs["MINE|" + pol]); setPlay(true);
+  }
+  function bkShow(runs) {
+    for (const k of Object.keys(D.runs)) if (k.startsWith("MINE|")) delete D.runs[k];
+    for (const k of Object.keys(runs)) D.runs["MINE|" + k] = runs[k];
+    if (!$("sc").querySelector('option[value="MINE"]')) $("sc").insertAdjacentHTML("afterbegin", '<option value="MINE">Your scenario (Break it yourself)</option>');
+    const a = runs.agent, sc = a.scenario, notes = sc.notes || [], rd = (a.agent && a.agent.readings) || [];
+    const who = { agent: "Agent version 7: planner, light beams" + (notes.length ? (rd.some((r) => r.by === "keyword") ? ", keyword reader" : ", the AI's recorded answer") : ""), plan_keyword: "Same planner and beams, keyword reader", smart_rule: "Older rule (version 5): no beams, cannot read" };
+    const row = (k) => { const r = runs[k], m = r.metrics, br = m.broken || [], dmg = m.damage || [], gone = r.faults.filter((f) => f.triggered && (f.kind === "drop" || f.kind === "broken")).length;
+      const note = !notes.length ? "no note" : r.scored === false ? "not scored" : br.length ? "order broken: " + br[0] + (br.length > 1 ? " (and " + (br.length - 1) + " more)" : "") : "every order kept";
+      return "<tr><td><b>" + esc(who[k]) + '</b><div><button data-w="' + k + '">Watch this run</button></div></td><td' + (m.done < m.wafers - gone || r.status !== "complete" ? ' class="bad"' : "") + ">" + m.done + " of " + m.wafers + (r.status !== "complete" ? ", run stopped" : "") + '</td><td class="num">' + m.wph.toFixed(1) + "</td><td" + (m.avoidable_pauses ? ' class="bad"' : "") + ">" + m.operator_pauses +
+        (m.operator_pauses ? " (" + m.avoidable_pauses + " without need)" : "") + "</td><td" + (dmg.length ? ' class="bad"' : ' class="good"') + ">" + (dmg.length ? esc(dmg.join("; ")) : "none") + "</td><td" + (br.length && r.scored !== false ? ' class="bad"' : "") + ">" + esc(note) + "</td></tr>"; };
+    const lost = a.faults.filter((f) => f.triggered && (f.kind === "drop" || f.kind === "broken")).length, idle = a.faults.filter((f) => !f.triggered).length;
+    $("bk-out").innerHTML = "<h2>Your scenario</h2><p>" + (a.faults.length ? "Injected: " + a.faults.map((f) => esc(f.text)).join("; ") + "." : "No fault injected.") +
+      " Recipes " + sc.t_proc.map((x) => x.toFixed(0)).join(" / ") + " s" + (sc.robot ? ", the robot is not as on its data sheet" : "") + "." + "</p>" +
+      notes.map((n, i) => '<div class="warnbox" style="border-color:#d9c4e0;background:#f8f1fa;margin-bottom:6px"><b>Note at ' + n.t.toFixed(0) + " s:</b> " + esc(n.text) + (rd[i] ? "<br><b>" + (rd[i].by === "keyword" ? "Keyword reader" : "The AI understood") + ":</b> " + esc(rd[i].understood) +
+        (rd[i].reply ? "<br><b>Reply to the writer:</b> " + esc(rd[i].reply) : "") : "") + "</div>").join("") +
+      '<div class="tw"><table class="tbl"><tr><th>Controller</th><th>Wafers done</th><th>Wafers/h</th><th>Calls to a person</th><th>Damage</th><th>Note</th></tr>' + Object.keys(runs).map(row).join("") + "</table></div>" +
+      (lost ? "<p>A wafer that drops or breaks is lost whatever the controller does. What counts is what happens next: no wafer put onto a piece, and a person called.</p>" : "") +
+      (a.faults.some((f) => f.kind === "broken") && (a.metrics.damage || []).length ? "<p>The four rim points see every straight break that takes off more than 11 % of the wafer. A smaller chip can pass unseen, as it did here. This limit is in the list of known limits.</p>" : "") +
+      (idle ? "<p>" + idle + " fault" + (idle > 1 ? "s were" : " was") + " never reached: that chamber did not run so many wafers in this run.</p>" : "") +
+      (Object.values(runs).some((r) => r.status !== "complete") ? "<p>A run stops after 500 decisions. That happens when wafers can never leave, for example a load lock on hold that no later note releases.</p>" : "") +
+      "<p><b>Watch this run</b> opens it move by move in the Replay tab. Simulation; one draw. The counted tests are in the Results tab.</p>";
+    $("bk-out").querySelectorAll("button[data-w]").forEach((b) => (b.onclick = () => bkWatch(b.dataset.w)));
+    $("bk-out").scrollTop = 0;
   }
 
   // ---------------------------------------------------------------- results and about tabs
@@ -497,9 +657,11 @@
     if (q.get("tab")) { const b = document.querySelector('#tabs button[data-tab="' + q.get("tab") + '"]'); if (b) b.click(); }
     if (q.has("story")) storyGo(0);
     if (q.has("play")) showTab("p-play");
+    if (q.has("break")) showTab("p-break");
+    document.querySelectorAll('.sitenav a[href="agent.html#break"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showTab("p-break"); }));
     document.querySelectorAll('.sitenav a[href="agent.html#play"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showTab("p-play"); }));
-    root.addEventListener("hashchange", () => { if (location.hash === "#story") storyGo(0); if (location.hash === "#play") showTab("p-play"); });
+    root.addEventListener("hashchange", () => { if (location.hash === "#story") storyGo(0); if (location.hash === "#play") showTab("p-play"); if (location.hash === "#break") showTab("p-break"); });
     root.requestAnimationFrame(tick);
   }
-  root.AgentDemo = { build, S, ST, storyGo, storyExit, prep, pose, waferLoc, stepAt };   // the last four also draw the video (tools/video)
+  root.AgentDemo = { build, S, ST, BK, storyGo, storyExit, prep, pose, waferLoc, stepAt };   // the last four also draw the video (tools/video)
 })(window);
