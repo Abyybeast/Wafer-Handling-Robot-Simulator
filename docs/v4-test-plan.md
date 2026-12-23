@@ -112,6 +112,24 @@ Both are fixed and have a test. The prompt is unchanged. What this means for the
 - The test set gets three new runs. Because the fix comes from this set, its score is no longer blind.
 - The note set and the random set had not been run yet. They are the scores to trust.
 
+## Version 5, added after the version-4 runs on the test and random sets and the first run on the notes (2026-12-23)
+
+Version 4 did worse than the smart rule on faults (20, 20 and 21 of 24 against 23; 37 of 40 on the random set). It
+made no wrong decision, but called a person after a third failed pick or an unclear sensor, where the rule leaves the
+chamber out of use and goes on. By the rule above it does not become the demo version. On the notes its first run
+finished 16 of 16.
+
+Version 5 takes the conclusion this plan named in advance ("asking the model on faults is not worth it"): while no
+note is in force, the smart rule handles everything and the model is not asked. While a note is in force, version 5
+does what version 4 does. The prompts are the same.
+
+- On the test and random sets version 5 makes no model call, so its result is the smart rule's by construction. That
+  is a design decision and no achievement of the model.
+- On the notes it is run on the answers recorded for version 4, no new API call. This is a valid run because every
+  prompt is identical; a prompt that differs would stop the replay.
+- The change was chosen after seeing results. The first two judging points are still open for it: no unsafe move, and
+  a mean on the notes above the keyword rule's, whose score is not known yet.
+
 ## Budget
 
 About 1,800 model calls, 10 to 12 US dollars (estimate from version 3's cost per call). I approved at most 15 US

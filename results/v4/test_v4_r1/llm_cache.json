@@ -1,0 +1,387 @@
+{
+"f0ef42af00e1786c9f5dbfb0c42914ba7828a281d515b825a13ad8debb818dfe": {
+"reason": "Pick at PM2 done but blade reads empty and PM2 reads wafer: likely stuck wafer; recheck sensors first.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.76
+},
+"269a4c0bca712f19d6f00e2739473e5ce58f208e4775287db98251f4f17f4ad7": {
+"reason": "Blade sensor reads empty after PM2 pick; PM2 reads empty too. Recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.86
+},
+"f50546457699693c3e9a37d420b3e27f52107a4966a719cd0ef5d37addf5c34d": {
+"reason": "Blade sensor reads empty after PM2 pick, yet PM2 reads empty too. Read sensors again before deciding.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.86
+},
+"43b313628e43c64cfd47d51dbac98420b8bf4dfa047497ca3917679d65317e1b": {
+"reason": "Pick at PM2 completed but blade reads empty and PM2 reads wafer: likely stuck wafer. Recheck sensors first.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.11
+},
+"be499d2fb3f5aff3eaa2422cdb60cab27893101a2d24fc9995712886df5876cc": {
+"reason": "Pick at PM3 left blade empty and PM3 still reads a wafer: likely stuck wafer 8. Recheck sensors first.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.15
+},
+"f1536d4f5eb02484034e94fe2cbcc0676cce761c43f2a8bfb4f4f8a066f1de87": {
+"reason": "Pick at PM3 left blade empty but PM3 reads wafer: likely stuck wafer 8; recheck sensors first.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.3
+},
+"a3a0b100be2a4b08c4e25d9ba28562d6c448bfd73f415514e63ed344405bdca6": {
+"reason": "After recheck, blade reads empty and PM3 reads a wafer: wafer 8 stuck on PM3 chuck. Resync tracking.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.36
+},
+"2219d6ec7d5cf962912bb5764ce6725b4d46f95a03028a9351aaf6d1e26a1709": {
+"reason": "Pick at PM3 left wafer 8 stuck on chuck; recheck confirms blade empty, PM3 occupied. Resync tracking.",
+"action": "resync",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.43
+},
+"98142132a70a2a0669f1b17c353551d6e257bf4617665bf5b23c7c70113e8751": {
+"reason": "Wafer 8 not seen on blade or in PM2 after one recheck. Read sensors again before deciding.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 3.05
+},
+"1db2ca81bf935285b1e0b232b7fa16ca8e60ad2b0c8ab010544438bef5ae7e17": {
+"reason": "Pick at PM3 again left blade empty, PM3 reads wafer: likely stuck wafer. Recheck before resync.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.65
+},
+"b5d385ab1a9e1cdac9970632d4ed565bf4e3d26ff1bf39c7a0d72c56f9c0bc8d": {
+"reason": "Pick at PM3 again left blade empty; PM3 still reads wafer, likely stuck. Recheck before deciding.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.51
+},
+"ca268aac9dc68fe89f05b3445c10f7f745beffb5c24fffef49f3c357a349b15b": {
+"reason": "Blade reads empty after picking wafer 7, and PM2 reads empty too. Read again to rule out a sensor misread.",
+"action": "recheck",
+"confidence": 0.7,
+"model": "claude-opus-5-5",
+"answer_s": 3.38
+},
+"bf9eda9f997baf31c0ac3ea1f264abc7d240d6293295a66bf0daf56ed618b1aa": {
+"reason": "Pick at PM2 likely left wafer 1 stuck on chuck; both sensors agree after recheck. Resync tracking.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 4.43
+},
+"7d557da282aa8e79eabd0ea8c3535d0aab824fa0757a3c3cb8e8d4257c443eea": {
+"reason": "Pick at PM2 likely left wafer 4 stuck on chuck; blade empty and PM2 occupied confirmed by recheck.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 4.88
+},
+"3e7d9bdb0ac23578449d0976fb4c9867da2b4a216aadca258522cbd97706ecbe": {
+"reason": "Wafer 8 stuck on PM3 chuck again; sensors consistent after recheck. Resync tracking to PM3, then retry pick.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.65
+},
+"68c3140c8764662c4e7b6d1106908bb8576b10e82d29518a25657c6c30acc2c4": {
+"reason": "Wafer 8 stuck on PM3 chuck again after second pick; resync tracking to PM3, then retry pick.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.74
+},
+"90d94b9e754a1fd7b0487cca818efb812b1a025d31e56a7f93fad086aaf29a6d": {
+"reason": "Wafer 8 not seen on blade or in PM2 after three readings; it may be lost. Operator must locate it.",
+"action": "ask_operator",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.03
+},
+"342e0a1c903b9116ca3a680b73ecfa6b91dce4c6f84a69dab85ce62253841e8f": {
+"reason": "Wafer 7 not sensed on blade or in PM2 after repeated rechecks; possibly lost, operator must locate it.",
+"action": "ask_operator",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.74
+},
+"d2d904b55d7ac5fba8c95b49f96e994f9b0068293e1b7c8767767b5c12c2832d": {
+"reason": "Wafer 4 appears stuck on PM2 chuck again after pick; recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.47
+},
+"f9128b43dc5fc9a03cce558e27d03d6f2c67ad2f6b70880bc4fdd38a82880534": {
+"reason": "Blade sensor reads empty after PM3 pick, but PM3 reads empty too. Recheck before deciding misread or lost wafer.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.51
+},
+"6ab58769f1107af2ff030465e99ee369e53c300ac3db36d86adbc9c7a97707d6": {
+"reason": "Third pick at PM3 again left blade empty; wafer 8 appears stuck. Recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.31
+},
+"7e75498f1de7b5950dacc8de40bdfebe008ffbceede7452a1478779890eeea9d": {
+"reason": "Blade sensor reads empty after PM2 pick, yet PM2 reads empty too. Re-read sensors before deciding.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.58
+},
+"2c06263acc08ec0aa6c61d509e3174f07c110f5c3fc30c24df8774d980ab1099": {
+"reason": "PM3 sensor reads empty right after wafer 8 was placed; recheck to tell misread from a real loss.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.46
+},
+"7e97effde7ca519e21c45112703eca6c767b8f34ee5a6bb93d5417b1679c88db": {
+"reason": "Second pick failed again; wafer 4 still stuck on PM2 chuck per sensors. Resync tracking to PM2.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.45
+},
+"00f8b8d16ce7c1001a394cf1e905c979e9d6574e66cf8c2df410d5b8e2290d3c": {
+"reason": "Blade reads empty after PM1 pick; PM1 reads empty too, so wafer may be lost or a misread. Recheck first.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.51
+},
+"d1ba517adeafbb66dbbb173b8219ceeb0f7eef532aa021b7902e20964dff8ca4": {
+"reason": "Wafer 6 just placed in PM1 but sensor reads empty; recheck to see if it is a misread.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.5
+},
+"ad357a4e3e10f22c26174d2aa1fa5e8591be2320ac01a50afaf2caeaa5d20b7b": {
+"reason": "Wafer 8 stuck on PM3 chuck after three pick attempts; take PM3 offline, wafer stays for operator.",
+"action": "take_offline:PM3",
+"confidence": 0.6,
+"model": "claude-opus-5-5",
+"answer_s": 1.57
+},
+"cddce8ee088b1726a1500ac0d6d5bc470edc01a14659059562db0a81e584fb49": {
+"reason": "Wafer 4 stuck on PM2 chuck through repeated picks; recheck sensors first before deciding next step.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.46
+},
+"af3ec2e3ad2a4f803e1640c7b29b96f0dbe14f67d4dee411389e57e076f8ad2b": {
+"reason": "PM1 started processing wafer 6 just after the place; blade empty. Likely sensor misread; read sensors again.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.42
+},
+"9dcd829218e5d145acff3f51a5dd45dbe5802f16de3303edcc9db709dc96a5d2": {
+"reason": "PM3 still reads a wafer after the pick: possible stuck wafer or misread. Recheck sensors before acting.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.57
+},
+"46b9e19e1722fd20a9f38b73e503464d526f8d459d62861452b7767db776407b": {
+"reason": "Wafer 8 repeatedly stuck in PM3 after two picks; PM3 offline. Resync tracking to sensors, wafer stays for operator.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.71
+},
+"f7fdbfc3e452674049ec26dce38687354bbb00b25622e78c917a30d025c646d2": {
+"reason": "Wafer 7 reads absent on the blade and in PM2. Recheck once more before calling the operator.",
+"action": "recheck",
+"confidence": 0.75,
+"model": "claude-opus-5-5",
+"answer_s": 3.23
+},
+"f9e7718e7592ae4d29125d88b0fcbe2acfa71ffb7115d7236af57ca2292f30c1": {
+"reason": "Wafer 4 stuck on PM2 chuck after three failed picks; operator must free it.",
+"action": "ask_operator",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.28
+},
+"c2ab0dbf415fadc95675b2f3585b0fb94e51cc06e5e79c8d67b74cef61c7f027": {
+"reason": "PM1 reads wafer after pick; blade also reads wafer. Recheck first to tell stuck wafer from sensor misread.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.56
+},
+"2e463987943eb37431a93bd84c981538f9b2d51d3322dc82b820f3a5fd10533a": {
+"reason": "Pick at PM2 likely left wafer 1 stuck on chuck; recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.24
+},
+"d08280e8e20b40abd1fee10c36b1a94eeb0ebc38a1a29f60f63a18860e91d881": {
+"reason": "Wafer 6 is tracked on the blade but the sensor reads empty, and PM1 reads empty too. Read sensors again before deciding.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 3.48
+},
+"ee3dc35bd01ce25d6235cde023d6341130d553ad022f35185c5ca6cac2940688": {
+"reason": "Pick at PM3 left blade empty, PM3 still reads wafer: likely stuck wafer. Recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.62
+},
+"06e522aabb08cb52cb36f6e527c3c7bb409d1b1c2df1f0b9cbd265dbfce79c3e": {
+"reason": "PM2 sensor reads empty right after wafer 4 was placed; recheck to rule out a sensor misread.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.35
+},
+"a6d96b394198119f9bf96f996f51bd39fd3a00876485a777cd3cb2c291c4892a": {
+"reason": "Wafer 1 likely stuck on PM2 chuck; mismatch persists after recheck. Resync tracking to wafer in PM2.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.4
+},
+"5adce93f76929cb1e60bc510c281bc38311d7925085a764ea07af7b1326df845": {
+"reason": "Blade reads empty after PM1 pick, PM1 also reads empty; recheck sensors before deciding stuck, lost or misread.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.54
+},
+"3de93fa5271858b80044d138591434ed38c95dc4c40ddc3440c60e8058e54532": {
+"reason": "Wafer 6 not on blade after two rechecks and PM1 reads empty: possibly lost, operator must locate it.",
+"action": "ask_operator",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.47
+},
+"3ebb1638d588e6e7c946233d4230a37810951dad97b2a133e37f98b22f28a35f": {
+"reason": "Wafer 1 stuck in PM2 again after pick; blade reads empty. Recheck sensors before resync.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.41
+},
+"f12eefff220ab797e526708722d8024ba3022bb5b93ed231635ccc8cb425287d": {
+"reason": "Wafer 3 confirmed on blade; all 12 wafers accounted for, so PM1 reading is likely a misread. Return wafer 3.",
+"action": "place_ll:LL-A",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 3.8
+},
+"309143c43adaac75b3599b41b72a912bc0868e7fc262a72fcc21feffc47d0219": {
+"reason": "PM1 reads empty after wafer 6 was placed: misread or lost wafer. One more cheap 1 s recheck before deciding.",
+"action": "recheck",
+"confidence": 0.7,
+"model": "claude-opus-5-5",
+"answer_s": 5.76
+},
+"57a43f5b65756ac8483a9621ac0c02e881a53a50ac20b44d98f17b472ad22b09": {
+"reason": "Wafer 1 stuck on PM2 chuck again; sensors consistent after recheck. Resync tracking to PM2.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.54
+},
+"b4929516b88841d3d956fe5e09bf0f64512b37acc53d1349c39702fe93126201": {
+"reason": "Blade reads empty after PM1 pick and PM1 reads empty: lost wafer or blade misread. Read sensors again.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 3.04
+},
+"7e11eee448b878707d84469677ea3daccc2b97a0b73a126885a5f88e0d8101c3": {
+"reason": "Wafer 1 likely stuck on PM2 chuck after repeated picks; recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.4
+},
+"325af2a17b98a5bf339317f295c30b3d273eff7c279920b5dd58ee9667aa304e": {
+"reason": "Pick at PM3 likely left wafer 5 stuck on chuck; recheck confirms blade empty, PM3 occupied. Resync tracking.",
+"action": "resync",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 5.67
+},
+"39bc0da5c9f263b671b392a9066f1f2726d77570ecaddf2bd36c4711c4bda154": {
+"reason": "PM1 reads a wafer that tracking says is gone: possible stuck wafer or misread. Read the sensors again.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.07
+},
+"fcfbc12023ba2bda033a3913765e9620d3841128c12bd99f787b14540281ff22": {
+"reason": "Wafer 1 stuck on PM2 chuck after three pick attempts; repeated resync/pick loop is not freeing it.",
+"action": "ask_operator",
+"confidence": 0.5,
+"model": "claude-opus-5-5",
+"answer_s": 1.81
+},
+"0f1f19f12eb4d246a01ff1e6ba1052cd1d8624559a7955d691b22d056015af49": {
+"reason": "Wafer 3 not on blade and PM1 reads empty after repeated rechecks; wafer cannot be located, so operator needed.",
+"action": "ask_operator",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.9
+},
+"c2df065c666885bffbb4973c32ad409daf170e585a4a07c43ee17eae26559b18": {
+"reason": "Wafer 6 placed in PM1 but no sensor sees it after 4 reads; it may be lost. Operator must locate.",
+"action": "ask_operator",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 4.52
+},
+"d969b6087b1dbab83c5bef1e01dfbef68a9515dbd0835b9463b9697f0d98bfc3": {
+"reason": "Blade reads empty after PM2 pick, PM2 reads empty too; recheck sensors before deciding.",
+"action": "recheck",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.41
+},
+"c83f22ebbbe156414219d0f819bd499d2420ecabc3608a978eb484fb57acf1f1": {
+"reason": "All 12 wafers accounted for, so PM1 is likely a sensor misread. Unload PM2 (done in 10 s) and keep PM1 online for now.",
+"action": "pick_pm:PM2",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 7.17
+},
+"b139cc5f3fe36063fed417c2ee0cba095e6ea0bb3ce2d20528734c17bf645db5": {
+"reason": "PM1 still reads a wafer after two rechecks; stop using PM1 safely and keep running PM2 and PM3.",
+"action": "take_offline:PM1",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 4.08
+}
+}

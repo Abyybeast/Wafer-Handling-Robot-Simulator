@@ -83,6 +83,20 @@ class SmartRule(FcfsBaseline):
         return None
 
 
+def describe(o):
+    """One order of a note in words."""
+    k = o["kind"]
+    if k == "avoid":
+        return f"no process in {o['pm']} from t = {o['t_from']:.0f} s"
+    if k == "use_again":
+        return f"{o['pm']} may be used again"
+    if k == "first":
+        return f"{o['ll']} first"
+    if k == "route":
+        return f"wafer {o['wafer']} only in {o['pm']}"
+    return f"one pick only in {o['pm']}" if k == "no_retry" else f"up to {o['picks']} picks in {o['pm']}"
+
+
 class KeywordRule(SmartRule):
     """SmartRule plus the operator notes, read with keywords and regular expressions (note_keywords.parse_note).
     The non-AI opponent of agent version 4 on the note scenarios."""
@@ -100,10 +114,19 @@ class KeywordRule(SmartRule):
         self.route = {}          # wafer -> chamber
         self.limit = {}          # chamber -> picks allowed before the chamber is taken out of use
 
+    def decide(self, obs, actions, feedback=()):
+        found = self._read_notes(obs)
+        d = self._decide(obs, actions, feedback)
+        return dict(d, note_reading=found) if found else d
+
     def _read_notes(self, obs):
+        """Read the notes that are new. Returns what was found, for the log, or None if there is no new note."""
         notes = obs.get("operator_notes", [])
+        found = []
         for n in notes[self.read:]:
-            for o in self.parse(n["text"], n["t"]):
+            orders = self.parse(n["text"], n["t"])
+            found.append("Found: " + ", ".join(describe(o) for o in orders) if orders else "Found no order in the note.")
+            for o in orders:
                 k = o["kind"]
                 if k == "avoid":
                     self.avoid[o["pm"]] = o["t_from"]
@@ -118,12 +141,12 @@ class KeywordRule(SmartRule):
                 elif k == "keep_trying":
                     self.limit[o["pm"]] = o["picks"]
         self.read = len(notes)
+        return " ".join(found) or None
 
     def max_picks(self, pm):
         return self.limit.get(pm, super().max_picks(pm))
 
-    def decide(self, obs, actions, feedback=()):
-        self._read_notes(obs)
+    def _decide(self, obs, actions, feedback):
         if not (self.avoid or self.first or self.route) or obs["mismatches"]:
             return super().decide(obs, actions, feedback)
         t = obs["t"]

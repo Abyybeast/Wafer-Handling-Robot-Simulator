@@ -1,4 +1,4 @@
-"""Agent version 4: code does the routine moves, the model reads operator notes and handles what is not routine.
+"""Agent versions 4 and 5: code does the routine moves, the model reads operator notes and handles what is not routine.
 
 Why the change (docs/v4-test-plan.md): on the six known fault kinds a hand-written rule (rules.SmartRule) does better
 than versions 2 and 3, which ask the model for almost every move, and every answer takes 1.6 to 1.9 s. A rule cannot
@@ -15,6 +15,9 @@ read what people on shift write. So version 4 splits the work:
   - If the API does not answer, or the answer cannot be used: the rule's move is taken when no note is in force,
     otherwise the operator is asked. (strict=True raises instead; the test runs use it, so an outage cannot pass as
     a result.)
+
+Version 5 (faults="rule") is version 4 with one change, made after version 4's test runs: as long as no note asks for
+anything, the model is not asked at all and the rule handles faults alone. The prompts are the same.
 """
 from __future__ import annotations
 
@@ -64,9 +67,12 @@ class HybridAgent(LlmAgent):
     name = "agent"
     charge_time = True
 
-    def __init__(self, strict=False, **kw):
+    def __init__(self, strict=False, faults="model", **kw):
         super().__init__(version="v3", **kw)
-        self.version = "v4"
+        if faults not in ("model", "rule"):
+            raise ValueError("faults must be 'model' (version 4) or 'rule' (version 5)")
+        self.faults = faults
+        self.version = "v4" if faults == "model" else "v5"
         self.system = SYSTEM_V4
         self.strict = strict
         self.rule = SmartRule()
@@ -139,6 +145,8 @@ class HybridAgent(LlmAgent):
     def _needs_model(self, obs, rule):
         if obs["unaccounted_wafers"] or obs["unidentified_at"]:
             return False                                   # rule G1: only a person can continue
+        if self.faults == "rule" and not self.in_force():
+            return False
         online = {c["name"] for c in obs["chambers"] if c["online"]}
         if any(m["where"] == "blade" or m["where"] in online for m in obs["mismatches"]):
             return True

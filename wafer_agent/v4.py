@@ -1,8 +1,9 @@
-"""Test runs and results of agent version 4 (docs/v4-test-plan.md).
+"""Test runs and results of agent versions 4 and 5 (docs/v4-test-plan.md).
 
   python -m wafer_agent.v4 run notes v4 --k 0      live API calls; sets: dev, notes, test, random
   python -m wafer_agent.v4 run notes v4 --k 0 --replay    the same run from its recorded answers, no API call
-  python -m wafer_agent.v4 rules                   all four sets with the three non-AI rules, no API call
+  python -m wafer_agent.v4 run notes v5 --k 1      version 5 on the answers recorded for version 4, no API call
+  python -m wafer_agent.v4 rules                   the three sets with the three non-AI rules, no API call
   python -m wafer_agent.v4 summary                 results/v4/compare.md, compare.csv and trials.csv, no API call
 
 A run goes to results/v4/<set>_<controller>[_r<k>]/: results.csv, detail.json (pauses, refusals, faults, note
@@ -42,7 +43,7 @@ def success(r):
 
 
 def folder(which, controller, k=0):
-    return V4 / (f"{which}_{controller}" + (f"_r{k}" if controller == "v4" else ""))
+    return V4 / (f"{which}_{controller}" + (f"_r{k}" if controller in ("v4", "v5") else ""))
 
 
 def spent():
@@ -55,7 +56,9 @@ def spent():
 def run(which, controller, k=0, replay=False, quiet=False):
     out = folder(which, controller, k)
     out.mkdir(parents=True, exist_ok=True)
-    cache = Cache(out / "llm_cache.json") if controller == "v4" else None
+    v5 = controller == "v5"           # same prompts as version 4, so its recorded answers fit; a miss raises
+    replay = replay or v5
+    cache = Cache((folder(which, "v4", k) if v5 else out) / "llm_cache.json") if controller in ("v4", "v5") else None
     old = {}
     if controller == "v4" and (out / "detail.json").exists():
         old = json.loads((out / "detail.json").read_text(encoding="utf-8"))
@@ -69,7 +72,8 @@ def run(which, controller, k=0, replay=False, quiet=False):
             from .agent4 import HybridAgent
             if not replay and spent() > MAX_USD:
                 raise SystemExit(f"stopped: recorded runs cost about US${spent():.2f}, limit US${MAX_USD:.2f}")
-            pol = HybridAgent(cache=cache, offline=replay, strict=True, salt=f"{sc.id}#v4r{k}")
+            pol = HybridAgent(cache=cache, offline=replay, strict=True, salt=f"{sc.id}#v4r{k}",
+                              faults="rule" if v5 else "model")
         row, res = run_one(sc, pol, out / "runs")
         agent = pol.stats() if hasattr(pol, "stats") else None
         if agent and not agent["api_calls"] and sc.id in old:          # replayed: keep the live run's statistics
@@ -124,7 +128,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "rules", "summary"])
     ap.add_argument("set", nargs="?", choices=sorted(SETS))
-    ap.add_argument("controller", nargs="?", choices=["v4", *RULES])
+    ap.add_argument("controller", nargs="?", choices=["v4", "v5", *RULES])
     ap.add_argument("--k", type=int, default=0)
     ap.add_argument("--replay", action="store_true")
     a = ap.parse_args()

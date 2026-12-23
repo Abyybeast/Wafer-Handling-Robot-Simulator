@@ -241,3 +241,24 @@ def test_only_the_model_takes_a_chamber_out_of_use():
     obs["robot"] = dict(obs["robot"], blade_tracked_wafer=3, blade_wafer_processed=True)
     assert agent._needs_model(obs, agent.rule._d("take_offline:PM2", "stuck"))
     assert not agent._needs_model(obs, agent.rule._d("place_ll:LL-A", "return it"))
+
+
+# -- agent version 5: the model only while a note is in force ----------------------------------------------------------
+def test_version_5_leaves_faults_to_the_rule_until_a_note_is_in_force():
+    f = [Fault("stuck", "PM2", 1, count=PERMANENT)]
+    alone = HybridAgent(faults="rule", client=Stub(lambda p: AssertionError("no call expected")))
+    res, rule = run_episode(env(f), alone), run_episode(env(f), SmartRule())
+    assert [s["executed"] for s in res["steps"]] == [s["executed"] for s in rule["steps"]] and alone.calls == 0
+    noted = HybridAgent(faults="rule", client=Stub(lambda p: keep_rule(p, changes=True)))
+    res = run_episode(env(f, [Note(0.0, "LL-B first")]), noted)
+    assert any(s["executed"] == "recheck" and s["source"] == "llm" for s in res["steps"])
+
+
+def test_version_5_asks_what_version_4_asks():
+    """Same prompts, so version 4's recorded answers can be replayed for version 5."""
+    e = env([Fault("stuck", "PM2", 1, count=1)], [Note(0.0, "LL-B first")])
+    a, b = (Stub(lambda p: keep_rule(p, changes=True)) for _ in range(2))
+    run_episode(e, HybridAgent(client=a))
+    run_episode(env([Fault("stuck", "PM2", 1, count=1)], [Note(0.0, "LL-B first")]), HybridAgent(faults="rule", client=b))
+    first = min(len(a.prompts), len(b.prompts), 5)
+    assert a.prompts[:first] == b.prompts[:first]
