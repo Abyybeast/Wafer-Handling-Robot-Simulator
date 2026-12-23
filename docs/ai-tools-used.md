@@ -30,7 +30,7 @@ In the final agent (version 5) the language model has two jobs at run time. It r
 says in one line what it understood and whether the note changes the schedule. While such a note is in force it takes
 the scheduling decisions: it reads the tool state, the notes and the rule's proposal, picks the robot's next action,
 writes the one-line reason, and reports a confidence. In the note scenarios that is 41 to 61 % of all steps. Without a
-note a hand-written rule moves the robot and no model is used.
+note a coded rule moves the robot and no model is used.
 
 Every answer is recorded: `results/v4/notes_v4_r*/llm_cache.json` and `results/v4/notes2_v5_r1/llm_cache.json` replay the runs without an API call
 (`python -m wafer_agent.v4 run notes v5 --k 1`). Versions 2 and 3, where the model took almost every decision, are in

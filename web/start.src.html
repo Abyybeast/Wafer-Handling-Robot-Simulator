@@ -90,7 +90,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <h2>The loop: sense, decide, check, act</h2>
 <div class="loop">
   <div><b>1. Sense</b><span>Wafer-present sensors, the controller's own tracking, chamber timers, and the operator notes sent so far.</span></div>
-  <div><b>2. Decide</b><span>A hand-written rule plans routine moves. While a note is in force, {{MODEL}} decides: it keeps the rule's move or picks another, with a one-line reason and a confidence from 0 to 1.</span></div>
+  <div><b>2. Decide</b><span>A coded rule plans routine moves. While a note is in force, {{MODEL}} decides: it keeps the rule's move or picks another, with a one-line reason and a confidence from 0 to 1.</span></div>
   <div><b>3. Check</b><span>Rules G1 to G7, plain Python, refuse an unsafe move, whoever chose it and whatever a note says. A confidence below {{CONF}} is not executed: the operator is asked.</span></div>
   <div><b>4. Act</b><span>The simulated robot makes the move. The result is logged and the next turn starts from the new sensor readings.</span></div>
 </div>

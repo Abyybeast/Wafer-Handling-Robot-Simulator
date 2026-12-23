@@ -320,7 +320,7 @@ prints the batches); the full pipeline, with the controller board, is in [`cad/R
 ## AI agent (YAI Singapore 2026/27)
 
 `wafer_agent/` adds an AI agent that reads the notes people on shift type ("PM1 gets opened up in about 3 min") and
-runs the single-arm robot by them. A hand-written rule handles routine moves and known faults; Claude Opus 5.5 reads
+runs the single-arm robot by them. A coded rule handles routine moves and known faults; Claude Opus 5.5 reads
 each note and decides the moves while one is in force; seven rules in plain code check every move.
 
 | Successful scenarios (simulation, 2026-12-23) | Operator notes | Faults, test set | Faults, random set |

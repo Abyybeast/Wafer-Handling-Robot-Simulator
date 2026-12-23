@@ -108,7 +108,7 @@ def main():
     cell = lambda st, c: ("{} of {}".format(*both(c)) if both(c)[1] else "not run") if st == "notes" else (
         "{} of {}".format(*tot(st, c)) if get(st, c) else "not run")
     table = "".join(f"<tr{' class=me' if c == 'v5' else ''}><td>{n}</td><td>{cell('notes', c)}</td><td>{cell('test', c)}</td><td>{cell('random', c)}</td></tr>"
-                    for c, n in (("baseline", "Simple rule: one retry, else alarm"), ("smart_rule", "Smart rule: my best hand-written rule"),
+                    for c, n in (("baseline", "Simple rule: one retry, else alarm"), ("smart_rule", "Smart rule: my best rule without AI"),
                                  ("keyword_rule", "Smart rule + keyword reader for notes"), ("v5", "AI agent (version 5, final)")))
     table = table.replace("<td>not run</td><td>not run</td></tr><tr class=me>", "<td>same as smart rule</td><td>same as smart rule</td></tr><tr class=me>")
     table_note = (both_sets() + " On machine faults the agent hands over to the smart rule, so the two scores are the same by design.")

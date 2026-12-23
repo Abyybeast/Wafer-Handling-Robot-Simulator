@@ -30,7 +30,7 @@ a fixed rule would make, and it keeps that move or picks another one, with a one
 to 1. When no note is in force, the rule moves the robot alone and the model is not asked. The log shows the model's
 steps in blue and the rule's steps in grey.</p>
 <h2>Why not a rule for everything, or the AI for everything?</h2>
-<p>I tried both. Versions 2 and 3 of the agent asked the model for almost every move. A stronger hand-written rule did
+<p>I tried both. Versions 2 and 3 of the agent asked the model for almost every move. A stronger coded rule did
 better than both on machine faults, in microseconds and without a bill, so faults and routine moves went back to the
 rule. A rule cannot read a note, and a keyword reader finds only the wordings its author thought of. The Results tab
 has the comparison.</p>
@@ -113,7 +113,7 @@ def story(runs: dict) -> dict | None:
     who = "The smart rule with the keyword reader" if opp == "keyword_rule" else "The smart rule, which cannot read notes,"
     ch = [
         dict(sc="W2", pol="agent", t=ready["t0"], i=ready["i"], title="Routine work",
-             text=f"{ma['wafers']} wafers, three process chambers, one robot. Nothing special is going on, so a hand-written "
+             text=f"{ma['wafers']} wafers, three process chambers, one robot. Nothing special is going on, so a coded "
                   "rule moves the robot and the AI is not asked."),
         dict(sc="W2", pol="agent", t=read["t0"], i=read["i"], title="A person types a note",
              text=f"At {note['t']:.0f} s this note arrives: \u201c{note['text']}\u201d The AI reads it at the next decision and says what "

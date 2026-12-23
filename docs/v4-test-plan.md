@@ -8,7 +8,7 @@ and are summed up in `results/v4/compare.md`.
 On 2026-12-23 I had the project audited the way a judge would read it. Two results of versions 2 and 3 did not hold up:
 
 - **The baseline was too easy to beat.** It alarms on almost any disagreement between tracking and sensors. A
-  stronger hand-written rule (`SmartRule` in `wafer_agent/rules.py`: read the sensors again, retry a stuck pick twice,
+  stronger coded rule (`SmartRule` in `wafer_agent/rules.py`: read the sensors again, retry a stuck pick twice,
   take a chamber out of use, wait at the chamber that ends first) finishes 23 of the 24 test scenarios successfully at
   106.3 wafers per hour. Version 2 finished 15 to 17 at 100.7 to 102.4, version 3 finished 17 at 105.0. My documents
   said a fixed rule cannot tell the faults apart. That was wrong for these six fault kinds.
@@ -164,6 +164,11 @@ second set alone p = 0.062. The keyword reader missed "PM1 lid comes off in roug
 minutes" (Q8), "PM3 check is wrapped up. Go ahead and use it like before" (Q11), "all the remaining LL-B ones ahead of the rest
 of LL-A" (Q14), and read "use PM3, no other chamber" as a ban on PM3 (Q16), after which it waited for ever. All 27 notes were
 used as delivered. The run cost about US$4.96, more than the 3 I expected, because version 5 decided 61 % of the steps here.
+
+**How firm the keyword reader's score is (checked afterwards, not a counted run).** Q16 is one line of code away: if the
+keyword reader drops a ban on a chamber that the same note names as a wafer's only chamber, it passes Q16 and changes no other
+scenario. The comparison is then 40 against 34, six to none, p = 0.031, and for the second set alone four to none, p = 0.125.
+The reader was frozen before the run, so the counted result stays 33.
 
 ## Budget
 

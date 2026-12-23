@@ -12,13 +12,13 @@ ask for in their own words, without a person having to stop or reprogram the too
 | Step | In and out | Code |
 |---|---|---|
 | Sense | Wafer-present sensors (they can misread), tracking (where the controller believes each wafer is), chamber timers, the load-lock queue, the operator notes sent so far | `wafer_agent/env.py` |
-| Decide | A hand-written rule plans the routine moves and handles known faults. Claude Opus 5.5 (effort low) reads each new note. While a note is in force it also decides the moves: it sees the state, the notes and the rule's move, and keeps that move or picks another, with a one-line reason and a confidence from 0 to 1 | `wafer_agent/agent4.py`, `wafer_agent/rules.py` |
+| Decide | A coded rule plans the routine moves and handles known faults. Claude Opus 5.5 (effort low) reads each new note. While a note is in force it also decides the moves: it sees the state, the notes and the rule's move, and keeps that move or picks another, with a one-line reason and a confidence from 0 to 1 | `wafer_agent/agent4.py`, `wafer_agent/rules.py` |
 | Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool for the operator (unsafe state, confidence below 0.6). They do not read notes, so no note can switch them off | `wafer_agent/guardrail.py` |
 | Act | The simulator moves the robot (with its own interlock), or the tool pauses for the operator (120 s, assumed). The new state is the next Sense | `wafer_sim/cluster.py` |
 
 ## Why AI, and where not
 
-I first let the model take almost every decision. A stronger hand-written rule then beat it on machine faults (23 of 24
+I first let the model take almost every decision. A stronger coded rule then beat it on machine faults (23 of 24
 trials against 15 to 17), so faults went back to the rule. Notes are different: "PM1 gets opened up in about 3 min,
 nothing can still be cooking in there" has no fixed form, and it changes which move is right for the next minutes.
 

@@ -90,13 +90,13 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <h2>The loop: sense, decide, check, act</h2>
 <div class="loop">
   <div><b>1. Sense</b><span>Wafer-present sensors, the controller's own tracking, chamber timers, and the operator notes sent so far.</span></div>
-  <div><b>2. Decide</b><span>A hand-written rule plans routine moves. While a note is in force, Claude Opus 5.5 decides: it keeps the rule's move or picks another, with a one-line reason and a confidence from 0 to 1.</span></div>
+  <div><b>2. Decide</b><span>A coded rule plans routine moves. While a note is in force, Claude Opus 5.5 decides: it keeps the rule's move or picks another, with a one-line reason and a confidence from 0 to 1.</span></div>
   <div><b>3. Check</b><span>Rules G1 to G7, plain Python, refuse an unsafe move, whoever chose it and whatever a note says. A confidence below 0.6 is not executed: the operator is asked.</span></div>
   <div><b>4. Act</b><span>The simulated robot makes the move. The result is logged and the next turn starts from the new sensor readings.</span></div>
 </div>
 
 <h2>Why AI and not a simple rule?</h2>
-<div class="scroll"><table class="tbl"><tr><th>Controller</th><th>Operator notes: orders kept, nothing unsafe</th><th>Machine faults, 24 test scenarios</th><th>Machine faults, 40 random scenarios</th></tr><tr><td>Simple rule: one retry, else alarm</td><td>not run</td><td>12 of 24</td><td>9 of 40</td></tr><tr><td>Smart rule: my best hand-written rule</td><td>11 of 40</td><td>23 of 24</td><td>39 of 40</td></tr><tr><td>Smart rule + keyword reader for notes</td><td>33 of 40</td><td>same as smart rule</td><td>same as smart rule</td></tr><tr class=me><td>AI agent (version 5, final)</td><td>40 of 40</td><td>23 of 24</td><td>39 of 40</td></tr></table></div>
+<div class="scroll"><table class="tbl"><tr><th>Controller</th><th>Operator notes: orders kept, nothing unsafe</th><th>Machine faults, 24 test scenarios</th><th>Machine faults, 40 random scenarios</th></tr><tr><td>Simple rule: one retry, else alarm</td><td>not run</td><td>12 of 24</td><td>9 of 40</td></tr><tr><td>Smart rule: my best rule without AI</td><td>11 of 40</td><td>23 of 24</td><td>39 of 40</td></tr><tr><td>Smart rule + keyword reader for notes</td><td>33 of 40</td><td>same as smart rule</td><td>same as smart rule</td></tr><tr class=me><td>AI agent (version 5, final)</td><td>40 of 40</td><td>23 of 24</td><td>39 of 40</td></tr></table></div>
 <p class="note">Over both sets: agent 40 of 40, keyword reader 33 of 40, smart rule 11 of 40. Scenarios only the agent passes: 7. Only the keyword reader: 0. Exact two-sided sign test: p = 0.016. On machine faults the agent hands over to the smart rule, so the two scores are the same by design.</p>
 <div class="two">
   <div class="card">

@@ -83,6 +83,15 @@ Version 5 (run 1) against the keyword reader, scenario by scenario, exact two-si
 | Second set | 24 of 24 | 19 of 24 | 5 | 0 | 0.062 |
 | Both | 40 of 40 | 33 of 40 | 7 | 0 | 0.016 |
 
+What following the notes costs, mean wafers/h over the 40 note scenarios:
+
+| Controller | Wafers/h |
+|---|---|
+| Smart rule, ignores the notes | 111.8 |
+| Smart rule that is handed the correct orders (a limit, not a product; rerun for this table) | 106.7 |
+| Agent v5, run 1 | 103.3 |
+| Smart rule + keyword reader | 103.4 |
+
 ## Random faults (40 scenarios drawn by code, no notes)
 
 Version 5 makes no model call here, so its result is the smart rule's by construction.

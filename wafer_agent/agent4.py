@@ -1,6 +1,6 @@
 """Agent versions 4 and 5: code does the routine moves, the model reads operator notes and handles what is not routine.
 
-Why the change (docs/v4-test-plan.md): on the six known fault kinds a hand-written rule (rules.SmartRule) does better
+Why the change (docs/v4-test-plan.md): on the six known fault kinds a coded rule (rules.SmartRule) does better
 than versions 2 and 3, which ask the model for almost every move, and every answer takes 1.6 to 1.9 s. A rule cannot
 read what people on shift write. So version 4 splits the work:
 

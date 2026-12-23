@@ -7,7 +7,7 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 - **The notes are written by AI.** Forty test scenarios with 44 notes, in English, one or two per run. The wording
   comes from two separate AI sessions that saw no code. No note comes from a real fab, where people use other words,
   other languages and other tools.
-- **Two steps were chosen after seeing results.** Version 4 did worse than the hand-written rule on faults, so version
+- **Two steps were chosen after seeing results.** Version 4 did worse than the coded rule on faults, so version
   5 gives faults back to the rule. Two errors in version 4's code were found on the test set. Both changes are in
   `docs/v4-test-plan.md`. The note scenarios were not run before the prompt was fixed.
 - **The second note set was added after the first.** The first set showed a gap of two scenarios between the agent and the
@@ -82,7 +82,8 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
   stronger rule (`SmartRule`, added on 2026-12-23) beats versions 2, 3 and 4 on faults. All three rules are in the
   comparison now.
 - The keyword reader is one attempt at reading notes without a model. Someone could add more wordings to it after
-  seeing the test notes and reach a better score on them.
+  seeing the test notes and reach a better score on them. One extra line of code already fixes Q16 (34 of 40, p = 0.031;
+  `docs/v4-test-plan.md`).
 - "Avoidable pause" is judged from the simulator's truth: no wafer lost and no interlock. A cautious operator
   might still prefer some of those pauses.
 - "Contained" means production went on without one chamber and a wafer waits inside it. That still needs an

@@ -112,6 +112,17 @@ def paired(which, scs):
     return ([success(v[0][s.id]) for s in scs], [success(k[0][s.id]) for s in scs]) if v and k else None
 
 
+def handed_orders(scs):
+    """Mean wafers/h of the smart rule when it is handed the correct orders of every note: the price of the notes alone."""
+    from .harness import run_one
+    from .rules import KeywordRule
+    out = []
+    for sc in scs:
+        table = {n.t: [dict(o, picks=6) if o["kind"] == "keep_trying" else o for o in n.orders] for n in sc.notes}
+        out.append(run_one(sc, KeywordRule(parse=lambda text, t, table=table: table[t]))[0]["wph"])
+    return sum(out) / len(out)
+
+
 def summary():
     rules = ["baseline", "smart_rule"]
     notes = _runs("notes", ["smart_rule", "keyword_rule", "v4", "v5"])
@@ -147,6 +158,11 @@ def summary():
             for n, (a, b) in (("First set", p1), ("Second set", p2), ("Both", (p1[0] + p2[0], p1[1] + p2[1]))):
                 x, y, p = sign_test(a, b)
                 L += [f"| {n} | {sum(a)} of {len(a)} | {sum(b)} of {len(b)} | {x} | {y} | {p:.3f} |"]
+            mean = lambda c: sum(float(r["wph"]) for w in ("notes", "notes2") for r in load(w, c)[0].values()) / len(NOTES + NOTES2)
+            L += ["", "What following the notes costs, mean wafers/h over the 40 note scenarios:", "",
+                  "| Controller | Wafers/h |", "|---|---|", f"| Smart rule, ignores the notes | {mean('smart_rule'):.1f} |",
+                  f"| Smart rule that is handed the correct orders (a limit, not a product; rerun for this table) | {handed_orders(NOTES + NOTES2):.1f} |",
+                  f"| Agent v5, run 1 | {mean('v5_r1'):.1f} |", f"| Smart rule + keyword reader | {mean('keyword_rule'):.1f} |"]
     L += ["", "## Random faults (40 scenarios drawn by code, no notes)", "",
           "Version 5 makes no model call here, so its result is the smart rule's by construction.", ""]
     L += _table(rand)

@@ -18,7 +18,7 @@ two jobs:
 1. **Read each new note once.** It says in one line what it will do because of the note, and whether the note changes
    the schedule. The line is shown on screen, so the person who typed the note can see at once if it was understood.
 2. **Decide the robot's moves while such a note is in force.** It sees the tool state (tracking, sensors, chamber
-   timers, queue), the notes, and the move a hand-written rule would make. It keeps that move or picks another one
+   timers, queue), the notes, and the move a coded rule would make. It keeps that move or picks another one
    from the list, with a one-line reason and a confidence from 0 to 1.
 
 When no note is in force, the rule moves the robot and the model is not asked. In the note scenarios the model decides
