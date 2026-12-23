@@ -5,6 +5,7 @@ changes, this file is the one to fix.
 
 WhrEquipment  GemEquipmentHandler around gem_model.LotRun, passive HSMS (waits for the host).
 WhrHost       GemHostHandler that sets up reports and alarms and logs every message it sends or receives.
+NoteEquipment, NoteHost  the same two with the note link of agent_link.py: OperatorNote out, NOTE_ORDER and NOTE_CLOSE back.
 """
 from __future__ import annotations
 
@@ -19,11 +20,12 @@ import secsgem.gem
 import secsgem.hsms
 import secsgem.secs
 from secsgem.gem.control_state_machine import ControlState
-from secsgem.secs.variables import F8, U4, String
+from secsgem.secs.variables import F8, I4, U4, Binary, String
 
 from . import gem_model as gm
 
-TYPES = {"A": String, "U4": U4, "F8": F8}
+TYPES = {"A": String, "U4": U4, "F8": F8, "B": Binary}
+HCACK = secsgem.secs.data_items.HCACK
 ALCD = secsgem.secs.data_items.ALCD
 ALARM_CATEGORY = {5001: ALCD.EQUIPMENT_STATUS_WARNING, 5002: ALCD.PARAMETER_CONTROL_ERROR,
                   5003: ALCD.PARAMETER_CONTROL_ERROR, 5004: ALCD.EQUIPMENT_STATUS_WARNING,
@@ -303,3 +305,85 @@ class WhrHost(secsgem.gem.GemHostHandler):
     def command(self, rcmd: str, params: dict | None = None):
         rsp = self.send_remote_command(rcmd, [[k, str(v)] for k, v in (params or {}).items()])
         return rsp.HCACK.get() if rsp is not None else -1
+
+
+# -- the note link -------------------------------------------------------------------------------------------
+
+
+class NoteEquipment(WhrEquipment):
+    """The virtual tool with the note link: it reports an operator note as collection event OperatorNote and takes the
+    orders back as remote commands. What an order means is decided by on_note_command, which agent_link.Tool sets:
+    on_note_command(rcmd, {CPNAME: value}) -> (HCACK, [(CPNAME, CPACK), ...])."""
+
+    def __init__(self, address: str = "127.0.0.1", port: int = 5000):
+        super().__init__(address, port)
+        for v in gm.NOTE_DATA_VALUES:
+            self.data_values[v.id] = secsgem.gem.DataValue(v.id, v.name, TYPES[v.kind])
+            self._dv_types[v.id] = TYPES[v.kind]
+        for ceid, (name, dvs) in gm.NOTE_EVENTS.items():
+            self.collection_events[ceid] = secsgem.gem.CollectionEvent(ceid, name, dvs)
+        for name, prm in gm.NOTE_COMMANDS.items():
+            self.remote_commands[name] = secsgem.gem.RemoteCommand(name, name, prm, gm.NOTE_CLOSED)
+        self.on_note_command = None
+
+    def listening(self) -> bool:
+        """A host is connected, has asked for the note event and may send commands (ONLINE-REMOTE)."""
+        link = self.registered_collection_events.get(gm.OPERATOR_NOTE)
+        return (link is not None and link.enabled and self.communication_state.current.name == "COMMUNICATING"
+                and self._control_state.current == ControlState.ONLINE_REMOTE)
+
+    def _on_s02f41(self, handler, message):
+        function = self.settings.streams_functions.decode(message)
+        rcmd = function.RCMD.get()
+        if rcmd not in gm.NOTE_COMMANDS:
+            return super()._on_s02f41(handler, message)
+        if self._control_state.current != ControlState.ONLINE_REMOTE or self.on_note_command is None:
+            code, bad = HCACK.CANT_PERFORM_NOW, []
+        else:
+            code, bad = self.on_note_command(rcmd, {p["CPNAME"]: p["CPVAL"] for p in function.PARAMS.get()})
+        return self.stream_function(2, 42)({"HCACK": code, "PARAMS": [{"CPNAME": n, "CPACK": c} for n, c in bad]})
+
+
+class NoteHost(WhrHost):
+    """Host side of the note link. on_note(lot, note, time, text, state) and on_closed(lot, note, orders in force) are
+    called from a thread of their own, so they may send commands and wait for the answers."""
+
+    def __init__(self, address: str = "127.0.0.1", port: int = 5000, on_message=None, on_note=None, on_closed=None):
+        super().__init__(address, port, on_message)
+        self.on_note = on_note or (lambda *a: None)
+        self.on_closed = on_closed or (lambda *a: None)
+        self._notes: queue.Queue = queue.Queue()
+        self.events.collection_event_received += self._note_event
+        threading.Thread(target=self._note_worker, daemon=True, name="whr-notes").start()
+
+    def setup(self):
+        super().setup()
+        for rptid, (ceid, (_, dvs)) in enumerate(gm.NOTE_EVENTS.items(), start=101):
+            self.subscribe_collection_event(ceid, list(dvs), rptid)
+
+    def _note_event(self, data):
+        ceid = int(_plain(data["ceid"]))
+        if ceid in gm.NOTE_EVENTS:
+            self._notes.put((ceid, {int(_plain(v["dvid"])): _plain(v["value"]) for v in data["values"]}))
+
+    def _note_worker(self):
+        while True:
+            ceid, v = self._notes.get()
+            try:
+                if ceid == gm.OPERATOR_NOTE:
+                    self.on_note(v[3001], v[3013], v[3014], bytes(v[3015]).decode("utf-8"), bytes(v[3016]).decode("utf-8"))
+                else:
+                    self.on_closed(v[3001], v[3013], v[3017])
+            except Exception:                                    # noqa: BLE001 - one bad note must not stop the host
+                log.exception("note handling failed")
+
+    def note_command(self, rcmd: str, params: list[tuple]):
+        """Send NOTE_ORDER or NOTE_CLOSE. A parameter value goes as I4 (int), A (str) or B (bytes).
+        Returns (HCACK, [(CPNAME, CPACK), ...]); HCACK -1 when the tool did not answer."""
+        typed = lambda x: Binary(x) if isinstance(x, bytes) else I4(x) if isinstance(x, int) else String(x)  # noqa: E731
+        rsp = self.send_and_waitfor_response(self.stream_function(2, 41)(
+            {"RCMD": rcmd, "PARAMS": [{"CPNAME": k, "CPVAL": typed(x)} for k, x in params]}))
+        if rsp is None:
+            return -1, []
+        ans = self.settings.streams_functions.decode(rsp)
+        return ans.HCACK.get(), [(p.CPNAME.get(), p.CPACK.get()) for p in ans.PARAMS]
