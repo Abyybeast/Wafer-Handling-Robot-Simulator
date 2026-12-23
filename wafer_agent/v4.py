@@ -216,6 +216,8 @@ if __name__ == "__main__":
     else:
         from .v4_report import summary
         from .v6_report import summary6
+        from .v7_report import summary7
         summary()
         summary6()
+        summary7()
     sys.exit(0)

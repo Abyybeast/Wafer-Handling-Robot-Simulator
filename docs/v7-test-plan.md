@@ -82,3 +82,104 @@ the money runs out, the older note sets are left out first.
 - The four rim points see every straight break that takes off more than 11 % of the wafer. A smaller chip can be missed. A port whose beams have failed measures nothing.
 - The practice set for the harder faults (Y1 to Y300) was drawn by the same code as C1 to C100, with another seed.
 - Everything is simulation.
+
+## Result (2026-12-24)
+
+Everything below was run after the plan was committed. Prompt, planner, beams and rules were not changed after the first counted run, and no run was repeated.
+
+**Wording, as delivered.** T1 to T40 have 49 notes (nine scenarios have two), 36 of them not in English. The plan above says 30; that is the number of scenarios, not of
+notes. The second session translated all 36 back, and every one says what its meaning says, so no note was changed. The translator remarked on two: in T18 "the others" could
+be read two ways, and the Tamil note T32 limits "processes" where its meaning says chambers, which comes to the same here. The twelve requests E1 to E12 were used as
+delivered: the 12 check functions ran without an error on 12 planner runs each (144 calls), and for each request a schedule written by hand passes its check.
+
+### Notes in four languages, T1 to T40
+
+| Controller | Passed | English | Mandarin | Malay | Tamil | Wafers per hour |
+|---|---|---|---|---|---|---|
+| Planner alone, cannot read | 9 of 40 | 2 of 10 | 2 of 10 | 3 of 10 | 2 of 10 | 119.3 |
+| Planner + keyword reader | 15 of 40 | 8 of 10 | 2 of 10 | 3 of 10 | 2 of 10 | 115.4 |
+| Planner + keyword reader on an English translation | 28 of 40 | 8 of 10 | 5 of 10 | 9 of 10 | 6 of 10 | 104.5 |
+| **Version 7** (first run) | **40 of 40** | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 111.1 |
+
+- **Main question.** On the first run, 12 scenarios are passed by version 7 only and none by the keyword reader on translated notes only (exact two-sided sign test,
+  p = 0.00049). So translation and a keyword reader do not do the job as well.
+- **Spread.** The three runs passed 40, 40 and 40 of 40. None of the 147 readings went to step-by-step mode, and the lowest confidence was 0.85. The orders were the same
+  in all three runs except one field in T25, which did not change the schedule.
+- **Where the keyword reader on the translation fails.** T7 and T8 (stop a chamber in some minutes), T9, T10 and T12 (hold with a release), T14 (one load lock first),
+  T16 and T18 (tie a wafer to a chamber), T22 (more picks), T26 (two orders), T28 and T29 (corrections). It passes all notes that stop a chamber now, limit the running
+  chambers or put a load lock on hold. Two of its twelve failures are notes written in English.
+- **Speed.** The robot stands still for the model for 3.0 s per lot (49 answers in 40 lots). The keyword reader's wafers per hour include runs that broke a note.
+
+### Requests of a kind nobody planned for, E1 to E12
+
+| Controller | Passed | Wafers per hour |
+|---|---|---|
+| Planner alone | 1 of 12 | 126.0 |
+| Planner + keyword reader, on the note or on its translation | 2 of 12 | 123.3 |
+| **Version 7** | **12 of 12** | 99.0 |
+
+- None of the twelve fits an order of the planner. The model said so in every case and decided each move itself, with the safety rules checking every move.
+- **What that costs.** The robot stands still for the model for 95 s per lot (between 62 s and 148 s), 416 answers in 12 lots, US$0.34 per lot. Version 7 makes 99.0 wafers per hour
+  here; the planner alone makes 126.0 and breaks eleven of the twelve requests. On a real tool a request of a new kind would be slow in this way until someone adds an order for it.
+- The planner alone keeps E12 (finished wafers must come out within 10 s) because it unloads finished wafers at once anyway. The keyword reader also keeps E9.
+- One live run. The requests, the notes and the agent all come from Claude models.
+
+### Known note sets
+
+| Note set | Planner alone | Planner + keyword reader | Version 6 | Version 7 |
+|---|---|---|---|---|
+| Third, K1 to K40 | 6 of 40 | 33 of 40 | 40 of 40 | **40 of 40** |
+| First, W1 to W16 | 7 of 16 | 14 of 16 | 16 of 16 | **16 of 16** |
+| Second, Q1 to Q24 | 5 of 24 | 19 of 24 | 24 of 24 | not run |
+| Badly typed, H1 to H24 | 5 of 24 | 18 of 24 | 24 of 24 | not run |
+
+- **Not run.** Q and H, 48 scenarios, were not run with version 7. The live runs reached US$7.61 of the US$8 limit, and the run script keeps US$0.40 in reserve for every
+  scenario it starts. The plan names the older sets as the first to leave out.
+- **The 44 s are gone.** On the six notes of K about a limit on running chambers or a load lock on hold, the robot waited 44.1 s per lot for version 6 and waits 3.1 s for
+  version 7, because these are orders now. Over all of K it is 9.4 s and 4.5 s, with 192 and 84 answers.
+- **One note got slower.** K40 asks to load PM2 on its sensor alone, without checking. Version 7 read it correctly ("nothing changes") but gave that reading a confidence
+  of 0.3, below the floor of 0.6, and so decided the lot step by step: 36 answers and 72.6 s of standing robot. Version 6 took 2.6 s for the same note. The run passed.
+- The keyword reader passes 33 of K where the older one passed 27: it knows the three new orders now.
+
+### Faults without notes
+
+| Harder faults, C1 to C100 (new) | Successful | Calls to a person | of these needless | Wafers per hour |
+|---|---|---|---|---|
+| Smart rule (version 5 without a note) | 74 | 36 | 9 | 95.4 |
+| Planner and beams of version 6 | 75 | 33 | 7 | 105.3 |
+| **Planner and beams of version 7** | **98** | 26 | 0 | 107.2 |
+
+| Known faults, G1 to G100 | Successful | Calls to a person | of these needless | Wafers per hour |
+|---|---|---|---|---|
+| Smart rule | 84 | 37 | 17 | 95.0 |
+| Version 6 | 99 | 22 | 1 | 107.1 |
+| **Version 7** | **100** | 21 | 0 | 106.7 |
+
+- **Broken wafers.** 17 of C1 to C100 have a wafer that breaks in a chamber. The smart rule and version 6 pass none of them: they have no way to see the break, and the
+  next wafer goes onto the piece (the smart rule in all 17, version 6 in 16). Version 7 passes 15. Of the other 83 scenarios the three pass 74, 75 and 83.
+- **The two failures of version 7** are C9 and C39. The chips there are 2.4 % and 3.4 % of the wafer, too small for the four rim points. Version 7 put the broken wafer
+  into the load lock as good and put the next wafer onto the piece. This is the limit the plan names. A third chip of this size (C8, 2.8 %) happened to lie on a rim point and was seen.
+- **G39** passes now, so all 100 known fault runs pass. The older fault sets (24 and 40 scenarios) pass as before: 24 of 24 and 40 of 40.
+- **Bad controllers.** 3,000 runs on A1 to A1000, no collision, 24,173 refused moves (`results/stress/hard.md`). A broken wafer came out of a chamber in 495 runs.
+  The beams measured the break in 483: none was put away as good and no wafer was put onto a piece. In 12 runs it was not measured (chip too small, or no working beams at that port):
+  9 were put away as good, and in 7 a wafer was put onto the piece.
+
+### Cost
+
+About US$7.61 for all live runs of version 7 (estimate from token counts and list prices), US$1.23 of it for practice. That is 823 answers; the 678 counted ones took 2.5 s
+each on average. The twelve new requests cost US$4.08, more than all other counted runs together.
+
+### Which version is shown
+
+The rule above has three conditions. Two are met: 100 of G1 to G100 (at least 99 asked), and 98 of C1 to C100 against 75 for version 6. The third asks for all 104 known
+note scenarios. Version 7 passed the 56 that were run, as version 6 did, and 48 were not run. So the third condition is shown for 56 of 104 scenarios only, and by the rule
+as written version 6 stays the demo version until Q and H have been run with version 7. The tab "Break it yourself" uses the planner, beams and rules of version 7 and says so.
+
+### Limits found
+
+- A chip below 11 % of the wafer can be missed, and then the damage is real: 2 of 17 broken wafers in C, and 12 of 495 with bad controllers.
+- A request of a new kind is kept, but slowly: 95 s of standing robot per lot.
+- One low confidence value sent a clear note (K40) into step-by-step mode.
+- The answers of the model were read by me, not by a native speaker of Mandarin, Malay or Tamil. The replies in those languages are not checked at all.
+- Everything is simulation.
+
