@@ -200,7 +200,7 @@ def main(argv=None) -> int:
     def listing(prefix: str) -> str:
         return "\n".join(f"| {n.removeprefix(SUPPORT)} | {w} |" for _, n, w in FILES + DOCS if n.startswith(SUPPORT) == bool(prefix))
 
-    start = f"""<style>h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 4pt 0; }} .src {{ margin-top: 5pt; padding-top: 3pt; }}</style>
+    start = f"""<style>h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 3pt 0; }} .src {{ margin-top: 3pt; padding-top: 3pt; }}</style>
 
 # Wafer Robot + AI Agent
 
@@ -225,8 +225,8 @@ the model is unsure. Everything is simulation; there is no hardware.
 | Mean wafers per hour | {sr["wph"]:.1f} | {kw["wph"]:.1f} | {v5["wph"]:.1f} |
 | Mean response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
 
-The second set again with typing errors and real maintenance records in between: agent {messy["v5"]} of 24, keyword reader {messy["keyword_rule"]}. On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Older versions that let the model
-handle faults did worse. With a bad controller in place of the AI, 3,000 runs had 318 collisions without the safety code, 0 with it.
+24 of these notes again, typed badly and with real maintenance records in between: agent {messy["v5"]} of 24, keyword reader {messy["keyword_rule"]}. On
+machine faults the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. A bad controller in place of the AI: 318 collisions in 3,000 runs without the safety code, 0 with it.
 
 ## Main files
 
