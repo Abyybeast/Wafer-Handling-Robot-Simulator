@@ -6,6 +6,7 @@ import copy
 from dataclasses import dataclass
 
 KINDS = ("late", "stuck", "drop", "misread_blade", "false_empty", "false_present")
+NEW_KINDS = ("drift", "flicker", "blade_present", "place_fail")     # added on 2026-12-23 after every rule and prompt was frozen
 PERMANENT = 99
 
 
@@ -24,7 +25,7 @@ class Fault:
     t_trigger: float | None = None
 
     def __post_init__(self):
-        if self.kind not in KINDS:
+        if self.kind not in KINDS + NEW_KINDS:
             raise ValueError(f"unknown fault kind {self.kind!r}")
         self.left = self.count
 
@@ -42,6 +43,10 @@ class Fault:
             "misread_blade": f"blade sensor reads empty after the pick of process {self.nth} in {self.pm} ({n})",
             "false_empty": f"{self.pm} sensor reads empty during process {self.nth} ({n})",
             "false_present": f"{self.pm} sensor reads present after the pick of process {self.nth} ({n})",
+            "drift": f"from process {self.nth} on, every process in {self.pm} takes {100 * (self.factor - 1):.0f} % of the recipe longer than the one before",
+            "flicker": f"{self.pm} sensor flickers from process {self.nth} on: every second reading is wrong, {self.count} readings",
+            "blade_present": f"blade sensor reads present after the place of process {self.nth} in {self.pm} ({n})",
+            "place_fail": f"wafer for process {self.nth} in {self.pm} stays on the blade when it is placed ({n})",
         }[self.kind]
 
     def to_dict(self):

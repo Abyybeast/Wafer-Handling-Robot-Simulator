@@ -13,7 +13,7 @@ from pathlib import Path
 from wafer_sim import params
 from wafer_sim.rng import Rng
 
-from .faults import PERMANENT, Fault
+from .faults import KINDS, NEW_KINDS, PERMANENT, Fault
 from .notes import Note
 
 N_WAFERS = 12
@@ -208,6 +208,42 @@ def random_faults(n=40, seed=20261224):
 RANDOM = random_faults()
 
 
+def unseen_faults(per_kind=8, seed=20261226):
+    """Four fault kinds that no rule and no prompt was written for (docs/stress-test-plan.md), one per scenario.
+    Chamber, run, size and recipe times are drawn by code."""
+    rng = Rng(seed)
+    pick = lambda xs: xs[int(rng.uniform() * len(xs)) % len(xs)]
+    out = []
+    for kind in NEW_KINDS:
+        for _ in range(per_kind):
+            factor = pick((1.1, 1.25, 1.5)) if kind == "drift" else 1.0
+            count = {"drift": (1,), "flicker": (3, 6, 9), "blade_present": (1, 2, 3, P), "place_fail": (1, 2, P)}[kind]
+            t_proc = tuple(float(pick((40, 50, 60, 75, 90))) for _ in range(3))
+            i = len(out) + 1
+            out.append(_s(f"U{i}", "unseen", kind, 4000 + i, [(kind, factor, pick(count))], t_proc))
+    return out
+
+
+def stress_faults(n=1000, seed=20261227):
+    """Scenarios for the stress test: one to three faults of all ten kinds."""
+    rng = Rng(seed)
+    pick = lambda xs: xs[int(rng.uniform() * len(xs)) % len(xs)]
+    out = []
+    for i in range(1, n + 1):
+        specs = []
+        for _ in range(pick((1, 2, 3))):
+            kind = pick(KINDS + NEW_KINDS)
+            factor = pick((1.4, 2.0, 3.0)) if kind == "late" else pick((1.1, 1.25, 1.5)) if kind == "drift" else 1.0
+            count = 1 if kind in ("late", "drift", "drop") else pick((3, 6, 9)) if kind == "flicker" else pick((1, 2, 3, P))
+            specs.append((kind, factor, count))
+        t_proc = tuple(float(pick((40, 50, 60, 75, 90))) for _ in range(3))
+        out.append(_s(f"X{i}", "stress", " + ".join(s[0] for s in specs), 10000 + i, specs, t_proc))
+    return out
+
+
+UNSEEN = unseen_faults()
+
+
 def drawn_notes(texts, seed=20261225):
     """Second note set, Q1 to Q24 (docs/v4-test-plan.md, "A second note set"). The number of notes per kind is fixed;
     chamber, time, wafer and recipe times are drawn by code. `texts` holds the wording per note, written by a separate
@@ -256,4 +292,4 @@ def drawn_notes(texts, seed=20261225):
 
 
 NOTES2 = drawn_notes(json.loads(NOTES2_TEXT.read_text(encoding="utf-8")) if NOTES2_TEXT.exists() else {})
-ANY_BY_ID |= {s.id: s for s in NOTES + NOTES2 + DEV + RANDOM}
+ANY_BY_ID |= {s.id: s for s in NOTES + NOTES2 + DEV + RANDOM + UNSEEN}

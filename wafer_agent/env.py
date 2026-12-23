@@ -16,6 +16,11 @@ Faults (wafer_agent.faults.Fault), each tied to the n-th process run of one PM:
   misread_blade  after the pick, the blade sensor reads empty for `count` readings
   false_empty    during the process, the PM sensor reads empty for `count` readings
   false_present  after the pick, the PM sensor reads present for `count` readings
+Four more kinds, added after all rules and prompts were frozen, to test what nobody prepared for:
+  drift          from this process on, each process in the PM takes (factor - 1) x the recipe time longer than the last
+  flicker        during the process, every second reading of the PM sensor is wrong, over `count` readings
+  blade_present  after the place, the blade sensor is wrong (reads present) for `count` readings
+  place_fail     the wafer stays on the blade for `count` place attempts
 
 Times that are assumptions, not data: T_RECHECK, T_OPERATOR, MAX_WAIT (see docs/known-limits.md).
 """
@@ -65,6 +70,7 @@ class Env:
         self.run_of = {}              # wafer id -> (pm name, process number)
         self.misreads = []            # active wrong readings: dict(where, left, fault)
         self.last_pick = None
+        self.last_place = None
         self.rechecks = 0             # rechecks since the current mismatch appeared
         self.handoffs = 0             # successful wafer transfers (progress counter)
         self.log = []                 # dict(t, kind, text, ...) for faults, pauses, interlocks, wrong decisions
@@ -111,7 +117,8 @@ class Env:
         s = self._truth_present()
         for m in self.misreads:
             if m["left"] > 0:
-                s[m["where"]] = not s[m["where"]]
+                if not m.get("flicker") or m["left"] % 2 == m["flicker"] % 2:      # flicker: 1st, 3rd, 5th ... reading
+                    s[m["where"]] = not s[m["where"]]
                 m["left"] -= 1
         self.sens = s
 
@@ -247,7 +254,17 @@ class Env:
         self.trk_blade = None
         self.trk_pm[name] = wid_t
         self.unknown.discard(name)
+        self.last_place = name
         wid = tool.blades[0]
+        f = self._fault("place_fail", name, self.n_proc[name] + 1) if wid is not None else None
+        if f and f.left > 0:
+            self._trigger(f)
+            f.left -= 1
+            self._dry(pm, "put")
+            pm["valve_free"] = tool.t + self.P["t_valve"]
+            return f"place command at {name} completed"
+        if f and f.triggered:
+            f.cleared = True
         if wid is None:
             self._dry(pm, "put")
             pm["valve_free"] = tool.t + self.P["t_valve"]
@@ -266,6 +283,10 @@ class Env:
             T_real = T * f.factor
         else:
             T_real = T
+        for f in self.faults:
+            if f.kind == "drift" and f.pm == name and n >= f.nth:
+                self._trigger(f)
+                T_real += T * (f.factor - 1.0) * (n - f.nth + 1)
         pm["state"] = "proc"
         pm["t_done"] = t_close + T_real
         self.placed.append((name, wid))
@@ -276,6 +297,14 @@ class Env:
         if f:
             self._trigger(f)
             self.misreads.append(dict(where=name, left=f.count, fault=f))
+        f = self._fault("flicker", name, n)
+        if f:
+            self._trigger(f)
+            self.misreads.append(dict(where=name, left=f.count, fault=f, flicker=f.count))
+        f = self._fault("blade_present", name, n)
+        if f:
+            self._trigger(f)
+            self.misreads.append(dict(where="blade", left=f.count, fault=f))
         self.handoffs += 1
         return f"place command at {name} completed; process started"
 
@@ -378,8 +407,13 @@ class Env:
                 self.unaccounted.append(wid)
                 moved.append(f"wafer {wid} is unaccounted for")
         elif self.trk_blade is None and self.sens["blade"] and "blade" not in self.unknown:
-            self.unknown.add("blade")
-            moved.append("an unidentified wafer is on the blade")
+            lp = self.last_place
+            if lp is not None and self.trk_pm[lp] is not None and not self.sens[lp]:      # mirror of a stuck pick
+                self.trk_blade, self.trk_pm[lp] = self.trk_pm[lp], None
+                moved.append(f"wafer {self.trk_blade} is now tracked on the blade")
+            else:
+                self.unknown.add("blade")
+                moved.append("an unidentified wafer is on the blade")
         for n in self.names:
             if self.trk_pm[n] is not None and not self.sens[n]:
                 self.unaccounted.append(self.trk_pm[n])
@@ -392,7 +426,7 @@ class Env:
 
     def _take_offline(self, name):
         pm = self._pm(name)
-        faulty = any(f.triggered and not f.cleared and f.pm == name and f.kind != "late" for f in self.faults)
+        faulty = any(f.triggered and not f.cleared and f.pm == name and f.kind not in ("late", "drift") for f in self.faults)
         faulty = faulty or any(m["where"] == name and m["left"] > 0 for m in self.misreads)
         late = (pm["state"] == "proc" and self.expect[name] is not None
                 and self.tool.t - self.expect[name] > OVERDUE_OFFLINE * self.tool.proc_time(pm))
@@ -488,6 +522,10 @@ class Env:
         return res
 
     # -- end of run ----------------------------------------------------------------------------------------------
+    def no_chamber_left(self):
+        """Every chamber is out of use while new wafers wait: safe, but the tool makes nothing any more."""
+        return len(self.offline) == len(self.names) and any(self._new_in(ll) for ll in self.tool.lls)
+
     def held(self):
         """Wafers left inside offline PMs: production went on without them and an operator must fetch them."""
         return [pm["wafer"] for pm in self.tool.pms if pm["wafer"] is not None and pm["name"] in self.offline]
