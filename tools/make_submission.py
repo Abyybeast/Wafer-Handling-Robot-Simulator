@@ -42,7 +42,7 @@ SUPPORT = "Supporting_Files/"
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v04.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v05.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
      "Under 2 minutes, with sound: two recorded runs, one note about a chamber and one unsafe note"),
@@ -55,6 +55,7 @@ DOCS = [
     ("docs/v4-test-plan.md", SUPPORT + "Test_Plan.pdf", "Test plan of the final agent, written before its first run, and every change after it"),
     ("results/v4/compare.md", SUPPORT + "Results.pdf",
      "Every run of versions 4 and 5 against three rules without AI: success, broken orders, false alarms, answer time"),
+    ("results/stress/stress.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI, 3,000 runs; and four faults nobody prepared for"),
     ("results/trials.md", SUPPORT + "Earlier_Trials_v2_v3.pdf", "Test plan and 162 trials of agent versions 2 and 3, which lost to a better rule later"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
     ("docs/known-limits.md", SUPPORT + "Known_Limits.pdf", "Limits and assumptions"),
@@ -212,6 +213,7 @@ the model is unsure. Everything is simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
 **Boss Check, guided story of about one minute:** [{PAGES_URL}/agent.html#story]({PAGES_URL}/agent.html#story)
+**Pick the robot's moves yourself:** [{PAGES_URL}/agent.html#play]({PAGES_URL}/agent.html#play)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
 | 40 scenarios with notes, simulation | Rule, cannot read notes | Rule + keyword reader | AI agent |
@@ -224,7 +226,8 @@ the model is unsure. Everything is simulation; there is no hardware.
 | Mean response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
 
 On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Three older agent versions that let the
-model handle faults did worse, and their runs are in the package too.
+model handle faults did worse, and their runs are in the package too. With a deliberately bad controller in place of the AI, 3,000
+runs had 318 collisions without the safety code and none with it.
 
 ## Main files
 
@@ -239,7 +242,7 @@ model handle faults did worse, and their runs are in the package too.
 {listing(SUPPORT)}
 
 Proof of eligibility is sent through the submission form.
-""".replace("/)\n**", "/)<br>\n**").replace("#story)\n**", "#story)<br>\n**")
+""".replace("/)\n**", "/)<br>\n**").replace("#story)\n**", "#story)<br>\n**").replace("#play)\n**", "#play)<br>\n**")
     md_to_pdf(start, "", pkg / "0_Start_Here.pdf", chrome, f"Built from {stamp}. File paths inside the documents refer to the repository.")
 
     zpath = out_root / (PACKAGE + ".zip")

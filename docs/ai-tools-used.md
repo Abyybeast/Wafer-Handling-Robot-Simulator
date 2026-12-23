@@ -14,6 +14,7 @@ Status: 2026-12-23. This file is updated whenever a tool or model is added.
 | Claude Code (desktop app) | Claude Opus 5.5 | The poster (`presentation-assets/poster/`), the start page (`docs/index.html`, `tools/build_start.py`), the shared page navigation, the sense, decide, check and act panel and the guided story in the replay page, and the first video script (replaced on 2026-12-23) | 2026-12-21 to 2026-12-22 |
 | Claude Code (desktop app) | Claude Opus 5.6 (a short part ran on Claude Sonnet 5.5: file listing and cleanup, no project code) | New poster pictures (fault drawings, plots at poster size, new page captures: `tools/presentation/poster_figures.py`, `tools/presentation/capture_poster.js`) and the smaller submission package, after my review of both | 2026-12-22 |
 | Claude Code (desktop app) | Claude Opus 5.6 | The audit of 2026-12-23 that found the first baseline too weak and the answer time missing from the clock; the plan I approved; the stronger rule and the keyword rule's scheduling (`wafer_agent/rules.py`), operator notes and their scoring (`wafer_agent/notes.py`), agent versions 4 and 5 (`wafer_agent/agent4.py`), the test plan `docs/v4-test-plan.md`, the meanings of the test notes, the four development notes, the runner and report (`wafer_agent/v4.py`, `wafer_agent/v4_report.py`), 25 test functions, and the changes to the pages, deck, poster, video and documents that follow from the result | 2026-12-23 |
+| Claude Code (desktop app) | Claude Opus 5.6 | The second upgrade of 2026-12-23, after my approval of the plan: the stress test (`wafer_agent/stress.py`, `docs/stress-test-plan.md`), the four unseen fault kinds and the output watchdog, the You decide tab (`wafer_agent/play.py`), the form and test plan for notes typed by people (`wafer_agent/people.py`, `docs/people-notes-plan.md`), 16 test functions, and the updates of pages, deck, poster, video and documents. No model call. | 2026-12-23 |
 | Claude Code sub-agents (two) | Claude Sonnet 5.6 | The wording of the 44 test notes, one session per set. They got the meanings only: no code, no prompt, and the instruction to open no files. | 2026-12-23 |
 | Claude Code sub-agent | Claude Opus 5.6 | The keyword reader `wafer_agent/note_keywords.py`, the non-AI opponent on the notes. It got the list of order kinds and was told to make it as good as it can; it did not see the test notes or the project. | 2026-12-23 |
 | Kokoro-82M v0.19 (open text-to-speech model, Apache 2.0), run through sherpa-onnx 1.12.40 on my laptop | Kokoro, voice `af_bella` | The spoken narration of the judge video. The narration text is in `tools/video/script.json`, drafted by Claude Code. The voice is synthetic, not a person, and no text was sent to an online service. | 2026-12-23 |
@@ -59,6 +60,8 @@ Decisions I made and gave to the tool as requirements:
   about US$9), on 2026-12-21.
 - On 2026-12-23: the plan to test the agent against a stronger rule, to report the result whatever it is, to add
   operator notes including unsafe ones, and an API budget of at most US$15 for it.
+- On 2026-12-23: the second upgrade in five steps (stress test, You decide, notes from people, unseen faults, all
+  materials), and at most US$6 for the run on the notes from people.
 - The deck: an orange, black and white theme (I changed it from royal blue on 2026-12-21), the story flow of a
   slide template I chose, at most 20 slides, full content.
 
@@ -78,6 +81,9 @@ each line up or rewrite it once checked):
 - The v3 check set (six scenarios, recipe times and faults) and the rule for when the demo switches to version 3.
 - Version 4 and 5 (2026-12-23): the kinds of notes and their meanings, the two prompts in `wafer_agent/agent4.py`, how
   a kept or broken order is scored, and the step from version 4 to version 5.
+- The stress test (2026-12-23): the three bad controllers, the four unseen fault kinds, the output watchdog, and the six rounds
+  of the You decide tab, which were picked because the note matters in them.
+- The plan for the notes typed by people: the meanings, the number of people, and how a trick is scored.
 - Using the existing FreeCAD model with 3 process chambers for the renders instead of a new OpenSCAD model with 4.
 - Keeping the cache per scenario and discarding the first full run.
 - The showcase: the illustrative fab bay around the tool (sizes in `tools/showcase/scene.json`), the camera views,
@@ -87,7 +93,7 @@ each line up or rewrite it once checked):
 
 ## How AI output was checked
 
-- 145 automated tests for the agent, the rules, the notes and the guardrail; 279 tests in the repository, all pass (2026-12-23).
+- 161 automated tests for the agent, the rules, the notes and the guardrail; 295 tests in the repository, all pass (2026-12-23).
 - Before version 3 was run, the published version-2 run was replayed from its cache with the new code: the metrics
   of all 24 scenarios are identical.
 - Every agent pause in the published version-2 run was read one by one; the findings are in `docs/project-intro.md`.

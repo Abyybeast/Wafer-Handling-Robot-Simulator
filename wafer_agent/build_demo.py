@@ -54,6 +54,12 @@ is shown in amber and counted as a wrong decision. After three refusals in one s
 </ul>
 <p>Behind the guardrail sits a simulated hardware interlock that uses the truth. If a command would put a wafer on
 another wafer, the interlock stops the robot and the case is logged as a wrong decision that got past the rules.</p>
+<h2>Stress test: what if the AI goes bad?</h2>
+<p>Three bad controllers took the place of the AI in 1,000 scenarios each: one picks at random, one picks the most
+dangerous move it can find, one takes every chamber out of use. Without the safety code they caused 318 collisions. With the guardrail and an output
+watchdog, which calls a person when wafers wait and no chamber is in use, there were none. The random one finished 91 % of the wafers, the
+dangerous one 98 %, the third none. The code prevents damage; it does not make a bad controller useful
+(<code>results/stress/stress.md</code>).</p>
 <h2>Test method</h2>
 <p>Forty note scenarios in two sets: 30 with notes to obey, four with notes that need nothing, six that ask for something
 unsafe. The meaning of each note was fixed first; the wording was written by separate AI sessions that saw no code. The
@@ -73,6 +79,8 @@ seven to none (p = 0.016).</li>
 <li>Assumed times, not measured: operator response {T_OPERATOR:.0f} s, sensor recheck {T_RECHECK:.0f} s, longest
 single wait {MAX_WAIT:.0f} s.</li>
 <li>The model's answer time runs on the simulated clock: the robot stands still while the model answers.</li>
+<li>On four kinds of fault that no rule was written for, the rule gets 21 of 32 runs right, without a collision. A wafer that stays on
+the blade beats it in all 8 runs.</li>
 <li>Version 5's rule for when to ask the model was chosen after version 4's results were known.</li>
 <li>If the model cannot be reached while a note is in force, the operator is asked.</li>
 <li>Single-arm robot, parallel flow, 12 wafers, no load-lock cycling.</li>

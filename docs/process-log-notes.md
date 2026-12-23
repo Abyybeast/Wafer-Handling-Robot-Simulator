@@ -506,6 +506,29 @@ Changed
   recordings at 1920 x 1080 with large text, captions and a synthetic voice (`tools/video/`), 101 s long.
 - Checks: 279 tests passed; deck 20 of 20 slides without overlap; poster render script 0 issues.
 
+## 2026-12-23, session 15: what if the AI goes bad?
+
+Decided
+- I asked for a big upgrade and approved a plan in five steps: a stress test with bad controllers, a page where a visitor
+  picks the robot's moves, notes typed by real people, faults nobody prepared for, and then all materials.
+- The stress test plan and its code were committed before the counted runs, after a trial on 200 scenarios that the plan names.
+- The form, the scoring and the US$6 limit for the notes from people were fixed before any note exists.
+
+Failed
+- The guardrail alone was not enough. A random controller took every chamber out of use and stood still: 17 % of the
+  wafers finished. An output watchdog now calls a person in that case: 91 %.
+- The first counted run had an error in my simulator change: the simulated operator did not repair the new fault "wafer
+  stays on the blade". It was fixed and everything was run again; both results are in `docs/stress-test-plan.md`.
+- The rule gets only 21 of 32 on the unseen faults. A wafer that stays on the blade beats it in all 8 runs. I left the rule as
+  it is, because changing it now would turn these faults into known ones.
+
+Changed
+- Results, all simulation: 318 collisions in 3,000 runs with bad controllers without the safety code, 0 with it.
+- New: `wafer_agent/stress.py`, `play.py`, `people.py`, `results/stress/`, `docs/notes-form.html`, the You decide tab.
+- Start page, replay page, intro, design note, limits, safety notes, deck, poster and video carry the new results.
+- Not done: the notes from people are not collected yet, so there is no result for them.
+- Checks: 295 tests passed.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

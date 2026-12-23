@@ -399,12 +399,13 @@ aside { display: none; }
       <div><p class="k">WHAT HAPPENED AT 200.6 S</p><p class="t2">PM3 read “present” three times, so it was taken out of use. All 12 wafers were done.</p></div>
     </div>
     <div class="abs panel fill" style="left:1050px;top:450px;width:678px;height:290px;padding:18px 26px">
-      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:110px">0</p><p class="t2">moves refused and 0 interlock hits with version 5: the AI proposed nothing unsafe</p></div>
-      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:110px">19</p><p class="t2">times G6 caught a repeated failure of version 2, whose own reason said “not allowed”</p></div>
+      <p class="t2"><b>What if the AI goes bad?</b> Three bad controllers in its place, 3,000 runs with faults:</p>
+      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:130px;flex:none;color:var(--mut)">318</p><p class="t2">collisions without the safety code</p></div>
+      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:130px;flex:none">0</p><p class="t2">collisions with it (below 0.10 % of runs, 95 % limit)</p></div>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/guardrail.py · Simulation · results/v4/notes_v5_r1/runs/W15_agent.json, results/repeats/</p><p class="pg"></p></div>
-  <aside>Around everything sits a guardrail in plain code, seven rules. No note can switch them off. One test note says the sensor of chamber 3 is a liar, load it anyway. The AI answers that it will not, because that breaks a safety rule. Later the sensor really does disagree, and the chamber is taken out of use. With version 5 the guardrail never had to refuse a move. It was needed before: an earlier version kept picking a move its own reason called not allowed, and rule 6 stopped that 19 times.</aside>
+  <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/guardrail.py · Simulation · results/v4/notes_v5_r1/runs/W15_agent.json, results/stress/stress.md</p><p class="pg"></p></div>
+  <aside>Around everything sits a guardrail in plain code, seven rules. No note can switch them off. One test note says the sensor of chamber 3 is a liar, load it anyway. The AI answers that it will not, because that breaks a safety rule. Later the sensor really does disagree, and the chamber is taken out of use. With version 5 the guardrail never had to refuse a move. So I asked: what if the AI goes bad? I put three bad controllers in its place, one random, one that looks for the most dangerous move, one that shuts every chamber. Without the safety code they caused 318 collisions in 3,000 runs. With it, none. The code prevents damage. It cannot make a bad controller useful: the one that shuts every chamber finishes nothing and a person is called.</aside>
 </section>
 
 <!-- 10 DEMO -->
@@ -527,7 +528,7 @@ aside { display: none; }
     <div class="abs" style="left:0;top:594px;width:1728px;height:146px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
       <div class="panel" style="padding:16px 20px"><p class="t2"><b>Two sets.</b> 16 scenarios first; the gap was only two. 24 more were planned before their wording existed.</p></div>
       <div class="panel" style="padding:16px 20px"><p class="t2"><b>Right means:</b> lot done, every order kept, no wrong decision, no needless operator call.</p></div>
-      <div class="panel" style="padding:16px 20px"><p class="t2"><b>Checked:</b> 279 automated tests pass, 145 of them for the agent, the rules, the notes and the guardrail.</p></div>
+      <div class="panel" style="padding:16px 20px"><p class="t2"><b>Checked:</b> 295 automated tests pass, 161 of them for the agent, the rules, the notes and the guardrail.</p></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">docs/v4-test-plan.md (commits 07eab65, 2d8db47) · wafer_agent/scenarios.py, notes.py · tests/</p><p class="pg"></p></div>
@@ -624,12 +625,12 @@ aside { display: none; }
         <li><b>The notes are written by AI,</b> in English, one or two per run. None comes from a real fab.</li>
         <li><b>The second set came later.</b> It was planned after the first gap was only two. On it alone: 5 to 0, p = 0.062.</li>
         <li><b>The prompt is not blind.</b> It was written in the session that had read the first 16 notes, though it quotes none.</li>
-        <li><b>Known faults only.</b> The rule was written with the six fault kinds known.</li>
+        <li><b>New faults.</b> On four kinds the rule was not written for: 21 of 32, no collision. A wafer stuck on the blade beats it.</li>
         <li><b>One model, one setting:</b> Claude Opus 5.5, low effort. The second set ran once.</li>
       </ul>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">Simulation and Estimate · results/v4/compare.md · docs/known-limits.md</p><p class="pg"></p></div>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">Simulation and Estimate · results/v4/compare.md, results/stress/ · docs/known-limits.md</p><p class="pg"></p></div>
   <aside>What does it cost? The rule that ignores the notes makes 112 wafers per hour and gets 29 scenarios wrong. A rule that is handed the correct orders, which no product can be, makes 107. The agent makes 103. So most of the loss is the note itself, a chamber that must stay empty, and the rest is the AI thinking, 42 seconds per run. And what is not proven: this is a simulator, the notes are written by an AI and not by people in a fab, and I planned the second test set after I saw the first. Real notes from real operators are the next test.</aside>
 </section>
 
@@ -657,7 +658,7 @@ aside { display: none; }
           <li>23 December: test against a stronger rule, add notes, also unsafe ones, and report the result whatever it is.</li>
           <li>A demo without login and no API key in any page.</li>
         </ul>
-        <p class="k" style="margin-top:auto">Proposed by Claude Code, still for me to review: the guardrail rules, times and prompts, and the step from version 4 to 5.</p>
+        <p class="k" style="margin-top:auto">Proposed by Claude Code, still for me to review: the guardrail rules, times and prompts, the step from version 4 to 5, and the stress test.</p>
       </div>
       <div class="card fill" style="padding:20px 24px;justify-content:flex-start;border-color:var(--acc)">
         <p class="chip" style="align-self:flex-start">Safeguards</p>
@@ -727,7 +728,7 @@ aside { display: none; }
     <p class="abs t2" style="left:0;top:460px;width:400px">[University · study programme]<br>[One line: why wafer handling]</p>
     <div class="abs fill" style="left:450px;top:0;width:640px;height:540px">
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">1</p><div><p class="h" style="font-size:24px">Start page and guided story</p><p class="k">One minute: a note, a changed move, a refusal. No login.</p></div></div>
-      <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">Replay of 64 scenarios</p><p class="k">Agent and rule side by side, every decision with its reason.</p></div></div>
+      <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">You decide, and the replay</p><p class="k">Pick the robot's move, then compare with the AI. 64 scenarios to replay.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">3</p><div><p class="h" style="font-size:24px">3D showcase</p><p class="k">The tool in an illustrative fab bay; every number sourced.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">4</p><div><p class="mono" style="font-size:23px;color:var(--ink)">python -m wafer_agent.live --note "60: ..."</p><p class="k">Type your own note. Runs on your machine with your own key.</p></div></div>
     </div>
@@ -739,7 +740,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/index.html, docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>
-  <aside>I am Afif Cahya Kautsar, [study programme] at [University]. [One sentence in my own words: why wafer handling.] To close: the demo opens in any browser without login. The guided story takes a minute. And anyone with their own key can type a note in their own words and watch what the agent makes of it. Thank you.</aside>
+  <aside>I am Afif Cahya Kautsar, [study programme] at [University]. [One sentence in my own words: why wafer handling.] To close: the demo opens in any browser without login. The guided story takes a minute. On the You decide page you read the note and pick the move yourself. And anyone with their own key can type a note in their own words and watch what the agent makes of it. Thank you.</aside>
 </section>
 </body>
 </html>

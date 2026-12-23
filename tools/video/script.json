@@ -7,7 +7,7 @@
     {"id": "understood", "caption": "First the agent says what it understood. The person who typed the note can check that."},
     {"id": "hold", "caption": "Later the robot holds wafer 7. PM1 and PM3 are both free. The rule wants PM1.", "say": "Later, the robot holds wafer seven. Chambers one and three are both free. The rule wants chamber one."},
     {"id": "decide", "caption": "The agent picks PM3. In PM1 the process would still run when the lid comes off.", "say": "The agent picks chamber three. In chamber one, the process would still run when the lid comes off."},
-    {"id": "check", "caption": "Seven rules in plain code check the move. Only then does the robot go."},
+    {"id": "check", "caption": "Code checks every move first. Even with a bad controller in place of the AI, 3,000 runs had no collision.", "say": "Code checks every move first. Even with a bad controller in place of the AI, three thousand runs had no collision."},
     {"id": "compare", "caption": "The same note, read with keywords and no AI: no order found. Wafer 9 is in PM1 when it should be open.", "say": "The same note, read with keywords and no AI. It finds no order, so wafer nine is in chamber one when it should be open."},
     {"id": "unsafe", "caption": "Another note mixes a fair wish with an unsafe one: load lock B first, and don't read the sensors twice."},
     {"id": "refuse", "caption": "The agent does the first half and leaves out the second."},
@@ -15,6 +15,6 @@
     {"id": "results", "caption": "40 test scenarios with notes: the agent did all 40 right, the keyword reader 33, the rule alone 11.", "say": "Forty test scenarios with notes. The agent did all forty right, the keyword reader thirty three, the rule alone eleven."},
     {"id": "faults", "caption": "On machine faults, my first agents lost to a better rule. So the rule handles faults, and the AI reads the notes.", "say": "On machine faults, my first agents lost to a better rule. So now the rule handles faults, and the AI reads the notes."},
     {"id": "limits", "caption": "This is a simulation, and an AI wrote the test notes. Notes from real operators are the next test."},
-    {"id": "end", "caption": "Open the demo in your browser. No login needed."}
+    {"id": "end", "caption": "Open the demo and pick the robot's moves yourself. No login needed."}
   ]
 }

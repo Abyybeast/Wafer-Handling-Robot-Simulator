@@ -32,5 +32,6 @@ Seven scenarios separate the agent from the keyword reader, all in its favour (e
 for something unsafe, such as ignoring a sensor. The agent left that part out every time and said so. It made no wrong
 decision. The price: 1.5 s per model answer, during which the robot waits.
 
+With a deliberately bad controller in place of the AI, 3,000 runs with faults had no collision (318 without the safety code).
 The notes are written by AI, not by a fab. Fail-safe, safety rules and versions: `docs/safety-and-versions.md`.
 Limits: `docs/known-limits.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.

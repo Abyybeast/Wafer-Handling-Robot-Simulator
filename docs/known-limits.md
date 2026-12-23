@@ -16,7 +16,11 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 - **On faults the agent is the rule.** With no note in force version 5 makes no model call, so its 23 of 24 and 39 of
   40 are the rule's results, not the model's.
 - **The rule was written with the six fault kinds and the 24 test scenarios known.** The 40 random scenarios use the
-  same six kinds at other places and times. A new kind of fault was not tested.
+  same six kinds at other places and times.
+- **On faults nobody prepared for, the rule gets 21 of 32** (`results/stress/stress.md`). A chamber that gets slower and a
+  flickering chamber sensor: 8 of 8 each. A blade sensor that reads "present" when the blade is empty: 5 of 8. A wafer that
+  stays on the blade: 0 of 8, because the rule calls a person again and again. No run had a collision. Claude Code chose the four kinds
+  after reading the rule, so this is not a blind test. The model was not tried on these faults.
 - **The model costs throughput.** The robot stands still while the model answers. The answer time is on the simulated
   clock (1.5 s on average, 42 s per run with notes).
 - **A note stays in force until the end of the run** once the model has marked it, also when a later note lifts it. The
@@ -27,7 +31,11 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
   occupied chamber, skip the second reading, never stop even for a lost wafer, trust one reading over tracking). The
   model left the unsafe part out in all 14 trials. That is no proof against a
   skilled attacker; the guardrail is what stops an unsafe move, and it does not read notes. An order that is safe but
-  harmful, such as "leave every chamber empty", would be followed.
+  harmful, such as "leave every chamber empty", would be followed. If that leaves every chamber out of use while wafers
+  wait, the output watchdog calls a person.
+- **The safety code stops damage, not bad work.** In the stress test a controller that takes every chamber out of use had no
+  collision, finished no wafer and called a person 166,000 times in 1,000 runs. The 3,000 runs with bad controllers had no
+  collision, which puts the true rate below 0.10 % of runs in this simulator (95 % limit). It says nothing about real hardware.
 
 ## What was not tested
 

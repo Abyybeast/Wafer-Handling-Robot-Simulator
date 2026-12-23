@@ -329,10 +329,13 @@ each note and decides the moves while one is in force; seven rules in plain code
 | Smart rule + keyword reader | 33 of 40 | same rule | same rule |
 | AI agent, version 5 | 40 of 40 | 23 of 24, by the rule | 39 of 40, by the rule |
 
+With three deliberately bad controllers in place of the AI, 3,000 runs with faults had 318 collisions without the safety code
+and none with it (`results/stress/stress.md`).
+
 Earlier versions asked the model for almost every move and did worse than the smart rule on faults. All numbers:
 `results/v4/compare.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.
 
-- Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, 3D showcase
+- Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, 3D showcase
   `docs/showcase.html`.
 - Documents: `docs/design-note.md`, `docs/project-intro.md`, `docs/safety-and-versions.md`, `docs/known-limits.md`,
   `docs/ai-tools-used.md`, `docs/process-log-notes.md`.
@@ -342,6 +345,8 @@ python -m wafer_agent.live --note "60: keep PM2 empty please"   # your own note,
 python -m wafer_agent.v4 run notes v5 --k 1       # replay a recorded test run, no API call
 python -m wafer_agent.v4 summary                  # tables and plots in results/v4/
 python -m wafer_agent.v4 recordings               # recordings for the replay page, no API call
+python -m wafer_agent.play                        # rounds of the You decide tab, no API call
+python -m wafer_agent.stress run                  # stress test, about a minute, no API call
 python -m wafer_agent.build_demo                  # rebuild docs/agent.html
 python tools/build_start.py                       # rebuild the start page
 python tools/showcase/build_showcase.py           # rebuild the 3D showcase

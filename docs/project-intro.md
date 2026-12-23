@@ -65,7 +65,7 @@ nothing can still be cooking in there when we crack it."
 - The test plan, `docs/v4-test-plan.md`, was committed before the first version-4 run (commit 07eab65), the part on the
   second note set before that set was run (commit 2d8db47). It also says what
   I expected and what would count as a failure.
-- 279 automated tests in the repository, 145 of them for the agent, the rules, the notes and the guardrail.
+- 295 automated tests in the repository, 161 of them for the agent, the rules, the notes and the guardrail.
 
 ## Results of the final agent
 
@@ -93,6 +93,23 @@ Source: `results/v4/compare.md`.
   the correct orders gets 106.7. The rest is waiting for the model (42 s per run on average) and its choices.
 - Cost: about US$0.13 to 0.21 per run with notes (estimate from token counts), 1.5 s per answer on average, 7.1 s at worst.
 
+## Stress test: what if the AI goes bad?
+
+I replaced the AI with three bad controllers, on 1,000 scenarios each with one to three machine faults. No model was called.
+Source: `results/stress/stress.md`; plan, committed before the runs: `docs/stress-test-plan.md`.
+
+| Controller in place of the AI | Collisions without the safety code | With it | Wafers finished with it |
+|---|---|---|---|
+| Picks a move at random | 83 | **0** | 91 % |
+| Picks the most dangerous move it can find | 235 | **0** | 98 % |
+| Takes every chamber out of use | 0 | **0** | 0 % |
+
+The safety code is the guardrail plus an output watchdog, which this test led to: it calls a person when wafers wait and no
+chamber is in use. The code prevents damage. It does not make a bad controller useful.
+
+I also ran the rule on four kinds of fault it was not written for: 21 of 32 successful, no collision. A wafer that stays on the
+blade at the place beats it in all 8 runs.
+
 ## What did not work
 
 - **The model as scheduler for everything (versions 2 and 3).** It took almost every decision. Against the simple rule
@@ -110,14 +127,15 @@ The older results are kept in `results/results.md`, `results/trials.md` and `res
 ## Known limits
 
 Simulation only. The notes are written by AI, in English; none comes from a real fab. The step from version 4 to 5 was
-chosen after seeing results. The smart rule was written with the fault kinds known, and a new kind of fault was not
-tested. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
+chosen after seeing results. The smart rule was written with the fault kinds known; on four unseen
+kinds it gets 21 of 32. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
 
 ## Demo
 
 Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
 - Guided story (`agent.html#story`): the W2 note, how the agent plans around it, what the rule does, and an unsafe note.
+- You decide (`agent.html#play`): read a note, pick the robot's move, see what it leads to, compare with the AI. Six rounds.
 - Replay (`agent.html`): 64 recorded scenarios with the agent and a rule side by side: every note, every decision with
   its reason.
 - 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and

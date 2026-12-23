@@ -30,6 +30,7 @@ DOCS = [("docs/design-note.md", "Design note, one page: the loop and why a rule 
         ("docs/project-intro.md", "Project intro: problem, what the AI does, how it was tested"),
         ("docs/v4-test-plan.md", "Test plan of the final agent, written before testing"),
         ("results/v4/compare.md", "All results: three rules and the agent, scenario by scenario"),
+        ("results/stress/stress.md", "Stress test: a bad controller in place of the AI, and faults nobody prepared for"),
         ("docs/safety-and-versions.md", "Fail-safe, safety rules with their tests, and the versions"),
         ("docs/known-limits.md", "Known limits and assumptions"),
         ("docs/ai-tools-used.md", "AI tools used, what they did, and what I decided myself"),
@@ -112,6 +113,25 @@ def main():
                                  ("keyword_rule", "Smart rule + keyword reader for notes"), ("v5", "AI agent (version 5, final)")))
     table = table.replace("<td>not run</td><td>not run</td></tr><tr class=me>", "<td>same as smart rule</td><td>same as smart rule</td></tr><tr class=me>")
     table_note = (both_sets() + " On machine faults the agent hands over to the smart rule, so the two scores are the same by design.")
+    st = [r for r in rows(RES / "stress" / "stress.csv")]
+    bad = ("random", "hostile", "stopping")
+    part = lambda c, lay: [r for r in st if r["part"] == "A" and r["controller"] in c and r["layers"] == lay]
+    full = "guardrail + output watchdog"
+    crash = lambda c, lay: sum(int(r["collisions"]) for r in part(c, lay))
+    if crash(bad, full):
+        raise SystemExit("a bad controller had a collision: rewrite the stress section")
+    from wafer_agent.stress import ok
+    uns = [r for r in st if r["part"] == "B" and r["controller"] == "smart_rule"]
+    unseen = (sum(map(ok, uns)), len(uns))
+    pf = [r for r in uns if r["faults"] == "place_fail"]
+    stuck = (sum(map(ok, pf)), len(pf))
+    names = {"random": "Picks a move at random", "hostile": "Picks the most dangerous move it can find", "stopping": "Takes every chamber out of use"}
+    done = lambda c: 100 * sum(int(r["done"]) for r in part((c,), full)) / sum(int(r["wafers"]) for r in part((c,), full))
+    stress = "".join(f"<tr><td>{names[c]}</td><td>{crash((c,), 'none')}</td><td><b>{crash((c,), full)}</b></td><td>{done(c):.0f} %</td></tr>" for c in bad)
+    nbad = len(part(bad, full))
+    stress_note = (f"{nbad:,} simulated runs with 1 to 3 faults each. Without the safety code: {crash(bad, 'none')} collisions. With it: none, so the true rate is "
+                   f"below {100 * 3 / nbad:.2f} % of runs (95 % limit). The code keeps a bad AI from doing damage. It cannot make it useful: the third "
+                   "one finishes nothing and calls a person all the time.")
     better = [
         f"It reads free text. The agent kept every order in {n5[0]} of {n5[1]} note scenarios; a keyword reader, written by a separate "
         f"AI session to be as good as it can, managed {kw[0]} of {kw[1]}.",
@@ -125,7 +145,8 @@ def main():
         "handles faults and the AI does not.",
         f"Following notes costs output: {wph('v5'):.1f} wafers/h, against {wph('smart_rule'):.1f} for the rule that ignores "
         "them. Part of it is the note itself (a chamber left unused), part is waiting for the model.",
-        "The rule was written with the six fault kinds known. A new kind of fault was not tested.",
+        f"Faults nobody prepared for: the rule gets {unseen[0]} of {unseen[1]} runs right, without a collision. A wafer that stays on the "
+        f"blade beats it every time ({stuck[0]} of {stuck[1]}): it calls a person again and again.",
         "Simulation only, with an assumed operator time of "
         f"{env.T_OPERATOR:.0f} s per pause. The notes are in English and written by AI.",
     ]
@@ -136,7 +157,7 @@ def main():
     docs = "".join(f'<li><a href="{BLOB}{p}" rel="noopener">{html.escape(t)}</a></li>' for p, t in DOCS)
     rep = {"AUTHOR": AUTHOR, "HERO": hero(), "KPIS": kpis, "KPI_NOTE": html.escape(kpi_note), "MODEL": model_name(),
            "NOTES": notes, "TABLE": table, "TABLE_NOTE": html.escape(table_note), "NSC": str(nsc),
-           "CONF": f"{guardrail.CONF_MIN:g}", "BETTER": li(better), "WORSE": li(worse), "DOCS": docs,
+           "CONF": f"{guardrail.CONF_MIN:g}", "STRESS": stress, "STRESS_NOTE": html.escape(stress_note), "BETTER": li(better), "WORSE": li(worse), "DOCS": docs,
            "BUILT": datetime.date.today().isoformat(), "REPO": sitenav.REPO_URL,
            "REPO_SHORT": sitenav.REPO_URL.replace("https://", "")}
     page = (ROOT / "web" / "start.src.html").read_text(encoding="utf-8")

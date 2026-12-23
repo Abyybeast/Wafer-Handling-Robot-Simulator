@@ -26,6 +26,11 @@ Simulation only.
 - **Outage.** If the model does not answer within 20 s or the answer cannot be used, the rule's move is taken when no
   note is in force; with a note in force the operator is asked (`test_without_the_api_the_rule_decides`,
   `test_without_the_api_an_unread_note_goes_to_a_person`). Tested with a stub, not with a real outage.
+- **Output watchdog.** The guardrail stops unsafe moves, but a controller could take every chamber out of use and stand still.
+  When wafers wait and no chamber is in use, the runner calls a person (`wafer_agent/runner.py`,
+  `tests/test_agent_stress.py`). It was added on 2026-12-23 after the first stress runs.
+- **Stress test.** Three bad controllers (random, hostile, stopping) in place of the AI, 1,000 runs each with one to three faults: 318
+  collisions without the safety code, 0 with it (`results/stress/stress.md`).
 - Safe defaults: a refused or unreadable model answer becomes "ask the operator" with confidence 0; three refused
   proposals in a row pause the tool; a watchdog pauses after 12 decisions without moving a wafer while no chamber
   is processing.
@@ -45,6 +50,8 @@ Simulation only.
 | Smart rule + keyword reader (non-AI) | 2026-12-23 | Reads notes with keywords and regular expressions | 40 note scenarios | 33 of 40 (14 of 16, 19 of 24) |
 | Agent v4 | 2026-12-23 | The smart rule plans; the model reads operator notes and decides when a note is in force or a sensor disagrees; answer time on the clock; outage fallback (`docs/v4-test-plan.md`, written before the runs) | 16 note scenarios × 3, the 24 × 3, 40 random × 1 | Notes 16, 16, 16 of 16. Faults 20, 20, 21 of 24 and 37 of 40, below the smart rule |
 | **Agent v5 (final)** | 2026-12-23 | With no note in force the smart rule handles faults alone; the rest as v4, same prompts | First note set: v4's recorded answers replayed, 3 runs. Second note set: 1 live run. Faults: no model call | Notes 40 of 40 (first set 16, 16, 16 of 16; second set 24 of 24). Faults 23 of 24 and 39 of 40, by the rule |
+
+The output watchdog came after the version-5 runs. All recorded runs were replayed with it and give the same results.
 
 The online demo shows version 5. It met the three points set in `docs/v4-test-plan.md`: no wrong decision, a better
 score on notes than the keyword reader, and at most one test scenario behind the smart rule (it equals it by design).
