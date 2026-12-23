@@ -15,8 +15,11 @@ Status: 2026-12-23. The final agent is version 6; versions 2 to 5 are older.
 - **On faults the agent is code.** Without a note no model is called. 99 of 100 on the new fault scenarios is the result of the planner and the light beams. The new
   scenarios use ten fault kinds that were known when the planner was written; a kind that nobody has thought of is untested. The 24 and 40 older fault scenarios were known
   too (24 of 24 and 40 of 40).
-- **The light beams are not in the CAD model.** Their place (r_sens, s_sens) is in `wafer_sim/data/params.json` and the simulator uses it to centre the wafer. A
-  beam check takes about 2 s in the simulation. The beams are assumed to see a wafer or no wafer, nothing in between.
+- **The light beams stand where they cannot be built.** The simulator has them 440 mm from the robot axis and 100 mm to each side (`wafer_sim/data/params.json`).
+  `cad/beam_sight.json` follows that line through the solids of the CAD model: it goes through the slit valve and its gate, and the 256 mm wide blade hides the back edge
+  of the wafer. A layout that fits (345 mm, 138 mm to each side) sees all four rim points, but a break of up to 25.7 % of the wafer can pass unseen instead of 11 %.
+  With it the newest fault set passes 97 of 100 instead of 98 (`results/v4/beam_layout.md`). The simulator and the counted runs were not changed. Sensor heads are not
+  in the CAD model. A beam check takes about 2 s in the simulation. The beams are assumed to see a wafer or no wafer, nothing in between.
 - **A broken wafer whose pieces are still on the blade is not modelled**, neither for the sensors nor for the beams. On a real tool that case has to stop the robot.
 - **The planner knows the robot's exact timing.** On a real tool the times would have to be measured, and the plan would be worse.
 - **Step by step is slow.** In the six scenarios outside the list the robot stands still for 44 s per lot, as with version 5.

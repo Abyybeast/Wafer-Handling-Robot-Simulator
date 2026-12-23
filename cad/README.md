@@ -144,6 +144,7 @@ retracted, where the wrist stays 10 mm off the shoulder axis and radial motion i
 | Web meshes | run by `build_model.py` ([`export_web_mesh.py`](export_web_mesh.py)) | `mesh/parts.json` (one sub-mesh per material, 4.0 MB) |
 | Console meshes | run by `build_model.py` ([`export_console_mesh.py`](export_console_mesh.py)) | `mesh/console.npz` (every BOM part, 463 parts, 0.63 M triangles, 4.3 MB) |
 | Projections | `freecadcmd cad/make_projections.py` | `proj/views.json`: every view of the five sheets as HLR visible and hidden edges, section faces and hatch regions (plan section at z = 121, sections, details) |
+| Sight lines of the light beams | `freecadcmd cad/beam_sight.py`, then `python cad/plot_beam_sight.py` | `beam_sight.json` (what stands in each beam and what covers it over the stroke, three layouts), `beam_sight.png` |
 | FE | `python cad/fe/fe.py` then `python cad/fe/plot_fe.py` | `fe/results.json`, `fe/*.json` fields, report figures 11 and 12 |
 | Sheet bases | `python ../drawings/sheets.py` | `../drawings/src/WRH-00x_base.dxf` (views, sections, hatching, dimensions, parts list, balloons, title block), `src/WRH-00x_mcp.json` (GD&T and texture placements), `req/WRH-00x.json` (requirements to measure) |
 | GD&T and surface texture | AutoCAD MCP `cad_batch` with the steps printed by `python ../drawings/mcp_steps.py WRH-00x` | `../drawings/src/WRH-00x_mcp.dxf` (`datum_feature`, `gd_frame`, `surface_texture`) |
@@ -210,6 +211,11 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
   dimension text. `manifest.json` carries the drafting critique; `rules/rules_WRH-00x.json` the drawing-number rule
   used by the design review.
 
+- `beam_sight.json`: the two wafer-centring beams of the simulator (440 mm from the robot axis, 100 mm to each side) as vertical lines through the solids. At all
+  three process-module ports the line crosses the valve body and the open gate. Over the stroke the blade covers each beam from 351 mm to 665 mm of wafer-centre radius,
+  so the back edge of the wafer (expected at 551.8 mm) is not seen. A line at 345 mm and 138 mm to each side is free between floor and lid and sees both edges.
+  The model has no sensor hardware, so this is a check of lines, not of parts.
+
 ## FE simplifications
 
 - The arm links meet only through their bearings; the FE meshes each bearing as a solid steel ring (d to D, width
@@ -227,4 +233,4 @@ Motor windings and magnets (stators and rotors are annuli with catalogue masses)
 model; the KiCad STEP in `../pcb/wrh-e01/fab/` has them), the EFEM, the gate plate and pocket inside the
 pendulum valves (envelopes with the catalogue mass), the claw clamps and centring rings of the ISO-K and ISO-F
 pump joints, the ISO-KF clamps and centring rings of the fore-vacuum and roughing lines, the dry pumps' exhaust lines,
-and the inside of the dry pumps and angle valves (envelopes with the catalogue mass), the gauge cables, the vent valves of the load locks, and the hoist and slings for the lids (the eye bolts are modelled; the sling check is in `checks.json`, `lid_lifting`).
+and the inside of the dry pumps and angle valves (envelopes with the catalogue mass), the gauge cables, the light-beam sensors of the wafer centring (heads, mounts, fibres), the vent valves of the load locks, and the hoist and slings for the lids (the eye bolts are modelled; the sling check is in `checks.json`, `lid_lifting`).

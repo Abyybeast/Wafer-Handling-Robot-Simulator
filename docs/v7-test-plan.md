@@ -183,6 +183,29 @@ The link carries orders, not single moves. So the 12 requests of E, which versio
 with a confidence of 0.3, is closed with no order in force (it still passes, as it does for the planner alone). In tests the tool refuses an order for a chamber, wafer,
 load lock or count it does not have, an order for a note that is not open, and it puts nothing in force when the confidence sent is under 0.6.
 
+### Light beams against the CAD model
+
+The plan named this limit: the beams exist in the simulator only. `cad/beam_sight.py` now follows each beam as a vertical line through the solids of the CAD model, at the
+three process-module ports and for every millimetre of blade travel (`cad/beam_sight.json`, figure `cad/beam_sight.png`).
+
+| Beam layout | From the robot axis | To each side | Line free inside the chamber | Rim points seen | Largest straight break that can pass unseen |
+|---|---|---|---|---|---|
+| Simulator (used in all counted runs) | 440 mm | 100 mm | no | 2 of 4 | more than half the wafer |
+| Same spacing, inside the chamber | 345 mm | 100 mm | yes | 2 of 4 | more than half the wafer |
+| Outside the blade, inside the chamber | 345 mm | 138 mm | yes | 4 of 4 | 25.7 % of the wafer |
+
+- **The simulated place cannot be built.** At 440 mm the line goes through the body of the slit valve and through its open gate. The blade is 256 mm wide, so at 100 mm
+  to each side it covers the beam from just after the front edge of the wafer until the end of the stroke. The back edge of the wafer is never seen. The shape check of
+  version 7 needs four rim points and this blade leaves two.
+- **A layout that fits** stands 345 mm from the axis and 138 mm to each side: 10 mm outside the blade and 35 mm inside the chamber wall. Each beam sees the front and the
+  back edge of the wafer. The forearm crosses one of the two beams, 238 mm of travel after the wafer has left it. The four rim points lie 67 degrees to each side of
+  travel instead of 42, so a larger break fits between them: up to 25.7 % of the wafer, against 11 %.
+- **The fault sets with that layout** (`python -m wafer_agent.beam_layout`; not a counted run, nothing tuned to it): C1 to C100 97 of 100 (counted: 98), G1 to G100
+  100 of 100. Of the 17 broken wafers 14 pass (counted: 15). C46 (18.5 % broken off) and C71 (9.4 %) are no longer seen, C39 (3.4 %) is seen now.
+- **Wafer centring** uses the same beams. Largest placement error: 12.5 um with the layout that fits, 15.2 um with the simulated one. The tolerance is 100 um.
+- **Not done.** The simulator still has the beams at 440 mm and 100 mm, and the counted runs stand as they are. Sensor heads, mounts and fibres are not chosen or
+  modelled: a beam is a line without width. The 3,000 runs with bad controllers were not repeated with the layout that fits.
+
 ### Cost
 
 About US$7.61 for all live runs of version 7 (estimate from token counts and list prices), US$1.23 of it for practice. That is 823 answers; the 678 counted ones took 2.5 s
@@ -201,5 +224,6 @@ as written version 6 stays the demo version until Q and H have been run with ver
 - One low confidence value sent a clear note (K40) into step-by-step mode.
 - The answers of the model were read by me, not by a native speaker of Mandarin, Malay or Tamil. The replies in those languages are not checked at all.
 - Over SECS/GEM only orders are carried. A request outside the order list is not served there.
+- The light beams of the simulator cannot be built where they stand. With a layout that fits the CAD model the new fault set passes 97 of 100, not 98.
 - Everything is simulation. The SECS/GEM link runs against the project's own emulator, not a real tool.
 
