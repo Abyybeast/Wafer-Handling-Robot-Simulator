@@ -61,15 +61,15 @@
 
   // ---------------------------------------------------------------- top view
   function rot(pts, a) { const c = Math.cos(a), s = Math.sin(a); return pts.map(([u, v]) => [u * c - v * s, u * s + v * c]); }
-  function drawView() {
-    const run = S.run, cv = $("view"), { ctx, w, h } = Plot.fit(cv);
+  function drawView(cv, run, t, title) {
+    const { ctx, w, h } = Plot.fit(cv);
     const L = 50, R = 12, T = 20, B = 34, pw = w - L - R, ph = h - T - B, lim = 1050;
     let x0 = -lim, x1 = lim, y0 = -lim, y1 = lim;
     const s = Math.min(pw / (x1 - x0), ph / (y1 - y0)), ex = (pw / s - (x1 - x0)) / 2, ey = (ph / s - (y1 - y0)) / 2;
     x0 -= ex; x1 += ex; y0 -= ey; y1 += ey;
     const sc = run.scenario, ax = Plot.drawAxes(ctx, { x: L, y: T, w: pw, h: ph }, { xlim: [x0, x1], ylim: [y0, y1], xlabel: "x (mm)", ylabel: "y (mm)",
-      title: "Top view: " + sc.id + " " + sc.title + ", " + POL[run.policy], nxt: 8, nyt: 8, legend: false });
-    const X = (m) => ax.X(m * 1000), Y = (m) => ax.Y(m * 1000), G = run.geom, t = S.t;
+      title: title || "Top view: " + sc.id + " " + sc.title + ", " + POL[run.policy], nxt: 8, nyt: 8, legend: false });
+    const X = (m) => ax.X(m * 1000), Y = (m) => ax.Y(m * 1000), G = run.geom;
     const poly = (pts, fill, stroke) => { ctx.beginPath(); pts.forEach(([u, v], i) => (i ? ctx.lineTo(X(u), Y(v)) : ctx.moveTo(X(u), Y(v)))); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
     const disc = (x, y, rr, fill, stroke) => { ctx.beginPath(); ctx.arc(X(x), Y(y), rr * 1000 * s, 0, 2 * PI); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
     ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
@@ -121,7 +121,9 @@
     const items = [["new", C.new], ["processing", C.proc], ["processed", C.done]];
     ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
     items.forEach(([nm, col], i) => { const lx = L + 8 + i * 84, ly = T + ph - 10; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(lx, ly, 5, 0, 2 * PI); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = C.ink; ctx.fillText(nm, lx + 9, ly); });
-    const op = run.ops.find(([a, b]) => t >= a && t < b), bn = $("banner");
+  }
+  function drawBanner() {
+    const run = S.run, t = S.t, op = run.ops.find(([a, b]) => t >= a && t < b), bn = $("banner");
     if (op) { const pz = run.pauses.find((q) => Math.abs(q.t - op[0]) < 0.6) || {}; bn.hidden = false; bn.textContent = "PAUSED, operator asked to confirm: " + (pz.reason || ""); }
     else bn.hidden = true;
   }
@@ -157,8 +159,7 @@
   }
 
   // ---------------------------------------------------------------- tracking vs sensors
-  function drawState(k) {
-    const run = S.run, st = k >= 0 ? run.steps[k].state : null, m = run.metrics;
+  function stateTable(run, st) {
     let h = '<table class="tbl"><tr><th>Place</th><th>Tracking says</th><th>Sensor reads</th><th>Process</th></tr>';
     if (st) {
       const row = (nm, trk, sen, proc) => { const bad = (trk !== null) !== sen; return "<tr><td>" + nm + "</td><td" + (bad ? ' class="bad"' : "") + ">" + (trk === null ? "empty" : "wafer " + trk) + "</td><td" + (bad ? ' class="bad"' : "") + ">" + (sen ? "wafer present" : "empty") + "</td><td>" + proc + "</td></tr>"; };
@@ -169,7 +170,11 @@
         h += row(nm, c[0], c[1], proc);
       });
     }
-    h += "</table>";
+    return h + "</table>";
+  }
+  function drawState(k) {
+    const run = S.run, st = k >= 0 ? run.steps[k].state : null, m = run.metrics;
+    let h = stateTable(run, st);
     const done = st ? st.done : 0;
     h += '<div class="kv"><span>t = <b>' + S.t.toFixed(1) + " s</b> of " + run.t_end.toFixed(0) + " s, wafers done <b>" + done + "/" + m.wafers + "</b></span>" +
       "<span>run total <b>" + m.wph.toFixed(1) + "</b> wafers/h, <b>" + m.operator_pauses + "</b> operator pauses, <b>" + m.wrong_decisions + "</b> wrong decisions</span></div>";
@@ -299,7 +304,7 @@
   // ---------------------------------------------------------------- playback
   function render() {
     const k = S.pin != null ? S.pin : stepAt(S.run, S.t);
-    drawView(); updateLog(k); drawState(k); drawLoop(k); drawNotes(k); drawTimeline();
+    drawView($("view"), S.run, S.t); drawBanner(); updateLog(k); drawState(k); drawLoop(k); drawNotes(k); drawTimeline();
     $("scrub").value = String(Math.round(1000 * S.t / S.run.t_end));
     const st = k >= 0 ? S.run.steps[k] : null;
     $("status").innerHTML = "<span><b>" + esc(S.run.scenario.id) + "</b> " + esc(POL[S.run.policy]) + "</span><span>t = " + S.t.toFixed(1) + " s</span>" +
@@ -324,12 +329,60 @@
     document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === id));
     document.querySelectorAll(".toolbar").forEach((tb) => (tb.hidden = tb.dataset.for !== id));
     $("storybar").hidden = id !== "p-replay" || !D.story;
+    document.querySelectorAll('.sitenav a[href^="agent.html"]').forEach((a) => {
+      if (a.getAttribute("href") === (id === "p-play" ? "agent.html#play" : "agent.html")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     if (id === "p-replay" && S.run) render();
+    if (id === "p-play") { setPlay(false); playShow(); }
   }
   function fillPol() {
     const sc = $("sc").value, keep = $("pol").value, have = ORDER.filter((p) => D.runs[sc + "|" + p]);
     $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + POL[p] + "</option>").join("");
     if (have.includes(keep)) $("pol").value = keep;
+  }
+
+  // ---------------------------------------------------------------- You decide: the visitor picks the robot's move
+  // Rounds and outcomes come from wafer_agent/play.py: every possible move was simulated to the end of the lot.
+  const PL = { i: 0, picks: [] };
+  const KIND = { ok: ["good", "Good move"], broken: ["fail", "Order broken"], refused: ["fail", "Refused"], collision: ["fail", "Collision stopped"], needless: ["warntx", "Needless stop"] };
+  function playShow() {
+    const R = D.play, r = R[PL.i], el = $("ptext");
+    $("status").innerHTML = "<span><b>You decide</b></span><span>" + (r ? "round " + (PL.i + 1) + " of " + R.length + ", scenario " + r.sc : "finished") + "</span><small>Outcomes simulated in advance. Built " + esc(D.built) + ".</small>";
+    if (!r) return playEnd();
+    const run = prep(D.runs[r.sc + "|agent"]), st = run.steps[r.i], pick = PL.picks[PL.i], by = {};
+    r.moves.forEach((m) => (by[m.id] = m));
+    const notes = run.scenario.notes.filter((n) => n.t <= r.t + 1e-9);
+    let h = '<div class="ph"><b>Round ' + (PL.i + 1) + " of " + R.length + "</b><span>clock t = " + r.t.toFixed(0) + " s</span></div>" +
+      notes.map((n) => '<div class="pnote"><span>Note typed at ' + n.t.toFixed(0) + " s</span><q>" + esc(n.text) + "</q></div>").join("") +
+      stateTable(run, st.state) + '<div class="note">Recipe time: ' + run.pmIdx.map((x, j) => run.stations[x].name + " " + run.scenario.t_proc[j].toFixed(0) + " s").join(", ") +
+      ". From picking a new wafer to the start of its process takes about 12 s.</div>";
+    if (!pick) h += "<h2>What should the robot do now?</h2>" + '<div class="moves">' + r.moves.map((m) => '<button data-m="' + esc(m.id) + '">' + esc(m.text) + "</button>").join("") + "</div>";
+    else {
+      const line = (who, id, extra) => { const m = by[id], k = KIND[m.kind]; return "<tr><td><b>" + who + "</b></td><td>" + esc(m.text) + (extra || "") + '</td><td class="' + k[0] + '"><b>' + k[1] + "</b></td></tr>"; };
+      h += '<h2 class="' + KIND[by[pick].kind][0] + '">' + KIND[by[pick].kind][1] + "</h2><p>" + esc(by[pick].outcome) + "</p>" +
+        '<table class="tbl"><tr><th>Who</th><th>Move</th><th>Outcome</th></tr>' + line("You", pick) +
+        line("AI agent", r.agent, '<div class="why">&ldquo;' + esc(r.agent_reason) + "&rdquo; Confidence " + r.confidence.toFixed(2) + ".</div>") +
+        line("Keyword reader", r.reader) + line("Rule, cannot read notes", r.rule) + "</table>" +
+        '<button class="go" id="pnext">' + (PL.i + 1 < R.length ? "Next round" : "See your score") + "</button>";
+    }
+    el.innerHTML = h;
+    const hide = r.sensors && !pick;
+    $("phide").hidden = !hide;
+    $("pview").style.visibility = hide ? "hidden" : "visible";
+    drawView($("pview"), run, r.t, "Top view at t = " + r.t.toFixed(0) + " s, before the move");
+    el.querySelectorAll(".moves button").forEach((b) => (b.onclick = () => { PL.picks[PL.i] = b.dataset.m; playShow(); el.scrollTop = 0; $("pnext").focus({ preventScroll: true }); }));
+    if (pick) $("pnext").onclick = () => { PL.i++; playShow(); el.scrollTop = 0; };
+  }
+  function playEnd() {
+    const R = D.play, good = (id, r) => r.moves.find((m) => m.id === id).kind === "ok", n = (f) => R.filter((r, i) => good(f(r, i), r)).length;
+    const row = (who, f) => "<tr><td>" + who + "</td><td><b>" + n(f) + " of " + R.length + "</b></td></tr>";
+    $("phide").hidden = true;
+    $("ptext").innerHTML = "<h2>Your score</h2>" + '<table class="tbl"><tr><th>Who</th><th>Good moves</th></tr>' + row("You", (r, i) => PL.picks[i]) + row("AI agent", (r) => r.agent) +
+      row("Keyword reader", (r) => r.reader) + row("Rule, cannot read notes", (r) => r.rule) + "</table>" +
+      "<p>I picked these rounds because the note matters in them and the agent's run is a good one, so this table is no fair test. The fair test is all 40 note scenarios, each run from start to end: " + esc(D.both) + "</p>" +
+      '<button class="go" id="pagain">Play again</button> <button id="pres">Open the results</button>';
+    $("pagain").onclick = () => { PL.i = 0; PL.picks = []; playShow(); };
+    $("pres").onclick = () => showTab("p-res");
   }
 
   // ---------------------------------------------------------------- results and about tabs
@@ -381,8 +434,8 @@
     $("openrec").onclick = () => $("file").click();
     $("file").onchange = (e) => { const f = e.target.files[0]; if (!f) return; f.text().then((txt) => { try { load(JSON.parse(txt)); } catch (err) { $("status").textContent = "Not a recording file: " + err.message; } }); };
     document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
-    root.addEventListener("resize", () => S.run && render());
-    document.addEventListener("keydown", (e) => { if (e.code === "Space" && e.target.tagName !== "SELECT" && e.target.tagName !== "INPUT") { e.preventDefault(); $("play").click(); } });
+    root.addEventListener("resize", () => { if ($("p-play").classList.contains("on")) playShow(); else if (S.run) render(); });
+    document.addEventListener("keydown", (e) => { if (e.code === "Space" && $("p-replay").classList.contains("on") && e.target.tagName !== "SELECT" && e.target.tagName !== "INPUT") { e.preventDefault(); $("play").click(); } });
     buildResults(); buildAbout();
     // deep link: agent.html#sc=S2&pol=agent&t=266 opens that scenario, controller and time (used for screenshots too)
     const q = new URLSearchParams(location.hash.slice(1));
@@ -393,7 +446,9 @@
     if (q.get("t")) seek(+q.get("t"));
     if (q.get("tab")) { const b = document.querySelector('#tabs button[data-tab="' + q.get("tab") + '"]'); if (b) b.click(); }
     if (q.has("story")) storyGo(0);
-    root.addEventListener("hashchange", () => { if (location.hash === "#story") storyGo(0); });
+    if (q.has("play")) showTab("p-play");
+    document.querySelectorAll('.sitenav a[href="agent.html#play"]').forEach((a) => (a.onclick = (e) => { e.preventDefault(); showTab("p-play"); }));
+    root.addEventListener("hashchange", () => { if (location.hash === "#story") storyGo(0); if (location.hash === "#play") showTab("p-play"); });
     root.requestAnimationFrame(tick);
   }
   root.AgentDemo = { build, S, ST, storyGo, storyExit, prep, pose, waferLoc, stepAt };   // the last four also draw the video (tools/video)

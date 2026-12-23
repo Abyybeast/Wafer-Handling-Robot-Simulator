@@ -19,6 +19,7 @@ import csv
 import json
 import statistics as st
 import sys
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -27,15 +28,16 @@ from .agent import Cache
 from .baseline import FcfsBaseline
 from .harness import COLS, OUT, run_one
 from .rules import KeywordRule, SmartRule
-from .scenarios import DEV, NOTES, NOTES2, RANDOM, SCENARIOS
+from .scenarios import DEV, NOTES, NOTES2, PEOPLE, PEOPLE_TEXT, RANDOM, SCENARIOS
 from .trials import success as base_success
 from .versions import cost
 
 V4 = OUT / "v4"
-SETS = {"dev": DEV, "notes": NOTES, "notes2": NOTES2, "test": SCENARIOS, "random": RANDOM}
+SETS = {"dev": DEV, "notes": NOTES, "notes2": NOTES2, "test": SCENARIOS, "random": RANDOM, "people": PEOPLE}
 RULES = {"baseline": FcfsBaseline, "smart_rule": SmartRule, "keyword_rule": KeywordRule}
 EXTRA = ["notes", "notes_broken", "think_time_s"]
 WORKERS = 6            # scenarios run side by side in a live run; each has its own simulator and agent
+PEOPLE_USD = 6.0       # limit for the notes typed by people, on top of the runs before them
 MAX_USD = 14.0         # a live run stops when all recorded version-4 runs together reach this estimate
 
 
@@ -48,6 +50,24 @@ def folder(which, controller, k=0):
     return V4 / (f"{which}_{controller}" + (f"_r{k}" if controller in ("v4", "v5") else ""))
 
 
+class Budget:
+    """Stops a live run before the money is gone: each scenario on the way counts with RESERVE until its cost is known."""
+    RESERVE = 0.40          # US$; the dearest scenario so far cost less (results/v4/notes2_v5_r1/detail.json)
+
+    def __init__(self, limit):
+        self.limit, self.used, self.open, self.lock = limit, 0.0, 0, threading.Lock()
+
+    def take(self):
+        with self.lock:
+            if self.used + self.RESERVE * (self.open + 1) > self.limit:
+                raise SystemExit(f"stopped at about US${self.used:.2f} of US${self.limit:.2f}")
+            self.open += 1
+
+    def done(self, usd):
+        with self.lock:
+            self.open, self.used = self.open - 1, self.used + usd
+
+
 def spent():
     out = 0.0
     for p in [*V4.glob("*_v4_*/detail.json"), *V4.glob("notes2_v5_*/detail.json")]:
@@ -56,16 +76,18 @@ def spent():
 
 
 def run(which, controller, k=0, replay=False, quiet=False):
+    if which == "people" and not PEOPLE_TEXT.exists():
+        raise SystemExit("the notes typed by people are not collected yet (docs/people-notes-plan.md)")
     out = folder(which, controller, k)
     out.mkdir(parents=True, exist_ok=True)
     v5 = controller == "v5"
-    on_v4 = v5 and which != "notes2"  # same prompts as version 4, so its recorded answers fit; a miss raises
+    on_v4 = v5 and which not in ("notes2", "people")  # same prompts as version 4, so its recorded answers fit; a miss raises
     replay = replay or on_v4
     cache = Cache((folder(which, "v4", k) if on_v4 else out) / "llm_cache.json") if controller in ("v4", "v5") else None
     old = {}
     if cache and not on_v4 and (out / "detail.json").exists():
         old = json.loads((out / "detail.json").read_text(encoding="utf-8"))
-    rows, detail = {}, {}
+    rows, detail, budget = {}, {}, Budget(PEOPLE_USD)
 
     def one(sc):
         t0 = time.time()
@@ -73,12 +95,16 @@ def run(which, controller, k=0, replay=False, quiet=False):
             pol = RULES[controller]()
         else:
             from .agent4 import HybridAgent
-            if not replay and spent() > MAX_USD:
+            if which == "people" and not replay:
+                budget.take()
+            elif not replay and spent() > MAX_USD:
                 raise SystemExit(f"stopped: recorded runs cost about US${spent():.2f}, limit US${MAX_USD:.2f}")
             pol = HybridAgent(cache=cache, offline=replay, strict=True, salt=f"{sc.id}#v4r{k}",
                               faults="rule" if v5 else "model")
         row, res = run_one(sc, pol, out / "runs")
         agent = pol.stats() if hasattr(pol, "stats") else None
+        if which == "people" and agent and not replay:
+            budget.done(cost(agent))
         if agent and not agent["api_calls"] and sc.id in old:          # replayed: keep the live run's statistics
             agent = old[sc.id]["agent"]
         src = Counter(s["source"] for s in res["steps"])

@@ -2,7 +2,7 @@
 and the finished runs in results/v4/. The page holds recordings only: no API key, no network request.
 
 The recordings are not in the repository (large, rebuildable without an API call). Make them first:
-  python -m wafer_agent.v4 recordings      then      python -m wafer_agent.build_demo
+  python -m wafer_agent.v4 recordings      then      python -m wafer_agent.play      then      python -m wafer_agent.build_demo
 """
 from __future__ import annotations
 
@@ -185,7 +185,7 @@ def main(argv=None):
     table = lambda n: list(csv.DictReader(open(V4 / n, newline="", encoding="utf-8")))
     figs = {p.stem: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() for p in V4.glob("fig_*.png")}
     st = story(runs)
-    data = dict(runs=runs, profs=profs, both=both_sets(), compare=table("compare.csv"), trials=table("trials.csv"), figs=figs, about=ABOUT, story=st,
+    data = dict(runs=runs, profs=profs, both=both_sets(), compare=table("compare.csv"), trials=table("trials.csv"), figs=figs, about=ABOUT, story=st, play=json.loads((V4 / "play.json").read_text(encoding="utf-8")),
                 built=datetime.date.today().isoformat(), start="W2")
     html = (WEB / "agent.src.html").read_text(encoding="utf-8")
     js = (WEB / "plot.js").read_text(encoding="utf-8") + "\n" + (WEB / "agent.js").read_text(encoding="utf-8") + "\nAgentDemo.build();\n"

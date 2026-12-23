@@ -61,6 +61,20 @@
 #loop .lp.warn span { color: #8a4600; } #loop .lp.bad span { color: var(--bad); }
 #vs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 #vs button { height: 22px; }
+/* You decide */
+#p-play { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 6px; padding: 6px; min-height: 0; }
+#phide { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px 12%; text-align: center; font-size: 14px; color: var(--muted); }
+#phide[hidden] { display: none; }
+#ptext { font-size: 14px; }
+#ptext .ph { display: flex; justify-content: space-between; font-size: 15px; }
+#ptext .pnote { background: #f8f1fa; border: 1px solid #d9c4e0; padding: 8px 12px; margin: 8px 0 10px; font-size: 16px; line-height: 1.4; }
+#ptext .pnote span { display: block; font-size: 12px; color: #5b2168; }
+#ptext h2 { font-size: 17px; border: 0; margin: 14px 0 6px; }
+#ptext .moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+#ptext .moves button, #ptext button.go { height: auto; min-height: 40px; white-space: normal; text-align: left; padding: 6px 12px; font-size: 14px; line-height: 1.3; }
+#ptext button.go { font-weight: 600; border-color: var(--blue); background: linear-gradient(#e6f1fa, #cde2f3); }
+#ptext .tbl { font-size: 13.5px; } #ptext .why { color: #5b2168; margin-top: 2px; }
+#ptext .good { color: #1f6b1f; } #ptext .warntx { color: #8a4600; }
 /* guided story bar, above the replay */
 #storybar { display: flex; align-items: flex-start; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: #eef5fb; }
 #storybar[hidden] { display: none; }
@@ -76,7 +90,9 @@
 
   html, body { overflow: auto; height: auto; }
   #fig { position: static; display: block; }
-  #p-replay.on { display: flex; flex-direction: column; }
+  #p-replay.on, #p-play.on { display: flex; flex-direction: column; }
+  #p-play #pviewbox { height: 80vw; min-height: 320px; max-height: 480px; flex: none; } #ptext { padding: 12px; }
+  #p-play #ptext { order: -1; }
   #p-replay #viewbox { height: 70vw; min-height: 320px; }
   #p-replay #cmdbox { height: 300px; } #p-replay #gantt { height: 150px; }
 }
@@ -87,6 +103,7 @@
   <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An AI agent reads the notes people on shift type and runs a simulated 300 mm cluster tool by them. Seven safety rules check every move. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
+    <button data-tab="p-play">You decide</button>
     <button data-tab="p-res">Results</button>
     <button data-tab="p-abt">How it works and limits</button>
   </div>
@@ -103,6 +120,7 @@
       <span class="sep"></span>
       <button id="openrec" title="Open a recording made by python -m wafer_agent.live">Open recording</button><input id="file" type="file" accept=".json" hidden>
     </div>
+    <div class="toolbar" data-for="p-play" hidden><span class="note">Read the note, pick the robot's move, and see what it leads to. Every outcome was simulated to the end of the lot.</span></div>
     <div class="toolbar" data-for="p-res" hidden><span class="note" id="res-note"></span></div>
     <div id="storybar" role="region" aria-label="Guided story" aria-live="polite"><div class="txt" id="storytxt"></div><div class="ctl" id="storyctl"></div></div>
     <div class="toolbar" data-for="p-abt" hidden><span class="note">Short version of docs/project-intro.md and docs/known-limits.md in the repository.</span></div>
@@ -117,6 +135,10 @@
         <div id="state"></div>
       </div>
       <div class="box" id="gantt"><canvas id="tl"></canvas></div>
+    </div>
+    <div id="p-play" class="page">
+      <div class="box" id="pviewbox"><canvas id="pview"></canvas><div id="phide" hidden>The picture shows where the wafers really are. In this round the sensors and the tracking do not agree, so it stays hidden until you have decided. The agent does not see it either.</div></div>
+      <div class="doc" id="ptext"></div>
     </div>
     <div id="p-res" class="page"><div class="doc" id="res"></div></div>
     <div id="p-abt" class="page"><div class="doc" id="abt"></div></div>
