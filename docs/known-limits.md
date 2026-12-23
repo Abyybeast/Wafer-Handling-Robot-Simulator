@@ -7,6 +7,9 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 - **The notes are written by AI.** Forty test scenarios with 44 notes, in English, one or two per run. The wording
   comes from two separate AI sessions that saw no code. No note comes from a real fab, where people use other words,
   other languages and other tools.
+- **The badly typed set is no substitute for that.** Its orders are the same AI wording with random typing errors; people make other errors. Only the 24
+  maintenance records in between were written by people. They come from heavy industry, and the authors of the data set had cleaned them. The
+  set was run once (24 of 24), and it is a copy of the second set, so it adds no independent notes.
 - **Two steps were chosen after seeing results.** Version 4 did worse than the coded rule on faults, so version
   5 gives faults back to the rule. Two errors in version 4's code were found on the test set. Both changes are in
   `docs/v4-test-plan.md`. The note scenarios were not run before the prompt was fixed.

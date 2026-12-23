@@ -329,6 +329,9 @@ each note and decides the moves while one is in force; seven rules in plain code
 | Smart rule + keyword reader | 33 of 40 | same rule | same rule |
 | AI agent, version 5 | 40 of 40 | 23 of 24, by the rule | 39 of 40, by the rule |
 
+The 24 notes of the second set, typed badly and with a real maintenance record in between ([MaintIE](https://github.com/nlp-tlp/maintie),
+MIT licence): agent 24 of 24, keyword reader 18, smart rule 5.
+
 With three deliberately bad controllers in place of the AI, 3,000 runs with faults had 318 collisions without the safety code
 and none with it (`results/stress/stress.md`).
 

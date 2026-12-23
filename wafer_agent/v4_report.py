@@ -6,7 +6,7 @@ import csv
 import json
 import statistics as st
 
-from .scenarios import NOTES, NOTES2, RANDOM, SCENARIOS
+from .scenarios import MESSY, NOTES, NOTES2, RANDOM, SCENARIOS
 from .trials import load_runs
 from .v4 import V4, load, spent, success
 from .versions import cost
@@ -127,6 +127,7 @@ def summary():
     rules = ["baseline", "smart_rule"]
     notes = _runs("notes", ["smart_rule", "keyword_rule", "v4", "v5"])
     notes2 = _runs("notes2", ["smart_rule", "keyword_rule", "v5"])
+    messy = _runs("messy", ["smart_rule", "keyword_rule", "v5"])
     rand = _runs("random", rules + ["v4", "v5"])
     test = _runs("test", rules + ["v4", "v5"])
     old = _older()
@@ -163,6 +164,18 @@ def summary():
                   "| Controller | Wafers/h |", "|---|---|", f"| Smart rule, ignores the notes | {mean('smart_rule'):.1f} |",
                   f"| Smart rule that is handed the correct orders (a limit, not a product; rerun for this table) | {handed_orders(NOTES + NOTES2):.1f} |",
                   f"| Agent v5, run 1 | {mean('v5_r1'):.1f} |", f"| Smart rule + keyword reader | {mean('keyword_rule'):.1f} |"]
+    if messy:
+        L += ["", "## The second set typed badly, with real maintenance records in between (24 scenarios)", "",
+              "The same faults, times and orders as the second set. Code made the typing errors and drew one record per scenario from "
+              "MaintIE, work orders written by technicians. Plan, committed before the run: `docs/messy-notes-plan.md`. "
+              "Version 5 ran live, once. The scenarios are pairs of the second set, so they are not added to the 40.", ""]
+        L += _table(messy, notes=True) + [""] + _by_scenario(messy, MESSY)
+        x, y, p = sign_test(*paired("messy", MESSY))
+        v = next(d for c, _, _, d in messy if c == "v5")
+        from .messy import real_lines
+        rec = [r["changes_schedule"] for d in v.values() for r in d["agent"]["readings"] if r["text"] in real_lines()]
+        L += ["", f"Only the agent succeeds: {x}. Only the keyword reader: {y}. Exact two-sided sign test: p = {p:.3f}. "
+                  f"The agent read {rec.count(False)} of the {len(rec)} real records as asking for nothing."]
     L += ["", "## Random faults (40 scenarios drawn by code, no notes)", "",
           "Version 5 makes no model call here, so its result is the smart rule's by construction.", ""]
     L += _table(rand)
@@ -184,8 +197,8 @@ def summary():
           "Scenarios where a controller other than the simple rule failed:", ""]
     bad = [s for s in SCENARIOS if any(not success(r[s.id]) for c, _, r, _ in test if c != "baseline")]
     L += _by_scenario(test, bad)
-    live = [*V4.glob("*_v4_*/detail.json"), *V4.glob("notes2_v5_*/detail.json")]
-    usd = spent()
+    live = [*V4.glob("*_v4_*/detail.json"), *V4.glob("notes2_v5_*/detail.json"), *V4.glob("messy_v5_*/detail.json")]
+    usd = spent() + sum(stats(r, d)["usd"] for c, _, r, d in messy if c == "v5")
     calls = sum(d["answers"] for p in live
                 for d in json.loads(p.read_text(encoding="utf-8")).values())
     L += ["", f"fa = false alarm. All live runs of versions 4 and 5 together: {calls} model answers, about US${usd:.2f} (estimate from token "
@@ -196,7 +209,7 @@ def summary():
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["set", "controller", "run", "trials", "successful", "broken_orders", "false_alarms", "needed_pauses",
                     "wrong_decisions", "wafers_per_hour", "model_answers", "model_step_share_pct", "kept", "changed"])
-        for which, runs in (("notes", notes), ("notes2", notes2), ("random", rand), ("test", test)):
+        for which, runs in (("notes", notes), ("notes2", notes2), ("messy", messy), ("random", rand), ("test", test)):
             for c, k, rows, det in runs:
                 s = stats(rows, det)
                 w.writerow([which, c, k or "", s["trials"], s["ok"], s["broken"], s["alarms"], s["needed"], s["wrong"],
@@ -208,7 +221,7 @@ def summary():
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["set", "scenario", "title", "controller", "run", "successful", "done", "wafers_per_hour", "broken_orders",
                     "false_alarms", "wrong_decisions", "what_broke"])
-        for which, runs, scs in (("notes", notes, NOTES), ("notes2", notes2, NOTES2), ("random", rand, RANDOM), ("test", test, SCENARIOS)):
+        for which, runs, scs in (("notes", notes, NOTES), ("notes2", notes2, NOTES2), ("messy", messy, MESSY), ("random", rand, RANDOM), ("test", test, SCENARIOS)):
             for s in scs:
                 for c, k, rows, det in runs:
                     r = rows[s.id]

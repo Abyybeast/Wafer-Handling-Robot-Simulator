@@ -67,13 +67,15 @@ second set (Q1 to Q24) was planned after the first showed a gap of only two scen
 reader; its rules were committed before it ran. The scoring
 reads the simulator's log: which wafer ran where and when, which load lock was used first, how often a stuck wafer was
 picked. The keyword reader was written by another separate session that did not see
-the notes. Faults are tested on 24
+the notes. A third set, H1 to H24, is the second one typed badly, with a real maintenance record from the public MaintIE data in
+between; the replay has the six where the keyword reader fails. Faults are tested on 24
 fixed and 40 randomly drawn scenarios. The test plan was committed before the first run
 (<code>docs/v4-test-plan.md</code>).</p>
 <h2>Known limits</h2>
 <ul>
 <li>Simulation only. No real robot, sensor or chamber was used.</li>
-<li>The notes are written by AI, in English, one or two per run. None comes from a real fab.</li>
+<li>The notes are written by AI, in English, one or two per run. None comes from a real fab. The only lines by people are the 24
+maintenance records in the badly typed set, and they come from heavy industry.</li>
 <li>On the second note set alone the lead over the keyword reader is five scenarios to none (sign test, p = 0.062); on both sets
 seven to none (p = 0.016).</li>
 <li>Assumed times, not measured: operator response {T_OPERATOR:.0f} s, sensor recheck {T_RECHECK:.0f} s, longest
@@ -163,16 +165,20 @@ def both_sets():
 
 V4 = RES / "v4"
 SETS = (("notes_v5_r1", "agent"), ("notes_keyword_rule", "keyword_rule"), ("notes2_v5_r1", "agent"),
-        ("notes2_keyword_rule", "keyword_rule"), ("test_v5_r1", "agent"), ("test_baseline", "baseline"))
+        ("notes2_keyword_rule", "keyword_rule"), ("messy_v5_r1", "agent"), ("messy_keyword_rule", "keyword_rule"), ("test_v5_r1", "agent"), ("test_baseline", "baseline"))
 
 
 def main(argv=None):
-    from .scenarios import NOTES, NOTES2, SCENARIOS
+    from .scenarios import MESSY, NOTES, NOTES2, SCENARIOS
     runs = {}
     for folder, pol in SETS:
         for f in sorted((V4 / folder / "runs").glob("*.json")):
             runs[f"{f.stem.split('_')[0]}|{pol}"] = json.loads(f.read_text(encoding="utf-8"))
-    noted = [s.id for s in NOTES + NOTES2]
+    with open(V4 / "trials.csv", newline="", encoding="utf-8") as fh:      # of the badly typed set: where one reader fails
+        failed = {r["scenario"] for r in csv.DictReader(fh) if r["set"] == "messy" and r["controller"] in ("v5", "keyword_rule")
+                  and r["successful"] != "1"}
+    noted = [s.id for s in NOTES + NOTES2] + [s.id for s in MESSY if s.id in failed]
+    runs = {k: r for k, r in runs.items() if k[0] != "H" or k.split("|")[0] in noted}
     order = noted + [s.id for s in SCENARIOS]
     missing = [f"{i}|{p}" for i in order for p in ("agent", "keyword_rule" if i in noted else "baseline") if f"{i}|{p}" not in runs]
     if missing:

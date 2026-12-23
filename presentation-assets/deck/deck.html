@@ -528,7 +528,7 @@ aside { display: none; }
     <div class="abs" style="left:0;top:594px;width:1728px;height:146px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
       <div class="panel" style="padding:16px 20px"><p class="t2"><b>Two sets.</b> 16 scenarios first; the gap was only two. 24 more were planned before their wording existed.</p></div>
       <div class="panel" style="padding:16px 20px"><p class="t2"><b>Right means:</b> lot done, every order kept, no wrong decision, no needless operator call.</p></div>
-      <div class="panel" style="padding:16px 20px"><p class="t2"><b>Checked:</b> 295 automated tests pass, 161 of them for the agent, the rules, the notes and the guardrail.</p></div>
+      <div class="panel" style="padding:16px 20px"><p class="t2"><b>Checked:</b> 297 automated tests pass, 163 of them for the agent, the rules, the notes and the guardrail.</p></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">docs/v4-test-plan.md (commits 07eab65, 2d8db47) · wafer_agent/scenarios.py, notes.py · tests/</p><p class="pg"></p></div>
@@ -546,11 +546,11 @@ aside { display: none; }
     <div class="abs" style="left:1220px;top:0;width:508px;height:740px;display:flex;flex-direction:column;gap:16px">
       <div class="panel fill" style="padding:18px 24px;flex:1"><p class="big">40 : 33 : 11</p><p class="t2">note scenarios done right: agent, keyword reader, rule without a reader</p></div>
       <div class="panel fill" style="padding:18px 24px;flex:1"><p class="big">7 : 0</p><p class="t2">scenarios only the agent passes, against only the keyword reader; sign test p = 0.016</p></div>
-      <div class="panel fill" style="padding:18px 24px;flex:1"><p class="big">0</p><p class="t2">wrong decisions and no needless operator call by the agent on notes</p></div>
+      <div class="panel fill" style="padding:18px 24px;flex:1"><p class="big">24 of 24</p><p class="t2">second set again, typed badly, with real maintenance records in between; keyword reader 18</p></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/v4/compare.md, compare.csv · figures/fig_success_all.png</p><p class="pg"></p></div>
-  <aside>The result. On 40 scenarios with notes, the agent did 40 right, the keyword reader 33, and the rule that cannot read 11. Seven scenarios separate the agent from the keyword reader, and all seven go to the agent; with an exact sign test that is p equal to 0.016. On machine faults, the two groups on the right, the agent and the smart rule score the same, 23 of 24 and 39 of 40. That is by design: without a note the AI is not asked at all.</aside>
+  <aside>The result. On 40 scenarios with notes, the agent did 40 right, the keyword reader 33, and the rule that cannot read 11. Seven scenarios separate the agent from the keyword reader, and all seven go to the agent; with an exact sign test that is p equal to 0.016. On machine faults, the two groups on the right, the agent and the smart rule score the same, 23 of 24 and 39 of 40. That is by design: without a note the AI is not asked at all. I also gave the second set again with typing errors, and with real maintenance records from a public data set in between. The agent did all 24 right, the keyword reader 18.</aside>
 </section>
 
 <!-- 15 SEVEN -->
@@ -626,7 +626,7 @@ aside { display: none; }
         <li><b>The second set came later.</b> It was planned after the first gap was only two. On it alone: 5 to 0, p = 0.062.</li>
         <li><b>The prompt is not blind.</b> It was written in the session that had read the first 16 notes, though it quotes none.</li>
         <li><b>New faults need work.</b> Four kinds at first sight: 21 of 32. After one added rule: 96 of 100 new runs. A fifth kind is untested.</li>
-        <li><b>One model, one setting:</b> Claude Opus 5.5, low effort. The second set ran once.</li>
+        <li><b>One model, one setting:</b> Claude Opus 5.5, low effort. The second set and its badly typed copy ran once each.</li>
       </ul>
     </div>
   </div>
@@ -690,7 +690,7 @@ aside { display: none; }
       <div class="card fill" style="padding:16px 20px;border-color:var(--acc)">
         <div><p class="chip">Done · simulation</p>
         <img src="../screenshots/v5_note_W2_page.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:cover;background:#f0f0f0;border-radius:8px;border:1px solid var(--line)"></div>
-        <ul class="dots"><li>Simulator, rule, agent and guardrail; 104 scenarios</li><li>Replay demo and 3D showcase, no login</li><li>A SECS/GEM host console already talks to the simulator</li></ul>
+        <ul class="dots"><li>Simulator, rule, agent and guardrail; 128 scenarios</li><li>Replay demo and 3D showcase, no login</li><li>A SECS/GEM host console already talks to the simulator</li></ul>
         <p class="k">Checked: 297 tests pass; every number has its source file.</p>
       </div>
       <div class="card fill" style="padding:16px 20px">
@@ -728,7 +728,7 @@ aside { display: none; }
     <p class="abs t2" style="left:0;top:460px;width:400px">Solo entry. I approved every plan and budget. Claude Code wrote the code and tests.</p>
     <div class="abs fill" style="left:450px;top:0;width:640px;height:540px">
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">1</p><div><p class="h" style="font-size:24px">Start page and guided story</p><p class="k">One minute: a note, a changed move, a refusal. No login.</p></div></div>
-      <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">You decide, and the replay</p><p class="k">Pick the robot's move, then compare with the AI. 64 scenarios to replay.</p></div></div>
+      <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">You decide, and the replay</p><p class="k">Pick the robot's move, then compare with the AI. 70 scenarios to replay.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">3</p><div><p class="h" style="font-size:24px">3D showcase</p><p class="k">The tool in an illustrative fab bay; every number sourced.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">4</p><div><p class="mono" style="font-size:23px;color:var(--ink)">python -m wafer_agent.live --note "60: ..."</p><p class="k">Type your own note. Runs on your machine with your own key.</p></div></div>
     </div>

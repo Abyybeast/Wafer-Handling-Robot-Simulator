@@ -65,7 +65,7 @@ nothing can still be cooking in there when we crack it."
 - The test plan, `docs/v4-test-plan.md`, was committed before the first version-4 run (commit 07eab65), the part on the
   second note set before that set was run (commit 2d8db47). It also says what
   I expected and what would count as a failure.
-- 295 automated tests in the repository, 161 of them for the agent, the rules, the notes and the guardrail.
+- 297 automated tests in the repository, 163 of them for the agent, the rules, the notes and the guardrail.
 
 ## Results of the final agent
 
@@ -78,6 +78,9 @@ Source: `results/v4/compare.md`.
 | Smart rule + keyword reader | 14 of 16 | 19 of 24 | 33 of 40 | same rule | same rule |
 | AI agent, version 5 | 16 of 16 | 24 of 24 | **40 of 40** | 23 of 24 (by the rule) | 39 of 40 (by the rule) |
 
+- **Badly typed notes.** The second set again with typing errors made by code, and one real maintenance record per scenario from the public
+  MaintIE data (work orders written by technicians): agent 24 of 24, keyword reader 18, smart rule 5. The agent read all 24 records as
+  asking for nothing. Plan, committed before the run: `docs/messy-notes-plan.md`.
 - The agent ran three times on the first set (16 of 16 each time) and once on the second.
 - Seven scenarios separate the agent from the keyword reader, and in all seven only the agent succeeds (exact two-sided
   sign test, p = 0.016). On the second set alone it is five to none, p = 0.062.
@@ -127,7 +130,7 @@ The older results are kept in `results/results.md`, `results/trials.md` and `res
 
 ## Known limits
 
-Simulation only. The notes are written by AI, in English; none comes from a real fab. The step from version 4 to 5 was
+Simulation only. The notes are written by AI, in English; none comes from a real fab. The 24 real maintenance records come from heavy industry. The step from version 4 to 5 was
 chosen after seeing results. The smart rule was written with the fault kinds known. Four new
 kinds took one more rule (21 of 32 before, 96 of 100 new runs after), and a fifth would too. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
 
@@ -137,7 +140,7 @@ Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robo
 
 - Guided story (`agent.html#story`): the W2 note, how the agent plans around it, what the rule does, and an unsafe note.
 - You decide (`agent.html#play`): read a note, pick the robot's move, see what it leads to, compare with the AI. Six rounds.
-- Replay (`agent.html`): 64 recorded scenarios with the agent and a rule side by side: every note, every decision with
+- Replay (`agent.html`): 70 recorded scenarios with the agent and a rule side by side: every note, every decision with
   its reason.
 - 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and
   its source. It replays an earlier agent version.

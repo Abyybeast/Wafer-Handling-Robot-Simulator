@@ -4,7 +4,8 @@
   python -m wafer_agent.v4 run notes v4 --k 0 --replay    the same run from its recorded answers, no API call
   python -m wafer_agent.v4 run notes v5 --k 1      version 5 on the answers recorded for version 4, no API call
   python -m wafer_agent.v4 run notes2 v5 --k 1     version 5 live on the second note set (add --replay for no API call)
-  python -m wafer_agent.v4 rules                   the three sets with the three non-AI rules, no API call
+  python -m wafer_agent.v4 run messy v5 --k 1      version 5 live on the badly typed set (docs/messy-notes-plan.md)
+  python -m wafer_agent.v4 rules                   all sets with the three non-AI rules, no API call
   python -m wafer_agent.v4 recordings              make the recordings the replay page needs, no API call
   python -m wafer_agent.v4 summary                 results/v4/compare.md, compare.csv and trials.csv, no API call
 
@@ -170,11 +171,11 @@ if __name__ == "__main__":
             ap.error("run needs a set and a controller")
         run(a.set, a.controller, a.k, a.replay)
     elif a.cmd == "recordings":
-        for which, c in (("notes", "v5"), ("notes", "keyword_rule"), ("notes2", "v5"), ("notes2", "keyword_rule"),
+        for which, c in (("notes", "v5"), ("notes", "keyword_rule"), ("notes2", "v5"), ("notes2", "keyword_rule"), ("messy", "v5"), ("messy", "keyword_rule"),
                          ("test", "v5"), ("test", "baseline")):
             run(which, c, 1, replay=True, quiet=True)
     elif a.cmd == "rules":
-        for which in ("test", "random", "notes", "notes2"):
+        for which in ("test", "random", "notes", "notes2", "messy"):
             for c in RULES:
                 run(which, c, quiet=True)
     else:

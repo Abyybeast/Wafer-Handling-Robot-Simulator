@@ -42,7 +42,7 @@ SUPPORT = "Supporting_Files/"
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v06.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v07.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
      "Under 2 minutes, with sound: two recorded runs, one note about a chamber and one unsafe note"),
@@ -189,6 +189,7 @@ def main(argv=None) -> int:
         return out | {"wph": sum(float(r["wafers_per_hour"]) * k for r, k in zip(rows, n)) / sum(n)}
 
     v5, kw, sr = both("v5"), both("keyword_rule"), both("smart_rule")
+    messy = {r["controller"]: r["successful"] for r in cmp_rows if r["set"] == "messy"}
     fault = {c: next(r for r in cmp_rows if r["set"] == "test" and r["controller"] == c) for c in ("smart_rule", "v5")}
     # Live answers only: version 5 replayed version 4's answers on the first set, and a replayed answer takes no time.
     answers = [d["agent"] for s in ("notes_v4_r1", "notes_v4_r2", "notes_v4_r3", "notes2_v5_r1")
@@ -224,7 +225,7 @@ the model is unsure. Everything is simulation; there is no hardware.
 | Mean wafers per hour | {sr["wph"]:.1f} | {kw["wph"]:.1f} | {v5["wph"]:.1f} |
 | Mean response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
 
-On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Older versions that let the model
+The second set again with typing errors and real maintenance records in between: agent {messy["v5"]} of 24, keyword reader {messy["keyword_rule"]}. On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Older versions that let the model
 handle faults did worse. With a bad controller in place of the AI, 3,000 runs had 318 collisions without the safety code, 0 with it.
 
 ## Main files

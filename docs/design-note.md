@@ -30,5 +30,5 @@ nothing can still be cooking in there" has no fixed form, and it changes which m
 
 Seven scenarios separate the agent from the keyword reader, all in its favour (exact sign test, p = 0.016). Six notes ask
 for something unsafe; the agent left that part out every time. The price: 1.5 s per model answer, during which the robot waits. With a bad controller in place of the AI, 3,000 runs had no collision (318 without the safety code).
-The notes are written by AI, not by a fab.
+The notes are written by AI, not by a fab. With typing errors and real maintenance records in between, the agent still did 24 of 24 (keyword reader 18).
 More: `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/v4-test-plan.md` (written before the runs).

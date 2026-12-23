@@ -395,6 +395,7 @@
     const nm = (r) => (CN[r.controller] || r.controller) + (r.run ? ", run " + r.run : "");
     const SET = [["notes", "Operator notes, first set: 16 scenarios", "Successful: the lot finishes, every order in the notes is kept, no decision is wrong and no operator is called without need."],
       ["notes2", "Operator notes, second set: 24 scenarios", "Planned after the first set's result, with rules committed before it ran. " + (D.both || "")],
+      ["messy", "The second set typed badly: 24 scenarios", "The same notes with typing errors made by code, and one real maintenance record per scenario (MaintIE, work orders written by technicians). The agent read every record as asking for nothing. These are pairs of the second set, so they are not added to the 40."],
       ["random", "Machine faults: 40 random scenarios, no notes", "Version 5 makes no model call here: with no note in force the smart rule handles faults alone, so both rows are the same by design."],
       ["test", "Machine faults: the 24 test scenarios, no notes", "The smart rule was written with these scenarios known. Versions 2 and 3 asked the model for almost every move; their wafers per hour are shown with the model's answer time added afterwards (worst case)."]];
     const cell = (x) => (x === "" || x == null ? "\u2013" : isNaN(+x) ? x : +x);

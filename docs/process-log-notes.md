@@ -545,7 +545,9 @@ Changed
   up to five times before a person is called. Plan and code were committed before the counted run.
 - Result: 96 of 100 fresh scenarios, 65 with the rule as it was, no collision. The older recordings replay with no change.
 - New note set for the AI: the 24 notes of the second set with typing errors made by code, and a place for one real maintenance
-  record per scenario (`docs/messy-notes-plan.md`). It is not run yet, because it needs the paid API.
+  record per scenario (`docs/messy-notes-plan.md`).
+- I approved the download of the records (MaintIE, public, MIT licence) and at most US$6. Result of the one run: agent 24 of 24, keyword
+  reader 18, smart rule 5. All 24 real records were read as asking for nothing. Cost about US$5.26.
 - Checks: 297 tests passed.
 
 ## Reflection (to write at the end)

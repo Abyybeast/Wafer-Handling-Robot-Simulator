@@ -40,3 +40,21 @@ python -m wafer_agent.v4 run messy keyword_rule
 python -m wafer_agent.v4 run messy smart_rule
 python -m wafer_agent.v4 run messy v5            uses the API
 ```
+
+## Result (2026-12-23)
+
+| Controller | Successful | Same notes typed cleanly (second set) |
+|---|---|---|
+| Smart rule, cannot read notes | 5 of 24 | 5 of 24 |
+| Smart rule + keyword reader | 18 of 24 | 19 of 24 |
+| **AI agent, version 5** | **24 of 24** | 24 of 24 |
+
+- Six scenarios separate the agent from the keyword reader, all in the agent's favour (exact two-sided sign test, p = 0.031). They are not
+  independent of the second set.
+- The agent read all 24 real records as asking for nothing. Its answers are in `results/v4/messy_v5_r1/detail.json`.
+- One live run, 829 calls, about US$5.26 (estimate from token counts). Nothing was changed after it, and it was not repeated.
+- The bad typing cost the keyword reader one scenario. It failed the other five with clean typing too.
+
+Data: Bikaun, French, Stewart, Liu, Hodkiewicz, "MaintIE: A Fine-Grained Annotation Schema and Benchmark for Information Extraction
+from Maintenance Short Texts", LREC-COLING 2024, https://github.com/nlp-tlp/maintie, file `data/gold_release.json`, MIT licence, downloaded on
+2026-12-23. The 24 records used are in `wafer_agent/messy_real.json`.

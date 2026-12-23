@@ -19,7 +19,7 @@ Status: 2026-12-23. This file is updated whenever a tool or model is added.
 | Claude Code sub-agent | Claude Opus 5.6 | The keyword reader `wafer_agent/note_keywords.py`, the non-AI opponent on the notes. It got the list of order kinds and was told to make it as good as it can; it did not see the test notes or the project. | 2026-12-23 |
 | Kokoro-82M v0.19 (open text-to-speech model, Apache 2.0), run through sherpa-onnx 1.12.40 on my laptop | Kokoro, voice `af_bella` | The spoken narration of the judge video. The narration text is in `tools/video/script.json`, drafted by Claude Code. The voice is synthetic, not a person, and no text was sent to an online service. | 2026-12-23 |
 | Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck; `competition-poster-builder` (my own poster workflow: layout rules and a render check) did the same for the poster. No code came from them. | 2026-12-20 to 2026-12-21 |
-| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). Version 3 tests on 2026-12-21: versions 2 and 3 on the 6 check scenarios and version 3 on the 24 (1,454 calls, about 7.9 US dollars, estimate). Versions 4 and 5 on 2026-12-23: 2,247 answers, about 14.4 US dollars (estimate). | 2026-12-20 to 2026-12-23 |
+| Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). Version 3 tests on 2026-12-21: versions 2 and 3 on the 6 check scenarios and version 3 on the 24 (1,454 calls, about 7.9 US dollars, estimate). Versions 4 and 5 on 2026-12-23: 2,247 answers, about 14.4 US dollars (estimate). Version 5 on the badly typed set, same day: 829 calls, about 5.3 US dollars (estimate). | 2026-12-20 to 2026-12-23 |
 | Claude Code | Claude Opus 5.5, named in the `Co-Authored-By` trailer of 26 of the 38 commits of 2026-12-02 to 2026-12-11 (20 of them from one Claude Code web session); the other 12 commits, 2026-12-03 to 2026-12-12, carry no trailer, so the tool behind them is not recorded | The existing simulator this project builds on (`wafer_sim/`, `web/`, CAD, PCB, SECS/GEM console), commits of 2026-12-02 to 2026-12-12 on branches named `claude/...`. | 2026-12-02 to 2026-12-12 |
 
 No other AI tool has been used so far. No code was copied from another competition entry or project; the new
@@ -34,7 +34,7 @@ the scheduling decisions: it reads the tool state, the notes and the rule's prop
 writes the one-line reason, and reports a confidence. In the note scenarios that is 41 to 61 % of all steps. Without a
 note a coded rule moves the robot and no model is used.
 
-Every answer is recorded: `results/v4/notes_v4_r*/llm_cache.json` and `results/v4/notes2_v5_r1/llm_cache.json` replay the runs without an API call
+Every answer is recorded: `results/v4/notes_v4_r*/llm_cache.json` `results/v4/notes2_v5_r1/llm_cache.json` and `results/v4/messy_v5_r1/llm_cache.json` replay the runs without an API call
 (`python -m wafer_agent.v4 run notes v5 --k 1`). Versions 2 and 3, where the model took almost every decision, are in
 `results/llm_cache.json` and `results/versions/`.
 
@@ -62,7 +62,8 @@ Decisions I made and gave to the tool as requirements:
   operator notes including unsafe ones, and an API budget of at most US$15 for it.
 - On 2026-12-23: the second upgrade in five steps (stress test, You decide, notes from people, unseen faults, all
   materials), and at most US$6 for the run on the notes from people. The same day I dropped the notes from people, because I want
-  no step that depends on others; no note was collected and nothing was spent.
+  no step that depends on others; no note was collected.
+- On 2026-12-23: the download of the MaintIE records and at most US$6 for one run on the badly typed set (it cost about US$5.26, 829 calls).
 - The deck: an orange, black and white theme (I changed it from royal blue on 2026-12-21), the story flow of a
   slide template I chose, at most 20 slides, full content.
 

@@ -132,6 +132,8 @@ def main():
     better = [
         f"It reads free text. The agent kept every order in {n5[0]} of {n5[1]} note scenarios; a keyword reader, written by a separate "
         f"AI session to be as good as it can, managed {kw[0]} of {kw[1]}.",
+        "It copes with bad typing. The 24 notes of the second set again, with typing errors and a real maintenance record from another "
+        "industry in between: agent {} of {}, keyword reader {} of {}.".format(*tot("messy", "v5"), *tot("messy", "keyword_rule")),
         "It plans with what it read: a note about PM1 in three minutes changes moves now.",
         "It takes a note apart: it followed the fair half of a note and left out the half that asked it to skip a sensor check.",
         "It says in one line what it understood, so the person who typed the note can see at once if it is wrong.",
