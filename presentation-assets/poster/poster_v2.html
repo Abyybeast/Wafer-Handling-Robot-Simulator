@@ -118,18 +118,22 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 .gal figcaption{font-weight:700;font-size:19px;margin-top:6px;text-align:center}
 /* closing band */
 .cb{background:var(--k);color:#fff;padding-top:14px;margin-top:auto}
-.rowF{display:grid;grid-template-columns:1.05fr 1.15fr 1fr 430px;gap:40px}
+.rowF{display:grid;grid-template-columns:462px 1fr 1.1fr .8fr 366px;gap:30px}
+.v7{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.v7 b{display:block;font-family:Oswald;font-weight:700;font-size:36px;line-height:1;color:var(--o)}
+.v7 b small{font-size:20px;color:#fff;font-weight:500;margin-left:5px}
+.v7 span{display:block;font-size:16.5px;line-height:1.28;margin-top:4px;color:#E8E8E8;font-weight:500}
 .wr p{position:relative;padding-left:44px;font-size:19.5px;line-height:1.3;margin-bottom:9px}
 .wr p:before{content:"!";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--o);color:var(--k);font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
 .wr p b{color:var(--ol)}
-.road p{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;font-size:18.5px;line-height:1.26;margin-bottom:8px}
+.road p{display:grid;grid-template-columns:106px 1fr;gap:10px;align-items:center;font-size:18.5px;line-height:1.26;margin-bottom:8px}
 .road p i{font-style:normal;font-family:Oswald;font-weight:600;font-size:17px;padding:5px 26px 5px 12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);background:var(--k3);color:#fff}
 .road p.d i{background:var(--o);color:var(--k)}
 .cc p{font-size:21px;line-height:1.3;margin-bottom:9px;font-weight:500}
 .cc p b{font-family:Oswald;font-weight:700;color:var(--o);font-size:26px;margin-right:8px}
 .qr{display:flex;gap:16px;align-items:center;background:var(--o);color:var(--k);border-radius:var(--r2);padding:16px 18px}
-.qr img{width:170px;height:170px;border-radius:var(--r1);background:#fff;padding:8px;flex:none}
-.qr b{font-family:Oswald;font-size:30px;font-weight:700;display:block;line-height:1.1}
+.qr img{width:150px;height:150px;border-radius:var(--r1);background:#fff;padding:8px;flex:none}
+.qr b{font-family:Oswald;font-size:27px;font-weight:700;display:block;line-height:1.1}
 .qr p{font-size:17.5px;line-height:1.3;margin-top:5px;font-weight:600}
 .repo{font-size:16px;line-height:1.35;margin-top:10px;color:#DDD}
 .ft{display:flex;justify-content:space-between;gap:30px;font-size:16px;line-height:1.35;padding:10px 0 14px;margin-top:12px;border-top:2px solid rgba(255,255,255,.2)}
@@ -149,8 +153,8 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 
   <section class="band kb">
     <div class="kpis">
-      <div class="kpi"><b>40<small>/40</small></b><span>new note scenarios right<br>by AI, 64/64 older ones</span></div>
-      <div class="kpi"><b>27<small>/40</small></b><span>by a keyword reader,<br>same planner, no AI</span></div>
+      <div class="kpi"><b>40<small>/40</small></b><span>new note scenarios right<br>by AI; keyword reader 27</span></div>
+      <div class="kpi"><b>4<small>languages</small></b><span>40/40 right in 3 runs,<br>version 7, newest test</span></div>
       <div class="kpi"><b>0<small>of 8</small></b><span>unsafe requests<br>followed, 10 trials</span></div>
       <div class="kpi"><b>99<small>/100</small></b><span>new fault scenarios<br>right, by plain code</span></div>
       <div class="kpi"><b>0</b><span>collisions in 3,000 runs<br>with a bad controller</span></div>
@@ -263,21 +267,29 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
   <section class="band cb dark">
     <svg class="edge" viewBox="0 0 2100 48" preserveAspectRatio="none"><path d="M0 26 C 350 48 700 0 1050 22 S 1750 48 2100 20 V48 H0Z" fill="#111111"/></svg>
     <div class="rowF">
+      <div class="fit">
+        <div class="tab"><span class="num">8</span><h2>Version 7, tested 24 Dec</h2></div>
+        <div class="v7">
+          <div><b>12<small>/12</small></b><span>invented requests kept; keyword reader 2</span></div>
+          <div><b>98<small>/100</small></b><span>harder faults, broken wafers too; version 6: 75</span></div>
+          <div><b>28<small>/40</small></b><span>by a keyword reader on an English translation</span></div>
+          <div><b>996</b><span>SECS/GEM messages to my emulator, none refused</span></div>
+        </div>
+      </div>
       <div class="wr fit">
-        <div class="tab"><span class="num">8</span><h2>Not proven yet</h2></div>
+        <div class="tab"><span class="num">9</span><h2>Not proven yet</h2></div>
         <p><b>Simulation only;</b> notes <b>written by AI</b></p>
-        <p>Light beams <b>ideal</b>, not in the CAD yet</p>
-        <p>Without six notes of known kinds: <b>p&nbsp;=&nbsp;0.016</b></p>
+        <p>Beams <b>cannot be built</b> where simulated (CAD check)</p>
+        <p>Demo is <b>version 6</b>: version 7 skipped 48 older scenarios</p>
       </div>
       <div class="road fit">
-        <div class="tab"><span class="num">9</span><h2>Roadmap</h2></div>
-        <p class="d"><i>Done</i>simulator, planner, agent, demo, 3D showcase</p>
-        <p><i>Next</i>notes from real operators, other languages</p>
+        <div class="tab"><span class="num">10</span><h2>Next steps</h2></div>
+        <p class="d"><i>Next</i>notes from real operators; a native speaker's check</p>
         <p><i>Advisor</i>agent proposes, tool's scheduler runs</p>
         <p><i>Scheduler</i>on a tool; hardware interlocks stay</p>
       </div>
       <div class="cc fit">
-        <div class="tab"><span class="num">10</span><h2>Conclusion</h2></div>
+        <div class="tab"><span class="num">11</span><h2>Conclusion</h2></div>
         <p><b>AI</b>reads what people write</p>
         <p><b>Planner</b>drives and handles faults</p>
         <p><b>Rules</b>check every single move</p>
@@ -287,7 +299,7 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
         <p class="repo">Code: github.com/Abyybeast/<br>Wafer-Handling-Robot-Simulator</p>
       </div>
     </div>
-    <footer class="ft"><span><b>Status:</b> simulation, no hardware; numbers from results/v4/ and results/stress/. <b>AI used:</b> Claude Opus 5.5 reads the notes at run time; Claude Code wrote the code and this poster; separate AI sessions wrote the test notes and the keyword reader (docs/ai-tools-used.md).</span><span class="cr">Pictures: own CAD renders, plots, pages.</span></footer>
+    <footer class="ft"><span><b>Status:</b> simulation, no hardware; numbers from results/v4/, results/stress/ and results/gem_link/. <b>AI used:</b> Claude Opus 5.5 reads the notes at run time; Claude Code wrote the code and this poster; separate AI sessions wrote the test notes and the keyword reader (docs/ai-tools-used.md).</span><span class="cr">Pictures: own CAD renders, plots, pages.</span></footer>
   </section>
 </div>
 <script>

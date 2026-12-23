@@ -515,7 +515,7 @@ aside { display: none; }
     <div class="abs" style="left:0;top:594px;width:1728px;height:146px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
       <div class="panel" style="padding:16px 20px"><p class="t2"><b>Older sets again.</b> 64 earlier note scenarios, 24 of them badly typed, ran again with the new version.</p></div>
       <div class="panel" style="padding:16px 20px"><p class="t2"><b>Right means:</b> lot done, every order kept, no wrong decision, no needless operator call.</p></div>
-      <div class="panel" style="padding:16px 20px"><p class="t2"><b>Checked:</b> 467 automated tests pass, 333 of them for the agent, planner, beams, notes and guardrail.</p></div>
+      <div class="panel" style="padding:16px 20px"><p class="t2"><b>Checked:</b> 546 automated tests pass, 412 of them for the agent, planner, beams, notes and guardrail.</p></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">docs/v6-test-plan.md (commits f49ff6a, c6b5855) · wafer_agent/scenarios.py, notes3.json · tests/</p><p class="pg"></p></div>
@@ -563,23 +563,23 @@ aside { display: none; }
 
 <!-- 16 VERSIONS -->
 <section id="versions">
-  <div class="hd"><h2 class="ttl">My first agent lost to a better rule</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
+  <div class="hd"><h2 class="ttl">Six versions, and the newest reads four languages</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
   <div class="rule"></div>
-  <p class="lead">Versions 2 to 4 asked the model about faults, and a stronger rule did better. So now the AI does one job: it reads.</p>
+  <p class="lead">My first agents lost to a better rule on faults, so the AI now only reads. Version 7 was tested on 24 December.</p>
   <div class="main">
-    <div class="abs fig" style="left:0;top:0;width:1180px;height:584px;background:#f0f0f0"><img src="../figures/fig_fault_versions.png" alt="Successful fault scenarios of 24: simple rule 12, agent v2 15 to 17, agent v3 17, agent v4 20 to 21, smart rule 23, agent v5 23, agent v6 24"></div>
-    <div class="abs panel" style="left:0;top:602px;width:1180px;height:138px;padding:16px 26px;display:flex;gap:26px;align-items:center"><p class="mid" style="white-space:nowrap">33–51 s → 3–7 s</p><p class="t2">per lot the robot stands still for the AI, version 5 against version 6 on the same three note sets. That is 6 to 12 % more wafers per hour.</p></div>
+    <div class="abs fig" style="left:0;top:0;width:1180px;height:584px;background:#f0f0f0"><img src="../figures/fig_v7_all.png" alt="Version 7, scenarios passed: English 10 of 10, Mandarin 10 of 10, Malay 10 of 10, Tamil 10 of 10, invented requests 12 of 12, harder faults 98 of 100; keyword reader on an English translation 8, 5, 9, 6 and 2; smart rule 74 and version 6 75 on the harder faults"></div>
+    <div class="abs panel" style="left:0;top:602px;width:1180px;height:138px;padding:16px 26px;display:flex;gap:26px;align-items:center"><p class="mid" style="white-space:nowrap">40 of 40, three times</p><p class="t2">scenarios with notes in English, Mandarin, Malay and Tamil. A keyword reader on an English translation passes 28 (sign test p = 0.0005).</p></div>
     <div class="abs card fill" style="left:1220px;top:0;width:508px;height:740px;padding:22px 26px">
       <p class="chip">What changed</p>
-      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">1</p><p class="t2"><b>A stronger opponent.</b> The first rule gave up after one retry; beating it proved little.</p></div>
-      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">2</p><p class="t2"><b>Honest time.</b> The robot now waits for every model answer.</p></div>
-      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">3</p><p class="t2"><b>Version 5:</b> code handles faults; the model decides while a note is in force. Right, but slow.</p></div>
-      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">4</p><p class="t2"><b>Version 6:</b> the model reads once, a planner drives, light beams back up the sensors.</p></div>
-      <p class="k">Every run of every version stays in the repository, also the ones that lost. The 24 scenarios were known when the later versions were written.</p>
+      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">1</p><p class="t2"><b>Versions 2 to 4:</b> the model handled faults. A better rule beat them, 23 of 24 against 15 to 21.</p></div>
+      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">2</p><p class="t2"><b>Version 5:</b> the model decides while a note is in force. Right, but 33 to 51 s of waiting per lot.</p></div>
+      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">3</p><p class="t2"><b>Version 6:</b> the model reads once, a planner drives. 3 to 7 s of waiting.</p></div>
+      <div style="display:flex;gap:14px;align-items:flex-start"><p class="num" style="width:44px;height:44px;font-size:20px">4</p><p class="t2"><b>Version 7:</b> any language, three more orders, and beams that see a broken wafer.</p></div>
+      <p class="k">Version 6 is still the demo: 48 older note scenarios were not run with version 7 (cost limit). Every run stays in the repository, also the ones that lost.</p>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/v4/compare.md, compare6.md, results/trials.md · docs/safety-and-versions.md</p><p class="pg"></p></div>
-  <aside>This slide is the turning point of the project. My first agent let the model pick almost every move, and it beat my first rule. But that rule was too simple. I approved a harder test: a stronger rule, still without AI. It finished 23 of 24 fault scenarios, and my agents only 15 to 21. So I stopped using AI for faults. The question became where a rule really cannot win, and the answer was language. Version 5 got every note right, but the robot stood still while the model was thinking. Version 6 asks the model once per note, and the robot waits 3 to 7 seconds per lot instead of 33 to 51.</aside>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span class="on">Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/v4/compare7.md, compare6.md, compare.md · docs/v7-test-plan.md</p><p class="pg"></p></div>
+  <aside>This slide is the path of the project. My first agents let the model handle faults, and a stronger rule without AI beat them: 23 of 24 against 15 to 21. So I stopped using AI for faults, and the question became where a rule really cannot win. The answer was language. Version 5 got every note right but the robot stood still while the model was thinking. Version 6 asks once per note. Version 7 is the newest test: notes in the four official languages of Singapore, 40 of 40 in each of three runs, while a keyword reader on an English translation passes 28. Twelve requests of kinds that a separate session invented were all kept, slowly. Version 6 is still the demo version, because 48 older scenarios were not run with version 7.</aside>
 </section>
 
 <!-- 17 LIMITS -->
@@ -604,16 +604,16 @@ aside { display: none; }
       <p class="chip r" style="align-self:flex-start">Not proven</p>
       <ul class="dots fill" style="margin-top:18px;flex:1">
         <li><b>Simulation only.</b> No real tool, no real operator. Operator time (120 s) is assumed.</li>
-        <li><b>The notes are written by AI,</b> in English, one or two per run. None comes from a real fab.</li>
-        <li><b>The light beams are ideal.</b> They see a wafer or none. A broken wafer is not modelled, and the beams are not in my CAD model yet.</li>
-        <li><b>The six notes off the list</b> are of two kinds I knew when I wrote the agent.</li>
-        <li><b>The prompt was tuned</b> on eight practice notes; each new scenario ran once.</li>
+        <li><b>The notes are written by AI.</b> None comes from a real fab, and no native speaker has read the Mandarin, Malay and Tamil ones.</li>
+        <li><b>The light beams cannot be built where my simulator has them.</b> In my CAD model the blade hides half of what they should see. A layout that fits passes 97 of 100 harder faults, not 98.</li>
+        <li><b>A request of a new kind is slow.</b> Twelve invented ones were all kept, with 95 s of waiting per lot.</li>
+        <li><b>The prompt was tuned</b> on practice notes; most scenarios ran once.</li>
         <li><b>One model, one setting:</b> Claude Opus 5.5, low effort.</li>
       </ul>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span class="on">Limits</span><span>Next</span></p><p class="fsrc">Simulation and Estimate · results/v4/compare6.md, results/stress/ · docs/known-limits.md</p><p class="pg"></p></div>
-  <aside>What does it cost? On the 40 new scenarios the agent makes about 108 wafers per hour and gets all of them right. The rule that ignores the notes makes 107 and gets 31 wrong. The robot waits about 9 seconds per run for the model, and 44 when no order fits the note. And what is not proven: this is a simulator, and the notes are written by an AI and not by people in a fab. The light beams in my model are ideal, they see a wafer or they do not; a broken wafer is not modelled, and a real tool would have to stop there. Real notes and real sensors are the next test.</aside>
+  <aside>What does it cost? On the 40 new scenarios the agent makes about 108 wafers per hour and gets all of them right. The rule that ignores the notes makes 107 and gets 31 wrong. The robot waits about 9 seconds per run for the model, and 44 when no order fits the note. And what is not proven: this is a simulator, and the notes are written by an AI and not by people in a fab. And one finding against my own design: I followed the light beams through my CAD model, and where the simulator has them they cannot be built. A layout that fits sees a little less. Real notes and real sensors are the next test.</aside>
 </section>
 
 <!-- 18 RESPONSIBLE -->
@@ -628,7 +628,7 @@ aside { display: none; }
         <ul class="dots" style="margin-top:16px">
           <li><b>At run time:</b> Claude Opus 5.5 through the Anthropic API reads each note and turns it into orders.</li>
           <li><b>Building it:</b> Claude Code (Claude Fable 5.2, Opus 5.5, Opus 5.6) wrote the agent, planner, rules, tests, pages and scripts.</li>
-          <li><b>Test notes:</b> three separate Claude Sonnet 5.6 sessions wrote the sentences; a separate Opus 5.6 session wrote the keyword reader.</li>
+          <li><b>Test notes:</b> separate Sonnet 5.6 and Opus 5.6 sessions wrote the sentences, the keyword reader and twelve invented requests.</li>
           <li><b>Earlier simulator,</b> 2–12 Dec 2026: Claude Code with Claude Opus 5.5 (named in 26 of its 38 commits).</li>
         </ul>
       </div>
@@ -637,10 +637,10 @@ aside { display: none; }
         <ul class="dots" style="margin-top:16px">
           <li>The problem, three kinds of fault, and that recovery without a person is allowed only when it is safe.</li>
           <li>A rule without AI on the same scenarios, and that cases where the agent is wrong are kept.</li>
-          <li>23 December: test against a stronger rule, add notes, also unsafe ones, report the result whatever it is. Later: change safety rule 2, with a cost limit.</li>
+          <li>23 December: a stronger rule as opponent, more notes, unsafe ones too. Later: versions 6 and 7, each with a cost limit.</li>
           <li>A demo without login and no API key in any page.</li>
         </ul>
-        <p class="k" style="margin-top:auto">Proposed by Claude Code, still for me to review: the guardrail rules, times and prompts, versions 5 and 6, and the stress test.</p>
+        <p class="k" style="margin-top:auto">Proposed by Claude Code, still for me to review: the guardrail rules, times and prompts, versions 5 to 7, and the stress test.</p>
       </div>
       <div class="card fill" style="padding:20px 24px;justify-content:flex-start;border-color:var(--acc)">
         <p class="chip" style="align-self:flex-start">Safeguards</p>
@@ -672,13 +672,13 @@ aside { display: none; }
       <div class="card fill" style="padding:16px 20px;border-color:var(--acc)">
         <div><p class="chip">Done · simulation</p>
         <img src="../screenshots/v6_note_K29_page.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:contain;background:#f0f0f0;border-radius:8px;border:1px solid var(--line)"></div>
-        <ul class="dots"><li>Simulator, planner, agent and guardrail; 268 test scenarios</li><li>Replay demo and 3D showcase, no login</li><li>A SECS/GEM host console already talks to the simulator</li></ul>
-        <p class="k">Checked: 467 tests pass; every number has its source file.</p>
+        <ul class="dots"><li>Simulator, planner, agent and guardrail; 420 test scenarios</li><li>Replay, Break it yourself and 3D showcase, no login</li><li>Notes and orders already run over SECS/GEM, on my emulator</li></ul>
+        <p class="k">Checked: 546 tests pass; every number has its source file.</p>
       </div>
       <div class="card fill" style="padding:16px 20px">
         <div><p class="chip o">Planned</p>
         <img src="../figures/fig_success_all.png" alt="Chart of successful scenarios" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:contain;background:#f0f0f0;border-radius:8px;border:1px solid var(--line)"></div>
-        <ul class="dots"><li>Notes from people who work with such tools, not from an AI</li><li>Other languages than English</li><li>Light beams in the CAD model, and a broken wafer in the simulator</li></ul>
+        <ul class="dots"><li>Notes from people who work with such tools, not from an AI</li><li>A native speaker reads the Mandarin, Malay and Tamil notes</li><li>Move the light beams to the place that fits the CAD model</li></ul>
         <p class="k">Why: this is what today's test cannot show.</p>
       </div>
       <div class="card fill" style="padding:16px 20px">
@@ -695,8 +695,8 @@ aside { display: none; }
       </div>
     </div>
   </div>
-  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/known-limits.md · wafer_gem/console/ · plan, not results</p><p class="pg"></p></div>
-  <aside>How would this reach a real tool? Not by replacing the safety system; the hardware interlocks stay. The next test is notes from people who really work with such tools, because mine were written by an AI. Then advisor mode: the agent reads the note, says what it understood and proposes moves, while the existing scheduler runs. Engineers compare the two logs. The project already has a host console for this simulator that speaks the standard equipment interface, so the same agent could watch a tool through it.</aside>
+  <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/known-limits.md · results/gem_link/link.md · plan, not results</p><p class="pg"></p></div>
+  <aside>How would this reach a real tool? Not by replacing the safety system; the hardware interlocks stay. The next test is notes from people who really work with such tools, because mine were written by an AI. Then advisor mode: the agent reads the note, says what it understood and proposes moves, while the existing scheduler runs. Engineers compare the two logs. The notes and the orders already travel over the standard equipment interface, SECS/GEM, on my own emulator, so the same agent could watch a tool through it.</aside>
 </section>
 
 <!-- 20 ABOUT -->
@@ -710,7 +710,7 @@ aside { display: none; }
     <p class="abs t2" style="left:0;top:460px;width:400px">Solo entry. I approved every plan and budget. Claude Code wrote the code and tests.</p>
     <div class="abs fill" style="left:450px;top:0;width:640px;height:540px">
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">1</p><div><p class="h" style="font-size:24px">Start page and guided story</p><p class="k">One minute: a note, its correction, a refusal, a broken sensor. No login.</p></div></div>
-      <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">You decide, and the replay</p><p class="k">Pick the robot's move, then compare with the AI. 126 scenarios to replay.</p></div></div>
+      <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">You decide, Break it yourself, replay</p><p class="k">Pick the robot's move, or break a sensor and run version 7 in your browser. 126 scenarios to replay.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">3</p><div><p class="h" style="font-size:24px">3D showcase</p><p class="k">The tool in an illustrative fab bay; every number sourced.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">4</p><div><p class="mono" style="font-size:23px;color:var(--ink)">python -m wafer_agent.live --note "60: ..."</p><p class="k">Type your own note. Runs on your machine with your own key.</p></div></div>
     </div>
@@ -722,7 +722,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/index.html, docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>
-  <aside>To close: the demo opens in any browser without login. The guided story takes a minute. On the You decide page you read the note and pick the move yourself. And anyone with their own key can type a note in their own words and watch what the agent makes of it. Thank you.</aside>
+  <aside>To close: the demo opens in any browser without login. The guided story takes a minute. On the You decide page you read the note and pick the move yourself, and on Break it yourself you break a sensor or a wafer and watch version 7 deal with it. And anyone with their own key can type a note in their own words and watch what the agent makes of it. Thank you.</aside>
 </section>
 </body>
 </html>

@@ -1,6 +1,6 @@
-"""Figures about the final agent (version 6) for the deck and the poster, MATLAB look, text large enough for a slide.
-Reads results/v4/ only; no model is called.   Usage: python tools/presentation/note_figures.py
-Writes presentation-assets/figures/fig_note_timeline_K29, fig_success_all, fig_wait and fig_fault_versions (PNG and SVG)."""
+"""Figures about agent versions 6 and 7 for the deck and the poster, MATLAB look, text large enough for a slide.
+Reads results/v4/ only; no model is called.   Usage: python tools/presentation/note_figures.py [--v7]
+Writes presentation-assets/figures/fig_note_timeline_K29, fig_success_all, fig_wait, fig_fault_versions and fig_v7_all (PNG and SVG)."""
 import csv
 import json
 import sys
@@ -129,6 +129,35 @@ def fault_versions(t):
     save(fig, "fig_fault_versions")
 
 
+def v7_all(V):
+    """Version 7 on the notes in four languages, the invented requests and the harder faults (wafer_agent.v7_report.page7)."""
+    LIGHT, ORANGE = "#4DBEEE", "#D95319"
+    T, E, F = V["t"], V["e"], V["faults"]["faults7"]
+    lab = {"plan_rule7": "Planner alone, cannot read", "plan_keyword7": "Planner + keyword reader", "plan_keyword7_en": "Keyword reader on an English translation",
+           "v7": "AI agent, version 7", "smart_rule": "Smart rule (faults)", "plan_rule": "Version 6 (faults)"}
+    col = {"plan_rule7": BLUE, "plan_keyword7": GREEN, "plan_keyword7_en": LIGHT, "v7": ORANGE, "smart_rule": GREY, "plan_rule": PURPLE}
+    who = ("plan_rule7", "plan_keyword7", "plan_keyword7_en", "v7")
+    groups = [(("Mandarin" if l == "Mandarin Chinese" else l) + "\n10 scenarios", [(c, (T[c]["lang"][l], 10)) for c in who]) for l in ("English", "Mandarin Chinese", "Malay", "Tamil")]
+    groups.append(("Invented requests\n12 scenarios", [(c, (E[c]["ok"], E[c]["n"])) for c in who]))
+    groups.append(("Harder faults\n100, no AI call", [("smart_rule", (F["smart_rule"]["ok"], 100)), ("plan_rule", (F["plan_rule"]["ok"], 100)), ("v7", (F["plan_rule7"]["ok"], 100))]))
+    fig, ax = plt.subplots(figsize=(11.8, 5.84))
+    seen = set()
+    for g, (_, bars) in enumerate(groups):
+        for k, (c, (n, of)) in enumerate(bars):
+            x = g + (k - (len(bars) - 1) / 2) * 0.2
+            ax.bar(x, 100 * n / of, 0.185, color=col[c], edgecolor="#262626", linewidth=0.8, label=None if c in seen else lab[c])
+            ax.text(x, 100 * n / of + 1.5, f"{n}", ha="center", va="bottom", fontsize=15, fontweight="bold")
+            seen.add(c)
+    ax.set_xticks(range(len(groups)), [g for g, _ in groups]); ax.set_ylim(0, 112); ax.set_yticks(range(0, 101, 20)); ax.set_xlim(-0.55, len(groups) - 0.45)
+    ax.grid(axis="x", visible=False); ax.set_ylabel("Scenarios passed (%)")
+    ax.set_title("Version 7: number of scenarios passed (simulation, first run)")
+    h, l = ax.get_legend_handles_labels()
+    order = [l.index(lab[c]) for c in ("plan_rule7", "plan_keyword7", "plan_keyword7_en", "v7", "smart_rule", "plan_rule")]
+    ax.legend([h[i] for i in order], [l[i] for i in order], loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=3, fontsize=12.5, columnspacing=1.4, handlelength=1.6)
+    fig.tight_layout()
+    save(fig, "fig_v7_all")
+
+
 if __name__ == "__main__":
     sys.path.insert(0, str(RES.parent))
     plt.rcParams.update(SIZE)
@@ -138,7 +167,10 @@ if __name__ == "__main__":
     N = numbers()
     r = load("test", "plan_rule")[0].values()
     t[("test", "v6")] = [(sum(map(success, r)), len(r))]
-    note_timeline()
-    success_all(N)
-    wait(N)
-    fault_versions(t)
+    from wafer_agent.v7_report import page7
+    if "--v7" not in sys.argv:              # the four figures of version 6 are rebuilt unless only the new one is asked for
+        note_timeline()
+        success_all(N)
+        wait(N)
+        fault_versions(t)
+    v7_all(page7())
