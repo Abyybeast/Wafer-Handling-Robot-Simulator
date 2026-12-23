@@ -196,3 +196,7 @@ def test_the_written_result_is_what_the_link_gives(link):
                   "- all 12 lots of E1 to E12: 0 of 12 pass over the link, 12 of 12 passed in the counted run.",
                   "- K40: 1 of 1 pass over the link, 1 of 1 passed in the counted run."):
         assert quote in md, quote
+    plan = " ".join((al.ROOT / "docs" / "v7-test-plan.md").read_text(encoding="utf-8").split())
+    for x, lots, name in (("T", 40, "T1 to T40"), ("K", 40, "K1 to K40"), ("W", 16, "W1 to W16"), ("E", 12, "E1 to E12")):
+        line = f"| {name} | {lots} | {by(x, 'notes')} | {by(x, 'orders_sent')} | {by(x, 'accepted')} | {by(x, 'same_moves')} of {lots} | {by(x, 'ok_link')} of {lots} |"
+        assert line in plan, line

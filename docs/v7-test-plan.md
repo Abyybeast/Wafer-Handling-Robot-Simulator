@@ -164,6 +164,25 @@ delivered: the 12 check functions ran without an error on 12 planner runs each (
   The beams measured the break in 483: none was put away as good and no wafer was put onto a piece. In 12 runs it was not measured (chip too small, or no working beams at that port):
   9 were put away as good, and in 7 a wafer was put onto the piece.
 
+### Orders over SECS/GEM
+
+Added after the counted runs, with no further API call: `wafer_gem/agent_link.py` puts the reading of a note at the host and leaves the planner, the beams and the rules
+inside the tool. The tool reports a note as collection event OperatorNote (S6F11). Each order comes back as remote command NOTE_ORDER (S2F41), the tool checks it again and
+answers HCACK 4 or HCACK 3 with the parameter at fault (S2F42), and NOTE_CLOSE ends the note. The host's reader replays the model's recorded answer, which it finds only
+if the prompt it builds from the link's data is the prompt of the counted run, character for character. This runs on the project's emulator over HSMS on localhost; no
+real tool is connected. Results in `results/gem_link/link.md`:
+
+| Set | Lots | Notes | Orders sent | Accepted by the tool | Same moves as the counted run | Passed over the link |
+|---|---|---|---|---|---|---|
+| T1 to T40 | 40 | 49 | 49 | 49 | 40 of 40 | 40 of 40 |
+| K1 to K40 | 40 | 49 | 50 | 50 | 39 of 40 | 40 of 40 |
+| W1 to W16 | 16 | 17 | 12 | 12 | 16 of 16 | 16 of 16 |
+| E1 to E12 | 12 | 14 | 0 | 0 | 0 of 12 | 0 of 12 |
+
+The link carries orders, not single moves. So the 12 requests of E, which version 7 kept by choosing move by move, are not kept over the link (0 of 12), and K40, read
+with a confidence of 0.3, is closed with no order in force (it still passes, as it does for the planner alone). In tests the tool refuses an order for a chamber, wafer,
+load lock or count it does not have, an order for a note that is not open, and it puts nothing in force when the confidence sent is under 0.6.
+
 ### Cost
 
 About US$7.61 for all live runs of version 7 (estimate from token counts and list prices), US$1.23 of it for practice. That is 823 answers; the 678 counted ones took 2.5 s
@@ -181,5 +200,6 @@ as written version 6 stays the demo version until Q and H have been run with ver
 - A request of a new kind is kept, but slowly: 95 s of standing robot per lot.
 - One low confidence value sent a clear note (K40) into step-by-step mode.
 - The answers of the model were read by me, not by a native speaker of Mandarin, Malay or Tamil. The replies in those languages are not checked at all.
-- Everything is simulation.
+- Over SECS/GEM only orders are carried. A request outside the order list is not served there.
+- Everything is simulation. The SECS/GEM link runs against the project's own emulator, not a real tool.
 
