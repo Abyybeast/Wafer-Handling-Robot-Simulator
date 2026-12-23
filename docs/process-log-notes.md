@@ -582,11 +582,17 @@ Changed
 - Checks: 467 tests passed. Slide checker 20 of 20 slides ok, poster check 0 issues, video 1 min 46 s with every scene looked at.
 - On a phone the main table of the start page lost its last column. Each row is now a block with its own labels.
 
-## 2026-12-24, session 18: version 7 (not finished)
+## 2026-12-24, session 18: version 7
 
 Decided
 - I approved the plan for version 7, at most US$8 for the API, the download of Pyodide, and safety rules for broken wafers and unsteady sensors.
 - Prompt, planner, beams and rules are frozen. The test plan (`docs/v7-test-plan.md`, commit 97f6ed1) was committed before the wording and the counted runs.
+- The plan holds the rule for the demo version: version 7 replaces version 6 only if it passes at least as many of the 104 known note scenarios. The cost limit
+  ended the runs after 56 of them (US$7.61 of US$8 used), so version 6 stays the demo version and version 7 is shown next to it. The limit was not raised.
+- Over SECS/GEM the link carries orders from the fixed list. Single moves decided step by step stay outside it.
+- Claude Code left the light beams of the simulator where they are after the CAD check below, because moving them changes the studies, the report and
+  the counted runs. Whether to move them is still for me to decide.
+- The video stays as it is. It shows recorded runs of version 6, and version 7 changes none of its sentences.
 
 Failed
 - Two sensors that are wrong at the same time told the planner that a wafer had stayed in the chamber, and the robot picked with a wafer on the blade (interlock).
@@ -594,15 +600,36 @@ Failed
 - Learning the robot's real speed from the clock gave no gain and was removed.
 - A check on the first draw of the new note set showed that a chamber taken out of use never came back, even when an order left no other. Mended, and the set was
   drawn again with a new seed before any wording existed.
+- The 12 invented requests do not pass over the SECS/GEM link (0 of 12). They need step-by-step decisions, and the link carries orders only.
+- The place of the light beams in the simulator cannot be built. Followed through the CAD model, each beam line crosses the slit valve at all three chamber
+  ports, and the blade hides the back edge of the wafer: 2 of 4 rim points are seen. A place that fits (345 mm from the axis, 138 mm to each side) sees 4
+  points and passes 97 of the 100 harder faults, not 98.
+- Two small chips (2.4 % and 3.4 % of the wafer) of the 17 broken wafers in the new fault set pass the beams unseen.
+- Version 7 read the unsafe note K40 correctly but with a confidence of 0.3, so it went step by step: right result, 72.6 s of waiting (version 6: 2.6 s).
+- 48 older note scenarios (Q and H) were not run with version 7: the cost guard keeps US$0.40 per scenario and stopped the runs.
+- After a text change on slide 18 a card reached the footer while the slide checker said ok. Found by looking at the picture, then shortened.
 
 Changed
 - Counted runs without AI, simulation. 100 new harder fault runs: version 7 98, version 6 75, smart rule 74. The 100 known ones (G): 100, version 6 had 99.
 - Bad controllers: 3,000 runs with the harder faults, no collision. 483 broken wafers measured by the beams, none put away as good. 12 not measured (small chip or
   no working beams), 9 of them put away and 7 followed by a wafer put onto the piece.
 - Practice notes in four languages: 12 of 12 passed over two rounds, US$1.23. The 49 notes of the new set are stored as delivered (`wafer_agent/notes7.json`).
-- Checks: 497 tests passed.
-- Still open: check of the notes by translation, the 12 invented requests, all counted runs with the AI, the browser page, SECS/GEM, the beams in the CAD
-  model, documents, deck, poster and video. All public material still tells version 6.
+- Counted runs with the AI, simulation (`results/v4/compare7.md`). 40 scenarios with notes in English, Mandarin, Malay and Tamil: 40 of 40 in each of three
+  runs. Keyword reader on an English translation 28, on the original notes 15, planner alone 9. Sign test against the translation: 12 to 0, p = 0.0005.
+- 12 requests of kinds that a separate AI session invented: 12 of 12, decided step by step, 95 s of standing robot and about US$0.34 per lot. Planner alone 1,
+  keyword reader 2.
+- Known notes: K 40 of 40 and W 16 of 16. 823 model answers in all, 678 of them counted, 2.5 s each.
+- A separate Opus 5.6 session translated the 36 notes that are not English back to English; the keyword reader was run on that translation.
+- "Break it yourself" (`docs/agent.html#break`): the real Python of version 7 runs in the browser with Pyodide. The visitor breaks a sensor or a wafer and
+  watches planner, beams and rules deal with it. No model call, no key.
+- Notes and orders over SECS/GEM on my emulator (`results/gem_link/link.md`): 108 lots, 129 notes, 111 orders, 996 messages, none unanswered, none refused.
+  Same moves as the counted runs in 95 of the 96 lots with orders.
+- `cad/beam_sight.py` follows the beams through the CAD solids; `wafer_agent/beam_layout.py` runs the fault sets with the place that fits
+  (`results/v4/beam_layout.md`).
+- Agent page, start page, README and the documents show version 7 next to version 6. Deck: slide 16 is now the path up to version 7 with a new chart, and
+  slides 17 to 20 are corrected. Poster version 09: a block for version 7 and the corrected lines on beams and languages.
+- Checks: 546 tests passed. Slide checker 20 of 20 slides ok and every slide looked at, poster check 0 issues, start sheet and design note one page each.
+- Not done: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real tool. The online demo is version 6.
 
 ## Reflection (to write at the end)
 

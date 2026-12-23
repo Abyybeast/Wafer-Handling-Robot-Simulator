@@ -33,6 +33,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from wafer_agent.v6_report import numbers  # noqa: E402
+from wafer_agent.v7_report import page7  # noqa: E402
 
 PACKAGE = "Wafer_Robot_AI_Agent_YAI_2026-27"
 MARKER = ".made_by_make_submission"
@@ -44,7 +45,7 @@ SUPPORT = "Supporting_Files/"
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v08.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v09.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
      "Under 2 minutes, with sound: two recorded runs, a note with its correction and an unsafe note"),
@@ -54,9 +55,10 @@ DOCS = [
     ("docs/project-intro.md", "4_Project_Intro.pdf", "Problem, what the AI does, test method, results"),
     ("docs/design-note.md", "5_Design_Note.pdf", "One page: inputs, decision, outputs, and why a rule alone is not enough"),
     ("docs/process-log-notes.md", "6_Process_Log.pdf", "Dated process log and reflection"),
-    ("docs/v6-test-plan.md", SUPPORT + "Test_Plan.pdf", "Test plan of the final agent, version 6, written before the new test notes existed, and its result"),
-    ("results/v4/compare6.md", SUPPORT + "Results.pdf", "Version 6 against version 5 and the controllers without AI: success, speed, faults"),
-    ("results/stress/beams.md + results/stress/stress.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI, 3,000 runs with version 6 and 3,000 with version 5"),
+    ("docs/v6-test-plan.md + docs/v7-test-plan.md", SUPPORT + "Test_Plans.pdf", "Test plans of versions 6 and 7, each written before its test notes existed, and the results"),
+    ("results/v4/compare6.md + results/v4/compare7.md + results/gem_link/link.md + results/v4/beam_layout.md", SUPPORT + "Results.pdf",
+     "Versions 6 and 7 against the controllers without AI; orders over SECS/GEM; the light beams against the CAD model"),
+    ("results/stress/beams.md + results/stress/stress.md + results/stress/hard.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI: 3,000 runs each with versions 7, 6 and 5"),
     ("results/v4/compare.md + results/trials.md", SUPPORT + "Earlier_Results_v2_to_v5.pdf", "Versions 2 to 5: every run, and why the AI no longer handles faults"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
     ("docs/known-limits.md", SUPPORT + "Known_Limits.pdf", "Limits and assumptions"),
@@ -74,7 +76,8 @@ REFLECTION = re.compile(r"\(to write at the end\)")
 SCAN = [("presentation-assets/deck/deck.html", PLACEHOLDER), ("docs/ai-tools-used.md", PLACEHOLDER),
         ("docs/project-intro.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
         ("docs/design-note.md", PLACEHOLDER), ("docs/safety-and-versions.md", PLACEHOLDER),
-        ("docs/v6-test-plan.md", PLACEHOLDER), ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
+        ("docs/v6-test-plan.md", PLACEHOLDER), ("docs/v7-test-plan.md", PLACEHOLDER),
+        ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
         ("docs/process-log-notes.md", REFLECTION)]
 
 CSS = """
@@ -186,7 +189,9 @@ def main(argv=None) -> int:
         list(ex.map(lambda d: md_to_pdf(PAGE_BREAK.join((REPO / s).read_text(encoding="utf-8") for s in parts(d[0])), f"Source: {d[0]}, ", pkg / d[1],
                                         chrome, stamp), DOCS))
 
-    n6 = numbers()
+    n6, n7 = numbers(), page7()
+    t7, e7, d7 = n7["t"], n7["e"], n7["demo"]
+    assert all(r["ok"] == r["n"] == 40 for r in n7["t_runs"]), "a run of the version 7 language test did not pass 40 of 40"
 
     def new_notes(folder: str) -> dict:
         """One controller on the 40 new note scenarios: totals over its recorded runs."""
@@ -204,7 +209,7 @@ def main(argv=None) -> int:
     def listing(prefix: str) -> str:
         return "\n".join(f"| {n.removeprefix(SUPPORT)} | {w} |" for _, n, w in FILES + DOCS if n.startswith(SUPPORT) == bool(prefix))
 
-    start = f"""<style>h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 3pt 0; }} .src {{ margin-top: 3pt; padding-top: 3pt; }}</style>
+    start = f"""<style>body {{ font-size: 10pt; line-height: 1.36; }} h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 3pt 0; }} .src {{ margin-top: 3pt; padding-top: 3pt; }}</style>
 
 # Wafer Robot + AI Agent
 
@@ -231,6 +236,10 @@ the state is unsafe or the model is unsure. Everything is simulation; there is n
 
 On 64 older note scenarios: agent {older["v6"]}, planner with keyword reader {older["plan_keyword"]}. On 100 new machine-fault scenarios the agent's planner and
 light beams get {flt["plan_rule"]["ok"]} right, my earlier rule {flt["smart_rule"]["ok"]}. A bad controller in place of the AI: no collision in 3,000 runs.
+
+**Version 7, tested 2026-12-24 next to the demo version (version 6):** notes in English, Mandarin, Malay and Tamil, {t7["v7"]["ok"]} of 40 in each
+of {len(n7["t_runs"])} runs (keyword reader on an English translation: {t7["plan_keyword7_en"]["ok"]}); {e7["v7"]["ok"]} of {e7["v7"]["n"]} invented kinds of request; {d7["c7"]} of 100 harder faults (version 6: {d7["c6"]}).
+Version 6 stays the demo version: {d7["known_all"] - d7["known_run"]} of the {d7["known_all"]} older note scenarios were not run with version 7.
 
 ## Main files
 
