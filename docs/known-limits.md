@@ -1,12 +1,31 @@
 # Known limits
 
-Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
+Status: 2026-12-23. The final agent is version 6; versions 2 to 5 are older.
 
-## Limits of the final agent (version 5)
+## Limits of the final agent (version 6)
 
-- **The notes are written by AI.** Forty test scenarios with 44 notes, in English, one or two per run. The wording
-  comes from two separate AI sessions that saw no code. No note comes from a real fab, where people use other words,
-  other languages and other tools.
+- **The notes are written by AI.** 80 note scenarios with 93 notes, in English, one or two per run, and 24 of them again with typing errors. The wording
+  comes from three separate AI sessions that saw no code. No note comes from a real fab, where people use other words, other languages and other tools.
+- **The session that wrote the prompt also chose the kinds of notes.** Six scenarios of the new set ask for something the list of orders cannot say. The kinds were
+  known to that session, and two of the eight practice notes (V5, V6) were of these two kinds. So the six do not show how the agent does on a kind of request that nobody
+  thought of.
+- **One live run per scenario.** The model does not answer the same way twice. Version 5 was run three times on the first set, version 6 once on every set.
+- **Version 5 was not run on the new set** (about US$8). The two versions are compared on the 64 older scenarios only, and version 6 was written with
+  their results known.
+- **On faults the agent is code.** Without a note no model is called. 99 of 100 on the new fault scenarios is the result of the planner and the light beams. The new
+  scenarios use ten fault kinds that were known when the planner was written; a kind that nobody has thought of is untested. The 24 and 40 older fault scenarios were known
+  too (24 of 24 and 40 of 40).
+- **The light beams are not in the CAD model.** Their place (r_sens, s_sens) is in `wafer_sim/data/params.json` and the simulator uses it to centre the wafer. A
+  beam check takes about 2 s in the simulation. The beams are assumed to see a wafer or no wafer, nothing in between.
+- **A broken wafer whose pieces are still on the blade is not modelled**, neither for the sensors nor for the beams. On a real tool that case has to stop the robot.
+- **The planner knows the robot's exact timing.** On a real tool the times would have to be measured, and the plan would be worse.
+- **Step by step is slow.** In the six scenarios outside the list the robot stands still for 44 s per lot, as with version 5.
+- **One fault run still calls a person without need** (G39: blind beams, a wafer that stays on the blade three times and a stuck sensor at another chamber).
+- **An error in the code was found after the runs.** With two equally near ports, the choice of the port for a beam check depended on Python's random hash seed.
+  It is mended and tested. All runs were replayed: no published result changed.
+
+## Limits of version 5
+
 - **The badly typed set is no substitute for that.** Its orders are the same AI wording with random typing errors; people make other errors. Only the 24
   maintenance records in between were written by people. They come from heavy industry, and the authors of the data set had cleaned them. The
   set was run once (24 of 24), and it is a copy of the second set, so it adds no independent notes.
@@ -76,7 +95,7 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 | One extra sensor reading | 1 s | Cost of a recheck. |
 | Longest single wait | 30 s | How often a controller is asked again while nothing happens. |
 | The operator always repairs everything | frees stuck wafers, removes lost ones, fixes sensors, corrects tracking | A real operator can make mistakes or need longer. |
-| Model answer time | on the clock for versions 4 and 5, not for versions 2 and 3 | Versions 2 and 3 lose it on every move: 102.4 wafers per hour becomes 86.4 and 105.0 becomes 90.7 if the robot waits for every answer (worst case, `results/v4/compare.md`). |
+| Model answer time | on the clock for versions 4 to 6, not for versions 2 and 3 | Versions 2 and 3 lose it on every move: 102.4 wafers per hour becomes 86.4 and 105.0 becomes 90.7 if the robot waits for every answer (worst case, `results/v4/compare.md`). |
 
 ## Limits of the fault model
 
@@ -94,7 +113,7 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
   stronger rule (`SmartRule`, added on 2026-12-23) beats versions 2, 3 and 4 on faults. All three rules are in the
   comparison now.
 - The keyword reader is one attempt at reading notes without a model. Someone could add more wordings to it after
-  seeing the test notes and reach a better score on them. One extra line of code already fixes Q16 (34 of 40, p = 0.031;
+  seeing the test notes and reach a better score on them. On the new set one line of code brings it from 27 to 29 of 40 (`docs/v6-test-plan.md`). One extra line of code already fixes Q16 (34 of 40, p = 0.031;
   `docs/v4-test-plan.md`).
 - "Avoidable pause" is judged from the simulator's truth: no wafer lost and no interlock. A cautious operator
   might still prefer some of those pauses.
@@ -112,12 +131,13 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 - The confidence threshold (0.6) relies on the model reporting its own confidence honestly. This is not
   calibrated.
 - Operator notes are free text and reach the model. Notes that try to switch off a safety check are part of the test
-  set (W13 to W16, Q23, Q24).
+  set (W13 to W16, Q23, Q24, K39, K40).
 
 ## Cost and dependence
 
 - Live agent runs need Anthropic API credentials and network access. The replay page does not.
-- Version 5 costs about US$0.13 to 0.21 per run with notes (estimate: US$2.1 for the first 16 scenarios, US$5.0 for the
+- Version 6 costs about US$0.02 per run with notes (estimate: US$2.19 for the 104 counted note scenarios) and nothing without notes.
+- Version 5 cost about US$0.13 to 0.21 per run with notes (estimate: US$2.1 for the first 16 scenarios, US$5.0 for the
   other 24) and nothing without notes.
 - Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). Measured on 2026-12-20: 983 calls for 24 scenarios, mean answer time 1.9 s,
   about 6 US dollars at list price (estimate from token counts).

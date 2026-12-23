@@ -7,7 +7,7 @@ practice notes (V1 to V8, `DEV6` in `wafer_agent/scenarios.py`) and is frozen wi
 
 Version 5 is right on all 64 note scenarios so far, but it has two weak points.
 
-1. **The robot waits for the model.** While a note is in force the model decides almost every step. Per lot the robot stands still for 34 s
+1. **The robot waits for the model.** While a note is in force the model decides almost every step. Per lot the robot stands still for 33 s
    (first note set), 48 s (second) and 51 s (badly typed). The lots with notes are slower than with the keyword reader.
 2. **A blade sensor that is broken for good needs a person.** All six fault runs that still count as failed (B3, R22, F57, F59, F62, F67) have
    that cause: the robot may not move when it cannot tell whether it carries a wafer.
@@ -113,3 +113,10 @@ The wording has 49 notes (K1 to K40, nine scenarios have two), all used as deliv
 - **Cost:** about US$2.92 for all live runs of version 6 (estimate from token counts), US$0.73 of it for practice. That is 412 answers; the 319 counted ones took 2.1 s each on average.
 
 Version 6 meets the conditions above and becomes the demo version.
+
+**Mended afterwards.** One of the 100 fault runs (G8) came out as 419.0 s instead of 417.8 s when it was replayed. The planner took the ports for a beam check from a
+Python set, so with two equally near ports the choice depended on the random hash seed. The ports are now sorted and a test covers it. All runs of version 6 were replayed
+from the recorded answers with the mended code, and every published result file came out the same.
+
+**Older fault scenarios.** The 24 and 40 fault scenarios of the earlier versions were run with the planner too: 24 of 24 (110.7 wafers per hour) and 40 of 40 (104.8). They were known
+when the planner was written, so this is no independent test.

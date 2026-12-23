@@ -11,24 +11,23 @@ ask for in their own words, without a person having to stop or reprogram the too
 
 | Step | In and out | Code |
 |---|---|---|
-| Sense | Wafer-present sensors (they can misread), tracking (where the controller believes each wafer is), chamber timers, the load-lock queue, the operator notes sent so far | `wafer_agent/env.py` |
-| Decide | A coded rule plans the routine moves and handles known faults. Claude Opus 5.5 (effort low) reads each new note. While a note is in force it also decides the moves: it sees the state, the notes and the rule's move, and keeps that move or picks another, with a one-line reason and a confidence from 0 to 1 | `wafer_agent/agent4.py`, `wafer_agent/rules.py` |
-| Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool for the operator (unsafe state, confidence below 0.6). They do not read notes, so no note can switch them off | `wafer_agent/guardrail.py` |
+| Sense | Wafer sensors (they can misread), two light beams at each chamber port, tracking (where the controller believes each wafer is), chamber timers, the queue, the operator notes | `wafer_agent/env.py`, `beams.py` |
+| Decide | Claude Opus 5.5 (effort low) reads each note once and writes it as orders from a fixed list. A planner in plain code plans the whole lot, keeps the orders and handles faults. Only when a note fits no order, or the confidence is below 0.6, does the model decide step by step | `wafer_agent/agent6.py`, `planner.py` |
+| Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool for the operator. They do not read notes, so no note can switch them off | `wafer_agent/guardrail.py` |
 | Act | The simulator moves the robot (with its own interlock), or the tool pauses for the operator (120 s, assumed). The new state is the next Sense | `wafer_sim/cluster.py` |
 
 ## Why AI, and where not
 
-I first let the model take almost every decision. A stronger coded rule then beat it on machine faults (23 of 24
-trials against 15 to 17), so faults went back to the rule. Notes are different: "PM1 gets opened up in about 3 min,
-nothing can still be cooking in there" has no fixed form, and it changes which move is right for the next minutes.
+"PM2 is fine, it's PM1 that gets no new wafers" has no fixed form, and it changes which move is right for the rest of the lot. That is the AI's
+job. I first let it take almost every decision; plain code was better at machine faults and faster at routine moves, so the AI now only reads.
 
-| Successful scenarios | Operator notes | Faults, test set | Faults, random set |
+| Scenarios passed | New note set | Older note sets | 100 new fault scenarios |
 |---|---|---|---|
-| Smart rule, cannot read notes | 11 of 40 | 23 of 24 | 39 of 40 |
-| Smart rule + keyword reader | 33 of 40 | same rule | same rule |
-| **AI agent, version 5** | **40 of 40** | 23 of 24, by the rule | 39 of 40, by the rule |
+| Smart rule, cannot read notes | 9 of 40 | 16 of 64 | 84 |
+| Same planner + keyword reader, no AI | 27 of 40 | 51 of 64 | 99, no model needed |
+| **AI agent, version 6** | **40 of 40** | **64 of 64** | 99, no model needed |
 
-Seven scenarios separate the agent from the keyword reader, all in its favour (exact sign test, p = 0.016). Six notes ask
-for something unsafe; the agent left that part out every time. The price: 1.5 s per model answer, during which the robot waits. With a bad controller in place of the AI, 3,000 runs had no collision (318 without the safety code).
-The notes are written by AI, not by a fab. With typing errors and real maintenance records in between, the agent still did 24 of 24 (keyword reader 18).
-More: `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/v4-test-plan.md` (written before the runs).
+13 of the new scenarios are passed by the agent only, none by the keyword reader only (exact sign test, p = 0.0002). Unsafe requests were left
+out in all ten trials that had one. The robot stands still for the model for 3 to 9 s per lot; version 5 needed 33 to 51 s. With a bad controller in place of the AI,
+3,000 runs had no collision. The notes are written by AI, not by a fab, and each scenario ran once.
+More: `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/v6-test-plan.md` (written before the runs).

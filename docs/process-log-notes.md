@@ -550,6 +550,35 @@ Changed
   reader 18, smart rule 5. All 24 real records were read as asking for nothing. Cost about US$5.26.
 - Checks: 297 tests passed.
 
+## 2026-12-23, session 17: version 6, the AI reads and a planner drives
+
+Decided
+- I asked for an upgrade of the tool itself. Claude showed the two weak points of version 5: the robot stands still for 33 to 51 s per lot while the
+  model thinks, and a blade sensor that is broken for good needs a person. I approved the plan, the change of safety rule G2 and at most US$4.
+- The AI reads each note once and writes orders. A planner in plain code plans the whole lot by them. The model decides step by step only when a note
+  asks for something the list of orders cannot say.
+- The two light beams at each chamber port become a second witness for the blade. They already stood in the simulator's data to centre the wafer.
+- The fair opponent is now the same planner with the keyword reader. Prompt, planner and test plan were frozen in one commit (f49ff6a) before the wording of the
+  40 new scenarios existed.
+- Version 5 is not run on the new scenarios. It would have cost about US$8.
+
+Failed
+- In the first practice round (8 of 8 notes right) a note outside the list kept the model deciding step by step to the end of the lot, also after a later note had
+  lifted it. A later note can now end that. The prompt was changed on the eight practice notes only.
+- The smart rule and the planner without beams both get only 84 of 100 on the new faults. The planner alone brings speed, no reliability.
+- One fault run (G39) still calls a person without need.
+- After the runs a replay gave 419.0 s instead of 417.8 s for G8: the choice between two equally near ports depended on Python's hash seed. Mended, tested, everything
+  replayed; no published result changed.
+
+Changed
+- Results, all simulation: 40 of 40 new note scenarios, 27 for the planner with the keyword reader (13 against 0, p = 0.0002), 9 for the smart rule. 64 of 64 on the
+  older notes. Standing still 3 to 7 s per lot on the older sets instead of 33 to 51 s, 6 to 12 % more wafers per hour.
+- Faults: 99 of 100 new scenarios, 84 for the smart rule. No collision in 3,000 runs with bad controllers under the changed rules.
+- Cost: about US$2.92 for 412 answers.
+- New: `wafer_agent/planner.py`, `agent6.py`, `beams.py`, `v6_report.py`, `docs/v6-test-plan.md`, `results/v4/compare6.md`, `results/stress/beams.md`.
+- Replay page with a new story and 252 recordings; You decide with six new rounds; all documents, the deck, the poster and the video follow.
+- Checks: 467 tests.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

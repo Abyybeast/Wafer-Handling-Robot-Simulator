@@ -320,23 +320,24 @@ prints the batches); the full pipeline, with the controller board, is in [`cad/R
 ## AI agent (YAI Singapore 2026/27)
 
 `wafer_agent/` adds an AI agent that reads the notes people on shift type ("PM1 gets opened up in about 3 min") and
-runs the single-arm robot by them. A coded rule handles routine moves and known faults; Claude Opus 5.5 reads
-each note and decides the moves while one is in force; seven rules in plain code check every move.
+runs the single-arm robot by them. The AI reads, the planner drives, the rules check: Claude Opus 5.5 reads each note once and
+writes it as orders; a planner in plain code plans the whole lot by them and handles machine faults; seven rules in plain code check
+every move. When a note fits no order, the model decides step by step.
 
-| Successful scenarios (simulation, 2026-12-23) | Operator notes | Faults, test set | Faults, random set |
-|---|---|---|---|
-| Smart rule, cannot read notes | 11 of 40 | 23 of 24 | 39 of 40 |
-| Smart rule + keyword reader | 33 of 40 | same rule | same rule |
-| AI agent, version 5 | 40 of 40 | 23 of 24, by the rule | 39 of 40, by the rule |
+| Note scenarios passed (simulation, 2026-12-23) | New set | First set | Second set | Badly typed |
+|---|---|---|---|---|
+| Smart rule, cannot read notes | 9 of 40 | 6 of 16 | 5 of 24 | 5 of 24 |
+| Same planner + keyword reader, no AI | 27 of 40 | 14 of 16 | 19 of 24 | 18 of 24 |
+| AI agent, version 6 | 40 of 40 | 16 of 16 | 24 of 24 | 24 of 24 |
 
-The 24 notes of the second set, typed badly and with a real maintenance record in between ([MaintIE](https://github.com/nlp-tlp/maintie),
-MIT licence): agent 24 of 24, keyword reader 18, smart rule 5.
+On 100 new machine-fault scenarios, where no model is called, the planner with the light beams at the chamber ports passes 99 and the smart rule 84.
+The badly typed set holds real maintenance records from [MaintIE](https://github.com/nlp-tlp/maintie) (MIT licence) between its notes.
 
-With three deliberately bad controllers in place of the AI, 3,000 runs with faults had 318 collisions without the safety code
-and none with it (`results/stress/stress.md`).
+With three deliberately bad controllers in place of the AI, 3,000 runs with faults had no collision (`results/stress/beams.md`). Without the safety code
+the same kind of test gave 318 (`results/stress/stress.md`).
 
-Earlier versions asked the model for almost every move and did worse than the smart rule on faults. All numbers:
-`results/v4/compare.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.
+All numbers: `results/v4/compare6.md`. Test plan, written before the runs: `docs/v6-test-plan.md`. Versions 4 and 5: `results/v4/compare.md`,
+`docs/v4-test-plan.md`.
 
 - Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, 3D showcase
   `docs/showcase.html`.
@@ -345,11 +346,12 @@ Earlier versions asked the model for almost every move and did worse than the sm
 
 ```bash
 python -m wafer_agent.live --note "60: keep PM2 empty please"   # your own note, live; needs `ant auth login` or ANTHROPIC_API_KEY
-python -m wafer_agent.v4 run notes v5 --k 1       # replay a recorded test run, no API call
+python -m wafer_agent.v4 run notes3 v6 --k 1      # replay a recorded test run, no API call
 python -m wafer_agent.v4 summary                  # tables and plots in results/v4/
 python -m wafer_agent.v4 recordings               # recordings for the replay page, no API call
 python -m wafer_agent.play                        # rounds of the You decide tab, no API call
 python -m wafer_agent.stress run                  # stress test, about a minute, no API call
+python -m wafer_agent.stress beams                # the same with the rules of version 6
 python -m wafer_agent.build_demo                  # rebuild docs/agent.html
 python tools/build_start.py                       # rebuild the start page
 python tools/showcase/build_showcase.py           # rebuild the 3D showcase

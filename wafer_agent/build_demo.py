@@ -31,7 +31,7 @@ the robot. When a note asks for something the list cannot say, or the model is l
 step by step until a later note settles it. The log shows the model's steps in blue and the planner's steps in grey.</p>
 <h2>Why not a rule for everything, or the AI for everything?</h2>
 <p>I tried both. Versions 2 and 3 asked the model for almost every move, and a stronger coded rule did better on machine faults, without a bill.
-Version 5 asked the model only while a note was in force; it kept every order, but the robot stood still for 34 to 51 seconds per lot, waiting for
+Version 5 asked the model only while a note was in force; it kept every order, but the robot stood still for 33 to 51 seconds per lot, waiting for
 answers. Version 6 asks once per note. A rule cannot read a note, and a keyword reader finds only the wordings its author thought of: with
 the same planner it passes 27 of the 40 new scenarios, the AI 40. The Results tab has the comparison.</p>
 <h2>What the robot knows</h2>

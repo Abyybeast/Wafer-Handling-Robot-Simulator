@@ -1,7 +1,7 @@
 """Agent version 6: the model reads each operator note once and turns it into orders; code plans the whole lot by them.
 
 Version 5 asked the model at almost every step while a note was in force: 40 of 40 note scenarios right, but the robot stood
-still for 34 to 51 s per lot waiting for answers. Version 6 (docs/v6-test-plan.md):
+still for 33 to 51 s per lot waiting for answers. Version 6 (docs/v6-test-plan.md):
 
   read    a new note goes to the model once. It answers with what it understood, with orders from a fixed list, and
           with a confidence. Code checks every order (check_order) before it counts.
