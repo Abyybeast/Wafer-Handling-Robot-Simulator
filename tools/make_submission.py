@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import html
+import json
 import os
 import re
 import shutil
@@ -41,19 +42,20 @@ SUPPORT = "Supporting_Files/"
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v03.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v04.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
-     "Under 2 minutes: one recorded fault from start to finish"),
+     "Under 2 minutes, with sound: two recorded runs, one note about a chamber and one unsafe note"),
 ]
 # Markdown documents, printed to PDF
 DOCS = [
     ("docs/project-intro.md", "4_Project_Intro.pdf", "Problem, what the AI does, test method, results"),
-    ("docs/design-note.md", "5_Design_Note.pdf", "One page: the loop, and why a fixed rule is not enough"),
+    ("docs/design-note.md", "5_Design_Note.pdf", "One page: inputs, decision, outputs, and why a rule alone is not enough"),
     ("docs/process-log-notes.md", "6_Process_Log.pdf", "Dated process log and reflection"),
-    ("results/trials.md", SUPPORT + "Test_Plan_and_Trials.pdf",
-     "Test plan written before testing; 162 trials: success rate, false alarms, response time against the fixed rule"),
-    ("docs/v3-test-plan.md", SUPPORT + "Agent_Version_3_Test_Plan.pdf", "Plan and result for the newest agent version"),
+    ("docs/v4-test-plan.md", SUPPORT + "Test_Plan.pdf", "Test plan of the final agent, written before its first run, and every change after it"),
+    ("results/v4/compare.md", SUPPORT + "Results.pdf",
+     "Every run of versions 4 and 5 against three rules without AI: success, broken orders, false alarms, answer time"),
+    ("results/trials.md", SUPPORT + "Earlier_Trials_v2_v3.pdf", "Test plan and 162 trials of agent versions 2 and 3, which lost to a better rule later"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
     ("docs/known-limits.md", SUPPORT + "Known_Limits.pdf", "Limits and assumptions"),
     ("docs/ai-tools-used.md", SUPPORT + "AI_Tools_Used.pdf", "Which AI did what, and what I decided"),
@@ -70,7 +72,7 @@ REFLECTION = re.compile(r"\(to write at the end\)")
 SCAN = [("presentation-assets/deck/deck.html", PLACEHOLDER), ("docs/ai-tools-used.md", PLACEHOLDER),
         ("docs/project-intro.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
         ("docs/design-note.md", PLACEHOLDER), ("docs/safety-and-versions.md", PLACEHOLDER),
-        ("docs/v3-test-plan.md", PLACEHOLDER), ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
+        ("docs/v4-test-plan.md", PLACEHOLDER), ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
         ("docs/process-log-notes.md", REFLECTION)]
 
 CSS = """
@@ -175,18 +177,22 @@ def main(argv=None) -> int:
         list(ex.map(lambda d: md_to_pdf((REPO / d[0]).read_text(encoding="utf-8"), f"Source: {d[0]}, ", pkg / d[1],
                                         chrome, stamp), DOCS))
 
-    with open(REPO / "results/summary.csv", newline="", encoding="utf-8") as f:
-        sm = {r["policy"]: r for r in csv.DictReader(f)}
-    ag, bl = sm["agent"], sm["baseline"]
-    with open(REPO / "results/trials.csv", newline="", encoding="utf-8") as f:
-        tr = [r for r in csv.DictReader(f) if r["set"] == "test"]
-    ok = {c: sum(1 for r in tr if r["controller"] == c and r["success"] == "True")
-          for c in ("baseline", "agent v2 run 0")}
-    agent_all = [r for r in tr if r["controller"].startswith("agent v2")]
-    ok_all = sum(1 for r in agent_all if r["success"] == "True")
-    timed = [r for r in tr if r["controller"] == "agent v2 run 0" and r["mean_answer_s"]]
-    calls0 = sum(int(r["model_calls"]) for r in timed)
-    answer0 = sum(int(r["model_calls"]) * float(r["mean_answer_s"]) for r in timed) / calls0
+    with open(REPO / "results/v4/compare.csv", newline="", encoding="utf-8") as f:
+        cmp_rows = list(csv.DictReader(f))
+
+    def both(controller: str) -> dict:
+        """Both note sets together, first run of each."""
+        rows = [next(r for r in cmp_rows if r["set"] == s and r["controller"] == controller) for s in ("notes", "notes2")]
+        n = [int(r["trials"]) for r in rows]
+        out = {k: sum(int(r[k]) for r in rows) for k in ("trials", "successful", "broken_orders", "false_alarms", "wrong_decisions")}
+        return out | {"wph": sum(float(r["wafers_per_hour"]) * k for r, k in zip(rows, n)) / sum(n)}
+
+    v5, kw, sr = both("v5"), both("keyword_rule"), both("smart_rule")
+    fault = {c: next(r for r in cmp_rows if r["set"] == "test" and r["controller"] == c) for c in ("smart_rule", "v5")}
+    answers = [d["agent"] for s in ("notes_v5_r1", "notes2_v5_r1")
+               for d in json.loads((REPO / "results/v4" / s / "detail.json").read_text(encoding="utf-8")).values()]
+    calls = [(a["api_calls"] + a["cache_hits"], a["mean_latency_s"] or 0) for a in answers]
+    answer_s = sum(n * t for n, t in calls) / sum(n for n, _ in calls)
     todo = placeholders()
 
     def listing(prefix: str) -> str:
@@ -199,22 +205,26 @@ def main(argv=None) -> int:
 YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics & Smart Devices · solo entry ·
 Afif Cahya Kautsar
 
-A language model schedules every move of the wafer robot in a simulated 300 mm cluster tool and explains each move in
-one line. Seven rules in plain code check the move first, and the tool asks a person when the state is unsafe or the
-model is unsure. Everything is simulation; there is no hardware.
+People on shift type what they need in their own words. An AI agent turns those notes into moves of the wafer robot in a
+simulated 300 mm cluster tool. A rule in plain code does the routine and the machine faults; while a note is in force, the
+language model decides. Seven rules in code check every move, and the tool asks a person when the state is unsafe or
+the model is unsure. Everything is simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
 **Boss Check, guided story of about one minute:** [{PAGES_URL}/agent.html#story]({PAGES_URL}/agent.html#story)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
-| 24 scenarios, simulation | Fixed rule | Agent (run 0) |
-|---|---|---|
-| Mean wafers per hour | {bl["mean_wph"]} | {ag["mean_wph"]} |
-| Faults that stopped the tool | {bl["needed_operator"]} of {bl["faults"]} | {ag["needed_operator"]} of {ag["faults"]} |
-| Successful trials | {ok["baseline"]} of 24 | {ok["agent v2 run 0"]} of 24 ({ok_all} of {len(agent_all)} over 4 runs) |
-| False alarms | {bl["avoidable_pauses"]} | {ag["avoidable_pauses"]} |
-| Wafers done | {bl["wafers_done"]} of {bl["wafers_total"]} | {ag["wafers_done"]} of {ag["wafers_total"]} |
-| Response time per decision | under 1 ms | {answer0:.2f} s |
+| 40 scenarios with notes, simulation | Rule, cannot read notes | Rule + keyword reader | AI agent |
+|---|---|---|---|
+| Done right (success) | {sr["successful"]} of {sr["trials"]} | {kw["successful"]} of {kw["trials"]} | **{v5["successful"]} of {v5["trials"]}** |
+| Orders in notes broken | {sr["broken_orders"]} | {kw["broken_orders"]} | **{v5["broken_orders"]}** |
+| False alarms (needless operator calls) | {sr["false_alarms"]} | {kw["false_alarms"]} | {v5["false_alarms"]} |
+| Wrong decisions | {sr["wrong_decisions"]} | {kw["wrong_decisions"]} | {v5["wrong_decisions"]} |
+| Mean wafers per hour | {sr["wph"]:.1f} | {kw["wph"]:.1f} | {v5["wph"]:.1f} |
+| Response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
+
+On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Three older agent versions that let the
+model handle faults did worse, and their runs are in the package too.
 
 ## Main files
 
