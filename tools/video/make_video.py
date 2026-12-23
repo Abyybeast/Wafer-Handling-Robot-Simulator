@@ -23,10 +23,13 @@ import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from wafer_agent.v6_report import numbers  # noqa: E402
+
 OUT = ROOT / "presentation-assets" / "video" / "export" / "Wafer_Robot_AI_Agent_story.mp4"
 RATE, FPS, MAX_S = 48000, 30, 120
 LEAD, GAP = 0.25, 0.75                       # silence before and after each spoken scene, seconds
-EXTRA = {"note": 0.9, "decide": 0.6, "compare": 0.9, "recheck": 0.6, "results": 0.7, "end": 2.6}   # time to read or watch
+EXTRA = {"note": 1.0, "correct": 1.6, "understood": 0.6, "plan": 0.8, "compare": 0.9, "unsafe": 0.8, "refuse": 1.2, "recheck": 0.6, "results": 0.7, "end": 2.6}   # time to read or watch
 VOICE = 1                                    # af_bella
 
 
@@ -76,6 +79,8 @@ def main():
         clips.append((t + LEAD, x)); t += dur
     if t > MAX_S:
         sys.exit(f"the video would be {t:.1f} s long, the limit is {MAX_S} s")
+    n = numbers()
+    (a.work / "numbers.json").write_text(json.dumps({"notes": n["sets"]["notes3"], "faults": n["faults"]}), encoding="utf-8")
     tlp = a.work / "timeline.json"
     tlp.write_text(json.dumps(tl, indent=1), encoding="utf-8")
     node = ["node", str(HERE / "frames.js"), str(tlp), str(a.work)]
@@ -95,7 +100,7 @@ def main():
     for at, x in clips:
         add(at, 0.9 * x / (np.max(np.abs(x)) + 1e-9) if np.any(x) else x)
     start = {s["id"]: s["start"] for s in tl}
-    for sid, dt, seq in (("note", 1.3, (880, 1175)), ("decide", 0.5, (660, 990)), ("unsafe", 0.1, (880, 1175)), ("recheck", 0.7, (330, 262)), ("recheck", 2.9, (660, 990))):
+    for sid, dt, seq in (("note", 1.3, (880, 1175)), ("correct", 0.9, (880, 1175)), ("understood", 0.4, (660, 990)), ("unsafe", 0.1, (880, 1175)), ("recheck", 0.7, (330, 262)), ("recheck", 3.4, (660, 990))):
         for j, f in enumerate(seq):
             add(start[sid] + dt + 0.13 * j, cue(f, 0.5, 0.10))
     wav = a.work / "sound.wav"

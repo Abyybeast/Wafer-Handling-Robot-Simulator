@@ -110,5 +110,5 @@ separately:
   (`tools/showcase/overlap_check.js`) found 0 overlaps on 19 views at 1440 x 900, 1024 x 768 and 390 x 844.
   Screenshots of every tab were looked at.
 - The video draws the robot, the wafers, the notes and the reasons from the recorded runs. A first version showed the
-  wrong decision (wafer 4 instead of wafer 7); a check in `tools/video/stage.js` now stops the build when that differs.
+  wrong decision (wafer 4 instead of wafer 7); a check in `tools/video/stage.js` now stops the build when the narration and the runs differ.
 - I have not read the code listed above line by line. I rely on the tests and checks described here.

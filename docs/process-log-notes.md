@@ -577,7 +577,9 @@ Changed
 - Cost: about US$2.92 for 412 answers.
 - New: `wafer_agent/planner.py`, `agent6.py`, `beams.py`, `v6_report.py`, `docs/v6-test-plan.md`, `results/v4/compare6.md`, `results/stress/beams.md`.
 - Replay page with a new story and 252 recordings; You decide with six new rounds; all documents, the deck, the poster and the video follow.
-- Checks: 467 tests.
+- Deck, poster and video tell version 6: the note with its correction (K29) and the unsafe note where the sensor then fails (K40). Unused pictures of
+  version 5 are deleted.
+- Checks: 467 tests passed. Slide checker 20 of 20 slides ok, poster check 0 issues, video 1 min 46 s with every scene looked at.
 
 ## Reflection (to write at the end)
 
