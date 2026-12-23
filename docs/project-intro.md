@@ -1,7 +1,7 @@
 # Project intro: an AI agent that runs a wafer robot by the notes people type
 
 YAI Singapore 2026/27, University division, AI Robotics & Smart Devices track. Solo entry.
-Status of this file: 2026-12-23. The final agent is version 6. Everything is simulated.
+Status of this file: 2026-12-24. The demo version is version 6. Version 7 was tested next to it (section below). Everything is simulated.
 
 ## Problem
 
@@ -62,7 +62,7 @@ fail-safe, the safety rules with their tests, and the versions.
 - The model's answer time runs on the simulated clock: the robot stands still, the chambers go on.
 - The plan, `docs/v6-test-plan.md`, was committed before the wording existed and before any counted run (commit f49ff6a). It also says what would
   count as a failure.
-- 467 automated tests in the repository, 333 of them for the agent, the planner, the rules, the notes and the guardrail.
+- 546 automated tests in the repository, 412 of them for the agent, the planner, the rules, the notes, the guardrail and the SECS/GEM link.
 
 ## Results of the final agent
 
@@ -111,6 +111,32 @@ the blade. In half of these scenarios the beams of one port fail too. Sources: `
 The safety code is the guardrail plus an output watchdog, which calls a person when wafers wait and no
 chamber is in use. The code prevents damage. It does not make a bad controller useful.
 
+## Version 7 (tested 2026-12-24)
+
+Version 6 left weak points that I could name: all notes were in English, I had chosen every kind of request myself, sensors were either right or wrong for good, and a
+broken wafer was not modelled. Version 7 was built against these, by a plan committed before its runs (`docs/v7-test-plan.md`).
+
+| Scenarios passed | Notes in four languages, T1 to T40 | Requests of invented kinds, E1 to E12 | Harder faults, C1 to C100 |
+|---|---|---|---|
+| Smart rule, my best rule before the planner | not run | not run | 74 |
+| Planner and beams of version 6 | not run | not run | 75 |
+| Planner of version 7 alone, cannot read | 9 of 40 | 1 of 12 | 98 |
+| Planner of version 7 + keyword reader on an English translation | 28 of 40 | 2 of 12 | 98, no notes here |
+| **AI agent, version 7** | **40 of 40** in each of three runs | **12 of 12** | **98**, no model call |
+
+- **Languages.** Ten scenarios each in English, Mandarin, Malay and Tamil. A separate AI session wrote the notes from the meanings, a second one translated them back, and
+  I compared. 12 scenarios are passed by version 7 only, none by the keyword reader on translated notes only (exact sign test, p = 0.00049).
+- **Requests nobody planned for.** A separate session invented twelve kinds of request and a check for each. None fits an order, so the model decides every move. All
+  twelve were kept, at a price: the robot stands still for the model for 95 s per lot, and a lot costs US$0.34.
+- **Broken wafers.** The two beams give four points on the rim of every wafer that comes out of a chamber. 17 of the 100 harder fault scenarios have a wafer that
+  breaks. Version 7 passes 15, the smart rule and version 6 none. In the other two the chip was too small (2.4 % and 3.4 % of the wafer).
+- **Over SECS/GEM.** Notes go to a host as event reports and the AI's orders come back as remote commands, which the tool checks. On the project's emulator: 108 lots,
+  996 messages, the same moves as the counted run in 95 of the 96 lots with orders. Requests outside the order list are not served over the link.
+- **A finding against my own design.** I followed the light beams through the CAD model. Where the simulator has them they cannot be built: the line goes through the
+  slit valve, and the blade hides the back edge of the wafer. A layout that fits passes 97 of the 100 harder fault scenarios instead of 98.
+- **Why version 6 is still the demo version.** The rule in the plan asks for all 104 known note scenarios. Version 7 passed the 56 it was run on. The other 48 were not
+  run: the live runs had reached US$7.61 of the US$8 limit I set.
+
 ## What did not work
 
 - **The model as scheduler for everything (versions 2 and 3).** It took almost every decision and got 15 to 17 of 24 fault scenarios right. A
@@ -126,9 +152,10 @@ The older results are kept in `results/v4/compare.md`, `results/results.md`, `re
 
 ## Known limits
 
-Simulation only. The notes are written by AI, in English; none comes from a real fab. One live run per scenario. Version 5 was not run on the new set. The session
-that wrote the prompt also chose the kinds of notes. The light beams are in the simulator's data, not in the CAD model. A broken wafer whose pieces stay on the
-blade is not modelled. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
+Simulation only. The notes are written by AI; none comes from a real fab, and no native speaker has read the ones in Mandarin, Malay and Tamil. One live run per
+scenario, three on the four-language set. Version 5 was not run on the third set, and version 7 not on the second set and its badly typed copy. The session that wrote
+the prompt also chose the kinds of notes, except the twelve invented requests. The light beams cannot be built where the simulator has them. A chip below 11 % of the
+wafer can pass unseen, and a broken wafer whose pieces stay on the blade is not modelled. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
 
 ## Demo
 
@@ -136,6 +163,8 @@ Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robo
 
 - Guided story (`agent.html#story`): a note about the wrong chamber and its correction, a note that fits no order, an unsafe note, and a broken sensor.
 - You decide (`agent.html#play`): read a note, pick the robot's move, see what it leads to, compare with the AI. Six rounds.
+- Break it yourself (`agent.html#break`): break a sensor, a wafer or the light beams, add a note, and run it. The Python code of version 7 runs in the browser; no model
+  is called.
 - Replay (`agent.html`): recorded scenarios with the agent and its opponents side by side: every note, the orders made from it, every move with
   its reason.
 - 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and

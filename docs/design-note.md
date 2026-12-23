@@ -1,6 +1,6 @@
 # Design note: an AI agent that runs the wafer robot by the notes people type
 
-YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2026-12-23.
+YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2026-12-24.
 Everything runs in simulation; there is no hardware.
 
 **User and task.** The operators and engineers of a 300 mm vacuum cluster tool. One single-arm robot moves 12 wafers
@@ -30,4 +30,6 @@ job. I first let it take almost every decision; plain code was better at machine
 13 of the new scenarios are passed by the agent only, none by the keyword reader only (exact sign test, p = 0.0002). Unsafe requests were left
 out in all ten trials that had one. The robot stands still for the model for 3 to 9 s per lot; version 5 needed 33 to 51 s. With a bad controller in place of the AI,
 3,000 runs had no collision. The notes are written by AI, not by a fab, and each scenario ran once.
-More: `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/v6-test-plan.md` (written before the runs).
+**Version 7 (2026-12-24):** notes in English, Mandarin, Malay and Tamil, 40 of 40 in three runs (keyword reader on a translation: 28);
+12 of 12 invented requests; 98 of 100 harder faults (version 6: 75). Version 6 stays the demo: 48 older scenarios not run with version 7.
+More: `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/v7-test-plan.md`.

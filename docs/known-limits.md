@@ -1,8 +1,32 @@
 # Known limits
 
-Status: 2026-12-23. The final agent is version 6; versions 2 to 5 are older.
+Status: 2026-12-24. The demo version is version 6. Version 7 was tested next to it, and its limits come first. Versions 2 to 5 are older.
 
-## Limits of the final agent (version 6)
+## Limits of version 7 (tested 2026-12-24)
+
+- **It is not the demo version.** The rule in `docs/v7-test-plan.md` asks for all 104 known note scenarios. Version 7 passed the 56 it was run on (K and W). The second
+  set and its badly typed copy (Q and H, 48 scenarios) were not run: the live runs had reached US$7.61 of the US$8 limit. The recordings on the pages are version 6.
+- **No native speaker has read the notes.** The notes in Mandarin, Malay and Tamil were written by one AI model and translated back by another, and I compared the
+  translations with the meanings. Nobody who speaks these languages has read the notes or the one-line replies of the model. Real notes have slang, abbreviations and
+  typing errors that these do not have.
+- **Everything comes from Claude models.** The writer of the notes, the translator, the inventor of the twelve requests and the agent. They may share blind spots.
+- **A request of a new kind is slow.** All twelve invented requests were kept, in one live run. The model decides every move there: the robot stands still for it for
+  95 s per lot (62 s to 148 s), with 416 answers in 12 lots and US$0.34 per lot. The lots make 99.0 wafers per hour; the planner alone makes 126.0 and breaks eleven of the twelve.
+- **A small chip can pass.** The four rim points see every straight break that takes off more than 11 % of the wafer. In C9 and C39 the chips were 2.4 % and 3.4 %: the
+  broken wafer was put away as good and the next wafer was put onto the piece. With bad controllers, 12 of 495 broken wafers were not measured.
+- **The light beams stand where they cannot be built.** The simulator has them 440 mm from the robot axis and 100 mm to each side (`wafer_sim/data/params.json`).
+  `cad/beam_sight.json` follows that line through the solids of the CAD model: it goes through the slit valve and its gate, and the 256 mm wide blade hides the back edge
+  of the wafer. A layout that fits (345 mm, 138 mm to each side) sees all four rim points, but a break of up to 25.7 % of the wafer can pass unseen instead of 11 %.
+  With it the newest fault set passes 97 of 100 instead of 98 (`results/v4/beam_layout.md`). The simulator and the counted runs were not changed, the 3,000 runs with bad
+  controllers were not repeated with that layout, and sensor heads are not in the CAD model.
+- **One clear note went step by step.** K40 was read correctly but with a confidence of 0.3, below the floor of 0.6. The lot was decided step by step: 72.6 s of
+  standing robot where version 6 needed 2.6 s. The run passed.
+- **Over SECS/GEM only orders are carried.** The twelve requests outside the order list are not served over the link (0 of 12 there, 12 of 12 in the counted run). The
+  link ran on the project's own emulator with the recorded answers of the model. No real tool or host is connected.
+- **The harder faults are my own draw.** C1 to C100 use fault kinds that I chose, and the practice set (Y1 to Y300) was drawn by the same code with another seed.
+- **Break it yourself calls no model.** A note there comes with the model's recorded answer, or it is read by the keyword reader.
+
+## Limits of the demo version (version 6)
 
 - **The notes are written by AI.** 80 note scenarios with 93 notes, in English, one or two per run, and 24 of them again with typing errors. The wording
   comes from three separate AI sessions that saw no code. No note comes from a real fab, where people use other words, other languages and other tools.
@@ -15,11 +39,8 @@ Status: 2026-12-23. The final agent is version 6; versions 2 to 5 are older.
 - **On faults the agent is code.** Without a note no model is called. 99 of 100 on the new fault scenarios is the result of the planner and the light beams. The new
   scenarios use ten fault kinds that were known when the planner was written; a kind that nobody has thought of is untested. The 24 and 40 older fault scenarios were known
   too (24 of 24 and 40 of 40).
-- **The light beams stand where they cannot be built.** The simulator has them 440 mm from the robot axis and 100 mm to each side (`wafer_sim/data/params.json`).
-  `cad/beam_sight.json` follows that line through the solids of the CAD model: it goes through the slit valve and its gate, and the 256 mm wide blade hides the back edge
-  of the wafer. A layout that fits (345 mm, 138 mm to each side) sees all four rim points, but a break of up to 25.7 % of the wafer can pass unseen instead of 11 %.
-  With it the newest fault set passes 97 of 100 instead of 98 (`results/v4/beam_layout.md`). The simulator and the counted runs were not changed. Sensor heads are not
-  in the CAD model. A beam check takes about 2 s in the simulation. The beams are assumed to see a wafer or no wafer, nothing in between.
+- **The light beams** cannot be built where the simulator has them (see the limits of version 7 above). A beam check takes about 2 s in the simulation. In version 6
+  the beams are assumed to see a wafer or no wafer, nothing in between.
 - **A broken wafer whose pieces are still on the blade is not modelled**, neither for the sensors nor for the beams. On a real tool that case has to stop the robot.
 - **The planner knows the robot's exact timing.** On a real tool the times would have to be measured, and the plan would be worse.
 - **Step by step is slow.** In the six scenarios outside the list the robot stands still for 44 s per lot, as with version 5.

@@ -339,14 +339,51 @@ the same kind of test gave 318 (`results/stress/stress.md`).
 All numbers: `results/v4/compare6.md`. Test plan, written before the runs: `docs/v6-test-plan.md`. Versions 4 and 5: `results/v4/compare.md`,
 `docs/v4-test-plan.md`.
 
-- Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, 3D showcase
-  `docs/showcase.html`.
+### Version 7 (tested 2026-12-24)
+
+Version 7 keeps the split. It adds three orders (a limit on running chambers, a load lock on hold, a load lock released), notes in any language with one line back to
+the writer in that language, a shape check with the light beams for broken wafers, and safety rules that trust no single sensor reading.
+
+| Note scenarios passed (simulation, 2026-12-24) | Four languages, T1 to T40 | Requests of invented kinds, E1 to E12 |
+|---|---|---|
+| Planner alone, cannot read | 9 of 40 | 1 of 12 |
+| Planner + keyword reader | 15 of 40 | 2 of 12 |
+| Planner + keyword reader on an English translation | 28 of 40 | 2 of 12 |
+| AI agent, version 7 | 40 of 40 in each of three runs | 12 of 12, step by step |
+
+| Fault scenarios passed, no model call | Harder faults, C1 to C100 | Known faults, G1 to G100 |
+|---|---|---|
+| Smart rule | 74 | 84 |
+| Planner and beams of version 6 | 75 | 99 |
+| Planner and beams of version 7 | 98 | 100 |
+
+- T1 to T40 have ten scenarios each in English, Mandarin, Malay and Tamil. 12 scenarios are passed by version 7 only and none by the keyword reader on translated notes
+  only (exact sign test, p = 0.00049). No native speaker has read the notes.
+- E1 to E12 were invented by a separate AI session and fit no order. The model decides every move of these lots: 95 s of standing robot and US$0.34 per lot.
+- 17 of C1 to C100 have a wafer that breaks in a chamber. Version 7 passes 15, the other two controllers none. A chip below 11 % of the wafer can pass unseen.
+- Known note sets: K 40 of 40, W 16 of 16. Q and H (48 scenarios) were not run with version 7: the live runs had reached US$7.61 of the US$8 limit. By the rule in the test
+  plan, version 6 therefore stays the demo version, and the recordings on the pages are version 6.
+- Bad controllers in place of the planner: 3,000 runs with the harder faults, 0 collisions, 24,173 refused moves (`results/stress/hard.md`).
+- **Over SECS/GEM.** `python -m wafer_gem agent --all` sends every note from the tool to a host as S6F11 and the AI's orders back as S2F41, on the emulator:
+  108 lots, 996 messages, the same moves as the counted run in 95 of the 96 lots with orders. The link carries orders only, so E1 to E12 are not served over it
+  (`results/gem_link/link.md`).
+- **Light beams against the CAD model.** `cad/beam_sight.py` follows each beam through the solids. Where the simulator has the beams, the line goes through the slit
+  valve and the blade hides the back edge of the wafer. With a layout that fits, C1 to C100 gives 97 instead of 98 (`results/v4/beam_layout.md`). The simulator was not changed.
+- **Break it yourself** (`docs/agent.html#break`): the Python code of version 7 runs in the visitor's browser (Pyodide 314.0.8 in `docs/vendor/`). No model is called.
+
+Plan, written before the runs, and result: `docs/v7-test-plan.md`. All numbers: `results/v4/compare7.md`.
+
+- Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, Break it yourself
+  `docs/agent.html#break`, 3D showcase `docs/showcase.html`.
 - Documents: `docs/design-note.md`, `docs/project-intro.md`, `docs/safety-and-versions.md`, `docs/known-limits.md`,
   `docs/ai-tools-used.md`, `docs/process-log-notes.md`.
 
 ```bash
 python -m wafer_agent.live --note "60: keep PM2 empty please"   # your own note, live; needs `ant auth login` or ANTHROPIC_API_KEY
 python -m wafer_agent.v4 run notes3 v6 --k 1      # replay a recorded test run, no API call
+python -m wafer_agent.v4 run notes7 v7 --k 1 --replay   # the same for version 7 on the notes in four languages
+python -m wafer_gem agent --all                   # notes and orders over SECS/GEM on the emulator, recorded answers, about a minute
+python -m wafer_agent.beam_layout                 # the fault sets with a beam layout that fits the CAD model, no API call
 python -m wafer_agent.v4 summary                  # tables and plots in results/v4/
 python -m wafer_agent.v4 recordings               # recordings for the replay page, no API call
 python -m wafer_agent.play                        # rounds of the You decide tab, no API call
