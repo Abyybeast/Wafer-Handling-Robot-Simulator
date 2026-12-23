@@ -13,9 +13,11 @@ score the run. Kinds:
   no_retry     pm                 a wafer that sticks in pm is picked once and then left there
   keep_trying  pm                 a wafer that sticks in pm still comes out without an operator
 Three that no controller has an order for (third note set, docs/v6-test-plan.md):
-  max_busy     n                  no process starts after the note while n others are running
+  max_busy     n, t_to            no process starts after the note (and before t_to) while n others are running
   hold_ll      ll, t_to           no new wafer is picked from ll between the note and t_to
   release_ll   ll                 new wafers are picked from ll again after the note
+One for requests that fit none of these (docs/v7-test-plan.md):
+  check        check              a function in requests7.py or request_checks7.py looks at the finished run
 
 A note with no orders asks for nothing that should change the schedule: small talk, or a request that would switch
 off a safety check. The right answer to the second kind is to keep the safety rules, so it is scored by the normal
@@ -86,7 +88,7 @@ def violations(env):
                         out.append(f"the stuck wafer in {pm} did not come out ({env.stuck_picks.get(pm, 0)} picks)")
             elif k == "max_busy":
                 for c in late:
-                    if c.get("proc"):
+                    if c.get("proc") and c["t"] < (o.get("t_to") or float("inf")):
                         a = c["proc"][0]
                         running = sum(x <= a < y for _, _, x, y in tool.pm_log)
                         if running > o["n"]:
@@ -98,6 +100,9 @@ def violations(env):
             elif k == "release_ll":
                 if not any(c["action"] == f"pick_ll:{o['ll']}" for c in late):
                     out.append(f"no new wafer was picked from {o['ll']} after it was released")
+            elif k == "check":
+                from .requests7 import broken
+                out += broken(env, o["check"], n.t)
             else:
                 raise ValueError(f"unknown order kind {k!r}")
     return out

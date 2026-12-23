@@ -21,6 +21,7 @@ overruled, only one that reads "empty".
 from __future__ import annotations
 
 import math
+import random
 
 from wafer_sim import motion
 
@@ -60,6 +61,9 @@ class Beams:
         for f in self.env.faults:
             if f.kind in ("beam_clear", "beam_blocked") and f.pm == name and f.triggered and not f.cleared:
                 return f.kind == "beam_blocked"
+            if f.kind == "noisy_beams" and f.pm == name and f.triggered and not f.cleared:
+                noise = f.__dict__.setdefault("noise", random.Random(f"beams {f.seed}"))
+                return truth != (noise.random() < f.factor)
         return truth
 
     def _rest(self, name):

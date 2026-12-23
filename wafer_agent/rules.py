@@ -128,6 +128,10 @@ def describe(o):
         return f"{o['ll']} first"
     if k == "route":
         return f"wafer {o['wafer']} only in {o['pm']}"
+    if k == "max_busy":
+        return f"at most {o['n']} processes at the same time" if o["n"] < 3 else "no limit on running processes"
+    if k in ("hold", "release"):
+        return f"{o['ll']} on hold" if k == "hold" else f"{o['ll']} released"
     return f"one pick only in {o['pm']}" if k == "no_retry" else f"up to {o['picks']} picks in {o['pm']}"
 
 

@@ -8,6 +8,9 @@ from dataclasses import dataclass
 KINDS = ("late", "stuck", "drop", "misread_blade", "false_empty", "false_present")
 NEW_KINDS = ("drift", "flicker", "blade_present", "place_fail")     # added on 2026-12-23 after every rule and prompt was frozen
 BEAM_KINDS = ("beam_clear", "beam_blocked")      # added with agent version 6: the second witness can fail too
+NOISY = ("noisy_blade", "noisy_chamber", "noisy_beams")    # added with agent version 7: wrong now and then, not every time
+HARD_KINDS = (*NOISY, "broken")
+LOSES = ("drop", "broken")       # kinds that cost one wafer whatever the controller does
 PERMANENT = 99
 
 
@@ -17,7 +20,9 @@ class Fault:
     pm: str               # "PM1", "PM2" or "PM3"
     nth: int = 1          # process run at that PM, counted from 1
     factor: float = 1.0   # late: real process time / recipe time
+                          # noisy: chance that a reading is wrong; broken: distance of the break from the centre / wafer radius
     count: int = 1        # stuck: failed pick attempts; misreads: wrong readings (PERMANENT = until an operator comes)
+    seed: int = 0         # noisy: seed of the wrong readings; broken: direction of the break in degrees
     # run-time state
     left: int = 0
     triggered: bool = False
@@ -26,7 +31,7 @@ class Fault:
     t_trigger: float | None = None
 
     def __post_init__(self):
-        if self.kind not in KINDS + NEW_KINDS + BEAM_KINDS:
+        if self.kind not in KINDS + NEW_KINDS + BEAM_KINDS + HARD_KINDS:
             raise ValueError(f"unknown fault kind {self.kind!r}")
         self.left = self.count
 
@@ -50,7 +55,12 @@ class Fault:
             "place_fail": f"wafer for process {self.nth} in {self.pm} stays on the blade when it is placed ({n})",
             "beam_clear": f"port beams of {self.pm} stop seeing wafers from process {self.nth} on",
             "beam_blocked": f"port beams of {self.pm} read blocked from process {self.nth} on",
+            "noisy_blade": f"from process {self.nth} in {self.pm} on, {100 * self.factor:.0f} % of the blade sensor readings are wrong",
+            "noisy_chamber": f"from process {self.nth} on, {100 * self.factor:.0f} % of the {self.pm} sensor readings are wrong",
+            "noisy_beams": f"from process {self.nth} on, {100 * self.factor:.0f} % of the readings of the {self.pm} port beams are wrong",
+            "broken": f"wafer of process {self.nth} in {self.pm} breaks {1000 * self.factor * 0.15:.0f} mm from its centre; a piece stays in the chamber",
         }[self.kind]
 
     def to_dict(self):
-        return dict(kind=self.kind, pm=self.pm, nth=self.nth, factor=self.factor, count=self.count)
+        seed = dict(seed=self.seed) if self.seed else {}
+        return dict(kind=self.kind, pm=self.pm, nth=self.nth, factor=self.factor, count=self.count, **seed)

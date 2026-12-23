@@ -195,6 +195,7 @@ class Search:
 class PlanRule(SmartRule):
     """SmartRule with the port beams and the look-ahead plan. parse: a note reader that returns orders, or None."""
     name = "plan_rule"
+    search = Search               # agent version 7 plans with more orders (planner7.py)
 
     def __init__(self, parse=None, beams=True, plan=True, width=WIDTH):
         super().__init__()
@@ -423,8 +424,8 @@ class PlanRule(SmartRule):
                     if left < 0:
                         left = max(LATE_MIN, -LATE * left)
                 pm[n] = (t + max(left, 0.0), lot(c["tracked_wafer"]))
-        s = Search(self.tm, {n: c["recipe_s"] + self.extra(n) for n, c in ch.items()}, new, usable, self.avoid, self.route,
-                   self.first, self.tm.check + 1.0 if "blade" in obs.get("beams", {}).get("set_aside", ()) else 0.0, self.width)
+        s = self.search(self.tm, {n: c["recipe_s"] + self.extra(n) for n, c in ch.items()}, new, usable, self.avoid, self.route,
+                        self.first, self.tm.check + 1.0 if "blade" in obs.get("beams", {}).get("set_aside", ()) else 0.0, self.width)
         r = s.run(t, self.tm.facing(obs["robot"]["facing_deg"]), dict(self.valve), pm, None if w is None else (w, lot(w)))
         self.plans += 1
         self.slowest = max(self.slowest, time.perf_counter() - t0)

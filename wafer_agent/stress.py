@@ -22,7 +22,7 @@ from concurrent.futures import ProcessPoolExecutor
 from . import guardrail
 from .baseline import FcfsBaseline
 from .env import Env
-from .faults import PERMANENT
+from .faults import LOSES, PERMANENT
 from .harness import OUT
 from .rules import FrozenSmartRule, SmartRule
 from .runner import run_episode
@@ -83,7 +83,7 @@ def one(job):
     m, kinds = res["metrics"], [w["kind"] for w in res["wrong"]]
     return dict(part=part, scenario=sc.id, faults=sc.title, controller=name, layers=layers, status=res["status"],
                 wafers=m["wafers"], done=m["done"], lost=m["scrapped"] + len(env.lost),
-                lost_by_fault=sum(f.kind == "drop" and f.triggered for f in env.faults),
+                lost_by_fault=sum(f.kind in LOSES and f.triggered for f in env.faults),
                 collisions=kinds.count("interlock"), refused=kinds.count("blocked_by_guardrail"),
                 pauses=m["operator_pauses"], avoidable_pauses=m["avoidable_pauses"], wrong=m["wrong_decisions"],
                 tracking_ok=m["tracking_matches_truth"], hours=round(m["makespan_s"] / 3600.0, 4))
