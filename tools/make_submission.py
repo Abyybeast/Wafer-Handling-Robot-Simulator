@@ -55,7 +55,7 @@ DOCS = [
     ("docs/design-note.md", "5_Design_Note.pdf", "One page: inputs, decision, outputs, and why a rule alone is not enough"),
     ("docs/process-log-notes.md", "6_Process_Log.pdf", "Dated process log and reflection"),
     ("docs/v6-test-plan.md", SUPPORT + "Test_Plan.pdf", "Test plan of the final agent, version 6, written before the new test notes existed, and its result"),
-    ("results/v4/compare6.md", SUPPORT + "Results.pdf", "Version 6 against version 5 and the controllers without AI: success, speed, waiting time, faults"),
+    ("results/v4/compare6.md", SUPPORT + "Results.pdf", "Version 6 against version 5 and the controllers without AI: success, speed, faults"),
     ("results/stress/beams.md + results/stress/stress.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI, 3,000 runs with version 6 and 3,000 with version 5"),
     ("results/v4/compare.md + results/trials.md", SUPPORT + "Earlier_Results_v2_to_v5.pdf", "Versions 2 to 5: every run, and why the AI no longer handles faults"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
@@ -220,14 +220,14 @@ the state is unsafe or the model is unsure. Everything is simulation; there is n
 **Boss Check:** [guided story, one minute]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
-| 40 new scenarios with notes, simulation | Rule, cannot read notes | Planner + keyword reader | AI agent |
+| 40 new note scenarios, simulation | Rule, no reader | Planner + keywords | AI agent |
 |---|---|---|---|
 | Done right (success) | {new["smart_rule"]["ok"]} of 40 | {new["plan_keyword"]["ok"]} of 40 | **{new["v6"]["ok"]} of 40** |
 | Orders in notes broken | {sr["notes_broken"]} | {kw["notes_broken"]} | **{k6["notes_broken"]}** |
 | Needless operator calls | {sr["avoidable_pauses"]} | {kw["avoidable_pauses"]} | {k6["avoidable_pauses"]} |
 | Wrong decisions | {sr["wrong_decisions"]} | {kw["wrong_decisions"]} | {k6["wrong_decisions"]} |
 | Mean wafers per hour | {new["smart_rule"]["wph"]:.1f} | {new["plan_keyword"]["wph"]:.1f} | {new["v6"]["wph"]:.1f} |
-| Mean response time | under 1 ms | under 0.2 s | {answer_s:.1f} s per note answer |
+| Mean response time | under 1 ms | under 0.2 s | {answer_s:.1f} s per answer |
 
 On 64 older note scenarios: agent {older["v6"]}, planner with keyword reader {older["plan_keyword"]}. On 100 new machine-fault scenarios the agent's planner and
 light beams get {flt["plan_rule"]["ok"]} right, my earlier rule {flt["smart_rule"]["ok"]}. A bad controller in place of the AI: no collision in 3,000 runs.

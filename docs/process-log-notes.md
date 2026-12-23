@@ -580,6 +580,7 @@ Changed
 - Deck, poster and video tell version 6: the note with its correction (K29) and the unsafe note where the sensor then fails (K40). Unused pictures of
   version 5 are deleted.
 - Checks: 467 tests passed. Slide checker 20 of 20 slides ok, poster check 0 issues, video 1 min 46 s with every scene looked at.
+- On a phone the main table of the start page lost its last column. Each row is now a block with its own labels.
 
 ## Reflection (to write at the end)
 

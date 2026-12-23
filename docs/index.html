@@ -60,6 +60,22 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
 .scroll{overflow-x:auto}
 .say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.say{grid-template-columns:minmax(0,1fr)}}
+/* phone: every table row becomes a block with its own labels, so no column is cut off */
+@media(max-width:640px){
+  .stack,.stack tbody{display:block}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e6e1da;padding:8px 0}
+  .stack tr:first-child{display:none}.stack .me{background:#fff4ec}
+  .stack td{border:0;padding:4px 12px}
+  .stack td:first-child{grid-column:1/-1;font-weight:700}
+  .stack td+td::before{display:block;font-size:13px;font-weight:400;color:#6b655e}
+  .t1 td:nth-child(2)::before{content:"New notes"}
+  .t1 td:nth-child(3)::before{content:"Older notes"}
+  .t1 td:nth-child(4)::before{content:"New machine faults"}
+  .t1 td:nth-child(5)::before{content:"Robot waits, s per lot"}
+  .t2 td:nth-child(2)::before{content:"Collisions, no safety code"}
+  .t2 td:nth-child(3)::before{content:"Collisions with it"}
+  .t2 td:nth-child(4)::before{content:"Wafers finished with it"}
+}
 .say q{display:block;font-size:17px;line-height:1.35;quotes:"\201C" "\201D"}
 .say p{margin:8px 0 0;font-size:15px}.say p b{color:var(--acc-t)}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
@@ -97,7 +113,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 </div>
 
 <h2>Why AI and not a simple rule?</h2>
-<div class="scroll"><table class="tbl"><tr><th>Controller</th><th>New notes, 40 scenarios</th><th>Older notes, 64 scenarios</th><th>New machine faults, 100 scenarios</th><th>Robot waits for the AI, s per lot</th></tr><tr><td>Smart rule: my best rule before the planner</td><td>9 of 40</td><td>16 of 64</td><td>84 of 100</td><td>0</td></tr><tr><td>Planner of version 6 + keyword reader, no AI</td><td>27 of 40</td><td>51 of 64</td><td>99 of 100</td><td>0</td></tr><tr><td>AI agent, version 5: the AI decides while a note is in force</td><td>not run</td><td>64 of 64</td><td>84 of 100, by the smart rule</td><td>33 to 51</td></tr><tr class=me><td>AI agent, version 6 (final): the AI reads, the planner drives</td><td>40 of 40</td><td>64 of 64</td><td>99 of 100, by the planner</td><td>3 to 9</td></tr></table></div>
+<div class="scroll"><table class="tbl stack t1"><tr><th>Controller</th><th>New notes, 40 scenarios</th><th>Older notes, 64 scenarios</th><th>New machine faults, 100 scenarios</th><th>Robot waits for the AI, s per lot</th></tr><tr><td>Smart rule: my best rule before the planner</td><td>9 of 40</td><td>16 of 64</td><td>84 of 100</td><td>0</td></tr><tr><td>Planner of version 6 + keyword reader, no AI</td><td>27 of 40</td><td>51 of 64</td><td>99 of 100</td><td>0</td></tr><tr><td>AI agent, version 5: the AI decides while a note is in force</td><td>not run</td><td>64 of 64</td><td>84 of 100, by the smart rule</td><td>33 to 51</td></tr><tr class=me><td>AI agent, version 6 (final): the AI reads, the planner drives</td><td>40 of 40</td><td>64 of 64</td><td>99 of 100, by the planner</td><td>3 to 9</td></tr></table></div>
 <p class="note">On the 40 new note scenarios the agent passes 40, the same planner with a keyword reader 27 and the smart rule, which cannot read, 9. Scenarios only the agent passes: 13. Only the keyword reader: 0. Exact two-sided sign test: p = 0.0002. The second row has the same planner, light beams and safety rules as the agent, so the difference is the reading.</p>
 <div class="two">
   <div class="card">
@@ -112,7 +128,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 
 <h2>What if the AI goes bad?</h2>
 <p class="note">I took the AI out and put three bad controllers in its place, on scenarios with machine faults.</p>
-<div class="scroll"><table class="tbl"><tr><th>Controller in place of the AI</th><th>Collisions without the safety code</th><th>Collisions with it</th><th>Wafers finished with it</th></tr><tr><td>Picks a move at random</td><td>83</td><td><b>0</b></td><td>91 %</td></tr><tr><td>Picks the most dangerous move it can find</td><td>235</td><td><b>0</b></td><td>99 %</td></tr><tr><td>Takes every chamber out of use</td><td>0</td><td><b>0</b></td><td>0 %</td></tr></table></div>
+<div class="scroll"><table class="tbl stack t2"><tr><th>Controller in place of the AI</th><th>Collisions without the safety code</th><th>Collisions with it</th><th>Wafers finished with it</th></tr><tr><td>Picks a move at random</td><td>83</td><td><b>0</b></td><td>91 %</td></tr><tr><td>Picks the most dangerous move it can find</td><td>235</td><td><b>0</b></td><td>99 %</td></tr><tr><td>Takes every chamber out of use</td><td>0</td><td><b>0</b></td><td>0 %</td></tr></table></div>
 <p class="note">3,000 simulated runs with machine faults, and in half of the scenarios the light beams of one port fail too. No collision, so the true rate is below 0.10 % of runs (95 % limit). The first column is from an earlier test of the same size without the safety code. The code keeps a bad AI from doing damage. It cannot make it useful: the third one finishes nothing and calls a person all the time.</p>
 
 <h2>Explore</h2>
