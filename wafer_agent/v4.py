@@ -18,6 +18,7 @@ import statistics as st
 import sys
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 from .agent import Cache
 from .baseline import FcfsBaseline
@@ -31,6 +32,7 @@ V4 = OUT / "v4"
 SETS = {"dev": DEV, "notes": NOTES, "test": SCENARIOS, "random": RANDOM}
 RULES = {"baseline": FcfsBaseline, "smart_rule": SmartRule, "keyword_rule": KeywordRule}
 EXTRA = ["notes", "notes_broken", "think_time_s"]
+WORKERS = 6            # scenarios run side by side in a live run; each has its own simulator and agent
 MAX_USD = 14.0         # a live run stops when all recorded version-4 runs together reach this estimate
 
 
@@ -57,8 +59,9 @@ def run(which, controller, k=0, replay=False, quiet=False):
     old = {}
     if controller == "v4" and (out / "detail.json").exists():
         old = json.loads((out / "detail.json").read_text(encoding="utf-8"))
-    rows, detail = {}, dict(old) if not replay else {}
-    for sc in SETS[which]:
+    rows, detail = {}, {}
+
+    def one(sc):
         t0 = time.time()
         if controller in RULES:
             pol = RULES[controller]()
@@ -67,12 +70,7 @@ def run(which, controller, k=0, replay=False, quiet=False):
             if not replay and spent() > MAX_USD:
                 raise SystemExit(f"stopped: recorded runs cost about US${spent():.2f}, limit US${MAX_USD:.2f}")
             pol = HybridAgent(cache=cache, offline=replay, strict=True, salt=f"{sc.id}#v4r{k}")
-        try:
-            row, res = run_one(sc, pol, out / "runs")
-        finally:
-            if cache and not replay:
-                cache.save()
-        rows[sc.id] = row
+        row, res = run_one(sc, pol, out / "runs")
         agent = pol.stats() if hasattr(pol, "stats") else None
         if agent and not agent["api_calls"] and sc.id in old:          # replayed: keep the live run's statistics
             agent = old[sc.id]["agent"]
@@ -80,21 +78,31 @@ def run(which, controller, k=0, replay=False, quiet=False):
         think = [s["think_s"] for s in res["steps"] if s.get("think_s")]
         kept = Counter("kept" if s["executed"] == s["rule_action"] else "changed"
                        for s in res["steps"] if s.get("rule_action"))
-        detail[sc.id] = dict(pauses=res["pauses"], wrong=res["wrong"], faults=res["faults"],
-                             broken=res["metrics"].get("broken", []), sources=dict(src), rule_move=dict(kept),
-                             answers=len(think), longest_answer_s=max(think, default=None), agent=agent)
+        det = dict(pauses=res["pauses"], wrong=res["wrong"], faults=res["faults"],
+                   broken=res["metrics"].get("broken", []), sources=dict(src), rule_move=dict(kept),
+                   answers=len(think), longest_answer_s=max(think, default=None), agent=agent)
         if not quiet:
             print(f"{which} {controller} {sc.id}: {'ok  ' if success(row) else 'FAIL'} {row['done']}/{row['wafers']} wafers, "
                   f"{row['wph']} WPH, {row['operator_pauses']} pauses ({row['avoidable_pauses']} avoidable), "
-                  f"{row['wrong_decisions']} wrong, {dict(src)}, {detail[sc.id]['broken']} ({time.time() - t0:.0f} s)",
-                  flush=True)
-        with open(out / "results.csv", "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=COLS + EXTRA)
-            w.writeheader()
-            for s in SETS[which]:
-                if s.id in rows:
-                    w.writerow({c: rows[s.id].get(c, "") for c in COLS + EXTRA})
-        (out / "detail.json").write_text(json.dumps(detail, indent=1), encoding="utf-8")
+                  f"{row['wrong_decisions']} wrong, {dict(src)}, {det['broken']} ({time.time() - t0:.0f} s)", flush=True)
+        return sc.id, row, det
+
+    live = controller == "v4" and not replay
+    with ThreadPoolExecutor(WORKERS if live else 1) as pool:
+        jobs = [pool.submit(one, sc) for sc in SETS[which]]
+        try:
+            for j in jobs:
+                sid, rows[sid], detail[sid] = j.result()
+        finally:                                             # keep every paid answer, also when a scenario failed
+            pool.shutdown(wait=True, cancel_futures=True)
+            if live:
+                cache.save()
+    with open(out / "results.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS + EXTRA)
+        w.writeheader()
+        for s in SETS[which]:
+            w.writerow({c: rows[s.id].get(c, "") for c in COLS + EXTRA})
+    (out / "detail.json").write_text(json.dumps(detail, indent=1), encoding="utf-8")
     n = sum(success(r) for r in rows.values())
     print(f"{which} {controller}" + (f" run {k}" if cache else "") + f": {n}/{len(rows)} successful, "
           f"{st.mean(r['wph'] for r in rows.values()):.1f} wafers/h"
