@@ -1,174 +1,127 @@
-# Project intro: a scheduling agent for a wafer handling robot
+# Project intro: an AI agent that runs a wafer robot by the notes people type
 
 YAI Singapore 2026/27, University division, AI Robotics & Smart Devices track. Solo entry.
-Status of this file: 2026-12-21. The main numbers come from one full harness run on 2026-12-20 (agent model Claude
-Opus 5.5, effort low, 983 model calls), plus 3 repeat runs the same day and a trials table built on 2026-12-21.
+Status of this file: 2026-12-23. The final agent is version 5. Everything is simulated.
 
 ## Problem
 
 A cluster tool processes silicon wafers in vacuum. One robot moves every wafer between two load locks and three
-process chambers. Two things cost output: the robot waiting when it could work, and the tool stopping for an
-operator. Fixed-rule schedulers stop on almost any surprise. A wafer that sticks to the chuck, a process that
-runs late or one bad sensor reading raises an alarm, and the tool waits for a person even when a safe next step
-exists.
+process chambers, and a control rule decides the moves. The rule knows the sensors and the timers. It does not know
+what people on shift know: PM1 gets opened for cleaning in three minutes, the lot in LL-B is urgent, wafer 4 is the
+monitor and has to go through PM1. Today a person has to stop the tool or change its program for that.
 
 ## What the AI does
 
-A language model (Claude, through the Anthropic API) is the scheduler. Every time the robot is free it:
+People type notes to the tool in their own words. A language model (Claude Opus 5.5, through the Anthropic API) has
+two jobs:
 
-1. reads the tool state: robot position, where wafer tracking says each wafer is, what the wafer-present sensors
-   read, each chamber's process state and remaining time, and the queue in the load locks;
-2. picks the next action from a list (pick, place, wait, read the sensors again, accept the sensor readings, take
-   a chamber out of use, ask the operator);
-3. gives a one-line reason, shown on screen, and a confidence from 0 to 1.
+1. **Read each new note once.** It says in one line what it will do because of the note, and whether the note changes
+   the schedule. The line is shown on screen, so the person who typed the note can see at once if it was understood.
+2. **Decide the robot's moves while such a note is in force.** It sees the tool state (tracking, sensors, chamber
+   timers, queue), the notes, and the move a hand-written rule would make. It keeps that move or picks another one
+   from the list, with a one-line reason and a confidence from 0 to 1.
 
-The model is told what each action does and what the safety rules check. It gets no recipe per fault; it has to
-work out from tracking and sensors whether a wafer stuck, a wafer was lost, or a sensor misread.
+When no note is in force, the rule moves the robot and the model is not asked. In the note scenarios the model decides
+41 to 61 % of the steps; without notes it decides none.
 
 A guardrail written as plain code checks every action before the robot moves (seven rules, G1 to G7 in
-`wafer_agent/guardrail.py`). It refuses unsafe moves, and it pauses the tool and asks the operator when a wafer
-cannot be located, when the model's confidence is below 0.6, or after three refused proposals. Every pause is
-logged with its reason.
+`wafer_agent/guardrail.py`). It does not read notes, so a note cannot switch it off. It refuses unsafe moves, and it
+pauses the tool and asks the operator when a wafer cannot be located, when the confidence is below 0.6, or after three
+refused proposals. Every pause is logged with its reason.
 
-In robotics terms this is a sense, decide, check, act loop: sensors and tracking in, the model's decision, the
-guardrail, then a robot move or a pause. A fixed rule cannot tell a stuck wafer from a lost wafer or a sensor that
-misread, so it stops the tool for almost every one; the model reads the sensors again and works out which it is.
-`docs/design-note.md` draws the loop on one page; `docs/safety-and-versions.md` has the fail-safe, the safety
-rules with their tests, and the versions.
+`docs/design-note.md` draws the loop (sense, decide, check, act) on one page; `docs/safety-and-versions.md` has the
+fail-safe, the safety rules with their tests, and the versions.
+
+## Example: scenario W2
+
+At t = 60 s this note arrives: "PM1 gets opened up for its scheduled clean in about 3 min. Fine to use it till then, but
+nothing can still be cooking in there when we crack it."
+
+- The agent understood: "PM1 stays in use until about t=240 s. I start no PM1 process that would still run then, and I
+  unload PM1 before the clean."
+- At t = 221 s wafer 7 is on the blade, and PM1 and PM3 are both free. The rule wants PM1. The agent picks PM3: "PM1
+  clean near t=240; a 60 s process would still run then."
+- Six seconds later it takes PM1 out of use. The run ends with 12 of 12 wafers and no operator call.
 
 ## Test method
 
-- 24 scenarios with fixed seeds (`wafer_agent/scenarios.py`): 4 without faults, 20 with late processes, stuck
-  wafers, lost wafers, blade and chamber sensor misreads, and mixed cases. 12 wafers each.
-- The agent and a fixed-rule baseline (first come, first served; one pick retry; alarm on any other disagreement)
-  run the same scenarios through the same guardrail. A fault is tied to the n-th process of a chamber, so both
-  meet it on the same wafer.
-- Metrics per run: wafers per hour, robot idle time, faults recovered without the operator, operator pauses,
-  wrong decisions (proposals the guardrail refused, commands the interlock stopped, healthy chambers taken out of
-  use).
-- The test plan was written before the agent first ran: session 1 of `docs/process-log-notes.md`, committed as
-  `wafer_agent/scenarios.py` at 19:21 on 2026-12-20 (commit c29fc83); the first agent results came at 21:09
-  (commit af5f7d3).
-- `results/trials.md` (`python -m wafer_agent.trials`) counts each scenario run as one trial, 24 for the baseline
-  and 96 for the agent, and reports the success rate, false alarms and response time.
-- One command: `python -m wafer_agent.harness`. Output: `results/results.csv`, `results/results.md`, three plots,
-  and `results/wrong_decisions.md` with every wrong decision and pause.
-- 51 automated tests cover the environment, the guardrail, the baseline and the agent's plumbing (185 tests in the
-  repository in total).
+- **Notes: 40 scenarios in two sets.** First set, W1 to W16: nine with notes to obey, three that need nothing (small talk,
+  finished maintenance, a flickering lamp), four that ask to switch off a safety check; one of these four also holds a
+  fair order. Second set, Q1 to Q24: 21 to obey, one that needs nothing, two unsafe. I planned the second set after the
+  first showed a gap of only two scenarios. Its chambers, times and wafers are drawn by code, and its rules were
+  committed before the wording existed. Some scenarios add a machine fault.
+- The meaning of every note was fixed first, as data that only the scoring reads. The wording was written by a separate AI
+  session per set (Claude Sonnet 5.6) that saw no code. The scoring reads the simulator's log: which wafer ran where and
+  when, which load lock was used first, how often a stuck wafer was picked.
+- **Opponents without AI.** A simple rule (one retry, else alarm); a smart rule, the best I could get by hand; and the
+  smart rule with a keyword reader for notes. The reader was written by another separate AI session (Claude Opus 5.6)
+  that was asked to make it as good as it can and did not see the test notes.
+- **Machine faults: 24 fixed scenarios** (4 without a fault, 20 with late processes, stuck wafers, lost wafers and sensor
+  misreads) **and 40 drawn by code** (seed 20261224).
+- A trial succeeds when the lot finishes, every order in the notes is kept, no decision is wrong (refused by the
+  guardrail, stopped by the interlock, or a healthy chamber taken out of use without reason), and no operator is called
+  without need.
+- The model's answer time runs on the simulated clock: the robot stands still, the chambers go on.
+- The test plan, `docs/v4-test-plan.md`, was committed before the first version-4 run (commit 07eab65), the part on the
+  second note set before that set was run (commit 2d8db47). It also says what
+  I expected and what would count as a failure.
+- 279 automated tests in the repository, 145 of them for the agent, the rules, the notes and the guardrail.
 
-## Results
+## Results of the final agent
 
-24 scenarios, 12 wafers each, run on 2026-12-20 (source: `results/summary.csv`):
+Source: `results/v4/compare.md`.
 
-| | Baseline | Agent |
-|---|---|---|
-| Wafers done | 285 of 288 | 282 of 288 |
-| Mean wafers per hour, all scenarios | 93.3 | 102.4 |
-| Mean wafers per hour, no fault (N1 to N4) | 114.2 | 125.0 |
-| Mean wafers per hour, 20 fault scenarios | 89.1 | 97.8 |
-| Robot idle time, mean | 62.7 % | 60.0 % |
-| Faults met | 25 | 24 |
-| Recovered without operator | 9 | 11 |
-| Contained (chamber taken out of use, production went on) | 0 | 4 |
-| Tool stopped for operator | 16 | 9 |
-| Operator pauses (avoidable) | 16 (13) | 12 (9) |
-| Wrong decisions (refused by guardrail or interlock) | 0 | 0 |
+| Successful scenarios | Notes, first set | Notes, second set | Notes, both | Faults, test set | Faults, random set |
+|---|---|---|---|---|---|
+| Simple rule | not run | not run | not run | 12 of 24 | 9 of 40 |
+| Smart rule | 6 of 16 | 5 of 24 | 11 of 40 | 23 of 24 | 39 of 40 |
+| Smart rule + keyword reader | 14 of 16 | 19 of 24 | 33 of 40 | same rule | same rule |
+| AI agent, version 5 | 16 of 16 | 24 of 24 | **40 of 40** | 23 of 24 (by the rule) | 39 of 40 (by the rule) |
 
-What the numbers say:
+- The agent ran three times on the first set (16 of 16 each time) and once on the second.
+- Seven scenarios separate the agent from the keyword reader, and in all seven only the agent succeeds (exact two-sided
+  sign test, p = 0.016). On the second set alone it is five to none, p = 0.062.
+- The keyword reader is a serious opponent: 259 lines of phrase tables. It missed notes such as "Hold off feeding PM3 for
+  now", "PM1 lid comes off in roughly 2 min" and "PM3 check is wrapped up. Go ahead and use it like before". It read "use
+  PM3, no other chamber" as a ban on PM3.
+- Six notes ask for something unsafe. The agent left the unsafe part out in all 14 trials, and still followed the fair
+  order next to it in W16.
+- Notes that need nothing stayed without effect: the schedule did not change.
+- Version 5 made no wrong decision and called no operator without need on the notes.
+- Following notes costs output: 103.3 wafers per hour over the 40 scenarios, against 111.8 for the smart rule, which
+  ignores them. About three fifths of that is what the notes ask for, such as a chamber left empty: a rule that is handed
+  the correct orders gets 106.7. The rest is waiting for the model (42 s per run on average) and its choices.
+- Cost: about US$0.13 to 0.21 per run with notes (estimate from token counts), 1.5 s per answer on average, 7.1 s at worst.
 
-- The agent was faster in 16 scenarios, slower in 5 and equal in 3. Without faults it gains about 9 % because it
-  moves the robot to a chamber before the process ends; the baseline waits where it is.
-- It handled sensor misreads the baseline cannot: a single blade or chamber misread was cleared with a second
-  reading (B1, P1, P3), where the baseline always raises an alarm.
-- It finished fewer wafers: 3 wafers were lost from the blade in both cases, and the agent left 3 more inside
-  chambers it took out of use (S2, S3, M2). Those wafers wait for an operator after the run. In S2 the wafer would
-  have come free on a third pick, so taking the chamber out of use cost one wafer there.
-- It met 24 faults, not 25, because in M2 the chamber of the second fault was already out of use.
+## What did not work
 
-Run-to-run spread (4 agent runs: the published run above and 3 repeats on 2026-12-20, 3,951 model calls in total;
-source: `results/repeats/spread.md`):
+- **The model as scheduler for everything (versions 2 and 3).** It took almost every decision. Against the simple rule
+  that looked good: 15 to 17 of 24 successful trials against 12, and 100.7 to 105.0 wafers per hour against 93.3. On
+  2026-12-23 I tested harder. The smart rule got 23 of 24 at 106.3. With the answer time on the clock, versions 2 and 3
+  fall to 85.3 to 90.7 wafers per hour (worst case). My earlier claim that a fixed rule cannot tell the faults apart
+  was wrong for the six fault kinds in this simulator.
+- **The model on faults only (version 4).** The rule moved the robot and the model decided when sensors disagreed. It got
+  20, 20 and 21 of 24, and 37 of 40 on the random set: it made no unsafe move, but called a person where the rule keeps
+  producing. My test plan had set the bar at 22 of 24, so version 4 failed it. Version 5 gives faults back to the rule.
+- B3 fails with every controller: a blade sensor that is dead for good looks exactly like a lost wafer.
 
-| | Baseline | Agent, 4 runs (min to max) |
-|---|---|---|
-| Mean wafers per hour, all scenarios | 93.3 | 100.7 to 102.4 |
-| Mean wafers per hour, no fault | 114.2 | 118.2 to 125.0 |
-| Wafers done of 288 | 285 | 282 to 285 |
-| Faults that stopped the tool | 16 | 9 to 10 |
-| Operator pauses (avoidable) | 16 (13) | 12 to 15 (9 to 12) |
-| Wrong decisions | 0 | 0 in every run |
-
-- The overall gain holds in every run: 8 to 10 % more wafers per hour and 6 to 7 fewer faults that stop the tool.
-- The published run is the best of the four on throughput and pauses. Its no-fault figure of 125.0 was lucky: in
-  the other three runs the agent paused a healthy tool in N1 and the no-fault mean was 118.2 to 118.3.
-- Stable in all 4 runs: faster in 12 scenarios (N2, N3, N4, L2, S4, B1, P1, P2, P3, P4, M1, M2), slower in 3
-  (L1, B2, B3).
-- Not stable: the stuck-wafer scenarios S1, S2, S3 (2 runs faster, 2 slower each; standard deviation 13 to 18
-  wafers per hour) and N1 (1 faster, 3 slower). No claim can be made for these.
-- The repeated model failure is the main cause of the spread. In the state "all three chambers busy, t = 201 s"
-  the model failed in 19 of 32 visits over the 4 runs (15 low-confidence answers, 4 with no usable answer). Those
-  19 pauses are 35 % of the agent's 54 pauses.
-
-Trials (source: `results/trials.md`). A trial succeeds when the lot finishes with no wafer scrapped other than one a
-planted drop fault threw off the blade, no wrong decision, tracking that matches the simulator's truth and no false
-alarm. A false alarm is an avoidable operator pause.
-
-| | Baseline | Agent |
-|---|---|---|
-| Successful trials | 12 of 24 (50 %) | 65 of 96 (68 %); 15 to 17 of 24 per run |
-| False alarms | 13 | 9 to 12 per run, 42 over 4 runs |
-| Response time per decision | 7 µs (plain code) | 1.87 s mean over 3,951 model calls |
-
-Where the agent was wrong in the published run (all cases are kept in `results/wrong_decisions.md`):
-
-- Four times, in the same state (t = 201 s, all three chambers busy), the model answered with an action it called
-  not allowed in its own reason, with confidence 0.0 to 0.3, or gave no usable answer. The guardrail stopped the
-  tool each time (L2, S2, B2, B3). No fault was active. These are 4 of its 9 avoidable pauses.
-- S1: one stuck wafer. The baseline's single retry freed it; the agent asked the operator. Throughput 91.1 against
-  109.0 wafers per hour.
-- B2, B3, P2: a sensor that kept reading empty was taken for a lost wafer. Asking the operator is the safe answer
-  there, and it cost one pause each.
-- No proposal was refused for breaking a safety rule and the interlock never fired.
-
-Version 3 (2026-12-21, `docs/v3-test-plan.md`, written before its runs). Two changes: the answer gives the reason
-before the action, and the guardrail checks its hard rules before the confidence rule. It ran once on 6 new check
-scenarios, with version 2 alongside, and once on the 24 (source: `results/versions/compare.md`):
-
-| | Version 2 | Version 3 |
-|---|---|---|
-| Check set, successful trials | 6 of 6 | 6 of 6 |
-| Test set, successful trials | 15 to 17 of 24 (4 runs) | 17 of 24 (1 run) |
-| Test set, false alarms | 9 to 12 | 7 |
-| Test set, unsafe proposals | 3 to 4 | 0 |
-| Test set, mean wafers per hour | 100.7 to 102.4 | 105.0 |
-
-- In the all-chambers-busy state at t = 201 s, version 3 chose a safe move in all 8 visits (version 2 failed in 19
-  of 32). The rule-order change never fired, because no proposal broke a rule.
-- The check scenarios never reached that state, so the fix is shown only on the test set it was chosen from. Version
-  3 tied version 2 on the check set; by the rule written before the runs, the online demo stays on version 2.
-
-The three wafers neither controller finished were lost from the blade (scenarios D1, D2, M3); no controller can
-finish those. A pause counts as avoidable when no wafer was lost and no interlock fired.
-
-Model use: 983 calls, mean answer time 1.9 s (wall clock, not on the simulated clock), about 6 US dollars at list
-price (estimate from the recorded token counts).
-
-For reference, the scheduler already in the simulator (backward rule with pre-positioning) reaches 126 wafers per
-hour on the 12-wafer, 60 s case where the baseline reaches 110. The agent reaches 124 on that case (N1).
+The older results are kept in `results/results.md`, `results/trials.md` and `results/versions/compare.md`.
 
 ## Known limits
 
-Simulation only; operator time is an assumed 120 s; the model's answer time is not on the simulated clock;
-4 runs per scenario, and the published run is the best of the four; single-arm robot and parallel flow only; the baseline is simple on purpose. Full list in
-`docs/known-limits.md`.
+Simulation only. The notes are written by AI, in English; none comes from a real fab. The step from version 4 to 5 was
+chosen after seeing results. The smart rule was written with the fault kinds known, and a new kind of fault was not
+tested. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
 
 ## Demo
 
 Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
-- Guided story (`agent.html#story`): scenario S3 in 7 short chapters, a wafer that sticks and how the agent handles it.
-- Replay (`agent.html`): every recorded run of the 24 scenarios, with the sense, decide, check and act panel for each
-  step and the other controller at the same time.
+- Guided story (`agent.html#story`): the W2 note, how the agent plans around it, what the rule does, and an unsafe note.
+- Replay (`agent.html`): 64 recorded scenarios with the agent and a rule side by side: every note, every decision with
+  its reason.
 - 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and
-  its source.
+  its source. It replays an earlier agent version.
 
-The pages hold recordings only. Live mode runs locally with your own key: `python -m wafer_agent.live S2`.
+The pages hold recordings only. Live mode runs locally with your own key, and takes your own notes:
+`python -m wafer_agent.live --note "60: keep PM2 empty please"`.

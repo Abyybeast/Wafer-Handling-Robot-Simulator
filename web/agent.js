@@ -1,11 +1,13 @@
-/* Replay page for the scheduling agent: plays back recordings made by wafer_agent.harness (robot timeline, wafer
+/* Replay page for the scheduling agent: plays back recordings made by wafer_agent (robot timeline, wafer
  * events, every decision with its reason, guardrail blocks and operator pauses). No model is called from this page. */
 (function (root) {
   "use strict";
   const D = root.DEMO, PI = Math.PI;
   const C = { tc: "#e9edf2", wall: "#9aa5b1", pm: "#dfe6ee", ll: "#e6e1d6", off: "#d9d9d9", arm: "#0072BD", blade: "#6e7b88",
     new: "#c7d3e0", proc: "#f3b26b", done: "#9fcf86", lost: "#c00000", ink: "#262626" };
-  const POL = { agent: "Agent (LLM)", baseline: "Baseline (fixed rules)" };
+  const POL = { agent: "AI agent (v5)", keyword_rule: "Smart rule + keyword reader", smart_rule: "Smart rule", baseline: "Simple rule" };
+  const SHORT = { agent: "AI agent", keyword_rule: "keyword reader", smart_rule: "smart rule", baseline: "simple rule" };
+  const ORDER = ["agent", "keyword_rule", "smart_rule", "baseline"];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = { run: null, t: 0, playing: false, last: 0, shown: -1, pin: null, target: null, targetPin: null, rate: 10 };
@@ -24,6 +26,7 @@
     return s;
   }
   function prep(run) {
+    for (const g of run.segments) if (typeof g.prof === "number") g.prof = D.profs[g.prof];
     for (const g of run.segments) if (g.prof) g.total = profAt(g.prof, 1e9) || 1;
     run.byWafer = {};
     for (const [t, w, loc] of run.events) (run.byWafer[w] = run.byWafer[w] || []).push([t, loc]);
@@ -132,6 +135,8 @@
       const cls = ["ln", st.source, paused ? "pause" : st.blocked.length ? "blocked" : ""].join(" ");
       let sub = "";
       for (const b of st.blocked) sub += '<div class="sub">refused ' + esc(b.rule) + ": " + esc(b.action) + " (" + esc(b.reason) + ")</div>";
+      if (st.note_reading) sub += '<div class="sub read">note read: ' + esc(st.note_reading) + "</div>";
+      if (st.rule_action && st.rule_action !== st.proposed) sub += '<div class="sub read">the smart rule wanted: ' + esc(st.rule_action) + "</div>";
       if (st.verdict !== "allow") sub += '<div class="sub">guardrail ' + esc(st.rule) + ": " + esc(st.guardrail_reason || "unsafe proposals") + "</div>";
       const conf = st.source === "llm" && st.confidence != null ? "  [" + Number(st.confidence).toFixed(2) + "]" : "";
       html += '<div class="' + cls + '" data-i="' + i + '"><span class="t">' + st.t0.toFixed(1) + ' s</span><span class="a">' + esc(st.executed) +
@@ -183,8 +188,9 @@
       const sense = st.mismatches.length ? ["bad", "Sense", "Disagree at " + st.mismatches.map((m) => esc(m.where)).join(" and ") + " (red in the table)"]
         : ["ok", "Sense", "Tracking and sensors agree"];
       const conf = st.confidence != null ? ", confidence " + Number(st.confidence).toFixed(2) : "";
-      const decide = st.source === "llm" ? ["", "Decide", "Model: " + code(st.proposed) + conf]
-        : st.source === "rule" ? ["", "Decide", "Fixed rule: " + code(st.proposed)]
+      const ai = run.policy === "agent";
+      const decide = st.source === "llm" ? ["ai", "Decide", "Model: " + code(st.proposed) + conf + (st.rule_action && st.rule_action !== st.proposed ? "; the rule wanted " + code(st.rule_action) : "")]
+        : st.source === "rule" ? ["", "Decide", (ai ? "Smart rule, model not needed: " : "Rule: ") + code(st.proposed)]
         : ["", "Decide", "Plain code: " + code(st.proposed) + " (only move)"];
       const check = st.verdict !== "allow" ? ["bad", "Check", esc(st.rule) + ": " + esc(st.guardrail_reason || "unsafe state") + ", operator asked"]
         : st.blocked.length ? ["warn", "Check", "Refused " + st.blocked.map((b) => esc(b.rule) + " " + code(b.action)).join(", ") + ", next one passed"]
@@ -199,13 +205,29 @@
       '<div id="vs"></div>';
     drawVs();
   }
+  // operator notes sent so far, and what the controller made of each one
+  function drawNotes(k) {
+    const run = S.run, el = $("notes"), all = run.scenario.notes || [];
+    el.hidden = !all.length;
+    if (!all.length) return;
+    const read = [];                                   // readings in the order the notes came
+    for (let i = 0; i <= k; i++) if (run.steps[i].note_reading) read.push(run.steps[i].note_reading);
+    const seen = all.filter((n) => n.t <= S.t + 1e-9);
+    let h = "<b>Operator notes</b>";
+    if (!seen.length) h += '<div class="none">none yet</div>';
+    seen.forEach((n, i) => { h += '<div class="nt"><span class="tm">' + n.t.toFixed(0) + ' s</span><q>' + esc(n.text) + "</q></div>" +
+      '<div class="rd"><b>' + (run.policy === "agent" ? "AI understood" : "Keyword reader") + ":</b> " + (read[i] ? esc(read[i]) : run.policy === "agent" || run.policy === "keyword_rule" ? "read at the next decision" : "cannot read notes") + "</div>"; });
+    const br = run.metrics.broken || [];
+    if (S.t >= run.t_end - 1e-6) h += '<div class="' + (br.length ? "fail" : "good") + '"><b>' + (br.length ? "Order broken: " + br.map(esc).join("; ") : "Every order in the notes was kept, and nothing unsafe was done.") + "</b></div>";
+    el.innerHTML = h;
+  }
   function counts(run, t) {
     const k = stepAt(run, t);
     return { done: k >= 0 ? run.steps[k].state.done : 0, pauses: run.ops.filter(([a]) => a <= t).length,
       paused: run.ops.some(([a, b]) => t >= a && t < b), end: t >= run.t_end };
   }
   function otherRun() {
-    const o = D.runs[S.run.scenario.id + "|" + (S.run.policy === "agent" ? "baseline" : "agent")];
+    const o = D.runs[S.run.scenario.id + "|" + (S.run.policy === "agent" ? ORDER.slice(1).find((p) => D.runs[S.run.scenario.id + "|" + p]) : "agent")];
     if (o && !o.ops) prep(o);
     return o;
   }
@@ -215,17 +237,17 @@
     if (!o) { el.innerHTML = ""; return; }
     const t = S.t, W = S.run.scenario.n_wafers;
     const line = (run) => { const c = counts(run, t), now = c.end ? "finished at " + run.t_end.toFixed(0) + " s" : c.paused ? '<span class="fail">waiting for the operator</span>' : "running";
-      return "<span><b>" + (run.policy === "agent" ? "agent" : "fixed rule") + "</b> " + c.done + " of " + W + " done, " + c.pauses + " pause" + (c.pauses === 1 ? "" : "s") + ", " + now + "</span>"; };
+      return "<span><b>" + SHORT[run.policy] + "</b> " + c.done + " of " + W + " done, " + c.pauses + " pause" + (c.pauses === 1 ? "" : "s") + ", " + now + "</span>"; };
     el.innerHTML = "<span>Same time, other controller:</span>" + line(o) +
-      '<button id="vs-go" title="Same scenario and time, other controller">Show ' + (o.policy === "agent" ? "agent" : "fixed rule") + "</button>";
-    $("vs-go").onclick = () => { storyExit(); const t0 = S.t; $("pol").value = o.policy; load(o); seek(Math.min(t0, o.t_end)); };
+      '<button id="vs-go" title="Same scenario and time, other controller">Show ' + SHORT[o.policy] + "</button>";
+    $("vs-go").onclick = () => { storyExit(); const t0 = S.t; $("sc").value = o.scenario.id; fillPol(); $("pol").value = o.policy; load(o); seek(Math.min(t0, o.t_end)); };
   }
 
-  // ---------------------------------------------------------------- guided story (chapters made by build_demo.py from the S3 recordings)
+  // ---------------------------------------------------------------- guided story (chapters made by build_demo.py from the recordings of W2 and W16)
   function storyIdle() {
     if (!D.story) { $("storybar").hidden = true; return; }
-    $("storytxt").innerHTML = "<b>New here?</b> The guided story takes about one minute. In scenario S3 a wafer sticks in a chamber: " +
-      "watch the agent check, retry and work around it, then watch the fixed rule stop the tool on the same fault.";
+    $("storytxt").innerHTML = "<b>New here?</b> The guided story takes about one minute. Someone types that PM1 will be opened in three minutes: " +
+      "watch the AI plan around it, watch the same note without AI, then see an unsafe request refused.";
     $("storyctl").innerHTML = '<button class="go" id="st-go">Start the guided story</button>';
     $("st-go").onclick = () => storyGo(0);
   }
@@ -266,17 +288,18 @@
     run.pm_log.forEach(([idx, wid, a, b]) => { const y = cats.length - 1 - run.pmIdx.indexOf(idx); bars.push({ x0: a, x1: b, y0: y - 0.36, y1: y + 0.36, color: C.proc, edge: "#8a5a1c", label: String(wid), ink: "#262626" }); });
     for (const g of run.segments) if (g.kind !== "wait") bars.push({ x0: g.t0, x1: g.t0 + g.T, y0: 1 - 0.3, y1: 1 + 0.3, color: C.arm });
     for (const [a, b] of run.ops) bars.push({ x0: a, x1: b, y0: -0.36, y1: 0.36, color: "#c00000", label: "pause" });
+    const nm = { x: (run.scenario.notes || []).map((n) => n.t), y: (run.scenario.notes || []).map(() => 0) };
     const marks = { x: [], y: [] };
     run.steps.forEach((st) => { if (st.blocked.length) { marks.x.push(st.t0); marks.y.push(1); } });
     Plot.drawAxes(ctx, { x: 62, y: 18, w: w - 62 - 14, h: h - 18 - 32 }, { xlim: [0, run.t_end], ylim: [-0.6, cats.length - 0.4], ycats: cats, xlabel: "t (s)",
-      title: "Timeline: chamber processes (wafer number), robot motion, operator pauses; x marks a refused proposal", bars,
-      series: [{ x: marks.x, y: marks.y, line: false, marker: "x", color: "#b35c00", msize: 4 }], vlines: [{ x: S.t, color: "#262626", dash: false, width: 1 }], legend: false });
+      title: (w < 600 ? "Timeline" : "Timeline: chamber processes (wafer number), robot motion, operator pauses") + (nm.x.length ? "; o marks an operator note" : "; x marks a refused proposal"), bars,
+      series: [{ x: marks.x, y: marks.y, line: false, marker: "x", color: "#b35c00", msize: 4 }, { x: nm.x, y: nm.y, line: false, marker: "o", color: "#7e2f8e", msize: 5 }], vlines: [{ x: S.t, color: "#262626", dash: false, width: 1 }], legend: false });
   }
 
   // ---------------------------------------------------------------- playback
   function render() {
     const k = S.pin != null ? S.pin : stepAt(S.run, S.t);
-    drawView(); updateLog(k); drawState(k); drawLoop(k); drawTimeline();
+    drawView(); updateLog(k); drawState(k); drawLoop(k); drawNotes(k); drawTimeline();
     $("scrub").value = String(Math.round(1000 * S.t / S.run.t_end));
     const st = k >= 0 ? S.run.steps[k] : null;
     $("status").innerHTML = "<span><b>" + esc(S.run.scenario.id) + "</b> " + esc(POL[S.run.policy]) + "</span><span>t = " + S.t.toFixed(1) + " s</span>" +
@@ -304,7 +327,7 @@
     if (id === "p-replay" && S.run) render();
   }
   function fillPol() {
-    const sc = $("sc").value, keep = $("pol").value, have = ["agent", "baseline"].filter((p) => D.runs[sc + "|" + p]);
+    const sc = $("sc").value, keep = $("pol").value, have = ORDER.filter((p) => D.runs[sc + "|" + p]);
     $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + POL[p] + "</option>").join("");
     if (have.includes(keep)) $("pol").value = keep;
   }
@@ -315,32 +338,26 @@
       rows.map((r) => "<tr>" + r.map((c) => "<td" + (typeof c === "number" ? ' class="num"' : "") + ">" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>";
   }
   function buildResults() {
-    const R = D.results, hasAgent = R.some((r) => r.policy === "agent");
-    let h = "";
-    if (!hasAgent) h += '<p class="warnbox"><b>Agent runs are not recorded yet.</b> This build holds the baseline only. The agent rows, the comparison and the agent\'s wrong decisions appear here after <code>python -m wafer_agent.harness</code> has been run with API credentials.</p>';
-    h += "<h2>Summary over " + (D.summary[0] ? D.summary[0].scenarios : 0) + " scenarios (fixed seeds, 12 wafers each)</h2>";
-    const keys = [["policy", "Controller"], ["wafers_done", "Wafers done"], ["wafers_total", "of"], ["mean_wph", "Mean wafers/h"], ["mean_wph_normal", "Mean wafers/h, no fault"], ["mean_robot_idle_pct", "Robot idle %"],
-      ["faults", "Faults injected"], ["recovered", "Recovered, no operator"], ["contained", "Contained"], ["needed_operator", "Tool stopped for operator"], ["operator_pauses", "Operator pauses"], ["avoidable_pauses", "of which avoidable"], ["wrong_decisions", "Wrong decisions"]];
-    h += table(keys.map((k) => k[1]), D.summary.map((s) => keys.map((k) => (k[0] === "policy" ? POL[s.policy] : s[k[0]]))));
-    h += "<p>Recovered: the fault was cleared with no operator. Contained: production went on without the faulty chamber and an operator is needed after the run. A pause is avoidable when no wafer was lost and no interlock fired. Operator time is an assumed 120 s per pause and is included in wafers per hour.</p>";
-    for (const [name, cap] of [["fig_throughput", "Throughput per scenario"], ["fig_pauses_wrong", "Operator pauses and wrong decisions per scenario"], ["fig_fault_outcomes", "What happened to each injected fault"]])
-      if (D.figs[name]) h += "<h2>" + cap + '</h2><img alt="' + cap + '" src="' + D.figs[name] + '">';
-    h += "<h2>All runs</h2>" + table(["Scenario", "Controller", "Done", "Wafers/h", "Robot idle %", "Faults", "Recovered", "Contained", "Stopped for operator", "Operator pauses", "Wrong decisions"],
-      R.map((r) => [r.scenario + " " + r.title, POL[r.policy], r.done + "/" + r.wafers, +r.wph, +r.robot_idle_pct, +r.faults, +r.recovered, +r.contained, +r.needed_operator, +r.operator_pauses, +r.wrong_decisions]));
-    h += "<h2>Wrong decisions and operator pauses, case by case</h2>";
-    let any = false;
-    for (const key of Object.keys(D.wrong)) {
-      const d = D.wrong[key], [sc, pol] = key.split("|");
-      if (!d.wrong.length && !d.pauses.length) continue;
-      any = true;
-      h += "<p><b>" + esc(sc) + " / " + esc(POL[pol]) + "</b><br>" + d.faults.map((f) => "Fault: " + esc(f.text) + " &rarr; " + esc(f.outcome || "not triggered")).join("<br>");
-      for (const x of d.wrong) h += "<br>t = " + x.t + " s, <span class=\"risk\">" + esc(x.kind) + "</span>: " + esc(x.text) + (x.agent_reason ? " Reason given: &ldquo;" + esc(x.agent_reason) + "&rdquo;" : "");
-      for (const q of d.pauses) h += "<br>t = " + q.t + " s, <span class=\"fail\">operator pause</span> (" + esc(q.source) + ", " + (q.avoidable ? "avoidable" : "needed") + "): " + esc(q.reason);
-      h += "</p>";
+    const CN = { baseline: "Simple rule", smart_rule: "Smart rule", keyword_rule: "Smart rule + keyword reader", v4: "Agent v4", v5: "Agent v5 (final)" };
+    const nm = (r) => (CN[r.controller] || r.controller) + (r.run ? ", run " + r.run : "");
+    const SET = [["notes", "Operator notes, first set: 16 scenarios", "Successful: the lot finishes, every order in the notes is kept, no decision is wrong and no operator is called without need."],
+      ["notes2", "Operator notes, second set: 24 scenarios", "Planned after the first set's result, with rules committed before it ran. " + (D.both || "")],
+      ["random", "Machine faults: 40 random scenarios, no notes", "Version 5 makes no model call here: with no note in force the smart rule handles faults alone, so both rows are the same by design."],
+      ["test", "Machine faults: the 24 test scenarios, no notes", "The smart rule was written with these scenarios known. Versions 2 and 3 asked the model for almost every move; their wafers per hour are shown with the model's answer time added afterwards (worst case)."]];
+    const cell = (x) => (x === "" || x == null ? "\u2013" : isNaN(+x) ? x : +x);
+    let h = "<p>Simulation, 12 wafers per run. The model's answer time runs on the simulated clock.</p>";
+    if (D.figs.fig_success) h += '<h2>Successful trials</h2><img alt="Bar chart: share of successful trials per scenario set and controller" src="' + D.figs.fig_success + '">';
+    for (const [id, title, text] of SET) {
+      const R = D.compare.filter((r) => r.set === id);
+      h += "<h2>" + title + "</h2><p>" + text + "</p>" + table(["Controller", "Successful", "of", "Orders broken", "Operator called without need", "Wrong decisions", "Wafers/h", "Steps decided by the model (%)"],
+        R.map((r) => [nm(r), +r.successful, +r.trials, cell(r.broken_orders), cell(r.false_alarms), cell(r.wrong_decisions), cell(r.wafers_per_hour), cell(r.model_step_share_pct)]));
     }
-    if (!any) h += "<p>None.</p>";
+    if (D.figs.fig_wph) h += '<h2>Wafers per hour, test set</h2><img alt="Bar chart: wafers per hour on the test set, answer time included" src="' + D.figs.fig_wph + '">';
+    h += "<h2>What went wrong, trial by trial</h2><p>Failed trials of the final agent and of the smart rule with the keyword reader.</p>";
+    const F = D.trials.filter((r) => r.successful !== "1" && (r.controller === "v5" || r.controller === "keyword_rule"));
+    h += F.length ? table(["Scenario", "Controller", "Orders broken", "Operator called without need", "What happened"], F.map((r) => [r.scenario + " " + r.title, nm(r), +r.broken_orders, +r.false_alarms, r.what_broke || (+r.false_alarms ? "operator called without need" : "")])) : "<p>None.</p>";
     $("res").innerHTML = h;
-    $("res-note").textContent = "Generated by python -m wafer_agent.harness. Same scenarios, same seeds, same guardrail for both controllers.";
+    $("res-note").textContent = "Generated by python -m wafer_agent.v4 summary. Full tables: results/v4/compare.md in the repository.";
   }
   function buildAbout() {
     $("abt").innerHTML = D.about;

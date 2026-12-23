@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wafer Handling Robot: Scheduling Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/*CSS*/</style>
 <style>
 #p-rep2, #p-res, #p-abt { grid-template-columns: minmax(0, 1fr); padding: 6px; min-height: 0; }
 #p-replay { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 128px; gap: 6px; padding: 6px; min-height: 0; }
-#p-replay #side { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; }
+#p-replay #side { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; }
 #p-replay #gantt { grid-column: 1 / -1; }
 #cmd { position: absolute; inset: 0; overflow: auto; padding: 4px 0; font: 11.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 #cmd .ln { display: grid; grid-template-columns: 62px 132px minmax(0, 1fr); gap: 8px; padding: 1px 8px; border-left: 3px solid transparent; }
@@ -48,6 +49,14 @@
 #loop .lp span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 #loop .lp b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
 #loop .lp code { font: 11px Consolas, "Cascadia Mono", monospace; color: #0062a3; }
+#loop .lp.ai { border-top-color: #7e2f8e; background: #f8f1fa; }
+#notes { background: #fff; border: 1px solid var(--line); border-left: 4px solid #7e2f8e; padding: 5px 9px 6px; font-size: 12.5px; line-height: 1.4; max-height: 190px; overflow: auto; }
+#notes[hidden] { display: none; }
+#notes .nt { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; margin-top: 3px; }
+#notes .tm, #notes .none { color: var(--muted); font-variant-numeric: tabular-nums; }
+#notes .rd { margin: 1px 0 0 48px; color: #5b2168; }
+#notes .good { color: #1f6b1f; margin-top: 3px; } #notes .fail { margin-top: 3px; }
+#cmd .ln .sub.read { color: #5b2168; }
 #loop .lp.ok { border-top-color: var(--ok); } #loop .lp.warn { border-top-color: var(--warn); background: #fff5e3; } #loop .lp.bad { border-top-color: var(--bad); background: #fdecec; }
 #loop .lp.warn span { color: #8a4600; } #loop .lp.bad span { color: var(--bad); }
 #vs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
@@ -75,7 +84,7 @@
 </head>
 <body>
 <div id="fig">
-  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An LLM agent decides every wafer transfer in a simulated 300 mm cluster tool, explains it in one line, and stops for the operator when the state is unsafe. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
+  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An AI agent reads the notes people on shift type and runs a simulated 300 mm cluster tool by them. Seven safety rules check every move. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
     <button data-tab="p-res">Results</button>
@@ -83,7 +92,7 @@
   </div>
   <div>
     <div class="toolbar" data-for="p-replay">
-      <button id="storybtn" title="One-minute walk through scenario S3">Guided story</button>
+      <button id="storybtn" title="One-minute walk through a note, a rule and an unsafe request">Guided story</button>
       <span class="sep"></span>
       <label>Scenario <select id="sc"></select></label>
       <label>Controller <select id="pol"></select></label>
@@ -102,6 +111,7 @@
     <div id="p-replay" class="page on">
       <div class="box" id="viewbox"><canvas id="view"></canvas><div id="banner" hidden></div></div>
       <div id="side">
+        <div id="notes" hidden></div>
         <div id="loop"></div>
         <div class="box" id="cmdbox"><div id="cmd"></div></div>
         <div id="state"></div>

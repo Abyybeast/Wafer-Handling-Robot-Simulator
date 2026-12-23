@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wafer tool showcase</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Deployment showcase of a simulated 300 mm vacuum cluster tool with an LLM scheduling agent, shown in an illustrative fab bay. Orbit the 3D CAD model, step through one recorded run in which a wafer sticks and the agent takes the chamber out of use, and read the KPIs, wafer flows, balances, equipment sheets and data sources. A digital-twin style walkthrough page with product-style charts.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efece8,#1b1a19);--card:light-dark(#ffffff,#262523);--line:light-dark(#e6e1da,#3a3835);
@@ -164,8 +165,9 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
     </div>
     <div class="card">
       <h2 id="ov-title">What the tool does</h2>
-      <p>New wafers wait in two load locks. A single-arm vacuum robot carries each wafer to one of three process chambers and back. An LLM agent chooses every robot move and writes its reason in one line. A guardrail written in plain code checks each move. It pauses the tool and calls the operator when the state is unsafe or the agent is unsure.</p>
-      <p class="note">Agent numbers show the lowest and highest of <span id="ov-runs"></span> runs over all 24 test scenarios. The baseline is a fixed first-come-first-served rule, so every run gives the same result. Hover over or tap a number to see its source.</p>
+      <p>New wafers wait in two load locks. A single-arm vacuum robot carries each wafer to one of three process chambers and back. In agent version 2, shown here, a language model chooses almost every robot move and writes its reason in one line. A guardrail written in plain code checks each move. It pauses the tool and calls the operator when the state is unsafe or the agent is unsure.</p>
+      <p><b>The final agent is version 5.</b> It reads the notes people on shift type, and a hand-written rule does the routine moves and the faults, because that rule turned out better at them than version 2. <a href="agent.html#story">See version 5 in the guided story</a>.</p>
+      <p class="note">Agent numbers show the lowest and highest of <span id="ov-runs"></span> runs over all 24 test scenarios. The baseline is the first, simple rule: first come, first served, one retry, else alarm. Every run gives the same result. Hover over or tap a number to see its source.</p>
       <h3 style="margin-top:16px">What happened to each fault</h3>
       <div class="bars" id="ch-fault"></div>
       <div id="ov-sel"><p class="note">Click or tap a tag in the 3D view for that unit's main dimensions.</p></div>
@@ -251,7 +253,7 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
   <div class="grid2">
     <div class="card">
       <h3>Project</h3>
-      <p>Solo entry to the YAI Singapore Youth AI Hackathon 2026/27, University division, AI Robotics &amp; Smart Devices track. The agent schedules every robot move of the simulated tool and handles its faults. The test harness compares it with a fixed-rule baseline on the same seeds.</p>
+      <p>Solo entry to the YAI Singapore Youth AI Hackathon 2026/27, University division, AI Robotics &amp; Smart Devices track. An AI agent reads the notes people on shift type and runs the simulated tool by them. This page shows the tool itself and one run of an earlier version of the agent, which chose almost every move.</p>
       <p>Author name, university and photo are added by the author.</p>
     </div>
     <div class="card">

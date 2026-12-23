@@ -317,29 +317,39 @@ python drawings/drive_sheets.py
 The GD&T / texture stamping and the delivery of the sheets run through AutoCAD MCP (`drawings/mcp_steps.py`
 prints the batches); the full pipeline, with the controller board, is in [`cad/README.md`](cad/README.md).
 
-## Scheduling agent (YAI Singapore 2026/27)
+## AI agent (YAI Singapore 2026/27)
 
-`wafer_agent/` adds an LLM agent that schedules the single-arm robot, a fixed-rule baseline, six fault kinds, a
-code guardrail that pauses for the operator, and a test harness over 24 seeded scenarios. Replay page without
-login: `docs/agent.html`, with a sense-decide-check-act panel for every step and a guided story of scenario S3
-(`agent.html#story`). Start page at the site root: `docs/index.html` (`python tools/build_start.py`). Showcase of the tool in an illustrative fab bay, with the KPIs, a replay of S3, flows and
-balances: `docs/showcase.html` (`python tools/showcase/build_showcase.py`). Documents: `docs/project-intro.md`, `docs/known-limits.md`, `docs/ai-tools-used.md`,
-`docs/process-log-notes.md`.
+`wafer_agent/` adds an AI agent that reads the notes people on shift type ("PM1 gets opened up in about 3 min") and
+runs the single-arm robot by them. A hand-written rule handles routine moves and known faults; Claude Opus 5.5 reads
+each note and decides the moves while one is in force; seven rules in plain code check every move.
+
+| Successful scenarios (simulation, 2026-12-23) | Operator notes | Faults, test set | Faults, random set |
+|---|---|---|---|
+| Smart rule, cannot read notes | 11 of 40 | 23 of 24 | 39 of 40 |
+| Smart rule + keyword reader | 33 of 40 | same rule | same rule |
+| AI agent, version 5 | 40 of 40 | 23 of 24, by the rule | 39 of 40, by the rule |
+
+Earlier versions asked the model for almost every move and did worse than the smart rule on faults. All numbers:
+`results/v4/compare.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.
+
+- Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, 3D showcase
+  `docs/showcase.html`.
+- Documents: `docs/design-note.md`, `docs/project-intro.md`, `docs/safety-and-versions.md`, `docs/known-limits.md`,
+  `docs/ai-tools-used.md`, `docs/process-log-notes.md`.
 
 ```bash
-python -m wafer_agent.harness --policy baseline   # no API call
-python -m wafer_agent.harness                     # agent and baseline; needs `ant auth login` or ANTHROPIC_API_KEY
-python -m wafer_agent.build_demo                  # rebuild docs/agent.html from results/
-python tools/build_start.py                       # rebuild the start page docs/index.html from results/
+python -m wafer_agent.live --note "60: keep PM2 empty please"   # your own note, live; needs `ant auth login` or ANTHROPIC_API_KEY
+python -m wafer_agent.v4 run notes v5 --k 1       # replay a recorded test run, no API call
+python -m wafer_agent.v4 summary                  # tables and plots in results/v4/
+python -m wafer_agent.v4 recordings               # recordings for the replay page, no API call
+python -m wafer_agent.build_demo                  # rebuild docs/agent.html
+python tools/build_start.py                       # rebuild the start page
+python tools/showcase/build_showcase.py           # rebuild the 3D showcase
 node tools/record_story.js                        # judge video, 2 min at most (Playwright + ffmpeg)
-python -m wafer_agent.live S2                     # one scenario live, operator pauses wait in the terminal
 ```
 
-Status 2026-12-20, 24 scenarios: agent 102.4 wafers/h mean against 93.3 for the baseline, 12 operator pauses against 16,
-282 against 285 wafers done, 0 wrong decisions each. Over 4 agent runs: 100.7 to 102.4 wafers/h, 12 to 15 pauses
-(`results/repeats/spread.md`). Details and failure cases: `docs/project-intro.md`. Presentation
-assets: `presentation-assets/` (built by `tools/presentation/`; slide captures of the showcase by
-`tools/showcase/capture_showcase.py`).
+Versions 1 to 3 and their results: `results/results.md`, `results/trials.md`, `results/versions/compare.md`.
+Presentation assets: `presentation-assets/` (built by `tools/presentation/`).
 
 ## Run it
 

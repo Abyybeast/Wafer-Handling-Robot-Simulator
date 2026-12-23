@@ -531,7 +531,7 @@ function select(tag, fly) {
   const kp = (title, value, ctx, note) => `<div class="card kpi"><span>${title}</span><b>${value}</b><i>${ctx}</i>${note ? `<i>${note}</i>` : ''}</div>`;
   const rv = (st, unit, dp = 1) => tagged(esc(rangeTxt(st.min, st.max, dp)) + (unit ? ` <small>${esc(unit)}</small>` : ''), 'Simulation', SRC_AR);
   $('kpis').innerHTML = [
-    kp('Agent throughput, mean', rv(wph, 'wafers/h'), `Baseline rule: ${val(PB.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K)}`, runs),
+    kp('Agent v2 throughput, mean', rv(wph, 'wafers/h'), `Simple rule: ${val(PB.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K)}`, runs),
     kp('Wafers finished', tagged(`${esc(rangeTxt(done.min, done.max, 0))} <small>of ${esc(fmt(PA.wafers_total, 0))}</small>`, 'Simulation', SRC_AR), `Baseline: ${val(PB.wafers_done, '', 'Simulation', SRC_K, 0)} of ${esc(fmt(PB.wafers_total, 0))}`, 'The agent leaves stuck wafers in a chamber it took out of use'),
     kp('Operator pauses', rv(pau, '', 0), `Baseline: ${val(PB.operator_pauses, '', 'Simulation', SRC_K, 0)}`, `Each costs an assumed ${val(D.agent.t_operator_s, 's', 'Estimate', 'wafer_agent/env.py T_OPERATOR; not measured', 0)}`),
     kp('Faults handled without the operator', tagged(esc(rangeTxt(hmin, hmax, 0)), 'Derived', SRC_AR + ': recovered + contained per run'), `Baseline: ${val(PB.faults_recovered_without_operator + PB.faults_contained, '', 'Derived', SRC_K + ': recovered + contained', 0)} of ${esc(fmt(PB.faults_met, 0))} faults`, `Fixed, or kept to one chamber that was taken out of use`),
@@ -887,12 +887,12 @@ const PARCHK = { n: 0, bad: [] };
     <li>No real hardware: robot, chambers and sensors are simulated.</li>
     <li>The prompt was changed once after a test scenario, and the same ${esc(fmt(K.test_window.scenarios, 0))} scenarios were used to tune and to test.</li>
     <li>${NRUN} runs per scenario is a small sample. In the stuck-wafer scenarios ${STK.join(', ')} the standard deviation is ${esc(rangeTxt(Math.min(...sd), Math.max(...sd), 0))} wafers per hour.</li>
-    <li>Operator time per pause (${esc(fmt(D.agent.t_operator_s, 0))} s) is an assumption. The model's answer time is not added to the simulated time.</li>
-    <li>The baseline is a simple rule on purpose. A longer list of rules could fix several of these faults without a model.</li></ul><p class="note">Full list: docs/known-limits.md.</p>`;
-  $('rep-wrong').innerHTML = `<h3>Where the agent fails</h3><p>In one state (all chambers busy, t = 201 s) the model either picked a move that its own reason called not allowed, or gave no usable answer. This happened in 19 of 32 visits over 4 runs. The guardrail treats it as low confidence and pauses the tool. That is safe, but each pause costs the assumed operator time. The cause is not known, and the prompt was not changed to hide it.</p><p class="note">Source: docs/known-limits.md, results/repeats/.</p>`;
+    <li>Operator time per pause (${esc(fmt(D.agent.t_operator_s, 0))} s) is an assumption. The model's answer time is not added to the simulated time here; with it the published run falls from 102.4 to 86.4 wafers per hour (worst case, results/v4/compare.md).</li>
+    <li>The baseline is too simple. A stronger rule, tested later, finishes 23 of the 24 scenarios successfully at 106.3 wafers per hour, better than the agent shown here (results/v4/compare.md). The final agent, version 5, uses that rule for faults and the model for operator notes.</li></ul><p class="note">Full list: docs/known-limits.md.</p>`;
+  $('rep-wrong').innerHTML = `<h3>Where agent version 2 fails</h3><p>In one state (all chambers busy, t = 201 s) the model either picked a move that its own reason called not allowed, or gave no usable answer. This happened in 19 of 32 visits over 4 runs. The guardrail treats it as low confidence and pauses the tool. That is safe, but each pause costs the assumed operator time. Version 3 asks for the reason before the action and chose a safe move in that state.</p><p class="note">Source: docs/known-limits.md, results/repeats/.</p>`;
   REG.push({ label: 'Simulation', source: 'docs/known-limits.md, results/repeats/' });
   $('rep-links').innerHTML = `<h3>In the repository</h3><ul class="plain">
-    <li><a href="agent.html">docs/agent.html</a>: replay of all recorded agent and baseline runs, no login</li>
+    <li><a href="agent.html">docs/agent.html</a>: replay of the final agent (version 5) and a rule on all scenarios, no login</li>
     <li>docs/project-intro.md, docs/known-limits.md, docs/ai-tools-used.md</li>
     <li>results/: results.csv, summary.csv, repeats/spread.md, showcase/*.json</li>
     <li>wafer_agent/: environment, guardrail, agent, harness; tools/showcase/: this page</li></ul>`;

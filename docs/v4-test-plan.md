@@ -158,7 +158,15 @@ same result.
 scenarios, version 5's first run) with an exact sign test on the scenarios where only one of the two succeeds. If version 5
 is not ahead of the keyword reader on this set, the documents say that a keyword reader does the job as well.
 
+**Result (added after the run).** Version 5 finished 24 of 24, the keyword reader 19, the smart rule 5. Over both sets that is
+40 of 40 against 33 of 40: seven scenarios where only version 5 succeeds, none the other way round, p = 0.016. For the
+second set alone p = 0.062. The keyword reader missed "PM1 lid comes off in roughly 2 min" (Q6), "got a kit swap on PM1 in ~2
+minutes" (Q8), "PM3 check is wrapped up. Go ahead and use it like before" (Q11), "all the remaining LL-B ones ahead of the rest
+of LL-A" (Q14), and read "use PM3, no other chamber" as a ban on PM3 (Q16), after which it waited for ever. All 27 notes were
+used as delivered. The run cost about US$4.96, more than the 3 I expected, because version 5 decided 61 % of the steps here.
+
 ## Budget
 
 About 1,800 model calls for version 4, 10 to 12 US dollars (estimate from version 3's cost per call). I approved at most 15 US
-dollars. The run script stops by itself at an estimated 14.
+dollars. The run script stops by itself at an estimated 14. All live runs together
+cost about US$14.39 (estimate); the script counts finished runs only, so the last one went past its stop.

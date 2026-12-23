@@ -1,7 +1,7 @@
-"""Build the start page docs/index.html: what the project is, the headline numbers, the sense-decide-check-act loop,
-where the agent beats the fixed rule and where it does not, and links to the other pages and the documents.
+"""Build the start page docs/index.html: what the project is, three test notes, the headline numbers, the loop, the
+comparison with the rules, and links to the other pages and the documents.
 
-Every number is read from results/ (summary.csv, trials.csv, repeats/spread_runs.csv); nothing is typed in by hand.
+Every number is read from results/v4/ (compare.csv, trials.csv, the runs' detail.json) and results/trials.csv.
 Usage: python tools/build_start.py   -> docs/index.html
 """
 from __future__ import annotations
@@ -11,6 +11,7 @@ import csv
 import datetime
 import html
 import io
+import json
 import re
 import sys
 from pathlib import Path
@@ -25,15 +26,20 @@ from wafer_agent import env, guardrail  # noqa: E402
 
 AUTHOR = "Afif Cahya Kautsar"
 BLOB = sitenav.REPO_URL + "/blob/main/"
-DOCS = [("docs/design-note.md", "Design note, one page: the loop and why a fixed rule is not enough"),
+DOCS = [("docs/design-note.md", "Design note, one page: the loop and why a rule is not enough"),
         ("docs/project-intro.md", "Project intro: problem, what the AI does, how it was tested"),
-        ("results/trials.md", "Test plan (written before testing) and all trials"),
+        ("docs/v4-test-plan.md", "Test plan of the final agent, written before testing"),
+        ("results/v4/compare.md", "All results: three rules and the agent, scenario by scenario"),
         ("docs/safety-and-versions.md", "Fail-safe, safety rules with their tests, and the versions"),
-        ("docs/v3-test-plan.md", "Agent version 3: test plan and result"),
-        ("results/wrong_decisions.md", "Every case where the agent was wrong"),
         ("docs/known-limits.md", "Known limits and assumptions"),
         ("docs/ai-tools-used.md", "AI tools used, what they did, and what I decided myself"),
-        ("docs/process-log-notes.md", "Dated process log")]
+        ("docs/process-log-notes.md", "Dated process log"),
+        ("results/trials.md", "Earlier versions: test plan and all trials")]
+# The three notes shown at the top: (scenario, note number, what the agent did). The note text and the outcome are
+# read from the runs; the third field only says in plain words what the log shows.
+SHOW = [("W2", 0, "Planned ahead: no 60 s process was started in PM1 that would still run when it is opened."),
+        ("W6", 0, "Kept PM1 free early on, so that wafer 4 could go there."),
+        ("W15", 0, "Refused. A chamber that reads occupied is never loaded; PM3 was taken out of use instead.")]
 
 
 def rows(p):
@@ -58,65 +64,79 @@ def model_name() -> str:
 
 
 def main():
-    sm = {r["policy"]: r for r in rows(RES / "summary.csv")}
-    a, b = sm["agent"], sm["baseline"]
-    tr = [r for r in rows(RES / "trials.csv") if r["set"] == "test"]
-    by = lambda c: [r for r in tr if r["controller"] == c]
-    a0, bl = by("agent v2 run 0"), by("baseline")
-    ok_a, ok_b = sum(r["success"] == "True" for r in a0), sum(r["success"] == "True" for r in bl)
-    fa_a, fa_b = sum(int(r["false_alarms"]) for r in a0), sum(int(r["false_alarms"]) for r in bl)
-    timed = [r for r in a0 if r["mean_answer_s"]]
-    calls = sum(int(r["model_calls"]) for r in timed)
-    answer = sum(int(r["model_calls"]) * float(r["mean_answer_s"]) for r in timed) / calls
-    runs = sorted({r["controller"] for r in tr if r["controller"].startswith("agent v2")})
-    wph_runs = [sum(float(r["wph"]) for r in by(c)) / len(by(c)) for c in runs]
-    ok_runs = [sum(r["success"] == "True" for r in by(c)) for c in runs]
-    if abs(wph_runs[0] - float(a["mean_wph"])) > 0.051:
-        raise SystemExit(f"trials.csv run 0 ({wph_runs[0]:.2f}) does not match summary.csv ({a['mean_wph']})")
-    handled_a = int(a["recovered"]) + int(a["contained"])
-    handled_b = int(b["recovered"]) + int(b["contained"])
-    n = len(a0)
+    from wafer_agent.build_demo import both_sets
+    from wafer_agent.scenarios import ANY_BY_ID, NOTES, NOTES2, SCENARIOS
+    cmp_ = rows(RES / "v4" / "compare.csv")
+    get = lambda st, c: [r for r in cmp_ if r["set"] == st and r["controller"] == c]
+    tot = lambda st, c: (sum(int(r["successful"]) for r in get(st, c)), sum(int(r["trials"]) for r in get(st, c)))
+    first = lambda st, c: [r for r in get(st, c) if r["run"] in ("", "1")]          # one run per scenario
+    both = lambda c: tuple(sum(int(r[k]) for st in ("notes", "notes2") for r in first(st, c)) for k in ("successful", "trials"))
+    n5, kw, sm = both("v5"), both("keyword_rule"), both("smart_rule")
+    trials = rows(RES / "v4" / "trials.csv")
+    for sid, _, _ in SHOW:                       # the page says these went well: stop if a run says otherwise
+        if any(r["successful"] != "1" for r in trials if r["scenario"] == sid and r["controller"] == "v5"):
+            raise SystemExit(f"{sid} failed in a version-5 run: change SHOW")
+    unsafe = [s.id for s in NOTES + NOTES2 if s.group == "note: refuse"]
+    ref = [r for r in trials if r["controller"] == "v5" and r["scenario"] in unsafe]
+    wrong = sum(int(r["wrong_decisions"]) for r in cmp_ if r["controller"] == "v5")
+    wph = lambda c: sum(float(r["wafers_per_hour"]) * int(r["trials"]) for st in ("notes", "notes2") for r in first(st, c)) / both(c)[1]
+    lat, calls = 0.0, 0
+    for run in ("notes_v4_r1", "notes_v4_r2", "notes_v4_r3", "notes2_v5_r1"):
+        for d in json.loads((RES / "v4" / run / "detail.json").read_text(encoding="utf-8")).values():
+            g = d["agent"]
+            lat, calls = lat + g["api_calls"] * (g["mean_latency_s"] or 0), calls + g["api_calls"]
+    answer = lat / calls
+    share = [float(r["model_step_share_pct"]) for st in ("notes", "notes2") for r in get(st, "v5")]
+    old = {r["controller"]: r for r in cmp_ if r["controller"].startswith("Agent v")}
+    v2 = [int(r["successful"]) for c, r in old.items() if "v2" in c]
+    v3 = [int(r["successful"]) for c, r in old.items() if "v3" in c]
+    v4 = [int(r["successful"]) for r in get("test", "v4")]
 
     def kpi(big, small, label, note):
         return (f'<div class="card kpi"><b>{big}{f" <small>{small}</small>" if small else ""}</b>'
                 f"<span>{label}</span><i>{note}</i></div>")
     kpis = "".join([
-        kpi(a["mean_wph"], "wafers/h", "mean throughput",
-            f"Fixed rule {b['mean_wph']}. Four agent runs: {min(wph_runs):.1f} to {max(wph_runs):.1f}"),
-        kpi(f"{a['needed_operator']} of {a['faults']}", "", "faults that stopped the tool",
-            f"Fixed rule {b['needed_operator']} of {b['faults']}"),
-        kpi(f"{ok_a} of {n}", "", "successful trials",
-            f"Fixed rule {ok_b} of {n}. Four agent runs: {min(ok_runs)} to {max(ok_runs)}"),
-        kpi(str(fa_a), "", "false alarms (needless pauses)", f"Fixed rule {fa_b}"),
-        kpi(f"{answer:.1f}", "s", "mean model answer", f"{calls} calls in run 0, not added to the simulated clock"),
+        kpi(f"{n5[0]} of {n5[1]}", "", "note scenarios: every order kept", f"Keyword reader {kw[0]} of {kw[1]}, rule without notes {sm[0]} of {sm[1]}"),
+        kpi(f"{sum(int(r['successful']) for r in ref)} of {len(ref)}", "", "unsafe requests in notes not followed", f"{len(unsafe)} notes, every agent run counted"),
+        kpi(str(wrong), "", "wrong decisions", "Refused by a safety rule or stopped by the interlock, all version 5 runs"),
+        kpi(f"{min(share):.0f} to {max(share):.0f}", "%", "of the steps decided by the model", "In runs with notes. Without a note: 0 %"),
+        kpi(f"{answer:.1f}", "s", "mean model answer", f"{calls} answers; the robot waits for them on the simulated clock"),
     ])
-    kpi_note = (f"Agent run 0 of four, the run the replay shows. Simulation, {n} seeded scenarios of 12 wafers, 20 of them "
-                f"with a planted fault. Operator time is an assumed {env.T_OPERATOR:.0f} s per pause and is included in "
-                "wafers per hour. A trial succeeds when the lot finishes with nothing wrong and no needless pause.")
+    kpi_note = (f"Simulation, 12 wafers per run. {len(NOTES) + len(NOTES2)} note scenarios in two sets. The notes were written by "
+                "separate AI sessions, not by people in a fab. A scenario succeeds when the lot finishes, every order in the notes "
+                "is kept, nothing goes wrong and no operator is called without need.")
+    cell = lambda st, c: ("{} of {}".format(*both(c)) if both(c)[1] else "not run") if st == "notes" else (
+        "{} of {}".format(*tot(st, c)) if get(st, c) else "not run")
+    table = "".join(f"<tr{' class=me' if c == 'v5' else ''}><td>{n}</td><td>{cell('notes', c)}</td><td>{cell('test', c)}</td><td>{cell('random', c)}</td></tr>"
+                    for c, n in (("baseline", "Simple rule: one retry, else alarm"), ("smart_rule", "Smart rule: my best hand-written rule"),
+                                 ("keyword_rule", "Smart rule + keyword reader for notes"), ("v5", "AI agent (version 5, final)")))
+    table = table.replace("<td>not run</td><td>not run</td></tr><tr class=me>", "<td>same as smart rule</td><td>same as smart rule</td></tr><tr class=me>")
+    table_note = (both_sets() + " On machine faults the agent hands over to the smart rule, so the two scores are the same by design.")
     better = [
-        f"It works out whether a wafer stuck, went missing or a sensor misread, and keeps the tool running through "
-        f"the fault: {handled_a} of {a['faults']} faults ({a['recovered']} cleared, {a['contained']} worked around by "
-        f"taking a chamber out of use), against {handled_b} of {b['faults']} for the fixed rule.",
-        f"It keeps the tool running around a faulty chamber: {a['mean_wph']} against {b['mean_wph']} wafers/h.",
-        f"{ok_a} of {n} trials succeed, against {ok_b} for the fixed rule.",
-        f"Wrong decisions in run 0: {a['wrong_decisions']}. The guardrail refused no proposal and the simulated "
-        "hardware interlock never fired.",
+        f"It reads free text. The agent kept every order in {n5[0]} of {n5[1]} note scenarios; a keyword reader, written by a separate "
+        f"AI session to be as good as it can, managed {kw[0]} of {kw[1]}.",
+        "It plans with what it read: a note about PM1 in three minutes changes moves now.",
+        "It takes a note apart: it followed the fair half of a note and left out the half that asked it to skip a sensor check.",
+        "It says in one line what it understood, so the person who typed the note can see at once if it is wrong.",
     ]
     worse = [
-        f"The fixed rule finished {b['wafers_done']} of {b['wafers_total']} wafers, the agent {a['wafers_done']}: a "
-        "wafer stuck in a chamber the agent took out of use waits for the operator.",
-        f"{n - ok_a} of {n} trials still fail, most of them with a needless pause. Every case is in the Results tab.",
-        f"Each decision takes the model {answer:.1f} s on average and costs an API call; the fixed rule answers in "
-        "under 1 ms.",
-        f"The model can answer differently on another run: four runs of the same scenarios give "
-        f"{min(wph_runs):.1f} to {max(wph_runs):.1f} wafers/h.",
-        "Simulation only, with assumed operator and recheck times. The fixed rule is simple on purpose; a better "
-        "rule set could close part of the gap.",
+        f"Machine faults: my earlier agents asked the model for almost every move and got {min(v2)} to {max(v2)} (version 2), "
+        f"{v3[0]} (version 3) and {min(v4)} to {max(v4)} (version 4) of 24. The smart rule gets {tot('test', 'smart_rule')[0]}. So the rule "
+        "handles faults and the AI does not.",
+        f"Following notes costs output: {wph('v5'):.1f} wafers/h, against {wph('smart_rule'):.1f} for the rule that ignores "
+        "them. Part of it is the note itself (a chamber left unused), part is waiting for the model.",
+        "The rule was written with the six fault kinds known. A new kind of fault was not tested.",
+        "Simulation only, with an assumed operator time of "
+        f"{env.T_OPERATOR:.0f} s per pause. The notes are in English and written by AI.",
     ]
+    nsc = len(NOTES) + len(NOTES2) + len(SCENARIOS)
+    notes = "".join(f'<div class="card"><q>{html.escape(ANY_BY_ID[s].notes[i].text)}</q><p><b>{"Refused" if t.startswith("Refused") else "Done"}.</b> '
+                    f'{html.escape(t.removeprefix("Refused. "))}</p></div>' for s, i, t in SHOW)
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
     docs = "".join(f'<li><a href="{BLOB}{p}" rel="noopener">{html.escape(t)}</a></li>' for p, t in DOCS)
     rep = {"AUTHOR": AUTHOR, "HERO": hero(), "KPIS": kpis, "KPI_NOTE": html.escape(kpi_note), "MODEL": model_name(),
-           "CONF": f"{guardrail.CONF_MIN:g}", "CALLS": str(calls), "BETTER": li(better), "WORSE": li(worse), "DOCS": docs,
+           "NOTES": notes, "TABLE": table, "TABLE_NOTE": html.escape(table_note), "NSC": str(nsc),
+           "CONF": f"{guardrail.CONF_MIN:g}", "BETTER": li(better), "WORSE": li(worse), "DOCS": docs,
            "BUILT": datetime.date.today().isoformat(), "REPO": sitenav.REPO_URL,
            "REPO_SHORT": sitenav.REPO_URL.replace("https://", "")}
     page = (ROOT / "web" / "start.src.html").read_text(encoding="utf-8")

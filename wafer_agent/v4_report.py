@@ -208,7 +208,7 @@ def plots(notes, notes2, rand, test, old):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 10,
-                         "axes.titlesize": 11, "axes.titleweight": "bold", "axes.grid": True, "grid.color": "#262626",
+                         "axes.axisbelow": True, "axes.titlesize": 11, "axes.titleweight": "bold", "axes.grid": True, "grid.color": "#262626",
                          "grid.alpha": 0.15, "axes.edgecolor": "#262626", "axes.linewidth": 0.6, "figure.facecolor": "#F0F0F0",
                          "axes.facecolor": "white", "legend.edgecolor": "#262626", "legend.fancybox": False,
                          "legend.framealpha": 1.0, "xtick.direction": "in", "ytick.direction": "in"})
