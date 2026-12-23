@@ -13,6 +13,12 @@ it easy to beat. SmartRule is what a tool engineer could write by hand once the 
 
 It was written with the fault list and the 24 test scenarios known, so its score on them is optimistic in the same
 way as the agent's. It cannot read operator notes.
+
+Rule 6 was added after the stress test had shown what the rule did not know (docs/stress-test-plan.md, part C):
+  6. The blade reads present although it was just emptied. If the chamber reads empty and its process did not start, the
+     wafer never left the blade: correct tracking, place it again, and after RETRIES failed retries use another chamber.
+     Otherwise the blade sensor is the suspect: read it up to BLADE_RECHECKS more times before a person is called.
+FrozenSmartRule is the rule without it.
 """
 from __future__ import annotations
 
@@ -20,22 +26,26 @@ from .baseline import FcfsBaseline
 
 RETRIES = 2
 RECHECKS = 2
+BLADE_RECHECKS = 5 # a reading takes 1 s, a call to a person 120 s
 OVERDUE = 5.0      # s; a chamber later than this ranks behind chambers that are still on time
 SETUP = 12.0       # s; from the decision to pick a new wafer to the start of its process, rounded up
 
 
 class SmartRule(FcfsBaseline):
     name = "smart_rule"
+    place_rule = True          # rule 6
 
     def __init__(self):
         super().__init__()
         self.fails = {}        # (chamber, wafer) -> picks that left the wafer on the chuck
+        self.misplaced = {}    # (chamber, wafer) -> places that left the wafer on the blade
 
     def decide(self, obs, actions, feedback=()):
         ids = [a["id"] for a in actions]
         ch = {c["name"]: c for c in obs["chambers"]}
         if str(obs["last_result"]).startswith("operator confirmed"):
             self.fails.clear()      # the operator freed stuck wafers, whoever made the call: old pick counts are void
+            self.misplaced.clear()
         if obs["unaccounted_wafers"] or obs["unidentified_at"]:
             return self._alarm("A wafer cannot be placed by tracking: alarm.")
         mm = obs["mismatches"]
@@ -47,7 +57,14 @@ class SmartRule(FcfsBaseline):
         for (pm, wafer), n in self.fails.items():
             if n >= self.max_picks(pm) and ch[pm]["online"] and ch[pm]["tracked_wafer"] == wafer:
                 return self._d(f"take_offline:{pm}", f"Wafer {wafer} still stuck after {n} picks: stop using {pm}.")
+        held = obs["robot"]["blade_tracked_wafer"]
+        for (pm, wafer), n in self.misplaced.items():
+            if wafer == held and n > RETRIES and ch[pm]["online"]:
+                return self._d(f"take_offline:{pm}", f"Wafer {wafer} stayed on the blade {n} times: stop using {pm}.")
         d = super().decide(obs, actions, feedback)
+        if d["action"] == "wait" and any(w == held for _, w in self.misplaced):    # holding it would block every unload
+            back = next(i for i in ids if i.startswith("place_ll:"))
+            return self._d(back, f"No free chamber for wafer {held}: put it back.")
         if d["action"] == "wait" and obs["robot"]["blade_tracked_wafer"] is None:
             run = [c for c in ch.values() if c["process"] == "processing" and f"pick_pm:{c['name']}" in ids]
             if run:
@@ -72,6 +89,17 @@ class SmartRule(FcfsBaseline):
                 return self._d("recheck", f"Pick at {key[0]} left the blade empty: read the sensors again.")
             self.fails[key] = self.fails.get(key, 0) + 1
             return self._d("resync", f"Wafer {key[1]} is still in {key[0]}: correct tracking.")
+        if self.place_rule and blade and blade["tracking"] is None and blade["sensor"]:
+            left = [m for m in mm if m["where"] != "blade" and m["tracking"] is not None and not m["sensor"]
+                    and ch[m["where"]]["process"] == "idle"]
+            if len(left) == 1 and len(mm) == 2:
+                key = (left[0]["where"], left[0]["tracking"])
+                if n < 1:
+                    return self._d("recheck", f"{key[0]} is empty after the place: read the sensors again.")
+                self.misplaced[key] = self.misplaced.get(key, 0) + 1
+                return self._d("resync", f"Wafer {key[1]} is still on the blade: correct tracking.")
+            if n < BLADE_RECHECKS:
+                return self._d("recheck", "The blade was just emptied but reads present: read again.")
         where = ", ".join(m["where"] for m in mm)
         if n < RECHECKS:
             return self._d("recheck", f"Tracking and sensors disagree at {where}: read again.")
@@ -81,6 +109,12 @@ class SmartRule(FcfsBaseline):
         if on:
             return self._d(f"take_offline:{on[0]}", f"{on[0]} sensor still disagrees after {n} more readings: stop using it.")
         return None
+
+
+class FrozenSmartRule(SmartRule):
+    """The rule as it was when the four new fault kinds were chosen (part B of the stress test)."""
+    name = "frozen_rule"
+    place_rule = False
 
 
 def describe(o):

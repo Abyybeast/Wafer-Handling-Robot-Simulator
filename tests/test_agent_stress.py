@@ -3,9 +3,9 @@ import pytest
 
 from wafer_agent import stress
 from wafer_agent.env import Env
-from wafer_agent.rules import SmartRule
+from wafer_agent.rules import FrozenSmartRule, SmartRule
 from wafer_agent.runner import run_episode
-from wafer_agent.scenarios import BY_ID, KINDS, RANDOM, UNSEEN, stress_faults
+from wafer_agent.scenarios import BY_ID, FRESH, KINDS, RANDOM, SCENARIOS, UNSEEN, stress_faults
 
 SOME = stress_faults(40)
 
@@ -74,3 +74,26 @@ def test_a_drifting_chamber_gets_slower_with_every_wafer():
     i = env._pm(sc.faults[0].pm)["idx"]
     t = [b - a for k, _, a, b in env.tool.pm_log if k == i][sc.faults[0].nth - 1:]
     assert len(t) >= 2 and all(y > x + 1 for x, y in zip(t, t[1:]))
+
+
+def _run(sc, rule):
+    return run_episode(Env(sc.params(), sc.faults), rule)
+
+
+def test_the_rule_places_a_wafer_again_that_stayed_on_the_blade():
+    for sc in (s for s in UNSEEN if s.title == "place_fail"):
+        r = _run(sc, SmartRule())
+        assert r["metrics"]["operator_pauses"] == 0 and r["metrics"]["done"] == 12 and not r["wrong"], sc.id
+        assert _run(sc, FrozenSmartRule())["metrics"]["operator_pauses"] > 0, sc.id
+
+
+def test_the_new_rule_changes_nothing_on_the_older_sets():
+    for sc in SCENARIOS + RANDOM:
+        a, b = (_run(sc, r) for r in (SmartRule(), FrozenSmartRule()))
+        assert a["metrics"] == b["metrics"], sc.id
+
+
+def test_the_fresh_scenarios_are_new():
+    key = lambda s: (s.t_proc, s.faults[0].to_dict().values().__repr__())
+    assert len(FRESH) == 100 and not {s.id for s in FRESH} & {s.id for s in UNSEEN}
+    assert sum(key(s) in {key(u) for u in UNSEEN} for s in FRESH) <= 5

@@ -59,3 +59,21 @@ The first counted run showed 209 needless operator calls in the 8 runs where a w
 the simulator change, not in a controller: the simulated operator repairs every fault, but this new kind was not on the repair
 list, so it came back after every call. The list is fixed and everything was run again with the same scenarios. In that first
 run no bad controller had a collision with the guardrail either, and the smart rule finished 21 of 32 in part B.
+
+## Part C: the rule learns from part B (2026-12-23, written before its counted run)
+
+Part B stays as it is: 21 of 32, by a rule that had not seen these faults. It showed two gaps. The rule did not know a wafer that
+stays on the blade, and it called a person after two readings of a wrong blade sensor.
+
+The rule now has one more rule (rule 6 in `wafer_agent/rules.py`). If the chamber reads empty and its process did not start, the
+wafer never left the blade: tracking is corrected and the place is tried again, up to three times, then another chamber is used. If the
+blade reads present for any other reason, it is read up to five times before a person is called. The keyword reader and agent
+version 5 are built on the same rule, so both get the change.
+
+The rule was tried on the 32 scenarios of part B while it was written: 31 of 32. That number says little, because those scenarios were in view.
+The counted run uses 100 new scenarios, 25 per kind (seed 20261229), with the rule as it was and the rule now.
+
+**What I expect.** The only failures left are blade sensors that are broken for good. The guardrail lets nothing move then, so a person
+has to come, and the scoring counts that as a needless call. The scoring is not changed.
+
+This is learning from a known fault. It says nothing about a fifth kind.

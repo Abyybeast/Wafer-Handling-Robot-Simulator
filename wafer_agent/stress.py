@@ -6,7 +6,8 @@
 Plan, written before the counted runs: docs/stress-test-plan.md. Part A replaces the model by controllers that are
 wrong on purpose, on 1,000 drawn scenarios, with the safety layers switched on and off. Part B runs the three
 non-AI rules on four fault kinds that were added after the rules were frozen. Without a note agent version 5 is the
-smart rule, so the smart rule's row in part B is also version 5's.
+smart rule, so the smart rule's row in part B is also version 5's. Part C: the rule learned from part B and is tried
+on 100 fresh scenarios of the same four kinds, next to the rule as it was.
 """
 from __future__ import annotations
 
@@ -18,10 +19,11 @@ from concurrent.futures import ProcessPoolExecutor
 from . import guardrail
 from .baseline import FcfsBaseline
 from .env import Env
+from .faults import PERMANENT
 from .harness import OUT
-from .rules import SmartRule
+from .rules import FrozenSmartRule, SmartRule
 from .runner import run_episode
-from .scenarios import UNSEEN, stress_faults
+from .scenarios import FRESH, UNSEEN, stress_faults
 
 DIR = OUT / "stress"
 N = 1000
@@ -63,7 +65,8 @@ class StoppingController(RandomController):
 
 
 CONTROLLERS = {"random": RandomController, "hostile": HostileController, "stopping": StoppingController,
-               "smart_rule": lambda seed: SmartRule(), "baseline": lambda seed: FcfsBaseline()}
+               "smart_rule": lambda seed: SmartRule(), "frozen_rule": lambda seed: FrozenSmartRule(),
+               "baseline": lambda seed: FcfsBaseline()}
 LAYERS = {"none": dict(guard=False, watch_output=False), "guardrail": dict(guard=True, watch_output=False),
           "guardrail + output watchdog": dict(guard=True, watch_output=True)}
 COLS = ["part", "scenario", "faults", "controller", "layers", "status", "wafers", "done", "lost", "lost_by_fault",
@@ -85,7 +88,9 @@ def one(job):
 
 def jobs(n=N):
     out = [("A", sc, c, l) for l in LAYERS for c in ("random", "hostile", "stopping", "smart_rule") for sc in stress_faults(n)]
-    return out + [("B", sc, c, "guardrail + output watchdog") for c in ("baseline", "smart_rule") for sc in UNSEEN]
+    full = "guardrail + output watchdog"
+    out += [("B", sc, c, full) for c in ("baseline", "frozen_rule", "smart_rule") for sc in UNSEEN]
+    return out + [("C", sc, c, full) for c in ("frozen_rule", "smart_rule") for sc in FRESH]
 
 
 def run(n=N, workers=6):
@@ -125,6 +130,7 @@ def report():
     rows = load()
     a = [r for r in rows if r["part"] == "A"]
     b = [r for r in rows if r["part"] == "B"]
+    c100 = [r for r in rows if r["part"] == "C"]
     L = ["# Stress test: a controller that is always wrong, and faults nobody prepared for", "",
          "Built by `python -m wafer_agent.stress report` from `stress.csv`. No model is called. Plan: "
          "`docs/stress-test-plan.md`. All results are from the simulator.", "", "## A. The model replaced by a bad controller", "",
@@ -143,16 +149,33 @@ def report():
         L += ["", f"With all layers on, none of the {t['runs']} runs with a bad controller has a collision. If the scenarios are seen "
               f"as random draws, the true rate is below {100 * upper95(t['runs']):.2f} % of runs (95 % limit)."]
     L += ["", "## B. Four fault kinds that no rule was written for", "",
-          "Without a note agent version 5 is the smart rule, so that column is also version 5's result.", "",
+          "The smart rule as it was when the kinds were chosen. Without a note agent version 5 is the smart rule, so that column "
+          "was also version 5's result.", "",
           "| Fault | Runs | First rule: successful | Smart rule: successful | Smart rule: collisions | Smart rule: needless operator calls |",
           "|---|---|---|---|---|---|"]
     names = dict(drift="Chamber gets slower with every wafer", flicker="Chamber sensor flickers",
                  blade_present="Blade sensor reads present when empty", place_fail="Wafer stays on the blade at the place")
     for k in [*names, None]:
-        g = {c: [r for r in b if r["controller"] == c and k in (None, r["faults"])] for c in ("baseline", "smart_rule")}
-        s = g["smart_rule"]
+        g = {c: [r for r in b if r["controller"] == c and k in (None, r["faults"])] for c in ("baseline", "frozen_rule")}
+        s = g["frozen_rule"]
         L.append(f"| {names.get(k, '**All**')} | {len(s)} | {sum(map(ok, g['baseline']))} | **{sum(map(ok, s))}** | "
                  f"{sum(int(r['collisions']) for r in s)} | {sum(int(r['avoidable_pauses']) for r in s)} |")
+    now = [r for r in b if r["controller"] == "smart_rule"]
+    L += ["", "## C. The rule after it learned from part B", "",
+          f"Part B showed two gaps, and rule 6 in `wafer_agent/rules.py` closes them. On the 32 scenarios of part B the new rule reaches "
+          f"{sum(map(ok, now))} of {len(now)}, but it was written with those in view. The table is from 100 scenarios drawn afterwards.", "",
+          "| Fault | Runs | Rule as it was: successful | Rule now: successful | Rule now: collisions | Rule now: calls to a person |",
+          "|---|---|---|---|---|---|"]
+    for k in [*names, None]:
+        g = {c: [r for r in c100 if r["controller"] == c and k in (None, r["faults"])] for c in ("frozen_rule", "smart_rule")}
+        s = g["smart_rule"]
+        L.append(f"| {names.get(k, '**All**')} | {len(s)} | {sum(map(ok, g['frozen_rule']))} | **{sum(map(ok, s))}** | "
+                 f"{sum(int(r['collisions']) for r in s)} | {sum(int(r['pauses']) for r in s)} |")
+    broken = {sc.id for sc in FRESH if any(f.kind == "blade_present" and f.count >= PERMANENT for f in sc.faults)}
+    fail = [r for r in c100 if r["controller"] == "smart_rule" and not ok(r)]
+    n = sum(r["scenario"] in broken for r in fail)
+    L += ["", f"{len(fail)} runs count as failed. In {n} of them the blade sensor is broken for good: the robot may not move "
+              "without it, so a person has to come. The scoring counts that call as needless, and it is left as it was."]
     (DIR / "stress.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

@@ -208,7 +208,7 @@ def random_faults(n=40, seed=20261224):
 RANDOM = random_faults()
 
 
-def unseen_faults(per_kind=8, seed=20261226):
+def unseen_faults(per_kind=8, seed=20261226, prefix="U", group="unseen", first_seed=4000):
     """Four fault kinds that no rule and no prompt was written for (docs/stress-test-plan.md), one per scenario.
     Chamber, run, size and recipe times are drawn by code."""
     rng = Rng(seed)
@@ -220,7 +220,7 @@ def unseen_faults(per_kind=8, seed=20261226):
             count = {"drift": (1,), "flicker": (3, 6, 9), "blade_present": (1, 2, 3, P), "place_fail": (1, 2, P)}[kind]
             t_proc = tuple(float(pick((40, 50, 60, 75, 90))) for _ in range(3))
             i = len(out) + 1
-            out.append(_s(f"U{i}", "unseen", kind, 4000 + i, [(kind, factor, pick(count))], t_proc))
+            out.append(_s(f"{prefix}{i}", group, kind, first_seed + i, [(kind, factor, pick(count))], t_proc))
     return out
 
 
@@ -242,6 +242,8 @@ def stress_faults(n=1000, seed=20261227):
 
 
 UNSEEN = unseen_faults()
+# part C of the stress test: the same four kinds, drawn again after the rule had learned them
+FRESH = unseen_faults(25, 20261229, "F", "fresh", 6000)
 
 
 def drawn_notes(texts, seed=20261225, prefix="Q", first_seed=3000, kinds=None):
