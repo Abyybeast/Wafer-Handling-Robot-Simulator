@@ -12,7 +12,7 @@ file in the slide footer and is labelled Simulation, Design or Estimate.
 
 The images are read from the folders next to this one: `../renders/` (CAD renders of the project's own FreeCAD
 model), `../figures/` (plots from `results/v4/`, made by `tools/presentation/note_figures.py`) and `../screenshots/`
-(the start page and the replay page, made by `tools/presentation/capture_deck.js`).
+(the start page and the replay page, `v6_*.png`, made by `tools/presentation/capture_deck.js`).
 
 ## Fonts
 
@@ -27,7 +27,7 @@ sources 22 px, large numbers 52 to 78 px. Smallest text on any slide: 20 px (the
 
 Black (#111111) for titles, dark blocks and table heads; orange (#ea5b0c) for accents, large numbers and borders; a
 darker orange (#c2410c) for small orange text; red (#b42318) only for a fault, a pause or a broken order. The plots in
-`../figures/` keep their MATLAB colours (rule blue, keyword reader green, agent purple), and each one has its own
+`../figures/` keep their MATLAB colours (rule blue, keyword reader green, agent version 6 orange, earlier versions purple), and each one has its own
 legend.
 
 ## Story flow
@@ -39,9 +39,9 @@ template is used.
 | Chapter | Slides |
 |---|---|
 | Problem | 1 cover, 2 contents, 3 a machine cannot read a shift note, 4 who is hit |
-| Solution | 5 the rule drives and the AI reads, 6 the tool, 7 machine faults, 8 one decision, 9 the guardrail |
-| Demo | 10 the W2 timeline, 11 the same note with two readers, 12 unsafe notes |
-| Proof | 13 method, 14 results, 15 the seven notes only the AI read right, 16 the versions that lost to a better rule |
+| Solution | 5 the AI reads and the planner drives, 6 the tool, 7 machine faults and the light beams, 8 one reading, 9 the guardrail |
+| Demo | 10 the K29 timeline (a note and its correction), 11 the same notes with two readers, 12 unsafe notes |
+| Proof | 13 method, 14 results, 15 the thirteen notes only the AI read right, 16 the versions that lost to a better rule |
 | Limits | 17 cost and what is not proven, 18 AI tools, decisions and safeguards |
 | Next | 19 roadmap, 20 try it without logging in |
 
