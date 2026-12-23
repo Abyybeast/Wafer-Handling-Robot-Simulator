@@ -142,6 +142,9 @@ class HybridAgent(LlmAgent):
         return any(r["changes_schedule"] for r in self.readings)
 
     # -- one step ------------------------------------------------------------------------------------------------
+    def _rule_move(self, obs, actions):
+        return self.rule.decide(obs, actions)
+
     def _needs_model(self, obs, rule):
         if obs["unaccounted_wafers"] or obs["unidentified_at"]:
             return False                                   # rule G1: only a person can continue
@@ -163,7 +166,7 @@ class HybridAgent(LlmAgent):
         reading = None
         if not feedback:
             reading = self._read_notes(obs)
-            self._step_rule = self.rule.decide(obs, actions)
+            self._step_rule = self._rule_move(obs, actions)
         rule = self._step_rule
         if not feedback and not self._needs_model(obs, rule):
             d = dict(rule, source="rule")
