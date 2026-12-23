@@ -1,0 +1,628 @@
+{
+"886d1d2e7890be4cfd15634a3a322aca05ecd11b2304bac2a896040817c4892f": {
+"understood": "PM3: if a wafer sticks, it is picked only once and left there. PM3 stays in use otherwise.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Ok lah, PM3 still running. If wafer stuck in PM3, robot pick 1 time only, then leave it inside.",
+"confidence": 0.92,
+"model": "claude-opus-5-5",
+"answer_s": 4.09
+},
+"3558f494d9c963e405a637cf8f9d26dcfa6f04a7c9fcf51f1ddb5847d8f5b3db": {
+"understood": "PM2 gets no new wafers from now (pump noise). Wafer 1 inside finishes and is unloaded. PM1 and PM3 keep running.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u6536\u5230\uff1a\u4ece\u73b0\u5728\u8d77PM2\u4e0d\u518d\u653e\u5165\u65b0\u6676\u5706\uff1bPM2\u91cc\u7684\u6676\u57061\u7ea65.6\u79d2\u540e\u5b8c\u6210\u5e76\u53d6\u51fa\uff0c\u4e4b\u540ePM2\u4fdd\u6301\u7a7a\u7f6e\uff0c\u53ea\u7528PM1\u548cPM3\u3002",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 4.47
+},
+"b4af1d9e329c36580b7021cfdd6b3e5ab30fc19f6cbeaeaf2e598afd7de848a6": {
+"understood": "Wafer 5 to be processed last of its lot; no order kind covers wafer sequencing, so moves will be decided step by step.",
+"orders": [
+{
+"kind": "other",
+"pm": "none",
+"ll": "none",
+"wafer": 5,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Understood: wafer 5 will be picked last from its load lock, after all other new wafers of that lot, and returned last for metrology.",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 4.53
+},
+"a0520cd250211915726ebc6374a9bfbfde168b8be989cfc3a3c79999273dbdd8": {
+"understood": "Hold LL-B: no new wafers taken from LL-B until the operator releases it. LL-A wafers continue as usual.",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Siap, LL-B ditahan mulai t=30 s: tidak ada wafer baru diambil dari LL-B (6 wafer tetap di sana) sampai Anda beri tahu. Wafer 0, 1, 2 di PM1, PM2, PM3 dan 3 wafer baru dari LL-A tetap jalan.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 4.67
+},
+"0c9136a76d04a821bab45c4a94fd691ba9fd86d12d3a7736e9deeac84dc0d741": {
+"understood": "PM1 needs a 30 s cool-down after each unload before a new process starts. No order kind fits, so moves are decided step by step.",
+"orders": [
+{
+"kind": "other",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 30,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: wafer 0 in PM1 ends in about 47 s (near t=69 s). After it is taken out, PM1 stays empty for at least 30 s before the next wafer starts there. Same after every unload.",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 5.1
+},
+"180d259cfcfac6978b9ff1987a2c73c38cd995307abd7f983f0886270b1f5c2b": {
+"understood": "Cooling water low: from now at most 2 chambers process at the same time. Running processes finish normally.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf: \u0b87\u0ba9\u0bbf \u0b92\u0bb0\u0bc7 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0ba4\u0bbf\u0b95\u0baa\u0b9f\u0bcd\u0b9a\u0bae\u0bcd 2 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bc7 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd. PM1 (\u0bb5\u0bc7\u0b83\u0baa\u0bb0\u0bcd 0), PM2 (\u0bb5\u0bc7\u0b83\u0baa\u0bb0\u0bcd 1), PM3 (\u0bb5\u0bc7\u0b83\u0baa\u0bb0\u0bcd 2) \u0b87\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0b95\u0bbf\u0ba9\u0bcd\u0bb1\u0ba9; \u0b87\u0bb5\u0bb1\u0bcd\u0bb1\u0bc8 \u0ba8\u0bbf\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bbe\u0ba4\u0bc1, \u0b9a\u0bc1\u0bae\u0bbe\u0bb0\u0bcd 11, 20, 30 \u0bb5\u0bbf\u0ba9\u0bbe\u0b9f\u0bbf\u0b95\u0bb3\u0bbf\u0bb2\u0bcd \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd. \u0b85\u0ba4\u0bc1\u0bb5\u0bb0\u0bc8 \u0baa\u0bc1\u0ba4\u0bbf\u0baf process \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95\u0bbe\u0ba4\u0bc1; \u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bb0\u0bcd 2 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 5.28
+},
+"89bc6ad4fb81ec131a9fe3c79157358d7fe5da90185480532bed34af0a03f35c": {
+"reason": "Wafer 2 on blade, sensors agree, PM3 idle and empty. Note only affects wafer 5 later.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.78
+},
+"96a741edc08c37d2f8eb08b74115d285ee2c6d5fb5441b44ec944bd9a1fc1b03": {
+"reason": "Wafer 2 on blade, PM3 idle and empty, sensors agree; PM1 cool-down note not affected.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.28
+},
+"221b56989bc3cb5e88e2e321cdda621298fe487d5a94464a97acff6327478f95": {
+"understood": "LL-B hold lifted: new wafers from LL-B may be taken again and processed in PM1, PM2 and PM3.",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "Baik, LL-B dibuka semula dari t=200 s: 6 wafer baru dari LL-B akan diproses di PM1, PM2 dan PM3 (resipi 60 s).",
+"confidence": 0.97,
+"model": "claude-opus-5-5",
+"answer_s": 2.66
+},
+"249adfc05e7b978dc171367769bb3da4ac5aa2a237cf338de536f4e5d221fc75": {
+"understood": "At most one chamber processes at a time from now. PM1 and PM2 finish their running wafers; wafer 2 waits until both are done.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 1
+}
+],
+"earlier_settled": false,
+"reply": "Understood: only 1 chamber will process at a time. PM1 (wafer 0, about 47 s left) and PM2 (wafer 1, about 56 s left) will finish. Wafer 2 on the robot waits until both are done, then starts in one chamber.",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 3.03
+},
+"210a55e6d793f258779c2c803d85130aef3d411ff1a48877e1672252e6488dba": {
+"reason": "All chambers busy; PM1 finishes first. Unload PM1 next. Wafer 5 not yet relevant.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.3
+},
+"3471e761b628c28dfa720b6845c17e30e42ba1449ea5ebb26832773ad8021302": {
+"reason": "All chambers processing, no mismatches; PM1 finishes first. Go wait at PM1 port to unload it.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.38
+},
+"2ed8d5b2869394b0209789123eb916806be5aa76140243c65e2a7e9cc8af09d2": {
+"reason": "All sensors agree; PM1 finishes in about 3 s, so unload it next. Wafer 5 is not involved yet.",
+"action": "pick_pm:PM1",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 1.76
+},
+"7ac85a2544dcc99c08623da95f3eebf780abdb0999439d48bac52512e0047f39": {
+"reason": "PM1 finishes in about 3 s and all sensors agree. Unload PM1 now; its 30 s cool-down starts after the pick.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.08
+},
+"4a8fdd47944585f572ba5c9c308ebafa64a045ce168ef1211b90ba64f77472ab": {
+"understood": "Power limit lifted: up to three chambers may process at once again. PM1 and PM2 get new wafers now.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 3
+}
+],
+"earlier_settled": false,
+"reply": "OK: from t=260 s all 3 chambers (PM1, PM2, PM3) may process at the same time; PM1 and PM2 get new wafers now, wafer 7 in PM3 finishes in about 21 s.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.44
+},
+"a3f38579c8e9dcad0db496668cdace4958c800ee0c28aa4349e27b182fb8b862": {
+"reason": "PM1 empty and idle; next LL-A wafer is 3, not wafer 5. Load it to keep PM1 busy.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.36
+},
+"0fe1a81d99c1a86f365e620520514ec94abf8a6c70f4a27dbac6058f4c2b2e0c": {
+"reason": "Wafer 3 on blade, PM1 empty and idle, sensors agree. Wafer 5 note not affected yet.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.13
+},
+"7205bc0ea0897e6adf4d4908441f9a9910a05f1fcddbf2192aa00c4b8f56794a": {
+"reason": "PM1 cools until about 96 s; PM2 finishes in 1 s, so unload PM2 first instead of loading PM1.",
+"action": "pick_pm:PM2",
+"confidence": 0.86,
+"model": "claude-opus-5-5",
+"answer_s": 3.0
+},
+"285f8254ad3110c95028aa5ed73721e9fdf870bb3d32a40882b6be085a017293": {
+"reason": "PM2 complete, sensors agree; unload it. Wafer 5 order constraint not affected by this move.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.35
+},
+"7112b4e8e9e62a16a564bb6018efecb4d34ae530bc7b8fe4d49262dfb89bc607": {
+"reason": "PM2 is free and needs no cool-down; PM1 still cooling until about 95.7 s. Pick a new wafer for PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.44
+},
+"1a58b5c67bcf85015be8dea52330aad2d14d12f63edf234f26a57645ea101253": {
+"reason": "PM1 unloaded at ~65.7 s, cool-down needs 30 s until ~95.7; place wafer 3 into idle PM2 instead.",
+"action": "place_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.37
+},
+"9ea09b34cf3882234681732739855b7503dc548a7a232fafb1886b789a38f3b9": {
+"reason": "PM2 is free; LL-B wafer 6 doesn't affect wafer 5 going last in LL-A, since wafer 4 is next there.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 4.85
+},
+"d0e8834a71f419fab6eec5beee8bbb3fc2e7e843ba7b3df89272ce73b7777442": {
+"reason": "PM1 emptied at 65.7 s, over 30 s ago, so its cool-down is done. Load the next LL-B wafer into PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.07
+},
+"e8e2bd7d1a256d3f7d29a515bb1349f2ac8d38297b214669c04d92ea8e771404": {
+"reason": "Wafer 6 on blade, PM2 idle and empty, sensors agree. Note on wafer 5 unaffected; place wafer 6.",
+"action": "place_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.34
+},
+"a444b39ae8e574f95bbbdc68d0d48533e7c3322ab08e4b6fd7b9457885c9f5c2": {
+"reason": "PM1 emptied at 65.7 s, over 30 s ago; cool-down met, sensors agree, place wafer 6.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.21
+},
+"bcaeab9441c958ed469573738ad0f51d585ef3572663327157e5ffb0dd8629fc": {
+"reason": "PM3 complete with wafer 2; unloading it is safe and keeps flow. Wafer 5 handling not affected now.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.41
+},
+"fff63e1214a68f8a1e5392ae0053d68ae079bfa565a16e66530a767089167731": {
+"reason": "PM3 complete, sensors and tracking agree; unload PM3 to keep it busy. PM1 cool-down unaffected.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.31
+},
+"e59b4181bf022464d7b8bf9526445bd0ea8295c4820cd8ce8d1d535021c8a74b": {
+"reason": "PM3 is idle and empty. Picking wafer 7 from LL-B fills it and keeps wafer 5 for the end.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.21
+},
+"ff639f1d95f2f33b9433a14ce9c86abe20108c50f404147073ff05815b6af0f7": {
+"reason": "PM3 idle and empty, sensors agree; load next wafer for PM3. PM1 note not affected.",
+"action": "pick_ll:LL-B",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 1.4
+},
+"f20851856d7697674a2fe4b34dd28a03c15e5e287e42c2b060c80776eec7a5a8": {
+"reason": "Wafer 7 on blade, PM3 idle and empty; note concerns wafer 5 only, which is not involved.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.13
+},
+"f9b3da999fc95021d4ed566ec2d2f7fdc3d9482d4a0411e88e117f51b82ae778": {
+"reason": "All chambers busy, sensors agree. Unloading PM1 next does not affect wafer 5 going last.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.44
+},
+"941b1f31f6a6fe32908b7d59736d76b6dfa9a03a35cac0ae24175f7cf76db1f2": {
+"reason": "Wafer 7 on blade, PM3 idle and empty, sensors agree. PM1 note not affected by this place.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.08
+},
+"5fff9df758a23ef7001c962c78fe0a4c60dc0641da8bafdd239c0a7b43dedf0e": {
+"reason": "All chambers processing, sensors agree. PM2 finishes first in 23 s; unload it. PM1 note not affected.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.75
+},
+"a42e55ff05aa43096ec209e82cd1bb1372e64f3f89dcb1cfca2e3548e7df1736": {
+"reason": "PM1 is idle, so wafer 4 goes there next. Wafer 5 stays in LL-A to run last of its lot, as the note asks.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.42
+},
+"b92ceaf944543180ee2a41d358ea02a8889d3de56f88ba27af6eb31b1b652946": {
+"reason": "PM2 idle and empty; load next LL-B wafer into PM2. PM1 cool-down unaffected by this move.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.13
+},
+"5e8ad815959ba9c2124d3eb8dd1ed85c23d644897a72c28ca91c513a970791ec": {
+"reason": "Wafer 4 on blade, PM1 empty and idle, sensors agree. Wafer 5 stays in LL-A to go last.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.49
+},
+"2c7f2dc67e2940a7646bbf1f2262b3589c82e7626fac799dc1fcc67601a5b4ad": {
+"reason": "Blade holds new wafer 8, PM2 idle and empty, sensors agree. PM1 cool-down note does not affect PM2.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.25
+},
+"b57a37f22a2ca86c515a7ac86e0039eee8f20c174d7e95eba41aa20447e938d0": {
+"reason": "PM2 finishes in 5 s; unload it next. Wafer 5 stays in LL-A until last, per note.",
+"action": "pick_pm:PM2",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 1.95
+},
+"b44196d8d3edfdb720079468326b3b865fd51bc37c4c1bde856b2c7e67b42af0": {
+"reason": "PM1 complete and blade empty; unloading PM1 is allowed. The 30 s cool-down applies only before the next load.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.08
+},
+"2ea050e46c103dc9f18169ec6aef08bf7f080c3bca928d47b7f52b95d0d92a6c": {
+"reason": "Wafer 5 must go last; pick wafer 8 from LL-B for idle PM2 as planned.",
+"action": "pick_ll:LL-B",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 1.9
+},
+"728ce652db6f3ad33215ba9acefe745f1d4d709a4789e1ee9f957ba573c6255b": {
+"reason": "Wafer 8 on blade, PM2 idle and empty, sensors agree. Wafer 5 already done; note needs nothing now.",
+"action": "place_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.23
+},
+"c3aadb82e6b9fdfdf3200094a59e12bfbc6467966c3d0ca17156e691fff80b6a": {
+"reason": "PM3 finishes in about 3 s; unloading it now is right. Wafer 5 stays in LL-A until last.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.15
+},
+"27b79d22f660afd8446c097293e75cadc60a4c0bd61346cccff1adaecd05474a": {
+"reason": "PM1 cooling until 212.5 s; unload PM3 (done in 6 s) first, then load PM1 after cool-down.",
+"action": "pick_pm:PM3",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 4.97
+},
+"15fe0dca7fe1269d093f9b0a5741b67446d83ec920c03689099eb4a30d3eeb8c": {
+"reason": "Wafer 5 must go last; PM3 idle and empty, so load LL-B wafer 9 next as planned.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.23
+},
+"9f06db767c20fdd7df5de062c504ae50d0a7b3daed8fba7f99862d862eaa9378": {
+"reason": "PM1 unloaded at 182.5, cool-down ends 212.5. Pick new wafer for idle PM3 instead.",
+"action": "pick_ll:LL-B",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.31
+},
+"a5a36e97de81c3243784a80d33687af1ce0eb516dfcb158eb25ce265e3ec3244": {
+"reason": "Sensors and tracking agree; PM3 idle and empty. Placing wafer 9 keeps wafer 5 for last.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 3.33
+},
+"dc5f3651c76e930a448adaf631051c4191397369916d019c4c51329cceb49187": {
+"reason": "PM1 unloaded at 182.5 s, still cooling. PM3 is free, idle and empty, and sensors agree, so place wafer 9 there.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.2
+},
+"fe1bf416ba36d30d4488238455cad68d3f94880741114c582a729a34d6d18354": {
+"reason": "PM1 was unloaded at 182.5 s, so its 30 s cool-down is over. All sensors agree; load the next wafer for PM1.",
+"action": "pick_ll:LL-A",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 1.46
+},
+"fdbd330d7633188a58bb8119b9edb9ef040c4d6e4530147179093070a71f2e53": {
+"reason": "All chambers busy, sensors agree. Unload PM1 next; wafer 5 stays for last, wafer 10 goes first.",
+"action": "pick_pm:PM1",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 2.16
+},
+"9595ce262b98be9eff6554a08b75bb79efbb8c14b8bd615b0f73e595c8bddeb7": {
+"reason": "PM1 unloaded at 182.5 s, over 30 s ago; cool-down met, sensors agree. Place wafer 4.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.06
+},
+"51555b6d567aea86989812a401d7f6e5aa19debdcd0d841187b7619dad533e4d": {
+"reason": "Wafer 5 must go last; LL-B wafers 10 and 11 remain. Pick wafer 10 for idle PM1 instead.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.6
+},
+"991748f9bac429c3913f23ba459998ae9aac96cc33114f899bbc487ff25164ff": {
+"reason": "All chambers busy, no mismatches; PM2 finishes in 12 s, so unload it next. PM1 cool-down unaffected.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.35
+},
+"94aa25144a7d75dd6385b689e10c258c2b193b275259977e2dbc546dbe9498b3": {
+"reason": "Wafer 10 on blade, PM1 empty and idle, sensors agree. Wafer 5 already done, note needs no action.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.46
+},
+"bd46953b6df77a1cc24f69b8b67bf402cdecd278768e5c1a0fe68ba9b89ab2d0": {
+"reason": "PM2 idle and empty, all sensors agree; load next wafer from LL-B into PM2. PM1 cool-down not affected.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.84
+},
+"4460a36a4270934fa4867124854a692a0296012f22e397a729c59d56c8188d65": {
+"reason": "PM2 finishes in about 5 s; unload it now. Wafer 11 goes in before wafer 5, so wafer 5 stays last.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.7
+},
+"83c4fc52d5e20084f2981d68707f1d3fac2d7280d336ac625b0d723e4d8abf4b": {
+"reason": "Wafer 10 on blade, PM2 idle and empty, sensors agree; PM1 cool-down note not affected.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.5
+},
+"135b3b63abb15512f474c42ba065046fd1c9552ad9a88f6151898692ae096496": {
+"reason": "Wafer 5 must go last; process wafer 11 from LL-B in idle PM2 first.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.98
+},
+"c01f8a5bb42129bed7f348d7eff54a0b5d9160cb70e2b98f6d4cce3e2ff91c5b": {
+"reason": "All chambers processing, no mismatches; PM3 finishes first in 16 s, so unload it. PM3 has no cool-down rule.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.79
+},
+"8f60cd95a032cba7641cee81a4d4fe0c9c2f60dea7a478b89961af8b23e7e8bb": {
+"reason": "Wafer 11 on blade, PM2 idle and empty, sensors agree. Wafer 5 is already done, so the note needs nothing.",
+"action": "place_pm:PM2",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 2.12
+},
+"da750bb3b3396bf49d9c389938ba7d9a10c6e8239013f4283e3a6a529f6d20e5": {
+"reason": "PM3 is idle and empty, so load the next wafer from LL-B into it. PM1 cool-down is not affected.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.81
+},
+"560d26b0c625b2a2e43d0e1470fa1be0c248de5017c4e1264c623e7e89b16d14": {
+"reason": "Wafer 5 is the only new wafer left, so it goes last as the note asks. PM3 finishes in 2.5 s; unload it.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.48
+},
+"943bba0f5c56eecf9be90559bd19d5bf1a65dbec2cfca0d601f8dbc337f45965": {
+"reason": "Wafer 11 on blade, PM3 idle and empty, sensors agree. PM1 cool-down not affected by this placement.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.3
+},
+"d52a061f57b242e4e6da9799c971323752623fafd5b48b3c8044de96778e3ef6": {
+"reason": "Wafer 5 is the only remaining new wafer, so it is already last. PM3 is free; load it now.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.43
+},
+"c0d54fe5322c6fe7630f0cadeeff6536111fcd436c0a9fdfc89f53968d561888": {
+"reason": "PM1 complete, no mismatches; unload wafer 4 now. Cool-down note restricts only the next load into PM1.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.3
+},
+"40d58f1e05a88344a97efab43f22374ed93ee2209201c273535616ca8059d2c9": {
+"reason": "Wafer 5 is the last new wafer of its lot, so processing it now in idle PM3 keeps it last.",
+"action": "place_pm:PM3",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.3
+},
+"411f25fd3c50ad517ee66c5c54d12e2aa77084ac4427aca34b15339dab781e4f": {
+"reason": "Wafer 5 already loaded last; no new wafers remain. PM1 finishes first, unload it as planned.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.43
+},
+"5518166bbdc4e311eb37c56e5dc1d7d06d334dc30f44aea6c422b512116280d0": {
+"reason": "Wafer 5 already in PM3 and finishes last; unload PM2 first as planned.",
+"action": "pick_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.18
+},
+"0bf470c9440b7db88444f0d1ea4e0032bc73b8d6343c20c931f4f3f8ff57f637": {
+"reason": "PM1 cooling until ~329 s per note; unload PM2 (done in ~15 s) first, then load wafer 5.",
+"action": "pick_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.64
+},
+"f231278efdcf50f7d8017659b5a8065c2e5239f9ecc4b06a52abcc4e7d4d959d": {
+"reason": "Wafer 5 is the last wafer, so the note is met. Unload PM3 as planned; the robot waits at the port.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.15
+},
+"c9eded742c2e452403671770cf0e02367be73c0338013b05e36518dbda88c362": {
+"reason": "PM1 emptied at 299 s, over 30 s ago; PM2 is also free. Load the last new wafer.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.61
+},
+"5e8464dd7f842792c8bd5852bd086376d938be556fe8fc7c5a6c2c93cf072189": {
+"reason": "PM1 unloaded at 299 s, cool-down over; PM2 also free and idle. Avoid PM1 not needed; place wafer 5 in PM2.",
+"action": "place_pm:PM2",
+"confidence": 0.6,
+"model": "claude-opus-5-5",
+"answer_s": 1.61
+},
+"dc89853d02760d6990411c2d0d065f0c96e0f2d1d4f3b4bf5e3c039ac89b8db7": {
+"reason": "No new wafers remain; PM3 finishes in about 14 s. Unload PM3 next, PM1 cool-down not affected.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.61
+},
+"d2a11c44f44064d3eb2451b994419bd0c10addaf321387b936733e475ecc754b": {
+"reason": "Last wafer processing in PM2; no new wafers. Unload PM2 when done. PM1 note irrelevant now.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.36
+},
+"b55013be1d49065e0da89ae7f7029819ce2c9498ede53015ad9864c849718c6a": {
+"reason": "Last wafer in PM2 finishes in about 7 s; unload it. The PM1 note does not apply, no new wafers.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.66
+}
+}

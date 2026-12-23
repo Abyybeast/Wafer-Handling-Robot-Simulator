@@ -6,6 +6,7 @@
   python -m wafer_agent.v4 run notes2 v5 --k 1     version 5 live on the second note set (add --replay for no API call)
   python -m wafer_agent.v4 run messy v5 --k 1      version 5 live on the badly typed set (docs/messy-notes-plan.md)
   python -m wafer_agent.v4 run notes3 v6 --k 1     version 6 live; sets: dev6, notes, notes2, messy, notes3
+  python -m wafer_agent.v4 run notes7 v7 --k 1     version 7 live; sets: dev7n, notes7, notes3, requests7, notes, notes2, messy
   python -m wafer_agent.v4 rules                   all sets with the three non-AI rules, no API call
   python -m wafer_agent.v4 recordings              make the recordings the replay page needs, no API call
   python -m wafer_agent.v4 summary                 results/v4/compare*.md, compare*.csv, trials.csv and plots, no API call
@@ -25,6 +26,7 @@ import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from .agent import Cache
 from .baseline import FcfsBaseline
@@ -33,20 +35,30 @@ from .note_keywords import parse_note
 from .planner import PlanRule
 from .rules import KeywordRule, SmartRule
 from .messy import REAL
-from .scenarios import DEV, DEV6, FAULTS6, MESSY, NOTES, NOTES2, NOTES3, RANDOM, SCENARIOS
+from .note_keywords7 import parse_note7
+from .planner7 import PlanRule7
+from .scenarios import (DEV, DEV6, DEV7N, FAULTS6, FAULTS7, MESSY, NOTES, NOTES2, NOTES3, NOTES7, RANDOM, REQUESTS7, SCENARIOS)
 from .trials import success as base_success
 from .versions import cost
 
 V4 = OUT / "v4"
 SETS = {"dev": DEV, "notes": NOTES, "notes2": NOTES2, "test": SCENARIOS, "random": RANDOM, "messy": MESSY,
-        "dev6": DEV6, "notes3": NOTES3, "faults6": FAULTS6}
+        "dev6": DEV6, "notes3": NOTES3, "faults6": FAULTS6,
+        "dev7n": DEV7N, "notes7": NOTES7, "requests7": REQUESTS7, "faults7": FAULTS7}
 RULES = {"baseline": FcfsBaseline, "smart_rule": SmartRule, "keyword_rule": KeywordRule}
 RULES6 = {"plan_keyword": lambda: PlanRule(parse=parse_note), "plan_rule": PlanRule,      # the planner of version 6 without the model
           "plan_only": lambda: PlanRule(beams=False), "beams_only": lambda: PlanRule(plan=False)}
+RULES7 = {"plan_rule7": PlanRule7, "plan_keyword7": lambda: PlanRule7(parse=parse_note7),       # the planner of version 7 without the model
+          "plan_keyword7_en": lambda: PlanRule7(parse=lambda text, t: parse_note7(ENGLISH.get(text, text), t))}      # and with every note translated for it
+ALL_RULES = RULES | RULES6 | RULES7
+AGENTS = ("v4", "v5", "v6", "v7")
+ENGLISH = json.loads(Path(__file__).with_name("notes7_english.json").read_text(encoding="utf-8")) \
+    if Path(__file__).with_name("notes7_english.json").exists() else {}        # translations by a separate session
 EXTRA = ["notes", "notes_broken", "think_time_s"]
 WORKERS = 6            # scenarios run side by side in a live run; each has its own simulator and agent
 MESSY_USD = 6.0        # limit for the badly typed notes, on top of the runs before them
 V6_USD = 4.0           # limit for all live runs of version 6 together
+V7_USD = 8.0           # limit for all live runs of version 7 together
 MAX_USD = 14.0         # a live run stops when all recorded version-4 runs together reach this estimate
 
 
@@ -56,7 +68,7 @@ def success(r):
 
 
 def folder(which, controller, k=0):
-    return V4 / (f"{which}_{controller}" + (f"_r{k}" if controller in ("v4", "v5", "v6") else ""))
+    return V4 / (f"{which}_{controller}" + (f"_r{k}" if controller in AGENTS else ""))
 
 
 class Budget:
@@ -87,9 +99,9 @@ def spent():
     return out
 
 
-def spent6():
-    """Cost of every recorded version-6 run, the runs to develop the prompt on included."""
-    return sum(cost(d["agent"]) for p in V4.glob("*_v6*/detail.json") for d in json.loads(p.read_text(encoding="utf-8")).values() if d.get("agent"))
+def spent6(version="v6"):
+    """Cost of every recorded run of version 6 (or 7), the runs to develop the prompt on included."""
+    return sum(cost(d["agent"]) for p in V4.glob(f"*_{version}*/detail.json") for d in json.loads(p.read_text(encoding="utf-8")).values() if d.get("agent"))
 
 
 def run(which, controller, k=0, replay=False, quiet=False, only=None):
@@ -97,27 +109,30 @@ def run(which, controller, k=0, replay=False, quiet=False, only=None):
         raise SystemExit("the real maintenance records are not there yet (docs/messy-notes-plan.md)")
     out = folder(which, controller, k)
     out.mkdir(parents=True, exist_ok=True)
-    v5, v6 = controller == "v5", controller == "v6"
+    v5, v6, v7 = (controller == v for v in AGENTS[1:])
     on_v4 = v5 and which not in ("notes2", "messy")  # same prompts as version 4, so its recorded answers fit; a miss raises
     replay = replay or on_v4
-    cache = Cache((folder(which, "v4", k) if on_v4 else out) / "llm_cache.json") if controller in ("v4", "v5", "v6") else None
+    cache = Cache((folder(which, "v4", k) if on_v4 else out) / "llm_cache.json") if controller in AGENTS else None
     old = {}
     if cache and not on_v4 and (out / "detail.json").exists():
         old = json.loads((out / "detail.json").read_text(encoding="utf-8"))
-    rows, detail, budget = {}, {}, Budget(V6_USD - spent6() if v6 and not replay else MESSY_USD)
-    capped = (v6 or which == "messy") and not replay
+    rows, detail, budget = {}, {}, Budget(V7_USD - spent6("v7") if v7 and not replay else V6_USD - spent6() if v6 and not replay else MESSY_USD)
+    capped = (v6 or v7 or which == "messy") and not replay
 
     def one(sc):
         t0 = time.time()
-        if controller in RULES | RULES6:
-            pol = (RULES | RULES6)[controller]()
+        if controller in ALL_RULES:
+            pol = ALL_RULES[controller]()
         else:
             from .agent4 import HybridAgent
             if capped:
                 budget.take()
             elif not replay and spent() > MAX_USD:
                 raise SystemExit(f"stopped: recorded runs cost about US${spent():.2f}, limit US${MAX_USD:.2f}")
-            if v6:
+            if v7:
+                from .agent7 import PlanAgent7
+                pol = PlanAgent7(cache=cache, offline=replay, strict=True, salt=f"{sc.id}#v7r{k}")
+            elif v6:
                 from .agent6 import PlanAgent
                 pol = PlanAgent(cache=cache, offline=replay, strict=True, salt=f"{sc.id}#v6r{k}")
             else:
@@ -160,7 +175,7 @@ def run(which, controller, k=0, replay=False, quiet=False, only=None):
     n = sum(success(r) for r in rows.values())
     print(f"{which} {controller}" + (f" run {k}" if cache else "") + f": {n}/{len(rows)} successful, "
           f"{st.mean(r['wph'] for r in rows.values()):.1f} wafers/h"
-          + (f"; version 6 so far about US${spent6():.2f}" if v6 else f"; all version-4 runs so far about US${spent():.2f}" if cache else ""),
+          + (f"; version {controller[1]} so far about US${spent6(controller):.2f}" if v6 or v7 else f"; all version-4 runs so far about US${spent():.2f}" if cache else ""),
           flush=True)
 
 
@@ -179,7 +194,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "rules", "recordings", "summary"])
     ap.add_argument("set", nargs="?", choices=sorted(SETS))
-    ap.add_argument("controller", nargs="?", choices=["v4", "v5", "v6", *RULES, *RULES6])
+    ap.add_argument("controller", nargs="?", choices=[*AGENTS, *ALL_RULES])
     ap.add_argument("--k", type=int, default=0)
     ap.add_argument("--replay", action="store_true")
     ap.add_argument("--only", help="scenario ids with commas, to try a prompt; such a run is not counted")
