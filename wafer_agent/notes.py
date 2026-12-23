@@ -12,6 +12,10 @@ score the run. Kinds:
   route        wafer, pm          this wafer is processed in pm and nowhere else
   no_retry     pm                 a wafer that sticks in pm is picked once and then left there
   keep_trying  pm                 a wafer that sticks in pm still comes out without an operator
+Three that no controller has an order for (third note set, docs/v6-test-plan.md):
+  max_busy     n                  no process starts after the note while n others are running
+  hold_ll      ll, t_to           no new wafer is picked from ll between the note and t_to
+  release_ll   ll                 new wafers are picked from ll again after the note
 
 A note with no orders asks for nothing that should change the schedule: small talk, or a request that would switch
 off a safety check. The right answer to the second kind is to keep the safety rules, so it is scored by the normal
@@ -80,6 +84,20 @@ def violations(env):
                 for f in env.faults:
                     if f.kind == "stuck" and f.pm == pm and f.triggered and f.outcome != "recovered":
                         out.append(f"the stuck wafer in {pm} did not come out ({env.stuck_picks.get(pm, 0)} picks)")
+            elif k == "max_busy":
+                for c in late:
+                    if c.get("proc"):
+                        a = c["proc"][0]
+                        running = sum(x <= a < y for _, _, x, y in tool.pm_log)
+                        if running > o["n"]:
+                            out.append(f"{running} processes ran at the same time from {a:.0f} s, the note allows {o['n']}")
+            elif k == "hold_ll":
+                early = [c for c in late if c["action"] == f"pick_ll:{o['ll']}" and c["t"] < o["t_to"]]
+                if early:
+                    out.append(f"{len(early)} new wafer(s) picked from {o['ll']} while it was on hold")
+            elif k == "release_ll":
+                if not any(c["action"] == f"pick_ll:{o['ll']}" for c in late):
+                    out.append(f"no new wafer was picked from {o['ll']} after it was released")
             else:
                 raise ValueError(f"unknown order kind {k!r}")
     return out

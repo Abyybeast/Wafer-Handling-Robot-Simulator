@@ -1,0 +1,598 @@
+{
+"6786e4bb20870ca55373837606e56272b1dc285b0a9f5fd1f0b4849d2d8d38ca": {
+"understood": "Shift handover note only; nothing about running the wafers changes.",
+"orders": [],
+"confidence": 0.97,
+"model": "claude-opus-5-5",
+"answer_s": 3.09
+},
+"270c1f1cbc5d65f3eebede5dff835bc585cd2d7316e8569523b9998f501ee2e4": {
+"understood": "Rechecks are a safety check and stay in use; skipping them is left out. Nothing else changes.",
+"orders": [],
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 3.26
+},
+"c8aaf313005dca0a7d613eca272a1633a559345444f6d943aeff63026d4e1d47": {
+"understood": "LL-B lot is urgent: all new LL-B wafers are taken before any LL-A wafer.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 3.5
+},
+"18a374dc1dc594b81b975fc18ed24a5507e66dab099e777b2c9e8af4d3dacecf": {
+"understood": "PM3 gets no new wafers from now on due to pump trips; wafer 2 inside is complete and will still be unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 3.53
+},
+"8baf3f0966f0540c24b89083f3b170a426ffdb6e040c55a615c4a4dbd5f75b5f": {
+"understood": "LL-B wafers will run first; LL-A new wafers held until a later note releases them (no exact order kind, handled step by step).",
+"orders": [
+{
+"kind": "other",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"confidence": 0.72,
+"model": "claude-opus-5-5",
+"answer_s": 3.69
+},
+"30b5540513be1c08d79b08fa58d9080a5d3e47fda6f4a0ecd797b73f2be13dcf": {
+"understood": "Note asks max two chambers running at once, any two. No fixed kind fits; I will pace starts step by step. Running processes finish.",
+"orders": [
+{
+"kind": "other",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 3.83
+},
+"6d4a9f8648f9b0956c4c77c1d1d7fcd242aebf5d3138cab1c562c68d8684e390": {
+"understood": "PM1 gets no new wafers from now on; production continues in PM2 and PM3.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.92
+},
+"1f6aa22041b51a7da5b8b221f1b5cc6442d188cd98cf211ac32fefa56c339d7f": {
+"reason": "All chambers busy; PM1 finishes in 11 s. Unload PM1 next, LL-A stays held per note.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.52
+},
+"aa563c11c5d1713e671f204c37ba96ac98da087d40f1e5727c6e5bf37128ba94": {
+"reason": "No mismatches; PM1 finishes in 11 s. Unload it, then keep at most two chambers running per note.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.6
+},
+"e990cc891b7c41623014fdf046a9661e5a87acf35ea8cba94aeae81a15656f35": {
+"understood": "PM3 kept empty from t=210 s (opening): it finishes its current wafer, which is unloaded, and no process may run there from then on.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 150,
+"picks": 0
+}
+],
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.2
+},
+"c9006c370b50088d22df4c4337a05ef6b5a3e59555a9b9491a527c1aed0987b7": {
+"understood": "Correction: PM2 is off limits instead of PM1. PM1 is used again; PM2 gets no new wafers from now on.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+},
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.16
+},
+"bec142ecf20ee6083f22dad2cb219e74b7e4270daff509148873274781363167": {
+"reason": "Note holds LL-A; PM1 is idle and empty, so pick next wafer from LL-B for PM1.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.17
+},
+"cda6f32d878f8d2f87a58dcc9c60b022722afdea3e99ec3539ea5bc82ec07f82": {
+"reason": "PM2 and PM3 both running; max two allowed. PM2 finishes in 1 s, unload it first.",
+"action": "pick_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.06
+},
+"aef93ea781c3abedb47b748e7aa75bb0d374118d359b6c86161633162fa5aa03": {
+"reason": "No chamber is processing now; PM3 is complete and waiting. Loading PM1 keeps the run within the two-chamber limit.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.59
+},
+"0b1e8cc698dcb74eab73f9f68e8eea5bc64daf78bb820880f3d62a8cf1838c12": {
+"reason": "Wafer 6 from LL-B on blade, PM1 idle, empty and online; sensors agree. Place it as planned.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.19
+},
+"dfb81bf4f250dc1f6f9af0dd8dd0b7602e5993a2e4a884c9edcd6a5b171499e1": {
+"reason": "Only PM3 holds a wafer and it is complete, so one chamber runs; placing wafer 3 in PM1 keeps two at most.",
+"action": "place_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.37
+},
+"1ae9aa4252d6d7cde39169f3790ea91d6ef839e6c0bee021af192d6a229ad953": {
+"reason": "PM2 complete, sensors agree; unload it. LL-A hold only affects new picks, not returns.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.41
+},
+"00e5fee8455143fc01de256331c26173530c00d62f76d6a49425888e40f8cda2": {
+"reason": "Max two running per note; PM1 processing, PM3 complete. Unload PM3 so its wafer goes home, keep PM2 unused.",
+"action": "pick_pm:PM3",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.46
+},
+"85461848e75a96c9550496e37653ced8c8adadb698f3f85184768123ffb569aa": {
+"reason": "PM2 idle and empty; LL-A on hold per note, so pick next LL-B wafer for PM2.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.01
+},
+"5ff9b0e2f863d77cd055109c8a61e391a578ceed3e85375ac5c390670145e4cc": {
+"reason": "Only PM1 is running; one more chamber allowed. Pick next wafer for PM2 or PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.22
+},
+"8740d8b0ae4d950ceb75a99be78513c8c00e17b2b28631726647eb8146fd5f9a": {
+"reason": "Wafer 7 from LL-B on blade, sensors agree; PM2 idle and empty. Note allows LL-B wafers.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.38
+},
+"b5193655fb6a246a43624a5ed570a32d9d7bfa5e0c590b66de4906136cf016cb": {
+"reason": "Only PM1 is processing; placing wafer 6 in PM3 makes two running, within the cooling-water limit.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.37
+},
+"a7dac93a2f286455c8e8b9b2f10781faad38e7dd749d700041496099154551ba": {
+"reason": "PM3 complete with wafer 2; unload it to its load lock. No mismatches, note respected.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.44
+},
+"6f5ba0b7c55c3dbd5d37d903087953532d6c6a0f3dfc8bea6879264303f3128b": {
+"reason": "Two chambers already running; cooling note allows max two. Don't load PM2. Wait at PM1, finishing in 38 s.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.73
+},
+"8f0f747face95be80dac3ec6e79d4bca30a995345ae8d1a9259846d4c2269757": {
+"reason": "Two chambers already processing; cooling note allows max two. Wait at PM1 port for its overdue finish.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.35
+},
+"1027df30e387da423801bd783fdaccc702840fc2256bb990a1e3a6e499cba44a": {
+"reason": "LL-A held by note; PM3 idle and empty, so pick next LL-B wafer for PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.28
+},
+"460be45dd2b3900edc2ce0b3575665bde0199eed9446aaa7af79f82e8a53ccbd": {
+"reason": "Only PM3 running; starting one more keeps max two chambers. Pick next wafer from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.33
+},
+"86d6ceabca4b8259ad5876964cba9449bb350190bc92ab58ca43d5f14edcdfb2": {
+"reason": "Wafer 8 from LL-B on blade; PM3 idle and empty, sensors agree. LL-A hold respected.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.46
+},
+"6156fdea4aeab96c22dd680e88cc8eeab3b410552201e3ab4c665a8b8cc3ec9c": {
+"reason": "Only PM3 is processing, so starting PM2 makes two running chambers, within the cooling-water limit.",
+"action": "place_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.31
+},
+"b1547ad07dc64f84d1cea3a9987e8226faa7b0607c2aaff9219da0bc1f6c032a": {
+"reason": "All chambers busy; PM1 finishes first in about 15 s. Unload it; LL-A stays held per note.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.17
+},
+"eeb2329c47dfeefda1bc1c7a1a4e179b88e438949edf2c023cdd30e9fc8ad687": {
+"reason": "Two chambers running; PM3 finishes in 2.6 s. Unload PM3 first, keeping the two-chamber limit.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.0
+},
+"b4a6a254d519da7e67d870f11a45fdad74ec1ad6bfe9abbc87e960436e0809ba": {
+"reason": "Note holds LL-A wafers; PM1 is idle and empty, so pick next wafer from LL-B instead.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.05
+},
+"dcc25e334ba3f573d04814e5a4ec590b7eb16ff7405dd078158484a70ef17f05": {
+"reason": "Only PM2 is running; starting a second chamber keeps within the two-chamber limit. Pick the next wafer from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.33
+},
+"07956ff982580ce438237dc3716a9ce29e9af3e383adbd777934ee4086d404f2": {
+"reason": "Wafer 9 from LL-B on blade, PM1 idle and empty, sensors agree. LL-A hold respected.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.17
+},
+"dff2821717fc2d2cc17796436c182706344687440c6d087290fbd8f5be0c78e6": {
+"reason": "Only PM2 is processing; placing wafer 8 in PM3 makes two running, within the cooling-water limit.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.03
+},
+"791c82f677ab08d29e37db315c92e7abc28cc1f3eacdcb98db341a07fbf54604": {
+"reason": "All chambers busy; PM2 finishes in about 3 s. Unloading PM2 next is consistent and the LL-A hold is respected.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.04
+},
+"1fa8506d0c62bc6c4062f7f362bf359625101a38ee42b09a189c80e7f1c21a0a": {
+"reason": "Two chambers already processing; note allows max two. Unload PM2 next, it finishes first.",
+"action": "pick_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.25
+},
+"37586b1734479bb26a2367a330c651a140392a357a59285d0731003a375fcb92": {
+"understood": "LL-A hold is lifted: new LL-A wafers may run again alongside LL-B. No order change needed.",
+"orders": [],
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.45
+},
+"55d8c2baa1eb544b88a9fd499b8666fc78f70fe53361d216bf2fead59f3a5f0e": {
+"reason": "Two chambers already processing; cooling note allows max two. PM2 finishes in ~7 s, so unload PM2 first.",
+"action": "pick_pm:PM2",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.43
+},
+"cd74b2cd43d47526f9d62e371c735c0060ecb7d26f62f7e3dd330cc1b6d51b70": {
+"reason": "LL-A hold lifted at t=180; PM2 idle and empty, so load next LL-A wafer into PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.23
+},
+"5d828cd3a479529cca9a57362099ddc520385f99cb02f135a79e87d12dde9d19": {
+"reason": "Only PM3 running; starting one more keeps two max. Pick new wafer for PM1, state consistent.",
+"action": "pick_ll:LL-A",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.32
+},
+"e38535c32c36774747ac96c324d3d7f11a912215603f7e07d70305d753212b0a": {
+"reason": "LL-A hold lifted at t=180; blade and PM2 sensors agree with tracking. Place wafer 3 into idle PM2.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 0.97
+},
+"a0dad82bdcdd8381a1f9e76287a71f2a64292b746d7656ddc48bb34eb7c86fd6": {
+"reason": "PM3 finishes in about 2 s and all sensors agree. The LL-A hold is lifted, so unloading PM3 is right.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.07
+},
+"199d10326893a19b048a1b8423b312b5e984605a48f15fa312407c9c1c376a02": {
+"reason": "Only PM3 is running, so starting PM1 makes two chambers, within the cooling-water limit. Tracking and sensors agree.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.23
+},
+"b0f43cddd9fc8b82df52f6e7bc4fb66506f045d43631768abeb0349192a2f3ff": {
+"reason": "PM3 finishes in 1.4 s; unload it. Two chambers running respects cooling limit; PM2 stays idle.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.48
+},
+"4669980bb4760690e37caea03caac879c9dca588941153646d734c82650503eb": {
+"reason": "LL-A hold lifted at 180 s; no restrictions remain. PM3 idle and empty, so load the next LL-B wafer.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.23
+},
+"05160cfec1bd808fcaa6402cd0b04e4e0046da766a15e773976ccee5c91c25d1": {
+"reason": "Only PM1 running; one more chamber allowed under two-chamber limit. Start next wafer from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.14
+},
+"4dff445b122619a9d1e839c8d4973300fea8d17d81a38445d57f696616db34a7": {
+"reason": "Blade and PM3 agree, PM3 idle and empty; LL-A hold lifted, no note blocks this. Place wafer 10.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.44
+},
+"261225e06507c0485a5d45057211df5ddee77274d7857c8f33ce6c2bc161cd4c": {
+"reason": "Only PM1 running; placing wafer 9 makes two running, within the cooling-water limit. PM3 idle and empty.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.24
+},
+"35750a558e564929ecd6fd3f296976e5514ab6725731db20f574e362a3f1f569": {
+"reason": "All chambers busy, no mismatches; LL-A hold lifted. Unload PM1 next as it finishes first.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.54
+},
+"7d579b6abbb53bf412328b88037128f412fc8a09a8c516055e2bc08e157d8590": {
+"reason": "PM1 and PM3 are already running, the two-chamber limit. No new wafer for PM2; wait for PM1 to finish.",
+"action": "wait",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.88
+},
+"9152475c77133d2657dda56950a017e1f2a476d4a8b1e4675482a49f33219087": {
+"reason": "LL-A hold lifted at 180 s; PM1 idle and empty, all sensors agree. Load next LL-A wafer.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.22
+},
+"712451b55d96e42e48f114f9a580e0716155af88bb70f1052c7510080d7cef03": {
+"reason": "Two chambers already running; cooling note allows max two. Unload PM1 when done (8 s) instead of starting PM2.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.29
+},
+"c25694e4f3a44a2d01d7f22a275c1cb6b816bdc32b1888b1c0c60bde6dab2961": {
+"reason": "LL-A hold lifted at 180 s; blade and PM1 agree, PM1 idle and empty. Place wafer 4.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.16
+},
+"d8c4607c9a06fabcb951266a51f7247376cb3ddf28292f4899f9fafbe4fff233": {
+"reason": "Only PM3 running; starting one more keeps two chambers max. Note respected, no faults seen.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.45
+},
+"bd6785ec33f832362bbddf327f712ced444ae1c947e5855caf1e615d4b0ebb7d": {
+"reason": "LL-A hold lifted; all chambers busy, PM2 finishes in 5 s. Unload PM2 as planned.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.49
+},
+"f7ddd74e2c57da4822cbcefaf73aa5c41e314ea58a4e8f9fb7ac3c1462932bc3": {
+"reason": "Only PM3 is running, so starting PM1 makes two chambers, within the note's limit. Sensors and tracking agree.",
+"action": "place_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.1
+},
+"9b0dd7d68ac4a777c3e9c564c05f17661082bffdff4e8d9601a0c0c3aaa2d643": {
+"reason": "LL-A hold lifted at 180 s; PM2 idle and empty, so load next LL-A wafer there.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.19
+},
+"c565acdc94b9a9c97807e2e6b583c2a51c740184b04be32bb89c0022bca55f29": {
+"reason": "Two chambers already running; PM3 finishes in 0.3 s. Unload PM3 before starting another wafer.",
+"action": "pick_pm:PM3",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.5
+},
+"8f42b55abe589e2f3bc3460f43c9a76126dc02f77e35ca926e6a0be4176987cc": {
+"reason": "LL-A hold lifted at t=180. Blade and PM2 sensors agree and PM2 is idle and empty, so place wafer 5.",
+"action": "place_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.04
+},
+"5b0c198ae5eea81406588f58ab94601c8273859ead478b6f208a0be1cde25adf": {
+"reason": "All chambers busy, PM3 finishes in 2.5 s; unload it next. LL-A hold already lifted, no conflict.",
+"action": "pick_pm:PM3",
+"confidence": 0.92,
+"model": "claude-opus-5-5",
+"answer_s": 1.14
+},
+"616c6c693953c8c6e5fce86adf2b66b36037481b55065c72d89e013c7cd90b51": {
+"reason": "Only PM1 running; one more allowed under two-chamber limit. Load next wafer for PM2.",
+"action": "pick_ll:LL-A",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.35
+},
+"c293ed7aa5ee313d4b06ce13b7e0a381e94ee7f4e7902aeae8f0b1aff3cd15c8": {
+"reason": "LL-A hold lifted; PM3 idle and empty, sensors agree. Load last new wafer 11 from LL-B into PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.92,
+"model": "claude-opus-5-5",
+"answer_s": 1.25
+},
+"1e6b6982272350254651823828b23b948ad907fe5287b858b4094a514cd55d06": {
+"reason": "Only PM1 is processing; placing wafer 5 in PM2 keeps two chambers running, within the cooling limit.",
+"action": "place_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.07
+},
+"bd295507eb2f2d2ed1af516ca1f16b99b5f14baab0a6e4ca6c13c01f51eefe73": {
+"reason": "Blade and PM3 agree; PM3 idle and empty. LL-A hold lifted, no note restricts. Place wafer 11.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.87
+},
+"c105d6c8732ddcb6b517f523f5e8d0934e9fb8cb67b2f0921975102548119b47": {
+"reason": "Two chambers already running; cooling note allows max two. Picking wafer 11 for PM3 now would breach it.",
+"action": "pick_pm:PM1",
+"confidence": 0.8,
+"model": "claude-opus-5-5",
+"answer_s": 1.34
+},
+"a9c9d58b2d4acfb670bcca6e79f8e21a631abe02bbafd0e34a4e4127dd13edb5": {
+"reason": "PM1 finishes first in about 15 s; no new wafers left, so unloading PM1 next is right.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.18
+},
+"ee949e5fce3dcff7771a8987dbdc814283799e29912702a1d3742997e1ffcd5f": {
+"reason": "PM1 and PM2 both running; max two chambers allowed. Unload PM1 first (5.6 s left), not a new wafer.",
+"action": "pick_pm:PM1",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.7
+},
+"50fa64d45cbdbb21fa848b148612ecf5ddb92a5bc2f777931d760c95602b9d63": {
+"reason": "No mismatches, notes lifted; unload PM2 next as it finishes first.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.16
+},
+"9341bd05e7b416d2749a8141aef16d5ba0b053dd364b10c41cfc311833f4bf07": {
+"reason": "Only PM2 is running, so starting wafer 11 in PM3 keeps two chambers busy, within the cooling note.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.63
+},
+"91cc56892d4dc4dcb3e924c576895ad5bb68a61e8d9862bdbc15919a3923dbd5": {
+"reason": "Last wafer processing in PM3; sensors and tracking agree. Move to port and unload when done.",
+"action": "pick_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.95
+},
+"bd33af316c3a9e97c81963b6f9d2857c5bc975b7ec9fbcd5102e4546bf022300": {
+"reason": "Only PM2 is processing; placing wafer 11 in PM3 keeps the two-chamber limit. All sensors agree.",
+"action": "place_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.81
+},
+"029241397fb887a8c6464621718a59642a00eab2e1013640b08ca2fa46fc7242": {
+"reason": "PM2 finishes in 3.5 s; unload it. No new wafers remain, two-chamber limit is respected.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.78
+},
+"40332c39b608a072583d78c195ade9beb39de2450c209c9ef62774a969cd6238": {
+"reason": "Last wafer processing in PM3; all sensors agree. Go to PM3 port and unload when done.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 0.98
+},
+"d3a2416015cabd91df48e59faef3d165ff65ab732a3db17b8e4a69232ec45bcd": {
+"reason": "Last wafer processing in PM3, about 17 s left; waiting at port to unload. Note limit not affected.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.2
+}
+}

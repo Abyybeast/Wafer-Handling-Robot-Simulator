@@ -27,12 +27,12 @@ def as_model(o, t):
     return order(BACK[o["kind"]], **kw)
 
 
-def brain(notes, orders=None, confidence=0.9):
+def brain(notes, orders=None, confidence=0.9, settled=False):
     """Reads every note as meant (or answers `orders`) and keeps the planner's move when asked for a step."""
     def f(prompt):
         if prompt.startswith(READ_ASK):
             n = next(n for n in notes if f"sent at t={n.t:.0f} s" in prompt)
-            return dict(understood="noted", confidence=confidence,
+            return dict(understood="noted", confidence=confidence, earlier_settled=settled,
                         orders=orders if orders is not None else [as_model(o, n.t) for o in n.orders])
         aid = prompt.rsplit("The rule-based scheduler would choose: ", 1)[1].split(" (")[0]
         return dict(reason="as planned", action=aid, confidence=0.9)
@@ -77,6 +77,18 @@ def test_the_reading_shows_the_tool_and_the_earlier_notes():
     _, _, _, stub = run(sc, brain(sc.notes, []))
     assert len(stub.prompts) == 2
     assert "first text" in stub.prompts[1] and "Earlier notes:" in stub.prompts[1] and '"load_locks"' in stub.prompts[0]
+
+
+@pytest.mark.parametrize("settled", [True, False])
+def test_a_later_note_can_end_the_step_by_step_mode(settled):
+    sc = Scenario("N1", "test", "hold and release", 1, notes=(Note(60.0, "hold"), Note(150.0, "go on")))
+    read = brain(sc.notes, [order("other")])
+    release = brain(sc.notes, [], settled=settled)
+    row, res, agent, stub = run(sc, lambda p: (release if "sent at t=150 s" in p else read)(p), strict=True)
+    late = [s for s in res["steps"] if s["t0"] > 160 and s["source"] == "llm"]
+    assert success(row) and bool(late) is not settled
+    assert [r["stepped"] for r in agent.readings] == [True, False]
+    assert "t=60 s, step by step" in next(p for p in stub.prompts if "sent at t=150 s" in p)
 
 
 def test_no_answer_means_a_person_is_asked():

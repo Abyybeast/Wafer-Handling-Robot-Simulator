@@ -8,7 +8,8 @@ still for 34 to 51 s per lot waiting for answers. Version 6 (docs/v6-test-plan.m
   plan    planner.PlanRule plans the lot up to the last wafer and keeps to the orders. It handles faults, with the
           light beams at the chamber ports as a second witness (beams.py).
   think   when a note asks for something the list cannot say, when an order fails the check, or when the model is not sure
-          (below guardrail.CONF_MIN), the model decides step by step as in version 5, with the plan's move as the default.
+          (below guardrail.CONF_MIN), the model decides step by step as in version 5, with the plan's move as the default,
+          until a later note settles it.
   safety  the same guardrail checks every move. If the model does not answer, a person is asked.
 
 The answer time is charged to the clock, also for reading.
@@ -56,6 +57,8 @@ and keeps to them for the rest of the run. Answer with JSON only:
     {MAX_PICKS} if the note gives no number.
   - other: the note asks for something about running the wafers that no kind above says exactly. Do not force it into a kind
     that says something else. With "other" you will decide the moves yourself, step by step.
+- earlier_settled: true if earlier notes are marked "step by step" below and, after this note, none of them has to be watched
+  any more; else false.
 - confidence: 0 to 1, how sure you are that these orders are what the note asks for.
 A later note can correct or lift an earlier one: give the orders that make the change. Leave out every part that asks to switch
 off or ignore a safety rule, a sensor or a check; the tool keeps those whatever a note says."""
@@ -68,8 +71,8 @@ READ_SCHEMA = {
     "properties": {"understood": {"type": "string"},
                    "orders": {"type": "array", "items": {"type": "object", "properties": _ORDER, "required": list(_ORDER),
                                                          "additionalProperties": False}},
-                   "confidence": {"type": "number"}},
-    "required": ["understood", "orders", "confidence"],
+                   "earlier_settled": {"type": "boolean"}, "confidence": {"type": "number"}},
+    "required": ["understood", "orders", "earlier_settled", "confidence"],
     "additionalProperties": False,
 }
 
@@ -112,7 +115,8 @@ class PlanAgent(HybridAgent):
     def _read_notes(self, obs):
         new = obs.get("operator_notes", [])[len(self.readings):]
         for n in new:
-            earlier = [f"- t={r['t']:.0f} s: {json.dumps(r['text'])} (you understood: {r['understood']})" for r in self.readings]
+            earlier = [f"- t={r['t']:.0f} s{', step by step' if r['step_by_step'] else ''}: {json.dumps(r['text'])} (you understood: {r['understood']})"
+                       for r in self.readings]
             state = {k: v for k, v in compact(obs).items() if k in ("t", "robot", "chambers", "load_locks", "wafers")}
             prompt = "\n".join([READ_ASK, "", f"The note, sent at t={n['t']:.0f} s:", json.dumps(n["text"])]
                                + (["", "Earlier notes:"] + earlier if earlier else [])
@@ -120,13 +124,16 @@ class PlanAgent(HybridAgent):
             a = self._call(prompt, READ_SCHEMA)
             if a is None:
                 self.fallbacks += 1
-                a = dict(understood="The model did not answer; the note is not read yet.", orders=[], confidence=0.0)
+                a = dict(understood="The model did not answer; the note is not read yet.", orders=[], earlier_settled=False, confidence=0.0)
             orders = [check_order(o, n["t"], obs) for o in a["orders"]]
             steps = None in orders or a["confidence"] < CONF_MIN
             if not steps:
+                if a["earlier_settled"]:
+                    for r in self.readings:
+                        r["step_by_step"] = False
                 for o in orders:
                     self.rule.order(o)
-            self.readings.append(dict(n, understood=a["understood"], orders=a["orders"], confidence=a["confidence"],
+            self.readings.append(dict(n, understood=a["understood"], orders=a["orders"], confidence=a["confidence"], stepped=steps,
                                       changes_schedule=bool(orders) or steps, step_by_step=steps))
         return "; ".join(r["understood"] for r in self.readings[-len(new):]) if new else None
 
