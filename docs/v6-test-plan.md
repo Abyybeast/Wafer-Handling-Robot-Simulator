@@ -76,3 +76,40 @@ Version 5 is not run on K1 to K40. It would cost about US$8, and its results on 
 - The beams are in the simulator's data (`wafer_sim/data/params.json`: r_sens, s_sens) but are not drawn in the CAD model.
 - The planner knows the robot's real timing. On a tool that timing would have to be measured.
 - A broken wafer whose pieces are still on the blade is not modelled, neither for the sensors nor for the beams.
+
+## Result (2026-12-23)
+
+Everything below was run after the plan was committed. Nothing was changed after the first counted run, and no run was repeated.
+The wording has 49 notes (K1 to K40, nine scenarios have two), all used as delivered.
+
+| Note set | Smart rule | Smart rule + keyword reader | Planner + keyword reader | Version 5 | **Version 6** |
+|---|---|---|---|---|---|
+| Third, K1 to K40 (new) | 9 of 40 | 26 of 40 | 27 of 40 | not run | **40 of 40** |
+| of these, outside the list of orders | 0 of 6 | 0 of 6 | 0 of 6 | not run | **6 of 6** |
+| First | 6 of 16 | 14 of 16 | 14 of 16 | 16 of 16 | **16 of 16** |
+| Second | 5 of 24 | 19 of 24 | 19 of 24 | 24 of 24 | **24 of 24** |
+| Badly typed | 5 of 24 | 18 of 24 | 18 of 24 | 24 of 24 | **24 of 24** |
+
+- **Main question.** On K1 to K40, 13 scenarios are passed by version 6 only and none by the planner with the keyword reader only (exact two-sided sign test,
+  p = 0.0002). Without the six scenarios outside the list it is 7 against 0, p = 0.016.
+- **How firm the keyword reader's score is.** In K16 and K19 it reads "use this chamber and no other" as a ban on that chamber, as in Q16 before. With that one
+  line mended it passes 29 of 40 (checked afterwards, not a counted run), and 11 against 0 remain (p = 0.001). The reader was frozen, so the counted result stays 27.
+- **Speed.** The robot stands still for the model for 2.8 s per lot on the first set (version 5: 33.5 s), 3.1 s on the second (48.2 s) and 7.2 s on the badly
+  typed one (51.2 s). Wafers per hour rise from 110.6 to 116.8, from 98.4 to 110.4 and from 98.3 to 109.7. On these 64 scenarios the model gave
+  about 120 answers instead of about 1,920.
+- **Step by step.** 8 of the 144 readings went to step-by-step mode: the six notes outside the list, and two real maintenance records in the badly typed set
+  that the model found unclear (confidence 0.55). The six cost 44 s per lot; the other 34 new scenarios 3.3 s.
+
+| Faults, G1 to G100 | Successful | Calls to a person | of these needless | Wafers per hour |
+|---|---|---|---|---|
+| Smart rule (version 5 without a note) | 84 | 37 | 17 | 95.0 |
+| Planner alone | 84 | 37 | 17 | 102.6 |
+| Beams alone | 99 | 22 | 1 | 98.6 |
+| **Both (version 6 without a note)** | **99** | 22 | 1 | 107.1 |
+
+- The beams bring the reliability, the planner the speed. The one failure is G39: the beams of PM3 are blind, a wafer stays on the blade there three times, and
+  at the same time the sensor of PM1 reads "present" for good. A person is called although it would not have been needed.
+- **Bad controllers:** 3,000 runs with the new safety rules, 0 collisions, 0 lost wafers, 24,980 refused moves (`results/stress/beams.md`).
+- **Cost:** about US$2.92 for all live runs of version 6 (estimate from token counts), US$0.73 of it for practice. That is 412 answers; the 319 counted ones took 2.1 s each on average.
+
+Version 6 meets the conditions above and becomes the demo version.

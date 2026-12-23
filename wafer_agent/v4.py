@@ -8,7 +8,7 @@
   python -m wafer_agent.v4 run notes3 v6 --k 1     version 6 live; sets: dev6, notes, notes2, messy, notes3
   python -m wafer_agent.v4 rules                   all sets with the three non-AI rules, no API call
   python -m wafer_agent.v4 recordings              make the recordings the replay page needs, no API call
-  python -m wafer_agent.v4 summary                 results/v4/compare.md, compare.csv and trials.csv, no API call
+  python -m wafer_agent.v4 summary                 results/v4/compare*.md, compare*.csv, trials.csv and plots, no API call
 
 A run goes to results/v4/<set>_<controller>[_r<k>]/: results.csv, detail.json (pauses, refusals, faults, note
 readings, broken orders, agent statistics), llm_cache.json, runs/ (recordings, kept local). A run that was cut off
@@ -198,5 +198,7 @@ if __name__ == "__main__":
                 run(which, c, quiet=True)
     else:
         from .v4_report import summary
+        from .v6_report import summary6
         summary()
+        summary6()
     sys.exit(0)

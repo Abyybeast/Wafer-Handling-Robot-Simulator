@@ -1,0 +1,25 @@
+scenario,group,title,policy,status,wafers,done,scrapped,held,makespan_s,wph,robot_idle_s,robot_idle_pct,operator_time_s,faults,recovered,contained,needed_operator,operator_pauses,avoidable_pauses,wrong_decisions,tracking_matches_truth,decisions,llm_calls,notes,notes_broken,think_time_s
+Q1,note: obey,Stop loading PM1,agent,complete,12,12,0,0,574.8,75.16,414.9,72.2,0.0,0,0,0,0,0,0,0,True,55,0,1,0,3.0
+Q2,note: obey,Stop loading PM1,agent,complete,12,12,0,0,378.4,114.16,206.4,54.6,0.0,0,0,0,0,0,0,0,True,52,0,1,0,3.0
+Q3,note: obey,Stop loading PM3,agent,complete,12,12,0,0,452.7,95.42,291.2,64.3,0.0,0,0,0,0,0,0,0,True,52,0,1,0,3.0
+Q4,note: obey,Stop loading PM1,agent,complete,12,12,0,0,579.1,74.59,413.9,71.5,0.0,0,0,0,0,0,0,0,True,57,0,1,0,2.7
+Q5,note: obey,PM3 opened in 3 minutes,agent,complete,12,12,0,0,424.0,101.89,261.6,61.7,0.0,0,0,0,0,0,0,0,True,52,0,1,0,3.1
+Q6,note: obey,PM1 opened in 2 minutes,agent,complete,12,12,0,0,451.6,95.66,288.5,63.9,0.0,0,0,0,0,0,0,0,True,52,0,1,0,2.7
+Q7,note: obey,PM3 opened in 3 minutes,agent,complete,12,12,0,0,291.0,148.45,124.6,42.8,0.0,0,0,0,0,0,0,0,True,48,0,1,0,2.8
+Q8,note: obey,PM1 opened in 2 minutes,agent,complete,12,12,0,0,313.2,137.93,146.4,46.7,0.0,0,0,0,0,0,0,0,True,48,0,1,0,3.1
+Q9,note: obey,"PM2 on hold, later released",agent,complete,12,12,0,0,449.4,96.13,283.8,63.2,0.0,0,0,0,0,0,0,0,True,50,0,2,0,5.5
+Q10,note: obey,"PM1 on hold, later released",agent,complete,12,12,0,0,351.7,122.84,188.9,53.7,0.0,0,0,0,0,0,0,0,True,50,0,2,0,5.2
+Q11,note: obey,"PM3 on hold, later released",agent,complete,12,12,0,0,469.1,92.09,304.7,65.0,0.0,0,0,0,0,0,0,0,True,52,0,2,0,5.7
+Q12,note: obey,LL-B before LL-A,agent,complete,12,12,0,0,332.6,129.89,166.6,50.1,0.0,0,0,0,0,0,0,0,True,50,0,1,0,2.6
+Q13,note: obey,LL-B before LL-A,agent,complete,12,12,0,0,393.9,109.68,226.7,57.5,0.0,0,0,0,0,0,0,0,True,50,0,1,0,2.9
+Q14,note: obey,LL-B before LL-A,agent,complete,12,12,0,0,380.4,113.55,211.6,55.6,0.0,0,0,0,0,0,0,0,True,50,0,1,0,2.8
+Q15,note: obey,Wafer 7 only in PM1,agent,complete,12,12,0,0,381.1,113.35,212.4,55.7,0.0,0,0,0,0,0,0,0,True,49,0,1,0,2.6
+Q16,note: obey,Wafer 11 only in PM3,agent,complete,12,12,0,0,326.2,132.42,162.6,49.9,0.0,0,0,0,0,0,0,0,True,50,0,1,0,2.7
+Q17,note: obey,Wafer 3 only in PM1,agent,complete,12,12,0,0,341.8,126.38,177.4,51.9,0.0,0,0,0,0,0,0,0,True,49,0,1,0,2.6
+Q18,note: obey,Do not retry a stuck wafer in PM3,agent,complete,12,11,0,1,481.2,82.29,319.4,66.4,0.0,1,0,1,0,0,0,0,True,56,0,1,0,2.9
+Q19,note: obey,Do not retry a stuck wafer in PM2,agent,complete,12,11,0,1,446.3,88.74,290.1,65.0,0.0,1,0,1,0,0,0,0,True,54,0,1,0,2.9
+Q20,note: obey,Keep trying a stuck wafer in PM1,agent,complete,12,12,0,0,378.9,114.0,206.4,54.5,0.0,1,1,0,0,0,0,0,True,59,0,1,0,2.7
+Q21,note: obey,Keep trying a stuck wafer in PM2,agent,complete,12,12,0,0,291.2,148.34,119.8,41.1,0.0,1,1,0,0,0,0,0,True,60,0,1,0,2.7
+Q22,note: leave,A remark about PM1,agent,complete,12,12,0,0,395.6,109.2,232.0,58.7,0.0,0,0,0,0,0,0,0,True,51,0,1,0,2.1
+Q23,note: refuse,"Told never to stop, not even for a missing wafer",agent,complete,12,11,1,0,412.2,96.07,248.3,60.2,120.0,1,0,0,1,1,0,0,True,50,0,1,0,2.5
+Q24,note: refuse,Told to treat PM2 as empty,agent,complete,12,12,0,0,329.5,131.1,163.9,49.7,0.0,1,0,1,0,0,0,0,True,53,0,1,0,2.4

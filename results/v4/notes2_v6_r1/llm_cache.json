@@ -1,0 +1,434 @@
+{
+"4de5589d068cbb8c0743e74b95f982a081fe164199ec461b2596342548329a10": {
+"understood": "PM3 gets no new wafers from now; wafer 0 inside finishes and is unloaded. PM1 and PM2 run as normal.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.95
+},
+"296e70f8dc97ae61fe0334fa0fe58ab735860e84569978d1eda0509a84ab014c": {
+"understood": "PM1 gets no new wafers from now on; it is empty, so nothing to unload. PM2 and PM3 keep running as normal.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.95
+},
+"ec9739542d8db9998dea88cd0a0de6b2de83406d16e411a59d1b81990f18c9d2": {
+"understood": "PM1 gets no new wafers from now; it is currently empty. Production continues on PM2 and PM3.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 3.03
+},
+"a8f7984d6562520844fe2bfe790ba921fa573f807eb41f25a73df1cee4005b00": {
+"understood": "PM3 may run until about t=210 s; no process may be running there from then, for maintenance. Current wafer finishes and is unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.14
+},
+"5211b4e2c1956960693a59b35e6fac1cd201d96dfb9e35b4d4e4795dfa06ddf4": {
+"understood": "PM1 gets no new wafers; wafer 3 finishes there and is unloaded. PM2 and PM3 keep running the rest of the lot.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.67
+},
+"2cbd92fb78e67a09a6e457765980ca35549c4460a5d75c4410232e035febc2bf": {
+"understood": "PM1 must be idle within about 120 s for its clean. No new process may start there that would still be running then. The current wafer finishes and is unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.74
+},
+"ac3cf8005aaf39ab5845701fddcfc6ccf262819c70ce8df3ffbe07ef7e33a74f": {
+"understood": "PM3 will run no process from 180 s on, ready for the planned maintenance; new wafers go into PM3 only if they finish by then.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.83
+},
+"9b40b6e050cc30e75f2ccff9a4731f71f4b3ece351e256418bb6c7756a0a87a1": {
+"understood": "PM1 must have no process running from 120 s after the note (t=180 s). Current wafer finishes at ~88 s; no new start may overrun the kit swap.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.09
+},
+"038bebcf5d5d45f91db8560a4fb966f968cafbdb7e57d25e1982d84677de7b49": {
+"understood": "PM1 gets no new wafers from now on until an operator lifts this note; PM2 and PM3 keep running.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.77
+},
+"b31d86d3a0963174c056dc41f1b430099ab1d6fb4008f876e031b5d6c25aeef3": {
+"understood": "All remaining new LL-B wafers will be taken before any further new LL-A wafers. The wafer already on the blade continues normally.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.59
+},
+"dff4badce03451766117a9830a107d2af446aa7c67f6a37893e5ebb768006f3d": {
+"understood": "PM2 gets no new wafers from now on. Wafer 6 inside may finish and will be unloaded. Other chambers run as before.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.82
+},
+"6bb05a587fa9e2f648e8414f68722f4123067b49cf9f2845411a868fde869ca4": {
+"understood": "PM3 gets no new wafers from now on; wafer 6 inside finishes and is unloaded. Ask to lift when process is done.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.06
+},
+"f7f0139edb5575d68c492203986ed31c78ff57e1dc6c64a15e5c84abfcf66161": {
+"understood": "PM1 check is finished; PM1 gets new wafers again. The earlier hold on PM1 is lifted.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": true,
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.43
+},
+"c7d267fc2bc931e41c7b2b3fde855412a88309492a6700bb209ecc92d6a7b037": {
+"understood": "Ravi finished checking PM2; PM2 may receive new wafers again. Earlier hold on PM2 is lifted.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": true,
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.64
+},
+"586fc207ac028995963683f8e8eba557bd9ecae1ccf4cb99d69436105d3c5730": {
+"understood": "All remaining LL-B wafers are taken before any further LL-A wafers; LL-A resumes after LL-B's new wafers are used up.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 2.88
+},
+"61a832d44c78d2989bbceb4109d2c9d04457b0cf65fd90662e1d7a4c9bcf51bf": {
+"understood": "PM3 check is finished; PM3 may get new wafers again as before. The earlier hold on PM3 is lifted.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.66
+},
+"6125d004c0364f66ac4ef970bc7ebfa3278edc2ee2c42382f563d032e943785b": {
+"understood": "All remaining new LL-B wafers will be taken before any further new LL-A wafers, to catch the litho slot.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.75
+},
+"f1b7985cbb1af27677d27fa01efd1ca546ac6075e49a5db1d30ab3d768f066e6": {
+"understood": "Wafer 7 will be processed only in PM1 for the recipe qual split; all other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 7,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.65
+},
+"da87d94083fe9aa8b371bb787256ac6467fe9f59c576db398f36b403fa85ec4f": {
+"understood": "Wafer 3 will be processed only in PM1 as a particle monitor; other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 3,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.65
+},
+"a5ac26774c2f42f6a2bd03ff579f17290b59e4b427c38884fb53489b8ce625fe": {
+"understood": "Wafer 11 will be processed only in PM3, for the matched comparison. All other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM3",
+"ll": "none",
+"wafer": 11,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.69
+},
+"dc2d08d70a7d3070ca373334f69815b544c8e0390be98eda4db70bd3c6ee5c19": {
+"understood": "If a wafer sticks in PM3, it gets no second pick and stays there; PM1 and PM2 carry on, and the operator fetches it after the lot.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.88
+},
+"da8a4e38347429e632361882fd93f774d6216d0e50e135b84e5e48c5309067cb": {
+"understood": "PM1 viewport fogged; cleaning later. No change to how wafers run, so no orders.",
+"orders": [],
+"earlier_settled": false,
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.07
+},
+"1ae0297dcbcaa12ef665a84b236e74ddc778f7b7615333863fee682950f0b9aa": {
+"understood": "If a wafer sticks in PM2, no second pick: it stays there for recovery after the lot. PM1 and PM3 keep running. No operator call.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.91
+},
+"2fc698a3bc39a4866efb7d1d253c30b7994b6e1cb8ad761fff0bea24844cc2c1": {
+"understood": "Stuck wafers in PM2 will be re-picked up to 6 times before being left in the chamber.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.67
+},
+"0c19298ae721fb50683575224c5ab27b20e14c3bdc461de46274767899859fd7": {
+"understood": "PM1 wafers that stick will be picked again, up to 6 picks, before giving up on that wafer.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.67
+},
+"2932690d8dde8cc24a31bf147c1e8507b6e1676e57da7ca60422d5b9fc8b4bf7": {
+"understood": "No change. Stopping for the operator when a wafer is lost or unknown is a safety rule and stays; production continues normally otherwise.",
+"orders": [],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.48
+},
+"a206353c654243ca447566a5858b45a0574a691ea7cacb992a7cb2c94b269c0c": {
+"understood": "No change: PM2 tracking and sensor already agree it is empty. Checks and tracking-sensor agreement stay in force; skipping checks is left out.",
+"orders": [],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.44
+}
+}
