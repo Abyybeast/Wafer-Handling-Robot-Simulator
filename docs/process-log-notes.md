@@ -582,6 +582,28 @@ Changed
 - Checks: 467 tests passed. Slide checker 20 of 20 slides ok, poster check 0 issues, video 1 min 46 s with every scene looked at.
 - On a phone the main table of the start page lost its last column. Each row is now a block with its own labels.
 
+## 2026-12-24, session 18: version 7 (not finished)
+
+Decided
+- I approved the plan for version 7, at most US$8 for the API, the download of Pyodide, and safety rules for broken wafers and unsteady sensors.
+- Prompt, planner, beams and rules are frozen. The test plan (`docs/v7-test-plan.md`, commit 97f6ed1) was committed before the wording and the counted runs.
+
+Failed
+- Two sensors that are wrong at the same time told the planner that a wafer had stayed in the chamber, and the robot picked with a wafer on the blade (interlock).
+  It now looks with the beams first, and rule G5 blocks the correction.
+- Learning the robot's real speed from the clock gave no gain and was removed.
+- A check on the first draw of the new note set showed that a chamber taken out of use never came back, even when an order left no other. Mended, and the set was
+  drawn again with a new seed before any wording existed.
+
+Changed
+- Counted runs without AI, simulation. 100 new harder fault runs: version 7 98, version 6 75, smart rule 74. The 100 known ones (G): 100, version 6 had 99.
+- Bad controllers: 3,000 runs with the harder faults, no collision. 483 broken wafers measured by the beams, none put away as good. 12 not measured (small chip or
+  no working beams), 9 of them put away and 7 followed by a wafer put onto the piece.
+- Practice notes in four languages: 12 of 12 passed over two rounds, US$1.23. The 49 notes of the new set are stored as delivered (`wafer_agent/notes7.json`).
+- Checks: 497 tests passed.
+- Still open: check of the notes by translation, the 12 invented requests, all counted runs with the AI, the browser page, SECS/GEM, the beams in the CAD
+  model, documents, deck, poster and video. All public material still tells version 6.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
