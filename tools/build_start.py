@@ -28,8 +28,12 @@ AUTHOR = "Afif Cahya Kautsar"
 BLOB = sitenav.REPO_URL + "/blob/main/"
 DOCS = [("docs/design-note.md", "Design note, one page: the loop and why a rule is not enough"),
         ("docs/project-intro.md", "Project intro: problem, what the AI does, how it was tested"),
-        ("docs/v6-test-plan.md", "Test plan of the final agent, written before testing, with the result"),
-        ("results/v4/compare6.md", "All results of the final agent, scenario by scenario"),
+        ("docs/v6-test-plan.md", "Test plan of the demo version (6), written before testing, with the result"),
+        ("results/v4/compare6.md", "All results of version 6, scenario by scenario"),
+        ("docs/v7-test-plan.md", "Test plan of version 7, written before testing, with the result"),
+        ("results/v4/compare7.md", "All results of version 7: four languages, new requests, harder faults"),
+        ("results/gem_link/link.md", "Notes and orders over SECS/GEM, on the project's emulator"),
+        ("results/v4/beam_layout.md", "The light beams against the CAD model, and the fault tests with a layout that fits"),
         ("results/stress/beams.md", "Stress test: a bad controller in place of the AI"),
         ("docs/safety-and-versions.md", "Fail-safe, safety rules with their tests, and the versions"),
         ("docs/known-limits.md", "Known limits and assumptions"),
@@ -75,6 +79,7 @@ def main():
     from wafer_agent.stress import ok
     from wafer_agent.v4 import load, success
     from wafer_agent.v6_report import numbers
+    from wafer_agent.v7_report import page7
     N = numbers()
     S, F = N["sets"], N["faults"]
     older = ("notes", "notes2", "messy")
@@ -108,6 +113,21 @@ def main():
                 "is kept, nothing goes wrong and no operator is called without need.")
     of = lambda x: f"{x['ok']} of {x['n']}"
     pair = lambda t: f"{t[0]} of {t[1]}"
+    V = page7()
+    tv, ev, fv, lk, dm, bm = V["t"], V["e"], V["faults"]["faults7"], V["link"], V["demo"], V["beams"]
+    if {r["ok"] for r in V["t_runs"]} != {tv["v7"]["n"]} or V["stress"]["collisions"] or any(b["refused"] or b["unanswered"] for b in lk.values()):
+        raise SystemExit("version 7: a run of T failed, a bad controller collided or the link refused an order: rewrite the version 7 section")
+    kpis7 = "".join([
+        kpi(of(tv["v7"]), {3: "three times"}[len(V["t_runs"])], "scenarios with notes in English, Mandarin, Malay and Tamil, in three runs", f"Keyword reader on an English translation: {tv['plan_keyword7_en']['ok']}. Planner alone: {tv['plan_rule7']['ok']}"),
+        kpi(of(ev["v7"]), "", "requests of kinds that a separate AI session invented", f"Step by step and slow: the robot stands still {ev['v7']['wait']:.0f} s per lot"),
+        kpi(of(fv["plan_rule7"]), "", "harder machine faults, 17 with a wafer that breaks", f"Version 6: {fv['plan_rule']['ok']}. Smart rule: {fv['smart_rule']['ok']}. No AI needed here"),
+        kpi(f"{sum(b['messages'] for b in lk.values())}", "messages", "notes and orders over SECS/GEM, on the project's emulator", f"{sum(b['n'] for b in lk.values())} lots, no order refused. Orders only: the {lk['E']['n']} new requests are not served"),
+        kpi(f"{V['stress']['collisions']}", "collisions", f"in {V['stress']['runs']:,} runs with a bad controller", f"{V['stress']['refused']:,} moves refused by the rules"),
+    ])
+    kpi7_note = (f"Simulation. The plan of version 7 was committed before its runs. The recordings on these pages are still version 6: the rule for changing the demo version asks for all {dm['known_all']} "
+                 f"known note scenarios, version 7 passed the {dm['known_ok']} it was run on, and {dm['known_all'] - dm['known_run']} were not run with it (cost limit of US${V['limit']:.0f}, US${V['usd']:.2f} spent). "
+                 "Break it yourself runs version 7 in your browser. One finding against my own design: followed through the CAD model, the light beams cannot be built where the simulator has them. "
+                 f"A layout that fits passes {bm['c'][1]} of the 100 harder fault scenarios instead of {bm['c'][0]}. No native speaker has read the notes in Mandarin, Malay and Tamil.")
     wait = lambda c: "0" if c not in ("v5", "v6") else "{:.0f} to {:.0f}".format(*(f(S[w][c]["wait"] for w in S if c in S[w]) for f in (min, max)))
     table = "".join(f"<tr{' class=me' if c == 'v6' else ''}><td>{n}</td><td>{of(S['notes3'][c]) if c in S['notes3'] else 'not run'}</td><td>{pair(old(c))}</td>"
                     f"<td>{fl}</td><td>{wait(c)}</td></tr>"
@@ -145,8 +165,8 @@ def main():
         "older ones, the smart rule 23.",
         f"Deciding every step. Version 5 made the robot wait {wait('v5')} s per lot. Version 6 reads once and is {min(gain):.0f} to {max(gain):.0f} % faster on the older notes.",
         "Simulation only, one run per scenario, with an assumed operator time of "
-        f"{env.T_OPERATOR:.0f} s per pause. The notes are in English and written by AI.",
-        "The light beams are in the simulator's data, not in the CAD model. A broken wafer whose pieces stay on the blade is not modelled.",
+        f"{env.T_OPERATOR:.0f} s per pause. The notes are written by AI, and version 6 was tested in English only.",
+        "The light beams cannot be built where the simulator has them (checked against the CAD model). A broken wafer whose pieces stay on the blade is not modelled.",
     ]
     nsc = shown()
     notes = "".join(f'<div class="card"><q>{html.escape(ANY_BY_ID[s].notes[i].text)}</q><p><b>{"Refused" if t.startswith("Refused") else "Done"}.</b> '
@@ -154,7 +174,7 @@ def main():
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
     docs = "".join(f'<li><a href="{BLOB}{p}" rel="noopener">{html.escape(t)}</a></li>' for p, t in DOCS)
     rep = {"AUTHOR": AUTHOR, "HERO": hero(), "KPIS": kpis, "KPI_NOTE": html.escape(kpi_note), "MODEL": model_name(),
-           "NOTES": notes, "TABLE": table, "TABLE_NOTE": html.escape(table_note), "NSC": str(nsc),
+           "NOTES": notes, "KPIS7": kpis7, "KPI7_NOTE": html.escape(kpi7_note), "TABLE": table, "TABLE_NOTE": html.escape(table_note), "NSC": str(nsc),
            "CONF": f"{guardrail.CONF_MIN:g}", "STRESS": stress, "STRESS_NOTE": html.escape(stress_note), "BETTER": li(better), "WORSE": li(worse), "DOCS": docs,
            "BUILT": datetime.date.today().isoformat(), "REPO": sitenav.REPO_URL,
            "REPO_SHORT": sitenav.REPO_URL.replace("https://", "")}

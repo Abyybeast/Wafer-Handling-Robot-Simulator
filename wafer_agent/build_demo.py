@@ -34,6 +34,13 @@ step by step until a later note settles it. The log shows the model's steps in b
 Version 5 asked the model only while a note was in force; it kept every order, but the robot stood still for 33 to 51 seconds per lot, waiting for
 answers. Version 6 asks once per note. A rule cannot read a note, and a keyword reader finds only the wordings its author thought of: with
 the same planner it passes 27 of the 40 new scenarios, the AI 40. The Results tab has the comparison.</p>
+<h2>Version 7, tested next to the demo version</h2>
+<p>Version 7 keeps the split: the AI reads, the planner drives, the rules check. It has three more orders (at most so many chambers at a time, a load lock on hold,
+a load lock released). It reads notes in any language and writes one line back to the writer in that language. Its light beams also measure four points on the rim of every
+wafer that comes out of a chamber, so most broken wafers are seen. No sensor is trusted or set aside on one reading alone. On 40 scenarios with notes in English, Mandarin, Malay and Tamil it
+kept every order in three runs out of three; a keyword reader on an English translation passed 28. Twelve requests of kinds that a separate session invented were all
+kept, step by step and slowly. The recordings on this page are version 6, because 48 older note scenarios were not run with version 7. The tab <i>Break it yourself</i> runs
+version 7. The Results tab has the numbers.</p>
 <h2>What the robot knows</h2>
 <ul><li><b>Truth</b>: where the wafers really are. Only the simulator knows it.</li>
 <li><b>Tracking</b>: where the controller thinks they are, from the commands it has sent.</li>
@@ -70,17 +77,22 @@ session (Claude Sonnet 5.6) wrote the 49 notes from the meanings alone, and they
 reads the simulator's log: which wafer ran where and when, which load lock was used first, how often a stuck wafer was
 picked. The keyword reader was written by another separate session that did not see any
 notes. The three older sets (W, Q and the badly typed H with real maintenance records from the public MaintIE data) were run again. Faults are tested on 100 new
-random scenarios, G1 to G100 (<code>docs/v6-test-plan.md</code>). The replay has every scenario of K, W and Q, the six of H where a keyword reader fails, the 24 older fault scenarios, and
+random scenarios, G1 to G100 (<code>docs/v6-test-plan.md</code>). Version 7 added T1 to T40 (notes in four languages), E1 to E12 (requests invented by a separate session) and
+C1 to C100 (harder faults); plan and result are in <code>docs/v7-test-plan.md</code>. The replay has every scenario of K, W and Q, the six of H where a keyword reader fails, the 24 older fault scenarios, and
 the 16 new fault scenarios where the smart rule fails.</p>
 <h2>Known limits</h2>
 <ul>
 <li>Simulation only. No real robot, sensor or chamber was used.</li>
-<li>The notes are written by AI, in English, one or two per run. None comes from a real fab. The only lines by people are the 24
+<li>The notes are written by AI, one or two per run. The recordings here are in English. Version 7 was also tested on notes in Mandarin, Malay and Tamil that no
+native speaker has read. None comes from a real fab. The only lines by people are the 24
 maintenance records in the badly typed set, and they come from heavy industry.</li>
-<li>Every live run was made once. Version 5 was not run on the third set.</li>
+<li>Every live run was made once. Version 5 was not run on the third set. Version 7 ran three times on the four-language set and once on the others, and it was not run on
+the second set or its badly typed copy.</li>
 <li>I chose the kinds of notes in the test, and I tried the prompt on eight practice notes. Two of them were of the kinds the list of orders does not cover.</li>
-<li>The light beams are in the simulator's data, but they are not drawn in the CAD model yet.</li>
-<li>A wafer that breaks into pieces is not simulated.</li>
+<li>The light beams cannot be built where the simulator has them. Followed through the CAD model, the line goes through the slit valve, and the blade hides the back edge of
+the wafer. A layout that fits misses larger breaks (Results tab).</li>
+<li>A wafer that breaks in a chamber is simulated for version 7 only (Break it yourself). Its beams see every straight break that takes off more than 11 % of the wafer. A
+smaller chip can pass. Pieces that stay on the blade are not modelled.</li>
 <li>Assumed times, not measured: operator response {T_OPERATOR:.0f} s, sensor recheck {T_RECHECK:.0f} s, longest
 single wait {MAX_WAIT:.0f} s.</li>
 <li>The model's answer time runs on the simulated clock: the robot stands still while the model answers.</li>
@@ -234,6 +246,7 @@ def main(argv=None):
     from .scenarios import FAULTS6, MESSY, NOTES, NOTES2, NOTES3, SCENARIOS
     from .v4 import load, success
     from .v6_report import FAULT_WHO, numbers
+    from .v7_report import page7
     N = numbers()
     lost = lambda which, c, k=0: [i for i, r in load(which, c, k)[0].items() if not success(r)]
     old_fails = set(lost("faults6", "smart_rule"))
@@ -275,7 +288,7 @@ def main(argv=None):
     figs = {p.stem: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() for p in V4.glob("fig_*.png")}
     data = dict(runs=runs, profs=profs, both=both_sets6(N), both5=both_sets5(), v6=dict(sets=N["sets"], outside=N["outside"], faults=N["faults"]), faultWho=FAULT_WHO, fails6=fails,
                 compare=table("compare.csv"), figs=figs, about=ABOUT, story=st, play=json.loads((V4 / "play.json").read_text(encoding="utf-8")),
-                built=datetime.date.today().isoformat(), start="K29", breakit=breakit())
+                built=datetime.date.today().isoformat(), start="K29", breakit=breakit(), v7=page7())
     html = (WEB / "agent.src.html").read_text(encoding="utf-8")
     js = (WEB / "plot.js").read_text(encoding="utf-8") + "\n" + (WEB / "agent.js").read_text(encoding="utf-8") + "\nAgentDemo.build();\n"
     html = html.replace("/*CSS*/", (WEB / "app.css").read_text(encoding="utf-8"))

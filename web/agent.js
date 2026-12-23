@@ -590,12 +590,54 @@
     return '<table class="tbl"><tr>' + head.map((x) => "<th>" + esc(x) + "</th>").join("") + "</tr>" +
       rows.map((r) => "<tr>" + r.map((c) => "<td" + (typeof c === "number" ? ' class="num"' : "") + ">" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>";
   }
+  function buildV7(pic) {
+    const V = D.v7;
+    if (!V) return "";
+    const f1 = (x) => +x.toFixed(1), of = (x) => (x ? x.ok + " of " + x.n : "not run"), LANG = ["English", "Mandarin Chinese", "Malay", "Tamil"];
+    const TW = [["plan_rule7", "Planner alone, cannot read"], ["plan_keyword7", "Planner + keyword reader"], ["plan_keyword7_en", "Planner + keyword reader on an English translation"], ["v7", "Agent v7, first of three runs"]];
+    const KS = [["notes3", "Third set, K1 to K40"], ["notes", "First set, W1 to W16"], ["notes2", "Second set, Q1 to Q24"], ["messy", "Second set, badly typed, H1 to H24"]];
+    const FW = [["smart_rule", "Smart rule"], ["plan_rule", "Planner and beams of version 6"], ["plan_rule7", "Planner and beams of version 7"]];
+    const LS = [["T", "Four languages, T1 to T40"], ["K", "Third set, K1 to K40"], ["W", "First set, W1 to W16"], ["E", "Requests outside the order list, E1 to E12"]];
+    const LAY = { simulator: "Simulator, used in all counted runs", in_chamber: "Same spacing, inside the chamber", outside_blade: "Outside the blade, inside the chamber" };
+    const ft = (s) => table(["Controller", "Successful", "of", "Calls to a person", "Needless calls", "Wafers/h"], FW.map(([c, n]) => [n, V.faults[s][c].ok, V.faults[s][c].n, V.faults[s][c].calls, V.faults[s][c].needless, f1(V.faults[s][c].wph)]));
+    const e = V.e.v7, B = V.beams, d = V.demo, S = V.stress, Bk = V.broken, sum = (k) => LS.reduce((a, [s]) => a + V.link[s][k], 0);
+    return "<h2>Version 7: what was tested on 2026-12-24</h2>" +
+      "<p>The plan of version 7 was committed before its runs (<code>docs/v7-test-plan.md</code>). The recordings in the Replay tab are still version 6. The rule for changing the demo version asks for all " + d.known_all +
+      " known note scenarios. Version 7 passed the " + d.known_ok + " it was run on, and " + (d.known_all - d.known_run) + " older ones were not run with it: the live runs had reached US$" + V.usd.toFixed(2) + " of the US$" + V.limit.toFixed(0) +
+      " limit. The tab <b>Break it yourself</b> runs the planner, beams and rules of version 7.</p>" +
+      "<h2>Version 7: 40 notes in English, Mandarin, Malay and Tamil</h2><p>Ten scenarios per language. A separate AI session wrote the notes from the meanings alone, and they were used as delivered. The keyword reader also got an English translation of every note.</p>" +
+      pic("fig_v7_languages", "Bar chart: scenarios passed per language, planner alone, keyword reader, keyword reader on a translation, agent version 7") +
+      table(["Controller", "Passed"].concat(LANG.map((l) => (l === "Mandarin Chinese" ? "Mandarin" : l))).concat(["Wafers/h"]), TW.map(([c, n]) => [n, of(V.t[c])].concat(LANG.map((l) => V.t[c].lang[l] + " of 10")).concat([f1(V.t[c].wph)]))) +
+      "<p>The three runs of version 7 passed " + V.t_runs.map((r) => r.ok).join(", ") + " of 40. First run against the keyword reader on translated notes: " + V.sign[0] + " scenarios are passed by version 7 only, " + V.sign[1] +
+      " by the keyword reader only (exact two-sided sign test, p = " + V.sign[2].toFixed(5) + "). No native speaker has read the notes or the model's replies.</p>" +
+      "<h2>Version 7: twelve requests of kinds nobody planned for</h2><p>A separate session invented twelve kinds of request that the order list has no word for, and wrote a check for each. The model decides every move of these lots itself. The seven rules check every move.</p>" +
+      table(["Controller", "Passed", "Wafers/h"], TW.filter(([c]) => c !== "plan_keyword7_en").map(([c, n]) => [c === "v7" ? "Agent v7, one run" : c === "plan_keyword7" ? "Planner + keyword reader, on the note or on its translation" : n, of(V.e[c]), f1(V.e[c].wph)])) +
+      "<p>This is slow. The robot stands still for the model for " + e.wait.toFixed(0) + " s per lot, with " + e.answers + " answers in " + e.n + " lots and US$" + (e.usd / e.n).toFixed(2) + " per lot.</p>" +
+      table(["Request", "Agent v7", "Wafers/h", "Robot waits for the model (s)", "Model answers", "Planner alone"], V.e_rows.map((r) => [r.id + " " + r.title, r.ok ? "kept" : "broken", r.wph, Math.round(r.wait), r.answers, r.blind_ok ? "kept" : "broken"])) +
+      "<h2>Version 7: the known note sets</h2>" +
+      table(["Note set", "Planner alone", "Planner + keyword reader", "Agent v6", "Agent v7"], KS.map(([s, n]) => [n, of(V.known[s].plan_rule7), of(V.known[s].plan_keyword7), of(V.known[s].v6), of(V.known[s].v7)])) +
+      "<p>Six notes of the third set ask for a limit on running chambers or for a load lock on hold. Version 6 had no order for them and the robot waited " + V.k_wait.v6.six.toFixed(1) + " s per lot for the model. They are orders now: " + V.k_wait.v7.six.toFixed(1) + " s.</p>" +
+      "<h2>Version 7: machine faults without notes</h2><p>No model is called here. C1 to C100 are new and harder: sensors and beams that are wrong now and then, a robot that is slower than its data sheet, and wafers that break in a chamber.</p>" +
+      pic("fig_v7_faults", "Bar chart: fault scenarios passed, smart rule, version 6 and version 7, on the harder set and on the known set") +
+      "<p><b>Harder faults, C1 to C100 (new)</b></p>" + ft("faults7") + "<p><b>Known faults, G1 to G100</b></p>" + ft("faults6") +
+      "<p>" + Bk.n + " of C1 to C100 have a wafer that breaks in a chamber. The smart rule passes " + Bk.smart_rule.ok + " of them, version 6 " + Bk.plan_rule.ok + ", version 7 " + Bk.plan_rule7.ok + ". In the other " + (Bk.n - Bk.plan_rule7.ok) +
+      " the chip was too small for the four rim points the beams see. With three bad controllers in place of the planner: " + S.runs.toLocaleString("en-US") + " runs, " + S.collisions + " collisions, " + S.refused.toLocaleString("en-US") + " refused moves.</p>" +
+      "<h2>Version 7: the same orders over SECS/GEM</h2><p>SECS/GEM is the standard language between a fab host and a tool. The tool sends each note to the host as an event report (S6F11). The host sends the AI's orders back as remote commands (S2F41), and the tool checks every parameter before it accepts one. " +
+      "This ran on the project's own emulator over HSMS on this computer, with the recorded answers of the model. No real tool is connected.</p>" +
+      table(["Set", "Lots", "Notes", "Orders sent", "SECS messages", "Same moves as the counted run", "Passed over the link", "Passed in the counted run"], LS.map(([s, n]) => [n, V.link[s].n, V.link[s].notes, V.link[s].orders, V.link[s].messages, V.link[s].same + " of " + V.link[s].n, V.link[s].ok + " of " + V.link[s].n, V.link[s].counted + " of " + V.link[s].n])) +
+      "<p>" + sum("n") + " lots, " + sum("messages") + " messages, " + sum("unanswered") + " notes unanswered, " + sum("refused") + " orders refused. The link carries orders, not single moves, so the twelve requests outside the order list are not served over it.</p>" +
+      "<h2>The light beams against the CAD model</h2><p>Each beam was followed as a vertical line through the solids of the CAD model, at the three process-module ports and over the whole stroke of the blade. Where the simulator has the beams, the line goes through the slit valve and its gate, " +
+      "and the blade hides the back edge of the wafer. A layout outside the blade fits, but its four rim points lie further apart, so a larger break can pass between them.</p>" +
+      table(["Beam layout", "From the robot axis (mm)", "To each side (mm)", "Line free inside the chamber", "Rim points seen", "Largest straight break that can pass unseen"], B.layouts.map((l) => [LAY[l.id], l.r, l.s, l.free ? "yes" : "no", l.points + " of 4", l.missed == null ? "more than half the wafer" : l.missed + " % of the wafer"])) +
+      "<p>With the layout that fits and nothing else changed: C1 to C100 " + B.c[1] + " of 100 (counted: " + B.c[0] + "), G1 to G100 " + B.g[1] + " of 100, broken wafers " + B.broken[1] + " of " + Bk.n + " (counted: " + B.broken[0] + "). The simulator and the counted runs were not changed (<code>results/v4/beam_layout.md</code>).</p>" +
+      "<h2>Version 6: the version in the Replay tab</h2>";
+  }
   function buildResults() {
     const cell = (x) => (x === "" || x == null ? "\u2013" : isNaN(+x) ? x : +x), pic = (n, alt) => (D.figs[n] ? '<img alt="' + alt + '" src="' + D.figs[n] + '">' : "");
     const V = D.v6, WHO = [["smart_rule", "Smart rule, cannot read"], ["keyword_rule", "Smart rule + keyword reader"], ["plan_keyword", "Planner + keyword reader"], ["v5", "Agent v5"], ["v6", "Agent v6"]];
     const SETS = [["notes3", "Third set, new (K1 to K40)"], ["notes", "First set (W1 to W16)"], ["notes2", "Second set (Q1 to Q24)"], ["messy", "Second set, badly typed (H1 to H24)"]];
     const get = (s, c, k, d) => (V.sets[s][c] ? (d == null ? V.sets[s][c].ok + " of " + V.sets[s][c].n : +V.sets[s][c][k].toFixed(d)) : "not run");
-    let h = "<p>Simulation, 12 wafers per run. The model's answer time runs on the simulated clock.</p>" +
+    let h = "<p>Simulation, 12 wafers per run. The model's answer time runs on the simulated clock.</p>" + buildV7(pic) +
       "<h2>Operator notes: scenarios passed</h2><p>Passed means: the lot finishes, every order in the notes is kept, no decision is wrong and nobody is called without need. " + esc(D.both) + "</p>" +
       pic("fig_v6_notes", "Bar chart: scenarios passed per note set and controller") +
       table(["Note set"].concat(WHO.map((x) => x[1])), SETS.map(([s, n]) => [n].concat(WHO.map(([c]) => get(s, c)))).concat([["Third set, only the 6 notes with an order version 6 has no word for"].concat(WHO.map(([c]) => (c in V.outside ? V.outside[c] + " of 6" : "not run")))])) +
@@ -620,7 +662,7 @@
     }
     h += pic("fig_wph", "Bar chart: wafers per hour on the test set, answer time included, versions 2 to 5");
     $("res").innerHTML = h;
-    $("res-note").textContent = "Generated by python -m wafer_agent.v4 summary. Full tables: results/v4/compare6.md and compare.md in the repository.";
+    $("res-note").textContent = "Generated by python -m wafer_agent.v4 summary. Full tables: results/v4/compare7.md, compare6.md and compare.md in the repository.";
   }
   function buildAbout() {
     $("abt").innerHTML = D.about;

@@ -82,6 +82,29 @@ def numbers7():
     return out
 
 
+def page7():
+    """What the pages and the documents show of version 7: the counted numbers, the SECS/GEM link and the beam check, read from the result files."""
+    N = numbers7()
+    root = V4.parent.parent
+    link = {}
+    for r in csv.DictReader((V4.parent / "gem_link" / "link.csv").open(encoding="utf-8")):
+        b = link.setdefault(r["set"], dict(n=0, same=0, ok=0, counted=0, notes=0, orders=0, messages=0, unanswered=0, refused=0))
+        for k, col in (("same", "same_moves"), ("ok", "ok_link"), ("counted", "ok_counted"), ("notes", "notes"), ("orders", "orders_sent"), ("messages", "messages"),
+                       ("unanswered", "unanswered"), ("refused", "refused")):
+            b[k] += int(r[col])
+        b["n"] += 1
+    sight = json.loads((root / "cad" / "beam_sight.json").read_text(encoding="utf-8"))
+    fits = list(csv.DictReader((V4 / "beam_layout.csv").open(encoding="utf-8")))
+    count = lambda which, k, only=lambda r: True: sum(int(r[k]) for r in fits if r["set"] == which and only(r))
+    broke = lambda r: r["broken_pct"] != ""
+    beams = dict(layouts=[dict(id=l["id"], r=l["r"], s=l["s"], free=l["line_free_of_fixed_parts_inside_the_chamber"], points=l["rim_points_seen"],
+                               missed=l["largest_missed_break_pct"]) for l in sight["layouts"]],
+                 c=[count("faults7", "ok_simulated"), count("faults7", "ok_fits")], g=[count("faults6", "ok_simulated"), count("faults6", "ok_fits")],
+                 broken=[count("faults7", "ok_simulated", broke), count("faults7", "ok_fits", broke)])
+    keep = ("limit", "usd", "t", "t_runs", "sign", "sign_original", "t_readings", "e", "e_rows", "known", "k_wait", "faults", "broken", "stress", "answers", "demo")
+    return dict({k: N[k] for k in keep}, link=link, beams=beams)
+
+
 def summary7():
     N = numbers7()
     t, e = N["t"], N["e"]
