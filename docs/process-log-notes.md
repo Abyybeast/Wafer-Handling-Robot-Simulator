@@ -492,6 +492,9 @@ Failed
 - The keyword reader, written without AI at run time, does 33 of the 40 note scenarios. On the second set alone the
   difference to the agent (24 against 19) is not significant (sign test p = 0.062); on both sets it is (p = 0.016).
 - One of the keyword reader's misses (Q16) needs one line of code. It is reported in the plan, the limits and the deck.
+- Two errors were caught when the finished files were looked at: the video first showed the decision about wafer 4 while
+  the voice spoke about wafer 7, and the start sheet gave 1.0 s per answer because it counted replayed answers as
+  instant (1.5 s is right).
 - The cost stop at US$14 counted finished runs only, so it did not trigger. The spend is about US$14.4 (estimate).
 
 Changed

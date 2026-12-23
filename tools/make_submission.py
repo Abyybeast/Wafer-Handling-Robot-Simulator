@@ -189,16 +189,16 @@ def main(argv=None) -> int:
 
     v5, kw, sr = both("v5"), both("keyword_rule"), both("smart_rule")
     fault = {c: next(r for r in cmp_rows if r["set"] == "test" and r["controller"] == c) for c in ("smart_rule", "v5")}
-    answers = [d["agent"] for s in ("notes_v5_r1", "notes2_v5_r1")
+    # Live answers only: version 5 replayed version 4's answers on the first set, and a replayed answer takes no time.
+    answers = [d["agent"] for s in ("notes_v4_r1", "notes_v4_r2", "notes_v4_r3", "notes2_v5_r1")
                for d in json.loads((REPO / "results/v4" / s / "detail.json").read_text(encoding="utf-8")).values()]
-    calls = [(a["api_calls"] + a["cache_hits"], a["mean_latency_s"] or 0) for a in answers]
-    answer_s = sum(n * t for n, t in calls) / sum(n for n, _ in calls)
+    answer_s = sum(a["api_calls"] * (a["mean_latency_s"] or 0) for a in answers) / sum(a["api_calls"] for a in answers)
     todo = placeholders()
 
     def listing(prefix: str) -> str:
         return "\n".join(f"| {n.removeprefix(SUPPORT)} | {w} |" for _, n, w in FILES + DOCS if n.startswith(SUPPORT) == bool(prefix))
 
-    start = f"""<style>h2 {{ margin: 9pt 0 4pt; }} th, td {{ padding: 2pt 5pt; }} p {{ margin: 6pt 0; }} .src {{ margin-top: 8pt; }}</style>
+    start = f"""<style>h2 {{ margin: 7pt 0 3pt; }} th, td {{ padding: 1.5pt 5pt; }} p {{ margin: 5pt 0; }} .src {{ margin-top: 5pt; padding-top: 3pt; }}</style>
 
 # Wafer Robot + AI Agent
 
@@ -221,7 +221,7 @@ the model is unsure. Everything is simulation; there is no hardware.
 | False alarms (needless operator calls) | {sr["false_alarms"]} | {kw["false_alarms"]} | {v5["false_alarms"]} |
 | Wrong decisions | {sr["wrong_decisions"]} | {kw["wrong_decisions"]} | {v5["wrong_decisions"]} |
 | Mean wafers per hour | {sr["wph"]:.1f} | {kw["wph"]:.1f} | {v5["wph"]:.1f} |
-| Response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
+| Mean response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
 
 On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Three older agent versions that let the
 model handle faults did worse, and their runs are in the package too.
