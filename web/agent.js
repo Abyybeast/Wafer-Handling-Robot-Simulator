@@ -396,5 +396,5 @@
     root.addEventListener("hashchange", () => { if (location.hash === "#story") storyGo(0); });
     root.requestAnimationFrame(tick);
   }
-  root.AgentDemo = { build, S, ST, storyGo, storyExit };
+  root.AgentDemo = { build, S, ST, storyGo, storyExit, prep, pose, waferLoc, stepAt };   // the last four also draw the video (tools/video)
 })(window);

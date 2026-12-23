@@ -345,7 +345,7 @@ python -m wafer_agent.v4 recordings               # recordings for the replay pa
 python -m wafer_agent.build_demo                  # rebuild docs/agent.html
 python tools/build_start.py                       # rebuild the start page
 python tools/showcase/build_showcase.py           # rebuild the 3D showcase
-node tools/record_story.js                        # judge video, 2 min at most (Playwright + ffmpeg)
+python tools/video/make_video.py                  # judge video from the recorded runs (Playwright, ffmpeg, a local voice model)
 ```
 
 Versions 1 to 3 and their results: `results/results.md`, `results/trials.md`, `results/versions/compare.md`.

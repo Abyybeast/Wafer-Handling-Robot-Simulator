@@ -45,5 +45,5 @@ presentation-assets/poster/export/
 results/versions/*/runs/
 results/v4/*/runs/
 results/v4/dev_*/
-# judge video, rebuilt by tools/record_story.js
+# judge video, rebuilt by tools/video/make_video.py
 presentation-assets/video/export/
