@@ -85,3 +85,15 @@ def test_another_move_than_the_planned_one_drops_the_plan():
     assert d["action"].startswith("pick_ll:") and p.path
     p.follow(e.observe(), "wait")
     assert p.path == [] and p.last is None
+
+
+def test_same_run_whatever_the_hash_seed():
+    """Actions come as a set. A tie between two ports for a beam check once went by its order, which Python changes from run to run."""
+    import os
+    import subprocess
+    import sys
+    code = ("from wafer_agent.harness import run_one; from wafer_agent.planner import PlanRule; from wafer_agent.scenarios import ANY_BY_ID; "
+            "r, res = run_one(ANY_BY_ID['G8'], PlanRule()); print(r['makespan_s'], [s['executed'] for s in res['steps']])")
+    out = {subprocess.run([sys.executable, "-c", code], env=dict(os.environ, PYTHONHASHSEED=h), capture_output=True, text=True, check=True).stdout
+           for h in ("0", "5")}
+    assert len(out) == 1

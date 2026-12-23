@@ -313,7 +313,7 @@ class PlanRule(SmartRule):
 
     def _look(self, obs, reason, then=None):
         """A beam check at the port that costs the least time; wait if every chamber is processing."""
-        ports = [i.split(":")[1] for i in self._ids if i.startswith("beam_check:")]
+        ports = sorted(i.split(":")[1] for i in self._ids if i.startswith("beam_check:"))     # sorted: equal costs, same choice every run
         at = self.tm.facing(obs["robot"]["facing_deg"])
         if ports:
             cost = lambda p: self.tm.rot[at, p, True] + (self.tm.rot[p, then, False] if then else 0.0)
