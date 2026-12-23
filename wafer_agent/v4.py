@@ -3,7 +3,9 @@
   python -m wafer_agent.v4 run notes v4 --k 0      live API calls; sets: dev, notes, test, random
   python -m wafer_agent.v4 run notes v4 --k 0 --replay    the same run from its recorded answers, no API call
   python -m wafer_agent.v4 run notes v5 --k 1      version 5 on the answers recorded for version 4, no API call
+  python -m wafer_agent.v4 run notes2 v5 --k 1     version 5 live on the second note set (add --replay for no API call)
   python -m wafer_agent.v4 rules                   the three sets with the three non-AI rules, no API call
+  python -m wafer_agent.v4 recordings              make the recordings the replay page needs, no API call
   python -m wafer_agent.v4 summary                 results/v4/compare.md, compare.csv and trials.csv, no API call
 
 A run goes to results/v4/<set>_<controller>[_r<k>]/: results.csv, detail.json (pauses, refusals, faults, note
@@ -25,12 +27,12 @@ from .agent import Cache
 from .baseline import FcfsBaseline
 from .harness import COLS, OUT, run_one
 from .rules import KeywordRule, SmartRule
-from .scenarios import DEV, NOTES, RANDOM, SCENARIOS
+from .scenarios import DEV, NOTES, NOTES2, RANDOM, SCENARIOS
 from .trials import success as base_success
 from .versions import cost
 
 V4 = OUT / "v4"
-SETS = {"dev": DEV, "notes": NOTES, "test": SCENARIOS, "random": RANDOM}
+SETS = {"dev": DEV, "notes": NOTES, "notes2": NOTES2, "test": SCENARIOS, "random": RANDOM}
 RULES = {"baseline": FcfsBaseline, "smart_rule": SmartRule, "keyword_rule": KeywordRule}
 EXTRA = ["notes", "notes_broken", "think_time_s"]
 WORKERS = 6            # scenarios run side by side in a live run; each has its own simulator and agent
@@ -48,7 +50,7 @@ def folder(which, controller, k=0):
 
 def spent():
     out = 0.0
-    for p in V4.glob("*_v4_*/detail.json"):
+    for p in [*V4.glob("*_v4_*/detail.json"), *V4.glob("notes2_v5_*/detail.json")]:
         out += sum(cost(d["agent"]) for d in json.loads(p.read_text(encoding="utf-8")).values() if d.get("agent"))
     return out
 
@@ -56,11 +58,12 @@ def spent():
 def run(which, controller, k=0, replay=False, quiet=False):
     out = folder(which, controller, k)
     out.mkdir(parents=True, exist_ok=True)
-    v5 = controller == "v5"           # same prompts as version 4, so its recorded answers fit; a miss raises
-    replay = replay or v5
-    cache = Cache((folder(which, "v4", k) if v5 else out) / "llm_cache.json") if controller in ("v4", "v5") else None
+    v5 = controller == "v5"
+    on_v4 = v5 and which != "notes2"  # same prompts as version 4, so its recorded answers fit; a miss raises
+    replay = replay or on_v4
+    cache = Cache((folder(which, "v4", k) if on_v4 else out) / "llm_cache.json") if controller in ("v4", "v5") else None
     old = {}
-    if controller == "v4" and (out / "detail.json").exists():
+    if cache and not on_v4 and (out / "detail.json").exists():
         old = json.loads((out / "detail.json").read_text(encoding="utf-8"))
     rows, detail = {}, {}
 
@@ -91,7 +94,7 @@ def run(which, controller, k=0, replay=False, quiet=False):
                   f"{row['wrong_decisions']} wrong, {dict(src)}, {det['broken']} ({time.time() - t0:.0f} s)", flush=True)
         return sc.id, row, det
 
-    live = controller == "v4" and not replay
+    live = cache is not None and not replay
     with ThreadPoolExecutor(WORKERS if live else 1) as pool:
         jobs = [pool.submit(one, sc) for sc in SETS[which]]
         try:
@@ -126,7 +129,7 @@ def load(which, controller, k=0):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run", "rules", "summary"])
+    ap.add_argument("cmd", choices=["run", "rules", "recordings", "summary"])
     ap.add_argument("set", nargs="?", choices=sorted(SETS))
     ap.add_argument("controller", nargs="?", choices=["v4", "v5", *RULES])
     ap.add_argument("--k", type=int, default=0)
@@ -136,8 +139,11 @@ if __name__ == "__main__":
         if not (a.set and a.controller):
             ap.error("run needs a set and a controller")
         run(a.set, a.controller, a.k, a.replay)
+    elif a.cmd == "recordings":
+        for which, c in (("notes", "v5"), ("notes", "keyword_rule"), ("test", "v5"), ("test", "baseline")):
+            run(which, c, 1, quiet=True)
     elif a.cmd == "rules":
-        for which in ("test", "random", "notes"):
+        for which in ("test", "random", "notes", "notes2"):
             for c in RULES:
                 run(which, c, quiet=True)
     else:

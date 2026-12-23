@@ -130,7 +130,35 @@ does what version 4 does. The prompts are the same.
 - The change was chosen after seeing results. The first two judging points are still open for it: no unsafe move, and
   a mean on the notes above the keyword rule's, whose score is not known yet.
 
+## A second note set, planned after the first note results (2026-12-23)
+
+Written and committed before the wording of these notes exists and before any controller has run on them.
+
+**Why.** On W1 to W16 version 5 finished 16 of 16 in each of three runs and the keyword reader 14 of 16. It missed W2
+("in about 3 min ... when we crack it") and W3 ("Hold off feeding PM3"). Version 5 meets the three points above and
+becomes the demo version. But two scenarios are too few to say that the model reads notes better: with 2 against 0,
+an exact sign test gives p = 0.50.
+
+**What.** 24 more scenarios, Q1 to Q24 (`drawn_notes` in `wafer_agent/scenarios.py`): 4 notes that stop a chamber now, 4
+that stop it in some minutes, 3 with a hold and a later release, 3 for LL-B first, 3 that tie a wafer to a chamber, 2
+that forbid a second pick, 2 that ask for more picks, 1 remark that needs nothing, 2 unsafe requests. These numbers
+are my choice. Chamber, time, wafer and recipe times are drawn by code (seed 20261225).
+
+- The wording is written by a new Claude session (Sonnet 5.6) from the meanings alone, with the same instructions as
+  the first set. It is used as delivered. A note is changed only if it says something other than its meaning, and
+  that is reported.
+- The keyword reader and the prompts stay as they are. Neither may be changed after this run.
+- Checked beforehand: a reader that is handed the correct orders finishes 24 of 24, so every scenario can be passed. The
+  smart rule, which cannot read notes, finishes 5 (Q16, Q17, Q22, Q23, Q24).
+
+**Runs.** Version 5 once, live (about 3 US dollars, estimate); the smart rule and the keyword reader once, they always give the
+same result.
+
+**How I will judge it.** The result is reported whatever it is, for this set alone and for both sets together (40
+scenarios, version 5's first run) with an exact sign test on the scenarios where only one of the two succeeds. If version 5
+is not ahead of the keyword reader on this set, the documents say that a keyword reader does the job as well.
+
 ## Budget
 
-About 1,800 model calls, 10 to 12 US dollars (estimate from version 3's cost per call). I approved at most 15 US
+About 1,800 model calls for version 4, 10 to 12 US dollars (estimate from version 3's cost per call). I approved at most 15 US
 dollars. The run script stops by itself at an estimated 14.

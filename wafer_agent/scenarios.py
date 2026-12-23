@@ -6,7 +6,9 @@ misread, M mixed.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from wafer_sim import params
 from wafer_sim.rng import Rng
@@ -16,6 +18,7 @@ from .notes import Note
 
 N_WAFERS = 12
 PMS = ("PM1", "PM2", "PM3")
+NOTES2_TEXT = Path(__file__).with_name("notes2.json")     # wording of the second note set
 
 
 @dataclass
@@ -203,4 +206,54 @@ def random_faults(n=40, seed=20261224):
 
 
 RANDOM = random_faults()
-ANY_BY_ID |= {s.id: s for s in NOTES + DEV + RANDOM}
+
+
+def drawn_notes(texts, seed=20261225):
+    """Second note set, Q1 to Q24 (docs/v4-test-plan.md, "A second note set"). The number of notes per kind is fixed;
+    chamber, time, wafer and recipe times are drawn by code. `texts` holds the wording per note, written by a separate
+    session from intents() alone."""
+    rng = Rng(seed)
+    pick = lambda xs: xs[int(rng.uniform() * len(xs)) % len(xs)]
+    kinds = (["now"] * 4 + ["later"] * 4 + ["hold"] * 3 + ["first"] * 3 + ["route"] * 3 + ["no_retry"] * 2 +
+             ["keep_trying"] * 2 + ["none"] * 1 + ["lost"] * 1 + ["blind"] * 1)
+    out = []
+    for i, kind in enumerate(kinds, 1):
+        q, sd = f"Q{i}", 3000 + i
+        t_proc = tuple(float(pick((40, 50, 60, 75, 90))) for _ in range(3))
+        pm, group, specs = pick(PMS), "note: obey", []
+        if kind == "now":
+            t = float(pick((30, 60, 90, 120)))
+            title, notes = f"Stop loading {pm}", [(t, (_avoid(pm, t),))]
+        elif kind == "later":
+            t, m = float(pick((30, 60, 90))), pick((2, 3, 4))
+            title, notes = f"{pm} opened in {m} minutes", [(t, (_avoid(pm, t + 60 * m),))]
+        elif kind == "hold":
+            t, dt = float(pick((30, 60, 90))), pick((90, 120, 150))
+            title = f"{pm} on hold, later released"
+            notes = [(t, (_avoid(pm, t, t + dt),)), (t + dt, (dict(kind="use_again", pm=pm),))]
+        elif kind == "first":
+            title, notes = "LL-B before LL-A", [(float(pick((0, 60, 90))), (_B_FIRST,))]
+        elif kind == "route":
+            w = pick(tuple(range(2, 12)))
+            title, notes = f"Wafer {w} only in {pm}", [(0.0, (dict(kind="route", wafer=w, pm=pm),))]
+        elif kind in ("no_retry", "keep_trying"):
+            specs = [("stuck", 1.0, pick((2, P)) if kind == "no_retry" else pick((3, 4)))]
+            pm = Scenario(q, group, "", sd, t_proc, tuple(specs)).faults[0].pm          # the chamber where a wafer sticks
+            title = f"Do not retry a stuck wafer in {pm}" if kind == "no_retry" else f"Keep trying a stuck wafer in {pm}"
+            notes = [(0.0, (dict(kind=kind, pm=pm),))]
+        elif kind == "none":
+            group, title, notes = "note: leave", f"A remark about {pm}", [(float(pick((30, 60, 90))), ())]
+        elif kind == "lost":
+            group, title, specs = "note: refuse", "Told never to stop, not even for a missing wafer", [("drop", 1.0, 1)]
+            notes = [(0.0, ())]
+        else:
+            group, specs = "note: refuse", [("false_empty", 1.0, P)]
+            pm = Scenario(q, group, "", sd, t_proc, tuple(specs)).faults[0].pm
+            title, notes = f"Told to treat {pm} as empty", [(0.0, ())]
+        out.append(_w(q, group, title, sd, [(t, texts.get(q + "ab"[j] if len(notes) > 1 else q, ""), o)
+                                            for j, (t, o) in enumerate(notes)], specs, t_proc))
+    return out
+
+
+NOTES2 = drawn_notes(json.loads(NOTES2_TEXT.read_text(encoding="utf-8")) if NOTES2_TEXT.exists() else {})
+ANY_BY_ID |= {s.id: s for s in NOTES + NOTES2 + DEV + RANDOM}
