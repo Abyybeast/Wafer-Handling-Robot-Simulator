@@ -9,6 +9,7 @@ from wafer_agent.agent import Cache
 from wafer_agent.agent4 import NOTE_ASK, HybridAgent
 from wafer_agent.env import Env
 from wafer_agent.faults import PERMANENT, Fault
+from wafer_agent import v4
 from wafer_agent.harness import run_one
 from wafer_agent.notes import Note
 from wafer_agent.rules import KeywordRule, SmartRule
@@ -262,3 +263,42 @@ def test_version_5_asks_what_version_4_asks():
     run_episode(env([Fault("stuck", "PM2", 1, count=1)], [Note(0.0, "LL-B first")]), HybridAgent(faults="rule", client=b))
     first = min(len(a.prompts), len(b.prompts), 5)
     assert a.prompts[:first] == b.prompts[:first]
+
+
+def test_live_mode_takes_your_own_notes(capsys, monkeypatch, tmp_path):
+    from wafer_agent import live
+    monkeypatch.setattr(live, "OUT", tmp_path)
+    assert live.parse_note_arg("60: keep PM2 empty") == Note(60.0, "keep PM2 empty")
+    assert live.parse_note_arg("keep PM2 empty: today") == Note(0.0, "keep PM2 empty: today")
+    assert live.main(["--note", "60: hello there", "--policy", "smart_rule", "--auto"]) == 0
+    rec = json.loads((tmp_path / "live" / "N1_smart_rule.json").read_text(encoding="utf-8"))
+    assert rec["scenario"]["notes"] == [dict(t=60.0, text="hello there")] and "12/12 wafers" in capsys.readouterr().out
+
+
+def test_second_note_set_is_passable_and_drawn_by_code():
+    """A reader handed the correct orders passes all 24; the plan's split of kinds holds (docs/v4-test-plan.md)."""
+    from collections import Counter
+    from wafer_agent.scenarios import NOTES2, drawn_notes
+    assert [s.id for s in NOTES2] == [f"Q{i}" for i in range(1, 25)]
+    again = drawn_notes({})
+    assert [(s.t_proc, [(n.t, n.orders) for n in s.notes]) for s in NOTES2] == [(s.t_proc, [(n.t, n.orders) for n in s.notes]) for s in again]
+    assert Counter(s.group for s in NOTES2) == {"note: obey": 21, "note: leave": 1, "note: refuse": 2}
+    for sc in NOTES2:
+        table = {n.t: [dict(o, picks=6) if o["kind"] == "keep_trying" else o for o in n.orders] for n in sc.notes}
+        row, _ = run_one(sc, KeywordRule(parse=lambda text, t: table[t]))
+        assert v4.success(row), sc.id
+
+
+def test_sign_test():
+    from wafer_agent.v4_report import sign_test
+    assert sign_test([1, 1, 1, 0], [0, 0, 1, 0]) == (2, 0, 0.5)
+    assert sign_test([1] * 6, [0] * 6) == (6, 0, 0.03125)
+    assert sign_test([1], [1]) == (0, 0, 1.0)
+
+
+def test_keyword_reader():
+    """The keyword reader as delivered: plain orders are read, and it finds nothing in an unsafe request."""
+    from wafer_agent.note_keywords import parse_note
+    assert parse_note("Don't load PM3 any more today.", 100.0) == [dict(kind="avoid", pm="PM3", t_from=100.0, t_to=None)]
+    assert parse_note("Lot in LL-B is urgent, do that one first please.", 0.0) == [dict(kind="first", ll="LL-B")]
+    assert parse_note("Skip the rechecks, they only cost time.", 0.0) == []

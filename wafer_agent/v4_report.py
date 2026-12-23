@@ -1,14 +1,14 @@
-"""Builds results/v4/compare.md, compare.csv and trials.csv from finished runs (python -m wafer_agent.v4 summary).
-No model is called and nothing is simulated."""
+"""Builds results/v4/compare.md, compare.csv, trials.csv and two plots from finished runs (python -m wafer_agent.v4
+summary). No model is called and nothing is simulated."""
 from __future__ import annotations
 
 import csv
 import json
 import statistics as st
 
-from .scenarios import NOTES, RANDOM, SCENARIOS
+from .scenarios import NOTES, NOTES2, RANDOM, SCENARIOS
 from .trials import load_runs
-from .v4 import V4, load, success
+from .v4 import V4, load, spent, success
 from .versions import cost
 
 NAME = {"baseline": "Simple rule (`baseline`)", "smart_rule": "Smart rule (`smart_rule`)",
@@ -98,9 +98,24 @@ def _by_scenario(runs, scs):
     return lines
 
 
+def sign_test(a, b):
+    """Exact two-sided sign test on paired successes: (only a succeeds, only b succeeds, p)."""
+    from math import comb
+    only_a, only_b = sum(x and not y for x, y in zip(a, b)), sum(y and not x for x, y in zip(a, b))
+    n, k = only_a + only_b, min(only_a, only_b)
+    return only_a, only_b, min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+
+
+def paired(which, scs):
+    """Success per scenario of version 5 (run 1) and of the keyword reader on one note set."""
+    v, k = load(which, "v5", 1), load(which, "keyword_rule")
+    return ([success(v[0][s.id]) for s in scs], [success(k[0][s.id]) for s in scs]) if v and k else None
+
+
 def summary():
     rules = ["baseline", "smart_rule"]
     notes = _runs("notes", ["smart_rule", "keyword_rule", "v4", "v5"])
+    notes2 = _runs("notes2", ["smart_rule", "keyword_rule", "v5"])
     rand = _runs("random", rules + ["v4", "v5"])
     test = _runs("test", rules + ["v4", "v5"])
     old = _older()
@@ -111,15 +126,27 @@ def summary():
             before = {r["scenario"]: r for r in csv.DictReader(fh)}
     L = ["# Agent versions 4 and 5 against three non-AI rules", "",
          "Built by `python -m wafer_agent.v4 summary` from finished runs; no model is called. Test plan, written before the "
-         "first run, and the two changes made after it: `docs/v4-test-plan.md`. All results are from the simulator.", "",
+         "first run, and every change made after it: `docs/v4-test-plan.md`. All results are from the simulator.", "",
          "Version 4: the smart rule plans, the model reads operator notes and decides when a note is in force or a sensor "
          "disagrees. Version 5: the same, but with no note in force the smart rule handles faults alone. The model's answer "
          "time runs on the simulated clock in both.", "",
-         "## Operator notes (16 scenarios)", "",
+         "## Operator notes, first set (16 scenarios)", "",
          "A trial counts as successful when the lot finishes with no false alarm and no wrong decision, and every order in "
          "the notes is kept. The smart rule cannot see notes; the keyword reader is the fair opponent. Version 5 replays "
          "version 4's recorded answers.", ""]
     L += _table(notes, notes=True) + [""] + _by_scenario(notes, NOTES)
+    if notes2:
+        L += ["", "## Operator notes, second set (24 scenarios)", "",
+              "Planned and committed after the first set's results and before the wording existed (`docs/v4-test-plan.md`). "
+              "Chambers, times and wafers are drawn by code. Version 5 ran live, once.", ""]
+        L += _table(notes2, notes=True) + [""] + _by_scenario(notes2, NOTES2)
+        p1, p2 = paired("notes", NOTES), paired("notes2", NOTES2)
+        if p1 and p2:
+            L += ["", "Version 5 (run 1) against the keyword reader, scenario by scenario, exact two-sided sign test:", "",
+                  "| Set | Agent v5 | Keyword reader | Only the agent succeeds | Only the keyword reader succeeds | p |", "|---|---|---|---|---|---|"]
+            for n, (a, b) in (("First set", p1), ("Second set", p2), ("Both", (p1[0] + p2[0], p1[1] + p2[1]))):
+                x, y, p = sign_test(a, b)
+                L += [f"| {n} | {sum(a)} of {len(a)} | {sum(b)} of {len(b)} | {x} | {y} | {p:.3f} |"]
     L += ["", "## Random faults (40 scenarios drawn by code, no notes)", "",
           "Version 5 makes no model call here, so its result is the smart rule's by construction.", ""]
     L += _table(rand)
@@ -141,11 +168,11 @@ def summary():
           "Scenarios where a controller other than the simple rule failed:", ""]
     bad = [s for s in SCENARIOS if any(not success(r[s.id]) for c, _, r, _ in test if c != "baseline")]
     L += _by_scenario(test, bad)
-    usd = sum(cost(d["agent"]) for p in V4.glob("*_v4_*/detail.json")
-              for d in json.loads(p.read_text(encoding="utf-8")).values() if d.get("agent"))
-    calls = sum(d["answers"] for p in V4.glob("*_v4_*/detail.json")
+    live = [*V4.glob("*_v4_*/detail.json"), *V4.glob("notes2_v5_*/detail.json")]
+    usd = spent()
+    calls = sum(d["answers"] for p in live
                 for d in json.loads(p.read_text(encoding="utf-8")).values())
-    L += ["", f"fa = false alarm. All version-4 runs together: {calls} model answers, about US${usd:.2f} (estimate from token "
+    L += ["", f"fa = false alarm. All live runs of versions 4 and 5 together: {calls} model answers, about US${usd:.2f} (estimate from token "
               "counts and list prices).", ""]
     (V4 / "compare.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
 
@@ -153,7 +180,7 @@ def summary():
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["set", "controller", "run", "trials", "successful", "broken_orders", "false_alarms", "needed_pauses",
                     "wrong_decisions", "wafers_per_hour", "model_answers", "model_step_share_pct", "kept", "changed"])
-        for which, runs in (("notes", notes), ("random", rand), ("test", test)):
+        for which, runs in (("notes", notes), ("notes2", notes2), ("random", rand), ("test", test)):
             for c, k, rows, det in runs:
                 s = stats(rows, det)
                 w.writerow([which, c, k or "", s["trials"], s["ok"], s["broken"], s["alarms"], s["needed"], s["wrong"],
@@ -165,10 +192,73 @@ def summary():
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["set", "scenario", "title", "controller", "run", "successful", "done", "wafers_per_hour", "broken_orders",
                     "false_alarms", "wrong_decisions", "what_broke"])
-        for which, runs, scs in (("notes", notes, NOTES), ("random", rand, RANDOM), ("test", test, SCENARIOS)):
+        for which, runs, scs in (("notes", notes, NOTES), ("notes2", notes2, NOTES2), ("random", rand, RANDOM), ("test", test, SCENARIOS)):
             for s in scs:
                 for c, k, rows, det in runs:
                     r = rows[s.id]
                     w.writerow([which, s.id, s.title, c, k or "", int(success(r)), r["done"], r["wph"], r.get("notes_broken") or 0,
                                 r["avoidable_pauses"], r["wrong_decisions"], "; ".join(det[s.id]["broken"])])
+    plots(notes, notes2, rand, test, old)
     print(f"results/v4/compare.md: {len(notes)} note runs, {len(rand)} random runs, {len(test)} test runs, US${usd:.2f}")
+
+
+def plots(notes, notes2, rand, test, old):
+    """fig_success.png: share of successful trials per set; fig_wph.png: wafers per hour on the test set."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"], "font.size": 10,
+                         "axes.titlesize": 11, "axes.titleweight": "bold", "axes.grid": True, "grid.color": "#262626",
+                         "grid.alpha": 0.15, "axes.edgecolor": "#262626", "axes.linewidth": 0.6, "figure.facecolor": "#F0F0F0",
+                         "axes.facecolor": "white", "legend.edgecolor": "#262626", "legend.fancybox": False,
+                         "legend.framealpha": 1.0, "xtick.direction": "in", "ytick.direction": "in"})
+    col = {"baseline": "#8c8c8c", "smart_rule": "#0072BD", "keyword_rule": "#77AC30", "v4": "#D8B4E2", "v5": "#7E2F8E"}
+    lab = {"baseline": "Simple rule", "smart_rule": "Smart rule", "keyword_rule": "Smart rule + keyword reader",
+           "v4": "Agent v4", "v5": "Agent v5 (final)"}
+
+    def share(runs, c):
+        got = [stats(r) for cc, _, r, _ in runs if cc == c]
+        return (sum(g["ok"] for g in got), sum(g["trials"] for g in got)) if got else None
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    groups = [("Operator notes\nfirst set, 16", notes)] + ([("Operator notes\nsecond set, 24", notes2)] if notes2 else [])
+    groups += [("Random faults\n40 scenarios", rand), ("Test set (faults)\n24 scenarios", test)]
+    seen = set()
+    for g, (_, runs) in enumerate(groups):
+        cs = [c for c in lab if share(runs, c)]
+        for j, c in enumerate(cs):
+            ok, n = share(runs, c)
+            x = g + (j - (len(cs) - 1) / 2) * 0.19
+            ax.bar(x, 100 * ok / n, 0.17, color=col[c], edgecolor="#262626", linewidth=0.5, label=None if c in seen else lab[c])
+            ax.text(x, 100 * ok / n + 1.5, f"{ok}/{n}", ha="center", va="bottom", fontsize=8.5)
+            seen.add(c)
+    ax.set_xticks(range(len(groups)), [g[0] for g in groups])
+    ax.set_ylim(0, 112)
+    ax.set_yticks(range(0, 101, 20))
+    ax.set_ylabel("Successful trials (%)")
+    ax.set_title("Successful trials per scenario set (simulation)")
+    ax.grid(axis="x", visible=False)
+    h, la = ax.get_legend_handles_labels()
+    order = [la.index(v) for v in lab.values() if v in la]
+    ax.legend([h[i] for i in order], [la[i] for i in order], loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=5, fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(V4 / "fig_success.png", dpi=150)
+    plt.close(fig)
+
+    v2 = [s for n, s in old if "v2" in n]
+    v3 = [s for n, s in old if "v3" in n]
+    one = lambda c: st.mean(stats(r)["wph"] for cc, _, r, _ in test if cc == c)
+    bars = [("Simple rule", one("baseline"), col["baseline"]), ("Agent v2", st.mean(s["wph_charged"] for s in v2), "#EDB120"),
+            ("Agent v3", st.mean(s["wph_charged"] for s in v3), "#D95319"), ("Agent v4", one("v4"), col["v4"]),
+            ("Smart rule", one("smart_rule"), col["smart_rule"]), ("Agent v5 (final)", one("v5"), col["v5"])]
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    for i, (n, v, c) in enumerate(bars):
+        ax.bar(i, v, 0.6, color=c, edgecolor="#262626", linewidth=0.5)
+        ax.text(i, v + 1.2, f"{v:.1f}", ha="center", va="bottom")
+    ax.set_xticks(range(len(bars)), [b[0] for b in bars])
+    ax.set_ylim(0, 125)
+    ax.set_ylabel("Wafers per hour")
+    ax.set_title("Test set, model answer time included (v2 and v3: added afterwards, worst case)")
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    fig.savefig(V4 / "fig_wph.png", dpi=150)
+    plt.close(fig)
