@@ -52,3 +52,10 @@ The person who chose the kinds (Claude Code, for me) had read the rule. The kind
 
 Every result is reported. The older results must stay identical after these changes: the recorded runs of version 5 and of
 the rules are replayed and compared before anything is published.
+
+## Correction after the first counted run (2026-12-23)
+
+The first counted run showed 209 needless operator calls in the 8 runs where a wafer stays on the blade. The cause was an error in
+the simulator change, not in a controller: the simulated operator repairs every fault, but this new kind was not on the repair
+list, so it came back after every call. The list is fixed and everything was run again with the same scenarios. In that first
+run no bad controller had a collision with the guardrail either, and the smart rule finished 21 of 32 in part B.

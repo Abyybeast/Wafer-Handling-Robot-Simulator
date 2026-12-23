@@ -448,7 +448,7 @@ class Env:
             if f.triggered and not f.cleared:
                 f.outcome = "operator"
                 f.cleared = True
-                if f.kind == "stuck":
+                if f.kind in ("stuck", "place_fail"):
                     f.left = 0
         tool.wait_until(tool.t + self.t_operator, "operator")
         self.operator_time += self.t_operator
