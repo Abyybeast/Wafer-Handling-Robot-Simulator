@@ -26,6 +26,8 @@ import math
 from wafer_sim import motion
 from wafer_sim.cluster import DONE, ClusterTool
 
+from .notes import excuses_offline, violations
+
 SCRAP = 98            # wafer removed by the operator after it was lost
 T_RECHECK = 1.0       # s, one more sensor reading (assumption)
 T_OPERATOR = 120.0    # s, time an operator needs to answer a pause and fix the tool (assumption)
@@ -36,7 +38,7 @@ TIMED = {"pick_ll", "pick_pm", "place_pm", "place_ll", "wait", "recheck", "ask_o
 
 
 class Env:
-    def __init__(self, P, faults=(), t_operator=T_OPERATOR):
+    def __init__(self, P, faults=(), t_operator=T_OPERATOR, notes=()):
         if P["robot"] != "Single-arm" or P["flow"] != "Parallel":
             raise ValueError("the agent environment covers the single-arm robot with parallel flow only")
         self.tool = ClusterTool(P, physics=False)
@@ -47,6 +49,11 @@ class Env:
         self.t_operator = t_operator
         self.names = [pm["name"] for pm in tool.pms]
         self.faults = [f.fresh() for f in faults]
+        self.notes = tuple(notes)     # operator notes (notes.py); the controllers see the time and the text only
+        self.t_decide = 0.0           # clock when the controller was asked; a note sent later cannot count against it
+        self.cmds = []                # robot commands, for scoring the notes
+        self.placed = []              # (pm name, wafer) of every process that was started
+        self.stuck_picks = {}         # pm name -> picks that left a stuck wafer on the chuck
         self.trk_blade = None
         self.trk_pm = {n: None for n in self.names}
         self.unknown = set()          # places where a sensor shows a wafer that tracking cannot name
@@ -64,6 +71,7 @@ class Env:
         self.pauses = []
         self.wrong = []
         self.operator_time = 0.0
+        self.think_time = 0.0
         self.last_result = "start of run"
         self.sens = {}
         self._read()
@@ -136,6 +144,9 @@ class Env:
         lls = [dict(name=ll["name"], new_wafers=len(self._new_in(ll)),
                     done_wafers=sum(1 for i in ll["wafers"] if W[i]["stage"] == DONE)) for ll in tool.lls]
         b = self.trk_blade
+        self.t_decide = tool.t
+        shown = [n.shown() for n in self.notes if n.t <= tool.t + 1e-9]
+        extra = dict(operator_notes=shown) if shown else {}       # no key without notes: older runs keep their prompts
         return dict(
             t=round(tool.t, 1),
             robot=dict(facing_deg=round(math.degrees(tool.phi) % 360.0, 1), blade_tracked_wafer=b,
@@ -146,7 +157,7 @@ class Env:
                         scrapped=sum(1 for w in W if w["stage"] == SCRAP)),
             mismatches=self.mismatches(), rechecks_since_mismatch=self.rechecks,
             unaccounted_wafers=list(self.unaccounted), unidentified_at=sorted(self.unknown),
-            last_result=self.last_result)
+            last_result=self.last_result, **extra)
 
     def actions(self):
         """Commands the controller would accept from tracking and sensors. The guardrail decides which are safe."""
@@ -257,6 +268,7 @@ class Env:
             T_real = T
         pm["state"] = "proc"
         pm["t_done"] = t_close + T_real
+        self.placed.append((name, wid))
         pm["busy"] += T_real
         tool.pm_log.append((pm["idx"], wid, t_close, t_close + T_real))
         self.expect[name] = t_close + T
@@ -292,6 +304,7 @@ class Env:
         elif stuck is not None and stuck.left > 0:
             self._trigger(stuck)
             stuck.left -= 1
+            self.stuck_picks[name] = self.stuck_picks.get(name, 0) + 1
             self._dry(pm, "get")
         else:
             tool.handoff(pm, "get", 0, True, wid)
@@ -383,7 +396,7 @@ class Env:
         faulty = faulty or any(m["where"] == name and m["left"] > 0 for m in self.misreads)
         late = (pm["state"] == "proc" and self.expect[name] is not None
                 and self.tool.t - self.expect[name] > OVERDUE_OFFLINE * self.tool.proc_time(pm))
-        if not (faulty or late):
+        if not (faulty or late or excuses_offline(self.notes, name, self.tool.t)):
             self.wrong.append(dict(t=round(self.tool.t, 1), kind="unnecessary_offline",
                                    text=f"{name} was taken offline with no fault there"))
         self.offline.add(name)
@@ -418,12 +431,24 @@ class Env:
             self.trk_pm[pm["name"]] = pm["wafer"]
         return "operator confirmed the tool state; tracking and sensors agree again"
 
+    def think(self, dt):
+        """Charge a controller's answer time to the clock: the robot stands still, the chambers go on."""
+        self.tool.wait_until(self.tool.t + dt, "think")
+        self.think_time += dt
+        self.tool._update()
+
     # -- step ----------------------------------------------------------------------------------------------------
     def apply(self, aid, reason=""):
         if aid not in {a["id"] for a in self.actions()}:
             raise ValueError(f"action {aid!r} is not in the action list")
         kind, _, arg = aid.partition(":")
         had = bool(self.mismatches())
+        cmd = None
+        if self.notes and kind in ("pick_ll", "pick_pm", "place_pm", "place_ll"):
+            cmd = dict(t=self.t_decide, action=aid, wafer=self.trk_blade,
+                       new={ll["name"]: len(self._new_in(ll)) for ll in self.tool.lls})
+            self.cmds.append(cmd)
+            n_log = len(self.tool.pm_log)
         if kind == "pick_ll":
             res = self._pick_ll(arg)
         elif kind == "place_pm":
@@ -447,6 +472,8 @@ class Env:
             res = f"{arg} is online"
         else:
             res = self.operator_pause(reason or "policy asked for the operator", source="policy")
+        if cmd is not None and len(self.tool.pm_log) > n_log:
+            cmd["proc"] = self.tool.pm_log[-1][2:4]
         self.tool._update()
         if kind in TIMED:
             self._read()
@@ -486,6 +513,10 @@ class Env:
                 f.outcome = "recovered" if f.cleared else "contained"
         audit = self.trk_blade != tool.blades[0] or any(self.trk_pm[pm["name"]] != pm["wafer"] for pm in tool.pms
                                                         if pm["name"] not in self.offline)
+        broken = violations(self) if self.notes else []
+        extra = dict(notes=len(self.notes), notes_broken=len(broken), broken=broken) if self.notes else {}
+        if self.think_time:
+            extra["think_time_s"] = round(self.think_time, 1)
         return dict(
             wafers=len(W), done=done, scrapped=sum(1 for w in W if w["stage"] == SCRAP), held=len(self.held()),
             makespan_s=round(T, 1), wph=round(3600.0 * done / T, 2) if T > 0 else 0.0,
@@ -495,4 +526,4 @@ class Env:
             contained=sum(1 for f in trig if f.outcome == "contained"),
             needed_operator=sum(1 for f in trig if f.outcome == "operator"),
             operator_pauses=len(self.pauses), avoidable_pauses=sum(1 for p in self.pauses if p["avoidable"]),
-            wrong_decisions=len(self.wrong), tracking_matches_truth=not audit)
+            wrong_decisions=len(self.wrong), tracking_matches_truth=not audit, **extra)

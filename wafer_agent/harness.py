@@ -59,7 +59,7 @@ def record(sc, res, env, extra=None):
 
 
 def run_one(sc, policy, runs_dir=None, verbose=False):
-    env = Env(sc.params(), sc.faults)
+    env = Env(sc.params(), sc.faults, notes=sc.notes)
 
     def show(st):
         if verbose:
