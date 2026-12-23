@@ -79,8 +79,8 @@ seven to none (p = 0.016).</li>
 <li>Assumed times, not measured: operator response {T_OPERATOR:.0f} s, sensor recheck {T_RECHECK:.0f} s, longest
 single wait {MAX_WAIT:.0f} s.</li>
 <li>The model's answer time runs on the simulated clock: the robot stands still while the model answers.</li>
-<li>On four kinds of fault that no rule was written for, the rule gets 21 of 32 runs right, without a collision. A wafer that stays on
-the blade beats it in all 8 runs.</li>
+<li>A new kind of fault needs a new rule. On four kinds it was not written for, the rule got 21 of 32 runs right. After one added
+rule it gets 96 of 100 new runs of these kinds right. No run had a collision. A fifth kind is untested.</li>
 <li>Version 5's rule for when to ask the model was chosen after version 4's results were known.</li>
 <li>If the model cannot be reached while a note is in force, the operator is asked.</li>
 <li>Single-arm robot, parallel flow, 12 wafers, no load-lock cycling.</li>

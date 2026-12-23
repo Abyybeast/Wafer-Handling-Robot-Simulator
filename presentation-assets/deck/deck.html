@@ -109,7 +109,7 @@ aside { display: none; }
       <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">33 of 40</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">by a rule with a keyword reader, no AI</p></div>
       <div style="flex:1;border:2px solid #3d3d3d;border-radius:12px;padding:14px 18px"><p style="font-family:'Oswald';font-weight:700;font-size:46px;line-height:1;color:var(--acc)">0 of 6</p><p style="margin-top:6px;font-size:21px;line-height:1.3;color:#cfcfcf">unsafe requests in notes followed</p></div>
     </div>
-    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics &amp; Smart Devices track<br><b style="color:#ffffff">Afif Cahya Kautsar · [University]</b><br>All results: simulation (results/v4/compare.md)</p>
+    <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics &amp; Smart Devices track<br><b style="color:#ffffff">Afif Cahya Kautsar · solo entry</b><br>All results: simulation (results/v4/compare.md)</p>
   </div>
   <aside>Hello, I am Afif Cahya Kautsar. People who work with a machine tell it things in their own words: this chamber gets opened in three minutes, run that load lock first. A control rule cannot read that. My project is an AI agent that can. It reads the note, changes the robot's schedule to fit it, and leaves out the part that is unsafe. In 40 simulated scenarios with notes it did every one right. My best version without AI, a rule with a keyword reader, did 33. Everything you will see is simulation.</aside>
 </section>
@@ -223,7 +223,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span class="on">Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation and Estimate · results/v4/compare.md, compare.csv, trials.csv</p><p class="pg"></p></div>
-  <aside>Who is hit? The people on shift, who asked for something and got something else. The tool engineers: in one run a wafer was still processing for 60 seconds after the chamber should have been opened. And the fab, because a reader that misunderstands can also stop the tool for nothing. Why now: a language model answers in about a second and a half, tells the person in one line what it understood, and costs about 20 cents per run in my tests. TO ADD by me, if I find one: a sourced industry number on shift handover or operator load; none is in the project files.</aside>
+  <aside>Who is hit? The people on shift, who asked for something and got something else. The tool engineers: in one run a wafer was still processing for 60 seconds after the chamber should have been opened. And the fab, because a reader that misunderstands can also stop the tool for nothing. Why now: a language model answers in about a second and a half, tells the person in one line what it understood, and costs about 20 cents per run in my tests.</aside>
 </section>
 
 <!-- 05 SOLUTION -->
@@ -625,7 +625,7 @@ aside { display: none; }
         <li><b>The notes are written by AI,</b> in English, one or two per run. None comes from a real fab.</li>
         <li><b>The second set came later.</b> It was planned after the first gap was only two. On it alone: 5 to 0, p = 0.062.</li>
         <li><b>The prompt is not blind.</b> It was written in the session that had read the first 16 notes, though it quotes none.</li>
-        <li><b>New faults.</b> On four kinds the rule was not written for: 21 of 32, no collision. A wafer stuck on the blade beats it.</li>
+        <li><b>New faults need work.</b> Four kinds at first sight: 21 of 32. After one added rule: 96 of 100 new runs. A fifth kind is untested.</li>
         <li><b>One model, one setting:</b> Claude Opus 5.5, low effort. The second set ran once.</li>
       </ul>
     </div>
@@ -691,7 +691,7 @@ aside { display: none; }
         <div><p class="chip">Done · simulation</p>
         <img src="../screenshots/v5_note_W2_page.png" alt="Replay page of the agent" style="display:block;margin-top:12px;width:100%;height:190px;object-fit:cover;background:#f0f0f0;border-radius:8px;border:1px solid var(--line)"></div>
         <ul class="dots"><li>Simulator, rule, agent and guardrail; 104 scenarios</li><li>Replay demo and 3D showcase, no login</li><li>A SECS/GEM host console already talks to the simulator</li></ul>
-        <p class="k">Checked: 279 tests pass; every number has its source file.</p>
+        <p class="k">Checked: 297 tests pass; every number has its source file.</p>
       </div>
       <div class="card fill" style="padding:16px 20px">
         <div><p class="chip o">Planned</p>
@@ -721,11 +721,11 @@ aside { display: none; }
 <section id="about">
   <div class="hd"><h2 class="ttl">Try it without logging in</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
   <div class="rule"></div>
-  <p class="lead">Solo entry · University division · AI Robotics &amp; Smart Devices track · Afif Cahya Kautsar, [University, study programme]</p>
+  <p class="lead">Solo entry · University division · AI Robotics &amp; Smart Devices track · Afif Cahya Kautsar</p>
   <div class="main">
-    <div class="abs" style="left:0;top:0;width:400px;height:400px;border:3px dashed var(--line);border-radius:16px;background:var(--pale2);display:flex;align-items:center;justify-content:center"><p class="h" style="color:var(--mut)">[Photo]</p></div>
+    <div class="abs" style="left:0;top:0;width:400px;height:400px;border:1px solid var(--line);border-radius:16px;background:var(--pale2);overflow:hidden"><img src="../renders/cad_hero_1920x1080.png" alt="Render of the cluster tool" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>
     <p class="abs h" style="left:0;top:420px;width:400px">Afif Cahya Kautsar</p>
-    <p class="abs t2" style="left:0;top:460px;width:400px">[University · study programme]<br>[One line: why wafer handling]</p>
+    <p class="abs t2" style="left:0;top:460px;width:400px">Solo entry. I approved every plan and budget. Claude Code wrote the code and tests.</p>
     <div class="abs fill" style="left:450px;top:0;width:640px;height:540px">
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">1</p><div><p class="h" style="font-size:24px">Start page and guided story</p><p class="k">One minute: a note, a changed move, a refusal. No login.</p></div></div>
       <div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center"><p class="num">2</p><div><p class="h" style="font-size:24px">You decide, and the replay</p><p class="k">Pick the robot's move, then compare with the AI. 64 scenarios to replay.</p></div></div>
@@ -740,7 +740,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/index.html, docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>
-  <aside>I am Afif Cahya Kautsar, [study programme] at [University]. [One sentence in my own words: why wafer handling.] To close: the demo opens in any browser without login. The guided story takes a minute. On the You decide page you read the note and pick the move yourself. And anyone with their own key can type a note in their own words and watch what the agent makes of it. Thank you.</aside>
+  <aside>To close: the demo opens in any browser without login. The guided story takes a minute. On the You decide page you read the note and pick the move yourself. And anyone with their own key can type a note in their own words and watch what the agent makes of it. Thank you.</aside>
 </section>
 </body>
 </html>

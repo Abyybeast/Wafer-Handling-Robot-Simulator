@@ -47,11 +47,7 @@ template is used.
 
 ## To fill in before submission
 
-- `[University]`, `[University · study programme]`, `[One line: why wafer handling]` and `[Photo]` on slides 1
-  and 20, and the same gaps in the speaker notes of slide 20. The name comes from the author credits in the
-  repository.
-- Slide 4: one industry number on tool downtime or operator load, with its source, if wanted. None is in the project
-  files, so the slide has none.
+- Nothing on the slides. University, study programme and a photo can be added to slide 20 if wanted.
 - The speaker notes are drafts written by Claude Code; say them in your own words.
 
 ## Check and export

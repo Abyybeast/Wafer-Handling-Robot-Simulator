@@ -105,7 +105,7 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
   </div>
   <div class="card">
     <h3>Where it is not, and what is not tested</h3>
-    <ul><li>Machine faults: my earlier agents asked the model for almost every move and got 15 to 17 (version 2), 17 (version 3) and 20 to 21 (version 4) of 24. The smart rule gets 23. So the rule handles faults and the AI does not.</li><li>Following notes costs output: 103.3 wafers/h, against 111.8 for the rule that ignores them. Part of it is the note itself (a chamber left unused), part is waiting for the model.</li><li>Faults nobody prepared for: the rule gets 21 of 32 runs right, without a collision. A wafer that stays on the blade beats it every time (0 of 8): it calls a person again and again.</li><li>Simulation only, with an assumed operator time of 120 s per pause. The notes are in English and written by AI.</li></ul>
+    <ul><li>Machine faults: my earlier agents asked the model for almost every move and got 15 to 17 (version 2), 17 (version 3) and 20 to 21 (version 4) of 24. The smart rule gets 23. So the rule handles faults and the AI does not.</li><li>Following notes costs output: 103.3 wafers/h, against 111.8 for the rule that ignores them. Part of it is the note itself (a chamber left unused), part is waiting for the model.</li><li>A new kind of fault needs a new rule. On four kinds it was not written for, the rule got 21 of 32 runs right. After I added one rule it gets 96 of 100 new runs right. A fifth kind is untested.</li><li>Simulation only, with an assumed operator time of 120 s per pause. The notes are in English and written by AI.</li></ul>
   </div>
 </div>
 

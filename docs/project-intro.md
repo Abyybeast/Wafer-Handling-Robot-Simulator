@@ -108,7 +108,8 @@ The safety code is the guardrail plus an output watchdog, which this test led to
 chamber is in use. The code prevents damage. It does not make a bad controller useful.
 
 I also ran the rule on four kinds of fault it was not written for: 21 of 32 successful, no collision. A wafer that stays on the
-blade at the place beats it in all 8 runs.
+blade at the place beat it in all 8 runs. I then added one rule and drew 100 new scenarios of the same four kinds: 96 successful,
+against 65 for the rule as it was. In the other 4 the blade sensor is broken for good and a person has to come.
 
 ## What did not work
 
@@ -127,8 +128,8 @@ The older results are kept in `results/results.md`, `results/trials.md` and `res
 ## Known limits
 
 Simulation only. The notes are written by AI, in English; none comes from a real fab. The step from version 4 to 5 was
-chosen after seeing results. The smart rule was written with the fault kinds known; on four unseen
-kinds it gets 21 of 32. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
+chosen after seeing results. The smart rule was written with the fault kinds known. Four new
+kinds took one more rule (21 of 32 before, 96 of 100 new runs after), and a fifth would too. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
 
 ## Demo
 

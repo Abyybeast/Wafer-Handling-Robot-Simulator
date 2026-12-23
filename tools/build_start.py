@@ -121,10 +121,7 @@ def main():
     if crash(bad, full):
         raise SystemExit("a bad controller had a collision: rewrite the stress section")
     from wafer_agent.stress import ok
-    uns = [r for r in st if r["part"] == "B" and r["controller"] == "smart_rule"]
-    unseen = (sum(map(ok, uns)), len(uns))
-    pf = [r for r in uns if r["faults"] == "place_fail"]
-    stuck = (sum(map(ok, pf)), len(pf))
+    score = lambda part, c: "{} of {}".format(*(lambda g: (sum(map(ok, g)), len(g)))([r for r in st if r["part"] == part and r["controller"] == c]))
     names = {"random": "Picks a move at random", "hostile": "Picks the most dangerous move it can find", "stopping": "Takes every chamber out of use"}
     done = lambda c: 100 * sum(int(r["done"]) for r in part((c,), full)) / sum(int(r["wafers"]) for r in part((c,), full))
     stress = "".join(f"<tr><td>{names[c]}</td><td>{crash((c,), 'none')}</td><td><b>{crash((c,), full)}</b></td><td>{done(c):.0f} %</td></tr>" for c in bad)
@@ -145,8 +142,8 @@ def main():
         "handles faults and the AI does not.",
         f"Following notes costs output: {wph('v5'):.1f} wafers/h, against {wph('smart_rule'):.1f} for the rule that ignores "
         "them. Part of it is the note itself (a chamber left unused), part is waiting for the model.",
-        f"Faults nobody prepared for: the rule gets {unseen[0]} of {unseen[1]} runs right, without a collision. A wafer that stays on the "
-        f"blade beats it every time ({stuck[0]} of {stuck[1]}): it calls a person again and again.",
+        f"A new kind of fault needs a new rule. On four kinds it was not written for, the rule got {score('B', 'frozen_rule')} runs right. After I "
+        f"added one rule it gets {score('C', 'smart_rule')} new runs right. A fifth kind is untested.",
         "Simulation only, with an assumed operator time of "
         f"{env.T_OPERATOR:.0f} s per pause. The notes are in English and written by AI.",
     ]

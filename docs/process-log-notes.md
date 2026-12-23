@@ -529,6 +529,25 @@ Changed
 - Not done: the notes from people are not collected yet, so there is no result for them.
 - Checks: 295 tests passed.
 
+## 2026-12-23, session 16: no step that depends on other people
+
+Decided
+- I dropped the notes from five people. I want an upgrade without extra work for others. No note was collected.
+- The rule may learn from the faults that beat it in session 15. The old result (21 of 32) stays published next to the new one.
+- The gaps for a photo, a personal line and an industry number are gone from the deck and the poster.
+
+Failed
+- 4 of the 100 fresh scenarios still count as failed. The blade sensor is broken for good there, the guardrail lets nothing move, and a
+  person has to come. I left the scoring as it is.
+
+Changed
+- Rule 6: a wafer that stays on the blade is placed again, then sent to another chamber. A blade sensor that reads wrong is read
+  up to five times before a person is called. Plan and code were committed before the counted run.
+- Result: 96 of 100 fresh scenarios, 65 with the rule as it was, no collision. The older recordings replay with no change.
+- New note set for the AI: the 24 notes of the second set with typing errors made by code, and a place for one real maintenance
+  record per scenario (`docs/messy-notes-plan.md`). It is not run yet, because it needs the paid API.
+- Checks: 297 tests passed.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

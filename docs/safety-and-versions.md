@@ -51,7 +51,9 @@ Simulation only.
 | Agent v4 | 2026-12-23 | The smart rule plans; the model reads operator notes and decides when a note is in force or a sensor disagrees; answer time on the clock; outage fallback (`docs/v4-test-plan.md`, written before the runs) | 16 note scenarios × 3, the 24 × 3, 40 random × 1 | Notes 16, 16, 16 of 16. Faults 20, 20, 21 of 24 and 37 of 40, below the smart rule |
 | **Agent v5 (final)** | 2026-12-23 | With no note in force the smart rule handles faults alone; the rest as v4, same prompts | First note set: v4's recorded answers replayed, 3 runs. Second note set: 1 live run. Faults: no model call | Notes 40 of 40 (first set 16, 16, 16 of 16; second set 24 of 24). Faults 23 of 24 and 39 of 40, by the rule |
 
-The output watchdog came after the version-5 runs. All recorded runs were replayed with it and give the same results.
+The output watchdog and rule 6 of the smart rule (a wafer that stays on the blade, 2026-12-23) came after the version-5 runs. All
+recorded runs were replayed with them and give the same results. Rule 6 takes the rule from 65 to 96 of 100 on four new kinds of fault
+(`results/stress/stress.md`, part C).
 
 The online demo shows version 5. It met the three points set in `docs/v4-test-plan.md`: no wrong decision, a better
 score on notes than the keyword reader, and at most one test scenario behind the smart rule (it equals it by design).

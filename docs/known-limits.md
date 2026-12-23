@@ -17,10 +17,11 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
   40 are the rule's results, not the model's.
 - **The rule was written with the six fault kinds and the 24 test scenarios known.** The 40 random scenarios use the
   same six kinds at other places and times.
-- **On faults nobody prepared for, the rule gets 21 of 32** (`results/stress/stress.md`). A chamber that gets slower and a
-  flickering chamber sensor: 8 of 8 each. A blade sensor that reads "present" when the blade is empty: 5 of 8. A wafer that
-  stays on the blade: 0 of 8, because the rule calls a person again and again. No run had a collision. Claude Code chose the four kinds
-  after reading the rule, so this is not a blind test. The model was not tried on these faults.
+- **A new kind of fault needs a new rule** (`results/stress/stress.md`). On four kinds it had not been written for, the rule got
+  21 of 32 and called a person in the rest. One rule was added after that. On 100 new scenarios of the same four kinds it now gets 96;
+  the rule as it was gets 65. In the other 4 the blade sensor is broken for good, and a person has to come. No run had a collision.
+  A fifth kind is untested. Claude Code chose the four kinds after reading the rule, so this is not a blind test, and the model was not
+  tried on these faults.
 - **The model costs throughput.** The robot stands still while the model answers. The answer time is on the simulated
   clock (1.5 s on average, 42 s per run with notes).
 - **A note stays in force until the end of the run** once the model has marked it, also when a later note lifts it. The
