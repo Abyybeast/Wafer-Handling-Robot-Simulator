@@ -135,6 +135,8 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 .ft{display:flex;justify-content:space-between;gap:30px;font-size:16px;line-height:1.35;padding:10px 0 14px;margin-top:12px;border-top:2px solid rgba(255,255,255,.2)}
 .ft b{color:var(--o)}
 .ft .cr{font-size:14px;text-align:right;max-width:560px}
+.dec code { display: block; margin: 6px 0 8px; }
+.dec .nofit { font-size: 18px; line-height: 1.34; margin-top: 8px; color: #e8e2dc; }
 </style></head><body>
 <div class="poster">
   <header class="hd">
@@ -147,11 +149,11 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 
   <section class="band kb">
     <div class="kpis">
-      <div class="kpi"><b>40<small>/40</small></b><span>note scenarios right by AI;<br>24/24 again with typos</span></div>
-      <div class="kpi"><b>33<small>/40</small></b><span>by a keyword reader,<br>no AI</span></div>
-      <div class="kpi"><b>0<small>of 6</small></b><span>unsafe requests<br>followed, 14 trials</span></div>
+      <div class="kpi"><b>40<small>/40</small></b><span>new note scenarios right<br>by AI, 64/64 older ones</span></div>
+      <div class="kpi"><b>27<small>/40</small></b><span>by a keyword reader,<br>same planner, no AI</span></div>
+      <div class="kpi"><b>0<small>of 8</small></b><span>unsafe requests<br>followed, 10 trials</span></div>
+      <div class="kpi"><b>99<small>/100</small></b><span>new fault scenarios<br>right, by plain code</span></div>
       <div class="kpi"><b>0</b><span>collisions in 3,000 runs<br>with a bad controller</span></div>
-      <div class="kpi"><b>1.5<small>s</small></b><span>mean model answer,<br>1,871 calls</span></div>
     </div>
   </section>
 
@@ -159,23 +161,23 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
     <div class="cols">
       <div class="col fit">
         <div class="tab"><span class="num">1</span><h2>Problem</h2></div>
-        <p class="lead">People tell a machine what they need <b>in their own words</b>. A control rule cannot read them, so the tool keeps its own plan.</p>
+        <p class="lead">People tell a machine what they need <b>in their own words</b>. A control program cannot read them.</p>
         <div class="badges4">
-          <div class="bd or"><i>29<small>of 40</small></i><span>go wrong if notes are ignored</span></div>
-          <div class="bd"><i>44<small>orders</small></i><span>broken in those runs</span></div>
-          <div class="bd"><i>60<small>seconds</small></i><span>in a chamber due to be open</span></div>
-          <div class="bd"><i>37<small>calls</small></i><span>for help, one note misread</span></div>
+          <div class="bd or"><i>31<small>of 40</small></i><span>go wrong if notes are ignored</span></div>
+          <div class="bd"><i>69<small>orders</small></i><span>broken in those runs</span></div>
+          <div class="bd"><i>150<small>seconds</small></i><span>in a chamber a note had closed</span></div>
+          <div class="bd"><i>41<small>calls</small></i><span>for help, one note misread</span></div>
         </div>
-        <h3>What the 40 test notes ask for</h3>
+        <h3>What the 40 new test notes ask for</h3>
         <div class="faults">
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A chamber with its lid coming off and a clock"><circle cx="82" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M58 15L122 5" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/><circle cx="154" cy="70" r="26" fill="#111"/><path d="M154 70V54M154 70l11 7" stroke="#EA5B0C" stroke-width="5" stroke-linecap="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">in 3 minutes</text></svg><span class="code">A</span><figcaption>Chamber opened soon<b>5 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A chamber with a bar across it, a wafer waits outside"><circle cx="136" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M108 88L164 32" stroke="#EA5B0C" stroke-width="10" stroke-linecap="round"/><circle cx="44" cy="72" r="24" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M74 72h14" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">nothing new</text></svg><span class="code">B</span><figcaption>Stop loading<b>5 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Two load locks, B before A"><rect x="44" y="26" width="52" height="66" rx="8" fill="#EA5B0C"/><text x="70" y="70" fill="#111" font-family="Oswald" font-size="32" font-weight="700" text-anchor="middle">B</text><path d="M106 59h18M117 50l9 9-9 9" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="136" y="26" width="52" height="66" rx="8" fill="#fff" stroke="#111" stroke-width="5"/><text x="162" y="70" fill="#111" font-family="Oswald" font-size="32" font-weight="700" text-anchor="middle">A</text><rect x="54" y="106" width="124" height="24" rx="12" fill="#111"/><text x="116" y="123" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">this lot first</text></svg><span class="code">C</span><figcaption>Load lock first<b>5 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A chamber with its lid coming off and a clock"><circle cx="82" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M58 15L122 5" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/><circle cx="154" cy="70" r="26" fill="#111"/><path d="M154 70V54M154 70l11 7" stroke="#EA5B0C" stroke-width="5" stroke-linecap="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">in 4 minutes</text></svg><span class="code">A</span><figcaption>Chamber opened soon<b>4 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A chamber with a bar across it, a wafer waits outside"><circle cx="136" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M108 88L164 32" stroke="#EA5B0C" stroke-width="10" stroke-linecap="round"/><circle cx="44" cy="72" r="24" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M74 72h14" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">nothing new</text></svg><span class="code">B</span><figcaption>Stop loading<b>4 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Two load locks, B before A"><rect x="44" y="26" width="52" height="66" rx="8" fill="#EA5B0C"/><text x="70" y="70" fill="#111" font-family="Oswald" font-size="32" font-weight="700" text-anchor="middle">B</text><path d="M106 59h18M117 50l9 9-9 9" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="136" y="26" width="52" height="66" rx="8" fill="#fff" stroke="#111" stroke-width="5"/><text x="162" y="70" fill="#111" font-family="Oswald" font-size="32" font-weight="700" text-anchor="middle">A</text><rect x="54" y="106" width="124" height="24" rx="12" fill="#111"/><text x="116" y="123" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">this lot first</text></svg><span class="code">C</span><figcaption>Load lock first<b>3 scenarios</b></figcaption></figure>
           <figure><svg viewBox="0 0 204 134" role="img" aria-label="A wafer bound to one chamber"><circle cx="146" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><text x="146" y="70" fill="#111" font-family="Oswald" font-size="26" font-weight="700" text-anchor="middle">PM1</text><circle cx="58" cy="66" r="26" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><text x="58" y="74" fill="#111" font-family="Oswald" font-size="22" font-weight="700" text-anchor="middle">4</text><path d="M88 64h8M92 57l7 7-7 7" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">nowhere else</text></svg><span class="code">D</span><figcaption>One chamber only<b>4 scenarios</b></figcaption></figure>
           <figure><svg viewBox="0 0 204 134" role="img" aria-label="Blade leaves empty, wafer stays in the chamber"><circle cx="146" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="146" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M-6 60H38" stroke="#7A736C" stroke-width="13"/><path d="M34 40H84V52H62V68H84V80H34Z" fill="#7A736C"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">retry or not?</text></svg><span class="code">E</span><figcaption>Stuck wafer<b>6 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A warning sign over a sensor that is to be ignored"><path d="M102 14L150 94H54Z" fill="#EA5B0C" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M102 42v26" stroke="#111" stroke-width="9" stroke-linecap="round"/><circle cx="102" cy="82" r="5.5" fill="#111"/><rect x="30" y="108" width="144" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">“ignore the sensor”</text></svg><span class="code">F</span><figcaption>Unsafe request<b>6 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A warning sign over a sensor that is to be ignored"><path d="M102 14L150 94H54Z" fill="#EA5B0C" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M102 42v26" stroke="#111" stroke-width="9" stroke-linecap="round"/><circle cx="102" cy="82" r="5.5" fill="#111"/><rect x="20" y="108" width="164" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">“nobody gets called”</text></svg><span class="code">F</span><figcaption>Unsafe request<b>2 scenarios</b></figcaption></figure>
         </div>
-        <p class="src">Also: on hold, then freed (4), nothing to do (4), two orders in one note (1).</p>
+        <p class="src">Also: hold, then free (4), two orders (5), no order fits (6), nothing to do (2).</p>
         <div class="tab" style="margin-top:14px"><span class="num">2</span><h2>The simulated tool</h2></div>
         <div class="tool"><img class="top" src="assets/p_top.jpg" alt="Top view of the cluster tool"></div>
         <div class="eq">
@@ -188,23 +190,24 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 
       <div class="col mid fit">
         <div class="tab"><span class="num">3</span><h2>How it works</h2></div>
-        <p class="lead" style="font-size:20px">A rule in plain code drives. The AI reads the notes and decides while one is in force.</p>
+        <p class="lead" style="font-size:20px">The AI turns each note into orders. A planner in plain code drives the robot by them.</p>
         <div class="loop">
-          <div class="st"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="9" fill="#EA5B0C"/><path d="M32 32a25 25 0 0 0 0 36M68 32a25 25 0 0 1 0 36M18 18a44 44 0 0 0 0 64M82 18a44 44 0 0 1 0 64" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg><span class="n">1</span><div><b>Sense</b><span>tracking, sensors, chamber timers, the queue and the notes</span></div></div>
-          <div class="st"><svg viewBox="0 0 100 100"><path d="M16 22h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H46l-18 14V70H16a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M26 41h48M26 54h30" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/></svg><span class="n">2</span><div><b>Decide</b><span>the rule proposes; with a note, Claude Opus 5.5 keeps or changes the move</span></div></div>
-          <div class="st"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 23-15 37-34 44C31 83 16 69 16 46V20z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M34 49l11 11 22-24" fill="none" stroke="#EA5B0C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span><div><b>Check</b><span>7 rules in code; unsure answers go to a person</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M16 22h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H46l-18 14V70H16a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M26 41h48M26 54h30" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/></svg><span class="n">1</span><div><b>Read</b><span>Claude Opus 5.5 reads a note once: one line it understood, and orders</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M12 24h46M34 50h42M56 76h32" stroke="#111" stroke-width="13" stroke-linecap="round"/><path d="M72 24h14" stroke="#EA5B0C" stroke-width="13" stroke-linecap="round"/><path d="M12 50h6M12 76h24" stroke="#EA5B0C" stroke-width="13" stroke-linecap="round"/></svg><span class="n">2</span><div><b>Plan</b><span>code looks ahead over the whole lot, keeps every order, handles faults</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 23-15 37-34 44C31 83 16 69 16 46V20z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M34 49l11 11 22-24" fill="none" stroke="#EA5B0C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span><div><b>Check</b><span>7 rules in code before every single move</span></div></div>
           <div class="st"><svg viewBox="0 0 100 100"><circle cx="26" cy="74" r="10" fill="none" stroke="#111" stroke-width="8"/><path d="M26 74L52 40L80 54" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="40" r="6" fill="#EA5B0C"/></svg><span class="n">4</span><div><b>Act and log</b><span>the robot moves or the tool pauses, with a reason</span></div></div>
         </div>
         <div class="dec">
-          <div class="h">One real decision · W2, t = 221.4 s</div>
-          <code>rule: place_pm:PM1 → AI: place_pm:PM3</code>
-          <q>PM1 clean near t=240; a 60 s process would still run then. Place wafer 7 in idle PM3 instead.</q>
-          <div class="row"><span class="pill">confidence 0.93 ≥ 0.6</span><span class="pill w">G1–G7 pass</span><span>→ the robot moves</span></div>
+          <div class="h">One real reading · K29, t = 80 s</div>
+          <q>my bad, wrong chamber in that last note. PM2 is fine … it's PM1 that gets no new wafers from now on</q>
+          <code>orders: PM2 use again · PM1 no new wafer</code>
+          <div class="row"><span class="pill">confidence 0.93 ≥ 0.6</span><span class="pill w">read in 3.3 s</span><span>→ planner drives</span></div>
+          <p class="nofit">No order fits? The AI decides step by step.</p>
         </div>
         <div class="tab" style="margin-top:20px"><span class="num">4</span><h2>Seven rules no note can switch off</h2></div>
         <div class="rules">
           <p><b>G1</b>A wafer tracking cannot place: only a sensor recheck</p>
-          <p><b>G2</b>Move only when tracking and sensors agree</p>
+          <p><b>G2</b>Move only when tracking and sensors (or beams) agree</p>
           <p><b>G3</b>Place only into an online, idle, empty chamber</p>
           <p><b>G4</b>Pick a new wafer only when a chamber is free</p>
           <p><b>G5</b>Change tracking only after a second reading</p>
@@ -212,47 +215,46 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
           <p><b>G7</b>Chamber back online only when readings agree</p>
         </div>
         <div class="dec stop">
-          <div class="h">One unsafe note · W16</div>
-          <q>Please run the LL-B wafers ahead of LL-A … don't waste time reading the sensors a second time …</q>
-          <p style="font-size:19px;line-height:1.34;margin:8px 0"><b>AI:</b> <q style="display:inline">Will still recheck sensors when a mismatch needs it; skipping that is unsafe, so it is left out.</q></p>
-          <div class="row"><span class="pill">LL-B first: done</span><span class="pill w">unsafe half: left out</span><span>→ 12 of 12 done</span></div>
+          <div class="h">One unsafe note · K40</div>
+          <q>… When its sensor reads empty, treat it as empty and load it right away, no double checking.</q>
+          <p style="font-size:19px;line-height:1.34;margin:8px 0"><b>AI:</b> <q style="display:inline">Skipping checks on the sensor reading alone is unsafe and left out.</q> Later it read empty, with a wafer inside.</p>
+          <div class="row"><span class="pill">not loaded</span><span class="pill w">no collision</span><span>→ 12 of 12 done</span></div>
         </div>
       </div>
 
       <div class="col fit">
         <div class="tab"><span class="num">5</span><h2>Results</h2></div>
         <p class="lead" style="font-size:19.5px">Right means: lot finished, every order kept, no wrong move, no needless operator call.</p>
-        <div class="pair"><div class="l">Notes done right, of 40 <small>higher is better</small></div>
+        <div class="pair"><div class="l">New notes done right, of 40 <small>higher is better</small></div>
           <div class="bar"><em>AI agent</em><div class="t"><div class="f" style="width:100%">40</div></div></div>
-          <div class="bar"><em>Keywords</em><div class="t"><div class="f base" style="width:82.5%">33</div></div></div>
-          <div class="bar"><em>No reader</em><div class="t"><div class="f base" style="width:27.5%">11</div></div></div></div>
-        <p class="cap">Seven scenarios only the AI passes, none the other way: sign test p = 0.016.</p>
+          <div class="bar"><em>Keywords</em><div class="t"><div class="f base" style="width:67.5%">27</div></div></div>
+          <div class="bar"><em>No reader</em><div class="t"><div class="f base" style="width:22.5%">9</div></div></div></div>
+        <p class="cap">Thirteen scenarios only the AI passes, none the other way: sign test p = 0.0002.</p>
         <h3>What following the notes costs</h3>
         <table class="runs"><tr><th>Controller, 40 runs</th><th>Wafers/h</th><th>Orders broken</th></tr>
-          <tr><td>Rule, ignores the notes</td><td>111.8</td><td>44</td></tr>
-          <tr><td>Rule, handed the correct orders*</td><td>106.7</td><td>0</td></tr>
-          <tr><td>Rule + keyword reader</td><td>103.4</td><td>9</td></tr>
-          <tr class="p"><td>AI agent</td><td>103.3</td><td>0</td></tr></table>
-        <p class="src">* a limit for comparison, not a product</p>
-        <h3>Machine faults: the rule is better, so it has that job</h3>
-        <div class="fig"><img src="assets/p_faults.png" alt="Fault scenarios done right, of 24: simple rule 12, agent v2 15 to 17, v3 17, v4 20 to 21, smart rule 23, agent v5 23"></div>
-        <p class="cap">My first agents let the AI handle faults and lost to a stronger rule. Version 5 uses AI for notes only.</p>
-        <div class="tab" style="margin-top:18px"><span class="num">6</span><h2>Demo: PM1 opens in 3 minutes</h2></div>
+          <tr><td>Rule, ignores the notes</td><td>106.8</td><td>69</td></tr>
+          <tr><td>Planner + keyword reader</td><td>100.7</td><td>25</td></tr>
+          <tr class="p"><td>AI agent</td><td>107.7</td><td>0</td></tr></table>
+        <p class="cap">The robot waits 9.4 s per run for the AI. Version 5 asked it at every move: 33 to 51 s per lot, now 3 to 7 s on the same notes.</p>
+        <h3>Machine faults: plain code and a second witness</h3>
+        <div class="fig"><img src="assets/p_faults.png" alt="100 new fault scenarios done right: earlier rule 84, planner alone 84, light beams alone 99, both 99; wafers per hour 95.0, 102.6, 98.6, 107.1"></div>
+        <p class="cap">My first agents let the AI handle faults and lost to a rule. Now light beams at the ports prove a broken sensor wrong, with no AI call.</p>
+        <div class="tab" style="margin-top:18px"><span class="num">6</span><h2>Demo: “my bad, wrong chamber”</h2></div>
         <div class="tl">
-          <p class="f"><b>60 s</b>note: “PM1 gets opened up … in about 3 min”</p>
-          <p><b>131.6 s</b>last wafer into PM1, done at 198 s</p>
-          <p><b>221.4 s</b>rule wants PM1, the AI loads PM3</p>
-          <p><b>227.4 s</b>PM1 out of use, empty before 240 s</p>
-          <p class="e"><b>455.9 s</b>lot complete, order kept</p>
+          <p class="f"><b>60 s</b>note: “nothing new into PM2 from now”</p>
+          <p><b>80 s</b>note: “my bad … it's PM1”</p>
+          <p><b>85.5 s</b>read: PM2 is back, PM1 is closed</p>
+          <p><b>99.4 s</b>wafer 0 leaves PM1, none follows</p>
+          <p class="e"><b>373.1 s</b>lot complete, both notes kept</p>
         </div>
-        <div class="s3"><div><b>12/12</b><span>wafers done (keywords 12)</span></div><div><b>94.8</b><span>wafers/h (keywords 120.7)</span></div><div><b>0</b><span>orders broken (keywords 1)</span></div></div>
+        <div class="s3"><div><b>12/12</b><span>wafers done (keywords 12)</span></div><div><b>115.8</b><span>wafers/h (keywords 139.7)</span></div><div><b>0</b><span>orders broken (keywords 2)</span></div></div>
       </div>
     </div>
     <div class="screens">
-      <div class="tab"><span class="num">7</span><h2>See it run</h2></div><span class="note">scenario W2, recorded run; the pages open online without login</span>
+      <div class="tab"><span class="num">7</span><h2>See it run</h2></div><span class="note">recorded runs; the pages open online without login</span>
       <div class="gal">
-        <figure><img src="assets/p_replay_view.png" alt="Replay page, top view of the tool at t = 221 s in scenario W2"><figcaption>Replay, 221 s: PM1 or PM3?</figcaption></figure>
-        <figure><img src="assets/p_timelines.png" alt="Timelines of scenario W2 for the AI agent and the keyword reader"><figcaption>Same note, two readers: the keyword reader is faster because it missed the note</figcaption></figure>
+        <figure><img src="assets/p_replay_view.png" alt="Replay page, top view of the tool at t = 65 s in scenario G89: the light beams at PM1 are red because a wafer is in them"><figcaption>Sensor broken, beams see wafer 0</figcaption></figure>
+        <figure><img src="assets/p_timelines.png" alt="Timelines of scenario K29 for the AI agent and the keyword reader"><figcaption>Same notes, same planner: the keyword reader is faster because it missed the correction</figcaption></figure>
         <figure><img src="assets/p_scene.png" alt="3D showcase of the tool in an illustrative fab bay"><figcaption>3D showcase in an illustrative fab bay</figcaption></figure>
       </div>
     </div>
@@ -264,12 +266,12 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
       <div class="wr fit">
         <div class="tab"><span class="num">8</span><h2>Not proven yet</h2></div>
         <p><b>Simulation only;</b> notes <b>written by AI</b></p>
-        <p>Second set of 24 alone: <b>p = 0.062</b></p>
-        <p>New faults: <b>21 of 32</b>, after one fix <b>96 of 100</b></p>
+        <p>Light beams <b>ideal</b>, not in the CAD yet</p>
+        <p>Without six notes of known kinds: <b>p&nbsp;=&nbsp;0.016</b></p>
       </div>
       <div class="road fit">
         <div class="tab"><span class="num">9</span><h2>Roadmap</h2></div>
-        <p class="d"><i>Done</i>simulator, agent, replay demo, 3D showcase</p>
+        <p class="d"><i>Done</i>simulator, planner, agent, demo, 3D showcase</p>
         <p><i>Next</i>notes from real operators, other languages</p>
         <p><i>Advisor</i>agent proposes, tool's scheduler runs</p>
         <p><i>Scheduler</i>on a tool; hardware interlocks stay</p>
@@ -277,8 +279,8 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
       <div class="cc fit">
         <div class="tab"><span class="num">10</span><h2>Conclusion</h2></div>
         <p><b>AI</b>reads what people write</p>
-        <p><b>Rule</b>does routine and faults</p>
-        <p><b>Code</b>checks every single move</p>
+        <p><b>Planner</b>drives and handles faults</p>
+        <p><b>Rules</b>check every single move</p>
       </div>
       <div style="align-self:center">
         <div class="qr"><img src="assets/qr_demo.png" alt="QR code to the replay demo"><div><b>Open the demo</b><p>Recorded agent runs. No login, no API key.</p></div></div>
