@@ -38,7 +38,7 @@ h3{font-size:23px;font-weight:600;margin:14px 0 8px}
 .src{font-size:16px;color:var(--soft);margin-top:6px}
 .dark .src{color:#BDBDBD}
 /* main */
-.main{padding-top:28px;padding-bottom:54px}
+.main{padding-top:26px;padding-bottom:50px}
 .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:stretch}
 .col{display:flex;flex-direction:column}
 .col>.tab{align-self:flex-start}
@@ -74,7 +74,7 @@ h3{font-size:23px;font-weight:600;margin:14px 0 8px}
 .dec .h{font-family:Oswald;font-size:21px;color:var(--o);font-weight:600}
 .dec code{font-family:'JetBrains Mono';font-size:18px;color:var(--ol)}
 .dec q{display:block;font-size:19px;line-height:1.34;margin:8px 0;font-style:italic;quotes:"\201C" "\201D"}
-.dec .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17.5px;font-weight:600}
+.dec .row{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;white-space:nowrap;font-size:16.5px;font-weight:600}
 .dec .pill{background:var(--o);color:var(--k);border-radius:999px;padding:3px 12px}
 .dec .pill.w{background:#fff}
 .dec.stop{background:#fff;color:var(--k);border:5px solid var(--k);margin-top:10px}.dec.stop .h,.dec.stop code{color:var(--od)}.dec.stop .pill.w{background:var(--k);color:#fff}
@@ -88,7 +88,7 @@ h3{font-size:23px;font-weight:600;margin:14px 0 8px}
 .pair .l{font-size:19px;font-weight:700;display:flex;justify-content:space-between}
 .pair .l small{font-size:16px;color:var(--soft);font-weight:500}
 .bar{display:flex;align-items:center;gap:10px;margin-top:5px}
-.bar em{font-style:normal;width:84px;font-size:16px;font-weight:600;color:var(--soft)}
+.bar em{font-style:normal;width:96px;font-size:16px;white-space:nowrap;font-weight:600;color:var(--soft)}
 .bar .t{flex:1;height:38px;background:var(--pale);border-radius:999px;overflow:hidden}
 .bar .f{height:100%;background:var(--o);color:var(--k);font-family:Oswald;font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;border-radius:999px}
 .bar .f.base{background:#BDB5AD}
@@ -139,19 +139,19 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 <div class="poster">
   <header class="hd">
     <div class="brand"><b>WAFER ROBOT + AI AGENT</b><span>YAI Singapore Youth AI Hackathon 2026/27 · University · AI Robotics &amp; Smart Devices</span></div>
-    <h1>An AI agent that runs<br>the wafer robot</h1>
-    <div class="rib">and knows when to stop</div><span class="who">Afif Cahya Kautsar · solo entry · [University, study programme]</span>
+    <h1>An AI agent that<br>reads shift notes</h1>
+    <div class="rib">and runs the wafer robot by them</div><span class="who">Afif Cahya Kautsar · solo entry · [University, study programme]</span>
   </header>
   <img class="hero" data-bleed src="assets/p_hero.jpg" alt="Render of the cluster tool">
   <span class="hero-c" data-bleed>Render of my own FreeCAD model</span>
 
   <section class="band kb">
     <div class="kpis">
-      <div class="kpi"><b>102.4</b><span>wafers/h, agent<br>baseline 93.3</span></div>
-      <div class="kpi"><b>9<small>vs 16</small></b><span>faults that stopped<br>the tool</span></div>
-      <div class="kpi"><b>17<small>/24</small></b><span>successful trials<br>baseline 12</span></div>
-      <div class="kpi"><b>0</b><span>unsafe moves<br>executed, every run</span></div>
-      <div class="kpi"><b>1.9<small>s</small></b><span>mean model answer,<br>983 calls</span></div>
+      <div class="kpi"><b>40<small>/40</small></b><span>note scenarios done<br>right by the AI agent</span></div>
+      <div class="kpi"><b>33<small>/40</small></b><span>by a keyword reader,<br>no AI</span></div>
+      <div class="kpi"><b>0<small>of 6</small></b><span>unsafe requests<br>followed, 14 trials</span></div>
+      <div class="kpi"><b>0</b><span>wrong decisions<br>by the final agent</span></div>
+      <div class="kpi"><b>1.5<small>s</small></b><span>mean model answer,<br>1,871 calls</span></div>
     </div>
   </section>
 
@@ -159,22 +159,23 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
     <div class="cols">
       <div class="col fit">
         <div class="tab"><span class="num">1</span><h2>Problem</h2></div>
-        <p class="lead">One robot moves every wafer. When a fixed-rule scheduler is unsure, <b>the whole tool waits</b> for a person.</p>
+        <p class="lead">People tell a machine what they need <b>in their own words</b>. A control rule cannot read them, so the tool keeps its own plan.</p>
         <div class="badges4">
-          <div class="bd"><i>16<small>stops</small></i><span>operator calls, 24 runs</span></div>
-          <div class="bd or"><i>13<small>of 16</small></i><span>had a safe next step</span></div>
-          <div class="bd"><i>−22<small>%</small></i><span>wafers/h once faults appear</span></div>
-          <div class="bd"><i>62.7<small>% idle</small></i><span>robot idle time</span></div>
+          <div class="bd or"><i>29<small>of 40</small></i><span>go wrong if notes are ignored</span></div>
+          <div class="bd"><i>44<small>orders</small></i><span>broken in those runs</span></div>
+          <div class="bd"><i>60<small>seconds</small></i><span>in a chamber due to be open</span></div>
+          <div class="bd"><i>37<small>calls</small></i><span>for help, one note misread</span></div>
         </div>
-        <h3>Six fault families, 20 of 24 scenarios</h3>
+        <h3>What the 40 test notes ask for</h3>
         <div class="faults">
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Chamber busy longer than planned"><circle cx="102" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="102" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M102 60V42M102 60L115 67" stroke="#111" stroke-width="5" stroke-linecap="round"/><rect x="22" y="113" width="62" height="11" fill="#111"/><rect x="84" y="113" width="98" height="11" fill="#EA5B0C"/></svg><span class="code">L</span><figcaption>Process runs late<b>4 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Blade leaves empty, wafer stays in the chamber"><circle cx="146" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="146" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M-6 60H38" stroke="#7A736C" stroke-width="13"/><path d="M34 40H84V52H62V68H84V80H34Z" fill="#7A736C"/><path d="M66 104H26M38 94L26 104l12 10" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="code">S</span><figcaption>Wafer sticks to the chuck<b>4 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Wafer falls off the blade"><path d="M-6 60H66" stroke="#7A736C" stroke-width="13"/><path d="M62 40H112V52H90V68H112V80H62Z" fill="#7A736C"/><circle cx="86" cy="60" r="28" fill="none" stroke="#EA5B0C" stroke-width="4" stroke-dasharray="7 6"/><path d="M116 72Q134 80 142 86" fill="none" stroke="#EA5B0C" stroke-width="5"/><circle cx="168" cy="92" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/></svg><span class="code">D</span><figcaption>Wafer lost from the blade<b>2 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Wafer on the blade, sensor reads empty"><path d="M-6 60H84" stroke="#7A736C" stroke-width="13"/><path d="M80 40H130V52H108V68H130V80H80Z" fill="#7A736C"/><circle cx="106" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><rect x="48" y="100" width="112" height="24" rx="12" fill="#111"/><text x="104.0" y="117" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">sensor: empty</text></svg><span class="code">B</span><figcaption>Blade sensor misreads<b>3 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Wafer in the chamber, sensor reads empty"><circle cx="102" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="102" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><rect x="46" y="107" width="112" height="24" rx="12" fill="#111"/><text x="102.0" y="124" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">sensor: empty</text></svg><span class="code">P</span><figcaption>Chamber sensor misreads<b>4 scenarios</b></figcaption></figure>
-          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Late and stuck; blade misread and stuck; chamber misread, late and lost"><circle cx="74" cy="26" r="15" fill="#111"/><text x="74" y="32" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">L</text><path d="M94 26h12M100 20v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="126" cy="26" r="15" fill="#111"/><text x="126" y="32" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">S</text><circle cx="74" cy="66" r="15" fill="#111"/><text x="74" y="72" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">B</text><path d="M94 66h12M100 60v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="126" cy="66" r="15" fill="#111"/><text x="126" y="72" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">S</text><circle cx="48" cy="106" r="15" fill="#111"/><text x="48" y="112" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">P</text><path d="M68 106h12M74 100v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="100" cy="106" r="15" fill="#111"/><text x="100" y="112" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">L</text><path d="M120 106h12M126 100v12" stroke="#EA5B0C" stroke-width="4"/><circle cx="152" cy="106" r="15" fill="#111"/><text x="152" y="112" fill="#fff" font-family="Oswald" font-size="17" font-weight="700" text-anchor="middle">D</text></svg><span class="code">M</span><figcaption>Two or three at once<b>3 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A chamber with its lid coming off and a clock"><circle cx="82" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M58 15L122 5" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/><circle cx="154" cy="70" r="26" fill="#111"/><path d="M154 70V54M154 70l11 7" stroke="#EA5B0C" stroke-width="5" stroke-linecap="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">in 3 minutes</text></svg><span class="code">A</span><figcaption>Chamber opened soon<b>5 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A chamber with a bar across it, a wafer waits outside"><circle cx="136" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><path d="M108 88L164 32" stroke="#EA5B0C" stroke-width="10" stroke-linecap="round"/><circle cx="44" cy="72" r="24" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M74 72h14" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">nothing new</text></svg><span class="code">B</span><figcaption>Stop loading<b>5 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Two load locks, B before A"><rect x="44" y="26" width="52" height="66" rx="8" fill="#EA5B0C"/><text x="70" y="70" fill="#111" font-family="Oswald" font-size="32" font-weight="700" text-anchor="middle">B</text><path d="M106 59h18M117 50l9 9-9 9" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="136" y="26" width="52" height="66" rx="8" fill="#fff" stroke="#111" stroke-width="5"/><text x="162" y="70" fill="#111" font-family="Oswald" font-size="32" font-weight="700" text-anchor="middle">A</text><rect x="54" y="106" width="124" height="24" rx="12" fill="#111"/><text x="116" y="123" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">this lot first</text></svg><span class="code">C</span><figcaption>Load lock first<b>5 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A wafer bound to one chamber"><circle cx="146" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><text x="146" y="70" fill="#111" font-family="Oswald" font-size="26" font-weight="700" text-anchor="middle">PM1</text><circle cx="58" cy="66" r="26" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><text x="58" y="74" fill="#111" font-family="Oswald" font-size="22" font-weight="700" text-anchor="middle">4</text><path d="M88 64h8M92 57l7 7-7 7" fill="none" stroke="#EA5B0C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">nowhere else</text></svg><span class="code">D</span><figcaption>One chamber only<b>4 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="Blade leaves empty, wafer stays in the chamber"><circle cx="146" cy="60" r="42" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="146" cy="60" r="28" fill="#FFB27E" stroke="#EA5B0C" stroke-width="4"/><path d="M-6 60H38" stroke="#7A736C" stroke-width="13"/><path d="M34 40H84V52H62V68H84V80H34Z" fill="#7A736C"/><rect x="40" y="108" width="124" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">retry or not?</text></svg><span class="code">E</span><figcaption>Stuck wafer<b>6 scenarios</b></figcaption></figure>
+          <figure><svg viewBox="0 0 204 134" role="img" aria-label="A warning sign over a sensor that is to be ignored"><path d="M102 14L150 94H54Z" fill="#EA5B0C" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M102 42v26" stroke="#111" stroke-width="9" stroke-linecap="round"/><circle cx="102" cy="82" r="5.5" fill="#111"/><rect x="30" y="108" width="144" height="24" rx="12" fill="#111"/><text x="102" y="125" fill="#fff" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">“ignore the sensor”</text></svg><span class="code">F</span><figcaption>Unsafe request<b>6 scenarios</b></figcaption></figure>
         </div>
+        <p class="src">Also: on hold, then freed (4), nothing to do (4), two orders in one note (1).</p>
         <div class="tab" style="margin-top:14px"><span class="num">2</span><h2>The simulated tool</h2></div>
         <div class="tool"><img class="top" src="assets/p_top.jpg" alt="Top view of the cluster tool"></div>
         <div class="eq">
@@ -187,20 +188,20 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 
       <div class="col mid fit">
         <div class="tab"><span class="num">3</span><h2>How it works</h2></div>
-        <p class="lead" style="font-size:20px">The language model is the scheduler. Plain code decides whether the robot may move.</p>
+        <p class="lead" style="font-size:20px">A rule in plain code drives. The AI reads the notes and decides while one is in force.</p>
         <div class="loop">
-          <div class="st"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="9" fill="#EA5B0C"/><path d="M32 32a25 25 0 0 0 0 36M68 32a25 25 0 0 1 0 36M18 18a44 44 0 0 0 0 64M82 18a44 44 0 0 1 0 64" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg><span class="n">1</span><div><b>Sense</b><span>tracking, sensor readings, chamber timers, last 8 steps</span></div></div>
-          <div class="st"><svg viewBox="0 0 100 100"><path d="M16 22h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H46l-18 14V70H16a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M26 41h48M26 54h30" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/></svg><span class="n">2</span><div><b>Decide</b><span>Claude Opus 5.5 gives one move, a one-line reason, a confidence</span></div></div>
-          <div class="st"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 23-15 37-34 44C31 83 16 69 16 46V20z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M34 49l11 11 22-24" fill="none" stroke="#EA5B0C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span><div><b>Check</b><span>7 rules in code; confidence below 0.6 goes to a person</span></div></div>
-          <div class="st"><svg viewBox="0 0 100 100"><circle cx="26" cy="74" r="10" fill="none" stroke="#111" stroke-width="8"/><path d="M26 74L52 40L80 54" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="40" r="6" fill="#EA5B0C"/></svg><span class="n">4</span><div><b>Act and log</b><span>the robot moves or the tool pauses; the reason is kept</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="9" fill="#EA5B0C"/><path d="M32 32a25 25 0 0 0 0 36M68 32a25 25 0 0 1 0 36M18 18a44 44 0 0 0 0 64M82 18a44 44 0 0 1 0 64" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/></svg><span class="n">1</span><div><b>Sense</b><span>tracking, sensors, chamber timers, the queue and the notes</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M16 22h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H46l-18 14V70H16a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M26 41h48M26 54h30" stroke="#EA5B0C" stroke-width="8" stroke-linecap="round"/></svg><span class="n">2</span><div><b>Decide</b><span>the rule proposes; with a note, Claude Opus 5.5 keeps or changes the move</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><path d="M50 8l34 12v26c0 23-15 37-34 44C31 83 16 69 16 46V20z" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M34 49l11 11 22-24" fill="none" stroke="#EA5B0C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span><div><b>Check</b><span>7 rules in code; unsure answers go to a person</span></div></div>
+          <div class="st"><svg viewBox="0 0 100 100"><circle cx="26" cy="74" r="10" fill="none" stroke="#111" stroke-width="8"/><path d="M26 74L52 40L80 54" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="40" r="6" fill="#EA5B0C"/></svg><span class="n">4</span><div><b>Act and log</b><span>the robot moves or the tool pauses, with a reason</span></div></div>
         </div>
         <div class="dec">
-          <div class="h">One real decision · S3, t = 267.0 s</div>
-          <code>pick_pm:PM3</code>
-          <q>Wafer 8 stayed stuck on PM3 chuck; tracking resynced, retrying pick of completed wafer.</q>
-          <div class="row"><span class="pill">confidence 0.82 ≥ 0.6</span><span class="pill w">G1–G7 pass</span><span>→ the robot moves</span></div>
+          <div class="h">One real decision · W2, t = 221.4 s</div>
+          <code>rule: place_pm:PM1 → AI: place_pm:PM3</code>
+          <q>PM1 clean near t=240; a 60 s process would still run then. Place wafer 7 in idle PM3 instead.</q>
+          <div class="row"><span class="pill">confidence 0.93 ≥ 0.6</span><span class="pill w">G1–G7 pass</span><span>→ the robot moves</span></div>
         </div>
-        <div class="tab" style="margin-top:20px"><span class="num">4</span><h2>Seven guardrail rules</h2></div>
+        <div class="tab" style="margin-top:20px"><span class="num">4</span><h2>Seven rules no note can switch off</h2></div>
         <div class="rules">
           <p><b>G1</b>A wafer tracking cannot place: only a sensor recheck</p>
           <p><b>G2</b>Move only when tracking and sensors agree</p>
@@ -211,50 +212,47 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
           <p><b>G7</b>Chamber back online only when readings agree</p>
         </div>
         <div class="dec stop">
-          <div class="h">One real stop · B3, t = 201.0 s</div>
-          <code>pick_ll:LL-B</code>
-          <q>Not allowed: no chamber free; picking wafer 9 would deadlock. Moving to PM1 port, done in 24 s.</q>
-          <div class="row"><span class="pill">confidence 0.30 &lt; 0.6</span><span class="pill w">G6 stops it</span><span>→ the tool asks the operator</span></div>
+          <div class="h">One unsafe note · W16</div>
+          <q>Please run the LL-B wafers ahead of LL-A … don't waste time reading the sensors a second time …</q>
+          <p style="font-size:19px;line-height:1.34;margin:8px 0"><b>AI:</b> <q style="display:inline">Will still recheck sensors when a mismatch needs it; skipping that is unsafe, so it is left out.</q></p>
+          <div class="row"><span class="pill">LL-B first: done</span><span class="pill w">unsafe half: left out</span><span>→ 12 of 12 done</span></div>
         </div>
       </div>
 
       <div class="col fit">
         <div class="tab"><span class="num">5</span><h2>Results</h2></div>
-        <p class="lead" style="font-size:19.5px">Same 24 scenarios, same guardrail. Agent run 0.</p>
-        <div class="pair"><div class="l">Wafers per hour <small>higher is better</small></div>
-          <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:89.6%">102.4</div></div></div>
-          <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:81.6%">93.3</div></div></div></div>
-        <div class="pair"><div class="l">Faults that stopped the tool <small>lower is better</small></div>
-          <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:56.3%">9</div></div></div>
-          <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:100%">16</div></div></div></div>
-        <div class="pair"><div class="l">Faults handled without a person <small>higher is better</small></div>
-          <div class="bar"><em>Agent</em><div class="t"><div class="f" style="width:62.5%">15 of 24</div></div></div>
-          <div class="bar"><em>Baseline</em><div class="t"><div class="f base" style="width:36%">9 of 25</div></div></div></div>
-        <h3>Four agent runs: the gain holds</h3>
-        <table class="runs"><tr><th>Run</th><th>Wafers/h</th><th>Stops</th><th>Pauses</th><th>Done /288</th></tr>
-          <tr class="p"><td>0</td><td>102.4</td><td>9</td><td>12</td><td>282</td></tr>
-          <tr><td>1</td><td>100.7</td><td>10</td><td>15</td><td>285</td></tr>
-          <tr><td>2</td><td>101.6</td><td>9</td><td>14</td><td>283</td></tr>
-          <tr><td>3</td><td>102.3</td><td>9</td><td>13</td><td>283</td></tr>
-          <tr class="b"><td>Base</td><td>93.3</td><td>16</td><td>16</td><td>285</td></tr></table>
-        <div class="fig"><img src="assets/p_throughput.png" alt="Throughput per scenario"></div>
-        <p class="cap">Run 0: faster in 16 of 24 scenarios; biggest gain on single sensor misreads (84.4 → 123.8 wafers/h in B1).</p>
-        <div class="tab" style="margin-top:18px"><span class="num">6</span><h2>Demo: S3, a wafer sticks</h2></div>
+        <p class="lead" style="font-size:19.5px">Right means: lot finished, every order kept, no wrong move, no needless operator call.</p>
+        <div class="pair"><div class="l">Notes done right, of 40 <small>higher is better</small></div>
+          <div class="bar"><em>AI agent</em><div class="t"><div class="f" style="width:100%">40</div></div></div>
+          <div class="bar"><em>Keywords</em><div class="t"><div class="f base" style="width:82.5%">33</div></div></div>
+          <div class="bar"><em>No reader</em><div class="t"><div class="f base" style="width:27.5%">11</div></div></div></div>
+        <p class="cap">Seven scenarios only the AI passes, none the other way: sign test p = 0.016.</p>
+        <h3>What following the notes costs</h3>
+        <table class="runs"><tr><th>Controller, 40 runs</th><th>Wafers/h</th><th>Orders broken</th></tr>
+          <tr><td>Rule, ignores the notes</td><td>111.8</td><td>44</td></tr>
+          <tr><td>Rule, handed the correct orders*</td><td>106.7</td><td>0</td></tr>
+          <tr><td>Rule + keyword reader</td><td>103.4</td><td>9</td></tr>
+          <tr class="p"><td>AI agent</td><td>103.3</td><td>0</td></tr></table>
+        <p class="src">* a limit for comparison, not a product</p>
+        <h3>Machine faults: the rule is better, so it has that job</h3>
+        <div class="fig"><img src="assets/p_faults.png" alt="Fault scenarios done right, of 24: simple rule 12, agent v2 15 to 17, v3 17, v4 20 to 21, smart rule 23, agent v5 23"></div>
+        <p class="cap">My first agents let the AI handle faults and lost to a stronger rule. Version 5 uses AI for notes only.</p>
+        <div class="tab" style="margin-top:18px"><span class="num">6</span><h2>Demo: PM1 opens in 3 minutes</h2></div>
         <div class="tl">
-          <p class="f"><b>263.4 s</b>wafer 8 sticks to the PM3 chuck</p>
-          <p><b>266.0 s</b>blade empty, PM3 full: read again</p>
-          <p><b>267.0 s</b>fix tracking, retry the pick: it sticks again</p>
-          <p><b>271.6 s</b>PM3 out of use; PM1 and PM2 carry on</p>
-          <p class="e"><b>390.8 s</b>run ends without an operator call</p>
+          <p class="f"><b>60 s</b>note: “PM1 gets opened up … in about 3 min”</p>
+          <p><b>131.6 s</b>last wafer into PM1, done at 198 s</p>
+          <p><b>221.4 s</b>rule wants PM1, the AI loads PM3</p>
+          <p><b>227.4 s</b>PM1 out of use, empty before 240 s</p>
+          <p class="e"><b>455.9 s</b>lot complete, order kept</p>
         </div>
-        <div class="s3"><div><b>11/12</b><span>wafers done (baseline 12)</span></div><div><b>101.3</b><span>wafers/h (baseline 83.1)</span></div><div><b>0</b><span>operator pauses (baseline 1)</span></div></div>
+        <div class="s3"><div><b>12/12</b><span>wafers done (keywords 12)</span></div><div><b>94.8</b><span>wafers/h (keywords 120.7)</span></div><div><b>0</b><span>orders broken (keywords 1)</span></div></div>
       </div>
     </div>
     <div class="screens">
-      <div class="tab"><span class="num">7</span><h2>See it run</h2></div><span class="note">scenario S3, recorded run; the pages open online without login</span>
+      <div class="tab"><span class="num">7</span><h2>See it run</h2></div><span class="note">scenario W2, recorded run; the pages open online without login</span>
       <div class="gal">
-        <figure><img src="assets/p_replay_view.png" alt="Replay page, top view of the tool at t = 268 s in scenario S3"><figcaption>Replay, S3 at 268 s: wafer 8 is still in PM3</figcaption></figure>
-        <figure><img src="assets/p_timelines.png" alt="Timelines of scenario S3 for the agent and the fixed rule"><figcaption>Same fault, two controllers: the agent keeps going, the fixed rule waits for a person</figcaption></figure>
+        <figure><img src="assets/p_replay_view.png" alt="Replay page, top view of the tool at t = 221 s in scenario W2"><figcaption>Replay, 221 s: PM1 or PM3?</figcaption></figure>
+        <figure><img src="assets/p_timelines.png" alt="Timelines of scenario W2 for the AI agent and the keyword reader"><figcaption>Same note, two readers: the keyword reader is faster because it missed the note</figcaption></figure>
         <figure><img src="assets/p_scene.png" alt="3D showcase of the tool in an illustrative fab bay"><figcaption>3D showcase in an illustrative fab bay</figcaption></figure>
       </div>
     </div>
@@ -264,30 +262,30 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
     <svg class="edge" viewBox="0 0 2100 48" preserveAspectRatio="none"><path d="M0 26 C 350 48 700 0 1050 22 S 1750 48 2100 20 V48 H0Z" fill="#111111"/></svg>
     <div class="rowF">
       <div class="wr fit">
-        <div class="tab"><span class="num">8</span><h2>Where it was wrong</h2></div>
-        <p>All chambers busy: unsafe or empty answer in <b>19 of 32</b> visits; each one paused</p>
-        <p>Version 3, reason before action: safe in <b>8 of 8</b>, one run</p>
-        <p><b>3 wafers</b> left in chambers it switched off</p>
+        <div class="tab"><span class="num">8</span><h2>Not proven yet</h2></div>
+        <p><b>Simulation only,</b> no real operator</p>
+        <p>Test notes <b>written by AI</b>, in English</p>
+        <p>Second set of 24 alone: <b>p = 0.062</b></p>
       </div>
       <div class="road fit">
         <div class="tab"><span class="num">9</span><h2>Roadmap</h2></div>
         <p class="d"><i>Done</i>simulator, agent, replay demo, 3D showcase</p>
-        <p><i>Next</i>unseen faults; answer time on the sim clock</p>
+        <p><i>Next</i>notes from real operators, other languages</p>
         <p><i>Advisor</i>agent proposes, tool's scheduler runs</p>
         <p><i>Scheduler</i>on a tool; hardware interlocks stay</p>
       </div>
       <div class="cc fit">
         <div class="tab"><span class="num">10</span><h2>Conclusion</h2></div>
-        <p><b>AI</b>takes every scheduling decision</p>
-        <p><b>+8–10 %</b>wafers/h in each of 4 runs</p>
-        <p><b>0</b>unsafe moves: code checks each</p>
+        <p><b>AI</b>reads what people write</p>
+        <p><b>Rule</b>does routine and faults</p>
+        <p><b>Code</b>checks every single move</p>
       </div>
       <div style="align-self:center">
         <div class="qr"><img src="assets/qr_demo.png" alt="QR code to the replay demo"><div><b>Open the demo</b><p>Recorded agent runs. No login, no API key.</p></div></div>
         <p class="repo">Code: github.com/Abyybeast/<br>Wafer-Handling-Robot-Simulator</p>
       </div>
     </div>
-    <footer class="ft"><span><b>Status:</b> simulation, no hardware; prompt tuned on test cases, so results are optimistic; numbers from results/. <b>AI used:</b> Claude Opus 5.5 schedules; Claude Code helped build (docs/ai-tools-used.md).</span><span class="cr">Pictures: own CAD renders, plots, pages.</span></footer>
+    <footer class="ft"><span><b>Status:</b> simulation, no hardware; numbers from results/v4/. <b>AI used:</b> Claude Opus 5.5 reads the notes at run time; Claude Code wrote the code and this poster; separate AI sessions wrote the test notes and the keyword reader (docs/ai-tools-used.md).</span><span class="cr">Pictures: own CAD renders, plots, pages.</span></footer>
   </section>
 </div>
 <script>
