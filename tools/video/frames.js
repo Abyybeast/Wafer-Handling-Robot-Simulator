@@ -10,11 +10,11 @@ const uri = (p, m) => `data:image/${m};base64,` + fs.readFileSync(path.join(ROOT
 
 (async () => {
   const timeline = JSON.parse(fs.readFileSync(tl, "utf8"));
-  const num = JSON.parse(fs.readFileSync(path.join(out, "numbers.json"), "utf8")), ok = (o) => Object.fromEntries(Object.entries(o).map(([c, v]) => [c, v.ok]));   // wafer_agent/v6_report.py
-  const v6 = (sc) => run(`notes3_v6_r1/runs/${sc}_agent.json`);
+  const num = JSON.parse(fs.readFileSync(path.join(out, "numbers.json"), "utf8"));   // wafer_agent/v7_report.py, picked by make_video.py
+  const v7 = (sc) => run(`notes3_v7_r1/runs/${sc}_agent.json`), t7 = (sc) => run(`notes7_v7_r1/runs/${sc}_agent.json`), first = (r) => r.scenario.notes[0].text;
   const data = { timeline, hero: uri("presentation-assets/renders/cad_hero_1920x1080.png", "png"), qr: uri("presentation-assets/poster/assets/qr_demo.png", "png"),
-    runs: { K29: v6("K29"), KW: run("notes3_plan_keyword/runs/K29_plan_rule.json"), K40: v6("K40") },
-    quotes: ["K7", "K14", "K23"].map((sc) => v6(sc).scenario.notes[0].text), score: ok(num.notes), faults: ok(num.faults) };
+    runs: { K29: v7("K29"), KW: run("notes3_plan_keyword7/runs/K29_plan_rule7.json"), K39: v7("K39"), T14: t7("T14") },
+    quotes: [first(v7("K7")), first(t7("T22")), first(t7("T32"))], score: num.notes, faults: num.faults };          // English, Mandarin, Tamil
   const b = await pw.chromium.launch({ channel: "chrome" });
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on("pageerror", (e) => { console.error("page error:", e.message); process.exitCode = 1; });

@@ -24,12 +24,12 @@ import soundfile as sf
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from wafer_agent.v6_report import numbers  # noqa: E402
+from wafer_agent.v7_report import numbers7  # noqa: E402
 
 OUT = ROOT / "presentation-assets" / "video" / "export" / "Wafer_Robot_AI_Agent_story.mp4"
 RATE, FPS, MAX_S = 48000, 30, 120
 LEAD, GAP = 0.25, 0.75                       # silence before and after each spoken scene, seconds
-EXTRA = {"note": 1.0, "correct": 1.6, "understood": 0.6, "plan": 0.8, "compare": 0.9, "unsafe": 0.8, "refuse": 1.2, "recheck": 0.6, "results": 0.7, "end": 2.6}   # time to read or watch
+EXTRA = {"note": 1.0, "correct": 1.6, "understood": 0.6, "plan": 0.8, "compare": 0.9, "language": 0.8, "unsafe": 0.8, "refuse": 1.2, "recheck": 0.6, "results": 0.7, "end": 2.6}   # time to read or watch
 VOICE = 1                                    # af_bella
 
 
@@ -79,8 +79,15 @@ def main():
         clips.append((t + LEAD, x)); t += dur
     if t > MAX_S:
         sys.exit(f"the video would be {t:.1f} s long, the limit is {MAX_S} s")
-    n = numbers()
-    (a.work / "numbers.json").write_text(json.dumps({"notes": n["sets"]["notes3"], "faults": n["faults"]}), encoding="utf-8")
+    n = numbers7()                           # version 7: notes in four languages (first run) and the harder faults as counted on 2026-12-24
+    t7, f7 = n["t"], n["faults"]["faults7"]
+    num = {"notes": {"v7": t7["v7"]["ok"], "keyword_en": t7["plan_keyword7_en"]["ok"], "planner": t7["plan_rule7"]["ok"], "runs": [r["ok"] for r in n["t_runs"]]},
+           "faults": {"v7": n["first"]["c"], "v6": f7["plan_rule"]["ok"], "smart": f7["smart_rule"]["ok"]}}
+    said = {s["id"]: s["caption"] for s in scenes}
+    for sid, parts in (("results", (f"all {num['notes']['v7']} right", f"got {num['notes']['keyword_en']}", "three runs out of three")), ("faults", (f"got {num['faults']['v7']} right", f"rule {num['faults']['smart']}"))):
+        if any(x not in said[sid] for x in parts) or (sid == "results" and set(num["notes"]["runs"]) != {num["notes"]["v7"]}):
+            sys.exit(f"the caption of scene {sid} does not match the results: {parts}")
+    (a.work / "numbers.json").write_text(json.dumps(num), encoding="utf-8")
     tlp = a.work / "timeline.json"
     tlp.write_text(json.dumps(tl, indent=1), encoding="utf-8")
     node = ["node", str(HERE / "frames.js"), str(tlp), str(a.work)]
