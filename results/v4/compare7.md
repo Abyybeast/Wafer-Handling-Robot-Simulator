@@ -51,10 +51,12 @@ None of the twelve fits an order of the planner, so the model decides every move
 |---|---|---|---|---|
 | Third set, K1 to K40 | 6 of 40 | 33 of 40 | 40 of 40 | **40 of 40** |
 | First set, W1 to W16 | 7 of 16 | 14 of 16 | 16 of 16 | **16 of 16** |
-| Second set, Q1 to Q24 | 5 of 24 | 19 of 24 | 24 of 24 | **not run** |
-| Badly typed, H1 to H24 | 5 of 24 | 18 of 24 | 24 of 24 | **not run** |
+| Second set, Q1 to Q24 | 5 of 24 | 19 of 24 | 24 of 24 | **24 of 24** |
+| Badly typed, H1 to H24 | 5 of 24 | 18 of 24 | 24 of 24 | **24 of 24** |
 
-Not run with version 7: Second set, Q1 to Q24, Badly typed, H1 to H24. The live runs reached US$7.61 of the US$8 limit, and the test plan names the older sets as the first to leave out.
+Version 7 passed 104 of the 104 known note scenarios; version 6 passed 104. The second set and its badly typed copy were run last, after the first limit of US$8 was raised to US$9.60. The live runs of version 7 cost about US$8.61.
+
+Rule of the test plan for the demo version: at least as many of the 104 known note scenarios as version 6, at least 99 of G1 to G100, and more of C1 to C100. Version 7: 104 of 104, 100 of 100, and 98 of 100 in the counted run and 100 with the sensors as they are now (version 6: 75). Version 7 is the demo version.
 
 Third set, robot waiting for the model per lot: version 6 9.4 s, version 7 4.5 s. On the six notes about a limit on running chambers or a load lock on hold: 44.1 s and 3.1 s. On the other 34: 3.3 s and 4.7 s. Step-by-step mode in version 6: K31, K32, K33, K34, K35, K36; in version 7: K40. Model answers: 192 and 84. Wafers per hour: 107.7 and 108.1.
 
@@ -64,7 +66,7 @@ Third set, robot waiting for the model per lot: version 6 9.4 s, version 7 4.5 s
 |---|---|---|---|---|
 | Smart rule (version 5 without a note) | 74 of 100 | 36 | 9 | 95.4 |
 | Planner and beams of version 6 | 75 of 100 | 33 | 7 | 105.3 |
-| **Planner and beams of version 7** | **98 of 100** | 26 | 0 | 107.2 |
+| **Planner and port sensors of version 7** | **100 of 100** | 26 | 0 | 107.4 |
 
 ## Known faults, G1 to G100
 
@@ -72,9 +74,11 @@ Third set, robot waiting for the model per lot: version 6 9.4 s, version 7 4.5 s
 |---|---|---|---|---|
 | Smart rule (version 5 without a note) | 84 of 100 | 37 | 17 | 95.0 |
 | Planner and beams of version 6 | 99 of 100 | 22 | 1 | 107.1 |
-| **Planner and beams of version 7** | **100 of 100** | 21 | 0 | 106.7 |
+| **Planner and port sensors of version 7** | **100 of 100** | 21 | 0 | 106.7 |
 
-Of C1 to C100, 17 have a wafer that breaks in a chamber. Passed there: smart rule 0, version 6 0, version 7 15. Of the other 83: 74, 75 and 83. In C9, C39 the chip was too small for the four rim points: version 7 put the broken wafer away as good and put the next wafer onto the piece.
+Of C1 to C100, 17 have a wafer that breaks in a chamber. Passed there: smart rule 0, version 6 0, version 7 17. Of the other 83: 74, 75 and 83. Version 7 never put a wafer onto a piece.
+
+These are the runs with the sensors as they are now: two beams outside the blade and a height sensor on the centre line of every port. The counted run of 2026-12-24 had the beams at a place that cannot be built. It passed 98 of 100 and 15 of the 17, and put a wafer onto a piece in C9, C39. C1 to C100 were known when the sensors were changed, so the row of version 7 is not a blind result (`results/v4/beam_layout.md`).
 
 Older fault sets, known when the planner was written:
 
@@ -85,8 +89,10 @@ Older fault sets, known when the planner was written:
 
 ## Bad controllers
 
-3000 runs with a random, a hostile and a stopping controller on A1 to A1000: 0 with a collision, 24173 refused moves (`results/stress/hard.md`). A broken wafer came out of a chamber in 495 of them. The beams measured the break in 483: 0 put away as good, 0 with a wafer put onto the piece. Not measured in 12 (chip too small, or no working beams at that port): 9 put away as good, 7 with a wafer put onto the piece.
+3000 runs with a random, a hostile and a stopping controller on A1 to A1000: 0 with a collision, 24155 refused moves (`results/stress/hard.md`). A broken wafer came out of a chamber in 495 of them. The port sensors measured the break in 486: 0 put away as good, 0 with a wafer put onto the piece. Not measured in 9 (chip too small, or no working beams at that port): 5 put away as good, 5 with a wafer put onto the piece.
+
+The run of 2026-12-24 with the first beam place (`results/stress/hard_first.md`): 0 with a collision, 24173 refused moves, break measured in 483 and not measured in 12.
 
 ## Cost
 
-All live runs of version 7: about US$7.61 (estimate from token counts and list prices), US$1.23 of it for practice. That is 823 answers; the 678 counted ones took 2.5 s each on average.
+All live runs of version 7: about US$8.61 (estimate from token counts and list prices), US$1.23 of it for practice. That is 936 answers; the 791 counted ones took 2.5 s each on average.

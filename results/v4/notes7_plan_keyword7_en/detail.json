@@ -1163,7 +1163,7 @@
   "pauses": [
    {
     "t": 62.3,
-    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM3 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -1195,7 +1195,7 @@
   "pauses": [
    {
     "t": 48.7,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }

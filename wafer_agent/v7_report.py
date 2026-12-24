@@ -13,9 +13,10 @@ from .v4_report import sign_test
 T_WHO = [("plan_rule7", 0, "Planner alone, cannot read"), ("plan_keyword7", 0, "Planner + keyword reader"),
          ("plan_keyword7_en", 0, "Planner + keyword reader on an English translation"), ("v7", 1, "Agent v7")]
 OLD = [("notes3", "Third set, K1 to K40"), ("notes", "First set, W1 to W16"), ("notes2", "Second set, Q1 to Q24"), ("messy", "Badly typed, H1 to H24")]
-FAULT_WHO = [("smart_rule", "Smart rule (version 5 without a note)"), ("plan_rule", "Planner and beams of version 6"), ("plan_rule7", "Planner and beams of version 7")]
+FAULT_WHO = [("smart_rule", "Smart rule (version 5 without a note)"), ("plan_rule", "Planner and beams of version 6"), ("plan_rule7", "Planner and port sensors of version 7")]
 COL = {"plan_rule7": "#0072BD", "plan_keyword7": "#77AC30", "plan_keyword7_en": "#4DBEEE", "v7": "#D95319", "smart_rule": "#0072BD", "plan_rule": "#7E2F8E"}
 STRESS = V4.parent / "stress" / "hard.csv"
+FIRST = dict(folder=V4 / "faults7_plan_rule7_first", stress=V4.parent / "stress" / "hard_first.csv")       # the counted runs of 2026-12-24, first beam place
 
 
 def _set(which, c, k=0):
@@ -28,8 +29,20 @@ def _set(which, c, k=0):
                 usd=sum(cost(d["agent"]) for d in det.values() if d.get("agent")))
 
 
+def _stress(path):
+    """The runs with bad controllers in one file: collisions, refused moves, and what happened to broken wafers."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        bad = list(csv.DictReader(fh))
+    hit = lambda rs, k: sum(int(r[k]) > 0 for r in rs)
+    seen, miss = ([r for r in bad if int(r["broken"]) and int(r["measured"]) == m] for m in (1, 0))
+    return dict(runs=len(bad), collisions=hit(bad, "collisions"), refused=sum(int(r["refused"]) for r in bad), seen=len(seen), seen_away=hit(seen, "put_away"),
+                seen_onto=hit(seen, "damage"), missed=len(miss), missed_away=hit(miss, "put_away"), missed_onto=hit(miss, "damage"))
+
+
 def numbers7():
-    """Everything the documents and pages quote about version 7, from the recorded runs."""
+    """Everything the documents and pages quote about version 7, from the recorded runs. The fault sets C and A are the runs with the
+    sensors as they are now (two beams outside the blade and a height sensor); `first` is the counted run of 2026-12-24 with the first
+    beam place, and `sensors` is results/v4/beam_layout.json."""
     out = dict(limit=V7_USD, usd=spent6("v7"))
     ids = [s.id for s in NOTES7]
     kind = dict(zip(ids, KINDS_T))
@@ -64,12 +77,13 @@ def numbers7():
         rows, det = load("faults7", c)
         out["broken"][c] = dict(ok=sum(success(rows[i]) for i in broke), others=sum(success(r) for i, r in rows.items() if i not in broke),
                                 onto=[i for i in broke if any("onto a piece" in w["text"] for w in det[i]["wrong"])])
-    with open(STRESS, newline="", encoding="utf-8") as fh:
-        bad = list(csv.DictReader(fh))
-    hit = lambda rs, k: sum(int(r[k]) > 0 for r in rs)
-    seen, miss = ([r for r in bad if int(r["broken"]) and int(r["measured"]) == m] for m in (1, 0))
-    out["stress"] = dict(runs=len(bad), collisions=hit(bad, "collisions"), refused=sum(int(r["refused"]) for r in bad), seen=len(seen), seen_away=hit(seen, "put_away"),
-                         seen_onto=hit(seen, "damage"), missed=len(miss), missed_away=hit(miss, "put_away"), missed_onto=hit(miss, "damage"))
+    out["stress"] = _stress(STRESS)
+    with open(FIRST["folder"] / "results.csv", newline="", encoding="utf-8") as fh:
+        rows = {r["scenario"]: r for r in csv.DictReader(fh)}
+    det = json.loads((FIRST["folder"] / "detail.json").read_text(encoding="utf-8"))
+    out["first"] = dict(c=sum(map(success, rows.values())), wph=st.mean(float(r["wph"]) for r in rows.values()), broken_ok=sum(success(rows[i]) for i in broke),
+                        onto=[i for i in broke if any("onto a piece" in w["text"] for w in det[i]["wrong"])], stress=_stress(FIRST["stress"]))
+    out["sensors"] = json.loads((V4 / "beam_layout.json").read_text(encoding="utf-8"))
     live = [(p.parent.name, d["agent"]) for p in sorted(V4.glob("*_v7_r*/detail.json")) for d in json.loads(p.read_text(encoding="utf-8")).values() if d.get("agent")]
     out["practice_usd"] = sum(cost(a) for f, a in live if f.startswith("dev7"))
     counted = [a for f, a in live if not f.startswith("dev7")]
@@ -93,16 +107,9 @@ def page7():
                        ("unanswered", "unanswered"), ("refused", "refused")):
             b[k] += int(r[col])
         b["n"] += 1
-    sight = json.loads((root / "cad" / "beam_sight.json").read_text(encoding="utf-8"))
-    fits = list(csv.DictReader((V4 / "beam_layout.csv").open(encoding="utf-8")))
-    count = lambda which, k, only=lambda r: True: sum(int(r[k]) for r in fits if r["set"] == which and only(r))
-    broke = lambda r: r["broken_pct"] != ""
-    beams = dict(layouts=[dict(id=l["id"], r=l["r"], s=l["s"], free=l["line_free_of_fixed_parts_inside_the_chamber"], points=l["rim_points_seen"],
-                               missed=l["largest_missed_break_pct"]) for l in sight["layouts"]],
-                 c=[count("faults7", "ok_simulated"), count("faults7", "ok_fits")], g=[count("faults6", "ok_simulated"), count("faults6", "ok_fits")],
-                 broken=[count("faults7", "ok_simulated", broke), count("faults7", "ok_fits", broke)])
-    keep = ("limit", "usd", "t", "t_runs", "sign", "sign_original", "t_readings", "e", "e_rows", "known", "k_wait", "faults", "broken", "stress", "answers", "demo")
-    return dict({k: N[k] for k in keep}, link=link, beams=beams)
+    keep = ("limit", "usd", "t", "t_runs", "sign", "sign_original", "t_readings", "e", "e_rows", "known", "k_wait", "faults", "broken", "stress", "answers", "demo",
+            "first", "sensors")
+    return dict({k: N[k] for k in keep}, link=link)
 
 
 def summary7():
@@ -142,8 +149,14 @@ def summary7():
         s = N["known"][w]
         L.append(f"| {name} | {cell(s['plan_rule7'])} | {cell(s['plan_keyword7'])} | {cell(s['v6'])} | **{cell(s['v7'])}** |")
     k6, k7, w = N["known"]["notes3"]["v6"], N["known"]["notes3"]["v7"], N["k_wait"]
-    L += ["", f"Not run with version 7: {', '.join(n for x, n in OLD if x in N['demo']['not_run'])}. The live runs reached US${N['usd']:.2f} of the US${N['limit']:.0f} limit, "
-              "and the test plan names the older sets as the first to leave out.", "",
+    d = N["demo"]
+    L += ["", (f"Not run with version 7: {', '.join(n for x, n in OLD if x in d['not_run'])}. " if d["not_run"] else
+               f"Version 7 passed {d['known_ok']} of the {d['known_all']} known note scenarios; version 6 passed {d['v6_same']}. The second set and its badly typed copy were run "
+               f"last, after the first limit of US$8 was raised to US${N['limit']:.2f}. ") + f"The live runs of version 7 cost about US${N['usd']:.2f}.", "",
+          f"Rule of the test plan for the demo version: at least as many of the {d['known_all']} known note scenarios as version 6, at least 99 of G1 to G100, and more of "
+          f"C1 to C100. Version 7: {d['known_ok']} of {d['known_all']}, {d['g']} of 100, and {N['first']['c']} of 100 in the counted run and {d['c7']} with the sensors as they are now "
+          f"(version 6: {d['c6']}). "
+          + ("Version 7 is the demo version." if not d["not_run"] and d["known_ok"] >= d["v6_same"] and d["g"] >= 99 and d["c7"] > d["c6"] else "Version 6 stays the demo version."), "",
           f"Third set, robot waiting for the model per lot: version 6 {k6['wait']:.1f} s, version 7 {k7['wait']:.1f} s. On the six notes about a limit on running chambers or a "
           f"load lock on hold: {w['v6']['six']:.1f} s and {w['v7']['six']:.1f} s. On the other 34: {w['v6']['rest']:.1f} s and {w['v7']['rest']:.1f} s. "
           f"Step-by-step mode in version 6: {', '.join(N['k_stepped']['v6'])}; in version 7: {', '.join(N['k_stepped']['v7']) or 'none'}. "
@@ -158,7 +171,11 @@ def summary7():
     b = N["broken"]
     L += [f"Of C1 to C100, {b['n']} have a wafer that breaks in a chamber. Passed there: smart rule {b['smart_rule']['ok']}, version 6 {b['plan_rule']['ok']}, version 7 "
           f"{b['plan_rule7']['ok']}. Of the other {100 - b['n']}: {b['smart_rule']['others']}, {b['plan_rule']['others']} and {b['plan_rule7']['others']}. "
-          f"In {', '.join(b['plan_rule7']['onto'])} the chip was too small for the four rim points: version 7 put the broken wafer away as good and put the next wafer onto the piece.", "",
+          + (f"In {', '.join(b['plan_rule7']['onto'])} the chip was too small for the six rim points: version 7 put the broken wafer away as good and put the next wafer onto the piece."
+             if b["plan_rule7"]["onto"] else "Version 7 never put a wafer onto a piece."), "",
+          f"These are the runs with the sensors as they are now: two beams outside the blade and a height sensor on the centre line of every port. The counted run of "
+          f"2026-12-24 had the beams at a place that cannot be built. It passed {N['first']['c']} of 100 and {N['first']['broken_ok']} of the {b['n']}, and put a wafer onto a piece in "
+          f"{', '.join(N['first']['onto'])}. C1 to C100 were known when the sensors were changed, so the row of version 7 is not a blind result (`results/v4/beam_layout.md`).", "",
           "Older fault sets, known when the planner was written:", "", "| Set | Smart rule | Version 6 | Version 7 |", "|---|---|---|---|"]
     for which, name in (("test", "Test set, 24 scenarios"), ("random", "Random faults, 40 scenarios")):
         f = N["faults"][which]
@@ -166,9 +183,11 @@ def summary7():
     s, a = N["stress"], N["answers"]
     L += ["", "## Bad controllers", "",
           f"{s['runs']} runs with a random, a hostile and a stopping controller on A1 to A1000: {s['collisions']} with a collision, {s['refused']} refused moves "
-          f"(`results/stress/hard.md`). A broken wafer came out of a chamber in {s['seen'] + s['missed']} of them. The beams measured the break in {s['seen']}: "
+          f"(`results/stress/hard.md`). A broken wafer came out of a chamber in {s['seen'] + s['missed']} of them. The port sensors measured the break in {s['seen']}: "
           f"{s['seen_away']} put away as good, {s['seen_onto']} with a wafer put onto the piece. Not measured in {s['missed']} (chip too small, or no working beams at that port): "
           f"{s['missed_away']} put away as good, {s['missed_onto']} with a wafer put onto the piece.", "",
+          f"The run of 2026-12-24 with the first beam place (`results/stress/hard_first.md`): {N['first']['stress']['collisions']} with a collision, {N['first']['stress']['refused']} refused moves, "
+          f"break measured in {N['first']['stress']['seen']} and not measured in {N['first']['stress']['missed']}.", "",
           "## Cost", "",
           f"All live runs of version 7: about US${N['usd']:.2f} (estimate from token counts and list prices), US${N['practice_usd']:.2f} of it for practice. "
           f"That is {a['all']} answers; the {a['counted']} counted ones took {a['seconds']:.1f} s each on average."]
