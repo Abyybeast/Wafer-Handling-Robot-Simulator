@@ -11,7 +11,7 @@ from note_figures import PURPLE, rec
 
 sys.path.insert(0, str(ROOT))
 from wafer_agent.scenarios import ANY_BY_ID  # noqa: E402
-from wafer_agent.v6_report import numbers  # noqa: E402
+from wafer_agent.v7_report import numbers7  # noqa: E402
 
 OUT = ROOT / "presentation-assets" / "poster" / "assets"
 REND = ROOT / "presentation-assets" / "renders"
@@ -30,9 +30,9 @@ def timelines(sc="K29"):
     n1, n2 = ANY_BY_ID[sc].notes
     pm = next(o["pm"] for o in n2.orders if o["kind"] == "avoid")
     fig, axs = plt.subplots(1, 2, figsize=(10.9, 3.1), sharey=True)
-    recs = [rec("notes3_v6_r1", sc, "agent"), rec("notes3_plan_keyword", sc, "plan_rule")]
+    recs = [rec("notes3_v7_r1", sc, "agent"), rec("notes3_plan_keyword7", sc, "plan_rule7")]
     end = max(r["t_end"] for r in recs)
-    for ax, r, who in zip(axs, recs, ("AI agent", "Keyword reader")):
+    for ax, r, who in zip(axs, recs, ("AI agent, version 7", "Keyword reader")):
         idx = {i: s["name"] for i, s in enumerate(r["stations"]) if s["kind"] == "PM"}
         cats = ["AI reads", "Robot"] + sorted(idx.values(), reverse=True)
         y = {n: k for k, n in enumerate(cats)}
@@ -66,18 +66,24 @@ def timelines(sc="K29"):
 
 
 def faults():
-    """The 100 new fault scenarios: runs done right, and wafers per hour. No model is called in any of them."""
-    F = numbers()["faults"]
-    bars = [("Earlier rule", "smart_rule", GREY), ("Planner alone", "plan_only", GREY), ("Light beams alone", "beams_only", GREY),
-            ("Both: version 6", "plan_rule", "#EA5B0C")]
+    """The 100 harder fault scenarios (C1 to C100, 17 with a broken wafer): runs done right, and wafers per hour. No model is called in any
+    of them. The last bar is not a blind result: the faults were known when the beams were moved and the height sensor was added."""
+    V = numbers7()
+    F = V["faults"]["faults7"]
+    now = F["plan_rule7"]            # the simulator as it is now: beams moved, height sensor added
+    bars = [("Earlier rule", F["smart_rule"]["ok"], F["smart_rule"]["wph"], GREY, None),
+            ("Version 6", F["plan_rule"]["ok"], F["plan_rule"]["wph"], PURPLE, None),
+            ("Version 7, counted", V["first"]["c"], V["first"]["wph"], "#EA5B0C", None),
+            ("Version 7 now *", now["ok"], now["wph"], "#F7C9A8", "//")]
     fig, ax = plt.subplots(figsize=(6.33, 3.15))
-    for k, (name, c, color) in enumerate(reversed(bars)):
-        ax.barh(k, F[c]["ok"], 0.66, color=color, edgecolor=EDGE, linewidth=0.6)
-        ax.text(F[c]["ok"] - 2, k, str(F[c]["ok"]), va="center", ha="right", fontsize=13, fontweight="bold", color="black" if color != GREY else "white")
-        ax.text(103, k, f"{F[c]['wph']:.1f}", va="center", fontsize=12.5)
+    for k, (name, ok, wph, color, hatch) in enumerate(reversed(bars)):
+        ax.barh(k, ok, 0.66, color=color, edgecolor=EDGE, linewidth=0.6, hatch=hatch)
+        ax.text(ok - 2, k, str(ok), va="center", ha="right", fontsize=13, fontweight="bold", color="white" if color in (GREY, PURPLE) else "black",
+                bbox=dict(facecolor=color, edgecolor="none", pad=1.5) if hatch else None)
+        ax.text(103, k, f"{wph:.1f}", va="center", fontsize=12.5)
     ax.text(103, len(bars) - 0.42, "wafers/h", fontsize=11, color=EDGE)
     ax.set_yticks(range(len(bars)), [b[0] for b in reversed(bars)], fontsize=12); ax.set_xlim(0, 100); ax.set_ylim(-0.5, len(bars) - 0.5)
-    ax.set_xlabel("new fault scenarios done right, of 100"); ax.grid(axis="y", visible=False)
+    ax.set_xlabel("harder fault scenarios done right, of 100"); ax.grid(axis="y", visible=False)
     fig.tight_layout(pad=0.5)
     fig.subplots_adjust(right=0.86, top=0.9)
     save(fig, "p_faults.png")
