@@ -211,10 +211,17 @@ ISO 3098 (lettering), ISO 2768-m and ISO 8015 (general tolerances, independency 
   dimension text. `manifest.json` carries the drafting critique; `rules/rules_WRH-00x.json` the drawing-number rule
   used by the design review.
 
-- `beam_sight.json`: the two wafer-centring beams of the simulator (440 mm from the robot axis, 100 mm to each side) as vertical lines through the solids. At all
-  three process-module ports the line crosses the valve body and the open gate. Over the stroke the blade covers each beam from 351 mm to 665 mm of wafer-centre radius,
-  so the back edge of the wafer (expected at 551.8 mm) is not seen. A line at 345 mm and 138 mm to each side is free between floor and lid and sees both edges.
-  The model has no sensor hardware, so this is a check of lines, not of parts.
+- `beam_sight.json`: the port sensors as vertical lines through the solids (`freecadcmd cad/beam_sight.py`, figure `beam_sight.png`).
+  - `first`, the beam place until 2026-12-24 (440 mm from the robot axis, 100 mm to each side): at all three process-module ports the line crosses the valve body
+    and the open gate. Over the stroke the blade covers each beam from 351 mm to 665 mm of wafer-centre radius, so the back edge of the wafer (expected at 551.8 mm)
+    is not seen.
+  - `simulator`, the place now (345 mm, 138 mm to each side, `wafer_sim/data/params.json`): free between floor and lid, 10 mm outside the blade, front and back
+    edge of the wafer seen on both beams.
+  - `height_sensor` (365 mm on the centre line of the port, `design.py` rows `r_top`, `top_band`, `top_sample`): the line is free of fixed parts. The wafer covers
+    it from 215 mm to 514 mm of blade radius and is the highest part where it is (top at 110.775 mm). With an empty blade the highest parts under the line are the
+    blade (109.0 mm), the back pad (110.0 mm), the clamp (112.0 mm) and the forearm cover (101.0 mm). The nearest to the wafer top is the back pad, 0.775 mm below;
+    the sensor counts a reading within 0.5 mm as wafer.
+  - The model has no sensor hardware, so this is a check of lines, not of parts. No sensor head is chosen; `top_sample` is an estimate.
 
 ## FE simplifications
 

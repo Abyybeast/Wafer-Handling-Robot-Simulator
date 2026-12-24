@@ -1,0 +1,74 @@
+{
+ "steps": {
+  "first": {
+   "name": "First beam place (counted on 2026-12-24)",
+   "r": 440,
+   "s": 100,
+   "height_sensor": false,
+   "free": false,
+   "points_simulated": 4,
+   "points_cad": 2,
+   "limit_pct": 10.9,
+   "c": 98,
+   "g": 100,
+   "broken_ok": 15,
+   "centring_um": 15.2,
+   "drift_um": 1018,
+   "drift_left_pct": 35
+  },
+  "beams": {
+   "name": "Beams outside the blade",
+   "r": 345,
+   "s": 138,
+   "height_sensor": false,
+   "free": true,
+   "points_simulated": 4,
+   "points_cad": 4,
+   "limit_pct": 27.7,
+   "c": 97,
+   "g": 100,
+   "broken_ok": 14,
+   "centring_um": 12.5,
+   "drift_um": 1425,
+   "drift_left_pct": 49
+  },
+  "now": {
+   "name": "Beams and height sensor (simulator now)",
+   "r": 345,
+   "s": 138,
+   "height_sensor": true,
+   "free": true,
+   "points_simulated": 6,
+   "points_cad": 6,
+   "limit_pct": 4.3,
+   "c": 100,
+   "g": 100,
+   "broken_ok": 17,
+   "centring_um": 12.5,
+   "drift_um": 1425,
+   "drift_left_pct": 49
+  }
+ },
+ "n": 100,
+ "broken": 17,
+ "tolerance_um": 100,
+ "check": {
+  "time_s": 2.28,
+  "clearance_mm": 40,
+  "inside_mm": 54,
+  "inside_first_mm": 12
+ },
+ "height_sensor": {
+  "r": 365.0,
+  "band": 0.5,
+  "nearest": {
+   "part": "pad1",
+   "z": 110.0,
+   "from_wafer_top": 0.775
+  },
+  "wafer": [
+   215.0,
+   514.0
+  ]
+ }
+}

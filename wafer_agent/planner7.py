@@ -102,7 +102,7 @@ class PlanRule7(PlanRule):
         bm = obs.get("beams")
         if bm and bm.get("damaged"):
             self._watch(obs)
-            return self._alarm(f"The wafer from {bm['damaged']} has the wrong shape in the beams: it is broken. Alarm.")
+            return self._alarm(f"The wafer from {bm['damaged']} has the wrong shape at the port sensors: it is broken. Alarm.")
         return super().decide(obs, actions, feedback)
 
     def _settle(self, obs, mm, ch):

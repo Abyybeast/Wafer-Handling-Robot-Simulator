@@ -58,7 +58,7 @@ EXTRA = ["notes", "notes_broken", "think_time_s"]
 WORKERS = 6            # scenarios run side by side in a live run; each has its own simulator and agent
 MESSY_USD = 6.0        # limit for the badly typed notes, on top of the runs before them
 V6_USD = 4.0           # limit for all live runs of version 6 together
-V7_USD = 8.0           # limit for all live runs of version 7 together
+V7_USD = 9.6           # limit for all live runs of version 7 together. 8.0 until 2026-12-24; raised for the 48 older note scenarios (Q, H) that the first limit left out
 MAX_USD = 14.0         # a live run stops when all recorded version-4 runs together reach this estimate
 
 
@@ -204,10 +204,10 @@ if __name__ == "__main__":
             ap.error("run needs a set and a controller")
         run(a.set, a.controller, a.k, a.replay, only=a.only and a.only.split(","))
     elif a.cmd == "recordings":
-        for which in ("notes3", "notes", "notes2", "messy"):
-            for c in ("v6", "plan_keyword"):
-                run(which, c, 1, replay=True, quiet=True)
-        for which, c in (("test", "plan_rule"), ("test", "baseline"), ("random", "plan_rule"), ("faults6", "plan_rule"), ("faults6", "smart_rule")):
+        for which in ("notes3", "notes", "notes2", "messy", "notes7", "requests7"):          # the page shows agent version 7 (wafer_agent/build_demo.py SETS)
+            run(which, "v7", 1, replay=True, quiet=True)
+            run(which, "plan_keyword7_en" if which == "notes7" else "plan_keyword7", quiet=True)
+        for which, c in (("test", "plan_rule7"), ("test", "baseline"), ("faults6", "plan_rule7"), ("faults6", "smart_rule"), ("faults7", "plan_rule7"), ("faults7", "smart_rule")):
             run(which, c, quiet=True)
     elif a.cmd == "rules":
         for which in ("test", "random", "notes", "notes2", "messy"):

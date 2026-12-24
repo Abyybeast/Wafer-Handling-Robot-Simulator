@@ -6,13 +6,18 @@ Version 6 took every beam reading as true. Version 7 weighs the witnesses:
              are not used any more. When both sensors contradict tracking and the beams, a further look decides (out, guardrail rule G5)
   confirmed  a wafer-present sensor may be set aside only after two separate beam proofs (guardrail rule G5): two looks at the
              blade, or for a chamber the wafer going in and a blade that is empty afterwards
-  damaged    every wafer that comes out of a chamber passes the two beams. They give its front and back edge at two lines, four
-             points of the rim. For a whole wafer of radius R_w they fit one circle (misfit). If they do not, the wafer is broken and a
-             person has to come (rule G1).
+  damaged    every wafer that comes out of a chamber passes the two beams and the height sensor of that port. They give its front and
+             back edge at three lines, six points of the rim. For a whole wafer of radius R_w they fit one circle (misfit). If they do
+             not, the wafer is broken and a person has to come (rule G1).
 
-What the shape check can see (seen_break): the two lines y = +/- s_sens cross the rim at four points, 42 degrees to each side of the
-direction of travel. A straight break is seen when it takes away one of the four. That is every break that takes off more than
-11 % of the wafer; a smaller chip can lie between the points and is then missed.
+What the shape check can see (seen_break): the two beams stand outside the blade (s_sens = 138 mm), so their lines cross the rim 67
+degrees to each side of the direction of travel. With them alone a straight break at the front or at the back passes unseen until it
+takes off 25.7 % of the wafer. A through-beam cannot look there: on the centre line the back edge lies over the palm of the blade.
+So every port also has a height sensor in the lid, on the centre line (TOP, cad/design.py r_top). It looks down and tells the wafer
+from the blade by its height, which gives the front and the back point of the rim. A straight break is seen when it takes away one of
+the six points: every break above about 4 % of the wafer (wafer_agent/beam_layout.py scans the exact limit, 4.3 %). A smaller chip between
+two points is missed. At the first beam place (100 mm, until 2026-12-24) the limit was put at 11 %, but that place cannot be built
+and the blade hid two of its four points (cad/beam_sight.json).
 """
 from __future__ import annotations
 
@@ -20,16 +25,18 @@ import math
 
 from .beams import Beams
 
-MISFIT_MAX = 0.001        # m, design choice: the centring accuracy of the beams is about 0.05 mm (tau_s times the speed of the blade)
+MISFIT_MAX = 0.001        # m, design choice: the beams place an edge to about 0.05 mm (tau_s times the speed of the blade), the
+#                           height sensor to about 0.33 mm (one sample at full speed, cad/design.py top_sample)
+TOP = dict(r=0.365, on=True)        # m from the robot axis, on the centre line of the port (cad/design.py r_top). on=False: two beams only
 BLADE_READS = 2           # further readings of an empty blade that count as the second proof for a wafer in the chamber
 
 
 def edges(P, d, deg):
-    """x of the front and the back edge (m, from the wafer centre) at the two beam lines; None where a beam sees nothing.
-    The wafer keeps the part with x cos(deg) + y sin(deg) <= d."""
+    """x of the front and the back edge (m, from the wafer centre) at the two beam lines and, with the height sensor, at the centre
+    line; None where a sensor sees nothing. The wafer keeps the part with x cos(deg) + y sin(deg) <= d."""
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
     out = []
-    for y in (P["s_sens"], -P["s_sens"]):
+    for y in (P["s_sens"], -P["s_sens"]) + ((0.0,) if TOP["on"] else ()):
         h = math.sqrt(P["R_w"] ** 2 - y * y)
         lo, hi = -h, h
         if abs(c) > 1e-9:
@@ -42,17 +49,20 @@ def edges(P, d, deg):
 
 
 def misfit(P, e):
-    """How badly four edge points fit a whole wafer (m): the two mid points must agree and the circle must have radius R_w."""
+    """How badly the edge points fit a whole wafer (m): the mid points of all lines must agree and the circle must have radius R_w."""
     if None in e:
         return math.inf
-    (f1, b1), (f2, b2) = e
+    (f1, b1), (f2, b2) = e[:2]
     s, h1, h2 = P["s_sens"], (f1 - b1) / 2, (f2 - b2) / 2
     y = (h1 * h1 - h2 * h2) / (4 * s)                   # centre offset across the travel, from both half chords
-    return max(abs((f1 + b1) - (f2 + b2)) / 2, abs(math.hypot(h1, s - y) - P["R_w"]))
+    out = max(abs((f1 + b1) - (f2 + b2)) / 2, abs(math.hypot(h1, s - y) - P["R_w"]))
+    for f0, b0 in e[2:]:                                # the centre line: same mid point, and a chord that fits the same circle
+        out = max(out, abs((f0 + b0) - (f1 + b1)) / 2, abs((f0 + b0) - (f2 + b2)) / 2, abs(math.hypot((f0 - b0) / 2, y) - P["R_w"]))
+    return out
 
 
 def seen_break(P, share, deg):
-    """True when the beams notice a wafer that broke at `share` of its radius from the centre, in direction deg."""
+    """True when the beams and the height sensor notice a wafer that broke at `share` of its radius from the centre, in direction deg."""
     return misfit(P, edges(P, share * P["R_w"], deg)) > MISFIT_MAX
 
 
@@ -80,7 +90,8 @@ class Beams7(Beams):
         self.out = name if name not in self.dead and self.inside[name] is False else None
 
     def shape(self, name, broken):
-        """The rim points of a wafer that came out. Without working beams at that port nothing is measured."""
+        """The rim points of a wafer that came out. Without working beams at that port nothing is measured: the height sensor alone
+        gives two points, and they do not fix a circle."""
         if broken and name not in self.dead and self.inside[name] is False:
             self.damaged = name
 

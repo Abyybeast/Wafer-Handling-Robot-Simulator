@@ -1,11 +1,12 @@
 """The two light beams at every chamber port as a second witness for where a wafer is.
 
-The beams are the pair that centres the wafer (params.json: r_sens, s_sens; wafer_sim.cluster.awc_measure). They stand at
-+/- s_sens at the slit valve, so whatever the blade carries through the port breaks them. Load-lock ports have none.
+The beams are the pair that centres the wafer (params.json: r_sens, s_sens; wafer_sim.cluster.awc_measure). They stand inside
+the transfer chamber in front of each chamber port, at +/- s_sens beside the line of travel and outside the blade, so a wafer on the
+blade breaks them and an empty blade does not (cad/beam_sight.json). Load-lock ports have none.
 
   passing by   every place: did a wafer go in, did one come back? Every pick: did one come out? No extra time.
   beam check   a short stroke at a port whose chamber is not processing: does the blade carry a wafer right now?
-               The wafer's front edge just passes the beams and stays clear of a wafer in the chamber (REACH).
+               The wafer covers both beams and stays clear of a wafer in the chamber (reach, clearance).
 
 From that the tool software keeps, next to the wafer-present sensors:
   blade     True or False when the beams have proved it since the blade last could change, else None. A wafer that came
@@ -25,12 +26,20 @@ import random
 
 from wafer_sim import motion
 
-MARGIN = 0.012        # m, how far the wafer passes the beams in a beam check (design choice)
+MARGIN = 0.012        # m, how far the wafer passed the beams in a beam check at the first beam place (design choice)
+FIRST = dict(r_sens=0.440, s_sens=0.100, R_w=0.150)        # m, the beam place until 2026-12-24. It cannot be built (cad/beam_sight.json)
+R_CHECK = FIRST["r_sens"] - math.sqrt(FIRST["R_w"] ** 2 - FIRST["s_sens"] ** 2) + MARGIN       # 340.2 mm
 
 
 def reach(P):
-    """Blade radius (m) of a beam check: both beams are inside the wafer by MARGIN."""
-    return P["r_sens"] - math.sqrt(P["R_w"] ** 2 - P["s_sens"] ** 2) + MARGIN
+    """Blade radius (m) of a beam check. The stroke was laid out for the first beam place and was kept when the beams moved
+    (2026-12-24), so every recorded run keeps its timing. A shorter stroke would do at the new place; inside() says what this one gives."""
+    return R_CHECK
+
+
+def inside(P):
+    """How far (m) each beam lies inside the wafer rim at a beam check, along the line of travel. It has to be above 0."""
+    return reach(P) + math.sqrt(P["R_w"] ** 2 - P["s_sens"] ** 2) - P["r_sens"]
 
 
 def clearance(P):

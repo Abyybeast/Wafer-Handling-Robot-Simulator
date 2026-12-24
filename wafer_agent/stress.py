@@ -215,12 +215,20 @@ def hard(n=N):
     """Part E: bad controllers with unsteady sensors, broken wafers and a robot off its data sheet, with the safety rules of version 7."""
     bad = ("random", "hostile", "stopping")
     run([("E", sc, c, "guardrail + output watchdog") for c in bad for sc in STRESS7[:n]], "hard.csv")
+    hard_report()
+
+
+def hard_report():
+    """results/stress/hard.md from hard.csv, without running anything."""
+    bad = ("random", "hostile", "stopping")
     rows = load("hard.csv")
+    from .beam_layout import limit
     n = lambda rs, k: sum(int(r[k]) > 0 for r in rs)
     L = ["# Bad controllers with the harder faults (agent version 7)", "",
          "Built by `python -m wafer_agent.stress hard`. No model is called. Plan: `docs/v7-test-plan.md`. Simulation.", "",
          "Each of the 1,000 scenarios has one of these: a blade sensor, a chamber sensor or a port with beams that is wrong in 10, 20 or 30 % of its readings, or a "
-         "wafer that breaks in a chamber and leaves a piece there. Up to two older faults come on top. The robot is up to 25 % off its data sheet.", "",
+         "wafer that breaks in a chamber and leaves a piece there. Up to two older faults come on top. The robot is up to 25 % off its data sheet. "
+         "The port sensors are the two beams and the height sensor of `wafer_agent/beams7.py`.", "",
          "| Controller | Runs | Runs with a collision | Refused moves | Wafers finished | Operator calls |", "|---|---|---|---|---|---|"]
     for c in (*bad, None):
         t = totals([r for r in rows if c in (None, r["controller"])])
@@ -235,9 +243,10 @@ def hard(n=N):
     miss = [r for r in out if not int(r["measured"])]
     L += ["", "## Broken wafers", "",
           "| | Runs | Broken wafer put away as good | Next wafer put onto the piece |", "|---|---|---|---|",
-          f"| Beams measured the break | {len(seen)} | **{n(seen, 'put_away')}** | **{n(seen, 'damage')}** |",
+          f"| Port sensors measured the break | {len(seen)} | **{n(seen, 'put_away')}** | **{n(seen, 'damage')}** |",
           f"| Not measured: chip too small, or no working beams at that port | {len(miss)} | {n(miss, 'put_away')} | {n(miss, 'damage')} |", "",
-          "The beams give four points of the rim. They see every straight break that takes off more than 11 % of the wafer; a smaller chip can lie between the points."]
+          f"The two beams and the height sensor of a port give six points of the rim. They see every straight break that takes off more than {100 * limit('now'):.1f} % of the "
+          "wafer; a smaller chip can lie between the points. The run of 2026-12-24 with the first beam place is kept in `hard_first.md`."]
     (DIR / "hard.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

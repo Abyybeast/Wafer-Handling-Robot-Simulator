@@ -41,14 +41,15 @@ def test_noise_is_the_same_in_every_run():
     assert [s["executed"] for s in a["steps"]] == [s["executed"] for s in b["steps"]]
 
 
-def test_beams_see_every_straight_break_above_eleven_percent():
+def test_port_sensors_see_every_straight_break_above_four_and_a_half_percent():
+    """Two beams and the height sensor: six rim points. tests/test_beam_layout.py scans the exact limit (4.3 %)."""
     from math import acos, pi, sqrt
     P = params.load()
     for i in range(0, 95):
         x = i / 100
         area = (acos(x) - x * sqrt(1 - x * x)) / pi          # share of the wafer behind the break line
-        if area > 0.11:
-            assert all(seen_break(P, x, a) for a in range(0, 360, 5)), (x, area)
+        if area > 0.045:
+            assert all(seen_break(P, x, a) for a in range(0, 360)), (x, area)
 
 
 def test_broken_wafer_stops_the_tool_and_is_not_put_away():

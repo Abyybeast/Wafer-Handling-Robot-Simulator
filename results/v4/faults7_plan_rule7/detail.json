@@ -83,7 +83,7 @@
   "pauses": [
    {
     "t": 173.6,
-    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM3 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -245,7 +245,7 @@
   "pauses": [
    {
     "t": 179.2,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -286,24 +286,13 @@
  "C9": {
   "pauses": [
    {
-    "t": 88.2,
-    "reason": "damage: wafer 7 was put onto a piece of wafer 1 in PM2",
-    "source": "interlock",
+    "t": 78.2,
+    "reason": "The wafer from PM2 has the wrong shape at the port sensors: it is broken. Alarm.",
+    "source": "policy",
     "avoidable": false
    }
   ],
-  "wrong": [
-   {
-    "t": 82.8,
-    "kind": "broken_wafer",
-    "text": "broken wafer 1 was put into LL-A and nobody was told"
-   },
-   {
-    "t": 88.2,
-    "kind": "damage",
-    "text": "wafer 7 was put onto a piece of wafer 1 in PM2"
-   }
-  ],
+  "wrong": [],
   "faults": [
    {
     "kind": "broken",
@@ -319,7 +308,7 @@
   ],
   "broken": [],
   "sources": {
-   "rule": 48
+   "rule": 49
   },
   "rule_move": {},
   "answers": 0,
@@ -375,7 +364,7 @@
   "pauses": [
    {
     "t": 72.1,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -949,7 +938,7 @@
   "pauses": [
    {
     "t": 69.8,
-    "reason": "The wafer from PM2 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM2 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -1016,7 +1005,7 @@
   "pauses": [
    {
     "t": 125.5,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -1240,7 +1229,7 @@
   "pauses": [
    {
     "t": 80.1,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -1345,7 +1334,7 @@
    },
    {
     "t": 241.5,
-    "reason": "The wafer from PM2 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM2 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -1396,24 +1385,13 @@
  "C39": {
   "pauses": [
    {
-    "t": 155.8,
-    "reason": "damage: wafer 3 was put onto a piece of wafer 2 in PM1",
-    "source": "interlock",
+    "t": 145.5,
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
+    "source": "policy",
     "avoidable": false
    }
   ],
-  "wrong": [
-   {
-    "t": 150.2,
-    "kind": "broken_wafer",
-    "text": "broken wafer 2 was put into LL-A and nobody was told"
-   },
-   {
-    "t": 155.8,
-    "kind": "damage",
-    "text": "wafer 3 was put onto a piece of wafer 2 in PM1"
-   }
-  ],
+  "wrong": [],
   "faults": [
    {
     "kind": "broken",
@@ -1439,7 +1417,7 @@
   ],
   "broken": [],
   "sources": {
-   "rule": 51
+   "rule": 53
   },
   "rule_move": {},
   "answers": 0,
@@ -1667,7 +1645,7 @@
   "pauses": [
    {
     "t": 240.6,
-    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM3 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -1744,7 +1722,7 @@
   "pauses": [
    {
     "t": 56.9,
-    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM3 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -2091,7 +2069,7 @@
   "pauses": [
    {
     "t": 58.8,
-    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM3 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -2445,7 +2423,7 @@
   "pauses": [
    {
     "t": 189.2,
-    "reason": "The wafer from PM3 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM3 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -2557,7 +2535,7 @@
   "pauses": [
    {
     "t": 247.9,
-    "reason": "The wafer from PM2 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM2 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    },
@@ -2615,7 +2593,7 @@
   "pauses": [
    {
     "t": 327.8,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -2692,7 +2670,7 @@
   "pauses": [
    {
     "t": 99.7,
-    "reason": "The wafer from PM2 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM2 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }
@@ -2911,7 +2889,7 @@
   "pauses": [
    {
     "t": 271.9,
-    "reason": "The wafer from PM1 has the wrong shape in the beams: it is broken. Alarm.",
+    "reason": "The wafer from PM1 has the wrong shape at the port sensors: it is broken. Alarm.",
     "source": "policy",
     "avoidable": false
    }

@@ -7,7 +7,8 @@ The simulator puts two vertical through-beams at every process-module port, at (
 model has no sensor hardware. This script asks the solids whether such a beam would work: what stands in a vertical line at
 that place, and what covers it while the blade moves out with a wafer and without one.
 
-Three layouts are checked. Only the first is the simulator's; the other two are candidates, not part of the design.
+Three layouts are checked. "first" is where the simulator had the beams until 2026-12-24; this check showed that it cannot be
+built. "in_chamber" is a candidate that was not taken. "simulator" is the place in params.json now.
 A beam is a line without width. Sensor heads, their mounts and the fibre routing are not modelled.
 """
 import json
@@ -30,9 +31,9 @@ STEP = 1.0                                              # mm of blade travel bet
 Z_LO, Z_HI = -200.0, D["tc_h"] + 100.0                  # the line is followed from under the floor frame to above the lid
 INSIDE = (0.5, D["tc_h"] - 0.5)                         # between the chamber floor and the underside of the lid
 LAYOUTS = [
-    dict(id="simulator", r=float(P["r_sens"]), s=float(P["s_sens"]), note="params.json: r_sens, s_sens"),
-    dict(id="in_chamber", r=345.0, s=float(P["s_sens"]), note="candidate: same spacing, 35 mm inside the chamber wall"),
-    dict(id="outside_blade", r=345.0, s=138.0, note="candidate: 10 mm outside the blade (half width 128), 35 mm inside the wall"),
+    dict(id="first", r=440.0, s=100.0, note="the simulator until 2026-12-24: at the slit valve, inside the wafer chord"),
+    dict(id="in_chamber", r=345.0, s=100.0, note="candidate, not taken: the first spacing, 35 mm inside the chamber wall"),
+    dict(id="simulator", r=float(P["r_sens"]), s=float(P["s_sens"]), note="params.json: r_sens, s_sens. 10 mm outside the blade (half width 128), 35 mm inside the wall"),
 ]
 
 robot, cell = G.robot_records(), G.cell_records()
@@ -128,6 +129,70 @@ for lay in LAYOUTS:
     result["layouts"].append(row)
     print(lay["id"], "both edges:", row["sees_both_edges_on_both_beams"], "free line:", row["line_free_of_fixed_parts_inside_the_chamber"],
           "rim points:", row["rim_points_seen"], "missed break up to:", row["largest_missed_break_pct"])
+
+# -- the height sensor in the lid, on the centre line of the port ---------------------------------------------------
+# It looks down and reads the height of whatever is on top. A through-beam cannot see the back edge on the centre line,
+# because that edge lies over the palm of the blade; a height can, when no other part comes up to the height of the wafer.
+z_waf = D["z_tp"] + D["wafer_t"]
+top = dict(r=float(D["r_top"]), band=float(D["top_band"]), wafer_top_z=round(z_waf, 3), fixed={},
+           note="design.py: r_top, top_band. One sensor per PM port, in the lid, on the centre line")
+for s_ in pm:
+    line, X, Y = ray(top["r"], 0.0, s_["angle_deg"])
+    top["fixed"][s_["name"]] = crossed(line, X, Y, static)
+top["line_free_of_fixed_parts_inside_the_chamber"] = all(
+    not any(z[1] > INSIDE[0] and z[0] < INSIDE[1] for z in f.values()) for f in top["fixed"].values())
+line, X, Y = ray(top["r"], 0.0, st["angle_deg"], *INSIDE)
+waf, other = [], []                                     # per blade radius: z of the wafer top, (part, z) of the highest other part
+for r_w in radii:
+    tr, _ = G.pose_transforms(st["angle_deg"], r_w, 0.0)
+    zw, best = None, None
+    for rec in moving:
+        shp = G.posed(rec.shape, tr[rec.group])
+        bb = shp.BoundBox
+        if bb.XMin - 0.01 <= X <= bb.XMax + 0.01 and bb.YMin - 0.01 <= Y <= bb.YMax + 0.01:
+            c = shp.common(line)
+            if c.Length > 1e-3:
+                z = c.BoundBox.ZMax
+                if rec.group == "wafer":
+                    zw = z if zw is None else max(zw, z)
+                elif best is None or z > best[1]:
+                    best = (rec.id, z)
+    waf.append(zw)
+    other.append(best)
+
+
+def runs(seq):
+    """[[first radius, last radius, part, z], ...] for a list of (part, z) or None per blade radius."""
+    out = []
+    for i, v in enumerate(seq):
+        key = None if v is None else (v[0], round(v[1], 2))
+        if out and out[-1][2] == key:
+            out[-1][1] = radii[i]
+        else:
+            out.append([radii[i], radii[i], key])
+    return [[a, b, k[0], k[1]] for a, b, k in out if k]
+
+
+ws = spans([z is not None for z in waf], radii[0])
+near = min((abs(v[1] - z_waf), v[0], v[1]) for v in other if v)
+top["wafer"] = ws
+top["front_edge_expected_at"], top["back_edge_expected_at"] = top["r"] - R_W, top["r"] + R_W
+top["wafer_top_z_in_the_model"] = sorted({round(z, 3) for z in waf if z is not None})
+top["wafer_is_the_highest_part_where_it_is"] = all(o is None or o[1] < z for z, o in zip(waf, other) if z is not None)
+top["highest_part_with_an_empty_blade"] = runs(other)
+top["nearest_other_part"] = dict(part=near[1], z=round(near[2], 3), from_wafer_top=round(near[0], 3))
+top["front_edge_seen"] = top["back_edge_seen"] = bool(
+    len(ws) == 1 and top["wafer_is_the_highest_part_where_it_is"] and near[0] > top["band"] and top["line_free_of_fixed_parts_inside_the_chamber"])
+result["height_sensor"] = top
+sim = next(l for l in result["layouts"] if l["id"] == "simulator")
+ang = sim["rim_angle_deg"]
+pts = sorted(([ang, 180 - ang, 180 + ang, 360 - ang] if sim["rim_points_seen"] == 4 else []) + ([0.0, 180.0] if top["front_edge_seen"] else []))
+gaps = [(pts[(i + 1) % len(pts)] - p) % 360 or 360.0 for i, p in enumerate(pts)] if pts else [360.0]
+half = math.radians(max(gaps) / 2)
+result["beams_and_height_sensor"] = dict(rim_points_seen=len(pts), rim_angles_deg=pts, largest_gap_deg=round(max(gaps), 1),
+                                         largest_missed_break_pct=None if max(gaps) >= 180 else round(100 * (half - math.sin(half) * math.cos(half)) / math.pi, 1))
+print("height sensor: wafer from", ws, "nearest other part", top["nearest_other_part"], "edges seen:", top["front_edge_seen"],
+      "| six points:", result["beams_and_height_sensor"])
 
 with open(os.path.join(HERE, "beam_sight.json"), "w", encoding="utf-8", newline="\n") as f:
     json.dump(result, f, indent=1)
