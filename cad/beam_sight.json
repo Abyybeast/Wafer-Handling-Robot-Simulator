@@ -1,0 +1,622 @@
+{
+ "units": "mm",
+ "step_mm": 1.0,
+ "wafer_radius": 150.0,
+ "layouts": [
+  {
+   "id": "first",
+   "r": 440.0,
+   "s": 100.0,
+   "note": "the simulator until 2026-12-24: at the slit valve, inside the wafer chord",
+   "rim_angle_deg": 41.8,
+   "half_chord": 111.8,
+   "fixed": {
+    "PM1 +s": {
+     "PM1/valve_body": [
+      140.0,
+      158.0
+     ],
+     "PM1/valve_gate": [
+      2.0,
+      76.0
+     ],
+     "PM1/valve_bonnet": [
+      -2.0,
+      0.0
+     ]
+    },
+    "PM1 -s": {
+     "PM1/valve_body": [
+      140.0,
+      158.0
+     ],
+     "PM1/valve_gate": [
+      2.0,
+      76.0
+     ],
+     "PM1/valve_bonnet": [
+      -2.0,
+      0.0
+     ]
+    },
+    "PM2 +s": {
+     "PM2/valve_body": [
+      140.0,
+      158.0
+     ],
+     "PM2/valve_gate": [
+      2.0,
+      76.0
+     ],
+     "PM2/valve_bonnet": [
+      -2.0,
+      0.0
+     ]
+    },
+    "PM2 -s": {
+     "PM2/valve_body": [
+      140.0,
+      158.0
+     ],
+     "PM2/valve_gate": [
+      2.0,
+      76.0
+     ],
+     "PM2/valve_bonnet": [
+      -2.0,
+      0.0
+     ]
+    },
+    "PM3 +s": {
+     "PM3/valve_body": [
+      140.0,
+      158.0
+     ],
+     "PM3/valve_gate": [
+      2.0,
+      76.0
+     ],
+     "PM3/valve_bonnet": [
+      -2.0,
+      0.0
+     ]
+    },
+    "PM3 -s": {
+     "PM3/valve_body": [
+      140.0,
+      158.0
+     ],
+     "PM3/valve_gate": [
+      2.0,
+      76.0
+     ],
+     "PM3/valve_bonnet": [
+      -2.0,
+      0.0
+     ]
+    }
+   },
+   "beams": {
+    "+s": {
+     "wafer": [
+      [
+       329.0,
+       551.0
+      ]
+     ],
+     "parts": {
+      "blade": [
+       [
+        351.0,
+        665.0
+       ]
+      ]
+     },
+     "front_edge_seen": true,
+     "back_edge_seen": false,
+     "front_edge_expected_at": 328.2,
+     "back_edge_expected_at": 551.8,
+     "clear_travel_after_back_edge": 0.0,
+     "covered_with_empty_blade": [
+      [
+       351.0,
+       665.0
+      ]
+     ]
+    },
+    "-s": {
+     "wafer": [
+      [
+       329.0,
+       551.0
+      ]
+     ],
+     "parts": {
+      "blade": [
+       [
+        351.0,
+        665.0
+       ]
+      ]
+     },
+     "front_edge_seen": true,
+     "back_edge_seen": false,
+     "front_edge_expected_at": 328.2,
+     "back_edge_expected_at": 551.8,
+     "clear_travel_after_back_edge": 0.0,
+     "covered_with_empty_blade": [
+      [
+       351.0,
+       665.0
+      ]
+     ]
+    }
+   },
+   "sees_both_edges_on_both_beams": false,
+   "line_free_of_fixed_parts_inside_the_chamber": false,
+   "rim_points_seen": 2,
+   "largest_gap_deg": 276.4,
+   "largest_missed_break_pct": null
+  },
+  {
+   "id": "in_chamber",
+   "r": 345.0,
+   "s": 100.0,
+   "note": "candidate, not taken: the first spacing, 35 mm inside the chamber wall",
+   "rim_angle_deg": 41.8,
+   "half_chord": 111.8,
+   "fixed": {
+    "PM1 +s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM1 -s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM2 +s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM2 -s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM3 +s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM3 -s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    }
+   },
+   "beams": {
+    "+s": {
+     "wafer": [
+      [
+       234.0,
+       456.0
+      ]
+     ],
+     "parts": {
+      "blade": [
+       [
+        256.0,
+        570.0
+       ]
+      ],
+      "forearm": [
+       [
+        576.0,
+        680.0
+       ]
+      ]
+     },
+     "front_edge_seen": true,
+     "back_edge_seen": false,
+     "front_edge_expected_at": 233.2,
+     "back_edge_expected_at": 456.8,
+     "clear_travel_after_back_edge": 0.0,
+     "covered_with_empty_blade": [
+      [
+       256.0,
+       570.0
+      ],
+      [
+       576.0,
+       680.0
+      ]
+     ]
+    },
+    "-s": {
+     "wafer": [
+      [
+       234.0,
+       456.0
+      ]
+     ],
+     "parts": {
+      "blade": [
+       [
+        256.0,
+        570.0
+       ]
+      ]
+     },
+     "front_edge_seen": true,
+     "back_edge_seen": false,
+     "front_edge_expected_at": 233.2,
+     "back_edge_expected_at": 456.8,
+     "clear_travel_after_back_edge": 0.0,
+     "covered_with_empty_blade": [
+      [
+       256.0,
+       570.0
+      ]
+     ]
+    }
+   },
+   "sees_both_edges_on_both_beams": false,
+   "line_free_of_fixed_parts_inside_the_chamber": true,
+   "rim_points_seen": 2,
+   "largest_gap_deg": 276.4,
+   "largest_missed_break_pct": null
+  },
+  {
+   "id": "simulator",
+   "r": 345.0,
+   "s": 138.0,
+   "note": "params.json: r_sens, s_sens. 10 mm outside the blade (half width 128), 35 mm inside the wall",
+   "rim_angle_deg": 66.9,
+   "half_chord": 58.8,
+   "fixed": {
+    "PM1 +s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM1 -s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM2 +s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM2 -s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM3 +s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    },
+    "PM3 -s": {
+     "tc_body": [
+      -30.0,
+      0.0
+     ],
+     "tc_lid": [
+      200.0,
+      230.0
+     ],
+     "tc_frame": [
+      -110.0,
+      -30.0
+     ]
+    }
+   },
+   "beams": {
+    "+s": {
+     "wafer": [
+      [
+       287.0,
+       403.0
+      ]
+     ],
+     "parts": {
+      "forearm": [
+       [
+        642.0,
+        680.0
+       ]
+      ]
+     },
+     "front_edge_seen": true,
+     "back_edge_seen": true,
+     "front_edge_expected_at": 286.2,
+     "back_edge_expected_at": 403.8,
+     "clear_travel_after_back_edge": 238.0,
+     "covered_with_empty_blade": [
+      [
+       642.0,
+       680.0
+      ]
+     ]
+    },
+    "-s": {
+     "wafer": [
+      [
+       287.0,
+       403.0
+      ]
+     ],
+     "parts": {},
+     "front_edge_seen": true,
+     "back_edge_seen": true,
+     "front_edge_expected_at": 286.2,
+     "back_edge_expected_at": 403.8,
+     "clear_travel_after_back_edge": null,
+     "covered_with_empty_blade": []
+    }
+   },
+   "sees_both_edges_on_both_beams": true,
+   "line_free_of_fixed_parts_inside_the_chamber": true,
+   "rim_points_seen": 4,
+   "largest_gap_deg": 133.9,
+   "largest_missed_break_pct": 25.7
+  }
+ ],
+ "blade": {
+  "half_width": 128.0,
+  "tine_inner": 97.0,
+  "tine_tip_x": 90.0,
+  "palm_front_x": -95.0,
+  "palm_back_x": -225.0
+ },
+ "height_sensor": {
+  "r": 365.0,
+  "band": 0.5,
+  "wafer_top_z": 110.775,
+  "fixed": {
+   "PM1": {
+    "tc_body": [
+     -30.0,
+     0.0
+    ],
+    "tc_lid": [
+     200.0,
+     230.0
+    ],
+    "tc_frame": [
+     -110.0,
+     -30.0
+    ]
+   },
+   "PM2": {
+    "tc_body": [
+     -30.0,
+     0.0
+    ],
+    "tc_lid": [
+     200.0,
+     230.0
+    ],
+    "tc_frame": [
+     -110.0,
+     -30.0
+    ]
+   },
+   "PM3": {
+    "tc_body": [
+     -30.0,
+     0.0
+    ],
+    "tc_lid": [
+     200.0,
+     230.0
+    ],
+    "tc_frame": [
+     -110.0,
+     -30.0
+    ]
+   }
+  },
+  "note": "design.py: r_top, top_band. One sensor per PM port, in the lid, on the centre line",
+  "line_free_of_fixed_parts_inside_the_chamber": true,
+  "wafer": [
+   [
+    215.0,
+    514.0
+   ]
+  ],
+  "front_edge_expected_at": 215.0,
+  "back_edge_expected_at": 515.0,
+  "wafer_top_z_in_the_model": [
+   110.775
+  ],
+  "wafer_is_the_highest_part_where_it_is": true,
+  "highest_part_with_an_empty_blade": [
+   [
+    460.0,
+    460.0,
+    "blade",
+    108.8
+   ],
+   [
+    461.0,
+    490.0,
+    "blade",
+    109.0
+   ],
+   [
+    491.0,
+    491.0,
+    "pad1",
+    109.7
+   ],
+   [
+    492.0,
+    498.0,
+    "pad1",
+    110.0
+   ],
+   [
+    499.0,
+    499.0,
+    "pad1",
+    109.7
+   ],
+   [
+    500.0,
+    530.0,
+    "blade",
+    109.0
+   ],
+   [
+    531.0,
+    579.0,
+    "clamp",
+    112.0
+   ],
+   [
+    580.0,
+    589.0,
+    "blade",
+    109.0
+   ],
+   [
+    590.0,
+    590.0,
+    "blade",
+    108.8
+   ],
+   [
+    591.0,
+    599.0,
+    "fa_cover",
+    101.0
+   ]
+  ],
+  "nearest_other_part": {
+   "part": "pad1",
+   "z": 110.0,
+   "from_wafer_top": 0.775
+  },
+  "front_edge_seen": true,
+  "back_edge_seen": true
+ },
+ "beams_and_height_sensor": {
+  "rim_points_seen": 6,
+  "rim_angles_deg": [
+   0.0,
+   66.9,
+   113.1,
+   180.0,
+   246.9,
+   293.1
+  ],
+  "largest_gap_deg": 66.9,
+  "largest_missed_break_pct": 3.9
+ }
+}

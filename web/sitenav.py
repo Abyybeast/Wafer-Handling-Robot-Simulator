@@ -10,6 +10,8 @@ REPO_URL = "https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator"
 PAGES = [
     ("start", "index.html", "Start"),
     ("story", "agent.html#story", "Guided story"),
+    ("play", "agent.html#play", "You decide"),
+    ("break", "agent.html#break", "Break it yourself"),
     ("replay", "agent.html", "Replay"),
     ("showcase", "showcase.html", "3D showcase"),
     ("sim", "sim.html", "Physics simulator"),

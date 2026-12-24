@@ -8,7 +8,8 @@ MAX_ASKS = 3          # proposals per step before the guardrail gives up and pau
 STALL_STEPS = 12      # decisions without a wafer transfer while no chamber is processing
 
 
-def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
+def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None, guard=True, watch_output=True):
+    """guard=False and watch_output=False switch a safety layer off, for the stress test (stress.py) only."""
     steps = []
     stall = 0
     rules_first = getattr(policy, "rules_first", False)     # agent version 3 on: guardrail hard rules before G6
@@ -29,7 +30,7 @@ def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
                 env.think(decision["think_s"])
                 now = env.observe()             # the guardrail checks the state the robot would move in
                 env.t_decide = asked
-            verdict = guardrail.check(now, actions, decision, rules_first=rules_first)
+            verdict = guardrail.check(now, actions, decision, rules_first=rules_first) if guard else guardrail.Verdict("allow")
             if verdict.kind != "block":
                 break
             feedback.append(dict(action=decision.get("action"), rule=verdict.rule, reason=verdict.reason))
@@ -54,6 +55,10 @@ def run_episode(env, policy, max_steps=MAX_STEPS, on_step=None):
             env._read()
             env.last_result = result
             stall = 0
+        elif watch_output and env.no_chamber_left():
+            result = env.operator_pause("watchdog: every chamber is out of use and new wafers are waiting", source="watchdog")
+            env._read()
+            env.last_result = result
         step = dict(i=len(steps), t0=round(t0, 2), t1=round(env.tool.t, 2), proposed=decision.get("action"),
                     executed=executed, reason=decision.get("reason", ""), confidence=decision.get("confidence"),
                     source=decision.get("source", policy.name), verdict=verdict.kind, rule=verdict.rule,

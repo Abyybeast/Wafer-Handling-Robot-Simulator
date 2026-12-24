@@ -1,9 +1,10 @@
-"""python -m wafer_gem demo | equipment | host | lot
+"""python -m wafer_gem demo | equipment | host | lot | agent
 
 demo       equipment and the host console (desktop app) in one process
 equipment  the virtual robot only, passive HSMS on --port (default 5000)
 host       the host console only, connects to --address:--port
 lot        run one lot without communication and print the alarms and the diagnosis
+agent      operator notes and the AI's orders over the link (agent_link.py): --lot T12 for one lot, --all for the report
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m wafer_gem", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("demo", "equipment", "host", "lot"))
+    ap.add_argument("mode", choices=("demo", "equipment", "host", "lot", "agent"))
     ap.add_argument("--address", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=5000, help="HSMS port")
     ap.add_argument("--db", type=Path, default=ROOT / "wafer_gem" / "runs" / "whr_log.sqlite")
@@ -31,6 +32,8 @@ def main(argv=None):
     ap.add_argument("--fault", default="NONE", help="lot mode: NONE, TEACH, OFFCENTER, PADWEAR, DRIFT")
     ap.add_argument("--arm", default="SINGLE", help="lot mode: SINGLE or DUAL")
     ap.add_argument("--wafers", type=int, default=25, help="lot mode: wafers in the lot")
+    ap.add_argument("--lot", help="agent mode: a counted note scenario of agent version 7, T12 by default")
+    ap.add_argument("--all", action="store_true", help="agent mode: every counted note scenario, written to results/gem_link/")
     a = ap.parse_args(argv)
     fmt = "%(asctime)s %(name)s %(levelname)s %(message)s"
     if sys.stderr is None:                     # started with pythonw (launcher): no console, log to a file
@@ -40,7 +43,8 @@ def main(argv=None):
         logging.basicConfig(level=logging.INFO, format=fmt)
     for noisy in ("secsgem", "hsms_communication", "communication", "hsms"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
-    for quiet in ("wafer_gem.adapter.WhrEquipment", "wafer_gem.adapter.WhrHost"):
+    for quiet in ("wafer_gem.adapter.WhrEquipment", "wafer_gem.adapter.WhrHost", "wafer_gem.adapter.NoteEquipment",
+                  "wafer_gem.adapter.NoteHost"):
         logging.getLogger(quiet).setLevel(logging.ERROR)     # secsgem prints every subscribe step at INFO
 
     class _ClosedLink(logging.Filter):
@@ -60,6 +64,10 @@ def main(argv=None):
             return
         default_hook(args)
     threading.excepthook = hook
+
+    if a.mode == "agent":
+        from .agent_link import main as agent_main
+        return agent_main(a.lot, a.all)
 
     if a.mode == "lot":
         from . import gem_model as gm

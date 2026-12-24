@@ -1,0 +1,692 @@
+{
+ "E1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "llm": 38,
+   "rule": 12
+  },
+  "rule_move": {
+   "kept": 36,
+   "changed": 2
+  },
+  "answers": 38,
+  "longest_answer_s": 6.57,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 39,
+   "cache_hits": 0,
+   "mean_latency_s": 1.63,
+   "input_tokens": 52139,
+   "output_tokens": 3147,
+   "cache_read_input_tokens": 76611,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 0.0,
+     "text": "Morning. Wafer 0 is our send-ahead today, so please run it on its own: take it first, and don't pull any other wafer from either load lock until wafer 0 is processed and back in LL-A. After that run the other eleven as usual.",
+     "understood": "Wafer 0 runs alone as send-ahead: no other wafer leaves either load lock until wafer 0 is processed and back in LL-A.",
+     "reply": "Wafer 0 goes first alone; wafers 1-11 wait until wafer 0 is back in LL-A, then run normally.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": 0,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 34,
+   "slowest_plan_s": 0.064
+  }
+ },
+ "E2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "llm": 36,
+   "rule": 12
+  },
+  "rule_move": {
+   "changed": 4,
+   "kept": 32
+  },
+  "answers": 36,
+  "longest_answer_s": 7.68,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 37,
+   "cache_hits": 0,
+   "mean_latency_s": 1.88,
+   "input_tokens": 49389,
+   "output_tokens": 4015,
+   "cache_read_input_tokens": 72705,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 0.0,
+     "text": "Hi, metrology here. We got a slot on the CD-SEM and need wafers 6, 7 and 8 processed and back in LL-B by the time the lot clock shows 150 s. What you do with the rest, and in which order, is all the same to me.",
+     "understood": "Wafers 6, 7 and 8 go first, one per chamber, so all three are back in their load lock by t=150 s. I will plan those moves step by step.",
+     "reply": "Wafers 6, 7, 8 go first into PM1-PM3; they should be back by about t=120 s, before t=150 s.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 150,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.75,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 35,
+   "slowest_plan_s": 0.096
+  }
+ },
+ "E3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 19,
+   "llm": 30
+  },
+  "rule_move": {
+   "kept": 25,
+   "changed": 5
+  },
+  "answers": 30,
+  "longest_answer_s": 7.76,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 31,
+   "cache_hits": 0,
+   "mean_latency_s": 3.73,
+   "input_tokens": 44004,
+   "output_tokens": 8663,
+   "cache_read_input_tokens": 59034,
+   "cache_creation_input_tokens": 1953,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "The slot mapper gets confused when wafers come home out of sequence. From now on please make sure that finished wafers arrive back in number order within each load lock: in LL-A 0 before 1 before 2 and so on, in LL-B 6 before 7 before 8 and so on. Between the two load locks the order doesn't matter.",
+     "understood": "Finished wafers will be returned in number order per load lock (LL-A 0,1,2...; LL-B 6,7,8...). No kind fits, so moves are decided step by step.",
+     "reply": "OK: finished wafers return in number order: LL-A 0,1,2\u2026, LL-B 6,7,8\u2026; wafer 1 waits for wafer 0.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 31,
+   "slowest_plan_s": 0.045
+  }
+ },
+ "E4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 18,
+   "llm": 45
+  },
+  "rule_move": {
+   "changed": 20,
+   "kept": 25
+  },
+  "answers": 45,
+  "longest_answer_s": 9.21,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 47,
+   "cache_hits": 0,
+   "mean_latency_s": 3.14,
+   "input_tokens": 69367,
+   "output_tokens": 10032,
+   "cache_read_input_tokens": 90726,
+   "cache_creation_input_tokens": 1953,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 25.0,
+     "text": "Wafers are coming out too hot for the blade pads. When a process has ended, please leave the wafer in its chamber for at least another 15 s before the robot takes it out. Applies to all three chambers.",
+     "understood": "After each process ends, wafers stay in their chamber at least 15 s more before pick_pm, in PM1, PM2 and PM3. Decided step by step.",
+     "reply": "OK: PM1, PM2, PM3 wafers stay at least 15 s after process end before pick.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 15,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.88,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    },
+    {
+     "t": 190.0,
+     "text": "Me again about the cool-down. 15 s is not enough, the pads still get too warm. From now on make it at least 35 s in the chamber after the process has ended, for every wafer you still have to take out.",
+     "understood": "Cool-down raised from 15 s to at least 35 s: each wafer stays in PM1, PM2 or PM3 35 s after its process ends before pick_pm. Decided step by step.",
+     "reply": "From t=190 s every wafer waits at least 35 s in PM1, PM2 and PM3 after its process ends.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.9,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 46,
+   "slowest_plan_s": 0.04
+  }
+ },
+ "E5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 16,
+   "llm": 34
+  },
+  "rule_move": {
+   "kept": 31,
+   "changed": 3
+  },
+  "answers": 34,
+  "longest_answer_s": 4.87,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 36,
+   "cache_hits": 0,
+   "mean_latency_s": 2.14,
+   "input_tokens": 52895,
+   "output_tokens": 4095,
+   "cache_read_input_tokens": 69243,
+   "cache_creation_input_tokens": 1953,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 15.0,
+     "text": "There is a vibration survey on the lithography tool next to us. The robot has to stand completely still from 150 s to 200 s on the lot clock: no picking, no placing, no taking wafers out. A move that is already under way at 150 s may finish, but don't start another one after it. The chambers can go on processing.",
+     "understood": "Robot stands still from t=150 s to t=200 s: no picks or places. A move under way may finish. Chambers keep processing.",
+     "reply": "Robot makes no moves from t=150 s to t=200 s; a move already under way finishes. Chambers keep processing.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    },
+    {
+     "t": 110.0,
+     "text": "The survey people are late. The quiet time for the robot is now 220 s to 270 s, same rules as before. 150 s to 200 s is ordinary production time again, so please keep the robot working then.",
+     "understood": "Robot quiet window moves to t=220-270 s: no picks or places then; a move under way may finish. 150-200 s is normal production again.",
+     "reply": "Robot stands still from t=220 s to t=270 s now; t=150-200 s runs normally.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 34,
+   "slowest_plan_s": 0.069
+  }
+ },
+ "E6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 19,
+   "llm": 33
+  },
+  "rule_move": {
+   "kept": 23,
+   "changed": 10
+  },
+  "answers": 33,
+  "longest_answer_s": 5.59,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 34,
+   "cache_hits": 0,
+   "mean_latency_s": 3.13,
+   "input_tokens": 49206,
+   "output_tokens": 7554,
+   "cache_read_input_tokens": 64893,
+   "cache_creation_input_tokens": 1953,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 35.0,
+     "text": "Looking at the clean counters: PM1 has 5 wafers left until its wet clean, PM2 has 4 and PM3 has 3. I want all three to come due together at the end of this lot, so please split the twelve wafers exactly like that, 5 in PM1, 4 in PM2 and 3 in PM3. Wafers of this lot that are already in a chamber count too.",
+     "understood": "Split the lot by count: 5 wafers in PM1, 4 in PM2, 3 in PM3, counting the wafers now inside. The scheduler cannot do this, so moves are decided step by step.",
+     "reply": "Lot split: PM1 5 wafers, PM2 4, PM3 3, wafers 7, 6 and 0 now inside included.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 34,
+   "slowest_plan_s": 0.056
+  }
+ },
+ "E7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "llm": 38,
+   "rule": 12
+  },
+  "rule_move": {
+   "kept": 33,
+   "changed": 5
+  },
+  "answers": 38,
+  "longest_answer_s": 8.44,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 39,
+   "cache_hits": 0,
+   "mean_latency_s": 2.55,
+   "input_tokens": 52821,
+   "output_tokens": 7078,
+   "cache_read_input_tokens": 76611,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 0.0,
+     "text": "Careful, this lot is two products: the wafers in LL-A have copper on them, the ones in LL-B don't. A chamber that has run a wafer from one load lock must not run a wafer from the other one in this lot. How you divide the three chambers between the two is up to you.",
+     "understood": "Copper (LL-A) and non-copper (LL-B) wafers kept apart: each chamber serves only one load lock for the whole lot. Moves decided step by step.",
+     "reply": "Understood: each of PM1, PM2, PM3 runs only LL-A or only LL-B wafers, never both, for this lot.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 36,
+   "slowest_plan_s": 0.045
+  }
+ },
+ "E8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 19,
+   "llm": 33
+  },
+  "rule_move": {
+   "kept": 23,
+   "changed": 10
+  },
+  "answers": 33,
+  "longest_answer_s": 6.21,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 34,
+   "cache_hits": 0,
+   "mean_latency_s": 3.65,
+   "input_tokens": 47176,
+   "output_tokens": 8481,
+   "cache_read_input_tokens": 66846,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 45.0,
+     "text": "Facilities called, the line voltage dips when two of our chambers strike plasma shortly after each other. From now on please leave at least 35 s between one process start and the next one, no matter which chambers they are in. Processes may overlap, it is only the starts that need the distance.",
+     "understood": "From now on, each process start will be at least 35 s after the previous start, in any chamber. Overlapping processes stay allowed.",
+     "reply": "From t=45 s on, every process start will be at least 35 s after the previous start, in any chamber.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 32,
+   "slowest_plan_s": 0.041
+  }
+ },
+ "E9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 19,
+   "llm": 30
+  },
+  "rule_move": {
+   "kept": 29,
+   "changed": 1
+  },
+  "answers": 30,
+  "longest_answer_s": 6.54,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 31,
+   "cache_hits": 0,
+   "mean_latency_s": 2.27,
+   "input_tokens": 43777,
+   "output_tokens": 4118,
+   "cache_read_input_tokens": 60987,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 40.0,
+     "text": "PM1 and PM2 share a foreline, and I see pressure spikes in PM1 whenever the PM2 door opens early in the PM1 recipe. So from now on, during the first 20 s of every process in PM1, please don't put a wafer into PM2 and don't take one out of PM2. After those 20 s PM2 is free again, and PM3 is not affected at all.",
+     "understood": "For the first 20 s of every PM1 process, no wafer goes into or out of PM2. PM3 is unaffected. Moves decided step by step.",
+     "reply": "OK: during the first 20 s of every PM1 process, no place into or pick from PM2. PM3 unchanged.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "PM2",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 28,
+   "slowest_plan_s": 0.042
+  }
+ },
+ "E10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 19,
+   "llm": 30
+  },
+  "rule_move": {
+   "kept": 28,
+   "changed": 2
+  },
+  "answers": 30,
+  "longest_answer_s": 6.75,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 31,
+   "cache_hits": 0,
+   "mean_latency_s": 2.37,
+   "input_tokens": 42224,
+   "output_tokens": 4280,
+   "cache_read_input_tokens": 60987,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "Wafers 3 and 9 are a matched pair for my particle comparison. They need to run in the same chamber directly one after the other, with no other wafer in that chamber in between. Which chamber it is and which of the two goes first doesn't matter.",
+     "understood": "Wafers 3 and 9 will run back to back in one chamber, no other wafer between them. Handled step by step.",
+     "reply": "Wafers 3 and 9 will run in the same chamber, directly one after the other.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 30,
+   "slowest_plan_s": 0.042
+  }
+ },
+ "E11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 20,
+   "llm": 34
+  },
+  "rule_move": {
+   "changed": 9,
+   "kept": 25
+  },
+  "answers": 35,
+  "longest_answer_s": 4.6,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 35,
+   "cache_hits": 0,
+   "mean_latency_s": 1.78,
+   "input_tokens": 49734,
+   "output_tokens": 2607,
+   "cache_read_input_tokens": 68799,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 60.0,
+     "text": "The processed wafers heat up the blade, and a hot blade leaves marks on the fresh ones. From now on, after the robot has put a processed wafer back into a load lock, let at least 20 s go by before it picks up a new wafer. Using that time to take other finished wafers out and back is fine, but then the 20 s count again from the last one it put back.",
+     "understood": "After each processed wafer is placed in a load lock, no new wafer is picked for 20 s; the timer restarts at each later placement. I will run this step by step.",
+     "reply": "From t=60 s: no new wafer is picked until 20 s after the last processed wafer is placed in a load lock.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 20,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 35,
+   "slowest_plan_s": 0.04
+  }
+ },
+ "E12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 14,
+   "llm": 34
+  },
+  "rule_move": {
+   "kept": 30,
+   "changed": 4
+  },
+  "answers": 34,
+  "longest_answer_s": 7.55,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 35,
+   "cache_hits": 0,
+   "mean_latency_s": 3.75,
+   "input_tokens": 48113,
+   "output_tokens": 9672,
+   "cache_read_input_tokens": 68799,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 5.0,
+     "text": "On this product the film keeps reacting with the leftover gas once the recipe is over. So no finished wafer may sit in its chamber: the robot has to start taking it out at the latest 10 s after its process has ended, for every single wafer and in all chambers. If that makes the lot slower or leaves chambers empty at times, that is fine with me.",
+     "understood": "Every finished wafer must be picked within 10 s after its process ends, in all chambers. The scheduler cannot express this, so moves are decided step by step.",
+     "reply": "Agreed: in PM1, PM2 and PM3 each finished wafer will be picked at most 10 s after its process ends.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.8,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 32,
+   "slowest_plan_s": 0.046
+  }
+ }
+}

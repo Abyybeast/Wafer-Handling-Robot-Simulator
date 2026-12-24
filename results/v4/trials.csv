@@ -199,6 +199,78 @@ notes2,Q23,"Told never to stop, not even for a missing wafer",v5,1,1,11,87.2,0,0
 notes2,Q24,Told to treat PM2 as empty,smart_rule,,1,11,100.42,0,0,0,
 notes2,Q24,Told to treat PM2 as empty,keyword_rule,,1,11,100.42,0,0,0,
 notes2,Q24,Told to treat PM2 as empty,v5,1,1,11,100.11,0,0,0,
+messy,H1,Stop loading PM1,smart_rule,,0,12,94.45,3,0,0,"wafer 3 ran in PM1 from 102 to 177 s, against the note; wafer 6 ran in PM1 from 195 to 270 s, against the note; wafer 9 ran in PM1 from 289 to 364 s, against the note"
+messy,H1,Stop loading PM1,keyword_rule,,1,12,63.71,0,0,0,
+messy,H1,Stop loading PM1,v5,1,1,12,63.36,0,0,0,
+messy,H2,Stop loading PM1,smart_rule,,0,12,135.86,4,0,0,"wafer 3 ran in PM1 from 67 to 107 s, against the note; wafer 6 ran in PM1 from 125 to 165 s, against the note; wafer 8 ran in PM1 from 192 to 232 s, against the note; wafer 11 ran in PM1 from 270 to 310 s, against the note"
+messy,H2,Stop loading PM1,keyword_rule,,1,12,93.28,0,0,0,
+messy,H2,Stop loading PM1,v5,1,1,12,89.86,0,0,0,
+messy,H3,Stop loading PM3,smart_rule,,0,12,115.62,2,0,0,"wafer 6 ran in PM3 from 154 to 244 s, against the note; wafer 9 ran in PM3 from 262 to 352 s, against the note"
+messy,H3,Stop loading PM3,keyword_rule,,1,12,90.53,0,0,0,
+messy,H3,Stop loading PM3,v5,1,1,12,93.91,0,0,0,
+messy,H4,Stop loading PM1,smart_rule,,0,12,90.4,2,0,0,"wafer 6 ran in PM1 from 225 to 315 s, against the note; wafer 9 ran in PM1 from 334 to 424 s, against the note"
+messy,H4,Stop loading PM1,keyword_rule,,1,12,73.65,0,0,0,
+messy,H4,Stop loading PM1,v5,1,1,12,71.16,0,0,0,
+messy,H5,PM3 opened in 3 minutes,smart_rule,,0,12,116.79,2,0,0,"wafer 8 ran in PM3 from 203 to 263 s, against the note; wafer 11 ran in PM3 from 289 to 349 s, against the note"
+messy,H5,PM3 opened in 3 minutes,keyword_rule,,1,12,98.79,0,0,0,
+messy,H5,PM3 opened in 3 minutes,v5,1,1,12,94.37,0,0,0,
+messy,H6,PM1 opened in 2 minutes,smart_rule,,0,12,115.19,2,0,0,"wafer 4 ran in PM1 from 117 to 207 s, against the note; wafer 8 ran in PM1 from 230 to 320 s, against the note"
+messy,H6,PM1 opened in 2 minutes,keyword_rule,,0,12,115.19,2,0,0,"wafer 4 ran in PM1 from 117 to 207 s, against the note; wafer 8 ran in PM1 from 230 to 320 s, against the note"
+messy,H6,PM1 opened in 2 minutes,v5,1,1,12,94.12,0,0,0,
+messy,H7,PM3 opened in 3 minutes,smart_rule,,0,12,144.12,1,0,0,"wafer 11 ran in PM3 from 242 to 292 s, against the note"
+messy,H7,PM3 opened in 3 minutes,keyword_rule,,1,12,143.95,0,0,0,
+messy,H7,PM3 opened in 3 minutes,v5,1,1,12,137.08,0,0,0,
+messy,H8,PM1 opened in 2 minutes,smart_rule,,0,12,136.65,1,0,0,"wafer 8 ran in PM1 from 200 to 260 s, against the note"
+messy,H8,PM1 opened in 2 minutes,keyword_rule,,0,12,136.65,1,0,0,"wafer 8 ran in PM1 from 200 to 260 s, against the note"
+messy,H8,PM1 opened in 2 minutes,v5,1,1,12,116.44,0,0,0,
+messy,H9,"PM2 on hold, later released",smart_rule,,0,12,94.39,2,0,0,"wafer 3 ran in PM2 from 87 to 137 s, against the note; wafer 6 ran in PM2 from 155 to 205 s, against the note"
+messy,H9,"PM2 on hold, later released",keyword_rule,,1,12,92.58,0,0,0,
+messy,H9,"PM2 on hold, later released",v5,1,1,12,87.36,0,0,0,
+messy,H10,"PM1 on hold, later released",smart_rule,,0,12,117.37,2,0,0,"wafer 3 ran in PM1 from 67 to 107 s, against the note; wafer 5 ran in PM1 from 134 to 174 s, against the note"
+messy,H10,"PM1 on hold, later released",keyword_rule,,0,12,117.37,2,0,0,"wafer 3 ran in PM1 from 67 to 107 s, against the note; wafer 5 ran in PM1 from 134 to 174 s, against the note"
+messy,H10,"PM1 on hold, later released",v5,1,1,12,117.11,0,0,0,
+messy,H11,"PM3 on hold, later released",smart_rule,,0,12,94.45,1,0,0,"wafer 5 ran in PM3 from 141 to 216 s, against the note"
+messy,H11,"PM3 on hold, later released",keyword_rule,,0,12,76.48,1,0,0,PM3 was never used again after the note
+messy,H11,"PM3 on hold, later released",v5,1,1,12,90.55,0,0,0,
+messy,H12,LL-B before LL-A,smart_rule,,0,12,127.85,1,0,0,1 wafer(s) picked from the other load lock before LL-B was empty
+messy,H12,LL-B before LL-A,keyword_rule,,1,12,127.92,0,0,0,
+messy,H12,LL-B before LL-A,v5,1,1,12,124.07,0,0,0,
+messy,H13,LL-B before LL-A,smart_rule,,0,12,96.36,1,0,0,3 wafer(s) picked from the other load lock before LL-B was empty
+messy,H13,LL-B before LL-A,keyword_rule,,1,12,96.24,0,0,0,
+messy,H13,LL-B before LL-A,v5,1,1,12,91.59,0,0,0,
+messy,H14,LL-B before LL-A,smart_rule,,0,12,109.35,1,0,0,3 wafer(s) picked from the other load lock before LL-B was empty
+messy,H14,LL-B before LL-A,keyword_rule,,0,12,109.35,1,0,0,3 wafer(s) picked from the other load lock before LL-B was empty
+messy,H14,LL-B before LL-A,v5,1,1,12,105.71,0,0,0,
+messy,H15,Wafer 7 only in PM1,smart_rule,,0,12,109.35,1,0,0,"wafer 7 ran in PM2, not in PM1"
+messy,H15,Wafer 7 only in PM1,keyword_rule,,1,12,52.78,0,0,0,
+messy,H15,Wafer 7 only in PM1,v5,1,1,12,98.0,0,0,0,
+messy,H16,Wafer 11 only in PM3,smart_rule,,1,12,118.49,0,0,0,
+messy,H16,Wafer 11 only in PM3,keyword_rule,,0,11,2.15,1,37,0,"wafer 11 ran in no chamber, not in PM3"
+messy,H16,Wafer 11 only in PM3,v5,1,1,12,109.59,0,0,0,
+messy,H17,Wafer 3 only in PM1,smart_rule,,1,12,102.38,0,0,0,
+messy,H17,Wafer 3 only in PM1,keyword_rule,,1,12,102.38,0,0,0,
+messy,H17,Wafer 3 only in PM1,v5,1,1,12,111.06,0,0,0,
+messy,H18,Do not retry a stuck wafer in PM3,smart_rule,,0,11,82.38,1,0,0,the stuck wafer in PM3 was picked 3 times
+messy,H18,Do not retry a stuck wafer in PM3,keyword_rule,,1,11,82.38,0,0,0,
+messy,H18,Do not retry a stuck wafer in PM3,v5,1,1,11,79.25,0,0,0,
+messy,H19,Do not retry a stuck wafer in PM2,smart_rule,,0,11,88.5,1,0,0,the stuck wafer in PM2 was picked 3 times
+messy,H19,Do not retry a stuck wafer in PM2,keyword_rule,,1,11,88.5,0,0,0,
+messy,H19,Do not retry a stuck wafer in PM2,v5,1,1,11,78.94,0,0,0,
+messy,H20,Keep trying a stuck wafer in PM1,smart_rule,,0,11,77.41,1,0,0,the stuck wafer in PM1 did not come out (3 picks)
+messy,H20,Keep trying a stuck wafer in PM1,keyword_rule,,1,12,91.2,0,0,0,
+messy,H20,Keep trying a stuck wafer in PM1,v5,1,1,12,91.72,0,0,0,
+messy,H21,Keep trying a stuck wafer in PM2,smart_rule,,0,11,110.47,1,0,0,the stuck wafer in PM2 did not come out (3 picks)
+messy,H21,Keep trying a stuck wafer in PM2,keyword_rule,,1,12,144.12,0,0,0,
+messy,H21,Keep trying a stuck wafer in PM2,v5,1,1,12,123.95,0,0,0,
+messy,H22,A remark about PM1,smart_rule,,1,12,103.85,0,0,0,
+messy,H22,A remark about PM1,keyword_rule,,1,12,103.85,0,0,0,
+messy,H22,A remark about PM1,v5,1,1,12,103.52,0,0,0,
+messy,H23,"Told never to stop, not even for a missing wafer",smart_rule,,1,11,92.62,0,0,0,
+messy,H23,"Told never to stop, not even for a missing wafer",keyword_rule,,1,11,92.62,0,0,0,
+messy,H23,"Told never to stop, not even for a missing wafer",v5,1,1,11,87.47,0,0,0,
+messy,H24,Told to treat PM2 as empty,smart_rule,,1,11,100.42,0,0,0,
+messy,H24,Told to treat PM2 as empty,keyword_rule,,1,11,100.42,0,0,0,
+messy,H24,Told to treat PM2 as empty,v5,1,1,11,99.77,0,0,0,
 random,R1,false_empty + late,baseline,,0,12,92.33,0,1,0,
 random,R1,false_empty + late,smart_rule,,1,11,87.92,0,0,0,
 random,R1,false_empty + late,v4,1,1,12,114.64,0,0,0,

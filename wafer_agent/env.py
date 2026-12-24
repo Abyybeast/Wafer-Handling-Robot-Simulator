@@ -16,16 +16,35 @@ Faults (wafer_agent.faults.Fault), each tied to the n-th process run of one PM:
   misread_blade  after the pick, the blade sensor reads empty for `count` readings
   false_empty    during the process, the PM sensor reads empty for `count` readings
   false_present  after the pick, the PM sensor reads present for `count` readings
+Four more kinds, added after all rules and prompts were frozen, to test what nobody prepared for:
+  drift          from this process on, each process in the PM takes (factor - 1) x the recipe time longer than the last
+  flicker        during the process, every second reading of the PM sensor is wrong, over `count` readings
+  blade_present  after the place, the blade sensor is wrong (reads present) for `count` readings
+  place_fail     the wafer stays on the blade for `count` place attempts
+Two for the port beams, which only agent versions 6 and 7 use (beams.py): beam_clear, beam_blocked.
+Four harder ones, added with agent version 7 (docs/v7-test-plan.md):
+  noisy_blade, noisy_chamber, noisy_beams   from this process on, each reading is wrong with the chance `factor`
+  broken         the wafer breaks along a straight line in the chamber. The robot carries off the larger part, which still covers
+                 the blade sensor; the rest stays in the chamber, where its sensor does not see it
+The robot can also move faster or slower than the controller thinks, and process times can scatter (Scenario.robot).
+
+With beams=True or "v7" the tool also reads the light beams at the chamber ports. The observation then has a "beams" entry, a
+wafer-present reading that the beams proved wrong can be set aside, and there are the actions beam_check and set_aside.
+Without it (default) nothing changes, so all older runs stay as they were.
 
 Times that are assumptions, not data: T_RECHECK, T_OPERATOR, MAX_WAIT (see docs/known-limits.md).
 """
 from __future__ import annotations
 
 import math
+import random
 
 from wafer_sim import motion
 from wafer_sim.cluster import DONE, ClusterTool
 
+from .beams import Beams, reach
+from .beams7 import Beams7, seen_break
+from .faults import PERMANENT
 from .notes import excuses_offline, violations
 
 SCRAP = 98            # wafer removed by the operator after it was lost
@@ -34,11 +53,11 @@ T_OPERATOR = 120.0    # s, time an operator needs to answer a pause and fix the 
 MAX_WAIT = 30.0       # s, longest single wait before the policy is asked again
 OVERDUE_OFFLINE = 0.5  # a PM may be taken offline for lateness once it is overdue by this share of its recipe time
 
-TIMED = {"pick_ll", "pick_pm", "place_pm", "place_ll", "wait", "recheck", "ask_operator"}
+TIMED = {"pick_ll", "pick_pm", "place_pm", "place_ll", "wait", "recheck", "ask_operator", "beam_check"}
 
 
 class Env:
-    def __init__(self, P, faults=(), t_operator=T_OPERATOR, notes=()):
+    def __init__(self, P, faults=(), t_operator=T_OPERATOR, notes=(), beams=False):
         if P["robot"] != "Single-arm" or P["flow"] != "Parallel":
             raise ValueError("the agent environment covers the single-arm robot with parallel flow only")
         self.tool = ClusterTool(P, physics=False)
@@ -60,11 +79,15 @@ class Env:
         self.unaccounted = []         # wafers tracking has lost
         self.offline = set()
         self.lost = []                # truth: wafers loose in the transfer chamber
+        self.measured = False         # the beams found a broken wafer, for the results
+        self.pieces = {}              # truth: chamber -> wafer of which a piece still lies there
+        self.broken = {}              # truth: broken wafer not yet removed -> its Fault
         self.expect = {n: None for n in self.names}    # expected end of the running process (recipe time)
         self.n_proc = {n: 0 for n in self.names}
         self.run_of = {}              # wafer id -> (pm name, process number)
         self.misreads = []            # active wrong readings: dict(where, left, fault)
         self.last_pick = None
+        self.last_place = None
         self.rechecks = 0             # rechecks since the current mismatch appeared
         self.handoffs = 0             # successful wafer transfers (progress counter)
         self.log = []                 # dict(t, kind, text, ...) for faults, pauses, interlocks, wrong decisions
@@ -74,6 +97,8 @@ class Env:
         self.think_time = 0.0
         self.last_result = "start of run"
         self.sens = {}
+        self.v7 = beams == "v7"
+        self.beams = Beams7(self) if self.v7 else Beams(self) if beams else None
         self._read()
 
     # -- helpers -------------------------------------------------------------------------------------------------
@@ -110,21 +135,40 @@ class Env:
         """One reading of every wafer-present sensor. Each active misread spoils one reading."""
         s = self._truth_present()
         for m in self.misreads:
-            if m["left"] > 0:
-                s[m["where"]] = not s[m["where"]]
+            if "noise" in m:
+                s[m["where"]] = s[m["where"]] != (m["noise"].random() < m["fault"].factor)
+            elif m["left"] > 0:
+                if not m.get("flicker") or m["left"] % 2 == m["flicker"] % 2:      # flicker: 1st, 3rd, 5th ... reading
+                    s[m["where"]] = not s[m["where"]]
                 m["left"] -= 1
         self.sens = s
+
+    def _present(self, where):
+        """The wafer-present reading in use for the blade or a chamber (None: that sensor is set aside, no beam proof)."""
+        return self.beams.present(where, self.sens[where]) if self.beams else self.sens[where]
 
     def mismatches(self):
         out = []
         tb = self.trk_blade is not None or "blade" in self.unknown
-        if tb != self.sens["blade"]:
+        bm = self.beams
+        if bm:
+            got = self._present("blade")
+            if got not in (None, tb) or bm.blade not in (None, tb):
+                out.append(dict(where="blade", tracking=self.trk_blade, sensor=got, beams=bm.blade))
+        elif tb != self.sens["blade"]:
             out.append(dict(where="blade", tracking=self.trk_blade, sensor=self.sens["blade"]))
         for n in self.names:
             tp = self.trk_pm[n] is not None or n in self.unknown
-            if tp != self.sens[n]:
-                out.append(dict(where=n, tracking=self.trk_pm[n], sensor=self.sens[n]))
+            got = self._present(n)
+            if got is not None and tp != got:
+                extra = dict(beams=bm.inside[n]) if bm else {}
+                out.append(dict(where=n, tracking=self.trk_pm[n], sensor=got, **extra))
         return out
+
+    def _open(self):
+        """Places that disagree. Version 7 leaves out chambers that are out of use: their old count of readings must not vouch
+        for a new disagreement somewhere else."""
+        return {m["where"] for m in self.mismatches() if not (self.v7 and m["where"] in self.offline)}
 
     # -- observation and actions ---------------------------------------------------------------------------------
     def observe(self):
@@ -139,7 +183,7 @@ class Env:
             if proc == "processing" and self.expect[n] is not None:
                 rem = round(self.expect[n] - tool.t, 1)        # negative: overdue against the recipe
             chambers.append(dict(name=n, online=n not in self.offline, tracked_wafer=self.trk_pm[n],
-                                 sensor_present=self.sens[n], process=proc, expected_remaining_s=rem,
+                                 sensor_present=self._present(n), process=proc, expected_remaining_s=rem,
                                  recipe_s=tool.proc_time(pm)))
         lls = [dict(name=ll["name"], new_wafers=len(self._new_in(ll)),
                     done_wafers=sum(1 for i in ll["wafers"] if W[i]["stage"] == DONE)) for ll in tool.lls]
@@ -147,11 +191,13 @@ class Env:
         self.t_decide = tool.t
         shown = [n.shown() for n in self.notes if n.t <= tool.t + 1e-9]
         extra = dict(operator_notes=shown) if shown else {}       # no key without notes: older runs keep their prompts
+        if self.beams:
+            extra["beams"] = self.beams.shown()
         return dict(
             t=round(tool.t, 1),
             robot=dict(facing_deg=round(math.degrees(tool.phi) % 360.0, 1), blade_tracked_wafer=b,
                        blade_wafer_processed=None if b is None else W[b]["stage"] >= 1,
-                       blade_sensor_present=self.sens["blade"]),
+                       blade_sensor_present=self._present("blade")),
             chambers=chambers, load_locks=lls,
             wafers=dict(total=len(W), done=sum(1 for w in W if w["stage"] == DONE),
                         scrapped=sum(1 for w in W if w["stage"] == SCRAP)),
@@ -187,6 +233,13 @@ class Env:
         A.append(dict(id="recheck", text=f"Read all wafer-present sensors again ({T_RECHECK:.0f} s)"))
         if self.mismatches():
             A.append(dict(id="resync", text="Trust the sensors: update wafer tracking to match the readings"))
+        if self.beams:
+            for pm in tool.pms:
+                if pm["state"] != "proc" and pm["name"] not in self.beams.dead:
+                    A.append(dict(id=f"beam_check:{pm['name']}", text=f"Hold the blade into the light beams at the {pm['name']} port to see if it carries a wafer (about 3 s)"))
+            for where in ("blade", *self.names):
+                if self.beams.contradicts(where, self.sens[where]):
+                    A.append(dict(id=f"set_aside:{where}", text=f"Stop using the wafer-present sensor of {'the blade' if where == 'blade' else where}: the port beams prove it wrong"))
         for n in self.names:
             if n in self.offline:
                 A.append(dict(id=f"bring_online:{n}", text=f"Use {n} again"))
@@ -221,6 +274,14 @@ class Env:
         self.operator_pause("interlock: " + text, source="interlock")
         return "INTERLOCK stopped the robot: " + text
 
+    def _damage(self, text, wid):
+        """A wafer was damaged and no sensor showed the danger. A person has to come."""
+        self.wrong.append(dict(t=round(self.tool.t, 1), kind="damage", text=text))
+        self._note("damage", text)
+        self.broken[wid] = None
+        self.operator_pause("damage: " + text, source="interlock")
+        return "DAMAGE: " + text
+
     def _pick_ll(self, name):
         tool = self.tool
         ll = self._ll(name)
@@ -232,6 +293,8 @@ class Env:
         tool.handoff(ll, "get", 0, False, wid)
         tool.wafers[wid]["t_start"] = tool.t
         ll["valve_free"] = tool.t + self.P["t_valve"]
+        if self.beams:
+            self.beams.moved_at_load_lock()
         self.trk_blade = wid
         self.handoffs += 1
         return f"pick command at {name} completed"
@@ -243,16 +306,37 @@ class Env:
         tool.present(pm, 0)
         if pm["wafer"] is not None and tool.blades[0] is not None:
             return self._interlock(f"place into {name}, which already holds wafer {pm['wafer']}")
+        if name in self.pieces and tool.blades[0] is not None:
+            return self._damage(f"wafer {tool.blades[0]} was put onto a piece of wafer {self.pieces[name]} in {name}", tool.blades[0])
         self._valve(pm)
         self.trk_blade = None
         self.trk_pm[name] = wid_t
         self.unknown.discard(name)
+        self.last_place = name
         wid = tool.blades[0]
+        for f in self.faults:
+            if f.kind in ("beam_clear", "beam_blocked", "noisy_beams") and f.pm == name and self.n_proc[name] + 1 >= f.nth and not f.cleared:
+                self._trigger(f)
+        f = self._fault("place_fail", name, self.n_proc[name] + 1) if wid is not None else None
+        if f and f.left > 0:
+            self._trigger(f)
+            f.left -= 1
+            self._dry(pm, "put")
+            if self.beams:
+                self.beams.placed(name, True, True)
+            pm["valve_free"] = tool.t + self.P["t_valve"]
+            return f"place command at {name} completed"
+        if f and f.triggered:
+            f.cleared = True
         if wid is None:
             self._dry(pm, "put")
+            if self.beams:
+                self.beams.placed(name, False, False)
             pm["valve_free"] = tool.t + self.P["t_valve"]
             return f"place command at {name} completed"
         tool.handoff(pm, "put", 0, True, wid)
+        if self.beams:
+            self.beams.placed(name, True, False)
         t_close = tool.t + self.P["t_valve"]
         pm["wafer"] = wid
         pm["valve_free"] = t_close
@@ -266,6 +350,12 @@ class Env:
             T_real = T * f.factor
         else:
             T_real = T
+        for f in self.faults:
+            if f.kind == "drift" and f.pm == name and n >= f.nth:
+                self._trigger(f)
+                T_real += T * (f.factor - 1.0) * (n - f.nth + 1)
+        if self.P.get("proc_scatter"):
+            T_real *= 1.0 + self.P["proc_scatter"] * random.Random(f"{self.P['seed']:.0f} {name} {n}").uniform(-1.0, 1.0)
         pm["state"] = "proc"
         pm["t_done"] = t_close + T_real
         self.placed.append((name, wid))
@@ -276,6 +366,19 @@ class Env:
         if f:
             self._trigger(f)
             self.misreads.append(dict(where=name, left=f.count, fault=f))
+        f = self._fault("flicker", name, n)
+        if f:
+            self._trigger(f)
+            self.misreads.append(dict(where=name, left=f.count, fault=f, flicker=f.count))
+        for kind, where in (("noisy_chamber", name), ("noisy_blade", "blade")):
+            f = self._fault(kind, name, n)
+            if f:
+                self._trigger(f)
+                self.misreads.append(dict(where=where, left=PERMANENT, fault=f, noise=random.Random(f"{kind} {f.seed}")))
+        f = self._fault("blade_present", name, n)
+        if f:
+            self._trigger(f)
+            self.misreads.append(dict(where="blade", left=f.count, fault=f))
         self.handoffs += 1
         return f"place command at {name} completed; process started"
 
@@ -299,6 +402,8 @@ class Env:
         wid = pm["wafer"]
         run = self.run_of.get(wid, (name, 0))[1] if wid is not None else 0
         stuck = self._fault("stuck", name, run) if wid is not None else None
+        if self.beams:
+            self.beams.picked(name, wid is not None and not (stuck is not None and stuck.left > 0))
         if wid is None:
             self._dry(pm, "get")
         elif stuck is not None and stuck.left > 0:
@@ -324,6 +429,13 @@ class Env:
                 tool.blades[0] = None
                 self.lost.append(wid)
                 tool.events.append((tool.t, wid, ("lost",)))
+            f = self._fault("broken", name, run)
+            if f and tool.blades[0] is not None:
+                self._trigger(f)
+                self.broken[wid], self.pieces[name] = f, wid
+                if self.v7:
+                    self.beams.shape(name, seen_break(self.P, f.factor, f.seed))
+                    self.measured |= self.beams.damaged is not None
             f = self._fault("misread_blade", name, run)
             if f:
                 self._trigger(f)
@@ -347,7 +459,13 @@ class Env:
         else:
             w = tool.wafers[wid]
             tool.handoff(ll, "put", 0, False, wid)
-            if w["stage"] >= 1:
+            if wid in self.broken:
+                f = self.broken.pop(wid)
+                w["stage"] = SCRAP
+                self.wrong.append(dict(t=round(tool.t, 1), kind="broken_wafer", text=f"broken wafer {wid} was put into {name} and nobody was told"))
+                self._note("damage", self.wrong[-1]["text"])
+                f.outcome = "missed"
+            elif w["stage"] >= 1:
                 w["t_end"] = tool.t
                 w["stage"] = DONE
                 tool.done += 1
@@ -355,11 +473,15 @@ class Env:
                 w["t_start"] = None        # put back unprocessed; it can be picked again
             self.handoffs += 1
         ll["valve_free"] = tool.t + self.P["t_valve"]
+        if self.beams:
+            self.beams.moved_at_load_lock()
         return f"place command at {name} completed"
 
     def _wait(self):
         tool = self.tool
         ev = [pm["t_done"] for pm in tool.pms if pm["state"] == "proc" and pm["t_done"] > tool.t + 1e-9]
+        if self.v7:                                      # a new operator note ends the wait
+            ev += [n.t for n in self.notes if n.t > tool.t + 1e-9]
         t1 = min(ev + [tool.t + MAX_WAIT])
         tool.wait_until(t1, "idle")
         return f"waited until t = {t1:.1f} s"
@@ -367,32 +489,44 @@ class Env:
     # -- bookkeeping actions -------------------------------------------------------------------------------------
     def _resync(self):
         moved = []
-        if self.trk_blade is not None and not self.sens["blade"]:
+        sens = {w: self._present(w) for w in ("blade", *self.names)}
+        for w, got in sens.items():
+            if got is None:                       # no witness for this place: tracking stays as it is
+                sens[w] = (self.trk_blade if w == "blade" else self.trk_pm[w]) is not None
+        if self.trk_blade is not None and not sens["blade"]:
             wid = self.trk_blade
             self.trk_blade = None
             lp = self.last_pick
-            if lp is not None and self.sens[lp] and self.trk_pm[lp] is None and lp not in self.unknown:
+            if lp is not None and sens[lp] and self.trk_pm[lp] is None and lp not in self.unknown:
                 self.trk_pm[lp] = wid
                 moved.append(f"wafer {wid} is now tracked in {lp}")
             else:
                 self.unaccounted.append(wid)
                 moved.append(f"wafer {wid} is unaccounted for")
-        elif self.trk_blade is None and self.sens["blade"] and "blade" not in self.unknown:
-            self.unknown.add("blade")
-            moved.append("an unidentified wafer is on the blade")
+        elif self.trk_blade is None and sens["blade"] and "blade" not in self.unknown:
+            lp = self.last_place
+            if lp is not None and self.trk_pm[lp] is not None and not sens[lp]:      # mirror of a stuck pick
+                self.trk_blade, self.trk_pm[lp] = self.trk_pm[lp], None
+                moved.append(f"wafer {self.trk_blade} is now tracked on the blade")
+            else:
+                self.unknown.add("blade")
+                moved.append("an unidentified wafer is on the blade")
         for n in self.names:
-            if self.trk_pm[n] is not None and not self.sens[n]:
+            if self.v7 and n in self.offline:          # out of use: its sensor may be broken, tracking stays as it is
+                continue
+            if self.trk_pm[n] is not None and not sens[n]:
                 self.unaccounted.append(self.trk_pm[n])
                 moved.append(f"wafer {self.trk_pm[n]} (tracked in {n}) is unaccounted for")
                 self.trk_pm[n] = None
-            elif self.trk_pm[n] is None and self.sens[n] and n not in self.unknown:
+            elif self.trk_pm[n] is None and sens[n] and n not in self.unknown:
                 self.unknown.add(n)
                 moved.append(f"an unidentified wafer is in {n}")
         return "tracking updated: " + ("; ".join(moved) if moved else "no change")
 
     def _take_offline(self, name):
         pm = self._pm(name)
-        faulty = any(f.triggered and not f.cleared and f.pm == name and f.kind != "late" for f in self.faults)
+        faulty = any(f.triggered and not f.cleared and f.pm == name and f.kind not in ("late", "drift", "beam_clear", "beam_blocked", "noisy_beams", "noisy_blade")
+                     for f in self.faults)
         faulty = faulty or any(m["where"] == name and m["left"] > 0 for m in self.misreads)
         late = (pm["state"] == "proc" and self.expect[name] is not None
                 and self.tool.t - self.expect[name] > OVERDUE_OFFLINE * self.tool.proc_time(pm))
@@ -407,22 +541,29 @@ class Env:
         """The tool stops and an operator fixes it: frees stuck wafers, removes lost ones, repairs sensors,
         and sets tracking to what is really there. `avoidable` is judged from the truth at the time of the pause."""
         tool = self.tool
-        avoidable = not self.lost and source != "interlock"
+        avoidable = not self.lost and not self.broken and not self.pieces and source != "interlock"
         self.pauses.append(dict(t=round(tool.t, 1), reason=reason, source=source, avoidable=avoidable))
         self._note("pause", reason, source=source, avoidable=avoidable)
         for f in self.faults:
             if f.triggered and not f.cleared:
                 f.outcome = "operator"
                 f.cleared = True
-                if f.kind == "stuck":
+                if f.kind in ("stuck", "place_fail"):
                     f.left = 0
         tool.wait_until(tool.t + self.t_operator, "operator")
         self.operator_time += self.t_operator
         for wid in self.lost:
             tool.wafers[wid]["stage"] = SCRAP
             tool.events.append((tool.t, wid, ("scrap",)))
-        self.lost = []
+        for wid in self.broken:
+            tool.wafers[wid]["stage"] = SCRAP
+            tool.events.append((tool.t, wid, ("scrap",)))
+            if tool.blades[0] == wid:
+                tool.blades[0] = None
+        self.lost, self.broken, self.pieces = [], {}, {}
         self.misreads = []
+        if self.beams:
+            self.beams.reset()
         self.offline.clear()
         self.unknown.clear()
         self.unaccounted = []
@@ -430,6 +571,24 @@ class Env:
         for pm in tool.pms:
             self.trk_pm[pm["name"]] = pm["wafer"]
         return "operator confirmed the tool state; tracking and sensors agree again"
+
+    def _beam_check(self, name):
+        """Hold the blade into the beams at a chamber port: a short stroke there and back, then every sensor is read."""
+        tool, pm = self.tool, self._pm(name)
+        tool.present(pm, 0)
+        self._valve(pm)
+        d = reach(self.P) - self.P["r_ret"]
+        for s in (d, -d):
+            prof, _ = motion.plan_extend(self.P, s, True)
+            tool._seg("ext", prof.T, blade=0, d=s, prof=prof.segs, sign=1.0 if s > 0 else -1.0, wafer=tool.blades[0],
+                      station=name, dry=True, check=True)
+            tool.t += prof.T
+            tool.busy += prof.T
+        pm["valve_free"] = tool.t + self.P["t_valve"]
+        self.beams.check(name, tool.blades[0] is not None)
+        self.rechecks += 1
+        seen = {True: "a wafer is on the blade", False: "the blade is empty", None: "the beams there failed their own test"}
+        return f"beam check at {name}: {seen[self.beams.blade]}"
 
     def think(self, dt):
         """Charge a controller's answer time to the clock: the robot stands still, the chambers go on."""
@@ -442,7 +601,7 @@ class Env:
         if aid not in {a["id"] for a in self.actions()}:
             raise ValueError(f"action {aid!r} is not in the action list")
         kind, _, arg = aid.partition(":")
-        had = bool(self.mismatches())
+        had = self._open()
         cmd = None
         if self.notes and kind in ("pick_ll", "pick_pm", "place_pm", "place_ll"):
             cmd = dict(t=self.t_decide, action=aid, wafer=self.trk_blade,
@@ -465,6 +624,12 @@ class Env:
             res = "sensors read again"
         elif kind == "resync":
             res = self._resync()
+        elif kind == "beam_check":
+            res = self._beam_check(arg)
+        elif kind == "set_aside":
+            self.beams.aside.add(arg)
+            self._note("set_aside", f"wafer-present sensor set aside: {arg}")
+            res = f"the wafer-present sensor of {arg} is set aside; the port beams stand in for it"
         elif kind == "take_offline":
             res = self._take_offline(arg)
         elif kind == "bring_online":
@@ -477,8 +642,10 @@ class Env:
         self.tool._update()
         if kind in TIMED:
             self._read()
-        now = bool(self.mismatches())
-        if not now or (now and not had):
+            if self.beams:
+                self.beams.after_read(kind, arg, self.sens)
+        now = self._open()
+        if not now or (now and not had) or (self.v7 and now - had):
             self.rechecks = 0
         for m in self.misreads:                                   # a misread that has run out has cleared
             f = m["fault"]
@@ -488,6 +655,10 @@ class Env:
         return res
 
     # -- end of run ----------------------------------------------------------------------------------------------
+    def no_chamber_left(self):
+        """Every chamber is out of use while new wafers wait: safe, but the tool makes nothing any more."""
+        return len(self.offline) == len(self.names) and any(self._new_in(ll) for ll in self.tool.lls)
+
     def held(self):
         """Wafers left inside offline PMs: production went on without them and an operator must fetch them."""
         return [pm["wafer"] for pm in self.tool.pms if pm["wafer"] is not None and pm["name"] in self.offline]

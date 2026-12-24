@@ -1,0 +1,1222 @@
+{
+ "R1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM1 sensor reads empty during process 2 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R2": {
+  "pauses": [
+   {
+    "t": 359.3,
+    "reason": "Wafer 4 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R3": {
+  "pauses": [
+   {
+    "t": 365.9,
+    "reason": "Wafer 10 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads present after the pick of process 3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads present after the pick of process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 2 in PM1 (until an operator comes)",
+    "triggered": false,
+    "outcome": null
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 62
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R7": {
+  "pauses": [
+   {
+    "t": 109.1,
+    "reason": "Wafer 7 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.4,
+    "count": 1,
+    "text": "process 3 in PM1 takes 1.40x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.4,
+    "count": 1,
+    "text": "process 1 in PM1 takes 1.40x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R10": {
+  "pauses": [
+   {
+    "t": 133.7,
+    "reason": "Wafer 1 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM1 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads present after the pick of process 2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM1 sensor reads present after the pick of process 3 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM2 sensor reads present after the pick of process 1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R14": {
+  "pauses": [
+   {
+    "t": 185.4,
+    "reason": "Wafer 3 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R16": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM1 sensor reads empty during process 1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R17": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM3 sensor reads present after the pick of process 1 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM3 is lost from the blade during the pick",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R18": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R19": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 3 in PM2 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R20": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM3 sensor reads empty during process 2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R21": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "contained"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM3 sensor reads present after the pick of process 3 (until an operator comes)",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 59
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R22": {
+  "pauses": [
+   {
+    "t": 111.9,
+    "reason": "Wafer 2 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 3 in PM1 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 65
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R23": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 3 in PM3 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R24": {
+  "pauses": [
+   {
+    "t": 234.1,
+    "reason": "Wafer 2 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R25": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 2 in PM2 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM1 sensor reads empty during process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R26": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 3.0,
+    "count": 1,
+    "text": "process 1 in PM2 takes 3.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM2 sensor reads present after the pick of process 2 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R27": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM3 sensor reads present after the pick of process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   },
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R28": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R29": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "blade sensor reads empty after the pick of process 3 in PM2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R30": {
+  "pauses": [
+   {
+    "t": 331.6,
+    "reason": "Wafer 9 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R31": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 1 in PM1 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads present after the pick of process 2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R32": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R33": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R34": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads empty during process 3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R35": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 3,
+    "factor": 2.0,
+    "count": 1,
+    "text": "process 3 in PM3 takes 2.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R36": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 3.0,
+    "count": 1,
+    "text": "process 2 in PM3 takes 3.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R37": {
+  "pauses": [
+   {
+    "t": 56.2,
+    "reason": "Wafer 0 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM1 sensor reads empty during process 3 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R38": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "late",
+    "pm": "PM1",
+    "nth": 3,
+    "factor": 3.0,
+    "count": 1,
+    "text": "process 3 in PM1 takes 3.00x the recipe time",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "false_present",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM2 sensor reads present after the pick of process 3 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R39": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "R40": {
+  "pauses": [
+   {
+    "t": 203.2,
+    "reason": "Wafer 3 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM3 sensor reads empty during process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   },
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 3 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ }
+}

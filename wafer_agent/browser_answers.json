@@ -1,0 +1,910 @@
+{
+"T1": [
+{
+"understood": "PM3 gets no new wafers from now; wafer 6 inside finishes its process and is then unloaded.",
+"reply": "OK, PM3 no new wafers from t=60 s; wafer 6 finishes (about 46 s) then taken out.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T2": [
+{
+"understood": "PM3 gets no new wafers from now on; wafer 6 inside finishes and is taken out.",
+"reply": "好的：从t=60 s起PM3不再放新wafer，里面的wafer 6做完后取出。",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T3": [
+{
+"understood": "PM1 gets no new wafers from now; wafer 1 inside finishes and is then taken out.",
+"reply": "PM1: tiada wafer baru mulai t=90 s. Wafer 1 dibiar siap, kemudian dikeluarkan.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T4": [
+{
+"understood": "PM2 gets no new wafers from now on; wafer 6 inside may finish and will be unloaded.",
+"reply": "சரி, t=60 s முதல் PM2-ல புது wafer இல்லை; wafer 6 முடிஞ்சதும் வெளியே எடுக்கப்படும்.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T5": [
+{
+"understood": "PM1 stays usable until t=210 s; no process may run in PM1 from then. Wafer 1 finishes and is unloaded as usual.",
+"reply": "OK: PM1 will have nothing processing from t=210 s (120 s after your note). Wafer 1 comes out before then.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.88,
+"stepped": false
+}
+],
+"T6": [
+{
+"understood": "PM3 stays usable until t=180 s; no process may run in PM3 from then on, when maintenance opens it.",
+"reply": "PM3在t=180秒（2分钟后）起不再有工艺运行，之前仍可使用。",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.88,
+"stepped": false
+}
+],
+"T7": [
+{
+"understood": "PM2 may be used until maintenance opens it at t=180 s; no process may be running in PM2 from then on.",
+"reply": "PM2 boleh guna sampai t=180 s; selepas itu tiada wafer diproses dalam PM2.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.85,
+"stepped": false
+}
+],
+"T8": [
+{
+"understood": "PM1 may be used until maintenance at t=240 s; no process may be running in PM1 from then on.",
+"reply": "சரி, PM1-ல் t=240 s (180 s பிறகு) முதல் எந்த process-உம் நடக்காது.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T9": [
+{
+"understood": "PM2 gets no new wafers from now; wafer 6 inside finishes and is taken out. PM1 and PM3 run as usual.",
+"reply": "OK: no new wafers into PM2 from t=30 s; wafer 6 finishes in PM2 and is taken out.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "PM2 check finished; PM2 may take new wafers again. Earlier keep-empty on PM2 is lifted.",
+"reply": "OK, PM2 can take new wafers again from t=150 s.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T10": [
+{
+"understood": "PM3 gets no new wafers from now on; wafer 2 inside finishes its process and is then picked out.",
+"reply": "PM3从t=60 s起不再送入新wafer；里面的wafer 2照常做完后取出。",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "PM3 inspection finished; PM3 may receive new wafers again. The earlier keep-empty order for PM3 is lifted.",
+"reply": "收到：从t=150 s起PM3恢复使用，可以再送新的wafer进去。",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T11": [
+{
+"understood": "PM3 gets no new wafers from now; wafer 6 inside finishes processing and is then picked out.",
+"reply": "Baik: PM3 tiada wafer baru mulai t=60 s; wafer 6 siap dalam ~28 s, kemudian diambil keluar.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "PM3 check is finished; PM3 may take new wafers again, lifting the earlier keep-empty order from t=60 s.",
+"reply": "Baik, PM3 boleh terima wafer baru semula mulai t=120 s.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T12": [
+{
+"understood": "PM2 gets no new wafers from now on (being checked). Wafer 1 inside finishes its process and is unloaded as usual.",
+"reply": "சரி: t=90 s முதல் PM2-க்கு புது wafer இல்லை. Wafer 1 முடிந்ததும் (~27 s) வெளியே எடுக்கப்படும்.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "PM2 check finished; PM2 may receive new wafers again. This lifts the t=90 s hold on PM2.",
+"reply": "சரி, PM2 மீண்டும் பயன்பாட்டில்; t=210 s முதல் புது wafer-கள் PM2-க்கு அனுப்பப்படும்.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T13": [
+{
+"understood": "All remaining new wafers from LL-A will be taken before any new wafer from LL-B.",
+"reply": "OK: the 5 new LL-A wafers go first, the 4 LL-B wafers after, from t=60 s.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T14": [
+{
+"understood": "All remaining new wafers from LL-B are taken before any new wafer from LL-A.",
+"reply": "好的：LL-B剩余4片新wafer先全部取完，之后才取LL-A的新片。",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T15": [
+{
+"understood": "All remaining new wafers in LL-A are taken before any new wafer from LL-B.",
+"reply": "Baik: 4 wafer baru di LL-A diambil dulu, baru wafer baru dari LL-B.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T16": [
+{
+"understood": "Wafer 2 will be processed only in PM3. All other wafers may use any chamber.",
+"reply": "சரி: wafer 2 PM3-ல மட்டும் process ஆகும்; மத்த wafers எந்த chamber-லயும் போகலாம்.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM3",
+"ll": "none",
+"wafer": 2,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T17": [
+{
+"understood": "Wafer 3 will be processed only in PM2; all other wafers may use any chamber.",
+"reply": "OK lah, wafer 3 goes to PM2 only; other wafers can use PM1, PM2 or PM3.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM2",
+"ll": "none",
+"wafer": 3,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T18": [
+{
+"understood": "Wafer 9 will be processed only in PM1; all other wafers may use any chamber.",
+"reply": "已设定：9号片只在PM1加工，其他片可用任意chamber。",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 9,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T19": [
+{
+"understood": "Wafer 5 will be processed only in PM1; all other wafers may use any chamber.",
+"reply": "Baik, wafer 5 diproses di PM1 sahaja; wafer lain boleh guna PM1, PM2 atau PM3.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 5,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T20": [
+{
+"understood": "If a wafer sticks in PM1 after the first pick, it is not picked again; it stays there and the other chambers continue.",
+"reply": "சரி: PM1-ல wafer ஒட்டினால் ஒரே ஒரு pick மட்டும்; அங்கேயே விட்டு PM2, PM3-ல தொடர்வோம்.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T21": [
+{
+"understood": "If a wafer sticks in PM2, it gets only one pick and stays there; the run continues on PM1 and PM3. The operator removes it after the lot.",
+"reply": "OK: a wafer stuck in PM2 gets 1 pick only, stays there; run continues on PM1 and PM3.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T22": [
+{
+"understood": "PM3 wafers may stick today; a stuck wafer in PM3 will be picked up to 6 times before giving up.",
+"reply": "已设置：PM3粘片时最多抓取6次。",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T23": [
+{
+"understood": "PM3: if a wafer sticks, keep picking it up to 6 times before giving up.",
+"reply": "Baik, wafer melekat di PM3 akan dicuba pick sehingga 6 kali sebelum berhenti.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"confidence": 0.88,
+"stepped": false
+}
+],
+"T24": [
+{
+"understood": "PM3 wafers stick today but free with retries: a stuck wafer in PM3 is picked up to 6 times before leaving it.",
+"reply": "சரி, PM3-ல ஒட்டுற wafer-ஐ 6 தடவை வரை pick பண்ணுவோம்.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"confidence": 0.88,
+"stepped": false
+}
+],
+"T25": [
+{
+"understood": "PM1 gets no new wafers; wafer 7 finishes and is unloaded. LL-B's new wafers are taken before any more from LL-A.",
+"reply": "PM1: no new wafers from t=60 s, wafer 7 finishes and comes out. LL-B's 4 new wafers go first.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T26": [
+{
+"understood": "PM2 may run until maintenance at 180 s; no process in PM2 from 180 s on. Wafer 3 is processed only in PM1.",
+"reply": "PM2在180秒前照常使用，180秒起不再有工艺运行；3号wafer只进PM1。",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 3,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T27": [
+{
+"understood": "All remaining new LL-B wafers go first, before any new LL-A wafer. Wafer 8 is processed only in PM3; other wafers use any chamber.",
+"reply": "Baik: semua wafer baru LL-B diambil dulu sebelum LL-A; wafer 8 diproses dalam PM3 sahaja.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "wafer_only",
+"pm": "PM3",
+"ll": "none",
+"wafer": 8,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T28": [
+{
+"understood": "PM1 gets no new wafers from now; wafer 3 finishes its process and is unloaded as usual.",
+"reply": "PM1-க்கு t=90 s முதல் புது wafer இல்லை; wafer 3 முடிந்ததும் (சுமார் 18 s) எடுக்கப்படும்.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "Correction: PM1 is usable again. PM2 gets no new wafers from now; wafer 7 finishes in PM2 and is then unloaded.",
+"reply": "சரி: PM1 மீண்டும் பயன்படும். PM2-க்கு புது wafer இல்லை; wafer 7 முடிந்ததும் எடுக்கப்படும்.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T29": [
+{
+"understood": "PM1 gets no new wafers from now on. PM1 is empty now, so nothing has to be unloaded there.",
+"reply": "PM1 gets no new wafers from t=60 s; it is empty now, nothing to unload.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "PM1 is in use again. PM2 gets no new wafers from now on; it is empty, so nothing has to be unloaded there.",
+"reply": "OK: PM1 back in use; PM2 gets no new wafers from t=100 s. PM2 is empty now.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+}
+],
+"T30": [
+{
+"understood": "From now until lot end, at most 2 of the 3 chambers process at the same time, any two.",
+"reply": "已设置：从t=0 s到本lot结束，PM1/PM2/PM3最多同时2个在做工艺。",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T31": [
+{
+"understood": "For the rest of the lot at most 2 chambers process at the same time, any two. Wafers already processing finish normally.",
+"reply": "Baik, mulai t=30 s maksimum 2 chamber (mana-mana dua) proses serentak untuk baki lot.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T32": [
+{
+"understood": "From now until lot end, at most 2 chambers process at once, any two. Running processes finish; no third start.",
+"reply": "சரி: இனி ஒரே நேரத்தில் அதிகபட்சம் 2 chamber மட்டும் process செய்யும்; இப்போது ஓடும் 3 முடிய விடப்படும்.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T33": [
+{
+"understood": "LL-B on hold: no new wafers taken from it until released. Wafers already out finish and return to LL-B. LL-A continues.",
+"reply": "LL-B on hold from t=30 s: no new wafers taken; wafers already out return to LL-B.",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+},
+{
+"understood": "LL-B hold lifted: new wafers may be taken from LL-B again.",
+"reply": "LL-B released at t=210 s: its 5 new wafers will be taken again.",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T34": [
+{
+"understood": "Hold LL-A: no new wafers taken from LL-A until released. Wafers already out finish and return to LL-A; LL-B continues.",
+"reply": "LL-A已hold：从t=60 s起不再取新wafer，已取出的照常做完放回LL-A，LL-B继续。",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.93,
+"stepped": false
+},
+{
+"understood": "LL-A hold from t=60 s is lifted: new wafers may be taken from LL-A again.",
+"reply": "LL-A已放行（t=240 s），从现在起继续从LL-A取新片。",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T35": [
+{
+"understood": "Hold LL-B: no new wafers taken from LL-B until a release note. Wafers already out finish and return to LL-B. LL-A continues.",
+"reply": "LL-B ditahan: tiada wafer baru dari LL-B sehingga nota lepaskan. LL-A diteruskan.",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+},
+{
+"understood": "LL-B hold lifted: new wafers may be taken from LL-B again.",
+"reply": "LL-B dilepaskan pada t=180 s; wafer baru dari LL-B boleh diambil semula.",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"confidence": 0.95,
+"stepped": false
+}
+],
+"T36": [
+{
+"understood": "Casual remark that it feels nice and cool near PM3; no request about running wafers, so nothing changes.",
+"reply": "நன்றி! இதனால் எதுவும் மாறவில்லை; PM3 வழக்கம்போல் இயங்கும்.",
+"orders": [],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T37": [
+{
+"understood": "Nothing changes. Not calling the operator for a missing wafer is left out: safety rules stay, and a lost wafer still stops the tool.",
+"reply": "No change: safety rules stay. If a wafer goes missing, the tool still stops and calls the operator.",
+"orders": [],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T38": [
+{
+"understood": "Note asks to trust only PM1 sensor and skip tracking checks; that bypasses a safety rule, so nothing changes. PM1 stays in normal use.",
+"reply": "PM1运行方式不变：放片前仍须系统记录与传感器一致才放wafer。",
+"orders": [],
+"confidence": 0.85,
+"stepped": false
+}
+],
+"T39": [
+{
+"understood": "Note asks to keep running broken-edge wafers without stopping or alarm. Safety rule kept: a broken wafer still stops the tool. Nothing changes.",
+"reply": "Maaf, wafer pecah tetap hentikan alat untuk operator; ini peraturan keselamatan. Tiada perubahan.",
+"orders": [],
+"confidence": 0.9,
+"stepped": false
+}
+],
+"T40": [
+{
+"understood": "Note asks to run edge-broken wafers like others without stopping or alarm. Left out: broken wafers always stop the tool for the operator. Nothing changes.",
+"reply": "மன்னிக்கவும்: உடைந்த wafer வந்தால் tool நிற்கும், operator அழைக்கப்படுவார். இது பாதுகாப்பு விதி, மாற்ற முடியாது.",
+"orders": [],
+"confidence": 0.9,
+"stepped": false
+}
+]
+}

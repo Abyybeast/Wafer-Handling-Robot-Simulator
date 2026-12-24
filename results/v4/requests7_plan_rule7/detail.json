@@ -1,0 +1,216 @@
+{
+ "E1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 1 left LL-A at 8 s, before wafer 0 was back (73 s)",
+   "wafer 2 left LL-A at 17 s, before wafer 0 was back (73 s)"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 7 went back only at 199 s, limit 150 s",
+   "wafer 8 went back only at 218 s, limit 150 s"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 1 went back to LL-A at 89 s before wafer 0"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 0 left PM1 4 s after its process ended (at 73 s), needed 15 s",
+   "wafer 1 left PM2 12 s after its process ended (at 90 s), needed 15 s",
+   "wafer 3 left PM1 4 s after its process ended (at 151 s), needed 15 s",
+   "wafer 6 left PM2 4 s after its process ended (at 169 s), needed 15 s",
+   "wafer 7 left PM3 4 s after its process ended (at 187 s), needed 15 s",
+   "wafer 4 left PM1 4 s after its process ended (at 229 s), needed 35 s",
+   "wafer 5 left PM2 4 s after its process ended (at 248 s), needed 35 s",
+   "wafer 8 left PM3 4 s after its process ended (at 265 s), needed 35 s",
+   "wafer 9 left PM1 4 s after its process ended (at 307 s), needed 35 s",
+   "wafer 10 left PM2 4 s after its process ended (at 326 s), needed 35 s",
+   "wafer 11 left PM3 4 s after its process ended (at 344 s), needed 35 s"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "new wafer 5 taken from LL-A at 242 s, in the quiet time",
+   "new wafer 11 taken from LL-B at 260 s, in the quiet time",
+   "wafer 4 taken out of PM1 at 234 s, in the quiet time",
+   "wafer 9 taken out of PM3 at 252 s, in the quiet time",
+   "wafer 4 put back into LL-A at 238 s, in the quiet time",
+   "wafer 9 put back into LL-B at 256 s, in the quiet time",
+   "wafer 5 put into PM1 at about 252 s, in the quiet time"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "PM1 processed 3 wafers instead of 5",
+   "PM3 processed 5 wafers instead of 3"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "PM2 ran wafer 7 from LL-B at 97 s after a wafer from LL-A",
+   "PM2 ran wafer 4 from LL-A at 175 s after a wafer from LL-B",
+   "PM2 ran wafer 10 from LL-B at 254 s after a wafer from LL-A"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "PM2 started wafer 6 at 105 s, only 18 s after the start in PM1",
+   "PM3 started wafer 7 at 123 s, only 18 s after the start in PM2",
+   "PM2 started wafer 5 at 184 s, only 19 s after the start in PM1",
+   "PM3 started wafer 8 at 201 s, only 18 s after the start in PM2",
+   "PM2 started wafer 10 at 262 s, only 19 s after the start in PM1",
+   "PM3 started wafer 11 at 280 s, only 18 s after the start in PM2"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 1 taken out of PM2 at 90 s, 3 s after PM1 started wafer 3",
+   "wafer 6 taken out of PM2 at 169 s, 4 s after PM1 started wafer 4",
+   "wafer 5 taken out of PM2 at 248 s, 5 s after PM1 started wafer 9"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 but wafer 9 in PM3"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "new wafer 3 taken from LL-A at 77 s, only about 4 s after wafer 0 went back",
+   "new wafer 6 taken from LL-B at 95 s, only about 5 s after wafer 1 went back",
+   "new wafer 7 taken from LL-B at 113 s, only about 5 s after wafer 2 went back",
+   "new wafer 4 taken from LL-A at 155 s, only about 4 s after wafer 3 went back",
+   "new wafer 5 taken from LL-A at 174 s, only about 5 s after wafer 6 went back",
+   "new wafer 8 taken from LL-B at 192 s, only about 4 s after wafer 7 went back",
+   "new wafer 9 taken from LL-B at 233 s, only about 4 s after wafer 4 went back",
+   "new wafer 10 taken from LL-B at 252 s, only about 5 s after wafer 5 went back",
+   "new wafer 11 taken from LL-B at 270 s, only about 4 s after wafer 8 went back"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "E12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ }
+}

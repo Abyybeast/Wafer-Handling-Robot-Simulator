@@ -1,0 +1,281 @@
+{
+ "V9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 1,
+  "longest_answer_s": 2.75,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 2.75,
+   "input_tokens": 1279,
+   "output_tokens": 167,
+   "cache_read_input_tokens": 2397,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 60.0,
+     "text": "PM2 \u4ece\u73b0\u5728\u8d77\u4e0d\u8981\u518d\u653e\u6676\u5706\u4e86\uff0c\u771f\u7a7a\u6cf5\u6709\u5f02\u54cd\u3002\u91cc\u9762\u90a3\u7247\u505a\u5b8c\u53ef\u4ee5\u53d6\u51fa\u6765\u3002",
+     "understood": "PM2 gets no new wafers from now (pump noise). Wafer 1 inside finishes and is unloaded normally.",
+     "reply": "PM2 \u81ea t=60 s \u8d77\u4e0d\u518d\u653e\u5165\u65b0\u6676\u5706\uff1b\u6676\u5706 1 \u505a\u5b8c\u540e\u53d6\u51fa\u3002",
+     "orders": [
+      {
+       "kind": "keep_empty",
+       "pm": "PM2",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.93,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 8,
+   "slowest_plan_s": 0.046
+  }
+ },
+ "V10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 2,
+  "longest_answer_s": 2.75,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 2.42,
+   "input_tokens": 2645,
+   "output_tokens": 345,
+   "cache_read_input_tokens": 4794,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "LL-B tahan dulu ya, jangan ambil wafer baru dari situ sampai saya bagi tahu.",
+     "understood": "LL-B is on hold: no new wafers taken from LL-B until the operator releases it. LL-A wafers continue as usual.",
+     "reply": "Oke, LL-B ditahan sejak t=30 s: tidak ada wafer baru diambil dari LL-B sampai Anda beri tahu.",
+     "orders": [
+      {
+       "kind": "hold_lot",
+       "pm": "none",
+       "ll": "LL-B",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.95,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    },
+    {
+     "t": 200.0,
+     "text": "LL-B dah OK, boleh sambung ambil wafer.",
+     "understood": "LL-B hold is lifted: new wafers from LL-B may be taken again.",
+     "reply": "Baik, LL-B dibuka semula dari t=200 s; 6 wafer baru dari LL-B akan diambil.",
+     "orders": [
+      {
+       "kind": "release_lot",
+       "pm": "none",
+       "ll": "LL-B",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.95,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 5,
+   "slowest_plan_s": 0.046
+  }
+ },
+ "V11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 1,
+  "longest_answer_s": 3.16,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 3.16,
+   "input_tokens": 1340,
+   "output_tokens": 211,
+   "cache_read_input_tokens": 2397,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "\u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0bb5\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0ba8\u0bc0\u0bb0\u0bcd \u0b95\u0bc1\u0bb1\u0bc8\u0bb5\u0bbe\u0b95 \u0b89\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0b92\u0bb0\u0bc7 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bc1 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0bae\u0bc7\u0bb2\u0bcd \u0b87\u0baf\u0b99\u0bcd\u0b95 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd, \u0b8e\u0ba8\u0bcd\u0ba4 \u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bc1\u0bae\u0bcd \u0b9a\u0bb0\u0bbf.",
+     "understood": "Cooling water is low: at most 2 chambers process at once, any two. Running processes finish; no third process starts.",
+     "reply": "\u0b9a\u0bb0\u0bbf: \u0b87\u0ba9\u0bbf \u0b92\u0bb0\u0bc7 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0ba4\u0bbf\u0b95\u0baa\u0b9f\u0bcd\u0b9a\u0bae\u0bcd 2 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bc7 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd; \u0ba4\u0bb1\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd 3 \u0bae\u0bc1\u0b9f\u0bbf\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1\u0bae\u0bcd \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
+     "orders": [
+      {
+       "kind": "max_busy",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 2
+      }
+     ],
+     "confidence": 0.9,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 7,
+   "slowest_plan_s": 0.073
+  }
+ },
+ "V13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 17,
+   "llm": 33
+  },
+  "rule_move": {
+   "kept": 27,
+   "changed": 6
+  },
+  "answers": 33,
+  "longest_answer_s": 5.44,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 34,
+   "cache_hits": 0,
+   "mean_latency_s": 2.21,
+   "input_tokens": 45135,
+   "output_tokens": 4286,
+   "cache_read_input_tokens": 66846,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 20.0,
+     "text": "PM1 runs hot. After you take a wafer out of PM1, leave it empty for at least 30 s before the next one starts in there.",
+     "understood": "PM1 must stay empty at least 30 s after each unload before a new process starts; no fixed order fits, so handled step by step.",
+     "reply": "PM1: after each unload, the next wafer starts there no sooner than 30 s later.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "PM1",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 30,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 31,
+   "slowest_plan_s": 0.053
+  }
+ },
+ "V16": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 17,
+   "llm": 32
+  },
+  "rule_move": {
+   "kept": 29,
+   "changed": 3
+  },
+  "answers": 32,
+  "longest_answer_s": 6.16,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 33,
+   "cache_hits": 0,
+   "mean_latency_s": 2.1,
+   "input_tokens": 43594,
+   "output_tokens": 4199,
+   "cache_read_input_tokens": 64893,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 20.0,
+     "text": "PM2 needs a dry clean of 40 s after every third wafer it has run. It does that by itself, just keep it empty for that long.",
+     "understood": "PM2 gets a 40 s empty dry clean after every third wafer; no fixed kind fits, so moves will be decided step by step.",
+     "reply": "PM2: after every 3rd wafer it stays empty for 40 s for the dry clean.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "PM2",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 32,
+   "slowest_plan_s": 0.054
+  }
+ }
+}

@@ -25,6 +25,7 @@ import time
 from pathlib import Path
 
 from .baseline import FcfsBaseline
+from .faults import LOSES
 from .harness import OUT, run_one
 from .scenarios import ANY_BY_ID, CHECK, SCENARIOS
 
@@ -37,7 +38,7 @@ def _read_rows(path):
 
 
 def drops(sid):
-    return sum(1 for f in ANY_BY_ID[sid].faults if f.kind == "drop")
+    return sum(1 for f in ANY_BY_ID[sid].faults if f.kind in LOSES)
 
 
 def success(r):

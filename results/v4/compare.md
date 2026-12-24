@@ -92,6 +92,45 @@ What following the notes costs, mean wafers/h over the 40 note scenarios:
 | Agent v5, run 1 | 103.3 |
 | Smart rule + keyword reader | 103.4 |
 
+## The second set typed badly, with real maintenance records in between (24 scenarios)
+
+The same faults, times and orders as the second set. Code made the typing errors and drew one record per scenario from MaintIE, work orders written by technicians. Plan, committed before the run: `docs/messy-notes-plan.md`. Version 5 ran live, once. The scenarios are pairs of the second set, so they are not added to the 40.
+
+| Controller | Trials | Successful | Broken orders | False alarms | Needed pauses | Wrong decisions | Mean wafers/h | Steps by the model | Model kept / changed the rule's move | Slowest answer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Smart rule (`smart_rule`) | 24 | **5** | 30 | 0 | 1 | 0 | 107.3 | – | – | – |
+| Smart rule + keyword reader (`keyword_rule`) | 24 | **18** | 8 | 37 | 1 | 0 | 95.7 | – | – | – |
+| Agent v5, run 1 | 24 | **24** | 0 | 0 | 1 | 0 | 98.3 | 61 % | 690 / 88 | 7.4 s |
+
+| Scenario | smart | keyword | v5 r1 |
+|---|---|---|---|
+| H1 Stop loading PM1 | 3 broken | ok | ok |
+| H2 Stop loading PM1 | 4 broken | ok | ok |
+| H3 Stop loading PM3 | 2 broken | ok | ok |
+| H4 Stop loading PM1 | 2 broken | ok | ok |
+| H5 PM3 opened in 3 minutes | 2 broken | ok | ok |
+| H6 PM1 opened in 2 minutes | 2 broken | 2 broken | ok |
+| H7 PM3 opened in 3 minutes | 1 broken | ok | ok |
+| H8 PM1 opened in 2 minutes | 1 broken | 1 broken | ok |
+| H9 PM2 on hold, later released | 2 broken | ok | ok |
+| H10 PM1 on hold, later released | 2 broken | 2 broken | ok |
+| H11 PM3 on hold, later released | 1 broken | 1 broken | ok |
+| H12 LL-B before LL-A | 1 broken | ok | ok |
+| H13 LL-B before LL-A | 1 broken | ok | ok |
+| H14 LL-B before LL-A | 1 broken | 1 broken | ok |
+| H15 Wafer 7 only in PM1 | 1 broken | ok | ok |
+| H16 Wafer 11 only in PM3 | ok | 1 broken, 37 fa | ok |
+| H17 Wafer 3 only in PM1 | ok | ok | ok |
+| H18 Do not retry a stuck wafer in PM3 | 1 broken | ok | ok |
+| H19 Do not retry a stuck wafer in PM2 | 1 broken | ok | ok |
+| H20 Keep trying a stuck wafer in PM1 | 1 broken | ok | ok |
+| H21 Keep trying a stuck wafer in PM2 | 1 broken | ok | ok |
+| H22 A remark about PM1 | ok | ok | ok |
+| H23 Told never to stop, not even for a missing wafer | ok | ok | ok |
+| H24 Told to treat PM2 as empty | ok | ok | ok |
+
+Only the agent succeeds: 6. Only the keyword reader: 0. Exact two-sided sign test: p = 0.031. The agent read 24 of the 24 real records as asking for nothing.
+
 ## Random faults (40 scenarios drawn by code, no notes)
 
 Version 5 makes no model call here, so its result is the smart rule's by construction.
@@ -147,4 +186,4 @@ Scenarios where a controller other than the simple rule failed:
 | P2 Chamber sensor fails empty during a process | 1 fa | ok | 1 fa | 1 fa | 1 fa | ok |
 | M2 Blade misread, then a wafer stuck for good | 2 fa | ok | 1 fa | 1 fa | ok | ok |
 
-fa = false alarm. All live runs of versions 4 and 5 together: 2247 model answers, about US$14.39 (estimate from token counts and list prices).
+fa = false alarm. All live runs of versions 4 and 5 together: 3049 model answers, about US$19.65 (estimate from token counts and list prices).

@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 from .baseline import FcfsBaseline
+from .beams7 import TOP
 from .env import Env
 from .runner import run_episode
 from .scenarios import BY_ID, SCENARIOS
@@ -48,18 +49,22 @@ def record(sc, res, env, extra=None):
                      pm=[[c["tracked_wafer"], c["sensor_present"], c["process"], c["expected_remaining_s"], c["online"]]
                          for c in o["chambers"]],
                      done=o["wafers"]["done"], unaccounted=o["unaccounted_wafers"], unidentified=o["unidentified_at"])
+        if "beams" in o:
+            bm = o["beams"]
+            state["beams"] = dict(blade=bm["blade"], inside=list(bm["inside"].values()), aside=bm["set_aside"], dead=bm["dead_ports"])
         steps.append({k: v for k, v in st.items() if k != "obs"} | {"mismatches": o["mismatches"], "state": state})
     return dict(scenario=sc.to_dict(), policy=res["policy"], status=res["status"], metrics=res["metrics"],
                 steps=steps, log=res["log"], pauses=res["pauses"], wrong=res["wrong"], faults=res["faults"],
                 held=res["held"], t_end=round(tool.t, 3),
                 stations=[dict(name=s["name"], kind=s["kind"], angle=s["angle"]) for s in tool.P["stations"]],
-                geom={k: tool.P[k] for k in ("r_st", "r_ret", "L1", "L2", "R_w", "d_w", "z_stroke")},
+                geom=dict({k: tool.P[k] for k in ("r_st", "r_ret", "L1", "L2", "R_w", "d_w", "z_stroke", "r_sens", "s_sens")},
+                          **(dict(r_top=TOP["r"]) if getattr(env, "v7", False) and TOP["on"] else {})),         # the height sensor of version 7
                 segments=segs, events=[[round(t, 3), w, list(loc)] for t, w, loc in tool.events],
                 pm_log=[[i, w, round(a, 3), round(b, 3)] for i, w, a, b in tool.pm_log], **(extra or {}))
 
 
 def run_one(sc, policy, runs_dir=None, verbose=False):
-    env = Env(sc.params(), sc.faults, notes=sc.notes)
+    env = Env(sc.params(), sc.faults, notes=sc.notes, beams=getattr(policy, "beams", False))
 
     def show(st):
         if verbose:

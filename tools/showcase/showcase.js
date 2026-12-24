@@ -888,11 +888,11 @@ const PARCHK = { n: 0, bad: [] };
     <li>The prompt was changed once after a test scenario, and the same ${esc(fmt(K.test_window.scenarios, 0))} scenarios were used to tune and to test.</li>
     <li>${NRUN} runs per scenario is a small sample. In the stuck-wafer scenarios ${STK.join(', ')} the standard deviation is ${esc(rangeTxt(Math.min(...sd), Math.max(...sd), 0))} wafers per hour.</li>
     <li>Operator time per pause (${esc(fmt(D.agent.t_operator_s, 0))} s) is an assumption. The model's answer time is not added to the simulated time here; with it the published run falls from 102.4 to 86.4 wafers per hour (worst case, results/v4/compare.md).</li>
-    <li>The baseline is too simple. A stronger rule, tested later, finishes 23 of the 24 scenarios successfully at 106.3 wafers per hour, better than the agent shown here (results/v4/compare.md). The final agent, version 5, uses that rule for faults and the model for operator notes.</li></ul><p class="note">Full list: docs/known-limits.md.</p>`;
+    <li>The baseline is too simple. A stronger rule, tested later, finishes 23 of the 24 scenarios successfully at 106.3 wafers per hour, better than the agent shown here (results/v4/compare.md). The final agent, version 7, leaves faults to a planner in plain code and uses the model to read operator notes (results/v4/compare7.md).</li></ul><p class="note">Full list: docs/known-limits.md.</p>`;
   $('rep-wrong').innerHTML = `<h3>Where agent version 2 fails</h3><p>In one state (all chambers busy, t = 201 s) the model either picked a move that its own reason called not allowed, or gave no usable answer. This happened in 19 of 32 visits over 4 runs. The guardrail treats it as low confidence and pauses the tool. That is safe, but each pause costs the assumed operator time. Version 3 asks for the reason before the action and chose a safe move in that state.</p><p class="note">Source: docs/known-limits.md, results/repeats/.</p>`;
   REG.push({ label: 'Simulation', source: 'docs/known-limits.md, results/repeats/' });
   $('rep-links').innerHTML = `<h3>In the repository</h3><ul class="plain">
-    <li><a href="agent.html">docs/agent.html</a>: replay of the final agent (version 5) and a rule on all scenarios, no login</li>
+    <li><a href="agent.html">docs/agent.html</a>: replay of the final agent (version 7) and its opponents without AI, no login</li>
     <li>docs/project-intro.md, docs/known-limits.md, docs/ai-tools-used.md</li>
     <li>results/: results.csv, summary.csv, repeats/spread.md, showcase/*.json</li>
     <li>wafer_agent/: environment, guardrail, agent, harness; tools/showcase/: this page</li></ul>`;

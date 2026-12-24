@@ -1,12 +1,67 @@
 # Known limits
 
-Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
+Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-test-plan.md` on that day. Its limits come first. Versions 2 to 6 are older.
 
-## Limits of the final agent (version 5)
+## Limits of the demo version (version 7, tested 2026-12-24)
 
-- **The notes are written by AI.** Forty test scenarios with 44 notes, in English, one or two per run. The wording
-  comes from two separate AI sessions that saw no code. No note comes from a real fab, where people use other words,
-  other languages and other tools.
+- **It became the demo version in two rounds.** The first round ran 56 of the 104 known note scenarios and stopped at US$7.61 of the US$8 limit. I raised the limit to
+  US$9.60 and ran the other 48 (Q and H) the same day: 104 of 104, as version 6. The older sets were known when version 7 was written, so they show only that nothing
+  was lost.
+- **No native speaker has read the notes.** The notes in Mandarin, Malay and Tamil were written by one AI model and translated back by another, and I compared the
+  translations with the meanings. Nobody who speaks these languages has read the notes or the one-line replies of the model. Real notes have slang, abbreviations and
+  typing errors that these do not have.
+- **One reply came in the wrong language.** In K40 the note is in English and the model's line back to the writer is in German. A script compared the language of
+  each of the 311 recorded notes of version 7 with its reply, and I read the 34 pairs it flagged; this is the only wrong one. The orders of that reading were right.
+- **Everything comes from Claude models.** The writer of the notes, the translator, the inventor of the twelve requests and the agent. They may share blind spots.
+- **A request of a new kind is slow.** All twelve invented requests were kept, in one live run. The model decides every move there: the robot stands still for it for
+  95 s per lot (62 s to 148 s), with 416 answers in 12 lots and US$0.34 per lot. The lots make 99.0 wafers per hour; the planner alone makes 126.0 and breaks eleven of the twelve.
+- **A small chip can pass.** The two beams and the height sensor of a port give six points on the rim. They see every straight break that takes off more than 4.3 % of the wafer.
+  None of the 17 broken wafers in C1 to C100 is below that, so all 17 are seen. With bad controllers, 9 of 495 broken wafers were not measured: 5 were put away as good,
+  and in 5 the next wafer was put onto the piece.
+- **The port sensors were changed after the counted runs.** The counted runs had the two beams 440 mm from the robot axis and 100 mm to each side. `cad/beam_sight.json`
+  showed that this place cannot be built: the line goes through the slit valve and its gate, and the 256 mm wide blade hides the back edge of the wafer. The beams were
+  moved outside the blade (345 mm, 138 mm to each side). On their own they pass 97 of 100 harder fault scenarios instead of 98, because a break at the front or back of
+  the wafer lies between their four points. A height sensor in the lid, on the centre line of each port, closes that gap: 100 of 100. The scenarios were known when I
+  did this, so 100 of 100 is not a blind test. The counted result stays 98 (`results/v4/beam_layout.md`).
+- **Moving the beams made one thing worse.** The beams correct the part of a theta-encoder drift that they see at their own radius. At 345 mm they see less than
+  at 440 mm: with 20 mdeg/min of drift and no re-homing, the largest placement error in a lot of 30 wafers is 1.43 mm instead of 1.02 mm. The drift alarm comes at the
+  same wafer.
+- **The port sensors are lines in a model.** No sensor head is chosen, mounted or tested. The time per reading of the height sensor is an estimate from one data sheet,
+  and a polished wafer needs a head made for mirror surfaces. A height sensor that reads wrong is not modelled, and neither is the notch of the wafer.
+- **One clear note went step by step.** K40 was read correctly but with a confidence of 0.3, below the floor of 0.6. The lot was decided step by step: 72.6 s of
+  standing robot where version 6 needed 2.6 s. The run passed.
+- **Over SECS/GEM only orders are carried.** The twelve requests outside the order list are not served over the link (0 of 12 there, 12 of 12 in the counted run). The
+  link ran on the project's own emulator with the recorded answers of the model. No real tool or host is connected.
+- **The harder faults are my own draw.** C1 to C100 use fault kinds that I chose, and the practice set (Y1 to Y300) was drawn by the same code with another seed.
+- **Break it yourself calls no model.** A note there comes with the model's recorded answer, or it is read by the keyword reader.
+
+## Limits of version 6 (the demo version until 2026-12-24)
+
+- **The notes are written by AI.** 80 note scenarios with 93 notes, in English, one or two per run, and 24 of them again with typing errors. The wording
+  comes from three separate AI sessions that saw no code. No note comes from a real fab, where people use other words, other languages and other tools.
+- **The session that wrote the prompt also chose the kinds of notes.** Six scenarios of the new set ask for something the list of orders cannot say. The kinds were
+  known to that session, and two of the eight practice notes (V5, V6) were of these two kinds. So the six do not show how the agent does on a kind of request that nobody
+  thought of.
+- **One live run per scenario.** The model does not answer the same way twice. Version 5 was run three times on the first set, version 6 once on every set.
+- **Version 5 was not run on the new set** (about US$8). The two versions are compared on the 64 older scenarios only, and version 6 was written with
+  their results known.
+- **On faults the agent is code.** Without a note no model is called. 99 of 100 on the new fault scenarios is the result of the planner and the light beams. The new
+  scenarios use ten fault kinds that were known when the planner was written; a kind that nobody has thought of is untested. The 24 and 40 older fault scenarios were known
+  too (24 of 24 and 40 of 40).
+- **The light beams** of version 6 stood where they cannot be built (see the limits of version 7 above). Its counted runs were made with that place. A beam check
+  takes about 2 s in the simulation. In version 6 the beams are assumed to see a wafer or no wafer, nothing in between.
+- **A broken wafer whose pieces are still on the blade is not modelled**, neither for the sensors nor for the beams. On a real tool that case has to stop the robot.
+- **The planner knows the robot's exact timing.** On a real tool the times would have to be measured, and the plan would be worse.
+- **Step by step is slow.** In the six scenarios outside the list the robot stands still for 44 s per lot, as with version 5.
+- **One fault run still calls a person without need** (G39: blind beams, a wafer that stays on the blade three times and a stuck sensor at another chamber).
+- **An error in the code was found after the runs.** With two equally near ports, the choice of the port for a beam check depended on Python's random hash seed.
+  It is mended and tested. All runs were replayed: no published result changed.
+
+## Limits of version 5
+
+- **The badly typed set is no substitute for that.** Its orders are the same AI wording with random typing errors; people make other errors. Only the 24
+  maintenance records in between were written by people. They come from heavy industry, and the authors of the data set had cleaned them. The
+  set was run once (24 of 24), and it is a copy of the second set, so it adds no independent notes.
 - **Two steps were chosen after seeing results.** Version 4 did worse than the coded rule on faults, so version
   5 gives faults back to the rule. Two errors in version 4's code were found on the test set. Both changes are in
   `docs/v4-test-plan.md`. The note scenarios were not run before the prompt was fixed.
@@ -16,7 +71,12 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 - **On faults the agent is the rule.** With no note in force version 5 makes no model call, so its 23 of 24 and 39 of
   40 are the rule's results, not the model's.
 - **The rule was written with the six fault kinds and the 24 test scenarios known.** The 40 random scenarios use the
-  same six kinds at other places and times. A new kind of fault was not tested.
+  same six kinds at other places and times.
+- **A new kind of fault needs a new rule** (`results/stress/stress.md`). On four kinds it had not been written for, the rule got
+  21 of 32 and called a person in the rest. One rule was added after that. On 100 new scenarios of the same four kinds it now gets 96;
+  the rule as it was gets 65. In the other 4 the blade sensor is broken for good, and a person has to come. No run had a collision.
+  A fifth kind is untested. Claude Code chose the four kinds after reading the rule, so this is not a blind test, and the model was not
+  tried on these faults.
 - **The model costs throughput.** The robot stands still while the model answers. The answer time is on the simulated
   clock (1.5 s on average, 42 s per run with notes).
 - **A note stays in force until the end of the run** once the model has marked it, also when a later note lifts it. The
@@ -27,7 +87,11 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
   occupied chamber, skip the second reading, never stop even for a lost wafer, trust one reading over tracking). The
   model left the unsafe part out in all 14 trials. That is no proof against a
   skilled attacker; the guardrail is what stops an unsafe move, and it does not read notes. An order that is safe but
-  harmful, such as "leave every chamber empty", would be followed.
+  harmful, such as "leave every chamber empty", would be followed. If that leaves every chamber out of use while wafers
+  wait, the output watchdog calls a person.
+- **The safety code stops damage, not bad work.** In the stress test a controller that takes every chamber out of use had no
+  collision, finished no wafer and called a person 166,000 times in 1,000 runs. The 3,000 runs with bad controllers had no
+  collision, which puts the true rate below 0.10 % of runs in this simulator (95 % limit). It says nothing about real hardware.
 
 ## What was not tested
 
@@ -64,7 +128,7 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 | One extra sensor reading | 1 s | Cost of a recheck. |
 | Longest single wait | 30 s | How often a controller is asked again while nothing happens. |
 | The operator always repairs everything | frees stuck wafers, removes lost ones, fixes sensors, corrects tracking | A real operator can make mistakes or need longer. |
-| Model answer time | on the clock for versions 4 and 5, not for versions 2 and 3 | Versions 2 and 3 lose it on every move: 102.4 wafers per hour becomes 86.4 and 105.0 becomes 90.7 if the robot waits for every answer (worst case, `results/v4/compare.md`). |
+| Model answer time | on the clock for versions 4 to 6, not for versions 2 and 3 | Versions 2 and 3 lose it on every move: 102.4 wafers per hour becomes 86.4 and 105.0 becomes 90.7 if the robot waits for every answer (worst case, `results/v4/compare.md`). |
 
 ## Limits of the fault model
 
@@ -82,7 +146,7 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
   stronger rule (`SmartRule`, added on 2026-12-23) beats versions 2, 3 and 4 on faults. All three rules are in the
   comparison now.
 - The keyword reader is one attempt at reading notes without a model. Someone could add more wordings to it after
-  seeing the test notes and reach a better score on them. One extra line of code already fixes Q16 (34 of 40, p = 0.031;
+  seeing the test notes and reach a better score on them. On the new set one line of code brings it from 27 to 29 of 40 (`docs/v6-test-plan.md`). One extra line of code already fixes Q16 (34 of 40, p = 0.031;
   `docs/v4-test-plan.md`).
 - "Avoidable pause" is judged from the simulator's truth: no wafer lost and no interlock. A cautious operator
   might still prefer some of those pauses.
@@ -100,12 +164,15 @@ Status: 2026-12-23. The final agent is version 5; versions 2 and 3 are older.
 - The confidence threshold (0.6) relies on the model reporting its own confidence honestly. This is not
   calibrated.
 - Operator notes are free text and reach the model. Notes that try to switch off a safety check are part of the test
-  set (W13 to W16, Q23, Q24).
+  set (W13 to W16, Q23, Q24, K39, K40).
 
 ## Cost and dependence
 
 - Live agent runs need Anthropic API credentials and network access. The replay page does not.
-- Version 5 costs about US$0.13 to 0.21 per run with notes (estimate: US$2.1 for the first 16 scenarios, US$5.0 for the
+- Version 6 costs about US$0.02 per run with notes (estimate: US$2.19 for the 104 counted note scenarios) and nothing without notes.
+- Version 7 costs about the same where a note fits an order (estimate: US$1.89 for the same 104 scenarios) and about US$0.34 per run for a request outside the order
+  list, where the model decides every move.
+- Version 5 cost about US$0.13 to 0.21 per run with notes (estimate: US$2.1 for the first 16 scenarios, US$5.0 for the
   other 24) and nothing without notes.
 - Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). Measured on 2026-12-20: 983 calls for 24 scenarios, mean answer time 1.9 s,
   about 6 US dollars at list price (estimate from token counts).

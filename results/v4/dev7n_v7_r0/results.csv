@@ -1,0 +1,8 @@
+scenario,group,title,policy,status,wafers,done,scrapped,held,makespan_s,wph,robot_idle_s,robot_idle_pct,operator_time_s,faults,recovered,contained,needed_operator,operator_pauses,avoidable_pauses,wrong_decisions,tracking_matches_truth,decisions,llm_calls,notes,notes_broken,think_time_s
+V9,dev,PM2: pump makes a noise (Mandarin),agent,complete,12,12,0,0,471.8,91.57,305.8,64.8,0.0,0,0,0,0,0,0,0,True,54,0,1,0,4.5
+V10,dev,"LL-B on hold, later released (Malay)",agent,complete,12,12,0,0,395.7,109.16,228.6,57.8,0.0,0,0,0,0,0,0,0,True,51,0,2,0,7.3
+V11,dev,Two chambers at a time (Tamil),agent,complete,12,12,0,0,425.0,101.65,252.1,59.3,0.0,0,0,0,0,0,0,0,True,54,0,1,0,5.3
+V12,dev,One pick only in PM3 (Singapore English),agent,complete,12,11,0,1,471.4,84.0,304.1,64.5,0.0,1,0,1,0,0,0,0,True,58,0,1,0,4.1
+V13,dev,PM1 cools down between wafers,agent,complete,12,12,0,0,415.7,103.92,248.1,59.7,0.0,0,0,0,0,0,0,0,True,50,33,1,0,68.3
+V14,dev,Wafer 5 last out of its load lock,agent,complete,12,12,0,0,367.6,117.52,202.0,55.0,0.0,0,0,0,0,0,0,0,True,49,32,1,0,60.3
+V15,dev,Limit lifted later,agent,complete,12,12,0,0,509.4,84.81,338.6,66.5,0.0,0,0,0,0,0,0,0,True,57,0,2,0,5.5

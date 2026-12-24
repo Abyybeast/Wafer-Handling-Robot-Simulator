@@ -197,12 +197,14 @@ def test_module_tiles_and_e10_state_follow_the_tool(tmp_path):
         assert w.e10_state()[0] == "Unscheduled down"
         ll = w.tiles["LL-A"]                     # 22 back in their slots, 3 left in PM1 to PM3
         assert (ll.state, ll.wafer, ll.foot) == ("Lot stopped", "22 / 25", "lot L2 · 3 not back")
-        # W04 (0.108 mm) raised 5003, W06 (0.161 mm) raised 5004; W05 landed 0.144 mm off with 5003 already
-        # standing, so the tool sent no new alarm: the host still marks the wafer and its chamber
+        # W04 (0.156 mm) raised 5003, W06 (0.219 mm) raised 5004; W05 landed 0.202 mm off with 5003 already
+        # standing, so the tool sent no new alarm: the host still marks the wafer and its chamber.
+        # Until 2026-12-24 the centring beams stood 440 mm from the robot axis and the three errors were 0.108, 0.144 and
+        # 0.161 mm; at 345 mm the beams see less of an encoder drift (results/v4/beam_layout.md). The alarms come at the same wafers.
         assert [w.lot["waf"][i] for i in (4, 5, 6)] == ["alarm"] * 3
-        assert w.tiles["PM2"].foot == "off target · last 0.144 mm" and "PM2" in w.scene.ring_alarm
-        assert w.tiles["PM3"].foot == "alarm 5004 · last 0.161 mm"
-        assert float(w.sv["LastPlaceError"]) == pytest.approx(0.161, abs=5e-4)   # the KPI shows the same wafer
+        assert w.tiles["PM2"].foot == "off target · last 0.202 mm" and "PM2" in w.scene.ring_alarm
+        assert w.tiles["PM3"].foot == "alarm 5004 · last 0.219 mm"
+        assert float(w.sv["LastPlaceError"]) == pytest.approx(0.219, abs=5e-4)   # the KPI shows the same wafer
         assert w.lots[-1]["result"] == "stopped"
         assert {"PM1", "PM3"} <= w.scene.ring_alarm          # 5003 at PM1, 5004 at PM3: red until the next lot
     finally:

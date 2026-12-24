@@ -721,17 +721,17 @@
    "label": "AWC sensor radius",
    "unit": "mm",
    "scale": 0.001,
-   "value": 440,
+   "value": 345,
    "rec": [
-    380,
-    500
+    330,
+    365
    ],
    "phys": [
     100,
     1400
    ],
    "step": 1,
-   "source": "design: sensors at the slit valve"
+   "source": "design: 35 mm inside the transfer-chamber wall, clear of the slit valve and its gate (cad/beam_sight.json); 440 mm until 2026-12-24"
   },
   {
    "group": "Wafer centering",
@@ -739,17 +739,17 @@
    "label": "AWC sensor lateral offset",
    "unit": "mm",
    "scale": 0.001,
-   "value": 100,
+   "value": 138,
    "rec": [
-    60,
-    130
+    133,
+    145
    ],
    "phys": [
     5,
     145
    ],
    "step": 1,
-   "source": "design: two beams at +/- s, inside the wafer chord"
+   "source": "design: two beams at +/- s, 10 mm outside the blade (half width 128 mm), so each sees the front and the back edge of the wafer (cad/beam_sight.json); 100 mm until 2026-12-24"
   },
   {
    "group": "Wafer centering",

@@ -4,8 +4,8 @@
                                            faults (N1); --note can be given more than once
   python -m wafer_agent.live W7            a recorded note scenario, with fresh answers
   python -m wafer_agent.live S2 --auto     a fault scenario; do not wait at operator pauses
-  python -m wafer_agent.live W7 --policy keyword_rule      also smart_rule, baseline (no API call)
-  python -m wafer_agent.live S2 --version v3       an older agent (v2, v3) or v4; v5 is the default
+  python -m wafer_agent.live W7 --policy keyword_rule      also plan_rule, smart_rule, baseline (no API call)
+  python -m wafer_agent.live S2 --version v3       an older agent (v2 to v5); v6 is the default
 
 Credentials: `ant auth login`, or ANTHROPIC_API_KEY in the environment. Nothing is written into the repo or the
 web page. The recording goes to results/live/<scenario>_<policy>.json; load it in docs/agent.html with
@@ -23,11 +23,12 @@ from .baseline import FcfsBaseline
 from .env import Env
 from .harness import OUT, record
 from .notes import Note
+from .planner import PlanRule
 from .rules import KeywordRule, SmartRule
 from .runner import run_episode
 from .scenarios import ANY_BY_ID
 
-RULES = {"baseline": FcfsBaseline, "smart_rule": SmartRule, "keyword_rule": KeywordRule}
+RULES = {"baseline": FcfsBaseline, "smart_rule": SmartRule, "keyword_rule": KeywordRule, "plan_rule": PlanRule}
 
 
 def parse_note_arg(text):
@@ -44,23 +45,26 @@ def main(argv=None):
     ap.add_argument("scenario", nargs="?", default="N1", choices=sorted(ANY_BY_ID), metavar="scenario")
     ap.add_argument("--note", action="append", default=[], metavar="'T: TEXT'", help="operator note sent at T seconds")
     ap.add_argument("--policy", choices=["agent", *RULES], default="agent")
-    ap.add_argument("--version", choices=["v2", "v3", "v4", "v5"], default="v5")
+    ap.add_argument("--version", choices=["v2", "v3", "v4", "v5", "v6"], default="v6")
     ap.add_argument("--auto", action="store_true")
     a = ap.parse_args(argv)
     sc = ANY_BY_ID[a.scenario]
     if a.note:
         sc = replace(sc, notes=tuple(sorted(sc.notes + tuple(parse_note_arg(n) for n in a.note), key=lambda n: n.t)))
-    env = Env(sc.params(), sc.faults, notes=sc.notes)
     if a.policy == "agent":
         if a.version in ("v2", "v3"):
             from .agent import LlmAgent
             policy = LlmAgent(version=a.version)
+        elif a.version == "v6":
+            from .agent6 import PlanAgent
+            policy = PlanAgent()
         else:
             from .agent4 import HybridAgent
             policy = HybridAgent(faults="model" if a.version == "v4" else "rule")
         print(f"Model: {policy.model}, effort {policy.effort}, agent {a.version}")
     else:
         policy = RULES[a.policy]()
+    env = Env(sc.params(), sc.faults, notes=sc.notes, beams=getattr(policy, "beams", False))
     print(f"{sc.id}: {sc.title}")
     for f in sc.faults:
         print(f"  injected: {f.describe()}")

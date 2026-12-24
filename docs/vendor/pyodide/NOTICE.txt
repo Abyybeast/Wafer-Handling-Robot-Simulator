@@ -1,0 +1,26 @@
+Third-party files in this folder
+
+The tab "Break it yourself" of docs/agent.html runs the Python code of this repository in the browser. The files here are the
+Python runtime it needs. They are copied unchanged from their releases and are not part of the project's own work.
+
+Pyodide 314.0.8 (CPython 3.14.2 compiled to WebAssembly)
+  Licence: Mozilla Public License 2.0. Source code: https://github.com/pyodide/pyodide (tag 314.0.8)
+  Taken from the release archive pyodide-core-314.0.8.tar.bz2
+  (sha256 ff3e5f9d9bc8e98ff30b99515535fc24d375994f47a978c61975d653e162ca37):
+  pyodide.mjs, pyodide.asm.mjs, pyodide.asm.wasm, python_stdlib.zip, pyodide-lock.json
+  python_stdlib.zip is the CPython standard library (Python Software Foundation License). The WebAssembly file also holds
+  the libraries CPython is built with; their licences are listed in the Pyodide repository.
+
+numpy 2.4.6, the wheel that Pyodide 314.0.8 names in pyodide-lock.json
+  Licence: BSD 3-Clause. Source code: https://github.com/numpy/numpy (tag v2.4.6)
+  numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl
+
+SHA-256 of the files as stored here:
+  a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf  numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl  (2960568 bytes)
+  5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010  pyodide-lock.json  (119077 bytes)
+  22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972  pyodide.asm.mjs  (1250259 bytes)
+  e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329  pyodide.asm.wasm  (9597892 bytes)
+  1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70  pyodide.mjs  (17758 bytes)
+  2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28  python_stdlib.zip  (2545550 bytes)
+
+wafer_py.zip, one folder up, is this repository's own code (wafer_sim, wafer_agent), packed by wafer_agent/build_demo.py.

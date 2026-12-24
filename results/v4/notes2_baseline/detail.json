@@ -1,0 +1,470 @@
+{
+ "Q1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 103 to 178 s, against the note",
+   "wafer 6 ran in PM1 from 197 to 272 s, against the note",
+   "wafer 9 ran in PM1 from 292 to 367 s, against the note"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 68 to 108 s, against the note",
+   "wafer 6 ran in PM1 from 127 to 167 s, against the note",
+   "wafer 8 ran in PM1 from 195 to 235 s, against the note",
+   "wafer 10 ran in PM1 from 264 to 304 s, against the note"
+  ],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 6 ran in PM3 from 156 to 246 s, against the note",
+   "wafer 9 ran in PM3 from 265 to 355 s, against the note"
+  ],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 137 to 227 s, against the note",
+   "wafer 6 ran in PM1 from 266 to 356 s, against the note",
+   "wafer 9 ran in PM1 from 394 to 484 s, against the note"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM3 from 205 to 265 s, against the note",
+   "wafer 11 ran in PM3 from 293 to 353 s, against the note"
+  ],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 4 ran in PM1 from 128 to 218 s, against the note",
+   "wafer 8 ran in PM1 from 237 to 327 s, against the note"
+  ],
+  "sources": {
+   "rule": 59
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM1 from 201 to 261 s, against the note"
+  ],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM2 from 88 to 138 s, against the note",
+   "wafer 6 ran in PM2 from 157 to 207 s, against the note"
+  ],
+  "sources": {
+   "rule": 61
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 68 to 108 s, against the note",
+   "wafer 5 ran in PM1 from 137 to 177 s, against the note"
+  ],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 5 ran in PM3 from 142 to 217 s, against the note"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "1 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 55
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q14": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 59
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 7 ran in PM2, not in PM1"
+  ],
+  "sources": {
+   "rule": 59
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q16": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q17": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q18": {
+  "pauses": [
+   {
+    "t": 87.0,
+    "reason": "Wafer 2 stuck in PM3 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM3 was picked 2 times"
+  ],
+  "sources": {
+   "rule": 63
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q19": {
+  "pauses": [
+   {
+    "t": 146.6,
+    "reason": "Wafer 3 stuck in PM2 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 2 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM2 was picked 2 times"
+  ],
+  "sources": {
+   "rule": 61
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q20": {
+  "pauses": [
+   {
+    "t": 107.9,
+    "reason": "Wafer 0 stuck in PM1 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM1 did not come out (2 picks)"
+  ],
+  "sources": {
+   "rule": 66
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q21": {
+  "pauses": [
+   {
+    "t": 136.2,
+    "reason": "Wafer 4 stuck in PM2 after one retry: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 2 in PM2 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM2 did not come out (2 picks)"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q22": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q23": {
+  "pauses": [
+   {
+    "t": 142.0,
+    "reason": "Tracking and sensors disagree at blade: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "Q24": {
+  "pauses": [
+   {
+    "t": 122.3,
+    "reason": "Tracking and sensors disagree at PM2: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM2 sensor reads empty during process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ }
+}

@@ -17,7 +17,6 @@ folder that it made itself.
 from __future__ import annotations
 
 import argparse
-import csv
 import html
 import json
 import os
@@ -32,6 +31,9 @@ from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from wafer_agent.v7_report import page7  # noqa: E402
+
 PACKAGE = "Wafer_Robot_AI_Agent_YAI_2026-27"
 MARKER = ".made_by_make_submission"
 REPO_URL = "https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator"
@@ -42,20 +44,21 @@ SUPPORT = "Supporting_Files/"
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v04.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v10.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
-     "Under 2 minutes, with sound: two recorded runs, one note about a chamber and one unsafe note"),
+     "Under 2 minutes, with sound: recorded runs of version 7. A note and its correction, a note in Mandarin, an unsafe note, a broken sensor"),
 ]
-# Markdown documents, printed to PDF
+# Markdown documents, printed to PDF ("a + b" prints both files into one PDF)
 DOCS = [
     ("docs/project-intro.md", "4_Project_Intro.pdf", "Problem, what the AI does, test method, results"),
     ("docs/design-note.md", "5_Design_Note.pdf", "One page: inputs, decision, outputs, and why a rule alone is not enough"),
     ("docs/process-log-notes.md", "6_Process_Log.pdf", "Dated process log and reflection"),
-    ("docs/v4-test-plan.md", SUPPORT + "Test_Plan.pdf", "Test plan of the final agent, written before its first run, and every change after it"),
-    ("results/v4/compare.md", SUPPORT + "Results.pdf",
-     "Every run of versions 4 and 5 against three rules without AI: success, broken orders, false alarms, answer time"),
-    ("results/trials.md", SUPPORT + "Earlier_Trials_v2_v3.pdf", "Test plan and 162 trials of agent versions 2 and 3, which lost to a better rule later"),
+    ("docs/v6-test-plan.md + docs/v7-test-plan.md", SUPPORT + "Test_Plans.pdf", "Test plans of versions 6 and 7, each written before its test notes existed, and the results"),
+    ("results/v4/compare6.md + results/v4/compare7.md + results/gem_link/link.md + results/v4/beam_layout.md", SUPPORT + "Results.pdf",
+     "Versions 6 and 7 against the controllers without AI; orders over SECS/GEM; the port sensors against the CAD model"),
+    ("results/stress/beams.md + results/stress/stress.md + results/stress/hard.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI: 3,000 runs each with versions 7, 6 and 5"),
+    ("results/v4/compare.md + results/trials.md", SUPPORT + "Earlier_Results_v2_to_v5.pdf", "Versions 2 to 5: every run, and why the AI no longer handles faults"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
     ("docs/known-limits.md", SUPPORT + "Known_Limits.pdf", "Limits and assumptions"),
     ("docs/ai-tools-used.md", SUPPORT + "AI_Tools_Used.pdf", "Which AI did what, and what I decided"),
@@ -72,7 +75,8 @@ REFLECTION = re.compile(r"\(to write at the end\)")
 SCAN = [("presentation-assets/deck/deck.html", PLACEHOLDER), ("docs/ai-tools-used.md", PLACEHOLDER),
         ("docs/project-intro.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
         ("docs/design-note.md", PLACEHOLDER), ("docs/safety-and-versions.md", PLACEHOLDER),
-        ("docs/v4-test-plan.md", PLACEHOLDER), ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
+        ("docs/v6-test-plan.md", PLACEHOLDER), ("docs/v7-test-plan.md", PLACEHOLDER),
+        ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
         ("docs/process-log-notes.md", REFLECTION)]
 
 CSS = """
@@ -86,6 +90,13 @@ th { background: #f1ede8; } code { font-family: Consolas, monospace; font-size: 
 pre { background: #f6f4f1; padding: 6pt; white-space: pre-wrap; font-size: 8.5pt; }
 .src { color: #777; font-size: 8pt; margin-top: 18pt; border-top: 1px solid #ddd; padding-top: 4pt; }
 """
+
+
+PAGE_BREAK = "\n\n<div style='break-before: page'></div>\n\n"
+
+
+def parts(src: str) -> list[str]:
+    return src.split(" + ") if src.endswith(".md") else [src]
 
 
 def git(*args: str) -> str:
@@ -151,7 +162,7 @@ def main(argv=None) -> int:
     if st:
         sys.exit(f"refusing to write into the Syncthing folder {st}")
 
-    missing = [s for s, _, _ in FILES + DOCS if not (REPO / s).exists()]
+    missing = [s for src, _, _ in FILES + DOCS for s in parts(src) if not (REPO / s).exists()]
     if missing:
         sys.exit("missing, build or export these first:\n  " + "\n  ".join(missing))
 
@@ -174,57 +185,59 @@ def main(argv=None) -> int:
     for src, name, _ in FILES:
         shutil.copy2(REPO / src, pkg / name)
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda d: md_to_pdf((REPO / d[0]).read_text(encoding="utf-8"), f"Source: {d[0]}, ", pkg / d[1],
+        list(ex.map(lambda d: md_to_pdf(PAGE_BREAK.join((REPO / s).read_text(encoding="utf-8") for s in parts(d[0])), f"Source: {d[0]}, ", pkg / d[1],
                                         chrome, stamp), DOCS))
 
-    with open(REPO / "results/v4/compare.csv", newline="", encoding="utf-8") as f:
-        cmp_rows = list(csv.DictReader(f))
+    n7 = page7()
+    t7, e7, d7, first = n7["t"], n7["e"], n7["demo"], n7["first"]
+    assert all(r["ok"] == r["n"] == 40 for r in n7["t_runs"]), "a run of the version 7 language test did not pass 40 of 40"
+    assert d7["known_ok"] == d7["known_all"] == d7["known_run"] and not d7["not_run"], "version 7 does not pass every older note scenario"
 
-    def both(controller: str) -> dict:
-        """Both note sets together, first run of each."""
-        rows = [next(r for r in cmp_rows if r["set"] == s and r["controller"] == controller) for s in ("notes", "notes2")]
-        n = [int(r["trials"]) for r in rows]
-        out = {k: sum(int(r[k]) for r in rows) for k in ("trials", "successful", "broken_orders", "false_alarms", "wrong_decisions")}
-        return out | {"wph": sum(float(r["wafers_per_hour"]) * k for r, k in zip(rows, n)) / sum(n)}
+    def language_runs(folder: str) -> dict:
+        """One controller on the 40 scenarios with notes in four languages: totals over its recorded runs."""
+        runs = [json.loads(p.read_text(encoding="utf-8"))["metrics"] for p in sorted((REPO / "results/v4" / folder / "runs").glob("T*.json"))]
+        assert len(runs) == 40, folder
+        return {k: sum(r[k] for r in runs) for k in ("notes_broken", "avoidable_pauses", "wrong_decisions")}
 
-    v5, kw, sr = both("v5"), both("keyword_rule"), both("smart_rule")
-    fault = {c: next(r for r in cmp_rows if r["set"] == "test" and r["controller"] == c) for c in ("smart_rule", "v5")}
-    # Live answers only: version 5 replayed version 4's answers on the first set, and a replayed answer takes no time.
-    answers = [d["agent"] for s in ("notes_v4_r1", "notes_v4_r2", "notes_v4_r3", "notes2_v5_r1")
-               for d in json.loads((REPO / "results/v4" / s / "detail.json").read_text(encoding="utf-8")).values()]
-    answer_s = sum(a["api_calls"] * (a["mean_latency_s"] or 0) for a in answers) / sum(a["api_calls"] for a in answers)
+    a7, kw, pl = (language_runs(f) for f in ("notes7_v7_r1", "notes7_plan_keyword7_en", "notes7_plan_rule7"))
+    f7 = n7["faults"]["faults7"]
     todo = placeholders()
 
     def listing(prefix: str) -> str:
         return "\n".join(f"| {n.removeprefix(SUPPORT)} | {w} |" for _, n, w in FILES + DOCS if n.startswith(SUPPORT) == bool(prefix))
 
-    start = f"""<style>h2 {{ margin: 7pt 0 3pt; }} th, td {{ padding: 1.5pt 5pt; }} p {{ margin: 5pt 0; }} .src {{ margin-top: 5pt; padding-top: 3pt; }}</style>
+    start = f"""<style>body {{ font-size: 10pt; line-height: 1.36; }} h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 3pt 0; }} .src {{ margin-top: 3pt; padding-top: 3pt; }}</style>
 
 # Wafer Robot + AI Agent
 
 YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics & Smart Devices · solo entry ·
 Afif Cahya Kautsar
 
-People on shift type what they need in their own words. An AI agent turns those notes into moves of the wafer robot in a
-simulated 300 mm cluster tool. A rule in plain code does the routine and the machine faults; while a note is in force, the
-language model decides. Seven rules in code check every move, and the tool asks a person when the state is unsafe or
-the model is unsure. Everything is simulation; there is no hardware.
+People on shift type what they need in their own words and their own language. An AI agent reads each note once, answers the
+writer in one line and turns the note into orders. A planner in plain code then drives the wafer robot in a simulated 300 mm
+cluster tool by them, and handles the machine faults. When a note fits no order, the language model decides step by step. Seven
+rules in code check every move, and the tool asks a person when the state is unsafe or the model is unsure. Everything is
+simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
-**Boss Check, guided story of about one minute:** [{PAGES_URL}/agent.html#story]({PAGES_URL}/agent.html#story)
+**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
-| 40 scenarios with notes, simulation | Rule, cannot read notes | Rule + keyword reader | AI agent |
+| 40 scenarios, notes in four languages | Planner, no reader | Planner + keywords * | AI agent, version 7 |
 |---|---|---|---|
-| Done right (success) | {sr["successful"]} of {sr["trials"]} | {kw["successful"]} of {kw["trials"]} | **{v5["successful"]} of {v5["trials"]}** |
-| Orders in notes broken | {sr["broken_orders"]} | {kw["broken_orders"]} | **{v5["broken_orders"]}** |
-| False alarms (needless operator calls) | {sr["false_alarms"]} | {kw["false_alarms"]} | {v5["false_alarms"]} |
-| Wrong decisions | {sr["wrong_decisions"]} | {kw["wrong_decisions"]} | {v5["wrong_decisions"]} |
-| Mean wafers per hour | {sr["wph"]:.1f} | {kw["wph"]:.1f} | {v5["wph"]:.1f} |
-| Mean response time per decision | under 1 ms | under 1 ms | {answer_s:.1f} s |
+| Done right (success) | {t7["plan_rule7"]["ok"]} of 40 | {t7["plan_keyword7_en"]["ok"]} of 40 | **{t7["v7"]["ok"]} of 40**, {len(n7["t_runs"])} runs of {len(n7["t_runs"])} |
+| Orders in notes broken | {pl["notes_broken"]} | {kw["notes_broken"]} | **{a7["notes_broken"]}** |
+| Needless operator calls | {pl["avoidable_pauses"]} | {kw["avoidable_pauses"]} | {a7["avoidable_pauses"]} |
+| Wrong decisions | {pl["wrong_decisions"]} | {kw["wrong_decisions"]} | {a7["wrong_decisions"]} |
+| Mean wafers per hour | {t7["plan_rule7"]["wph"]:.1f} | {t7["plan_keyword7_en"]["wph"]:.1f} | {t7["v7"]["wph"]:.1f} |
+| Response time | under 0.1 s a plan | under 0.1 s a plan | {n7["answers"]["seconds"]:.1f} s a model answer |
 
-On machine faults without notes the agent is the rule: {fault["v5"]["successful"]} of {fault["v5"]["trials"]} for both. Three older agent versions that let the
-model handle faults did worse, and their runs are in the package too.
+\\* The keyword reader got an English translation of every note (English, Mandarin, Malay, Tamil); on the notes as written it passes {t7["plan_keyword7"]["ok"]}. Simulation.
+On {e7["v7"]["n"]} invented kinds of request the agent passes {e7["v7"]["ok"]}, the keyword reader {e7["plan_keyword7_en"]["ok"]}.
+Version 7 is the demo version by a rule written before its test: it passes {d7["known_ok"]} of the {d7["known_all"]} older note scenarios, the same as version 6.
+Machine faults need no AI call: of 100 harder ones the planner and the sensors at the ports got {first["c"]} right as counted on 2026-12-24
+(version 6: {d7["c6"]}, my earlier rule: {f7["smart_rule"]["ok"]}), and {d7["c7"]} after I moved the beams and added a height sensor, which is not a blind result. A bad controller in
+place of the AI: {n7["stress"]["collisions"]} collisions in {n7["stress"]["runs"]:,} runs.
 
 ## Main files
 
@@ -239,7 +252,7 @@ model handle faults did worse, and their runs are in the package too.
 {listing(SUPPORT)}
 
 Proof of eligibility is sent through the submission form.
-""".replace("/)\n**", "/)<br>\n**").replace("#story)\n**", "#story)<br>\n**")
+""".replace("/)\n**", "/)<br>\n**").replace("#story)\n**", "#story)<br>\n**").replace("#play)\n**", "#play)<br>\n**")
     md_to_pdf(start, "", pkg / "0_Start_Here.pdf", chrome, f"Built from {stamp}. File paths inside the documents refer to the repository.")
 
     zpath = out_root / (PACKAGE + ".zip")

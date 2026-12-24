@@ -18,7 +18,7 @@ const page_ = (f, h) => pathToFileURL(path.join(ROOT, 'docs', f)).href + h;
     console.log(name, await p.locator(sel).first().boundingBox());
     await p.close();
   };
-  await Promise.all([shot('agent.html', '#sc=W2&pol=agent&t=221.4', 960, 705, '#viewbox', 'p_replay_view.png'),
+  await Promise.all([shot('agent.html', '#sc=G89&pol=agent&t=65.2', 960, 705, '#viewbox', 'p_replay_view.png'),
   shot('showcase.html', '#overview', 1500, 900, '#stage', 'p_scene.png',
     () => {   // smaller stage and a closer camera, so the tool and its tags fill the picture
       document.querySelectorAll('#views,#toggles').forEach((e) => { e.style.visibility = 'hidden'; });

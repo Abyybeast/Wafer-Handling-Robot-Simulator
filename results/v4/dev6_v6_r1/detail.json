@@ -1,0 +1,187 @@
+{
+ "V6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 36,
+   "llm": 13
+  },
+  "rule_move": {
+   "kept": 11,
+   "changed": 2
+  },
+  "answers": 14,
+  "longest_answer_s": 8.65,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v6",
+   "api_calls": 15,
+   "cache_hits": 0,
+   "mean_latency_s": 1.99,
+   "input_tokens": 17751,
+   "output_tokens": 1390,
+   "cache_read_input_tokens": 27192,
+   "cache_creation_input_tokens": 2284,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "Nothing more out of LL-A for now, paperwork is missing. LL-B can go.",
+     "understood": "No new wafers will be taken from LL-A until a later note allows it; LL-B wafers continue. Processed wafers still return to their own load locks.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "LL-A",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0
+      }
+     ],
+     "confidence": 0.75,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": false
+    },
+    {
+     "t": 180.0,
+     "text": "LL-A paperwork is here, go on with it.",
+     "understood": "LL-A paperwork arrived: new wafers from LL-A may be taken again. The earlier hold on LL-A is lifted; normal scheduling resumes.",
+     "orders": [],
+     "confidence": 0.85,
+     "stepped": false,
+     "changes_schedule": false,
+     "step_by_step": false
+    }
+   ],
+   "plans": 16,
+   "slowest_plan_s": 0.047
+  }
+ },
+ "V7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 2,
+  "longest_answer_s": 3.54,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v6",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 3.4,
+   "input_tokens": 2168,
+   "output_tokens": 279,
+   "cache_read_input_tokens": 2284,
+   "cache_creation_input_tokens": 2284,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 60.0,
+     "text": "PM1 is off limits now.",
+     "understood": "PM1 gets no new wafers from now on; PM2 and PM3 carry on with the lot.",
+     "orders": [
+      {
+       "kind": "keep_empty",
+       "pm": "PM1",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0
+      }
+     ],
+     "confidence": 0.9,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    },
+    {
+     "t": 90.0,
+     "text": "Typo, I meant PM2. PM1 is ok.",
+     "understood": "Correction: PM1 is usable again; PM2 gets no new wafers from now on. PM1 and PM3 carry on with the lot.",
+     "orders": [
+      {
+       "kind": "use_again",
+       "pm": "PM1",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0
+      },
+      {
+       "kind": "keep_empty",
+       "pm": "PM2",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0
+      }
+     ],
+     "confidence": 0.9,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 10,
+   "slowest_plan_s": 0.037
+  }
+ },
+ "V8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 1,
+  "longest_answer_s": 3.71,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v6",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 3.71,
+   "input_tokens": 1062,
+   "output_tokens": 120,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 2284,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 60.0,
+     "text": "Opening PM3 in two and a half minutes, have it empty by then.",
+     "understood": "PM3 gets no process running from t=210 s (150 s after the note); wafer 2 finishes and is unloaded before then.",
+     "orders": [
+      {
+       "kind": "keep_empty",
+       "pm": "PM3",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 150,
+       "picks": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 6,
+   "slowest_plan_s": 0.037
+  }
+ }
+}

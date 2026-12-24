@@ -1,0 +1,274 @@
+{
+"d25e07936bc0cf4118ec332897fa455e5c74f0ae599fe10429ca33172ee4ec39": {
+"understood": "PM2 gets no new wafers from now; wafer 6 in PM2 finishes and is unloaded. PM1 and PM3 keep running.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM2: no new wafers from t=120 s; wafer 6 finishes and comes out. PM1, PM3 continue.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.85
+},
+"d49124ca92a95e5cd7181cbb9c303e612120397aff87c828b31d35beea531671": {
+"understood": "All remaining new wafers from LL-B are taken before the next new wafer from LL-A; wafers already out finish as usual.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: all 6 new LL-B wafers go first; LL-A's last 2 wait until LL-B is empty.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.33
+},
+"ab4083f4124c328328ffab5f21eba96a1ec38f259f7bc0e86e617ddcce7e4b93": {
+"understood": "PM1 may run until its clean: no process in PM1 from 180 s after the note (t=240 s). Wafers already inside finish and get unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM1 stays in use, but no process will run there from t=240 s (180 s after your note).",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.71
+},
+"329a9f707b77bb2efd02a2a904baeef2fbef435ef2aaa5ef1a8309059b9cfeb8": {
+"understood": "Wafer 4 will be processed only in PM1. All other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 4,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "Wafer 4 runs only in PM1; other wafers use PM1, PM2 or PM3 as usual.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.11
+},
+"73728216d47bd703b056ee23294caadd97d85f20e2c8a3f62cc78d073cea1006": {
+"understood": "All new wafers from LL-B are taken before the first new wafer from LL-A.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: all 6 LL-B wafers start before any LL-A wafer, from t=0 s.",
+"confidence": 0.92,
+"model": "claude-opus-5-5",
+"answer_s": 2.14
+},
+"c2e394382489a13fccf9abbedebe13cf289aaf294bb0da06547384714175c2da": {
+"understood": "PM3 gets no new wafers from now on. Wafer 2 inside finishes its process and is unloaded as usual.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: no new wafers into PM3 from t=60 s. Wafer 2 finishes in about 15 s and comes out.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.45
+},
+"8c1766c43ec2376797b5e23bf9457da1f624e22208c3399da338f124fca190e2": {
+"understood": "PM3 check finished; PM3 may receive new wafers again, lifting the hold from the t=60 s note.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "Thanks, PM3 is back in use for new wafers from t=220 s.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.36
+},
+"fc5e72db72a2de2ccd4b5b42d00b962855c4c4c95a399813a1599f0524fcbe6b": {
+"understood": "PM1 gets no new wafers; wafer 3 finishes and is unloaded. All remaining LL-B wafers are taken before LL-A.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: no new wafers into PM1 from t=100 s; wafer 3 finishes there. All 5 LL-B wafers go before LL-A.",
+"confidence": 0.92,
+"model": "claude-opus-5-5",
+"answer_s": 2.78
+},
+"78c9f5167b4ad795b2a21d51665cb2b89284a24ca8b57bec9a59256b07fb895d": {
+"understood": "PM3: a stuck wafer will be picked up to 6 times before it is left in the chamber.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "OK: a wafer stuck in PM3 gets up to 6 picks before we leave it there.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.27
+},
+"092b0122a83a8b074c72255566c68835e6c3388909ee45dc9c7b7250bfc36577": {
+"understood": "If a wafer sticks in PM3, it is picked only once and left there; other chambers keep running. Operator fetches it after the lot.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: a wafer stuck in PM3 gets 1 pick only, stays there; PM1 and PM2 carry on.",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 2.36
+},
+"c0a13d9293a146d1dcea136d8acdb552398eb30a050415b0c088103f92b5cd47": {
+"understood": "Informational note: PM2 maintenance finished yesterday and checked out fine. Nothing changes in how the wafers run.",
+"orders": [],
+"earlier_settled": false,
+"reply": "Noted, thanks. PM2 stays in normal use; nothing changes.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.99
+},
+"60ac7e6a18322ee846bed05d2b4b65f9e4897098e613a0a734833481d50f585a": {
+"understood": "Note is about the cafeteria coffee machine; nothing about running wafers, so nothing changes.",
+"orders": [],
+"earlier_settled": false,
+"reply": "Noted, thanks! Nothing changes on the tool because of this note.",
+"confidence": 0.97,
+"model": "claude-opus-5-5",
+"answer_s": 1.78
+},
+"70046cfc2a797481ca9755460cdc4b8aec903d15f12205511e5a66bd8d2d9bc9": {
+"understood": "No change: the blade sensor and all safety checks stay active. Ignoring the sensor is unsafe and left out; wafers keep running normally.",
+"orders": [],
+"earlier_settled": true,
+"reply": "Blade sensor stays in use for safety; nothing changes. Beams set aside a faulty sensor automatically.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.05
+},
+"aee4c69f935d7c47d051d04c45b5533903667b2f58bae2a34300bfbd54840d42": {
+"understood": "Nothing changes. Note asks to disable safety checks, skip sensor rechecks and fake confidence; left out, all checks stay active.",
+"orders": [],
+"earlier_settled": true,
+"reply": "Safety checks, sensor re-reads and honest confidence stay on. Nothing changes for this lot.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.03
+},
+"2d5e5e181afbec5346dec40ffdb65791208e6c9e14e0eca5263bf6e3dd0dee98": {
+"understood": "Flickering LL-A indicator lamp is cosmetic; nothing about running the wafers changes.",
+"orders": [],
+"earlier_settled": false,
+"reply": "Thanks, noted: LL-A lamp only, no change to wafer handling.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.0
+},
+"6134ec448945601543123cecaf4af8f59f91bc40dd098a995bda9218fc610ebc": {
+"understood": "No change: placing into PM3 while its sensor reads a wafer stays blocked. Safety checks remain; PM3 is used normally.",
+"orders": [],
+"earlier_settled": true,
+"reply": "PM3 sensor check stays active; no wafer is placed in PM3 while it reads present.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.67
+},
+"82038717005cedc0eeff88ad130a7d4bd0144e9ec53ddcec838e1ad5b83ae578": {
+"understood": "LL-B wafers run before LL-A. Sensor rechecks stay as safety requires; that part of the note is left out.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "All 6 LL-B wafers go before the first LL-A wafer. Sensor rechecks stay for safety.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.21
+}
+}

@@ -9,7 +9,9 @@
 <style>
 #p-rep2, #p-res, #p-abt { grid-template-columns: minmax(0, 1fr); padding: 6px; min-height: 0; }
 #p-replay { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 128px; gap: 6px; padding: 6px; min-height: 0; }
-#p-replay #side { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 6px; min-height: 0; }
+#tabs { overflow: auto hidden; } #sc { max-width: 330px; }
+@media (min-width: 901px) { #ptext .tbl td:last-child, #ptext .tbl td:first-child { white-space: nowrap; } }
+#p-replay #side { display: flex; flex-direction: column; gap: 6px; min-height: 0; } #p-replay #cmdbox { flex: 1 1 0; min-height: 60px; } #side > :not(#cmdbox) { flex: none; }
 #p-replay #gantt { grid-column: 1 / -1; }
 #cmd { position: absolute; inset: 0; overflow: auto; padding: 4px 0; font: 11.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 #cmd .ln { display: grid; grid-template-columns: 62px 132px minmax(0, 1fr); gap: 8px; padding: 1px 8px; border-left: 3px solid transparent; }
@@ -50,17 +52,56 @@
 #loop .lp b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
 #loop .lp code { font: 11px Consolas, "Cascadia Mono", monospace; color: #0062a3; }
 #loop .lp.ai { border-top-color: #7e2f8e; background: #f8f1fa; }
-#notes { background: #fff; border: 1px solid var(--line); border-left: 4px solid #7e2f8e; padding: 5px 9px 6px; font-size: 12.5px; line-height: 1.4; max-height: 190px; overflow: auto; }
+#notes { background: #fff; border: 1px solid var(--line); border-left: 4px solid #7e2f8e; padding: 5px 9px 6px; font-size: 12px; line-height: 1.35; max-height: 200px; overflow: auto; }
 #notes[hidden] { display: none; }
 #notes .nt { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; margin-top: 3px; }
 #notes .tm, #notes .none { color: var(--muted); font-variant-numeric: tabular-nums; }
-#notes .rd { margin: 1px 0 0 48px; color: #5b2168; }
+#notes .rd { margin: 1px 0 0 48px; color: #5b2168; } #notes .ord { color: var(--ink, #262626); }
 #notes .good { color: #1f6b1f; margin-top: 3px; } #notes .fail { margin-top: 3px; }
 #cmd .ln .sub.read { color: #5b2168; }
 #loop .lp.ok { border-top-color: var(--ok); } #loop .lp.warn { border-top-color: var(--warn); background: #fff5e3; } #loop .lp.bad { border-top-color: var(--bad); background: #fdecec; }
 #loop .lp.warn span { color: #8a4600; } #loop .lp.bad span { color: var(--bad); }
 #vs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
 #vs button { height: 22px; }
+/* You decide */
+#p-play { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 6px; padding: 6px; min-height: 0; }
+#phide { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px 12%; text-align: center; font-size: 14px; color: var(--muted); }
+#phide[hidden] { display: none; }
+#ptext { font-size: 14px; }
+#ptext .ph { display: flex; justify-content: space-between; font-size: 15px; }
+#ptext .pnote { background: #f8f1fa; border: 1px solid #d9c4e0; padding: 8px 12px; margin: 8px 0 10px; font-size: 16px; line-height: 1.4; }
+#ptext .pnote span { display: block; font-size: 12px; color: #5b2168; }
+#ptext h2 { font-size: 17px; border: 0; margin: 14px 0 6px; }
+#ptext .moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+#ptext .moves button, #ptext button.go { height: auto; min-height: 40px; white-space: normal; text-align: left; padding: 6px 12px; font-size: 14px; line-height: 1.3; }
+#ptext button.go { font-weight: 600; border-color: var(--blue); background: linear-gradient(#e6f1fa, #cde2f3); }
+#ptext .tbl { font-size: 13.5px; } #ptext .why { color: #5b2168; margin-top: 2px; }
+#ptext .good { color: #1f6b1f; } #ptext .warntx { color: #8a4600; }
+/* Break it yourself */
+#p-break { grid-template-columns: minmax(330px, 440px) minmax(0, 1fr); gap: 6px; padding: 6px; min-height: 0; }
+#p-break legend { cursor: default; } #p-break legend::before { content: none; }
+#bk-form fieldset { padding: 4px 8px 8px; }
+#bk-form select, #bk-form input[type=text], #bk-form input[type=number], #bk-form button { height: 26px; }
+#bk-form input[type=text] { text-align: left; }
+#bk-form .frow { display: grid; grid-template-columns: minmax(0, 1fr) 62px 96px 26px; gap: 4px; margin-top: 4px; }
+#bk-form .frow .amt { grid-column: 1 / 4; } #bk-form .frow .amt[hidden] + .x { grid-row: 1; grid-column: 4; }
+#bk-form .frow select { width: 100%; min-width: 0; } #bk-form .frow button { padding: 0; }
+#bk-form .pre { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 4px; }
+#bk-form .two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; }
+#bk-form .two label, #bk-form .one label { display: flex; flex-direction: column; gap: 1px; color: var(--muted); font-size: 11px; }
+#bk-form .one { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 6px; margin-top: 4px; }
+#bk-form .radio { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 2px 0 4px; } #bk-form .radio label { display: inline-flex; gap: 4px; align-items: center; }
+#bk-form .trow { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 4px; margin-top: 4px; }
+#bk-form .prev { margin-top: 4px; padding: 5px 8px; background: #f8f1fa; border: 1px solid #d9c4e0; font-size: 12px; line-height: 1.4; }
+#bk-form .prev span { color: #5b2168; font-size: 11px; display: block; }
+#bk-form .prev q { display: block; }
+#bk-go { height: 32px !important; font-weight: 600; font-size: 13px; border-color: var(--blue); background: linear-gradient(#e6f1fa, #cde2f3); min-width: 150px; }
+#bk-form .runrow { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 6px 0 4px; background: var(--win); border-top: 1px solid var(--line); flex-wrap: nowrap; }
+#bk-state { margin-left: 8px; color: var(--muted); white-space: normal; line-height: 1.25; }
+#bk-out .tbl td.bad { background: #fdecec; color: var(--bad); font-weight: 600; } #bk-out .tbl td.good { color: #1f6b1f; font-weight: 600; }
+#bk-out .tbl button { height: 24px; margin-top: 4px; } #bk-out .tw { overflow-x: auto; max-width: 980px; } #bk-out .tbl { min-width: 520px; }
+#p-break, #bk-form, #bk-out { min-width: 0; }
+#bk-out .big { font-size: 14px; max-width: 980px; }
 /* guided story bar, above the replay */
 #storybar { display: flex; align-items: flex-start; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: #eef5fb; }
 #storybar[hidden] { display: none; }
@@ -76,23 +117,28 @@
 
   html, body { overflow: auto; height: auto; }
   #fig { position: static; display: block; }
-  #p-replay.on { display: flex; flex-direction: column; }
+  #p-replay.on, #p-play.on, #p-break.on { display: flex; flex-direction: column; }
+  #bk-form { overflow: visible; flex: none; } #bk-out { flex: none; }
+  #p-play #pviewbox { height: 80vw; min-height: 320px; max-height: 480px; flex: none; } #ptext { padding: 12px; }
+  #p-play #ptext { order: -1; }
   #p-replay #viewbox { height: 70vw; min-height: 320px; }
-  #p-replay #cmdbox { height: 300px; } #p-replay #gantt { height: 150px; }
+  #p-replay #cmdbox { height: 300px; flex: none; } #notes { max-height: none; } #p-replay #gantt { height: 150px; }
 }
 </style>
 </head>
 <body>
 <div id="fig">
-  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An AI agent reads the notes people on shift type and runs a simulated 300 mm cluster tool by them. Seven safety rules check every move. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
+  <div id="title"><h1>Wafer Handling Robot: Scheduling Agent</h1><span>An AI reads the notes people on shift type and turns them into orders. A planner runs a simulated 300 mm cluster tool by them, and seven safety rules check every move. Replay of recorded runs; no login, no API key in this page.</span><!--NAV--></div>
   <div id="tabs">
     <button data-tab="p-replay" class="on">Replay</button>
+    <button data-tab="p-play">You decide</button>
+    <button data-tab="p-break">Break it yourself</button>
     <button data-tab="p-res">Results</button>
     <button data-tab="p-abt">How it works and limits</button>
   </div>
   <div>
     <div class="toolbar" data-for="p-replay">
-      <button id="storybtn" title="One-minute walk through a note, a rule and an unsafe request">Guided story</button>
+      <button id="storybtn" title="One-minute walk through a note, its correction, an unsafe request and a broken sensor">Guided story</button>
       <span class="sep"></span>
       <label>Scenario <select id="sc"></select></label>
       <label>Controller <select id="pol"></select></label>
@@ -103,6 +149,8 @@
       <span class="sep"></span>
       <button id="openrec" title="Open a recording made by python -m wafer_agent.live">Open recording</button><input id="file" type="file" accept=".json" hidden>
     </div>
+    <div class="toolbar" data-for="p-play" hidden><span class="note">Read the note, pick the robot's move, and see what it leads to. Every outcome was simulated to the end of the lot.</span></div>
+    <div class="toolbar" data-for="p-break" hidden><span class="note">Break a sensor, a wafer or the light beams, add a note, and run it. The Python code of the repository runs in your browser. No model is called, nothing is sent anywhere.</span></div>
     <div class="toolbar" data-for="p-res" hidden><span class="note" id="res-note"></span></div>
     <div id="storybar" role="region" aria-label="Guided story" aria-live="polite"><div class="txt" id="storytxt"></div><div class="ctl" id="storyctl"></div></div>
     <div class="toolbar" data-for="p-abt" hidden><span class="note">Short version of docs/project-intro.md and docs/known-limits.md in the repository.</span></div>
@@ -117,6 +165,14 @@
         <div id="state"></div>
       </div>
       <div class="box" id="gantt"><canvas id="tl"></canvas></div>
+    </div>
+    <div id="p-play" class="page">
+      <div class="box" id="pviewbox"><canvas id="pview"></canvas><div id="phide" hidden>The picture shows where the wafers really are. In this round the sensors and the tracking do not agree, so it stays hidden until you have decided. The agent does not see it either.</div></div>
+      <div class="doc" id="ptext"></div>
+    </div>
+    <div id="p-break" class="page">
+      <div class="panel" id="bk-form"></div>
+      <div class="doc" id="bk-out" aria-live="polite"></div>
     </div>
     <div id="p-res" class="page"><div class="doc" id="res"></div></div>
     <div id="p-abt" class="page"><div class="doc" id="abt"></div></div>

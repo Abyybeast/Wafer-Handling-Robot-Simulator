@@ -1,0 +1,413 @@
+{
+ "V9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 1,
+  "longest_answer_s": 4.47,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 4.47,
+   "input_tokens": 1259,
+   "output_tokens": 205,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 2397,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 60.0,
+     "text": "PM2 \u4ece\u73b0\u5728\u8d77\u4e0d\u8981\u518d\u653e\u6676\u5706\u4e86\uff0c\u771f\u7a7a\u6cf5\u6709\u5f02\u54cd\u3002\u91cc\u9762\u90a3\u7247\u505a\u5b8c\u53ef\u4ee5\u53d6\u51fa\u6765\u3002",
+     "understood": "PM2 gets no new wafers from now (pump noise). Wafer 1 inside finishes and is unloaded. PM1 and PM3 keep running.",
+     "reply": "\u6536\u5230\uff1a\u4ece\u73b0\u5728\u8d77PM2\u4e0d\u518d\u653e\u5165\u65b0\u6676\u5706\uff1bPM2\u91cc\u7684\u6676\u57061\u7ea65.6\u79d2\u540e\u5b8c\u6210\u5e76\u53d6\u51fa\uff0c\u4e4b\u540ePM2\u4fdd\u6301\u7a7a\u7f6e\uff0c\u53ea\u7528PM1\u548cPM3\u3002",
+     "orders": [
+      {
+       "kind": "keep_empty",
+       "pm": "PM2",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.93,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 8,
+   "slowest_plan_s": 0.05
+  }
+ },
+ "V10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 2,
+  "longest_answer_s": 4.67,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 3.67,
+   "input_tokens": 2604,
+   "output_tokens": 444,
+   "cache_read_input_tokens": 2397,
+   "cache_creation_input_tokens": 2397,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "LL-B tahan dulu ya, jangan ambil wafer baru dari situ sampai saya bagi tahu.",
+     "understood": "Hold LL-B: no new wafers taken from LL-B until the operator releases it. LL-A wafers continue as usual.",
+     "reply": "Siap, LL-B ditahan mulai t=30 s: tidak ada wafer baru diambil dari LL-B (6 wafer tetap di sana) sampai Anda beri tahu. Wafer 0, 1, 2 di PM1, PM2, PM3 dan 3 wafer baru dari LL-A tetap jalan.",
+     "orders": [
+      {
+       "kind": "hold_lot",
+       "pm": "none",
+       "ll": "LL-B",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.95,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    },
+    {
+     "t": 200.0,
+     "text": "LL-B dah OK, boleh sambung ambil wafer.",
+     "understood": "LL-B hold lifted: new wafers from LL-B may be taken again and processed in PM1, PM2 and PM3.",
+     "reply": "Baik, LL-B dibuka semula dari t=200 s: 6 wafer baru dari LL-B akan diproses di PM1, PM2 dan PM3 (resipi 60 s).",
+     "orders": [
+      {
+       "kind": "release_lot",
+       "pm": "none",
+       "ll": "LL-B",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.97,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 5,
+   "slowest_plan_s": 0.063
+  }
+ },
+ "V11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 1,
+  "longest_answer_s": 5.28,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 5.28,
+   "input_tokens": 1320,
+   "output_tokens": 322,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 2397,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 30.0,
+     "text": "\u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0bb5\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0ba8\u0bc0\u0bb0\u0bcd \u0b95\u0bc1\u0bb1\u0bc8\u0bb5\u0bbe\u0b95 \u0b89\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0b92\u0bb0\u0bc7 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bc1 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0bae\u0bc7\u0bb2\u0bcd \u0b87\u0baf\u0b99\u0bcd\u0b95 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd, \u0b8e\u0ba8\u0bcd\u0ba4 \u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bc1\u0bae\u0bcd \u0b9a\u0bb0\u0bbf.",
+     "understood": "Cooling water low: from now at most 2 chambers process at the same time. Running processes finish normally.",
+     "reply": "\u0b9a\u0bb0\u0bbf: \u0b87\u0ba9\u0bbf \u0b92\u0bb0\u0bc7 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0ba4\u0bbf\u0b95\u0baa\u0b9f\u0bcd\u0b9a\u0bae\u0bcd 2 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bc7 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd. PM1 (\u0bb5\u0bc7\u0b83\u0baa\u0bb0\u0bcd 0), PM2 (\u0bb5\u0bc7\u0b83\u0baa\u0bb0\u0bcd 1), PM3 (\u0bb5\u0bc7\u0b83\u0baa\u0bb0\u0bcd 2) \u0b87\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0b95\u0bbf\u0ba9\u0bcd\u0bb1\u0ba9; \u0b87\u0bb5\u0bb1\u0bcd\u0bb1\u0bc8 \u0ba8\u0bbf\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bbe\u0ba4\u0bc1, \u0b9a\u0bc1\u0bae\u0bbe\u0bb0\u0bcd 11, 20, 30 \u0bb5\u0bbf\u0ba9\u0bbe\u0b9f\u0bbf\u0b95\u0bb3\u0bbf\u0bb2\u0bcd \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd. \u0b85\u0ba4\u0bc1\u0bb5\u0bb0\u0bc8 \u0baa\u0bc1\u0ba4\u0bbf\u0baf process \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95\u0bbe\u0ba4\u0bc1; \u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bb0\u0bcd 2 \u0b85\u0bb1\u0bc8\u0b95\u0bb3\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+     "orders": [
+      {
+       "kind": "max_busy",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 2
+      }
+     ],
+     "confidence": 0.88,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 7,
+   "slowest_plan_s": 0.068
+  }
+ },
+ "V12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 1,
+  "longest_answer_s": 4.09,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 1,
+   "cache_hits": 0,
+   "mean_latency_s": 4.09,
+   "input_tokens": 1257,
+   "output_tokens": 168,
+   "cache_read_input_tokens": 0,
+   "cache_creation_input_tokens": 2397,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 0.0,
+     "text": "PM3 today like got problem leh. If wafer stuck inside dun keep pulling ah, one time enough, leave it there.",
+     "understood": "PM3: if a wafer sticks, it is picked only once and left there. PM3 stays in use otherwise.",
+     "reply": "Ok lah, PM3 still running. If wafer stuck in PM3, robot pick 1 time only, then leave it inside.",
+     "orders": [
+      {
+       "kind": "one_pick",
+       "pm": "PM3",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.92,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 6,
+   "slowest_plan_s": 0.075
+  }
+ },
+ "V13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 17,
+   "llm": 33
+  },
+  "rule_move": {
+   "kept": 27,
+   "changed": 6
+  },
+  "answers": 33,
+  "longest_answer_s": 6.38,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 34,
+   "cache_hits": 0,
+   "mean_latency_s": 2.01,
+   "input_tokens": 40489,
+   "output_tokens": 3722,
+   "cache_read_input_tokens": 62496,
+   "cache_creation_input_tokens": 4350,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 20.0,
+     "text": "PM1 runs hot. After you take a wafer out of PM1, leave it empty for at least 30 s before the next one starts in there.",
+     "understood": "PM1 needs a 30 s cool-down after each unload before a new process starts. No order kind fits, so moves are decided step by step.",
+     "reply": "OK: wafer 0 in PM1 ends in about 47 s (near t=69 s). After it is taken out, PM1 stays empty for at least 30 s before the next wafer starts there. Same after every unload.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "PM1",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 30,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.85,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 32,
+   "slowest_plan_s": 0.054
+  }
+ },
+ "V14": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 17,
+   "llm": 32
+  },
+  "rule_move": {
+   "kept": 30,
+   "changed": 2
+  },
+  "answers": 32,
+  "longest_answer_s": 6.31,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 33,
+   "cache_hits": 0,
+   "mean_latency_s": 1.83,
+   "input_tokens": 38415,
+   "output_tokens": 3156,
+   "cache_read_input_tokens": 60543,
+   "cache_creation_input_tokens": 4350,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 20.0,
+     "text": "Wafer 5 should go last of its lot, metrology wants to look at it at the very end.",
+     "understood": "Wafer 5 to be processed last of its lot; no order kind covers wafer sequencing, so moves will be decided step by step.",
+     "reply": "Understood: wafer 5 will be picked last from its load lock, after all other new wafers of that lot, and returned last for metrology.",
+     "orders": [
+      {
+       "kind": "other",
+       "pm": "none",
+       "ll": "none",
+       "wafer": 5,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 0
+      }
+     ],
+     "confidence": 0.8,
+     "stepped": true,
+     "changes_schedule": true,
+     "step_by_step": true
+    }
+   ],
+   "plans": 28,
+   "slowest_plan_s": 0.07
+  }
+ },
+ "V15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 2,
+  "longest_answer_s": 3.03,
+  "agent": {
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "version": "v7",
+   "api_calls": 2,
+   "cache_hits": 0,
+   "mean_latency_s": 2.73,
+   "input_tokens": 2550,
+   "output_tokens": 414,
+   "cache_read_input_tokens": 4794,
+   "cache_creation_input_tokens": 0,
+   "fallbacks": 0,
+   "readings": [
+    {
+     "t": 20.0,
+     "text": "Only one chamber at a time for now, power is limited.",
+     "understood": "At most one chamber processes at a time from now. PM1 and PM2 finish their running wafers; wafer 2 waits until both are done.",
+     "reply": "Understood: only 1 chamber will process at a time. PM1 (wafer 0, about 47 s left) and PM2 (wafer 1, about 56 s left) will finish. Wafer 2 on the robot waits until both are done, then starts in one chamber.",
+     "orders": [
+      {
+       "kind": "max_busy",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 1
+      }
+     ],
+     "confidence": 0.88,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    },
+    {
+     "t": 260.0,
+     "text": "Power is back. Use all three again.",
+     "understood": "Power limit lifted: up to three chambers may process at once again. PM1 and PM2 get new wafers now.",
+     "reply": "OK: from t=260 s all 3 chambers (PM1, PM2, PM3) may process at the same time; PM1 and PM2 get new wafers now, wafer 7 in PM3 finishes in about 21 s.",
+     "orders": [
+      {
+       "kind": "max_busy",
+       "pm": "none",
+       "ll": "none",
+       "wafer": -1,
+       "in_s": 0,
+       "picks": 0,
+       "chambers": 3
+      }
+     ],
+     "confidence": 0.93,
+     "stepped": false,
+     "changes_schedule": true,
+     "step_by_step": false
+    }
+   ],
+   "plans": 9,
+   "slowest_plan_s": 0.158
+  }
+ }
+}

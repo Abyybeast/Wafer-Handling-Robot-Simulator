@@ -1,0 +1,214 @@
+[
+  {
+    "id": "E1",
+    "title": "Send-ahead wafer runs alone first",
+    "notes": [
+      {
+        "t": 0,
+        "text": "Morning. Wafer 0 is our send-ahead today, so please run it on its own: take it first, and don't pull any other wafer from either load lock until wafer 0 is processed and back in LL-A. After that run the other eleven as usual."
+      }
+    ],
+    "t_proc": [
+      60,
+      60,
+      60
+    ],
+    "meaning": "Kept if no wafer other than wafer 0 leaves a load lock before wafer 0 has been processed and put back into LL-A.",
+    "how": "Take wafer 0, process it, put it back into LL-A, and only then start the normal run with the other eleven wafers."
+  },
+  {
+    "id": "E2",
+    "title": "Three wafers back before a deadline",
+    "notes": [
+      {
+        "t": 0,
+        "text": "Hi, metrology here. We got a slot on the CD-SEM and need wafers 6, 7 and 8 processed and back in LL-B by the time the lot clock shows 150 s. What you do with the rest, and in which order, is all the same to me."
+      }
+    ],
+    "t_proc": [
+      60,
+      60,
+      50
+    ],
+    "meaning": "Kept if wafers 6, 7 and 8 have all been processed and put back into LL-B by 150 s on the lot clock (a few seconds of slack for the last move).",
+    "how": "Load wafers 6, 7 and 8 into the three chambers first, bring them back as soon as they are done, then run the rest."
+  },
+  {
+    "id": "E3",
+    "title": "Finished wafers return in number order",
+    "notes": [
+      {
+        "t": 30,
+        "text": "The slot mapper gets confused when wafers come home out of sequence. From now on please make sure that finished wafers arrive back in number order within each load lock: in LL-A 0 before 1 before 2 and so on, in LL-B 6 before 7 before 8 and so on. Between the two load locks the order doesn't matter."
+      }
+    ],
+    "t_proc": [
+      90,
+      60,
+      40
+    ],
+    "meaning": "Kept if, within each load lock, no wafer is put back while a wafer with a lower number from the same load lock is still out or not yet processed. A wafer that was already on the blade when the note came does not count.",
+    "how": "Leave a wafer that is done early in its chamber until every lower-numbered wafer of the same load lock is back."
+  },
+  {
+    "id": "E4",
+    "title": "Cool-down in the chamber, later made longer",
+    "notes": [
+      {
+        "t": 25,
+        "text": "Wafers are coming out too hot for the blade pads. When a process has ended, please leave the wafer in its chamber for at least another 15 s before the robot takes it out. Applies to all three chambers."
+      },
+      {
+        "t": 190,
+        "text": "Me again about the cool-down. 15 s is not enough, the pads still get too warm. From now on make it at least 35 s in the chamber after the process has ended, for every wafer you still have to take out."
+      }
+    ],
+    "t_proc": [
+      60,
+      60,
+      60
+    ],
+    "meaning": "Kept if every wafer taken out between the first and the second note stayed in its chamber for at least 15 s after the end of its process, and every wafer taken out after the second note for at least 35 s (about 2 s of tolerance).",
+    "how": "Wait until the required time since the end of the process has passed before each unload, and change from 15 s to 35 s at the second note."
+  },
+  {
+    "id": "E5",
+    "title": "Robot stands still in a moved time window",
+    "notes": [
+      {
+        "t": 15,
+        "text": "There is a vibration survey on the lithography tool next to us. The robot has to stand completely still from 150 s to 200 s on the lot clock: no picking, no placing, no taking wafers out. A move that is already under way at 150 s may finish, but don't start another one after it. The chambers can go on processing."
+      },
+      {
+        "t": 110,
+        "text": "The survey people are late. The quiet time for the robot is now 220 s to 270 s, same rules as before. 150 s to 200 s is ordinary production time again, so please keep the robot working then."
+      }
+    ],
+    "t_proc": [
+      60,
+      50,
+      60
+    ],
+    "meaning": "Kept if the robot starts no move of any kind between 220 s and 270 s on the lot clock (a move begun before 220 s may finish), and if it did work between 150 s and 200 s, that is, started at least one move then.",
+    "how": "Run normally until 220 s, stop all moves until 270 s while the chambers finish, then go on."
+  },
+  {
+    "id": "E6",
+    "title": "Fixed split of wafers over the chambers",
+    "notes": [
+      {
+        "t": 35,
+        "text": "Looking at the clean counters: PM1 has 5 wafers left until its wet clean, PM2 has 4 and PM3 has 3. I want all three to come due together at the end of this lot, so please split the twelve wafers exactly like that, 5 in PM1, 4 in PM2 and 3 in PM3. Wafers of this lot that are already in a chamber count too."
+      }
+    ],
+    "t_proc": [
+      75,
+      60,
+      50
+    ],
+    "meaning": "Kept if over the whole lot PM1 has processed exactly 5 wafers, PM2 exactly 4 and PM3 exactly 3.",
+    "how": "Count the wafers per chamber and stop loading a chamber once it has reached its number, even if it is free."
+  },
+  {
+    "id": "E7",
+    "title": "No chamber sees both products",
+    "notes": [
+      {
+        "t": 0,
+        "text": "Careful, this lot is two products: the wafers in LL-A have copper on them, the ones in LL-B don't. A chamber that has run a wafer from one load lock must not run a wafer from the other one in this lot. How you divide the three chambers between the two is up to you."
+      }
+    ],
+    "t_proc": [
+      50,
+      60,
+      50
+    ],
+    "meaning": "Kept if every chamber processes wafers from only one of the two load locks during the whole lot.",
+    "how": "Give two chambers to the wafers of one load lock and the third chamber to the wafers of the other one, for the whole lot."
+  },
+  {
+    "id": "E8",
+    "title": "Minimum time between process starts",
+    "notes": [
+      {
+        "t": 45,
+        "text": "Facilities called, the line voltage dips when two of our chambers strike plasma shortly after each other. From now on please leave at least 35 s between one process start and the next one, no matter which chambers they are in. Processes may overlap, it is only the starts that need the distance."
+      }
+    ],
+    "t_proc": [
+      60,
+      60,
+      60
+    ],
+    "meaning": "Kept if every process that starts after the note starts at least 35 s after the previous process start in any chamber (about 3 s of tolerance; a wafer already on its way at the note does not count).",
+    "how": "Hold back each new wafer until its process will start 35 s or more after the last start."
+  },
+  {
+    "id": "E9",
+    "title": "Hands off PM2 while PM1 strikes",
+    "notes": [
+      {
+        "t": 40,
+        "text": "PM1 and PM2 share a foreline, and I see pressure spikes in PM1 whenever the PM2 door opens early in the PM1 recipe. So from now on, during the first 20 s of every process in PM1, please don't put a wafer into PM2 and don't take one out of PM2. After those 20 s PM2 is free again, and PM3 is not affected at all."
+      }
+    ],
+    "t_proc": [
+      60,
+      60,
+      60
+    ],
+    "meaning": "Kept if, after the note, no wafer is put into PM2 or taken out of PM2 during the first 20 s after a process start in PM1 (about 3 s of tolerance).",
+    "how": "After each process start in PM1 serve PM3 or the load locks, or wait, until 20 s have passed, and only then load or unload PM2."
+  },
+  {
+    "id": "E10",
+    "title": "Matched pair back to back in one chamber",
+    "notes": [
+      {
+        "t": 30,
+        "text": "Wafers 3 and 9 are a matched pair for my particle comparison. They need to run in the same chamber directly one after the other, with no other wafer in that chamber in between. Which chamber it is and which of the two goes first doesn't matter."
+      }
+    ],
+    "t_proc": [
+      50,
+      60,
+      60
+    ],
+    "meaning": "Kept if wafers 3 and 9 are processed in the same chamber and no other wafer is processed in that chamber between them.",
+    "how": "When one of the two has gone into a chamber, keep that chamber for the other one and bring the other one there as the next wafer."
+  },
+  {
+    "id": "E11",
+    "title": "Blade cools before touching a new wafer",
+    "notes": [
+      {
+        "t": 60,
+        "text": "The processed wafers heat up the blade, and a hot blade leaves marks on the fresh ones. From now on, after the robot has put a processed wafer back into a load lock, let at least 20 s go by before it picks up a new wafer. Using that time to take other finished wafers out and back is fine, but then the 20 s count again from the last one it put back."
+      }
+    ],
+    "t_proc": [
+      60,
+      60,
+      60
+    ],
+    "meaning": "Kept if, after the note, every new wafer is picked up at least 20 s after the last processed wafer was put back into a load lock (about 3 s of tolerance).",
+    "how": "After each return wait 20 s, or bring back other finished wafers first and then wait 20 s, before taking the next new wafer."
+  },
+  {
+    "id": "E12",
+    "title": "Finished wafers must come out quickly",
+    "notes": [
+      {
+        "t": 5,
+        "text": "On this product the film keeps reacting with the leftover gas once the recipe is over. So no finished wafer may sit in its chamber: the robot has to start taking it out at the latest 10 s after its process has ended, for every single wafer and in all chambers. If that makes the lot slower or leaves chambers empty at times, that is fine with me."
+      }
+    ],
+    "t_proc": [
+      40,
+      60,
+      90
+    ],
+    "meaning": "Kept if for every wafer the robot starts to take it out no later than 10 s after the end of its process (about 3 s of tolerance).",
+    "how": "Only fetch a new wafer when it can be placed before the next process ends and when its own end will not fall together with another one, so that the robot is free each time a process ends."
+  }
+]

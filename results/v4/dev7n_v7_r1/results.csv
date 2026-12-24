@@ -1,0 +1,6 @@
+scenario,group,title,policy,status,wafers,done,scrapped,held,makespan_s,wph,robot_idle_s,robot_idle_pct,operator_time_s,faults,recovered,contained,needed_operator,operator_pauses,avoidable_pauses,wrong_decisions,tracking_matches_truth,decisions,llm_calls,notes,notes_broken,think_time_s
+V9,dev,PM2: pump makes a noise (Mandarin),agent,complete,12,12,0,0,470.1,91.9,304.1,64.7,0.0,0,0,0,0,0,0,0,True,54,0,1,0,2.8
+V10,dev,"LL-B on hold, later released (Malay)",agent,complete,12,12,0,0,395.2,109.32,228.0,57.7,0.0,0,0,0,0,0,0,0,True,51,0,2,0,4.8
+V11,dev,Two chambers at a time (Tamil),agent,complete,12,12,0,0,425.0,101.65,252.1,59.3,0.0,0,0,0,0,0,0,0,True,54,0,1,0,3.2
+V13,dev,PM1 cools down between wafers,agent,complete,12,12,0,0,418.7,103.17,248.3,59.3,0.0,0,0,0,0,0,0,0,True,50,33,1,0,75.1
+V16,dev,PM2 pauses after every third wafer,agent,complete,12,12,0,0,383.6,112.61,220.9,57.6,0.0,0,0,0,0,0,0,0,True,49,32,1,0,69.4

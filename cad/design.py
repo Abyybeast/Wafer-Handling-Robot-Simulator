@@ -107,6 +107,10 @@ ROWS = [
     ("end effector", "pad_h", 1.0, "mm", "design: pad height above the blade, pad 1.5 mm in a 0.5 mm pocket"),
     ("end effector", "r_pad", 130.0, "mm", "design: pads on a 130 mm circle (params.json r_pad), angles 180, +/-60 deg"),
     ("end effector", "clamp", "48 x 56 x 3", "mm", "design: SS304 clamp bar over the wrist flange, 16 mm behind the wafer edge, 4 x ISO 4762 M3x10"),
+    # -- wafer sensing at the process-module ports (the two light beams are r_sens and s_sens in params.json) ------
+    ("wafer sensing", "r_top", 365.0, "mm", "design: height sensor in the lid on the centre line of every PM port, looking down. 15 mm outside the retracted wafer (r_ret + R = 350) and 15 mm inside the chamber wall (apothem 380), so the front edge passes it at a blade radius of 215 mm and the back edge at 515 mm (cad/beam_sight.json)"),
+    ("wafer sensing", "top_band", 0.5, "mm", "design: a height within 0.5 mm of the wafer top (z_tp + wafer_t = 110.775 mm) is read as wafer; cad/beam_sight.json lists the height of every other part that passes under the sensor"),
+    ("wafer sensing", "top_sample", 0.33, "ms", "estimate: no sensor head is chosen. Taken from the Keyence IL-100 laser displacement head (datasheet: sampling 0.33/1/2/5 ms, repeatability 4 um on a white diffuse target, keyence.com, read 2026-12-24); a polished wafer needs a head made for mirror surfaces. At v_max = 1000 mm/s one sample is 0.33 mm of travel"),
     # -- transfer chamber and valves ---------------------------------------------------------------------------
     ("transfer chamber", "tc_apothem", 380.0, "mm", "derived: swing envelope 350 mm (wafer edge at r_ret + R) + 30 mm"),
     ("transfer chamber", "tc_wall", 30.0, "mm", "design: Al 6061-T6 wall"),

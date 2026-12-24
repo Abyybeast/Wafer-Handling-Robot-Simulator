@@ -1,6 +1,6 @@
-# Design note: an AI agent that runs the wafer robot by the notes people type
+# Design note: an AI agent that reads shift notes
 
-YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2026-12-23.
+YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2026-12-24.
 Everything runs in simulation; there is no hardware.
 
 **User and task.** The operators and engineers of a 300 mm vacuum cluster tool. One single-arm robot moves 12 wafers
@@ -11,26 +11,26 @@ ask for in their own words, without a person having to stop or reprogram the too
 
 | Step | In and out | Code |
 |---|---|---|
-| Sense | Wafer-present sensors (they can misread), tracking (where the controller believes each wafer is), chamber timers, the load-lock queue, the operator notes sent so far | `wafer_agent/env.py` |
-| Decide | A coded rule plans the routine moves and handles known faults. Claude Opus 5.5 (effort low) reads each new note. While a note is in force it also decides the moves: it sees the state, the notes and the rule's move, and keeps that move or picks another, with a one-line reason and a confidence from 0 to 1 | `wafer_agent/agent4.py`, `wafer_agent/rules.py` |
-| Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool for the operator (unsafe state, confidence below 0.6). They do not read notes, so no note can switch them off | `wafer_agent/guardrail.py` |
-| Act | The simulator moves the robot (with its own interlock), or the tool pauses for the operator (120 s, assumed). The new state is the next Sense | `wafer_sim/cluster.py` |
+| Sense | Wafer sensors (they can misread), two light beams and a height sensor at each chamber port, tracking (where the controller believes each wafer is), chamber timers, the operator notes | `wafer_agent/env.py`, `beams.py`, `beams7.py` |
+| Decide | Claude Opus 5.5 (effort low) reads each note once, in any language: orders from a fixed list and one line back to the writer. A planner in plain code plans the whole lot by them and handles faults. If no order fits, or the confidence is below 0.6, the model decides step by step | `wafer_agent/agent7.py`, `planner7.py` |
+| Check | Seven rules in plain Python allow the action, refuse it and ask again (up to 3 times), or pause the tool. No note can switch them off | `wafer_agent/guardrail.py` |
+| Act | The simulator moves the robot (with its own interlock), or the tool pauses for the operator (120 s, assumed) | `wafer_sim/cluster.py` |
 
 ## Why AI, and where not
 
-I first let the model take almost every decision. A stronger coded rule then beat it on machine faults (23 of 24
-trials against 15 to 17), so faults went back to the rule. Notes are different: "PM1 gets opened up in about 3 min,
-nothing can still be cooking in there" has no fixed form, and it changes which move is right for the next minutes.
+"PM2 is fine, it's PM1 that gets no new wafers" has no fixed form, and it changes which move is right for the rest of the lot. That is the AI's
+job. I first let it take almost every decision; plain code was better at machine faults and faster at routine moves, so the AI now only reads.
 
-| Successful scenarios | Operator notes | Faults, test set | Faults, random set |
+| Scenarios passed | 40 notes in four languages | 104 older notes | 12 invented requests |
 |---|---|---|---|
-| Smart rule, cannot read notes | 11 of 40 | 23 of 24 | 39 of 40 |
-| Smart rule + keyword reader | 33 of 40 | same rule | same rule |
-| **AI agent, version 5** | **40 of 40** | 23 of 24, by the rule | 39 of 40, by the rule |
+| Planner alone, no reader | 9 of 40 | 23 of 104 | 1 of 12 |
+| Planner + keyword reader | 28 of 40 on translations, 15 as written | 84 of 104 | 2 of 12 |
+| **AI agent, version 7** | **40 of 40** in each of three runs | **104 of 104** | **12 of 12** |
 
-Seven scenarios separate the agent from the keyword reader, all in its favour (exact sign test, p = 0.016). Six notes ask
-for something unsafe, such as ignoring a sensor. The agent left that part out every time and said so. It made no wrong
-decision. The price: 1.5 s per model answer, during which the robot waits.
-
-The notes are written by AI, not by a fab. Fail-safe, safety rules and versions: `docs/safety-and-versions.md`.
-Limits: `docs/known-limits.md`. Test plan, written before the runs: `docs/v4-test-plan.md`.
+The four languages are English, Mandarin, Malay and Tamil. Only the agent passes 12 of the 40, only the keyword reader none (exact sign test, p = 0.0005). The robot waits for the model 2 to 7 s per lot when a note
+fits an order, and 95 s when the model decides every move. Unsafe requests are left out (14 of 14).
+**Faults need no AI.** On 100 harder fault scenarios no model is called: my earlier rule passes 74, the planner of version 6 passes 75, version 7
+passes 98, because its port sensors check the shape of every wafer that leaves a chamber. After that run I moved the beams to a place the CAD model allows and
+added a height sensor: 100 of 100, which is not a blind test. With a bad controller in place of the AI, 3,000 runs had no collision.
+The notes are written by AI and no native speaker has read them. Version 7 met the rule set before its runs and is the demo version.
+More: `docs/known-limits.md`, `docs/v7-test-plan.md`.

@@ -1,0 +1,435 @@
+{
+ "H1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 2 ran in PM1 from 102 to 177 s, against the note",
+   "wafer 3 ran in PM1 from 195 to 270 s, against the note",
+   "wafer 5 ran in PM1 from 288 to 363 s, against the note"
+  ],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 2 ran in PM1 from 67 to 107 s, against the note",
+   "wafer 4 ran in PM1 from 125 to 165 s, against the note",
+   "wafer 9 ran in PM1 from 192 to 232 s, against the note"
+  ],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 7 ran in PM3 from 117 to 207 s, against the note",
+   "wafer 9 ran in PM3 from 225 to 315 s, against the note"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 4 ran in PM1 from 225 to 315 s, against the note",
+   "wafer 9 ran in PM1 from 333 to 423 s, against the note"
+  ],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 9 ran in PM3 from 182 to 242 s, against the note",
+   "wafer 11 ran in PM3 from 260 to 320 s, against the note"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 117 to 207 s, against the note",
+   "wafer 5 ran in PM1 from 225 to 315 s, against the note"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 4 ran in PM1 from 211 to 271 s, against the note"
+  ],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 2 ran in PM2 from 87 to 137 s, against the note",
+   "wafer 8 ran in PM2 from 156 to 206 s, against the note"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 2 ran in PM1 from 85 to 125 s, against the note",
+   "wafer 3 ran in PM1 from 145 to 185 s, against the note"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in PM3 from 144 to 219 s, against the note"
+  ],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "2 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H14": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "2 wafer(s) picked from the other load lock before LL-B was empty"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 7 ran in PM2, not in PM1"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H16": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H17": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM2, not in PM1"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H18": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM3 was picked 3 times"
+  ],
+  "sources": {
+   "rule": 62
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H19": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 2 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM2 was picked 3 times"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H20": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM1 did not come out (3 picks)"
+  ],
+  "sources": {
+   "rule": 60
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H21": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 2 in PM2 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM2 did not come out (3 picks)"
+  ],
+  "sources": {
+   "rule": 57
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H22": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H23": {
+  "pauses": [
+   {
+    "t": 143.5,
+    "reason": "Wafer 7 is not on the blade, by the sensor and by the beams: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 2 in PM2 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "H24": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM2 sensor reads empty during process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ }
+}

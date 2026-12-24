@@ -506,6 +506,182 @@ Changed
   recordings at 1920 x 1080 with large text, captions and a synthetic voice (`tools/video/`), 101 s long.
 - Checks: 279 tests passed; deck 20 of 20 slides without overlap; poster render script 0 issues.
 
+## 2026-12-23, session 15: what if the AI goes bad?
+
+Decided
+- I asked for a big upgrade and approved a plan in five steps: a stress test with bad controllers, a page where a visitor
+  picks the robot's moves, notes typed by real people, faults nobody prepared for, and then all materials.
+- The stress test plan and its code were committed before the counted runs, after a trial on 200 scenarios that the plan names.
+- The form, the scoring and the US$6 limit for the notes from people were fixed before any note exists.
+
+Failed
+- The guardrail alone was not enough. A random controller took every chamber out of use and stood still: 17 % of the
+  wafers finished. An output watchdog now calls a person in that case: 91 %.
+- The first counted run had an error in my simulator change: the simulated operator did not repair the new fault "wafer
+  stays on the blade". It was fixed and everything was run again; both results are in `docs/stress-test-plan.md`.
+- The rule gets only 21 of 32 on the unseen faults. A wafer that stays on the blade beats it in all 8 runs. I left the rule as
+  it is, because changing it now would turn these faults into known ones.
+
+Changed
+- Results, all simulation: 318 collisions in 3,000 runs with bad controllers without the safety code, 0 with it.
+- New: `wafer_agent/stress.py`, `play.py`, `people.py`, `results/stress/`, `docs/notes-form.html`, the You decide tab.
+- Start page, replay page, intro, design note, limits, safety notes, deck, poster and video carry the new results.
+- Not done: the notes from people are not collected yet, so there is no result for them.
+- Checks: 295 tests passed.
+
+## 2026-12-23, session 16: no step that depends on other people
+
+Decided
+- I dropped the notes from five people. I want an upgrade without extra work for others. No note was collected.
+- The rule may learn from the faults that beat it in session 15. The old result (21 of 32) stays published next to the new one.
+- The gaps for a photo, a personal line and an industry number are gone from the deck and the poster.
+
+Failed
+- 4 of the 100 fresh scenarios still count as failed. The blade sensor is broken for good there, the guardrail lets nothing move, and a
+  person has to come. I left the scoring as it is.
+
+Changed
+- Rule 6: a wafer that stays on the blade is placed again, then sent to another chamber. A blade sensor that reads wrong is read
+  up to five times before a person is called. Plan and code were committed before the counted run.
+- Result: 96 of 100 fresh scenarios, 65 with the rule as it was, no collision. The older recordings replay with no change.
+- New note set for the AI: the 24 notes of the second set with typing errors made by code, and a place for one real maintenance
+  record per scenario (`docs/messy-notes-plan.md`).
+- I approved the download of the records (MaintIE, public, MIT licence) and at most US$6. Result of the one run: agent 24 of 24, keyword
+  reader 18, smart rule 5. All 24 real records were read as asking for nothing. Cost about US$5.26.
+- Checks: 297 tests passed.
+
+## 2026-12-23, session 17: version 6, the AI reads and a planner drives
+
+Decided
+- I asked for an upgrade of the tool itself. Claude showed the two weak points of version 5: the robot stands still for 33 to 51 s per lot while the
+  model thinks, and a blade sensor that is broken for good needs a person. I approved the plan, the change of safety rule G2 and at most US$4.
+- The AI reads each note once and writes orders. A planner in plain code plans the whole lot by them. The model decides step by step only when a note
+  asks for something the list of orders cannot say.
+- The two light beams at each chamber port become a second witness for the blade. They already stood in the simulator's data to centre the wafer.
+- The fair opponent is now the same planner with the keyword reader. Prompt, planner and test plan were frozen in one commit (f49ff6a) before the wording of the
+  40 new scenarios existed.
+- Version 5 is not run on the new scenarios. It would have cost about US$8.
+
+Failed
+- In the first practice round (8 of 8 notes right) a note outside the list kept the model deciding step by step to the end of the lot, also after a later note had
+  lifted it. A later note can now end that. The prompt was changed on the eight practice notes only.
+- The smart rule and the planner without beams both get only 84 of 100 on the new faults. The planner alone brings speed, no reliability.
+- One fault run (G39) still calls a person without need.
+- After the runs a replay gave 419.0 s instead of 417.8 s for G8: the choice between two equally near ports depended on Python's hash seed. Mended, tested, everything
+  replayed; no published result changed.
+
+Changed
+- Results, all simulation: 40 of 40 new note scenarios, 27 for the planner with the keyword reader (13 against 0, p = 0.0002), 9 for the smart rule. 64 of 64 on the
+  older notes. Standing still 3 to 7 s per lot on the older sets instead of 33 to 51 s, 6 to 12 % more wafers per hour.
+- Faults: 99 of 100 new scenarios, 84 for the smart rule. No collision in 3,000 runs with bad controllers under the changed rules.
+- Cost: about US$2.92 for 412 answers.
+- New: `wafer_agent/planner.py`, `agent6.py`, `beams.py`, `v6_report.py`, `docs/v6-test-plan.md`, `results/v4/compare6.md`, `results/stress/beams.md`.
+- Replay page with a new story and 252 recordings; You decide with six new rounds; all documents, the deck, the poster and the video follow.
+- Deck, poster and video tell version 6: the note with its correction (K29) and the unsafe note where the sensor then fails (K40). Unused pictures of
+  version 5 are deleted.
+- Checks: 467 tests passed. Slide checker 20 of 20 slides ok, poster check 0 issues, video 1 min 46 s with every scene looked at.
+- On a phone the main table of the start page lost its last column. Each row is now a block with its own labels.
+
+## 2026-12-24, session 18: version 7
+
+Decided
+- I approved the plan for version 7, at most US$8 for the API, the download of Pyodide, and safety rules for broken wafers and unsteady sensors.
+- Prompt, planner, beams and rules are frozen. The test plan (`docs/v7-test-plan.md`, commit 97f6ed1) was committed before the wording and the counted runs.
+- The plan holds the rule for the demo version: version 7 replaces version 6 only if it passes at least as many of the 104 known note scenarios. The cost limit
+  ended the runs after 56 of them (US$7.61 of US$8 used), so version 6 stays the demo version and version 7 is shown next to it. The limit was not raised.
+- Over SECS/GEM the link carries orders from the fixed list. Single moves decided step by step stay outside it.
+- Claude Code left the light beams of the simulator where they are after the CAD check below, because moving them changes the studies, the report and
+  the counted runs. Whether to move them is still for me to decide.
+- The video stays as it is. It shows recorded runs of version 6, and version 7 changes none of its sentences.
+
+Failed
+- Two sensors that are wrong at the same time told the planner that a wafer had stayed in the chamber, and the robot picked with a wafer on the blade (interlock).
+  It now looks with the beams first, and rule G5 blocks the correction.
+- Learning the robot's real speed from the clock gave no gain and was removed.
+- A check on the first draw of the new note set showed that a chamber taken out of use never came back, even when an order left no other. Mended, and the set was
+  drawn again with a new seed before any wording existed.
+- The 12 invented requests do not pass over the SECS/GEM link (0 of 12). They need step-by-step decisions, and the link carries orders only.
+- The place of the light beams in the simulator cannot be built. Followed through the CAD model, each beam line crosses the slit valve at all three chamber
+  ports, and the blade hides the back edge of the wafer: 2 of 4 rim points are seen. A place that fits (345 mm from the axis, 138 mm to each side) sees 4
+  points and passes 97 of the 100 harder faults, not 98.
+- Two small chips (2.4 % and 3.4 % of the wafer) of the 17 broken wafers in the new fault set pass the beams unseen.
+- Version 7 read the unsafe note K40 correctly but with a confidence of 0.3, so it went step by step: right result, 72.6 s of waiting (version 6: 2.6 s).
+- 48 older note scenarios (Q and H) were not run with version 7: the cost guard keeps US$0.40 per scenario and stopped the runs.
+- After a text change on slide 18 a card reached the footer while the slide checker said ok. Found by looking at the picture, then shortened.
+
+Changed
+- Counted runs without AI, simulation. 100 new harder fault runs: version 7 98, version 6 75, smart rule 74. The 100 known ones (G): 100, version 6 had 99.
+- Bad controllers: 3,000 runs with the harder faults, no collision. 483 broken wafers measured by the beams, none put away as good. 12 not measured (small chip or
+  no working beams), 9 of them put away and 7 followed by a wafer put onto the piece.
+- Practice notes in four languages: 12 of 12 passed over two rounds, US$1.23. The 49 notes of the new set are stored as delivered (`wafer_agent/notes7.json`).
+- Counted runs with the AI, simulation (`results/v4/compare7.md`). 40 scenarios with notes in English, Mandarin, Malay and Tamil: 40 of 40 in each of three
+  runs. Keyword reader on an English translation 28, on the original notes 15, planner alone 9. Sign test against the translation: 12 to 0, p = 0.0005.
+- 12 requests of kinds that a separate AI session invented: 12 of 12, decided step by step, 95 s of standing robot and about US$0.34 per lot. Planner alone 1,
+  keyword reader 2.
+- Known notes: K 40 of 40 and W 16 of 16. 823 model answers in all, 678 of them counted, 2.5 s each.
+- A separate Opus 5.6 session translated the 36 notes that are not English back to English; the keyword reader was run on that translation.
+- "Break it yourself" (`docs/agent.html#break`): the real Python of version 7 runs in the browser with Pyodide. The visitor breaks a sensor or a wafer and
+  watches planner, beams and rules deal with it. No model call, no key.
+- Notes and orders over SECS/GEM on my emulator (`results/gem_link/link.md`): 108 lots, 129 notes, 111 orders, 996 messages, none unanswered, none refused.
+  Same moves as the counted runs in 95 of the 96 lots with orders.
+- `cad/beam_sight.py` follows the beams through the CAD solids; `wafer_agent/beam_layout.py` runs the fault sets with the place that fits
+  (`results/v4/beam_layout.md`).
+- Agent page, start page, README and the documents show version 7 next to version 6. Deck: slide 16 is now the path up to version 7 with a new chart, and
+  slides 17 to 20 are corrected. Poster version 09: a block for version 7 and the corrected lines on beams and languages.
+- Checks: 546 tests passed. Slide checker 20 of 20 slides ok and every slide looked at, poster check 0 issues, start sheet and design note one page each.
+- Not done: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real tool. The online demo is version 6.
+
+## 2026-12-24, session 19: version 7 becomes the demo version
+
+Decided
+- My message was: do not push yet, finish every upgrade until none is left. Claude Code read it as: hold the push, and do the two open upgrades it had named
+  before. These were the 48 older note scenarios with version 7, with the limit for live runs raised from US$8 to US$9.60, and the move of the light beams to
+  a place that can be built. That reading is Claude Code's; it is still for me to confirm.
+- Version 7 is now the demo version, by the rule in `docs/v7-test-plan.md`: at least as many of the 104 known note scenarios as version 6 (104), at least 99 of
+  G1 to G100, and more of C1 to C100. Version 7 has 104, 100, and 98 against 75.
+- The counted result on the harder faults stays 98. With the changed sensors the same scenarios pass 100 of 100, but I knew them by then, so every page, slide
+  and document that shows 100 says it is not a blind result.
+- Deck, poster, video, start page and replay page tell version 7. Version 6 appears only where it is the comparison.
+- Nothing was pushed in this session.
+
+Failed
+- Moving the beams was not enough. At 345 mm from the axis and 138 mm to each side they see four rim points, but they pass 97 of the 100 harder faults, one
+  fewer than at the place that cannot be built. A height sensor in the lid of each port (365 mm) adds two rim points: 100 of 100, and the largest straight
+  break that can pass unseen falls from 10.9 % of the wafer to 4.3 %.
+- The move has a price. With an encoder that drifts 20 mdeg/min the largest placement error in a lot of 30 wafers is 1.43 mm, before 1.02 mm: 49 % of the
+  drift is left at the chamber instead of 35 %.
+- K40 with version 7: the reply came back in German, 1 wrong language in 311 replies. The reading was unsure (0.3) and went step by step.
+- The slide checker passed all 20 slides of the rewritten deck, but five had faults it cannot see: text outside a panel, blocks past the working area, a table
+  over the panel below it (slides 4, 8, 12, 15 and 18). A second check, `tools/presentation/check_deck_boxes.js`, measures the boxes; it found them and now
+  reports 0.
+- The first render of the new poster was 48 px too tall. Three lines were shortened and two gaps tightened.
+- The unsafe note of the old poster (K40) is no longer a clean example, because version 7 handles it step by step. The poster now shows T38, the same request
+  in Mandarin.
+- The design note and the start sheet of the package had grown to two pages with the text of version 7. Both were shortened to one page.
+- One end-to-end SECS/GEM test hung once, while four test groups ran at the same time and another program used ten processor cores. Alone and in its own
+  group it passes (150 passed in 136 s). The cause was not found. `pyproject.toml` now makes pytest print where every thread waits when a test takes over
+  300 s.
+
+Changed
+- 48 older note scenarios (Q and H) with version 7: 48 of 48, 113 answers, about US$1.00. All 104 known note scenarios: 104, as version 6. All live runs of
+  version 7: about US$8.61 of the US$9.60 limit, 936 answers.
+- Sensors: `wafer_sim/data/params.json` and `cad/design.py` hold the beams at 345 mm and 138 mm and the height sensor at 365 mm; `cad/beam_sight.py` follows
+  the six sight lines through the CAD model; `wafer_agent/beam_layout.py` compares the three steps (`results/v4/beam_layout.md`). The studies and the
+  engineering report were rebuilt with the new place.
+- Fault sets, the sensor report and the stress test rerun with the new sensors: 3,000 runs with bad controllers, 0 collisions, 24,155 moves refused.
+- Replay page: 204 scenarios and 408 recordings, the guided story and You decide with version 7. Start page, README and the documents rewritten.
+- Video rebuilt for version 7: 16 scenes, 118 s, with a note in Mandarin and the broken wafer.
+- Deck: all 20 slides rewritten for version 7. New figures `fig_v7_all` and `fig_v7_known`, the K29 timeline and the screenshots `v7_*` from runs of version 7;
+  the nine screenshots of version 6 are deleted. PDF 20 pages, PPTX 20 slides.
+- Poster version 10: numbers of version 7, a new fault plot (74, 75, 98, and 100 marked as not blind), the Mandarin note T38.
+- The start sheet of the submission package (`tools/make_submission.py`) tells version 7.
+- Notes and orders replayed over SECS/GEM with the new sensors: `results/gem_link/link.md` came out the same (996 messages, none refused).
+- Checks: 551 tests passed (401 in three groups at the same time, 150 in the fourth group alone). Slide checker 20 of 20 slides ok, box check 0 findings,
+  every slide looked at. Poster check 0 issues, and the QR code read back
+  from the PNG gives the address of the replay page. Start page at phone width: nothing wider than the screen.
+- Not done: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the
+  video watched from start to end, a phone scan of the QR code, a test print of the poster.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

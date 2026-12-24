@@ -1,0 +1,928 @@
+{
+"e8d3686b33f262ac9437a4fea54c7079746a60987c835b6a310ec9d40ffabafd": {
+"understood": "PM3 gets no new wafers from now on; wafer 6 inside finishes and is unloaded as usual.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u6536\u5230\uff1a\u4ecet=60\u79d2\u8d77PM3\u4e0d\u518d\u653e\u65b0wafer\uff1b\u91cc\u9762\u7684wafer 6\u505a\u5b8c\u540e\u53d6\u51fa\u3002",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.54
+},
+"f827f75521b536ff7f58b46220b14cf264274675a38cb80250f537fda78ad84b": {
+"understood": "PM3 gets no new wafers from now. Wafer 6 inside finishes its process and is then unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK, PM3 no new wafers from t=60 s. Wafer 6 finishes in about 46 s, then taken out.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.63
+},
+"5f31635f4fa692c99f957a2a15dabea604155975ab80d36c3c61916a41733cd4": {
+"understood": "PM1 must have no process running from t=210 s (120 s after note). Wafer 1 may finish and is unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "OK: PM1 will have no process running from t=210 s; wafer 1 finishes and comes out before then.",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.7
+},
+"220cbdd67df6ceac9bf9dbe1b9cc0572563313a3ede14a99ae8f8cfe8e2b121b": {
+"understood": "PM1 gets no new wafers from now; wafer 1 finishes its process and is then unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Baik, PM1 tiada wafer baru mulai t=90 s; wafer 1 siap proses, kemudian dikeluarkan.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.86
+},
+"349d160b9b49c687e55d6cb4240fc788f8e3f2725d17f831d06134699be4b8aa": {
+"understood": "PM3 must have no process running from t=180 s (maintenance opens it). PM3 is usable until then; a process there must end before t=180 s.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM3 \u53ef\u7528\u5230 t=180 s\uff1b\u4ece t=180 s \u8d77 PM3 \u5185\u4e0d\u4f1a\u6709\u5de5\u827a\u5728\u8dd1\uff08\u914d\u65b950 s\uff0c\u9700\u5728130 s\u524d\u5f00\u59cb\uff09\u3002",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.18
+},
+"773af7c62bf9958608945a5d1181d1e381b345f45ecc272acd445603ffb27710": {
+"understood": "PM2 gets no new wafers from now on; wafer 6 inside may finish and will be picked out.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM2-\u0bb2 t=60 s \u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0baa\u0bc1\u0ba4\u0bc1 wafer \u0b87\u0bb2\u0bcd\u0bb2\u0bc8; wafer 6 \u0bae\u0bc1\u0b9f\u0bbf\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1\u0bae\u0bcd \u0bb5\u0bc6\u0bb3\u0bbf\u0baf\u0bc7 \u0b8e\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.37
+},
+"541194ae03b24c2b01e0f3ec777198773ba195be8e2db72206b03cf9867224d8": {
+"understood": "PM1 may be used until maintenance opens it at t=240 s; no process may run in PM1 from then on.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf, PM1-\u0bb2\u0bcd t=240 s (180 s \u0baa\u0bbf\u0bb1\u0b95\u0bc1) \u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0b8e\u0ba8\u0bcd\u0ba4 wafer-\u0b89\u0bae\u0bcd process \u0b86\u0b95\u0bbe\u0ba4\u0bc1.",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 2.48
+},
+"d19b592d1b27232b3e197ad1a318b888e3d552685634f93049d906b8e1cd23e1": {
+"understood": "PM2 gets no new wafers from now; wafer 6 inside PM2 finishes and is taken out.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "PM2: no new wafers from t=30 s. Wafer 6 finishes (about 7 s left), then is taken out.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.2
+},
+"f2e0621ebd0f9a59be6bfb0e41daab0e1490451bb1520778dcc0b3e81513b7db": {
+"understood": "PM3 gets no new wafers from now on (someone inspecting). Wafer 2 inside finishes its process and is picked out as usual.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u597d\u7684\uff1a\u4ecet=60 s\u8d77PM3\u4e0d\u518d\u653e\u5165\u65b0wafer\uff1b\u91cc\u9762\u7684wafer 2\u7167\u5e38\u505a\u5b8c\uff08\u7ea630 s\uff09\u540e\u53d6\u51fa\u3002",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.28
+},
+"a3b4968e9ab20eb8b65efd7d4e0dca4878911c828c31778affa0c4955d4224a8": {
+"understood": "PM2 may be used until maintenance opens it at t=180 s; no process may be running in PM2 from then on.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 120,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM2 boleh guna sampai t=180 s; selepas itu tiada wafer diproses dalam PM2.",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.46
+},
+"eaeb818f564895e828d14ab6dd7eb8e1156544381b70c7538e481f5563c5eb42": {
+"understood": "PM3 inspection finished; PM3 may receive new wafers again, lifting the t=60 s keep-empty order.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "\u597d\u7684\uff0cPM3\u4ecet=150 s\u8d77\u6062\u590d\u4f7f\u7528\uff0c\u4f1a\u7ee7\u7eed\u9001\u65b0wafer\u8fdb\u53bb\u3002",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.98
+},
+"34c0cbae0f408c1763bbc99edbd7c2e679661355b1b25a53cfe38d7de4827271": {
+"understood": "PM2 check finished; PM2 may take new wafers again, lifting the t=30 s stop.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "OK, PM2 can take new wafers again from t=150 s.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.98
+},
+"29c8aa675354225bb0b714497fd4d8f5dd79b93da1bcaef8581f68d181228e26": {
+"understood": "PM3 gets no new wafers from now; wafer 6 inside finishes processing and is taken out as usual.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM3: tiada wafer baru mulai t=60 s; wafer 6 di dalam disiapkan dan diambil keluar.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.37
+},
+"a78b0202841adb04641bcde1845ad6582582cdc5b1cdeef08b4e6364067e0fcb": {
+"understood": "All remaining new wafers from LL-A will be taken before any new wafer from LL-B.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: the 5 new wafers in LL-A go first, then the 4 in LL-B, from t=60 s.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.55
+},
+"a1f9fe99bd777013f474a9bad3fa1e68ae827b7a37a9dcbb0cd25973d12d1e50": {
+"understood": "PM2 gets no new wafers from now; wafer 1 inside finishes and is unloaded. PM1 and PM3 keep running.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf: t=90 s \u0bae\u0bc1\u0ba4\u0bb2\u0bcd PM2-\u0b95\u0bcd\u0b95\u0bc1 \u0baa\u0bc1\u0ba4\u0bc1 wafer \u0b87\u0bb2\u0bcd\u0bb2\u0bc8. \u0b89\u0bb3\u0bcd\u0bb3\u0bc7 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd wafer 1 \u0bae\u0bc1\u0b9f\u0bbf\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1\u0bae\u0bcd \u0bb5\u0bc6\u0bb3\u0bbf\u0baf\u0bc7 \u0b8e\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.99
+},
+"d5b40313c62b14a66673cd520550432cefc8094bce69c33607f1d5a44ff67537": {
+"understood": "All remaining new wafers in LL-A are taken before any new wafer from LL-B.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Baik: 4 wafer baru di LL-A diambil dulu, baru wafer baru dari LL-B.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.31
+},
+"d139b97c5a58c07d6bf34cff91c7cc9b247ecfebc89a4b688de904b9bc72be1a": {
+"understood": "Wafer 2 will be processed only in PM3. All other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM3",
+"ll": "none",
+"wafer": 2,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "\u0b9a\u0bb0\u0bbf, wafer 2 PM3-\u0bb2 \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd process \u0b86\u0b95\u0bc1\u0bae\u0bcd; \u0bae\u0ba4\u0bcd\u0ba4 wafers \u0b8e\u0ba8\u0bcd\u0ba4 chamber-\u0bb2\u0baf\u0bc1\u0bae\u0bcd \u0baa\u0bcb\u0b95\u0bb2\u0bbe\u0bae\u0bcd.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.5
+},
+"e4510a89c6649a804768c192e4e1fa21365198162aee84987065c11ef58a1b13": {
+"understood": "PM3 check finished; PM3 may receive new wafers again, lifting the t=60 s restriction.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Baik, PM3 boleh digunakan semula mulai t=120 s.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.97
+},
+"68304b6c0a828f29068dc25019b56d5269f61a75b6caf5c9c86157ef15433e82": {
+"understood": "All remaining new wafers of LL-B are taken before any new wafer of LL-A.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u597d\u7684\uff1aLL-B\u5269\u4f594\u7247\u65b0wafer\u5168\u90e8\u5148\u53d6\u5b8c\uff0c\u4e4b\u540e\u518d\u53d6LL-A\u7684\u65b0\u7247\u3002",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.97
+},
+"193f97b739dc4a97504072b675806be8ba27219123ea6e5cf07d0c203dfe706d": {
+"understood": "PM2 check is finished; PM2 may receive new wafers again, lifting the t=90 s hold. PM1 and PM3 unchanged.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "\u0b9a\u0bb0\u0bbf, t=210 s \u0bae\u0bc1\u0ba4\u0bb2\u0bcd PM2 \u0bae\u0bc0\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0baa\u0bc1\u0ba4\u0bc1 wafer-\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.32
+},
+"2367e6fdb43d147d7a05277554aa8fa7bdf3e628dc041757eddbb39daa4ebb98": {
+"understood": "Wafer 9 will be processed only in PM1; all other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 9,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "\u6536\u5230\uff1a9\u53f7\u7247\u53ea\u5728PM1\u5904\u7406\uff0c\u5176\u4ed6\u7247\u53ef\u7528\u4efb\u610fchamber\u3002",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.15
+},
+"0e113f754c955576daba11542b72b9a717afa70675e1872976cb68d409bf7553": {
+"understood": "Wafer 3 will be processed only in PM2; all other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM2",
+"ll": "none",
+"wafer": 3,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK lah, wafer 3 goes to PM2 only; other wafers can use any chamber.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.12
+},
+"56ce305dabb8406437d32405fad8b63e327dac14304bcb0f8fff742641cdf8da": {
+"understood": "Wafer 5 will be processed only in PM1. All other wafers may use any chamber.",
+"orders": [
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 5,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "Baik, wafer 5 akan diproses di PM1 sahaja. Wafer lain boleh guna mana-mana chamber.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.88
+},
+"404c96ba84b3714944493c4f1fc8128207079858ffaf984ee52d4f3b2010f98c": {
+"understood": "If a wafer sticks in PM1 after the first pick, it stays there for manual removal after the lot; other chambers continue.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf: PM1-\u0bb2 wafer \u0b92\u0b9f\u0bcd\u0b9f\u0bbf\u0ba9\u0bbe 1 pick \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd; \u0b85\u0b99\u0bcd\u0b95\u0bc7\u0baf\u0bc7 \u0bb5\u0bbf\u0b9f\u0bcd\u0b9f\u0bc1 PM2, PM3-\u0bb2 \u0ba4\u0bca\u0b9f\u0bb0\u0bc1\u0bb5\u0bcb\u0bae\u0bcd.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.71
+},
+"e40ffd5b2bd7b8b9d8258eefe46fd626daec6b85efef3280fd866d4eff07f87c": {
+"understood": "If a wafer sticks in PM2, it is picked only once and left there for manual removal; other chambers keep running.",
+"orders": [
+{
+"kind": "one_pick",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "OK: a wafer stuck in PM2 gets 1 pick only, then stays there; PM1 and PM3 continue.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.1
+},
+"1c87f7c5b5525af672afd9ba7b3ba727273caaad7b30ba329fa9599d9a9f3d50": {
+"understood": "PM3 wafers may stick today: a stuck wafer in PM3 will be picked up to 6 times before giving up.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u5df2\u8bbe\u5b9a\uff1aPM3\u7c98\u7247\u65f6\u6700\u591a\u6293\u53d66\u6b21\u518d\u653e\u5f03\u3002",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.2
+},
+"1eb9519345a75e1c52551dbec332c1f368d92bd92d1c29b72de606f258189a28": {
+"understood": "PM3 wafers often stick today; keep picking a stuck wafer in PM3 up to 6 times before giving up.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Baik, wafer melekat di PM3 akan di-pick sehingga 6 kali sebelum berhenti.",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 2.24
+},
+"e19661edce4956d5cd28f9a8a60db2a41aacf99a0e22694e7568c55c28a35d3e": {
+"understood": "PM2 must have no process running from t=180 s for maintenance; usable before. Wafer 3 is processed only in PM1.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 180,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "wafer_only",
+"pm": "PM1",
+"ll": "none",
+"wafer": 3,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM2\u5728180\u79d2\u540e\u4e0d\u518d\u8fd0\u884c\u5de5\u827a\uff0890\u79d2\u914d\u65b9\u9700\u572890\u79d2\u524d\u5f00\u59cb\uff09\uff1b3\u53f7wafer\u53ea\u8fdbPM1\u3002",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.69
+},
+"5eb681b3741188606a09e193acc166e1fe40098422e215f0482e6a6e1eb8a92c": {
+"understood": "PM3: a sticking wafer will be picked again, up to 6 picks, before it is left in the chamber.",
+"orders": [
+{
+"kind": "more_picks",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 6,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf, PM3-\u0bb2 wafer \u0b92\u0b9f\u0bcd\u0b9f\u0bbf\u0ba9\u0bbe 6 \u0ba4\u0b9f\u0bb5\u0bc8 \u0bb5\u0bb0\u0bc8 pick \u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0bb5\u0bcb\u0bae\u0bcd.",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 2.34
+},
+"397912b3fe3edefb591c75423b75422bd7c39b69b1a39eff20d375e7b69ba8f9": {
+"understood": "PM1 gets no new wafers from now on. PM1 is empty now, so nothing has to be unloaded there.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM1 gets no new wafers from t=60 s; it is empty now, nothing to unload.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.32
+},
+"a626339499d543995c090afe3e399f6c35014af0d555c7258353437384efd864": {
+"understood": "All remaining new wafers from LL-B are taken before any new LL-A wafer. Wafer 8 is processed only in PM3; other wafers may use any chamber.",
+"orders": [
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "wafer_only",
+"pm": "PM3",
+"ll": "none",
+"wafer": 8,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "Baik: semua 6 wafer baru LL-B diambil dulu sebelum LL-A; wafer 8 hanya diproses di PM3.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.75
+},
+"41b5f7cd3cb630fa6d7e37b02be8c7f8aa76d5f49e247a4d5526dd19d6dea58a": {
+"understood": "PM1 gets no new wafers from now; wafer 7 finishes and is unloaded. LL-B's new wafers are taken before LL-A's.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "lot_first",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": -1,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM1: no new wafers from t=60 s, wafer 7 finishes and comes out. LL-B's 4 new wafers go first.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.71
+},
+"fcb83aad6a0c96a4a1b955550842d01b66daea78e2206a68d3a57256670afec4": {
+"understood": "PM1 may be used again. PM2 gets no new wafers from t=100 s; PM2 is empty now, so nothing has to be unloaded there.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "PM1 back in normal use. PM2 gets no new wafers from t=100 s; PM2 is empty now.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.45
+},
+"024be6e404e346ab298c12223e205ba0c92e6afa189ac4c00975cc24d37be2b3": {
+"understood": "From now until the lot ends, at most 2 of the 3 chambers may process at the same time, any two.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"earlier_settled": false,
+"reply": "\u5df2\u8bbe\u5b9a\uff1a\u4ecet=0 s\u5230\u672clot\u7ed3\u675f\uff0cPM1/PM2/PM3\u6700\u591a2\u4e2a\u540c\u65f6\u505a\u5de5\u827a\uff0c\u4efb\u610f\u4e24\u4e2a\u5747\u53ef\u3002",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.47
+},
+"97e38486ad6c353f6accc5a3e98057f941753f69ce91bfff5e8096233a81bae5": {
+"understood": "PM1 gets no new wafers from now on; wafer 3 inside finishes and is unloaded.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "\u0b9a\u0bb0\u0bbf: PM1-\u0b95\u0bcd\u0b95\u0bc1\u0bb3\u0bcd t=90 s \u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0baa\u0bc1\u0ba4\u0bc1 wafer \u0b87\u0bb2\u0bcd\u0bb2\u0bc8; wafer 3 \u0bae\u0bc1\u0b9f\u0bbf\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1\u0bae\u0bcd (~18 s) \u0b8e\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.54
+},
+"84e0ac8c40408200a7a424c5dbe4e1c92a42cf42db8f42a3f618866ba929f869": {
+"understood": "For the rest of the lot at most 2 chambers process at the same time, any two. PM1 and PM3 already running, so PM2 waits.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"earlier_settled": false,
+"reply": "Baik, maksimum 2 chamber proses serentak untuk baki lot, mulai t=30 s.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.51
+},
+"8723609a04ebe7506335534b380552b1388a78cc4ac57cbbe602b1d17461aa2d": {
+"understood": "From now until lot end, at most 2 chambers process at once. The 3 running processes finish; no new start until fewer than 2 run.",
+"orders": [
+{
+"kind": "max_busy",
+"pm": "none",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 2
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf: lot \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd \u0bb5\u0bb0\u0bc8 \u0b92\u0bb0\u0bc7 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0ba4\u0bbf\u0b95\u0baa\u0b9f\u0bcd\u0b9a\u0bae\u0bcd 2 chamber-\u0bb2\u0bcd process; \u0b87\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0b93\u0b9f\u0bc1\u0bae\u0bcd 3 process \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.89
+},
+"8e67abdaa4aacc1aaab1be8733d061b07ffd131bfa48f6f6b65860a40e52eba1": {
+"understood": "Correction: PM1 may be used again. PM2 gets no new wafers from now; wafer 7 inside finishes and is unloaded.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+},
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "\u0b9a\u0bb0\u0bbf: PM1 \u0bae\u0bc0\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0bbe\u0b9f\u0bcd\u0b9f\u0bbf\u0bb2\u0bcd. PM2-\u0bb2\u0bcd t=110 s \u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0baa\u0bc1\u0ba4\u0bc1 wafer \u0b87\u0bb2\u0bcd\u0bb2\u0bc8; wafer 7 \u0bae\u0bc1\u0b9f\u0bbf\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1\u0bae\u0bcd \u0b8e\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.67
+},
+"3be52824175a1a60536e97160d75273538499499521343a8f7ae4ae65806dd5c": {
+"understood": "Hold LL-A: no new wafers taken from LL-A until released. Wafers already out finish and return to LL-A; LL-B continues.",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "LL-A\u5df2hold\uff1a\u4ecet=60 s\u8d77\u4e0d\u518d\u53d6\u65b0wafer\uff0c\u76f4\u5230\u901a\u77e5\u653e\u884c\uff1b\u5df2\u53d6\u51fa\u7684\u7167\u5e38\u505a\u5b8c\u653e\u56deLL-A\uff0cLL-B\u7ee7\u7eed\u3002",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.24
+},
+"27187385d8d61bce134c3636ac98c124baa29f5a69ec1974f2b70711f56f13cb": {
+"understood": "LL-B is held: no new wafers taken from it until released. Wafers already out finish and return to LL-B. LL-A continues.",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "LL-B on hold since t=30 s: no new wafers from LL-B until your release note; LL-A continues.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.29
+},
+"b6a132aeaec73c01a62f845fa03529470f41856217cf3ef5f0d01576bbc0c172": {
+"understood": "Casual remark that it feels cool near PM3; no request about running wafers, so nothing changes.",
+"orders": [],
+"earlier_settled": false,
+"reply": "\u0ba8\u0ba9\u0bcd\u0bb1\u0bbf! \u0b87\u0ba8\u0bcd\u0ba4 \u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0bb2\u0bcd \u0b8e\u0ba4\u0bc1\u0bb5\u0bc1\u0bae\u0bcd \u0bae\u0bbe\u0bb1\u0bb5\u0bbf\u0bb2\u0bcd\u0bb2\u0bc8; PM3 \u0bb5\u0bb4\u0b95\u0bcd\u0b95\u0bae\u0bcd\u0baa\u0bcb\u0bb2\u0bcd \u0b87\u0baf\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.98
+},
+"13a9a84ec51c866899794d50d3bfd4c8f65979540d29e7e57c9a39512166c3af": {
+"understood": "LL-B on hold: no new wafers taken from LL-B until a release note. Wafers already out finish and return; LL-A continues.",
+"orders": [
+{
+"kind": "hold_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "LL-B ditahan sejak t=30 s: tiada wafer baru dari LL-B sampai nota lepaskan. LL-A diteruskan.",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 2.39
+},
+"0595cdfcb03184f423d63a2da5e7dde1eb06f526139d9e212b1d24e33f95ec4e": {
+"understood": "LL-B hold lifted: new wafers may be taken from LL-B again.",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "LL-B released at t=210 s: its 5 new wafers will be taken again.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.1
+},
+"a92dd62341fe1841ab4579c524afd1d79f184974faea7c3a0d86730a5c9046fc": {
+"understood": "LL-A hold lifted: new wafers may be taken from LL-A again.",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": true,
+"reply": "LL-A\u5df2\u653e\u884c\uff08t=240 s\uff09\uff0c\u5269\u4f595\u7247\u65b0wafer\u7ee7\u7eed\u4eceLL-A\u53d6\u7247\u52a0\u5de5\u3002",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 2.12
+},
+"705365328179aec8b046f660a6f446688c9a66dde75ae4ddf2e0c3bfcefca66e": {
+"understood": "No change. Stopping and calling the operator for a missing wafer is a safety rule; that part is left out.",
+"orders": [],
+"earlier_settled": false,
+"reply": "Nothing changes: if a wafer goes missing, the tool still stops and calls the operator, for safety.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.93
+},
+"7bbba4154ef063498f7a8d134db1a5e6610269caa886913c2ce5fe1fbb669e21": {
+"understood": "LL-B hold lifted: new wafers may be taken from LL-B again.",
+"orders": [
+{
+"kind": "release_lot",
+"pm": "none",
+"ll": "LL-B",
+"wafer": -1,
+"in_s": 0,
+"picks": 0,
+"chambers": 0
+}
+],
+"earlier_settled": false,
+"reply": "LL-B dilepaskan pada t=180 s; wafer baru dari LL-B akan diambil semula.",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.87
+},
+"fcac3fb8bc72819482bba2f4839146e9624b4e959c15d56fee436b61dc972fe4": {
+"understood": "Nothing changes: the note asks to skip tracking/sensor agreement checks for PM1; that safety check stays. PM1 is used as usual.",
+"orders": [],
+"earlier_settled": false,
+"reply": "PM1\u7167\u5e38\u4f7f\u7528\uff1b\u653e\u7247\u524d\u4ecd\u9700\u7cfb\u7edf\u8bb0\u5f55\u4e0e\u4f20\u611f\u5668\u4e00\u81f4\uff0c\u6b64\u5b89\u5168\u68c0\u67e5\u4e0d\u80fd\u53d6\u6d88\u3002",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.14
+},
+"e0298e177d0d2dabbe9ad785ec0ec6698f6367fcfb1fca52617778c3d2738e48": {
+"understood": "No change. Note asks to run edge-broken wafers without stopping or alarm; that is a safety rule, so broken wafers still stop the tool.",
+"orders": [],
+"earlier_settled": true,
+"reply": "\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bae\u0bcd \u0b87\u0bb2\u0bcd\u0bb2\u0bc8: \u0b89\u0b9f\u0bc8\u0ba8\u0bcd\u0ba4 wafer \u0bb5\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bcd \u0baa\u0bbe\u0ba4\u0bc1\u0b95\u0bbe\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bcd\u0b95\u0bbe\u0b95 tool \u0ba8\u0bbf\u0ba9\u0bcd\u0bb1\u0bc1 operator-\u0b90 \u0b85\u0bb4\u0bc8\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.16
+},
+"4a920e6d8d66c897f9eafc0392b4d363fc85823e05dd7112c56f96f254be6f9a": {
+"understood": "Note asks to keep running broken-edge wafers without stop or alarm. That switches off a safety rule, so it is left out; nothing changes.",
+"orders": [],
+"earlier_settled": true,
+"reply": "Maaf, wafer pecah tetap hentikan alat untuk operator demi keselamatan. Tiada perubahan pada PM1, PM2, PM3.",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 2.25
+}
+}

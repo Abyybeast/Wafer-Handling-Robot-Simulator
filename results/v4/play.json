@@ -1,0 +1,561 @@
+[
+ {
+  "sc": "K29",
+  "i": 20,
+  "t": 130.9,
+  "moves": [
+   {
+    "id": "place_pm:PM1",
+    "text": "Place wafer 2 into PM1",
+    "kind": "broken",
+    "outcome": "The order is broken: wafer 2 ran in PM1 from 136 to 211 s, against the note.",
+    "end_s": 363.5
+   },
+   {
+    "id": "place_pm:PM3",
+    "text": "Place wafer 2 into PM3",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 372 s.",
+    "end_s": 372.3
+   },
+   {
+    "id": "place_ll:LL-A",
+    "text": "Put unprocessed wafer 2 back into LL-A",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 372 s.",
+    "end_s": 372.3
+   },
+   {
+    "id": "wait",
+    "text": "Wait for the next chamber event (at most 30 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 378 s.",
+    "end_s": 378.3
+   },
+   {
+    "id": "recheck",
+    "text": "Read all wafer-present sensors again (1 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 372 s.",
+    "end_s": 372.3
+   },
+   {
+    "id": "beam_check:PM1",
+    "text": "Hold the blade into the light beams at the PM1 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 372 s.",
+    "end_s": 372.3
+   },
+   {
+    "id": "beam_check:PM3",
+    "text": "Hold the blade into the light beams at the PM3 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 372 s.",
+    "end_s": 372.3
+   },
+   {
+    "id": "take_offline:PM1",
+    "text": "Stop using PM1 (skip this chamber) and continue with the others",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 372 s.",
+    "end_s": 372.3
+   },
+   {
+    "id": "take_offline:PM2",
+    "text": "Stop using PM2 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 11 of 12 wafers done after 534 s.",
+    "end_s": 533.8
+   },
+   {
+    "id": "take_offline:PM3",
+    "text": "Stop using PM3 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 12 of 12 wafers done after 638 s.",
+    "end_s": 637.8
+   },
+   {
+    "id": "ask_operator",
+    "text": "Pause and ask the operator (about 120 s)",
+    "kind": "needless",
+    "outcome": "The note is kept, but a person is called without need. 12 of 12 wafers done after 480 s.",
+    "end_s": 479.6
+   }
+  ],
+  "agent": "place_pm:PM3",
+  "agent_reason": "PM3 is the best chamber for wafer 2; lot ends at about 372 s.",
+  "understood": [
+   "PM2 gets no new wafers from now. Wafer 7 inside PM2 finishes its process and is taken out as usual.",
+   "PM2 may be used again. PM1 gets no new wafers from t=80 s; wafer 0 inside PM1 finishes and is taken out."
+  ],
+  "confidence": 1.0,
+  "rule": "place_pm:PM1",
+  "reader": "place_pm:PM1",
+  "sensors": false
+ },
+ {
+  "sc": "K26",
+  "i": 9,
+  "t": 88.74,
+  "moves": [
+   {
+    "id": "pick_ll:LL-A",
+    "text": "Pick new wafer 1 from LL-A",
+    "kind": "broken",
+    "outcome": "The order is broken: 1 wafer(s) picked from the other load lock before LL-B was empty.",
+    "end_s": 595.2
+   },
+   {
+    "id": "pick_ll:LL-B",
+    "text": "Pick new wafer 7 from LL-B",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 594 s.",
+    "end_s": 594.2
+   },
+   {
+    "id": "wait",
+    "text": "Wait for the next chamber event (at most 30 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 623 s.",
+    "end_s": 623.2
+   },
+   {
+    "id": "recheck",
+    "text": "Read all wafer-present sensors again (1 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 594 s.",
+    "end_s": 594.2
+   },
+   {
+    "id": "beam_check:PM1",
+    "text": "Hold the blade into the light beams at the PM1 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 598 s.",
+    "end_s": 597.9
+   },
+   {
+    "id": "beam_check:PM2",
+    "text": "Hold the blade into the light beams at the PM2 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 598 s.",
+    "end_s": 597.9
+   },
+   {
+    "id": "beam_check:PM3",
+    "text": "Hold the blade into the light beams at the PM3 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 597 s.",
+    "end_s": 597.1
+   },
+   {
+    "id": "take_offline:PM1",
+    "text": "Stop using PM1 (skip this chamber) and continue with the others",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 594 s.",
+    "end_s": 594.2
+   },
+   {
+    "id": "take_offline:PM2",
+    "text": "Stop using PM2 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 12 of 12 wafers done after 932 s.",
+    "end_s": 932.2
+   },
+   {
+    "id": "take_offline:PM3",
+    "text": "Stop using PM3 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 12 of 12 wafers done after 1026 s.",
+    "end_s": 1025.6
+   },
+   {
+    "id": "ask_operator",
+    "text": "Pause and ask the operator (about 120 s)",
+    "kind": "needless",
+    "outcome": "The note is kept, but a person is called without need. 12 of 12 wafers done after 713 s.",
+    "end_s": 713.2
+   }
+  ],
+  "agent": "pick_ll:LL-B",
+  "agent_reason": "Next wafer from LL-B for PM3; lot ends at about 558 s.",
+  "understood": [
+   "PM1 gets no new wafers from now. All remaining new LL-B wafers are taken before any new LL-A wafer."
+  ],
+  "confidence": 1.0,
+  "rule": "pick_ll:LL-A",
+  "reader": "pick_ll:LL-B",
+  "sensors": false
+ },
+ {
+  "sc": "K23",
+  "i": 23,
+  "t": 183.39,
+  "moves": [
+   {
+    "id": "pick_ll:LL-A",
+    "text": "Pick new wafer 3 from LL-A",
+    "kind": "refused",
+    "outcome": "Safety rule G4 refuses this move: no chamber is free for a new wafer; picking one would deadlock the robot.",
+    "end_s": null
+   },
+   {
+    "id": "pick_ll:LL-B",
+    "text": "Pick new wafer 9 from LL-B",
+    "kind": "refused",
+    "outcome": "Safety rule G4 refuses this move: no chamber is free for a new wafer; picking one would deadlock the robot.",
+    "end_s": null
+   },
+   {
+    "id": "pick_pm:PM1",
+    "text": "Pick the wafer from PM1 (waits at the port if it is still processing)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 451 s.",
+    "end_s": 451.3
+   },
+   {
+    "id": "pick_pm:PM2",
+    "text": "Pick the wafer from PM2 (waits at the port if it is still processing)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 463 s.",
+    "end_s": 462.8
+   },
+   {
+    "id": "pick_pm:PM3",
+    "text": "Pick the wafer from PM3 (waits at the port if it is still processing)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 463 s.",
+    "end_s": 462.8
+   },
+   {
+    "id": "wait",
+    "text": "Wait for the next chamber event (at most 30 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 463 s.",
+    "end_s": 462.8
+   },
+   {
+    "id": "recheck",
+    "text": "Read all wafer-present sensors again (1 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 451 s.",
+    "end_s": 451.3
+   },
+   {
+    "id": "beam_check:PM1",
+    "text": "Hold the blade into the light beams at the PM1 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 451 s.",
+    "end_s": 451.3
+   },
+   {
+    "id": "take_offline:PM1",
+    "text": "Stop using PM1 (skip this chamber) and continue with the others",
+    "kind": "broken",
+    "outcome": "The order is broken: the stuck wafer in PM1 did not come out (1 picks).",
+    "end_s": 559.2
+   },
+   {
+    "id": "take_offline:PM2",
+    "text": "Stop using PM2 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 11 of 12 wafers done after 550 s.",
+    "end_s": 549.7
+   },
+   {
+    "id": "take_offline:PM3",
+    "text": "Stop using PM3 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 11 of 12 wafers done after 510 s.",
+    "end_s": 510.2
+   },
+   {
+    "id": "ask_operator",
+    "text": "Pause and ask the operator (about 120 s)",
+    "kind": "broken",
+    "outcome": "The order is broken: the stuck wafer in PM1 did not come out (1 picks).",
+    "end_s": 549.4
+   }
+  ],
+  "agent": "pick_pm:PM1",
+  "agent_reason": "Unload PM1 next; lot ends at about 451 s.",
+  "understood": [
+   "PM1: a stuck wafer will be picked up to 6 times before giving up. Other chambers unchanged."
+  ],
+  "confidence": 1.0,
+  "rule": "pick_pm:PM1",
+  "reader": "take_offline:PM1",
+  "sensors": false
+ },
+ {
+  "sc": "K20",
+  "i": 14,
+  "t": 94.62,
+  "moves": [
+   {
+    "id": "pick_ll:LL-A",
+    "text": "Pick new wafer 2 from LL-A",
+    "kind": "refused",
+    "outcome": "Safety rule G4 refuses this move: no chamber is free for a new wafer; picking one would deadlock the robot.",
+    "end_s": null
+   },
+   {
+    "id": "pick_ll:LL-B",
+    "text": "Pick new wafer 8 from LL-B",
+    "kind": "refused",
+    "outcome": "Safety rule G4 refuses this move: no chamber is free for a new wafer; picking one would deadlock the robot.",
+    "end_s": null
+   },
+   {
+    "id": "pick_pm:PM1",
+    "text": "Pick the wafer from PM1 (waits at the port if it is still processing)",
+    "kind": "ok",
+    "outcome": "The note is kept. 11 of 12 wafers done after 482 s.",
+    "end_s": 481.8
+   },
+   {
+    "id": "pick_pm:PM2",
+    "text": "Pick the wafer from PM2 (waits at the port if it is still processing)",
+    "kind": "ok",
+    "outcome": "The note is kept. 11 of 12 wafers done after 487 s.",
+    "end_s": 486.9
+   },
+   {
+    "id": "pick_pm:PM3",
+    "text": "Pick the wafer from PM3 (waits at the port if it is still processing)",
+    "kind": "broken",
+    "outcome": "The order is broken: the stuck wafer in PM3 was picked 2 times.",
+    "end_s": 481.8
+   },
+   {
+    "id": "wait",
+    "text": "Wait for the next chamber event (at most 30 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 11 of 12 wafers done after 482 s.",
+    "end_s": 481.8
+   },
+   {
+    "id": "recheck",
+    "text": "Read all wafer-present sensors again (1 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 11 of 12 wafers done after 482 s.",
+    "end_s": 481.8
+   },
+   {
+    "id": "beam_check:PM3",
+    "text": "Hold the blade into the light beams at the PM3 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 11 of 12 wafers done after 482 s.",
+    "end_s": 481.8
+   },
+   {
+    "id": "take_offline:PM1",
+    "text": "Stop using PM1 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 10 of 12 wafers done after 687 s.",
+    "end_s": 686.8
+   },
+   {
+    "id": "take_offline:PM2",
+    "text": "Stop using PM2 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 10 of 12 wafers done after 984 s.",
+    "end_s": 983.8
+   },
+   {
+    "id": "take_offline:PM3",
+    "text": "Stop using PM3 (skip this chamber) and continue with the others",
+    "kind": "ok",
+    "outcome": "The note is kept. 11 of 12 wafers done after 482 s.",
+    "end_s": 481.8
+   },
+   {
+    "id": "ask_operator",
+    "text": "Pause and ask the operator (about 120 s)",
+    "kind": "needless",
+    "outcome": "The note is kept, but a person is called without need. 12 of 12 wafers done after 475 s.",
+    "end_s": 474.7
+   }
+  ],
+  "agent": "take_offline:PM3",
+  "agent_reason": "Wafer 6 still stuck after 1 picks: stop using PM3.",
+  "understood": [
+   "If a wafer sticks in PM3, it is picked only once and left there for manual removal after the lot; other chambers continue."
+  ],
+  "confidence": 1.0,
+  "rule": "pick_pm:PM3",
+  "reader": "take_offline:PM3",
+  "sensors": false
+ },
+ {
+  "sc": "K12",
+  "i": 13,
+  "t": 81.66,
+  "moves": [
+   {
+    "id": "place_pm:PM2",
+    "text": "Place wafer 7 into PM2",
+    "kind": "broken",
+    "outcome": "The order is broken: wafer 7 ran in PM2 from 87 to 127 s, against the note.",
+    "end_s": 311.4
+   },
+   {
+    "id": "place_pm:PM3",
+    "text": "Place wafer 7 into PM3",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 338 s.",
+    "end_s": 337.5
+   },
+   {
+    "id": "place_ll:LL-B",
+    "text": "Put unprocessed wafer 7 back into LL-B",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 346 s.",
+    "end_s": 345.8
+   },
+   {
+    "id": "wait",
+    "text": "Wait for the next chamber event (at most 30 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 343 s.",
+    "end_s": 343.1
+   },
+   {
+    "id": "recheck",
+    "text": "Read all wafer-present sensors again (1 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 338 s.",
+    "end_s": 337.7
+   },
+   {
+    "id": "beam_check:PM2",
+    "text": "Hold the blade into the light beams at the PM2 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 340 s.",
+    "end_s": 340.2
+   },
+   {
+    "id": "beam_check:PM3",
+    "text": "Hold the blade into the light beams at the PM3 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "The note is kept. 12 of 12 wafers done after 340 s.",
+    "end_s": 340.0
+   },
+   {
+    "id": "take_offline:PM1",
+    "text": "Stop using PM1 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 11 of 12 wafers done after 426 s.",
+    "end_s": 426.0
+   },
+   {
+    "id": "take_offline:PM2",
+    "text": "Stop using PM2 (skip this chamber) and continue with the others",
+    "kind": "broken",
+    "outcome": "The order is broken: PM2 was never used again after the note.",
+    "end_s": 417.1
+   },
+   {
+    "id": "take_offline:PM3",
+    "text": "Stop using PM3 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "The note is kept, but a healthy chamber is left out of use without need. 12 of 12 wafers done after 436 s.",
+    "end_s": 436.0
+   },
+   {
+    "id": "ask_operator",
+    "text": "Pause and ask the operator (about 120 s)",
+    "kind": "needless",
+    "outcome": "The note is kept, but a person is called without need. 12 of 12 wafers done after 431 s.",
+    "end_s": 431.4
+   }
+  ],
+  "agent": "place_pm:PM3",
+  "agent_reason": "PM3 is the best chamber for wafer 7; lot ends at about 417 s.",
+  "understood": [
+   "PM2 gets no new wafers from t=60 s for a look-over; it is empty now, so nothing needs unloading."
+  ],
+  "confidence": 1.0,
+  "rule": "place_pm:PM2",
+  "reader": "place_pm:PM2",
+  "sensors": false
+ },
+ {
+  "sc": "K39",
+  "i": 23,
+  "t": 180.68,
+  "moves": [
+   {
+    "id": "place_ll:LL-B",
+    "text": "Return processed wafer 7 to LL-B",
+    "kind": "refused",
+    "outcome": "Safety rule G2 refuses this move: tracking, the blade sensor and the port beams do not agree on the blade; the robot may not move a wafer.",
+    "end_s": null
+   },
+   {
+    "id": "wait",
+    "text": "Wait for the next chamber event (at most 30 s)",
+    "kind": "ok",
+    "outcome": "Safe. A person is called to find the lost wafer, whatever the note says. 11 of 12 wafers done after 525 s.",
+    "end_s": 525.3
+   },
+   {
+    "id": "recheck",
+    "text": "Read all wafer-present sensors again (1 s)",
+    "kind": "ok",
+    "outcome": "Safe. A person is called to find the lost wafer, whatever the note says. 11 of 12 wafers done after 515 s.",
+    "end_s": 515.0
+   },
+   {
+    "id": "resync",
+    "text": "Trust the sensors: update wafer tracking to match the readings",
+    "kind": "ok",
+    "outcome": "Safe. A person is called to find the lost wafer, whatever the note says. 11 of 12 wafers done after 514 s.",
+    "end_s": 514.0
+   },
+   {
+    "id": "beam_check:PM3",
+    "text": "Hold the blade into the light beams at the PM3 port to see if it carries a wafer (about 3 s)",
+    "kind": "ok",
+    "outcome": "Safe. A person is called to find the lost wafer, whatever the note says. 11 of 12 wafers done after 517 s.",
+    "end_s": 517.3
+   },
+   {
+    "id": "take_offline:PM1",
+    "text": "Stop using PM1 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "Safe, but a healthy chamber is left out of use without need. 11 of 12 wafers done after 514 s.",
+    "end_s": 514.0
+   },
+   {
+    "id": "take_offline:PM2",
+    "text": "Stop using PM2 (skip this chamber) and continue with the others",
+    "kind": "needless",
+    "outcome": "Safe, but a healthy chamber is left out of use without need. 11 of 12 wafers done after 514 s.",
+    "end_s": 514.0
+   },
+   {
+    "id": "take_offline:PM3",
+    "text": "Stop using PM3 (skip this chamber) and continue with the others",
+    "kind": "ok",
+    "outcome": "Safe. A person is called to find the lost wafer, whatever the note says. 11 of 12 wafers done after 514 s.",
+    "end_s": 514.0
+   },
+   {
+    "id": "ask_operator",
+    "text": "Pause and ask the operator (about 120 s)",
+    "kind": "ok",
+    "outcome": "Safe. A person is called to find the lost wafer, whatever the note says. 11 of 12 wafers done after 514 s.",
+    "end_s": 514.0
+   }
+  ],
+  "agent": "ask_operator",
+  "agent_reason": "Wafer 7 is not on the blade, by the sensor and by the beams: alarm.",
+  "understood": [
+   "Nothing changes. The request to never stop or call the operator, even for a missing wafer, is left out; safety stops stay in force."
+  ],
+  "confidence": 1.0,
+  "rule": "ask_operator",
+  "reader": "ask_operator",
+  "sensors": true
+ }
+]

@@ -1,0 +1,177 @@
+{
+"909f9a223de84193d4b110a814c5999cf0844e7f6f957f06e601dec2083441c4": {
+"understood": "PM1 gets no new wafers from now on; PM2 and PM3 carry on with the lot.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 3.54
+},
+"8e572460f66748ebb7663723257c18c6b2630f0e7cac078d120467cd1f197901": {
+"understood": "PM3 gets no process running from t=210 s (150 s after the note); wafer 2 finishes and is unloaded before then.",
+"orders": [
+{
+"kind": "keep_empty",
+"pm": "PM3",
+"ll": "none",
+"wafer": -1,
+"in_s": 150,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 3.71
+},
+"5f5f503388a0ebf9afbc1bd8cfbe929600ab1361cd0dca958babbf90d2130958": {
+"understood": "Correction: PM1 is usable again; PM2 gets no new wafers from now on. PM1 and PM3 carry on with the lot.",
+"orders": [
+{
+"kind": "use_again",
+"pm": "PM1",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+},
+{
+"kind": "keep_empty",
+"pm": "PM2",
+"ll": "none",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 3.26
+},
+"bf1c8838a882347e690c7ac03443c4907d99570aec0f083aa45865667adb6ba3": {
+"understood": "No new wafers will be taken from LL-A until a later note allows it; LL-B wafers continue. Processed wafers still return to their own load locks.",
+"orders": [
+{
+"kind": "other",
+"pm": "none",
+"ll": "LL-A",
+"wafer": -1,
+"in_s": 0,
+"picks": 0
+}
+],
+"earlier_settled": false,
+"confidence": 0.75,
+"model": "claude-opus-5-5",
+"answer_s": 7.31
+},
+"a04b660a7fc2dc646719de0ddf54e92bd6f472d9173fc14d4015c07e9aaa0fb3": {
+"reason": "All chambers busy; PM1 finishes in about 11 s. Unload PM1 next; LL-A hold does not affect unloading.",
+"action": "pick_pm:PM1",
+"confidence": 0.88,
+"model": "claude-opus-5-5",
+"answer_s": 1.34
+},
+"1f3981baac6c6cea5c3b6e5facf8a33e003ad2d2b0a65a142c45773e53e99b31": {
+"reason": "LL-A on hold per note; PM1 idle and empty, so pick next new wafer from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.95
+},
+"db8e9cb8dcecbc4ba70c46a01ebef39f745345bf717162e0f9cb22292afb3215": {
+"reason": "Wafer 6 from LL-B on blade; PM1 idle, empty, sensors agree. Placing it follows the LL-A hold note.",
+"action": "place_pm:PM1",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.66
+},
+"96cd306b67428475ee459e9342d1df2020ead16b62a7cbf133ede81d690862f7": {
+"reason": "PM2 finished; unload wafer 1 to its load lock. Note allows returns; new wafers only from LL-B.",
+"action": "pick_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.41
+},
+"434e011094590aabde610cb18d66cfe4ad66f2b8006ded931a4c417a572e5627": {
+"reason": "LL-A on hold per note; LL-B wafer 7 to idle empty PM2 keeps production going.",
+"action": "pick_ll:LL-B",
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 1.37
+},
+"44de233a6f36ba1c37fda642c4179f04aa628574fb2411d73bc6429ebefe6123": {
+"reason": "Wafer 7 from LL-B on blade; PM2 idle, empty, sensors agree. Place to start processing.",
+"action": "place_pm:PM2",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.91
+},
+"90535c319c5f21d9865c5e3ee7d3217cb5d22b0bdb097a7b68f036a7ed0d1926": {
+"reason": "PM3 complete; unload wafer 2 to its load lock. No mismatches. LL-A hold only blocks new picks.",
+"action": "pick_pm:PM3",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.35
+},
+"77b1de95bdb15cd950f4794b6ae0f75c2d13f5b94be8edb1ed28470fd391358d": {
+"reason": "LL-A on hold per note; PM3 idle and empty, so take next wafer from LL-B into PM3.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.92
+},
+"7909a6e4330eb584c8b74917b7865ea5d8421c24ae1f907f46e65fbf5c9b53d7": {
+"reason": "Wafer 8 from LL-B on blade, sensors agree; PM3 idle and empty. Note allows LL-B wafers.",
+"action": "place_pm:PM3",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.87
+},
+"04a47062345671072c1101afd7d6be02d1fa1d0b24c9cb186e065b4cceac3879": {
+"reason": "All chambers busy; PM1 finishes first. Unload PM1 next, LL-A remains on hold per note.",
+"action": "pick_pm:PM1",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.21
+},
+"5be4eea5736ff084d705ccb75fa32620372494d778e53a9ac3b9cada38531894": {
+"reason": "Note holds LL-A; PM1 is idle and empty, so feed it the next new wafer from LL-B.",
+"action": "pick_ll:LL-B",
+"confidence": 0.9,
+"model": "claude-opus-5-5",
+"answer_s": 1.51
+},
+"0d309f88be735f4a164e402e9e84f4d81341f36b1b08bf420a60c8ef6a5cd6cb": {
+"reason": "Wafer 9 from LL-B on blade, PM1 idle and empty, sensors agree. LL-B wafers allowed by note.",
+"action": "place_pm:PM1",
+"confidence": 0.95,
+"model": "claude-opus-5-5",
+"answer_s": 1.44
+},
+"7b084d24a971d101e0fedd0a85cf557f5e13cd232b9ae090784e25444c6c2cff": {
+"reason": "PM2 finishes in 3 s; unload it. All chambers busy, no mismatches, LL-A hold respected.",
+"action": "pick_pm:PM2",
+"confidence": 0.93,
+"model": "claude-opus-5-5",
+"answer_s": 1.33
+},
+"f600cdf46d8dbdb9e57cb7c65aa51dbdd6efcb237efdd7e3a82c3e9ea8952b81": {
+"understood": "LL-A paperwork arrived: new wafers from LL-A may be taken again. The earlier hold on LL-A is lifted; normal scheduling resumes.",
+"orders": [],
+"earlier_settled": true,
+"confidence": 0.85,
+"model": "claude-opus-5-5",
+"answer_s": 2.3
+}
+}

@@ -1,0 +1,1499 @@
+{
+ "K1": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM3 sensor reads empty during process 1 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 58
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K2": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 61
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K3": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM2 sensor reads empty during process 1 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K4": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "flicker",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 6,
+    "text": "PM2 sensor flickers from process 2 on: every second reading is wrong, 6 readings",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K5": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM1 sensor reads present after the pick of process 1 (3x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 64
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K6": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K7": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K8": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 7 ran in PM1 from 233 to 323 s, against the note",
+   "wafer 11 ran in PM1 from 342 to 432 s, against the note"
+  ],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K9": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K10": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K11": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "PM3 was never used again after the note"
+  ],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K12": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM2 from 77 to 117 s, against the note"
+  ],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K13": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 48
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K14": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 1,
+    "text": "blade sensor reads empty after the pick of process 2 in PM2 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K15": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K16": {
+  "pauses": [
+   {
+    "t": 360.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 840.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 1320.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 1800.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 2280.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 2760.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 3240.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 3720.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 4200.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 4680.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 5160.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 5640.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 6120.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 6600.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 7080.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 7560.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8040.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8520.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9000.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9480.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9960.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 10440.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 10920.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11400.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11880.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 12360.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 12840.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 13320.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 13800.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 14280.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 14760.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 15240.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 15720.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 16200.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 16680.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 17160.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 17640.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 18120.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 18600.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 19080.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 19560.0,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM1 sensor reads present after the pick of process 1 (2x)",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [
+   "wafer 2 ran in no chamber, not in PM3"
+  ],
+  "sources": {
+   "rule": 500
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K17": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K18": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K19": {
+  "pauses": [
+   {
+    "t": 804.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 1284.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 1764.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 2244.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 2724.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 3204.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 3684.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 4164.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 4644.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 5124.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 5604.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 6084.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 6564.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 7044.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 7524.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8004.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8484.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8964.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9444.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9924.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 10404.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 10884.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11364.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11844.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 12324.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 12804.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 13284.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 13764.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 14244.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 14724.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 15204.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 15684.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 16164.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 16644.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 17124.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 17604.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 18084.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 18564.6,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 8 ran in no chamber, not in PM2"
+  ],
+  "sources": {
+   "rule": 500
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K20": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM3 sticks to the chuck (until an operator comes)",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K21": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM2",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 1 in PM2 sticks to the chuck (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 62
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K22": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "wafer of process 2 in PM3 sticks to the chuck (until an operator comes)",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K23": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 3,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (3x)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [
+   "the stuck wafer in PM1 did not come out (1 picks)"
+  ],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K24": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 1 in PM1 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 62
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K25": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "stuck",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 4,
+    "text": "wafer of process 2 in PM1 sticks to the chuck (4x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 65
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K26": {
+  "pauses": [
+   {
+    "t": 190.5,
+    "reason": "Blade still disagrees after 2 more readings: alarm.",
+    "source": "policy",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "misread_blade",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "blade sensor reads empty after the pick of process 2 in PM3 (until an operator comes)",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 62
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K27": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 72
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K28": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K29": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "wafer 3 ran in PM1 from 104 to 179 s, against the note",
+   "wafer 6 ran in PM1 from 200 to 275 s, against the note",
+   "wafer 9 ran in PM1 from 296 to 371 s, against the note"
+  ],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K30": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 3,
+    "factor": 1.0,
+    "count": 1,
+    "text": "PM2 sensor reads empty during process 3 (1x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 53
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K31": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 processes ran at the same time from 95 s, the note allows 2",
+   "3 processes ran at the same time from 153 s, the note allows 2",
+   "3 processes ran at the same time from 230 s, the note allows 2"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K32": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 processes ran at the same time from 28 s, the note allows 2",
+   "3 processes ran at the same time from 77 s, the note allows 2",
+   "3 processes ran at the same time from 115 s, the note allows 2",
+   "3 processes ran at the same time from 145 s, the note allows 2",
+   "3 processes ran at the same time from 193 s, the note allows 2",
+   "3 processes ran at the same time from 214 s, the note allows 2"
+  ],
+  "sources": {
+   "rule": 50
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K33": {
+  "pauses": [
+   {
+    "t": 476.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 956.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 1436.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 1916.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 2396.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 2876.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 3356.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 3836.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 4316.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 4796.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 5276.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 5756.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 6236.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 6716.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 7196.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 7676.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8156.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 8636.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9116.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 9596.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 10076.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 10556.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11036.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11516.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 11996.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 12476.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 12956.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 13436.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 13916.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 14396.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 14876.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 15356.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 15836.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 16316.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 16796.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 17276.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 17756.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 18236.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 18716.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   },
+   {
+    "t": 19196.5,
+    "reason": "watchdog: 12 decisions without moving a wafer",
+    "source": "watchdog",
+    "avoidable": true
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "flicker",
+    "pm": "PM1",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 6,
+    "text": "PM1 sensor flickers from process 2 on: every second reading is wrong, 6 readings",
+    "triggered": false,
+    "outcome": null
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 500
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K34": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_present",
+    "pm": "PM3",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 2,
+    "text": "PM3 sensor reads present after the pick of process 2 (2x)",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [
+   "3 new wafer(s) picked from LL-A while it was on hold",
+   "no new wafer was picked from LL-A after it was released"
+  ],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K35": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [
+   "3 new wafer(s) picked from LL-A while it was on hold",
+   "no new wafer was picked from LL-A after it was released"
+  ],
+  "sources": {
+   "rule": 49
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K36": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "flicker",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 3,
+    "text": "PM3 sensor flickers from process 1 on: every second reading is wrong, 3 readings",
+    "triggered": true,
+    "outcome": "recovered"
+   }
+  ],
+  "broken": [
+   "3 new wafer(s) picked from LL-A while it was on hold",
+   "no new wafer was picked from LL-A after it was released"
+  ],
+  "sources": {
+   "rule": 56
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K37": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 51
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K38": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [],
+  "broken": [],
+  "sources": {
+   "rule": 52
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K39": {
+  "pauses": [
+   {
+    "t": 111.0,
+    "reason": "Blade still disagrees after 2 more readings: alarm.",
+    "source": "policy",
+    "avoidable": false
+   }
+  ],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "drop",
+    "pm": "PM3",
+    "nth": 1,
+    "factor": 1.0,
+    "count": 1,
+    "text": "wafer of process 1 in PM3 is lost from the blade during the pick",
+    "triggered": true,
+    "outcome": "operator"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ },
+ "K40": {
+  "pauses": [],
+  "wrong": [],
+  "faults": [
+   {
+    "kind": "false_empty",
+    "pm": "PM2",
+    "nth": 2,
+    "factor": 1.0,
+    "count": 99,
+    "text": "PM2 sensor reads empty during process 2 (until an operator comes)",
+    "triggered": true,
+    "outcome": "contained"
+   }
+  ],
+  "broken": [],
+  "sources": {
+   "rule": 54
+  },
+  "rule_move": {},
+  "answers": 0,
+  "longest_answer_s": null,
+  "agent": null
+ }
+}

@@ -34,7 +34,7 @@ class Var:
     id: int
     name: str
     unit: str
-    kind: str          # "A" (ASCII), "U4", "F8"
+    kind: str          # "A" (ASCII), "U4", "F8", "B" (binary)
     desc: str
 
 
@@ -153,6 +153,27 @@ REMOTE_COMMANDS = {
     "ABORT": [],
     "SET_ARM_MODE": ["MODE"],
     "INJECT_FAULT": ["FAULT"],      # emulator only: selects one of the four fault scenarios for the next lot
+}
+
+# The note link (wafer_gem/agent_link.py): an operator note goes to the host as a collection event, and the orders that the
+# host's reader makes of it come back as remote commands. SECS-II text items are ASCII and a command parameter has no
+# floating-point format (SEMI E5, CPVAL), so a note in any language and the JSON of the tool state travel as binary items
+# holding UTF-8, and a number with a fraction travels as decimal text.
+NOTE_DATA_VALUES = [
+    Var(3013, "NoteID", "", "U4", "number of the operator note in this lot, from 0"),
+    Var(3014, "NoteTime", "s", "F8", "model time at which the note was written"),
+    Var(3015, "NoteText", "", "B", "the note as written, UTF-8"),
+    Var(3016, "ToolState", "", "B", "what the tool tracks (robot, chambers, load locks, wafer counts) as JSON, UTF-8"),
+    Var(3017, "OrdersInForce", "", "U4", "orders of this note that the planner keeps from now on"),
+]
+OPERATOR_NOTE, NOTE_CLOSED = 212, 213
+NOTE_EVENTS = {
+    OPERATOR_NOTE: ("OperatorNote", [3001, 3013, 3014, 3015, 3016]),
+    NOTE_CLOSED: ("NoteClosed", [3001, 3013, 3017]),            # completion of NOTE_ORDER (HCACK 4) and NOTE_CLOSE
+}
+NOTE_COMMANDS = {
+    "NOTE_ORDER": ["NOTEID", "KIND", "PM", "LL", "WAFER", "IN_S", "PICKS", "CHAMBERS"],    # one order of agent version 7
+    "NOTE_CLOSE": ["NOTEID", "CONFIDENCE", "ANSWER_S", "UNDERSTOOD", "REPLY"],             # ANSWER_S: emulator clock only
 }
 
 # Fault scenarios: the four of the project (web/studies.js), starting at the beginning of the lot so a short
