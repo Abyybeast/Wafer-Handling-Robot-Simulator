@@ -1,6 +1,6 @@
 // Pictures of the replay page and the start page for the deck and the poster: whole panels, enlarged so that they can be read.
 //   NODE_PATH=<folder with playwright>/node_modules node tools/presentation/capture_deck.js
-// Writes presentation-assets/screenshots/v6_*.png. Needs Google Chrome and the built pages in docs/.
+// Writes presentation-assets/screenshots/v7_*.png (the recordings on the pages are those of agent version 7). Needs Google Chrome and the built pages in docs/.
 const { chromium } = require('playwright');
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -20,19 +20,18 @@ const page_ = (f, h) => pathToFileURL(path.join(ROOT, 'docs', f)).href + h;
     console.log(name, Math.round(box.width), 'x', Math.round(box.height));
     await p.close();
   };
-  const K29 = { sc: 'K29', pol: 'agent', t: 82.2 }, K34 = { sc: 'K34', pol: 'agent', t: 59.9 }, G89 = { sc: 'G89', pol: 'agent', t: 65.2 };
+  const K29 = { sc: 'K29', pol: 'agent', t: 83 }, G89 = { sc: 'G89', pol: 'agent', t: 65.2 };      // K29: the AI reads the second note; G89: the blade is in the beams
   await Promise.all([
-    shot('v6_note_K29_side.png', 'agent.html', K29, 1280, 1060, '#side'),
-    shot('v6_note_K29_note.png', 'agent.html', K29, 1280, 1060, '#notes'),
-    shot('v6_note_K29_loop.png', 'agent.html', K29, 1280, 1060, '#loop'),
-    shot('v6_note_K29_view.png', 'agent.html', K29, 1100, 820, '#viewbox'),
-    shot('v6_note_K29_page.png', 'agent.html', K29, 1280, 800, '#fig'),
-    shot('v6_outside_K34_side.png', 'agent.html', K34, 1280, 1060, '#side'),
-    shot('v6_beams_G89_view.png', 'agent.html', G89, 1100, 820, '#viewbox'),
-    shot('v6_beams_G89_side.png', 'agent.html', G89, 1280, 1060, '#side'),
+    shot('v7_note_K29_side.png', 'agent.html', K29, 1280, 1060, '#side'),
+    shot('v7_note_K29_note.png', 'agent.html', K29, 1280, 1060, '#notes'),
+    shot('v7_note_K29_loop.png', 'agent.html', K29, 1280, 1060, '#loop'),
+    shot('v7_note_K29_view.png', 'agent.html', K29, 1100, 820, '#viewbox'),
+    shot('v7_note_K29_page.png', 'agent.html', K29, 1280, 800, '#fig'),
+    shot('v7_beams_G89_view.png', 'agent.html', G89, 1100, 820, '#viewbox'),
+    shot('v7_beams_G89_side.png', 'agent.html', G89, 1280, 1060, '#side'),
   ]);
   const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1.5 });
   await p.goto(page_('index.html', '')); await p.waitForTimeout(500);
-  await p.screenshot({ path: path.join(OUT, 'v6_start_page.png') });
+  await p.screenshot({ path: path.join(OUT, 'v7_start_page.png') });
   await b.close();
 })();

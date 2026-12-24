@@ -1,6 +1,7 @@
 """Figures about agent versions 6 and 7 for the deck and the poster, MATLAB look, text large enough for a slide.
 Reads results/v4/ only; no model is called.   Usage: python tools/presentation/note_figures.py [--v7]
-Writes presentation-assets/figures/fig_note_timeline_K29, fig_success_all, fig_wait, fig_fault_versions and fig_v7_all (PNG and SVG)."""
+Writes presentation-assets/figures/fig_note_timeline_K29, fig_success_all, fig_wait, fig_fault_versions, fig_v7_all and fig_v7_known (PNG and SVG).
+The timeline of K29 is drawn from the runs of version 7; fig_success_all, fig_wait and fig_fault_versions show version 6 and the versions before."""
 import csv
 import json
 import sys
@@ -26,8 +27,8 @@ def note_timeline(sc="K29"):
     pm, t_no = next((o["pm"], n2.t) for o in n2.orders if o["kind"] == "avoid")
     wrong = n1.orders[0]["pm"]
     fig, axs = plt.subplots(2, 1, figsize=(13, 7.2), sharex=True)
-    runs = [(rec("notes3_v6_r1", sc, "agent"), "AI agent, version 6"),
-            (rec("notes3_plan_keyword", sc, "plan_rule"), "Same planner + keyword reader")]
+    runs = [(rec("notes3_v7_r1", sc, "agent"), "AI agent, version 7"),
+            (rec("notes3_plan_keyword7", sc, "plan_rule7"), "Same planner + keyword reader")]
     end = max(r["t_end"] for r, _ in runs)
     for ax, (r, name) in zip(axs, runs):
         names = [s["name"] for s in r["stations"] if s["kind"] == "PM"]
@@ -139,7 +140,7 @@ def v7_all(V):
     who = ("plan_rule7", "plan_keyword7", "plan_keyword7_en", "v7")
     groups = [(("Mandarin" if l == "Mandarin Chinese" else l) + "\n10 scenarios", [(c, (T[c]["lang"][l], 10)) for c in who]) for l in ("English", "Mandarin Chinese", "Malay", "Tamil")]
     groups.append(("Invented requests\n12 scenarios", [(c, (E[c]["ok"], E[c]["n"])) for c in who]))
-    groups.append(("Harder faults\n100, no AI call", [("smart_rule", (F["smart_rule"]["ok"], 100)), ("plan_rule", (F["plan_rule"]["ok"], 100)), ("v7", (F["plan_rule7"]["ok"], 100))]))
+    groups.append(("Harder faults\n100, no AI call", [("smart_rule", (F["smart_rule"]["ok"], 100)), ("plan_rule", (F["plan_rule"]["ok"], 100)), ("v7", (V["first"]["c"], 100))]))   # as counted on 2026-12-24
     fig, ax = plt.subplots(figsize=(11.8, 5.84))
     seen = set()
     for g, (_, bars) in enumerate(groups):
@@ -158,6 +159,30 @@ def v7_all(V):
     save(fig, "fig_v7_all")
 
 
+def v7_known(V):
+    """The 104 note scenarios of the earlier tests with version 7, version 6 and the same planner without AI: the rule for the demo version."""
+    ORANGE = "#D95319"
+    K = V["known"]
+    lab = {"plan_rule7": "Planner alone, cannot read", "plan_keyword7": "Planner + keyword reader", "v6": "AI agent, version 6", "v7": "AI agent, version 7"}
+    col = {"plan_rule7": BLUE, "plan_keyword7": GREEN, "v6": PURPLE, "v7": ORANGE}
+    who = ("plan_rule7", "plan_keyword7", "v6", "v7")
+    names = (("notes3", "Third set\nK1 to K40"), ("notes", "First set\nW1 to W16"), ("notes2", "Second set\nQ1 to Q24"), ("messy", "Second set, typed badly\nH1 to H24"))
+    groups = [(n, [(c, (K[w][c]["ok"], K[w][c]["n"])) for c in who]) for w, n in names]
+    groups.append(("All known notes\n104 scenarios", [(c, (sum(K[w][c]["ok"] for w, _ in names), sum(K[w][c]["n"] for w, _ in names))) for c in who]))
+    fig, ax = plt.subplots(figsize=(11.8, 5.84))
+    for g, (_, bars) in enumerate(groups):
+        for k, (c, (n, of)) in enumerate(bars):
+            x = g + (k - (len(bars) - 1) / 2) * 0.2
+            ax.bar(x, 100 * n / of, 0.185, color=col[c], edgecolor="#262626", linewidth=0.8, label=lab[c] if g == 0 else None)
+            ax.text(x, 100 * n / of + 1.5, f"{n}", ha="center", va="bottom", fontsize=15 if n < 100 else 12.5, fontweight="bold")
+    ax.set_xticks(range(len(groups)), [g for g, _ in groups]); ax.set_ylim(0, 112); ax.set_yticks(range(0, 101, 20)); ax.set_xlim(-0.55, len(groups) - 0.45)
+    ax.grid(axis="x", visible=False); ax.set_ylabel("Scenarios passed (%)")
+    ax.set_title("The note scenarios of the earlier tests: number passed (simulation, one run each)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=4, fontsize=12.5, columnspacing=1.4, handlelength=1.6)
+    fig.tight_layout()
+    save(fig, "fig_v7_known")
+
+
 if __name__ == "__main__":
     sys.path.insert(0, str(RES.parent))
     plt.rcParams.update(SIZE)
@@ -173,4 +198,8 @@ if __name__ == "__main__":
         success_all(N)
         wait(N)
         fault_versions(t)
-    v7_all(page7())
+    V7 = page7()
+    if "--v7" in sys.argv:
+        note_timeline()
+    v7_all(V7)
+    v7_known(V7)
