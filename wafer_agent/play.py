@@ -3,7 +3,7 @@
   python -m wafer_agent.play            results/v4/play.json from the recordings, no API call
   python -m wafer_agent.play scan K8 K16     list the decision points worth asking about in these scenarios
 
-For a round the recorded run of agent version 6 is played again up to one decision. Then each listed action is tried: the
+For a round the recorded run of agent version 7 is played again up to one decision. Then each listed action is tried: the
 guardrail checks it, the simulator carries it out, and the rest of the lot is finished by the planner that is handed the
 correct meaning of the notes. So the outcome shown for a move is simulated and not a matter of opinion. Moves that the rest
 of the run can still repair count as fine.
@@ -31,7 +31,7 @@ ROUNDS = [("K29", 20), ("K26", 9), ("K23", 23), ("K20", 14), ("K12", 13), ("K39"
 
 
 def recording(sid):
-    return json.loads((V4 / f"{SETS[sid[0]]}_v6_r1" / "runs" / f"{sid}_agent.json").read_text(encoding="utf-8"))
+    return json.loads((V4 / f"{SETS[sid[0]]}_v7_r1" / "runs" / f"{sid}_agent.json").read_text(encoding="utf-8"))
 
 
 def _told(sc):

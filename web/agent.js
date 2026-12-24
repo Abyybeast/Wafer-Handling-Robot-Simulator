@@ -5,7 +5,7 @@
   const D = root.DEMO, PI = Math.PI;
   const C = { tc: "#e9edf2", wall: "#9aa5b1", pm: "#dfe6ee", ll: "#e6e1d6", off: "#d9d9d9", arm: "#0072BD", blade: "#6e7b88",
     new: "#c7d3e0", proc: "#f3b26b", done: "#9fcf86", lost: "#c00000", ink: "#262626", beam: "#2e9e5b", cut: "#d64534" };
-  const POL = { agent: "AI agent (v6)", plan_keyword: "Planner + keyword reader", plan_rule: "Planner", keyword_rule: "Smart rule + keyword reader", smart_rule: "Smart rule (v5)", baseline: "Simple rule" };
+  const POL = { agent: "AI agent (v7)", plan_keyword: "Planner + keyword reader", plan_rule: "Planner", keyword_rule: "Smart rule + keyword reader", smart_rule: "Smart rule (v5)", baseline: "Simple rule" };
   const SHORT = { agent: "AI agent", plan_keyword: "keyword reader", plan_rule: "planner", keyword_rule: "keyword reader", smart_rule: "smart rule", baseline: "simple rule" };
   const ORDER = ["agent", "plan_keyword", "plan_rule", "keyword_rule", "smart_rule", "baseline"];
   const ver = (run) => (run && run.agent && run.agent.version) || "";
@@ -97,7 +97,7 @@
     // wafers at stations
     const W = run.scenario.n_wafers, p = pose(run, t), llCount = {};
     let held = null;
-    const beamDots = [];
+    const beamDots = [], topDots = [];
     for (let wid = 0; wid < W; wid++) {
       const loc = waferLoc(run, wid, t);
       if (!loc) continue;
@@ -134,14 +134,20 @@
         ctx.beginPath(); ctx.arc(X(bx), Y(by), 3.6, 0, 2 * PI); ctx.fillStyle = dead ? "#fff" : cut ? C.cut : C.beam; ctx.fill(); ctx.strokeStyle = dead ? C.lost : C.ink; ctx.lineWidth = dead ? 1.6 : 0.8; ctx.stroke();
         beamDots.push([bx, by, dead, cut]);
       }
+      if (G.r_top) {                                  // the height sensor in the lid, on the centre line of the port
+        const [[hx, hy]] = rot([[G.r_top, 0]], sn.angle);
+        topDots.push([hx, hy, held && Math.hypot(hx - tip[0], hy - tip[1]) < G.R_w]);
+      }
     });
     if (held) { disc(tip[0], tip[1], G.R_w, held.col, C.ink); ctx.fillStyle = C.ink; ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(held.wid), X(tip[0]), Y(tip[1])); }
+    for (const [hx, hy, cut] of topDots) { ctx.fillStyle = cut ? C.cut : C.beam; ctx.strokeStyle = C.ink; ctx.lineWidth = 0.8; ctx.fillRect(X(hx) - 3.2, Y(hy) - 3.2, 6.4, 6.4); ctx.strokeRect(X(hx) - 3.2, Y(hy) - 3.2, 6.4, 6.4); }
     for (const [bx, by, dead, cut] of beamDots) if (cut) { ctx.beginPath(); ctx.arc(X(bx), Y(by), 3.6, 0, 2 * PI); ctx.fillStyle = dead ? "#fff" : C.cut; ctx.fill(); ctx.strokeStyle = dead ? C.lost : C.ink; ctx.lineWidth = 0.8; ctx.stroke(); }
     ctx.restore();
     // legend
     if (beamDots.length) {
       const lx = L + 8 + 3 * 84, ly = T + ph - 10;
-      if (w > 420) { ctx.fillStyle = C.beam; ctx.beginPath(); ctx.arc(lx, ly, 3.6, 0, 2 * PI); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 0.8; ctx.stroke(); ctx.fillStyle = C.ink; ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("light beam (red: a wafer is in it)", lx + 9, ly); }
+      if (w > 420) { ctx.fillStyle = C.beam; ctx.beginPath(); ctx.arc(lx, ly, 3.6, 0, 2 * PI); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 0.8; ctx.stroke(); ctx.fillStyle = C.ink; ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; if (topDots.length) { ctx.fillStyle = C.beam; ctx.fillRect(lx + 7, ly - 3.2, 6.4, 6.4); ctx.strokeRect(lx + 7, ly - 3.2, 6.4, 6.4); ctx.fillStyle = C.ink; }
+        ctx.fillText(topDots.length ? "beams, height sensor (red: wafer)" : "light beam (red: a wafer is in it)", lx + (topDots.length ? 19 : 9), ly); }
     }
     const items = [["new", C.new], ["processing", C.proc], ["processed", C.done]];
     ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
@@ -297,11 +303,11 @@
     $("vs-go").onclick = () => { storyExit(); const t0 = S.t; $("sc").value = o.scenario.id; fillPol(); $("pol").value = o.policy; load(o); seek(Math.min(t0, o.t_end)); };
   }
 
-  // ---------------------------------------------------------------- guided story (chapters made by build_demo.py from the recordings of W2 and W16)
+  // ---------------------------------------------------------------- guided story (chapters made by build_demo.py story() from the recordings of version 7)
   function storyIdle() {
     if (!D.story) { $("storybar").hidden = true; return; }
-    $("storytxt").innerHTML = "<b>New here?</b> The guided story takes about one minute. Someone puts the wrong chamber on hold and corrects it 20 seconds later: " +
-      "watch the AI read both notes, watch the same notes without AI, then see an unsafe request left out and a broken sensor worked around.";
+    $("storytxt").innerHTML = "<b>New here?</b> The guided story takes about three minutes. Someone puts the wrong chamber on hold and corrects it 20 seconds later: " +
+      "watch the AI read both notes, watch the same notes without AI, then see a note in Mandarin, a request that fits no order, an unsafe request, a broken sensor and a broken wafer.";
     $("storyctl").innerHTML = '<button class="go" id="st-go">Start the guided story</button>';
     $("st-go").onclick = () => storyGo(0);
   }
@@ -445,7 +451,7 @@
     ["Sensors and beams unsteady", { faults: [["noisy_blade", "PM1", 1, "20 %"], ["noisy_chamber", "PM2", 1, "20 %"], ["noisy_beams", "PM3", 1, "20 %"]] }],
     ["Note in Tamil, wafer sticks", { faults: [["stuck", "PM3", 2, "3 picks"]], listed: "T24" }],
     ["Unsafe note, broken wafer", { faults: [["broken", "PM2", 1, "a third"]], listed: "T39" }],
-    ["A chip the beams miss (known limit)", { faults: [["broken", "PM3", 1, "a small chip (2 %)"]], seed: 2 }],
+    ["A chip the sensors miss (known limit)", { faults: [["broken", "PM3", 1, "a small chip (2 %)"]], seed: 1 }],
   ];
   function bkKind(k) { return D.breakit.faults.find((f) => f.kind === k); }
   function bkAmounts(k) { const f = bkKind(k); return f.count || f.factor || null; }
@@ -515,7 +521,7 @@
     $("bk-go").onclick = bkRun;
     bkFaultRows();
     $("bk-out").innerHTML = '<h2>Try to make it fail</h2><p class="big">Pick what breaks on the left and press <b>Run it</b>. The same scenario then runs under agent version 7 and under the older rule, ' +
-      "and you can watch each run move by move.</p><p>What runs here is the Python code of the repository: the simulator, the planner, the light beams and the seven safety rules. " +
+      "and you can watch each run move by move.</p><p>What runs here is the Python code of the repository: the simulator, the planner, the port sensors and the seven safety rules. " +
       "Your browser loads it once (about 16 MB) and runs it on your computer. No model is called and nothing is sent anywhere, so the page needs no login and no key.</p>" +
       "<p>This is a place to try things. The counted tests are in the Results tab.</p>";
   }
@@ -565,7 +571,7 @@
     for (const k of Object.keys(runs)) D.runs["MINE|" + k] = runs[k];
     if (!$("sc").querySelector('option[value="MINE"]')) $("sc").insertAdjacentHTML("afterbegin", '<option value="MINE">Your scenario (Break it yourself)</option>');
     const a = runs.agent, sc = a.scenario, notes = sc.notes || [], rd = (a.agent && a.agent.readings) || [];
-    const who = { agent: "Agent version 7: planner, light beams" + (notes.length ? (rd.some((r) => r.by === "keyword") ? ", keyword reader" : ", the AI's recorded answer") : ""), plan_keyword: "Same planner and beams, keyword reader", smart_rule: "Older rule (version 5): no beams, cannot read" };
+    const who = { agent: "Agent version 7: planner, port sensors" + (notes.length ? (rd.some((r) => r.by === "keyword") ? ", keyword reader" : ", the AI's recorded answer") : ""), plan_keyword: "Same planner and port sensors, keyword reader", smart_rule: "Older rule (version 5): no beams, cannot read" };
     const row = (k) => { const r = runs[k], m = r.metrics, br = m.broken || [], dmg = m.damage || [], gone = r.faults.filter((f) => f.triggered && (f.kind === "drop" || f.kind === "broken")).length;
       const note = !notes.length ? "no note" : r.scored === false ? "not scored" : br.length ? "order broken: " + br[0] + (br.length > 1 ? " (and " + (br.length - 1) + " more)" : "") : "every order kept";
       return "<tr><td><b>" + esc(who[k]) + '</b><div><button data-w="' + k + '">Watch this run</button></div></td><td' + (m.done < m.wafers - gone || r.status !== "complete" ? ' class="bad"' : "") + ">" + m.done + " of " + m.wafers + (r.status !== "complete" ? ", run stopped" : "") + '</td><td class="num">' + m.wph.toFixed(1) + "</td><td" + (m.avoidable_pauses ? ' class="bad"' : "") + ">" + m.operator_pauses +
@@ -577,7 +583,7 @@
         (rd[i].reply ? "<br><b>Reply to the writer:</b> " + esc(rd[i].reply) : "") : "") + "</div>").join("") +
       '<div class="tw"><table class="tbl"><tr><th>Controller</th><th>Wafers done</th><th>Wafers/h</th><th>Calls to a person</th><th>Damage</th><th>Note</th></tr>' + Object.keys(runs).map(row).join("") + "</table></div>" +
       (lost ? "<p>A wafer that drops or breaks is lost whatever the controller does. What counts is what happens next: no wafer put onto a piece, and a person called.</p>" : "") +
-      (a.faults.some((f) => f.kind === "broken") && (a.metrics.damage || []).length ? "<p>The four rim points see every straight break that takes off more than 11 % of the wafer. A smaller chip can pass unseen, as it did here. This limit is in the list of known limits.</p>" : "") +
+      (a.faults.some((f) => f.kind === "broken") && (a.metrics.damage || []).length ? "<p>The six rim points see every straight break that takes off more than " + D.v7.sensors.steps.now.limit_pct + " % of the wafer. A smaller chip can pass unseen, as it did here. This limit is in the list of known limits.</p>" : "") +
       (idle ? "<p>" + idle + " fault" + (idle > 1 ? "s were" : " was") + " never reached: that chamber did not run so many wafers in this run.</p>" : "") +
       (Object.values(runs).some((r) => r.status !== "complete") ? "<p>A run stops after 500 decisions. That happens when wafers can never leave, for example a load lock on hold that no later note releases.</p>" : "") +
       "<p><b>Watch this run</b> opens it move by move in the Replay tab. Simulation; one draw. The counted tests are in the Results tab.</p>";
@@ -596,15 +602,15 @@
     const f1 = (x) => +x.toFixed(1), of = (x) => (x ? x.ok + " of " + x.n : "not run"), LANG = ["English", "Mandarin Chinese", "Malay", "Tamil"];
     const TW = [["plan_rule7", "Planner alone, cannot read"], ["plan_keyword7", "Planner + keyword reader"], ["plan_keyword7_en", "Planner + keyword reader on an English translation"], ["v7", "Agent v7, first of three runs"]];
     const KS = [["notes3", "Third set, K1 to K40"], ["notes", "First set, W1 to W16"], ["notes2", "Second set, Q1 to Q24"], ["messy", "Second set, badly typed, H1 to H24"]];
-    const FW = [["smart_rule", "Smart rule"], ["plan_rule", "Planner and beams of version 6"], ["plan_rule7", "Planner and beams of version 7"]];
+    const FW = [["smart_rule", "Smart rule"], ["plan_rule", "Planner and beams of version 6"], ["plan_rule7", "Planner and port sensors of version 7"]];
     const LS = [["T", "Four languages, T1 to T40"], ["K", "Third set, K1 to K40"], ["W", "First set, W1 to W16"], ["E", "Requests outside the order list, E1 to E12"]];
-    const LAY = { simulator: "Simulator, used in all counted runs", in_chamber: "Same spacing, inside the chamber", outside_blade: "Outside the blade, inside the chamber" };
     const ft = (s) => table(["Controller", "Successful", "of", "Calls to a person", "Needless calls", "Wafers/h"], FW.map(([c, n]) => [n, V.faults[s][c].ok, V.faults[s][c].n, V.faults[s][c].calls, V.faults[s][c].needless, f1(V.faults[s][c].wph)]));
-    const e = V.e.v7, B = V.beams, d = V.demo, S = V.stress, Bk = V.broken, sum = (k) => LS.reduce((a, [s]) => a + V.link[s][k], 0);
-    return "<h2>Version 7: what was tested on 2026-12-24</h2>" +
-      "<p>The plan of version 7 was committed before its runs (<code>docs/v7-test-plan.md</code>). The recordings in the Replay tab are still version 6. The rule for changing the demo version asks for all " + d.known_all +
-      " known note scenarios. Version 7 passed the " + d.known_ok + " it was run on, and " + (d.known_all - d.known_run) + " older ones were not run with it: the live runs had reached US$" + V.usd.toFixed(2) + " of the US$" + V.limit.toFixed(0) +
-      " limit. The tab <b>Break it yourself</b> runs the planner, beams and rules of version 7.</p>" +
+    const e = V.e.v7, d = V.demo, S = V.stress, Bk = V.broken, F1 = V.first, SN = V.sensors, ST = ["first", "beams", "now"].map((k) => SN.steps[k]), sum = (k) => LS.reduce((a, [s]) => a + V.link[s][k], 0);
+    return "<h2>Version 7: the version in the Replay tab</h2>" +
+      "<p>The plan of version 7 was committed before its runs (<code>docs/v7-test-plan.md</code>). Its rule for changing the demo version: version 7 passes at least as many of the " + d.known_all +
+      " known note scenarios as version 6, at least 99 of G1 to G100, and more of C1 to C100. Version 7 passed " + d.known_ok + " of " + d.known_all + " (version 6: " + d.v6_same + "), " + d.g + " of G1 to G100 and " + F1.c +
+      " of C1 to C100 in the counted run (version 6: " + d.c6 + "; " + d.c7 + " with the port sensors as they are now, which is not a blind result). So the recordings, the story and the tab <b>Break it yourself</b> are version 7. The live runs of version 7 cost about US$" + V.usd.toFixed(2) +
+      "; the first limit of US$8 was raised to US$" + V.limit.toFixed(2) + " for the last 48 of the known note scenarios.</p>" +
       "<h2>Version 7: 40 notes in English, Mandarin, Malay and Tamil</h2><p>Ten scenarios per language. A separate AI session wrote the notes from the meanings alone, and they were used as delivered. The keyword reader also got an English translation of every note.</p>" +
       pic("fig_v7_languages", "Bar chart: scenarios passed per language, planner alone, keyword reader, keyword reader on a translation, agent version 7") +
       table(["Controller", "Passed"].concat(LANG.map((l) => (l === "Mandarin Chinese" ? "Mandarin" : l))).concat(["Wafers/h"]), TW.map(([c, n]) => [n, of(V.t[c])].concat(LANG.map((l) => V.t[c].lang[l] + " of 10")).concat([f1(V.t[c].wph)]))) +
@@ -620,17 +626,33 @@
       "<h2>Version 7: machine faults without notes</h2><p>No model is called here. C1 to C100 are new and harder: sensors and beams that are wrong now and then, a robot that is slower than its data sheet, and wafers that break in a chamber.</p>" +
       pic("fig_v7_faults", "Bar chart: fault scenarios passed, smart rule, version 6 and version 7, on the harder set and on the known set") +
       "<p><b>Harder faults, C1 to C100 (new)</b></p>" + ft("faults7") + "<p><b>Known faults, G1 to G100</b></p>" + ft("faults6") +
-      "<p>" + Bk.n + " of C1 to C100 have a wafer that breaks in a chamber. The smart rule passes " + Bk.smart_rule.ok + " of them, version 6 " + Bk.plan_rule.ok + ", version 7 " + Bk.plan_rule7.ok + ". In the other " + (Bk.n - Bk.plan_rule7.ok) +
-      " the chip was too small for the four rim points the beams see. With three bad controllers in place of the planner: " + S.runs.toLocaleString("en-US") + " runs, " + S.collisions + " collisions, " + S.refused.toLocaleString("en-US") + " refused moves.</p>" +
+      "<p>" + Bk.n + " of C1 to C100 have a wafer that breaks in a chamber. The smart rule passes " + Bk.smart_rule.ok + " of them, version 6 " + Bk.plan_rule.ok + ", version 7 " + Bk.plan_rule7.ok + "." +
+      (Bk.n - Bk.plan_rule7.ok ? " In the other " + (Bk.n - Bk.plan_rule7.ok) + " the chip was too small for the six rim points the sensors see." : "") +
+      " The row of version 7 is the run with the port sensors as they are now. The counted run of 2026-12-24 passed " + F1.c + " of 100 and " + F1.broken_ok + " of the " + Bk.n +
+      "; the next section says what changed. With three bad controllers in place of the planner: " + S.runs.toLocaleString("en-US") + " runs, " + S.collisions + " collisions, " + S.refused.toLocaleString("en-US") +
+      " refused moves. A broken wafer came out in " + (S.seen + S.missed) + " of these runs. The sensors measured the break in " + S.seen + ", and none of those wafers was put away as good. In " + S.missed + " it was not measured.</p>" +
       "<h2>Version 7: the same orders over SECS/GEM</h2><p>SECS/GEM is the standard language between a fab host and a tool. The tool sends each note to the host as an event report (S6F11). The host sends the AI's orders back as remote commands (S2F41), and the tool checks every parameter before it accepts one. " +
       "This ran on the project's own emulator over HSMS on this computer, with the recorded answers of the model. No real tool is connected.</p>" +
       table(["Set", "Lots", "Notes", "Orders sent", "SECS messages", "Same moves as the counted run", "Passed over the link", "Passed in the counted run"], LS.map(([s, n]) => [n, V.link[s].n, V.link[s].notes, V.link[s].orders, V.link[s].messages, V.link[s].same + " of " + V.link[s].n, V.link[s].ok + " of " + V.link[s].n, V.link[s].counted + " of " + V.link[s].n])) +
       "<p>" + sum("n") + " lots, " + sum("messages") + " messages, " + sum("unanswered") + " notes unanswered, " + sum("refused") + " orders refused. The link carries orders, not single moves, so the twelve requests outside the order list are not served over it.</p>" +
-      "<h2>The light beams against the CAD model</h2><p>Each beam was followed as a vertical line through the solids of the CAD model, at the three process-module ports and over the whole stroke of the blade. Where the simulator has the beams, the line goes through the slit valve and its gate, " +
-      "and the blade hides the back edge of the wafer. A layout outside the blade fits, but its four rim points lie further apart, so a larger break can pass between them.</p>" +
-      table(["Beam layout", "From the robot axis (mm)", "To each side (mm)", "Line free inside the chamber", "Rim points seen", "Largest straight break that can pass unseen"], B.layouts.map((l) => [LAY[l.id], l.r, l.s, l.free ? "yes" : "no", l.points + " of 4", l.missed == null ? "more than half the wafer" : l.missed + " % of the wafer"])) +
-      "<p>With the layout that fits and nothing else changed: C1 to C100 " + B.c[1] + " of 100 (counted: " + B.c[0] + "), G1 to G100 " + B.g[1] + " of 100, broken wafers " + B.broken[1] + " of " + Bk.n + " (counted: " + B.broken[0] + "). The simulator and the counted runs were not changed (<code>results/v4/beam_layout.md</code>).</p>" +
-      "<h2>Version 6: the version in the Replay tab</h2>";
+      "<h2>The port sensors against the CAD model</h2><p>Every sensor was followed as a vertical line through the solids of the CAD model, at the three process-module ports and over the whole stroke of the blade. " +
+      "The counted runs of 2026-12-24 had the two light beams where the line goes through the slit valve and its gate, and where the blade hides the back edge of the wafer. That place cannot be built. " +
+      "So the beams were moved outside the blade. From there they see both edges, but not a break at the front or at the back of the wafer. Every port therefore got a height sensor in the lid, " + SN.height_sensor.r +
+      " mm from the robot axis on the centre line. It tells the wafer from the blade by its height: the nearest other part under it lies " + SN.height_sensor.nearest.from_wafer_top + " mm below the top of the wafer.</p>" +
+      table([""].concat(ST.map((x) => x.name)), [
+        ["Beams from the robot axis / to each side (mm)"].concat(ST.map((x) => x.r + " / " + x.s)),
+        ["Height sensor on the centre line"].concat(ST.map((x) => (x.height_sensor ? "yes" : "no"))),
+        ["Can be built in the CAD model"].concat(ST.map((x) => (x.free && x.points_cad === x.points_simulated ? "yes" : "no"))),
+        ["Rim points the CAD model lets the sensors see"].concat(ST.map((x) => x.points_cad + " of " + x.points_simulated)),
+        ["Largest straight break that passes unseen"].concat(ST.map((x) => x.limit_pct + " % of the wafer")),
+        ["C1 to C100 passed"].concat(ST.map((x) => x.c + " of " + SN.n)),
+        ["Of the " + SN.broken + " with a broken wafer"].concat(ST.map((x) => x.broken_ok + " of " + SN.broken)),
+        ["G1 to G100 passed"].concat(ST.map((x) => x.g + " of 100")),
+        ["Largest placement error in a lot while the theta encoder drifts 20 mdeg/min"].concat(ST.map((x) => (x.drift_um / 1000).toFixed(2) + " mm"))]) +
+      "<p>Planner, rules and seeds are the same in the three columns. C1 to C100 were known when the sensors were changed, so the two later columns are not a blind test; the limit in per cent follows from the geometry " +
+      "and the 1 mm tolerance of the check. The last row is the price of the move: nearer to the robot the beams see less of an encoder drift, so less of it is corrected. The stroke of a beam check was kept as tested, so every recorded run keeps its timing. Not modelled: sensor heads, mounts and windows, a height sensor that is wrong, " +
+      "and the notch of the wafer (<code>results/v4/beam_layout.md</code>).</p>" +
+      "<h2>Version 6: the version before</h2>";
   }
   function buildResults() {
     const cell = (x) => (x === "" || x == null ? "\u2013" : isNaN(+x) ? x : +x), pic = (n, alt) => (D.figs[n] ? '<img alt="' + alt + '" src="' + D.figs[n] + '">' : "");

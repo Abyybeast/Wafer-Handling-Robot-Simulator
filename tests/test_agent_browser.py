@@ -69,12 +69,13 @@ def test_broken_wafer_stops_version_7_and_the_older_rule_places_onto_the_piece()
 
 
 def test_small_chip_can_be_missed_and_the_page_gets_told():
-    """The stated limit: a chip below 11 % of the area can pass the four rim points (draw 2 is such a case)."""
-    r = run(faults=[dict(kind="broken", pm="PM3", run=1, factor="a small chip (2 %)")], seed=2)["runs"]
+    """The stated limit: a chip below 4.3 % of the area can pass between the six rim points (draw 1 is such a case)."""
+    r = run(faults=[dict(kind="broken", pm="PM3", run=1, factor="a small chip (2 %)")], seed=1)["runs"]
     assert any("onto a piece" in d for d in r["agent"]["metrics"]["damage"])
-    for seed in range(1, 21):       # a break that takes off a third is seen in every draw
-        r = run(faults=[dict(kind="broken", pm="PM3", run=1, factor="a third")], seed=seed)["runs"]
-        assert r["agent"]["metrics"]["damage"] == []
+    for size in ("a third", "a rim piece (9 %)"):       # a break above the limit is seen in every draw
+        for seed in range(1, 21):
+            r = run(faults=[dict(kind="broken", pm="PM3", run=1, factor=size)], seed=seed)["runs"]
+            assert r["agent"]["metrics"]["damage"] == [], (size, seed)
 
 
 def test_break_sizes_on_the_page_are_the_geometry():

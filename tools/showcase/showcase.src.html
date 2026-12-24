@@ -166,7 +166,7 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
     <div class="card">
       <h2 id="ov-title">What the tool does</h2>
       <p>New wafers wait in two load locks. A single-arm vacuum robot carries each wafer to one of three process chambers and back. In agent version 2, shown here, a language model chooses almost every robot move and writes its reason in one line. A guardrail written in plain code checks each move. It pauses the tool and calls the operator when the state is unsafe or the agent is unsure.</p>
-      <p><b>The final agent is version 6.</b> It reads the notes people on shift type and turns them into orders. A planner in plain code drives the robot by them and handles the faults, because code turned out better at that than version 2. <a href="agent.html#story">See version 6 in the guided story</a>.</p>
+      <p><b>The final agent is version 7.</b> It reads the notes people on shift type and turns them into orders. A planner in plain code drives the robot by them and handles the faults, because code turned out better at that than version 2. <a href="agent.html#story">See version 7 in the guided story</a>.</p>
       <p class="note">Agent numbers show the lowest and highest of <span id="ov-runs"></span> runs over all 24 test scenarios. The baseline is the first, simple rule: first come, first served, one retry, else alarm. Every run gives the same result. Hover over or tap a number to see its source.</p>
       <h3 style="margin-top:16px">What happened to each fault</h3>
       <div class="bars" id="ch-fault"></div>
