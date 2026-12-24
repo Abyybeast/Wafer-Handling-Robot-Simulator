@@ -8,3 +8,6 @@ dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# A test that takes longer than this prints where every thread waits (it is not stopped). On 2026-12-24 one end-to-end
+# SECS/GEM test hung once while four test groups ran at the same time; it passes alone and in its own group.
+faulthandler_timeout = 300

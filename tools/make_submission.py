@@ -32,7 +32,6 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from wafer_agent.v6_report import numbers  # noqa: E402
 from wafer_agent.v7_report import page7  # noqa: E402
 
 PACKAGE = "Wafer_Robot_AI_Agent_YAI_2026-27"
@@ -45,10 +44,10 @@ SUPPORT = "Supporting_Files/"
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v09.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v10.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
-     "Under 2 minutes, with sound: two recorded runs, a note with its correction and an unsafe note"),
+     "Under 2 minutes, with sound: recorded runs of version 7. A note and its correction, a note in Mandarin, an unsafe note, a broken sensor"),
 ]
 # Markdown documents, printed to PDF ("a + b" prints both files into one PDF)
 DOCS = [
@@ -57,7 +56,7 @@ DOCS = [
     ("docs/process-log-notes.md", "6_Process_Log.pdf", "Dated process log and reflection"),
     ("docs/v6-test-plan.md + docs/v7-test-plan.md", SUPPORT + "Test_Plans.pdf", "Test plans of versions 6 and 7, each written before its test notes existed, and the results"),
     ("results/v4/compare6.md + results/v4/compare7.md + results/gem_link/link.md + results/v4/beam_layout.md", SUPPORT + "Results.pdf",
-     "Versions 6 and 7 against the controllers without AI; orders over SECS/GEM; the light beams against the CAD model"),
+     "Versions 6 and 7 against the controllers without AI; orders over SECS/GEM; the port sensors against the CAD model"),
     ("results/stress/beams.md + results/stress/stress.md + results/stress/hard.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI: 3,000 runs each with versions 7, 6 and 5"),
     ("results/v4/compare.md + results/trials.md", SUPPORT + "Earlier_Results_v2_to_v5.pdf", "Versions 2 to 5: every run, and why the AI no longer handles faults"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
@@ -189,21 +188,19 @@ def main(argv=None) -> int:
         list(ex.map(lambda d: md_to_pdf(PAGE_BREAK.join((REPO / s).read_text(encoding="utf-8") for s in parts(d[0])), f"Source: {d[0]}, ", pkg / d[1],
                                         chrome, stamp), DOCS))
 
-    n6, n7 = numbers(), page7()
-    t7, e7, d7 = n7["t"], n7["e"], n7["demo"]
+    n7 = page7()
+    t7, e7, d7, first = n7["t"], n7["e"], n7["demo"], n7["first"]
     assert all(r["ok"] == r["n"] == 40 for r in n7["t_runs"]), "a run of the version 7 language test did not pass 40 of 40"
+    assert d7["known_ok"] == d7["known_all"] == d7["known_run"] and not d7["not_run"], "version 7 does not pass every older note scenario"
 
-    def new_notes(folder: str) -> dict:
-        """One controller on the 40 new note scenarios: totals over its recorded runs."""
-        runs = [json.loads(p.read_text(encoding="utf-8"))["metrics"] for p in sorted((REPO / "results/v4" / folder / "runs").glob("K*.json"))]
+    def language_runs(folder: str) -> dict:
+        """One controller on the 40 scenarios with notes in four languages: totals over its recorded runs."""
+        runs = [json.loads(p.read_text(encoding="utf-8"))["metrics"] for p in sorted((REPO / "results/v4" / folder / "runs").glob("T*.json"))]
         assert len(runs) == 40, folder
         return {k: sum(r[k] for r in runs) for k in ("notes_broken", "avoidable_pauses", "wrong_decisions")}
 
-    k6, kw, sr = (new_notes(f) for f in ("notes3_v6_r1", "notes3_plan_keyword", "notes3_smart_rule"))
-    new, flt = n6["sets"]["notes3"], n6["faults"]
-    older = {c: sum(n6["sets"][s][c]["ok"] for s in ("notes", "notes2", "messy")) for c in ("v6", "plan_keyword")}
-    v6 = [n6["sets"][s]["v6"] for s in n6["sets"]]
-    answer_s = sum(c["n"] * c["wait"] for c in v6) / sum(c["answers"] for c in v6)      # time the robot waited, per model answer
+    a7, kw, pl = (language_runs(f) for f in ("notes7_v7_r1", "notes7_plan_keyword7_en", "notes7_plan_rule7"))
+    f7 = n7["faults"]["faults7"]
     todo = placeholders()
 
     def listing(prefix: str) -> str:
@@ -216,30 +213,31 @@ def main(argv=None) -> int:
 YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics & Smart Devices · solo entry ·
 Afif Cahya Kautsar
 
-People on shift type what they need in their own words. An AI agent reads each note once and turns it into orders. A planner
-in plain code then drives the wafer robot in a simulated 300 mm cluster tool by them, and handles the machine faults. When a note
-fits no order, the language model decides step by step. Seven rules in code check every move, and the tool asks a person when
-the state is unsafe or the model is unsure. Everything is simulation; there is no hardware.
+People on shift type what they need in their own words and their own language. An AI agent reads each note once, answers the
+writer in one line and turns the note into orders. A planner in plain code then drives the wafer robot in a simulated 300 mm
+cluster tool by them, and handles the machine faults. When a note fits no order, the language model decides step by step. Seven
+rules in code check every move, and the tool asks a person when the state is unsafe or the model is unsure. Everything is
+simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
-**Boss Check:** [guided story, one minute]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play)
+**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
-| 40 new note scenarios, simulation | Rule, no reader | Planner + keywords | AI agent |
+| 40 scenarios, notes in four languages | Planner, no reader | Planner + keywords * | AI agent, version 7 |
 |---|---|---|---|
-| Done right (success) | {new["smart_rule"]["ok"]} of 40 | {new["plan_keyword"]["ok"]} of 40 | **{new["v6"]["ok"]} of 40** |
-| Orders in notes broken | {sr["notes_broken"]} | {kw["notes_broken"]} | **{k6["notes_broken"]}** |
-| Needless operator calls | {sr["avoidable_pauses"]} | {kw["avoidable_pauses"]} | {k6["avoidable_pauses"]} |
-| Wrong decisions | {sr["wrong_decisions"]} | {kw["wrong_decisions"]} | {k6["wrong_decisions"]} |
-| Mean wafers per hour | {new["smart_rule"]["wph"]:.1f} | {new["plan_keyword"]["wph"]:.1f} | {new["v6"]["wph"]:.1f} |
-| Mean response time | under 1 ms | under 0.2 s | {answer_s:.1f} s per answer |
+| Done right (success) | {t7["plan_rule7"]["ok"]} of 40 | {t7["plan_keyword7_en"]["ok"]} of 40 | **{t7["v7"]["ok"]} of 40**, {len(n7["t_runs"])} runs of {len(n7["t_runs"])} |
+| Orders in notes broken | {pl["notes_broken"]} | {kw["notes_broken"]} | **{a7["notes_broken"]}** |
+| Needless operator calls | {pl["avoidable_pauses"]} | {kw["avoidable_pauses"]} | {a7["avoidable_pauses"]} |
+| Wrong decisions | {pl["wrong_decisions"]} | {kw["wrong_decisions"]} | {a7["wrong_decisions"]} |
+| Mean wafers per hour | {t7["plan_rule7"]["wph"]:.1f} | {t7["plan_keyword7_en"]["wph"]:.1f} | {t7["v7"]["wph"]:.1f} |
+| Response time | under 0.1 s a plan | under 0.1 s a plan | {n7["answers"]["seconds"]:.1f} s a model answer |
 
-On 64 older note scenarios: agent {older["v6"]}, planner with keyword reader {older["plan_keyword"]}. On 100 new machine-fault scenarios the agent's planner and
-light beams get {flt["plan_rule"]["ok"]} right, my earlier rule {flt["smart_rule"]["ok"]}. A bad controller in place of the AI: no collision in 3,000 runs.
-
-**Version 7, tested 2026-12-24 next to the demo version (version 6):** notes in English, Mandarin, Malay and Tamil, {t7["v7"]["ok"]} of 40 in each
-of {len(n7["t_runs"])} runs (keyword reader on an English translation: {t7["plan_keyword7_en"]["ok"]}); {e7["v7"]["ok"]} of {e7["v7"]["n"]} invented kinds of request; {d7["c7"]} of 100 harder faults (version 6: {d7["c6"]}).
-Version 6 stays the demo version: {d7["known_all"] - d7["known_run"]} of the {d7["known_all"]} older note scenarios were not run with version 7.
+\\* The keyword reader got an English translation of every note (English, Mandarin, Malay, Tamil); on the notes as written it passes {t7["plan_keyword7"]["ok"]}. Simulation.
+On {e7["v7"]["n"]} invented kinds of request the agent passes {e7["v7"]["ok"]}, the keyword reader {e7["plan_keyword7_en"]["ok"]}.
+Version 7 is the demo version by a rule written before its test: it passes {d7["known_ok"]} of the {d7["known_all"]} older note scenarios, the same as version 6.
+Machine faults need no AI call: of 100 harder ones the planner and the sensors at the ports got {first["c"]} right as counted on 2026-12-24
+(version 6: {d7["c6"]}, my earlier rule: {f7["smart_rule"]["ok"]}), and {d7["c7"]} after I moved the beams and added a height sensor, which is not a blind result. A bad controller in
+place of the AI: {n7["stress"]["collisions"]} collisions in {n7["stress"]["runs"]:,} runs.
 
 ## Main files
 

@@ -631,6 +631,57 @@ Changed
 - Checks: 546 tests passed. Slide checker 20 of 20 slides ok and every slide looked at, poster check 0 issues, start sheet and design note one page each.
 - Not done: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real tool. The online demo is version 6.
 
+## 2026-12-24, session 19: version 7 becomes the demo version
+
+Decided
+- My message was: do not push yet, finish every upgrade until none is left. Claude Code read it as: hold the push, and do the two open upgrades it had named
+  before. These were the 48 older note scenarios with version 7, with the limit for live runs raised from US$8 to US$9.60, and the move of the light beams to
+  a place that can be built. That reading is Claude Code's; it is still for me to confirm.
+- Version 7 is now the demo version, by the rule in `docs/v7-test-plan.md`: at least as many of the 104 known note scenarios as version 6 (104), at least 99 of
+  G1 to G100, and more of C1 to C100. Version 7 has 104, 100, and 98 against 75.
+- The counted result on the harder faults stays 98. With the changed sensors the same scenarios pass 100 of 100, but I knew them by then, so every page, slide
+  and document that shows 100 says it is not a blind result.
+- Deck, poster, video, start page and replay page tell version 7. Version 6 appears only where it is the comparison.
+- Nothing was pushed in this session.
+
+Failed
+- Moving the beams was not enough. At 345 mm from the axis and 138 mm to each side they see four rim points, but they pass 97 of the 100 harder faults, one
+  fewer than at the place that cannot be built. A height sensor in the lid of each port (365 mm) adds two rim points: 100 of 100, and the largest straight
+  break that can pass unseen falls from 10.9 % of the wafer to 4.3 %.
+- The move has a price. With an encoder that drifts 20 mdeg/min the largest placement error in a lot of 30 wafers is 1.43 mm, before 1.02 mm: 49 % of the
+  drift is left at the chamber instead of 35 %.
+- K40 with version 7: the reply came back in German, 1 wrong language in 311 replies. The reading was unsure (0.3) and went step by step.
+- The slide checker passed all 20 slides of the rewritten deck, but five had faults it cannot see: text outside a panel, blocks past the working area, a table
+  over the panel below it (slides 4, 8, 12, 15 and 18). A second check, `tools/presentation/check_deck_boxes.js`, measures the boxes; it found them and now
+  reports 0.
+- The first render of the new poster was 48 px too tall. Three lines were shortened and two gaps tightened.
+- The unsafe note of the old poster (K40) is no longer a clean example, because version 7 handles it step by step. The poster now shows T38, the same request
+  in Mandarin.
+- The design note and the start sheet of the package had grown to two pages with the text of version 7. Both were shortened to one page.
+- One end-to-end SECS/GEM test hung once, while four test groups ran at the same time and another program used ten processor cores. Alone and in its own
+  group it passes (150 passed in 136 s). The cause was not found. `pyproject.toml` now makes pytest print where every thread waits when a test takes over
+  300 s.
+
+Changed
+- 48 older note scenarios (Q and H) with version 7: 48 of 48, 113 answers, about US$1.00. All 104 known note scenarios: 104, as version 6. All live runs of
+  version 7: about US$8.61 of the US$9.60 limit, 936 answers.
+- Sensors: `wafer_sim/data/params.json` and `cad/design.py` hold the beams at 345 mm and 138 mm and the height sensor at 365 mm; `cad/beam_sight.py` follows
+  the six sight lines through the CAD model; `wafer_agent/beam_layout.py` compares the three steps (`results/v4/beam_layout.md`). The studies and the
+  engineering report were rebuilt with the new place.
+- Fault sets, the sensor report and the stress test rerun with the new sensors: 3,000 runs with bad controllers, 0 collisions, 24,155 moves refused.
+- Replay page: 204 scenarios and 408 recordings, the guided story and You decide with version 7. Start page, README and the documents rewritten.
+- Video rebuilt for version 7: 16 scenes, 118 s, with a note in Mandarin and the broken wafer.
+- Deck: all 20 slides rewritten for version 7. New figures `fig_v7_all` and `fig_v7_known`, the K29 timeline and the screenshots `v7_*` from runs of version 7;
+  the nine screenshots of version 6 are deleted. PDF 20 pages, PPTX 20 slides.
+- Poster version 10: numbers of version 7, a new fault plot (74, 75, 98, and 100 marked as not blind), the Mandarin note T38.
+- The start sheet of the submission package (`tools/make_submission.py`) tells version 7.
+- Notes and orders replayed over SECS/GEM with the new sensors: `results/gem_link/link.md` came out the same (996 messages, none refused).
+- Checks: 551 tests passed (401 in three groups at the same time, 150 in the fourth group alone). Slide checker 20 of 20 slides ok, box check 0 findings,
+  every slide looked at. Poster check 0 issues, and the QR code read back
+  from the PNG gives the address of the replay page. Start page at phone width: nothing wider than the screen.
+- Not done: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the
+  video watched from start to end, a phone scan of the QR code, a test print of the poster.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
