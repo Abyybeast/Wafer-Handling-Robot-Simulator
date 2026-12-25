@@ -3,9 +3,8 @@ project's own CAD meshes, one recorded agent run, the KPIs, wafer flows and bala
 
 The page adds no model of its own. It reads:
   cad/mesh/parts.json                     FreeCAD meshes (metres, assembled positions; robot links in local frames)
-  results/showcase/*.json                 equipment, streams, KPIs, balances, one run time series
-                                          (python tools/presentation/make_showcase.py --run S3)
-  results/results.csv, results/repeats/   per-scenario results, 4-run spread (python -m wafer_agent.repeat summary)
+  results/showcase/*.json                 equipment, streams, KPIs, balances, one run time series, all of agent version 7
+                                          (python tools/presentation/make_showcase.py)
   results/showcase/verification.json      last test run (python tools/showcase/verify.py)
   wafer_sim/data/params.json              parameter table with sources
   tools/showcase/scene.json               illustrative context (bay, neighbouring boxes)
@@ -15,7 +14,6 @@ Usage: python tools/showcase/build_showcase.py   -> docs/showcase.html
 from __future__ import annotations
 
 import base64
-import csv
 import datetime
 import json
 import re
@@ -64,11 +62,6 @@ def meshes():
     return out, meta, tri
 
 
-def read_csv(p):
-    with open(p, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
-
-
 def agent_facts():
     from wafer_agent import env, guardrail
     src = (ROOT / "wafer_agent" / "agent.py").read_text(encoding="utf-8")
@@ -85,19 +78,12 @@ def agent_facts():
 def main():
     mesh, meta, tri = meshes()
     load = lambda n: json.loads((SHOW / f"{n}.json").read_text(encoding="utf-8"))
-    res = read_csv(ROOT / "results" / "results.csv")
-    keep = ("scenario", "group", "title", "policy", "wph", "done", "wafers", "faults", "recovered", "contained", "needed_operator",
-            "operator_pauses", "avoidable_pauses", "wrong_decisions", "robot_idle_pct", "tracking_matches_truth")
-    rep = ROOT / "results" / "repeats"
     ver = SHOW / "verification.json"
     data = dict(
         built=datetime.date.today().isoformat(), triangles=tri, mesh=mesh, meta=meta,
         equipment=load("equipment"), streams=load("streams"), kpis=load("kpis"), balances=load("balances"), ts=load("run_timeseries"),
         scene=json.loads((HERE / "scene.json").read_text(encoding="utf-8")),
         params=json.loads((ROOT / "wafer_sim" / "data" / "params.json").read_text(encoding="utf-8"))["params"],
-        results=[{k: r.get(k, "") for k in keep} for r in res],
-        spread=read_csv(rep / "spread.csv") if (rep / "spread.csv").exists() else [],
-        spread_runs=read_csv(rep / "spread_runs.csv") if (rep / "spread_runs.csv").exists() else [],
         agent=agent_facts(),
         verification=json.loads(ver.read_text(encoding="utf-8")) if ver.exists() else None,
     )

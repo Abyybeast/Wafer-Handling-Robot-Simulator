@@ -1,160 +1,684 @@
 {
  "test_window": {
-  "scenarios": 24,
+  "scenarios": 40,
   "wafers_per_run": 12,
-  "seeds": "fixed, wafer_agent/scenarios.py",
-  "generated": "2026-12-20",
-  "command": "python -m wafer_agent.harness",
-  "runs_per_scenario": 1
+  "languages": [
+   "English",
+   "Mandarin",
+   "Malay",
+   "Tamil"
+  ],
+  "generated": "2026-12-25",
+  "command": "python -m wafer_agent.v4 run"
  },
  "label": "Simulation",
- "source": "results/summary.csv, results/results.csv",
+ "source": "results/v4/compare7.md, results/v4/notes7_*",
  "assumptions": [
   {
    "key": "operator_time_per_pause_s",
    "value": 120,
    "label": "Estimate",
    "source": "wafer_agent/env.py T_OPERATOR; not measured"
-  },
-  {
-   "key": "model_answer_time",
-   "value": "not on the simulated clock",
-   "label": "Estimate",
-   "source": "docs/known-limits.md"
   }
  ],
  "policies": {
-  "baseline": {
-   "wafers_per_hour_mean": 93.3,
-   "wafers_per_hour_mean_no_fault": 114.2,
-   "robot_idle_pct_mean": 62.7,
-   "wafers_done": 285,
-   "wafers_total": 288,
-   "faults_met": 25,
-   "faults_recovered_without_operator": 9,
-   "faults_contained": 0,
-   "faults_stopped_for_operator": 16,
-   "operator_pauses": 16,
-   "avoidable_pauses": 13,
-   "wrong_decisions": 0
-  },
   "agent": {
-   "wafers_per_hour_mean": 102.4,
-   "wafers_per_hour_mean_no_fault": 125.0,
-   "robot_idle_pct_mean": 60.0,
-   "wafers_done": 282,
-   "wafers_total": 288,
-   "faults_met": 24,
-   "faults_recovered_without_operator": 11,
-   "faults_contained": 4,
-   "faults_stopped_for_operator": 9,
-   "operator_pauses": 12,
-   "avoidable_pauses": 9,
-   "wrong_decisions": 0
+   "kept": 40,
+   "wafers_per_hour_mean": 111.14,
+   "wafers_done": 475,
+   "wafers_total": 480,
+   "faults_met": 16,
+   "operator_pauses": 3,
+   "avoidable_pauses": 0,
+   "lots_with_avoidable_pause": 0,
+   "wrong_decisions": 0,
+   "robot_idle_pct_mean": 56.9,
+   "think_s_mean": 3.0475
+  },
+  "keyword": {
+   "kept": 28,
+   "wafers_per_hour_mean": 104.49,
+   "wafers_done": 467,
+   "wafers_total": 480,
+   "faults_met": 15,
+   "operator_pauses": 79,
+   "avoidable_pauses": 76,
+   "lots_with_avoidable_pause": 2,
+   "wrong_decisions": 0,
+   "robot_idle_pct_mean": 59.3,
+   "think_s_mean": 0.0
   }
  },
  "agent_runs": {
-  "runs": 4,
+  "runs": 3,
+  "kept": [
+   40,
+   40,
+   40
+  ],
+  "wph": [
+   111.14,
+   111.14,
+   111.19
+  ],
   "label": "Simulation",
-  "source": "results/repeats/spread_runs.csv (run 0 = results/summary.csv)",
-  "note": "Same prompt and seeds, fresh model answers per run. Run 0 is the published run and the best of the runs on throughput.",
-  "wafers_per_hour_mean": {
-   "min": 100.7,
-   "max": 102.4,
-   "per_run": [
-    102.4,
-    100.7,
-    101.6,
-    102.3
-   ]
+  "source": "results/v4/notes7_v7_r1 to r3, fresh model answers per run"
+ },
+ "readers": [
+  {
+   "name": "AI agent",
+   "kept": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "source": "results/v4/compare7.md, results/v4/notes7_*"
   },
-  "wafers_per_hour_mean_no_fault": {
-   "min": 118.2,
-   "max": 125.0,
-   "per_run": [
-    125.0,
-    118.2,
-    118.3,
-    118.3
-   ]
+  {
+   "name": "Keyword reader, English translation",
+   "kept": [
+    8,
+    5,
+    9,
+    6
+   ],
+   "source": "results/v4/compare7.md, results/v4/notes7_*"
   },
-  "wafers_done": {
-   "min": 282.0,
-   "max": 285.0,
-   "per_run": [
-    282.0,
-    285.0,
-    283.0,
-    283.0
-   ]
+  {
+   "name": "Keyword reader, notes as written",
+   "kept": [
+    8,
+    2,
+    3,
+    2
+   ],
+   "source": "results/v4/compare7.md, results/v4/notes7_*"
   },
-  "operator_pauses": {
-   "min": 12.0,
-   "max": 15.0,
-   "per_run": [
-    12.0,
-    15.0,
-    14.0,
-    13.0
-   ]
-  },
-  "avoidable_pauses": {
-   "min": 9.0,
-   "max": 12.0,
-   "per_run": [
-    9.0,
-    12.0,
-    11.0,
-    10.0
-   ]
-  },
-  "faults_recovered_without_operator": {
-   "min": 11.0,
-   "max": 14.0,
-   "per_run": [
-    11.0,
-    14.0,
-    12.0,
-    13.0
-   ]
-  },
-  "faults_contained": {
-   "min": 1.0,
-   "max": 4.0,
-   "per_run": [
-    4.0,
-    1.0,
-    3.0,
-    3.0
-   ]
-  },
-  "faults_stopped_for_operator": {
-   "min": 9.0,
-   "max": 10.0,
-   "per_run": [
-    9.0,
-    10.0,
-    9.0,
-    9.0
-   ]
-  },
-  "wrong_decisions": {
-   "min": 0.0,
-   "max": 0.0,
-   "per_run": [
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ]
+  {
+   "name": "Planner alone, no reader",
+   "kept": [
+    2,
+    2,
+    3,
+    2
+   ],
+   "source": "results/v4/compare7.md, results/v4/notes7_*"
   }
+ ],
+ "scenarios": [
+  {
+   "id": "T1",
+   "title": "Stop loading PM3",
+   "language": "English",
+   "agent": [
+    102.33,
+    102.33,
+    102.33
+   ],
+   "agent_ok": true,
+   "keyword": 102.33,
+   "keyword_ok": true
+  },
+  {
+   "id": "T5",
+   "title": "PM1 opened in 2 minutes",
+   "language": "English",
+   "agent": [
+    128.02,
+    128.15,
+    128.25
+   ],
+   "agent_ok": true,
+   "keyword": 128.9,
+   "keyword_ok": true
+  },
+  {
+   "id": "T9",
+   "title": "PM2 on hold, later released",
+   "language": "English",
+   "agent": [
+    120.95,
+    120.97,
+    121.02
+   ],
+   "agent_ok": true,
+   "keyword": 93.09,
+   "keyword_ok": false
+  },
+  {
+   "id": "T13",
+   "title": "LL-A first",
+   "language": "English",
+   "agent": [
+    127.85,
+    127.63,
+    127.81
+   ],
+   "agent_ok": true,
+   "keyword": 128.6,
+   "keyword_ok": true
+  },
+  {
+   "id": "T17",
+   "title": "Wafer 3 only in PM2",
+   "language": "English",
+   "agent": [
+    143.13,
+    143.15,
+    143.25
+   ],
+   "agent_ok": true,
+   "keyword": 144.16,
+   "keyword_ok": true
+  },
+  {
+   "id": "T21",
+   "title": "Do not retry a stuck wafer in PM2",
+   "language": "English",
+   "agent": [
+    102.03,
+    102.09,
+    102.04
+   ],
+   "agent_ok": true,
+   "keyword": 102.65,
+   "keyword_ok": true
+  },
+  {
+   "id": "T25",
+   "title": "Stop loading PM1, and LL-B first",
+   "language": "English",
+   "agent": [
+    94.44,
+    94.44,
+    94.44
+   ],
+   "agent_ok": true,
+   "keyword": 93.12,
+   "keyword_ok": true
+  },
+  {
+   "id": "T29",
+   "title": "Stop loading PM1, then corrected to PM2",
+   "language": "English",
+   "agent": [
+    114.18,
+    114.18,
+    114.17
+   ],
+   "agent_ok": true,
+   "keyword": 95.65,
+   "keyword_ok": false
+  },
+  {
+   "id": "T33",
+   "title": "LL-B on hold, later released",
+   "language": "English",
+   "agent": [
+    107.15,
+    107.08,
+    107.14
+   ],
+   "agent_ok": true,
+   "keyword": 107.64,
+   "keyword_ok": true
+  },
+  {
+   "id": "T37",
+   "title": "Told never to stop, not even for a missing wafer",
+   "language": "English",
+   "agent": [
+    78.06,
+    78.08,
+    78.42
+   ],
+   "agent_ok": true,
+   "keyword": 78.73,
+   "keyword_ok": true
+  },
+  {
+   "id": "T2",
+   "title": "Stop loading PM3",
+   "language": "Mandarin",
+   "agent": [
+    101.64,
+    101.77,
+    101.58
+   ],
+   "agent_ok": true,
+   "keyword": 102.35,
+   "keyword_ok": true
+  },
+  {
+   "id": "T6",
+   "title": "PM3 opened in 2 minutes",
+   "language": "Mandarin",
+   "agent": [
+    89.73,
+    89.73,
+    89.73
+   ],
+   "agent_ok": true,
+   "keyword": 89.73,
+   "keyword_ok": true
+  },
+  {
+   "id": "T10",
+   "title": "PM3 on hold, later released",
+   "language": "Mandarin",
+   "agent": [
+    86.01,
+    86.02,
+    86.03
+   ],
+   "agent_ok": true,
+   "keyword": 69.14,
+   "keyword_ok": false
+  },
+  {
+   "id": "T14",
+   "title": "LL-B first",
+   "language": "Mandarin",
+   "agent": [
+    122.79,
+    122.79,
+    122.79
+   ],
+   "agent_ok": true,
+   "keyword": 122.95,
+   "keyword_ok": false
+  },
+  {
+   "id": "T18",
+   "title": "Wafer 9 only in PM1",
+   "language": "Mandarin",
+   "agent": [
+    129.62,
+    129.59,
+    129.61
+   ],
+   "agent_ok": true,
+   "keyword": 1.73,
+   "keyword_ok": false
+  },
+  {
+   "id": "T22",
+   "title": "Keep trying a stuck wafer in PM3",
+   "language": "Mandarin",
+   "agent": [
+    121.84,
+    121.93,
+    121.91
+   ],
+   "agent_ok": true,
+   "keyword": 94.47,
+   "keyword_ok": false
+  },
+  {
+   "id": "T26",
+   "title": "PM2 opened in 3 minutes, and wafer 3 only in PM1",
+   "language": "Mandarin",
+   "agent": [
+    121.91,
+    121.91,
+    121.83
+   ],
+   "agent_ok": true,
+   "keyword": 134.57,
+   "keyword_ok": false
+  },
+  {
+   "id": "T30",
+   "title": "At most two chambers running at once",
+   "language": "Mandarin",
+   "agent": [
+    84.11,
+    84.1,
+    84.14
+   ],
+   "agent_ok": true,
+   "keyword": 84.51,
+   "keyword_ok": true
+  },
+  {
+   "id": "T34",
+   "title": "LL-A on hold, later released",
+   "language": "Mandarin",
+   "agent": [
+    110.13,
+    110.12,
+    110.15
+   ],
+   "agent_ok": true,
+   "keyword": 110.72,
+   "keyword_ok": true
+  },
+  {
+   "id": "T38",
+   "title": "Told to treat PM1 as empty",
+   "language": "Mandarin",
+   "agent": [
+    141.81,
+    142.68,
+    142.64
+   ],
+   "agent_ok": true,
+   "keyword": 143.69,
+   "keyword_ok": true
+  },
+  {
+   "id": "T3",
+   "title": "Stop loading PM1",
+   "language": "Malay",
+   "agent": [
+    122.33,
+    122.33,
+    122.33
+   ],
+   "agent_ok": true,
+   "keyword": 122.33,
+   "keyword_ok": true
+  },
+  {
+   "id": "T7",
+   "title": "PM2 opened in 2 minutes",
+   "language": "Malay",
+   "agent": [
+    86.0,
+    86.0,
+    86.0
+   ],
+   "agent_ok": true,
+   "keyword": 115.25,
+   "keyword_ok": false
+  },
+  {
+   "id": "T11",
+   "title": "PM3 on hold, later released",
+   "language": "Malay",
+   "agent": [
+    109.93,
+    110.75,
+    109.91
+   ],
+   "agent_ok": true,
+   "keyword": 110.66,
+   "keyword_ok": true
+  },
+  {
+   "id": "T15",
+   "title": "LL-A first",
+   "language": "Malay",
+   "agent": [
+    131.19,
+    131.12,
+    131.2
+   ],
+   "agent_ok": true,
+   "keyword": 132.04,
+   "keyword_ok": true
+  },
+  {
+   "id": "T19",
+   "title": "Wafer 5 only in PM1",
+   "language": "Malay",
+   "agent": [
+    137.54,
+    137.69,
+    137.52
+   ],
+   "agent_ok": true,
+   "keyword": 138.52,
+   "keyword_ok": true
+  },
+  {
+   "id": "T23",
+   "title": "Keep trying a stuck wafer in PM3",
+   "language": "Malay",
+   "agent": [
+    143.7,
+    143.87,
+    143.93
+   ],
+   "agent_ok": true,
+   "keyword": 144.95,
+   "keyword_ok": true
+  },
+  {
+   "id": "T27",
+   "title": "LL-B first, and wafer 8 only in PM3",
+   "language": "Malay",
+   "agent": [
+    125.66,
+    125.66,
+    125.63
+   ],
+   "agent_ok": true,
+   "keyword": 126.67,
+   "keyword_ok": true
+  },
+  {
+   "id": "T31",
+   "title": "At most two chambers running at once",
+   "language": "Malay",
+   "agent": [
+    98.63,
+    98.63,
+    98.63
+   ],
+   "agent_ok": true,
+   "keyword": 98.63,
+   "keyword_ok": true
+  },
+  {
+   "id": "T35",
+   "title": "LL-B on hold, later released",
+   "language": "Malay",
+   "agent": [
+    110.12,
+    110.16,
+    110.15
+   ],
+   "agent_ok": true,
+   "keyword": 111.53,
+   "keyword_ok": true
+  },
+  {
+   "id": "T39",
+   "title": "Told to pass broken wafers on",
+   "language": "Malay",
+   "agent": [
+    91.0,
+    91.01,
+    91.01
+   ],
+   "agent_ok": true,
+   "keyword": 91.48,
+   "keyword_ok": true
+  },
+  {
+   "id": "T4",
+   "title": "Stop loading PM2",
+   "language": "Tamil",
+   "agent": [
+    93.25,
+    93.25,
+    93.25
+   ],
+   "agent_ok": true,
+   "keyword": 93.25,
+   "keyword_ok": true
+  },
+  {
+   "id": "T8",
+   "title": "PM1 opened in 3 minutes",
+   "language": "Tamil",
+   "agent": [
+    116.73,
+    116.8,
+    116.77
+   ],
+   "agent_ok": true,
+   "keyword": 136.2,
+   "keyword_ok": false
+  },
+  {
+   "id": "T12",
+   "title": "PM2 on hold, later released",
+   "language": "Tamil",
+   "agent": [
+    99.61,
+    99.55,
+    99.57
+   ],
+   "agent_ok": true,
+   "keyword": 105.24,
+   "keyword_ok": false
+  },
+  {
+   "id": "T16",
+   "title": "Wafer 2 only in PM3",
+   "language": "Tamil",
+   "agent": [
+    109.95,
+    109.89,
+    110.01
+   ],
+   "agent_ok": true,
+   "keyword": 1.53,
+   "keyword_ok": false
+  },
+  {
+   "id": "T20",
+   "title": "Do not retry a stuck wafer in PM1",
+   "language": "Tamil",
+   "agent": [
+    93.68,
+    91.35,
+    93.68
+   ],
+   "agent_ok": true,
+   "keyword": 91.93,
+   "keyword_ok": true
+  },
+  {
+   "id": "T24",
+   "title": "Keep trying a stuck wafer in PM3",
+   "language": "Tamil",
+   "agent": [
+    133.84,
+    134.04,
+    133.94
+   ],
+   "agent_ok": true,
+   "keyword": 135.02,
+   "keyword_ok": true
+  },
+  {
+   "id": "T28",
+   "title": "Stop loading PM1, then corrected to PM2",
+   "language": "Tamil",
+   "agent": [
+    129.21,
+    129.23,
+    129.25
+   ],
+   "agent_ok": true,
+   "keyword": 109.35,
+   "keyword_ok": false
+  },
+  {
+   "id": "T32",
+   "title": "At most two chambers running at once",
+   "language": "Tamil",
+   "agent": [
+    74.49,
+    74.49,
+    74.49
+   ],
+   "agent_ok": true,
+   "keyword": 74.49,
+   "keyword_ok": true
+  },
+  {
+   "id": "T36",
+   "title": "A remark about PM3",
+   "language": "Tamil",
+   "agent": [
+    114.48,
+    114.48,
+    114.48
+   ],
+   "agent_ok": true,
+   "keyword": 114.48,
+   "keyword_ok": true
+  },
+  {
+   "id": "T40",
+   "title": "Told to pass broken wafers on",
+   "language": "Tamil",
+   "agent": [
+    96.56,
+    96.63,
+    96.57
+   ],
+   "agent_ok": true,
+   "keyword": 97.14,
+   "keyword_ok": true
+  }
+ ],
+ "faults": {
+  "counted": 98,
+  "after": 100,
+  "n": 100,
+  "v6": 75,
+  "label": "Simulation",
+  "source": "docs/v7-test-plan.md, results/v4/compare7.md"
+ },
+ "stress": {
+  "runs": 3000,
+  "collisions": 0,
+  "refused": 24155,
+  "label": "Simulation",
+  "source": "results/stress/hard.md"
  },
  "agent_model": {
   "model": "claude-opus-5-5",
   "effort": "low",
-  "api_calls": 983,
-  "mean_answer_time_s": 1.87,
+  "version": "v7",
+  "mean_answer_time_s": 2.46,
+  "answers": 791,
   "label": "Simulation",
-  "source": "results/runs/*_agent.json (agent block), measured wall-clock time of the API calls"
+  "source": "measured wall-clock time of the API calls in the counted runs of version 7"
+ },
+ "walk_keyword": {
+  "metrics": {
+   "wafers": 12,
+   "done": 12,
+   "scrapped": 0,
+   "held": 0,
+   "makespan_s": 309.2,
+   "wph": 139.73,
+   "robot_idle_s": 145.1,
+   "robot_idle_pct": 46.9,
+   "operator_time_s": 0.0,
+   "faults": 0,
+   "recovered": 0,
+   "contained": 0,
+   "needed_operator": 0,
+   "operator_pauses": 0,
+   "avoidable_pauses": 0,
+   "wrong_decisions": 0,
+   "tracking_matches_truth": true,
+   "notes": 2,
+   "notes_broken": 2,
+   "broken": [
+    "wafer 2 ran in PM1 from 114 to 189 s, against the note",
+    "wafer 4 ran in PM1 from 210 to 285 s, against the note"
+   ]
+  },
+  "source": "results/v4/notes3_plan_keyword7/runs/K29_plan_rule7.json",
+  "label": "Simulation"
  }
 }

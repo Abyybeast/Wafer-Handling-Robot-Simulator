@@ -1,9 +1,12 @@
 """Data for the deployment showcase page (results/showcase/*.json). Reads the harness output, the parameter table
 and the CAD design table; adds no model of its own. Every value carries a label: Simulation, Design or Estimate.
 
-Usage: python tools/presentation/make_showcase.py [--run S2]
+The numbers are those of agent version 7 on the 40 scenarios with notes in four languages (docs/v7-test-plan.md), against the
+same planner with a keyword reader in place of the AI. The run in the walkthrough is K29: a note names the wrong chamber and
+the next one corrects it.
+
+Usage: python tools/presentation/make_showcase.py
 """
-import csv
 import datetime
 import json
 import math
@@ -11,13 +14,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "cad"))
+sys.path[:0] = [str(ROOT / "cad"), str(ROOT)]
 import design  # noqa: E402
 
 RES, OUT = ROOT / "results", ROOT / "results" / "showcase"
 PARAMS = json.loads((ROOT / "wafer_sim" / "data" / "params.json").read_text(encoding="utf-8"))
 PRM = {r["key"]: r for r in PARAMS["params"]}
 D = design.D
+# controller on the page -> name in the counted test, run, folder and file ending of its recordings
+POL = dict(agent=("v7", 1, RES / "v4" / "notes7_v7_r1" / "runs", "agent"), keyword=("plan_keyword7_en", 0, RES / "v4" / "notes7_plan_keyword7_en" / "runs", None))
+WALK = dict(agent=RES / "v4" / "notes3_v7_r1" / "runs" / "K29_agent.json", keyword=RES / "v4" / "notes3_plan_keyword7" / "runs" / "K29_plan_rule7.json")
 
 
 def label(src):
@@ -61,7 +67,11 @@ def equipment():
 
 
 def runs(pol):
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((RES / "runs").glob(f"*_{pol}.json"))]
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(POL[pol][2].glob("*.json"))]
+
+
+def src(pol):
+    return f"{POL[pol][2].relative_to(ROOT).as_posix()}/*.json"
 
 
 def loc_name(st, loc):
@@ -70,7 +80,7 @@ def loc_name(st, loc):
 
 def streams():
     out = {}
-    for pol in ("agent", "baseline"):
+    for pol in POL:
         rr = runs(pol)
         if not rr:
             continue
@@ -85,50 +95,54 @@ def streams():
                     cnt[(last[w], nm)] = cnt.get((last[w], nm), 0) + 1
                 last[w] = nm
         out[pol] = dict(window=f"{len(rr)} runs, {hours * 3600:.0f} s of simulated tool time, 12 wafers per run", label="Simulation",
-                        source="results/runs/*_%s.json (wafer events)" % pol,
+                        source=src(pol) + " (wafer events)",
                         streams=[dict(src=a, dst=b, wafers=n, rate_wafers_per_h=round(n / hours, 2)) for (a, b), n in sorted(cnt.items())])
     return dict(note="Every wafer path between modules; all transfers go through the robot RB-01.", policies=out)
 
 
 def kpis():
-    with open(RES / "summary.csv", newline="", encoding="utf-8") as fh:
-        sm = {r["policy"]: r for r in csv.DictReader(fh)}
-    ag = [r.get("agent") for r in runs("agent") if r.get("agent")]
-    out = dict(test_window=dict(scenarios=24, wafers_per_run=12, seeds="fixed, wafer_agent/scenarios.py", generated=datetime.date.today().isoformat(),
-                                command="python -m wafer_agent.harness", runs_per_scenario=1),
-               label="Simulation", source="results/summary.csv, results/results.csv",
-               assumptions=[dict(key="operator_time_per_pause_s", value=120, label="Estimate", source="wafer_agent/env.py T_OPERATOR; not measured"),
-                            dict(key="model_answer_time", value="not on the simulated clock", label="Estimate", source="docs/known-limits.md")],
-               policies={})
-    for pol, r in sm.items():
-        f = lambda k: float(r[k])
-        out["policies"][pol] = dict(wafers_per_hour_mean=f("mean_wph"), wafers_per_hour_mean_no_fault=f("mean_wph_normal"), robot_idle_pct_mean=f("mean_robot_idle_pct"),
-                                    wafers_done=int(f("wafers_done")), wafers_total=int(f("wafers_total")), faults_met=int(f("faults")),
-                                    faults_recovered_without_operator=int(f("recovered")), faults_contained=int(f("contained")),
-                                    faults_stopped_for_operator=int(f("needed_operator")), operator_pauses=int(f("operator_pauses")),
-                                    avoidable_pauses=int(f("avoidable_pauses")), wrong_decisions=int(f("wrong_decisions")))
-    sp = RES / "repeats" / "spread_runs.csv"
-    if sp.exists():
-        with open(sp, newline="", encoding="utf-8") as fh:
-            rr = list(csv.DictReader(fh))
-        keys = {"mean_wph": "wafers_per_hour_mean", "mean_wph_no_fault": "wafers_per_hour_mean_no_fault", "done": "wafers_done",
-                "operator_pauses": "operator_pauses", "avoidable_pauses": "avoidable_pauses", "recovered": "faults_recovered_without_operator",
-                "contained": "faults_contained", "needed_operator": "faults_stopped_for_operator", "wrong_decisions": "wrong_decisions"}
-        out["agent_runs"] = dict(runs=len(rr), label="Simulation", source="results/repeats/spread_runs.csv (run 0 = results/summary.csv)",
-                                 note="Same prompt and seeds, fresh model answers per run. Run 0 is the published run and the best of the runs on throughput.",
-                                 **{v: dict(min=min(float(x[k]) for x in rr), max=max(float(x[k]) for x in rr), per_run=[float(x[k]) for x in rr]) for k, v in keys.items()})
-    if ag:
-        n = sum(a["api_calls"] for a in ag)
-        out["agent_model"] = dict(model=ag[0]["model"], effort=ag[0]["effort"], api_calls=n,
-                                  mean_answer_time_s=round(sum(a["mean_latency_s"] * a["api_calls"] for a in ag if a["mean_latency_s"]) / max(1, n), 2),
-                                  label="Simulation", source="results/runs/*_agent.json (agent block), measured wall-clock time of the API calls")
+    from statistics import mean
+
+    from wafer_agent.scenarios import LANGUAGE_OF, LANGUAGES, NOTES7
+    from wafer_agent.v4 import load, success
+    from wafer_agent.v7_report import page7
+    V, total = page7(), lambda rows, k: sum(int(float(r[k] or 0)) for r in rows.values())
+    rows = {p: load("notes7", c, k)[0] for p, (c, k, _, _) in POL.items()}
+    again = [load("notes7", "v7", k)[0] for k in (1, 2, 3)]
+    as_written, planner = load("notes7", "plan_keyword7", 0)[0], load("notes7", "plan_rule7", 0)[0]
+    n = len(NOTES7)
+    if any(set(r) != {s.id for s in NOTES7} for r in (*rows.values(), *again, as_written, planner)):
+        raise SystemExit("a run of the 40 scenarios is missing")
+    lang = lambda r: [sum(success(r[s.id]) for s in NOTES7 if LANGUAGE_OF[s.id] == x) for x in LANGUAGES]
+    v4 = "results/v4/compare7.md, results/v4/notes7_*"
+    out = dict(test_window=dict(scenarios=n, wafers_per_run=12, languages=[x.split()[0] for x in LANGUAGES], generated=datetime.date.today().isoformat(), command="python -m wafer_agent.v4 run"),
+               label="Simulation", source=v4,
+               assumptions=[dict(key="operator_time_per_pause_s", value=120, label="Estimate", source="wafer_agent/env.py T_OPERATOR; not measured")],
+               policies={p: dict(kept=sum(success(x) for x in r.values()), wafers_per_hour_mean=round(mean(float(x["wph"]) for x in r.values()), 2), wafers_done=total(r, "done"),
+                                 wafers_total=total(r, "wafers"), faults_met=total(r, "faults"), operator_pauses=total(r, "operator_pauses"), avoidable_pauses=total(r, "avoidable_pauses"),
+                                 lots_with_avoidable_pause=sum(int(x["avoidable_pauses"]) > 0 for x in r.values()), wrong_decisions=total(r, "wrong_decisions"),
+                                 robot_idle_pct_mean=round(mean(float(x["robot_idle_pct"]) for x in r.values()), 1), think_s_mean=round(mean(float(x["think_time_s"] or 0) for x in r.values()), 4))
+                         for p, r in rows.items()},
+               agent_runs=dict(runs=len(again), kept=[sum(success(x) for x in r.values()) for r in again], wph=[round(mean(float(x["wph"]) for x in r.values()), 2) for r in again],
+                               label="Simulation", source="results/v4/notes7_v7_r1 to r3, fresh model answers per run"),
+               readers=[dict(name=name, kept=lang(r), source=v4) for name, r in (("AI agent", rows["agent"]), ("Keyword reader, English translation", rows["keyword"]),
+                                                                                 ("Keyword reader, notes as written", as_written), ("Planner alone, no reader", planner))],
+               scenarios=[dict(id=s.id, title=s.title, language=LANGUAGE_OF[s.id].split()[0], agent=[float(r[s.id]["wph"]) for r in again], agent_ok=all(success(r[s.id]) for r in again),
+                               keyword=float(rows["keyword"][s.id]["wph"]), keyword_ok=success(rows["keyword"][s.id])) for x in LANGUAGES for s in NOTES7 if LANGUAGE_OF[s.id] == x],
+               faults=dict(counted=V["first"]["c"], after=V["demo"]["c7"], n=V["faults"]["faults7"]["plan_rule7"]["n"], v6=V["demo"]["c6"], label="Simulation", source="docs/v7-test-plan.md, results/v4/compare7.md"),
+               stress=dict(runs=V["stress"]["runs"], collisions=V["stress"]["collisions"], refused=V["stress"]["refused"], label="Simulation", source="results/stress/hard.md"))
+    model = json.loads(WALK["agent"].read_text(encoding="utf-8"))["agent"]
+    out["agent_model"] = dict(model=model["model"], effort=model["effort"], version=model["version"], mean_answer_time_s=round(V["answers"]["seconds"], 2), answers=V["answers"]["counted"],
+                              label="Simulation", source="measured wall-clock time of the API calls in the counted runs of version 7")
+    k = json.loads(WALK["keyword"].read_text(encoding="utf-8"))
+    out["walk_keyword"] = dict(metrics=k["metrics"], source=WALK["keyword"].relative_to(ROOT).as_posix(), label="Simulation")
     return out
 
 
 def balances():
     """Wafer balance per module and for the whole tool, counted from the wafer events of every recorded run."""
     out = {}
-    for pol in ("agent", "baseline"):
+    for pol in POL:
         rr = runs(pol)
         mod, tool = {}, dict(loaded=0, done=0, held_in_chamber=0, lost=0, not_started=0, on_blade=0)
         for r in rr:
@@ -162,7 +176,7 @@ def balances():
         for m in mod.values():
             m["closure"] = m["start"] + m["wafers_in"] - m["wafers_out"] - m["end"]
         tool["closure"] = tool["loaded"] - tool["done"] - tool["held_in_chamber"] - tool["lost"] - tool["not_started"] - tool["on_blade"]
-        out[pol] = dict(window=f"{len(rr)} runs, 12 wafers each", label="Simulation", source=f"results/runs/*_{pol}.json (wafer events)",
+        out[pol] = dict(window=f"{len(rr)} runs, 12 wafers each", label="Simulation", source=src(pol) + " (wafer events)",
                         tool=tool, modules=mod)
     return dict(note="Balance of wafers, not of mass: start + in - out - end = 0 per module; loaded = done + held + lost + not started per tool. "
                      "'lost' is a wafer dropped from the blade and removed by the operator; 'held' waits in a chamber taken out of use.",
@@ -181,8 +195,8 @@ def prof_at(prof, tt):
     return s
 
 
-def timeseries(sc, pol="agent", dt=0.5):
-    r = json.loads((RES / "runs" / f"{sc}_{pol}.json").read_text(encoding="utf-8"))
+def timeseries(path, dt=0.5):
+    r = json.loads(path.read_text(encoding="utf-8"))
     G, segs, st = r["geom"], r["segments"], r["stations"]
     for g in segs:
         if g.get("prof"):
@@ -223,7 +237,8 @@ def timeseries(sc, pol="agent", dt=0.5):
         rows.append([round(t, 2), round(math.degrees(p) % 360, 2), round(rr * 1000, 1), [wl.get(w) for w in range(r["scenario"]["n_wafers"])], [mods[st[i]["name"]] for i in pm]])
     dec = [dict(t=s["t0"], action=s["executed"], reason=s["reason"], source=s["source"], confidence=s["confidence"],
                 refused=[b["action"] + " (" + b["rule"] + ")" for b in s["blocked"]]) for s in r["steps"]]
-    return dict(label="Simulation", source=f"results/runs/{sc}_{pol}.json", scenario=r["scenario"], policy=pol, metrics=r["metrics"], faults=r["faults"],
+    return dict(label="Simulation", source=path.relative_to(ROOT).as_posix(), scenario=r["scenario"], policy=r["policy"], metrics=r["metrics"], faults=r["faults"],
+                readings=[dict(x, t_read=y["t0"], think_s=y["think_s"]) for x, y in zip(r["agent"]["readings"], [q for q in r["steps"] if q.get("note_reading")])] if r.get("agent") else [],
                 pauses=r["pauses"], events=r["log"], dt_s=dt, t_operator_s=120.0,
                 slots=[next(loc[2] for _, w2, loc in r["events"] if w2 == w) for w in range(r["scenario"]["n_wafers"])],
                 columns=["t_s", "robot_angle_deg", "wafer_centre_radius_mm", "wafer_location (index = wafer number)", "module_state " + str([st[i]["name"] for i in pm])],
@@ -233,7 +248,6 @@ def timeseries(sc, pol="agent", dt=0.5):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    sc = sys.argv[sys.argv.index("--run") + 1] if "--run" in sys.argv else "S2"
-    for name, data in (("equipment", equipment()), ("streams", streams()), ("kpis", kpis()), ("balances", balances()), ("run_timeseries", timeseries(sc))):
+    for name, data in (("equipment", equipment()), ("streams", streams()), ("kpis", kpis()), ("balances", balances()), ("run_timeseries", timeseries(WALK["agent"]))):
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=None if name == "run_timeseries" else 1, separators=(",", ":") if name == "run_timeseries" else None), encoding="utf-8")
         print("wrote", name, (OUT / f"{name}.json").stat().st_size // 1024, "kB")

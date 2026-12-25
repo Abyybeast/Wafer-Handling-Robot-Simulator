@@ -2,196 +2,208 @@
  "note": "Every wafer path between modules; all transfers go through the robot RB-01.",
  "policies": {
   "agent": {
-   "window": "24 runs, 10328 s of simulated tool time, 12 wafers per run",
+   "window": "40 runs, 15813 s of simulated tool time, 12 wafers per run",
    "label": "Simulation",
-   "source": "results/runs/*_agent.json (wafer events)",
+   "source": "results/v4/notes7_v7_r1/runs/*.json (wafer events)",
    "streams": [
     {
      "src": "LL-A",
      "dst": "PM1",
-     "wafers": 51,
-     "rate_wafers_per_h": 17.78
+     "wafers": 129,
+     "rate_wafers_per_h": 29.37
     },
     {
      "src": "LL-A",
      "dst": "PM2",
-     "wafers": 47,
-     "rate_wafers_per_h": 16.38
+     "wafers": 68,
+     "rate_wafers_per_h": 15.48
     },
     {
      "src": "LL-A",
      "dst": "PM3",
-     "wafers": 46,
-     "rate_wafers_per_h": 16.03
+     "wafers": 43,
+     "rate_wafers_per_h": 9.79
     },
     {
      "src": "LL-B",
      "dst": "PM1",
-     "wafers": 55,
-     "rate_wafers_per_h": 19.17
+     "wafers": 37,
+     "rate_wafers_per_h": 8.42
     },
     {
      "src": "LL-B",
      "dst": "PM2",
-     "wafers": 45,
-     "rate_wafers_per_h": 15.69
+     "wafers": 69,
+     "rate_wafers_per_h": 15.71
     },
     {
      "src": "LL-B",
      "dst": "PM3",
-     "wafers": 44,
-     "rate_wafers_per_h": 15.34
+     "wafers": 134,
+     "rate_wafers_per_h": 30.51
     },
     {
      "src": "PM1",
      "dst": "LL-A",
-     "wafers": 50,
-     "rate_wafers_per_h": 17.43
+     "wafers": 126,
+     "rate_wafers_per_h": 28.69
     },
     {
      "src": "PM1",
      "dst": "LL-B",
-     "wafers": 55,
-     "rate_wafers_per_h": 19.17
+     "wafers": 37,
+     "rate_wafers_per_h": 8.42
     },
     {
      "src": "PM1",
      "dst": "lost",
      "wafers": 1,
-     "rate_wafers_per_h": 0.35
+     "rate_wafers_per_h": 0.23
+    },
+    {
+     "src": "PM1",
+     "dst": "removed by operator",
+     "wafers": 1,
+     "rate_wafers_per_h": 0.23
     },
     {
      "src": "PM2",
      "dst": "LL-A",
-     "wafers": 46,
-     "rate_wafers_per_h": 16.03
+     "wafers": 68,
+     "rate_wafers_per_h": 15.48
     },
     {
      "src": "PM2",
      "dst": "LL-B",
-     "wafers": 43,
-     "rate_wafers_per_h": 14.99
-    },
-    {
-     "src": "PM2",
-     "dst": "lost",
-     "wafers": 2,
-     "rate_wafers_per_h": 0.7
+     "wafers": 68,
+     "rate_wafers_per_h": 15.48
     },
     {
      "src": "PM3",
      "dst": "LL-A",
-     "wafers": 46,
-     "rate_wafers_per_h": 16.03
-    },
-    {
-     "src": "PM3",
-     "dst": "LL-B",
      "wafers": 42,
-     "rate_wafers_per_h": 14.64
+     "rate_wafers_per_h": 9.56
+    },
+    {
+     "src": "PM3",
+     "dst": "LL-B",
+     "wafers": 134,
+     "rate_wafers_per_h": 30.51
+    },
+    {
+     "src": "PM3",
+     "dst": "removed by operator",
+     "wafers": 1,
+     "rate_wafers_per_h": 0.23
     },
     {
      "src": "lost",
      "dst": "removed by operator",
-     "wafers": 3,
-     "rate_wafers_per_h": 1.05
+     "wafers": 1,
+     "rate_wafers_per_h": 0.23
     }
    ]
   },
-  "baseline": {
-   "window": "24 runs, 11412 s of simulated tool time, 12 wafers per run",
+  "keyword": {
+   "window": "40 runs, 52833 s of simulated tool time, 12 wafers per run",
    "label": "Simulation",
-   "source": "results/runs/*_baseline.json (wafer events)",
+   "source": "results/v4/notes7_plan_keyword7_en/runs/*.json (wafer events)",
    "streams": [
     {
      "src": "LL-A",
      "dst": "PM1",
-     "wafers": 52,
-     "rate_wafers_per_h": 16.4
+     "wafers": 120,
+     "rate_wafers_per_h": 8.18
     },
     {
      "src": "LL-A",
      "dst": "PM2",
-     "wafers": 48,
-     "rate_wafers_per_h": 15.14
+     "wafers": 73,
+     "rate_wafers_per_h": 4.97
     },
     {
      "src": "LL-A",
      "dst": "PM3",
-     "wafers": 44,
-     "rate_wafers_per_h": 13.88
+     "wafers": 43,
+     "rate_wafers_per_h": 2.93
     },
     {
      "src": "LL-B",
      "dst": "PM1",
-     "wafers": 52,
-     "rate_wafers_per_h": 16.4
+     "wafers": 39,
+     "rate_wafers_per_h": 2.66
     },
     {
      "src": "LL-B",
      "dst": "PM2",
-     "wafers": 44,
-     "rate_wafers_per_h": 13.88
+     "wafers": 73,
+     "rate_wafers_per_h": 4.97
     },
     {
      "src": "LL-B",
      "dst": "PM3",
-     "wafers": 48,
-     "rate_wafers_per_h": 15.14
+     "wafers": 125,
+     "rate_wafers_per_h": 8.52
     },
     {
      "src": "PM1",
      "dst": "LL-A",
-     "wafers": 51,
-     "rate_wafers_per_h": 16.09
+     "wafers": 117,
+     "rate_wafers_per_h": 7.97
     },
     {
      "src": "PM1",
      "dst": "LL-B",
-     "wafers": 52,
-     "rate_wafers_per_h": 16.4
+     "wafers": 39,
+     "rate_wafers_per_h": 2.66
     },
     {
      "src": "PM1",
      "dst": "lost",
      "wafers": 1,
-     "rate_wafers_per_h": 0.32
+     "rate_wafers_per_h": 0.07
+    },
+    {
+     "src": "PM1",
+     "dst": "removed by operator",
+     "wafers": 1,
+     "rate_wafers_per_h": 0.07
     },
     {
      "src": "PM2",
      "dst": "LL-A",
-     "wafers": 48,
-     "rate_wafers_per_h": 15.14
+     "wafers": 73,
+     "rate_wafers_per_h": 4.97
     },
     {
      "src": "PM2",
      "dst": "LL-B",
+     "wafers": 72,
+     "rate_wafers_per_h": 4.91
+    },
+    {
+     "src": "PM3",
+     "dst": "LL-A",
      "wafers": 42,
-     "rate_wafers_per_h": 13.25
-    },
-    {
-     "src": "PM2",
-     "dst": "lost",
-     "wafers": 2,
-     "rate_wafers_per_h": 0.63
-    },
-    {
-     "src": "PM3",
-     "dst": "LL-A",
-     "wafers": 44,
-     "rate_wafers_per_h": 13.88
+     "rate_wafers_per_h": 2.86
     },
     {
      "src": "PM3",
      "dst": "LL-B",
-     "wafers": 48,
-     "rate_wafers_per_h": 15.14
+     "wafers": 124,
+     "rate_wafers_per_h": 8.45
+    },
+    {
+     "src": "PM3",
+     "dst": "removed by operator",
+     "wafers": 1,
+     "rate_wafers_per_h": 0.07
     },
     {
      "src": "lost",
      "dst": "removed by operator",
-     "wafers": 3,
-     "rate_wafers_per_h": 0.95
+     "wafers": 1,
+     "rate_wafers_per_h": 0.07
     }
    ]
   }
