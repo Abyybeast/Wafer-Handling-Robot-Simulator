@@ -175,15 +175,17 @@ scenarios were known. A chip below 4.3 % of the wafer can pass unseen, and a bro
 
 Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
+- Start page: the same lot with and without the AI, side by side, in half a minute; then the test results and a table that says where each item of the
+  Boss Check is.
 - Guided story (`agent.html#story`): a note about the wrong chamber and its correction, a load lock on hold, a note in Mandarin, a request that fits no
   order, an unsafe note, a broken sensor and a broken wafer.
 - You decide (`agent.html#play`): read a note, pick the robot's move, see what it leads to, compare with the AI. Six rounds.
 - Break it yourself (`agent.html#break`): break a sensor, a wafer or the light beams, add a note, and run it. The Python code of version 7 runs in the browser; no model
   is called there.
-- Replay (`agent.html`): recorded scenarios with the agent and its opponents side by side: every note, the orders made from it, every move with
+- All recordings (`agent.html#replay`): recorded scenarios with the agent and its opponents side by side: every note, the orders made from it, every move with
   its reason.
 - 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and
-  its source. It replays an earlier agent version.
+  its source. Its walkthrough plays the note about the wrong chamber (K29) with agent version 7.
 
 The pages hold recordings only. Live mode runs locally with your own key, and takes your own notes:
 `python -m wafer_agent.live --note "60: keep PM2 empty please"`.

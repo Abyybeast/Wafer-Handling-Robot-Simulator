@@ -30,8 +30,8 @@ const page_ = (f, h) => pathToFileURL(path.join(ROOT, 'docs', f)).href + h;
     shot('v7_beams_G89_view.png', 'agent.html', G89, 1100, 820, '#viewbox'),
     shot('v7_beams_G89_side.png', 'agent.html', G89, 1280, 1060, '#side'),
   ]);
-  const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1.5 });
-  await p.goto(page_('index.html', '')); await p.waitForTimeout(500);
+  const p = await b.newPage({ viewport: { width: 1360, height: 978 }, deviceScaleFactor: 1.5 });
+  await p.goto(page_('index.html', '')); await p.evaluate(() => StartDemo.at(130)); await p.waitForTimeout(300);      // lot clock 130 s: the order is broken on the left and kept on the right
   await p.screenshot({ path: path.join(OUT, 'v7_start_page.png') });
   await b.close();
 })();
