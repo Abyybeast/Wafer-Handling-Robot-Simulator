@@ -8,7 +8,7 @@
    "Malay",
    "Tamil"
   ],
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "command": "python -m wafer_agent.v4 run"
  },
  "label": "Simulation",

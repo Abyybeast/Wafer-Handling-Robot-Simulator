@@ -8,7 +8,7 @@ from __future__ import annotations
 REPO_URL = "https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator"
 
 PAGES = [
-    ("start", "index.html", "Start"),
+    ("start", "index.html", "Start page"),
     ("agent", "agent.html", "Agent demo"),
     ("showcase", "showcase.html", "3D showcase"),
     ("sim", "sim.html", "Physics simulator"),
@@ -21,9 +21,9 @@ CSS = (".sitenav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font:12p
        ".sitenav a:focus-visible{outline:2px solid #0062a3;outline-offset:1px}"
        ".sitenav a[aria-current=page]{background:#0072bd;color:#fff}"
        ".sitenav.prod{font-size:14px;gap:4px}"
-       ".sitenav.prod a{color:var(--acc-t,#b84a0c);border-radius:6px;padding:4px 10px}"
+       ".sitenav.prod a{color:var(--acc-t,#ad450b);border-radius:6px;padding:4px 10px}"
        ".sitenav.prod a:focus-visible{outline-color:var(--acc,#f26a1b)}"
-       ".sitenav.prod a[aria-current=page]{background:var(--acc,#f26a1b);color:#fff}")
+       ".sitenav.prod a[aria-current=page]{background:#ad450b;color:#fff}")
 
 
 def nav(current: str, style: str = "matlab") -> str:

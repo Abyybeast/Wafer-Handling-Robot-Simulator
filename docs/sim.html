@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive simulator of a vacuum wafer-handling robot: arm motion, wafer slip, throughput and four fault scenarios.">
 <title>Wafer Handling Robot Simulator</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* MATLAB figure window look: light grey window, white axes with a dark box, uicontrol-style buttons,
@@ -156,8 +157,8 @@ kbd { font: 11px Consolas, monospace; padding: 0 3px; border: 1px solid #bdbdbd;
 </style>
 </head>
 <body>
-<div id="fig">
-  <div id="title"><b>Wafer Handling Robot Simulator</b><span>300 mm vacuum cluster tool: 1 transfer chamber, 3 PM, 2 load locks; 2-link arm with slaved wrist, L1 = L2 = 300 mm, wrist 190 mm behind the wafer (FreeCAD model); S-curve moves; Coulomb wafer slip; auto wafer centering</span><style>.sitenav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font:12px/1.3 Helvetica,Arial,sans-serif}.sitenav a{padding:3px 8px;border-radius:3px;color:#0062a3;text-decoration:none;white-space:nowrap}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid #0062a3;outline-offset:1px}.sitenav a[aria-current=page]{background:#0072bd;color:#fff}.sitenav.prod{font-size:14px;gap:4px}.sitenav.prod a{color:var(--acc-t,#b84a0c);border-radius:6px;padding:4px 10px}.sitenav.prod a:focus-visible{outline-color:var(--acc,#f26a1b)}.sitenav.prod a[aria-current=page]{background:var(--acc,#f26a1b);color:#fff}</style><div class="sitenav" role="navigation" aria-label="Project pages"><a href="index.html">Start</a><a href="agent.html">Agent demo</a><a href="showcase.html">3D showcase</a><a href="sim.html" aria-current="page">Physics simulator</a><a href="https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator" rel="noopener">Code</a></div></div>
+<div id="fig" role="main">
+  <div id="title"><b>Wafer Handling Robot Simulator</b><span>300 mm vacuum cluster tool: 1 transfer chamber, 3 PM, 2 load locks; 2-link arm with slaved wrist, L1 = L2 = 300 mm, wrist 190 mm behind the wafer (FreeCAD model); S-curve moves; Coulomb wafer slip; auto wafer centering</span><style>.sitenav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font:12px/1.3 Helvetica,Arial,sans-serif}.sitenav a{padding:3px 8px;border-radius:3px;color:#0062a3;text-decoration:none;white-space:nowrap}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid #0062a3;outline-offset:1px}.sitenav a[aria-current=page]{background:#0072bd;color:#fff}.sitenav.prod{font-size:14px;gap:4px}.sitenav.prod a{color:var(--acc-t,#ad450b);border-radius:6px;padding:4px 10px}.sitenav.prod a:focus-visible{outline-color:var(--acc,#f26a1b)}.sitenav.prod a[aria-current=page]{background:#ad450b;color:#fff}</style><div class="sitenav" role="navigation" aria-label="Project pages"><a href="index.html">Start page</a><a href="agent.html">Agent demo</a><a href="showcase.html">3D showcase</a><a href="sim.html" aria-current="page">Physics simulator</a><a href="https://github.com/Abyybeast/Wafer-Handling-Robot-Simulator" rel="noopener">Code</a></div></div>
   <div id="tabs">
     <button data-tab="p-int" class="on">Interactive</button>
     <button data-tab="p-mot">Motion &amp; slip</button>
