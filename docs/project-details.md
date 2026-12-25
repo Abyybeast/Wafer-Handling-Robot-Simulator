@@ -1,4 +1,6 @@
-# Project intro: an AI agent that runs a wafer robot by the notes people type
+# Project details: test method and all results
+
+The short version for a first read is `docs/project-intro.md`.
 
 YAI Singapore 2026/27, University division, AI Robotics & Smart Devices track. Solo entry.
 Status of this file: 2026-12-24. The demo version is version 7. Everything is simulated.
@@ -50,7 +52,7 @@ fail-safe, the safety rules with their tests, and the versions.
 
 - **Notes in four languages: 40 new scenarios (T1 to T40)**, ten each in English, Mandarin, Malay and Tamil. Their chambers, times and wafers are drawn by
   code. A separate AI session (Claude Sonnet 5.6) wrote the notes from the meanings alone and saw no code. A second one (Claude Opus 5.6) translated them back,
-  and I compared the translations with the meanings. No note had to be changed.
+  and a Claude Code session compared the translations with the meanings. No note had to be changed.
 - **Requests nobody planned for: 12 new scenarios (E1 to E12).** A separate session invented twelve kinds of request and wrote a check for each. None fits an
   order on the list.
 - **Known notes: 104 scenarios** from the tests of versions 5 and 6 (K1 to K40, W1 to W16, Q1 to Q24, and H1 to H24, which is Q typed badly). They were
@@ -59,7 +61,7 @@ fail-safe, the safety rules with their tests, and the versions.
   simulator's log: which wafer ran where and when, which load lock was used first, how often a stuck wafer was picked.
 - **Opponents without AI.** The planner alone, which cannot read. **The same planner with a keyword reader**: the fair opponent, because only the reading
   differs. The keyword reader was written by another AI session (Claude Opus 5.6) that was asked to make it as good as it can and did not see the test notes.
-  It reads English, so on T1 to T40 it also got an English translation of every note. And a smart rule, the best I could get by hand before the planner.
+  It reads English, so on T1 to T40 it also got an English translation of every note. And a smart rule, the best one without AI before the planner.
 - **Machine faults: 100 harder scenarios (C1 to C100)**: a sensor that is wrong in 10 to 30 % of its readings, or a wafer that breaks in a chamber, with up to
   two older faults on top and a robot up to 25 % off its data sheet. The 100 fault scenarios of version 6 (G1 to G100) were run again.
 - A trial succeeds when the lot finishes, every order in the notes is kept, no decision is wrong (refused by the
@@ -93,7 +95,7 @@ Source: `results/v4/compare7.md`.
 
 | 100 harder fault scenarios, C1 to C100 | Successful | Needless calls to a person | Wafers per hour |
 |---|---|---|---|
-| Smart rule, my best rule before the planner | 74 | 9 | 95.4 |
+| Smart rule, the best rule before the planner | 74 | 9 | 95.4 |
 | Planner and beams of version 6 | 75 | 7 | 105.3 |
 | **Version 7, counted run** | **98** | 0 | 107.2 |
 | Version 7 with the port sensors as they are now | 100 | 0 | 107.4 |
@@ -102,19 +104,18 @@ Source: `results/v4/compare7.md`.
 - **Broken wafers.** 17 of the 100 harder scenarios have a wafer that breaks in a chamber. The smart rule and version 6 pass none of them: they put the broken
   wafer away as good and put the next wafer onto the piece. Version 7 passed 15 in the counted run. In the other two the chip was too small (2.4 % and 3.4 %
   of the wafer).
-- **A finding against my own design, and what I did about it.** After the counted run I followed the light beams through the CAD model. Where the simulator
-  had them they cannot be built: the line goes through the slit valve, and the blade hides the back edge of the wafer. I moved the beams outside the blade.
+- **A finding against the project's own design, and what was done about it.** After the counted run the light beams were followed through the CAD model. Where the simulator
+  had them they cannot be built: the line goes through the slit valve, and the blade hides the back edge of the wafer. They were moved outside the blade.
   There they can be built, but they miss a break at the front or back of the wafer, and the same scenarios pass 97 of 100. So each port got a height sensor in
   the lid, on the centre line, which tells the wafer from the blade by its height. With it the six rim points see every straight break above 4.3 % of the
-  wafer, and the scenarios pass 100 of 100. I knew the scenarios by then, so the last row is a check and not a blind result (`results/v4/beam_layout.md`).
+  wafer, and the scenarios pass 100 of 100. The scenarios were known by then, so the last row is a check and not a blind result (`results/v4/beam_layout.md`).
 - **The demo version.** The rule in the plan: at least as many of the 104 known note scenarios as version 6, at least 99 of G1 to G100, and more of C1 to
-  C100. Version 7 has 104, 100, and 98 against 75. The first round ran 56 of the 104 and stopped at US$7.61 of my US$8 limit; I raised the limit to US$9.60
-  and ran the other 48.
+  C100. Version 7 has 104, 100, and 98 against 75. The first round ran 56 of the 104 and stopped at US$7.61 of the US$8 limit; the limit was raised to US$9.60 and the other 48 were run.
 - Cost: about US$8.61 for all live runs of version 7 (estimate from token counts), 2.5 s per answer on average.
 
 ## Stress test: what if the AI goes bad?
 
-I replaced the AI with three bad controllers, on 1,000 scenarios each with machine faults. No model was called.
+The AI was replaced by three bad controllers, on 1,000 scenarios each with machine faults. No model was called.
 
 | Controller in place of the AI | Collisions without the safety code | With it, version 5 | With it, version 6 | With it, version 7 | Wafers finished, version 7 |
 |---|---|---|---|---|---|
@@ -146,20 +147,20 @@ Version 6 was the first one where the AI only reads and a planner drives. Source
 - **Speed.** Version 5 asked the model at almost every step while a note was in force, and the robot stood still for 33 to 51 s per lot. Version 6
   asks once per note: 3 to 7 s on the same scenarios, and 6 to 12 % more wafers per hour.
 - On its 100 fault scenarios (G1 to G100) the planner with the light beams passed 99 and the smart rule 84. The one failure, G39, called a person without need.
-- It left weak points that I could name: all notes were in English, I had chosen every kind of request myself, sensors were either right or wrong for good,
+- It left weak points that could be named: all notes were in English, every kind of request was chosen inside the project, sensors were either right or wrong for good,
   and a broken wafer was not modelled. Version 7 was built against these.
 
 ## What did not work
 
 - **The model as scheduler for everything (versions 2 and 3).** It took almost every decision and got 15 to 17 of 24 fault scenarios right. A
-  better rule in plain code then got 23. My earlier claim that a fixed rule cannot tell the faults apart was wrong for the
+  better rule in plain code then got 23. The earlier claim that a fixed rule cannot tell the faults apart was wrong for the
   fault kinds in this simulator.
 - **The model on faults only (version 4).** 20, 20 and 21 of 24. It made no unsafe move, but called a person where the rule keeps
   producing. Version 5 gave faults back to the rule.
 - **The model at every step (version 5).** Right on all 64 note scenarios, but the robot stood still while it was thinking, and the lots were slower than
   with the keyword reader. Version 6 reads once and lets code plan.
 - **Six fault runs that needed a person** because the blade sensor was broken for good. The light beams solve all six.
-- **Light beams where I first put them.** They gave four rim points in the simulator, but the CAD model lets a real beam there see two. Moved outside the
+- **Light beams at their first place.** They gave four rim points in the simulator, but the CAD model lets a real beam there see two. Moved outside the
   blade they see four and miss more: 97 of 100 instead of 98. The height sensor on the centre line was the third try.
 
 The older results are kept in `results/v4/compare.md`, `results/results.md`, `results/trials.md` and `results/versions/compare.md`.
@@ -177,8 +178,8 @@ Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robo
 
 - Start page: the same lot with and without the AI, side by side, in half a minute; then the test results and a table that says where each item of the
   Boss Check is.
-- Guided story (`agent.html#story`): a note about the wrong chamber and its correction, a load lock on hold, a note in Mandarin, a request that fits no
-  order, an unsafe note, a broken sensor and a broken wafer.
+- Guided story (`agent.html#story`): a note about the wrong chamber and its correction, a load lock on hold, a broken sensor, a broken wafer, a note in
+  Mandarin, a request that fits no order and an unsafe note.
 - You decide (`agent.html#play`): read a note, pick the robot's move, see what it leads to, compare with the AI. Six rounds.
 - Break it yourself (`agent.html#break`): break a sensor, a wafer or the light beams, add a note, and run it. The Python code of version 7 runs in the browser; no model
   is called there.

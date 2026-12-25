@@ -383,8 +383,8 @@ All numbers: `results/v4/compare6.md`. Test plan, written before the runs: `docs
 
 - Pages, no login: start page `docs/index.html`, guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, Break it yourself
   `docs/agent.html#break`, all recordings `docs/agent.html#replay`, results `docs/agent.html#results`, 3D showcase `docs/showcase.html`.
-- Documents: `docs/design-note.md`, `docs/project-intro.md`, `docs/safety-and-versions.md`, `docs/known-limits.md`,
-  `docs/ai-tools-used.md`, `docs/process-log-notes.md`.
+- Documents: `docs/project-intro.md` (one page), `docs/process-log.md` (YAI template), `docs/design-note.md`, `docs/project-details.md`,
+  `docs/safety-and-versions.md`, `docs/known-limits.md`, `docs/ai-tools-used.md`, `docs/process-log-notes.md` (notes of every session).
 
 ```bash
 python -m wafer_agent.live --note "60: keep PM2 empty please"   # your own note, live; needs `ant auth login` or ANTHROPIC_API_KEY
@@ -398,7 +398,7 @@ python -m wafer_agent.play                        # rounds of the You decide tab
 python -m wafer_agent.stress run                  # stress test, about a minute, no API call
 python -m wafer_agent.stress beams                # the same with the rules of version 6
 python -m wafer_agent.stress hard                 # the same with the harder faults and the rules of version 7
-python -m wafer_agent.build_demo                  # rebuild docs/agent.html
+python -m wafer_agent.build_demo                  # rebuild docs/agent.html and docs/agent_runs.js
 node tools/presentation/capture_start.js cards    # pictures on the cards of the start page (Playwright, Google Chrome)
 python tools/build_start.py                       # rebuild the start page
 node tools/presentation/capture_start.js preview  # docs/preview.jpg, the picture shown with a link to the start page
@@ -508,7 +508,7 @@ kinematics, MuJoCo dynamics, EFEM and a second robot, optimal scheduling.
 | `cad/` | 3D design: the FreeCAD model of the cell, robot and drive unit (`WaferRobotCell.FCStd`), the design table `design.py`, the solids `geometry.py` and `drive.py`, STEP files in `step/`, web meshes, BOM, mass properties, `checks.json`, FE studies in `fe/` | `cad/WaferRobotCell.FCStd`, `cad/README.md` |
 | `drawings/` | 2D CAD: the ISO sheets WRH-001 to WRH-018 and WRH-E02 to WRH-E04, one folder per sheet with DXF, PDF, PNG, blueprint render, acceptance and overlap reports; sheet scripts beside them | `drawings/WRH-001/WRH-001_sheet.pdf` |
 | `pcb/` | PCB: the axis controller board WRH-E01. Netlist in code, KiCad 7 schematic and routed six-layer board in `wrh-e01/`, DRC, Gerbers, drill files, BOM and pick-and-place in `wrh-e01/fab/` | `pcb/wrh-e01/wrh-e01.kicad_pcb` |
-| `web/`, `docs/` | Published pages: sources in `web/`, built one-file pages in `docs/` (start page `index.html`, simulator `sim.html`, replay `agent.html`, showcase `showcase.html`), demo video | `docs/index.html` |
+| `web/`, `docs/` | Published pages: sources in `web/`, built pages in `docs/` (start page `index.html` with the video `story.mp4`, simulator `sim.html`, agent demo `agent.html` with most recordings in `agent_runs.js`, showcase `showcase.html`), demo video of the simulator | `docs/index.html` |
 | `sim/` | Provisional physics-sim lab: the simulator plus an Electronics tab (DC IR drop on the routed board) and a beam cross-check of the FE case | `sim/lab.html` |
 | `studies/`, `report/` | Batch studies (`run_all.py`), the technical report and its figures | `report/report.pdf` |
 | `wafer_gem/` | SECS/GEM virtual tool: GEM model and fault rules, secsgem adapter, host service with SQLite log, desktop host console | `python -m wafer_gem demo` |

@@ -711,7 +711,40 @@ Changed
 - Not done, as before: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the
   pages on a real phone (the phone sizes are simulated in Chrome), and by a person who sees them for the first time.
 
-## Reflection (to write at the end)
+## 2026-12-26, session 21: the submission papers and a last look from outside
 
-Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;
-what I would change in the guardrail; what the assumed operator time does to the result.
+Decided
+- My message was: upgrade what can still be upgraded, then do what is left, except the upload. The agent did not change and no model of the agent was called.
+- The process log now follows the YAI template (`docs/process-log.md`, Parts A to D, eight key entries). These notes stay as the source. My own answers
+  (team code, age, reflection) are open; they are kept in a file outside the repository and go only into the PDF for the form.
+- The project intro is one page and a half. The long text is now `docs/project-details.md`.
+- Two AI agents that did not know the project read the pages, one as a first-time judge and one as a doubter. Claude Code checked each point in the code before changing something.
+- The demo page is split: the guided story and You decide come first, the other 386 recordings load after them (`docs/agent_runs.js`).
+
+Failed
+- The replay ended at "11/12 wafers", because the state of a step is the one before its move. The last frame now shows the end of the lot.
+- You decide could be won without reading a note: "wait" and "read the sensors again" counted as harmless. They now lead back to the question.
+- One comparison on the You decide page still had the numbers of version 6 (27 of 40); it has those of version 7 now (28 of 40).
+- "0 collisions" did not say that in 5 of the 3,000 runs a wafer was put onto a broken piece that the sensors had missed. The pages, the deck, the poster and the
+  intro say it now.
+- The guided story used a scenario with two faults to explain a broken wafer (C46). It is now C35, where the break is the only fault, and the wafer is drawn broken.
+- The deck PDF was 10.7 MB; the form takes 10 MB a file. The package script now makes the large renders lighter and stops when a file is too large.
+- The first render of the video stopped at a refused screen capture while six Chrome windows worked at the same time. Each frame is now tried again, with four windows.
+
+Changed
+- Start page: what a wafer is, the result above the pictures, "What failed, and what I decided", the video (`docs/story.mp4`, 720p, 4.4 MB).
+- Guided story in a new order: notes, faults, a note in Mandarin, a request that fits no order, an unsafe request. Moves in words instead of codes.
+- Break it yourself: a note about a chamber that does not exist is refused, and the page says plainly when a keyword reader stands in for the AI.
+- Results tab: one table first, the rest opens on a click.
+- Video: one sentence changed ("A program only knows the wordings it was given"), 119.5 s.
+- Poster version 11: the QR code is a third larger.
+- `presentation-assets/talk-10-minutes.md`: a talk for the finals with 12 likely questions. `tools/make_submission.py` also writes the answers for the form.
+- Checks: 551 tests passed in 85 s. The guided story opens in about 0.5 s on a laptop (1.5 s before) and 0.9 to 1.5 s with a slow phone simulated (4.5 to 4.9 s before). All 408 recordings
+  end with the number of wafers that their result says. Lighthouse, phone view: 100 of 100 for accessibility on the start page, the demo and the showcase (94, 98 and 96
+  before). Deck: 20 of 20 slides ok, 0 findings. Poster: 0 issues; the QR code is read from simulated photos of the whole poster from 1000 px width on.
+- Not done, as before: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the
+  pages and the QR code with a real phone, the poster on paper, and the pages by a person who sees them for the first time.
+
+## Reflection
+
+In Part D of the YAI template, answered by me before the submission.
