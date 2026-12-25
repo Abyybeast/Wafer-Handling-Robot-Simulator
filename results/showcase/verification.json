@@ -1,8 +1,8 @@
 {
- "date": "2026-12-20",
- "command": "python -m pytest -q -p no:cacheprovider",
- "summary": "174 passed in 168.01s (0:02:48)",
- "passed": 174,
+ "date": "2026-12-26",
+ "command": "python -m pytest",
+ "summary": "551 passed, 0 skipped in 77 s, 19 files, 4 at a time",
+ "passed": 551,
  "failed": 0,
  "errors": 0,
  "exit_code": 0

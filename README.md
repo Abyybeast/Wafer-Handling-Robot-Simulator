@@ -9,7 +9,7 @@ reference package with tests, a technical report and a demo video.
 
 | | |
 |---|---|
-| Online pages (GitHub Pages, no login) | [start page](https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/) with the guided story, replay, 3D showcase and simulator |
+| Online pages (GitHub Pages, no login) | [start page](https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/) with the same lot with and without the AI, the guided story, all recordings, 3D showcase and simulator |
 | Interactive simulator | [`docs/sim.html`](docs/sim.html), one file, opens offline in any browser |
 | Technical report (8 pages) | [`report/report.pdf`](report/report.pdf), LaTeX source [`report/report.tex`](report/report.tex) |
 | Demo video (2 min) | [`docs/demo.mp4`](docs/demo.mp4) |
@@ -381,8 +381,8 @@ the same kind of test gave 318 (`results/stress/stress.md`).
 All numbers: `results/v4/compare6.md`. Test plan, written before the runs: `docs/v6-test-plan.md`. Versions 4 and 5: `results/v4/compare.md`,
 `docs/v4-test-plan.md`.
 
-- Pages, no login: start page `docs/index.html`, replay with a guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, Break it yourself
-  `docs/agent.html#break`, 3D showcase `docs/showcase.html`.
+- Pages, no login: start page `docs/index.html`, guided story `docs/agent.html#story`, You decide `docs/agent.html#play`, Break it yourself
+  `docs/agent.html#break`, all recordings `docs/agent.html#replay`, results `docs/agent.html#results`, 3D showcase `docs/showcase.html`.
 - Documents: `docs/design-note.md`, `docs/project-intro.md`, `docs/safety-and-versions.md`, `docs/known-limits.md`,
   `docs/ai-tools-used.md`, `docs/process-log-notes.md`.
 
@@ -399,8 +399,12 @@ python -m wafer_agent.stress run                  # stress test, about a minute,
 python -m wafer_agent.stress beams                # the same with the rules of version 6
 python -m wafer_agent.stress hard                 # the same with the harder faults and the rules of version 7
 python -m wafer_agent.build_demo                  # rebuild docs/agent.html
+node tools/presentation/capture_start.js cards    # pictures on the cards of the start page (Playwright, Google Chrome)
 python tools/build_start.py                       # rebuild the start page
+node tools/presentation/capture_start.js preview  # docs/preview.jpg, the picture shown with a link to the start page
+python tools/presentation/make_showcase.py        # data of the 3D showcase from the recorded runs of version 7
 python tools/showcase/build_showcase.py           # rebuild the 3D showcase
+python tools/showcase/verify.py                   # all tests, four files at a time, about 90 s
 python tools/video/make_video.py                  # judge video from the recorded runs (Playwright, ffmpeg, a local voice model)
 ```
 

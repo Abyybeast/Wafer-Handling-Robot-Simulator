@@ -20,6 +20,7 @@ Status: 2026-12-23. This file is updated whenever a tool or model is added.
 | Claude Code sub-agent | Claude Opus 5.6 | The keyword reader `wafer_agent/note_keywords.py`, the non-AI opponent on the notes. It got the list of order kinds and was told to make it as good as it can; it did not see the test notes or the project. | 2026-12-23 |
 | Claude Code (desktop app) | Claude Opus 5.6 for the first four commits of the day, then Claude Fable 5.2 (the `Co-Authored-By` trailer of each commit names the model) | Agent version 7 (2026-12-24), after my approval of the plan. With Opus 5.6: sensors that are wrong now and then, broken wafers and the shape check with the beams (`wafer_agent/beams7.py`, `faults.py`), the three new orders and the reply to the writer (`agent7.py`, `planner7.py`), the changed rules G1 and G5, the test plan `docs/v7-test-plan.md`, the meanings of the fourth note set and the fault draws, and the fault runs. With Fable 5.2: the check of the delivered notes and requests, the counted runs with the model, the report (`v7_report.py`), the tab Break it yourself (`wafer_agent/browser.py`, `web/break_worker.mjs`), notes and orders over SECS/GEM (`wafer_gem/agent_link.py`), the check of the light beams against the CAD model (`cad/beam_sight.py`, `wafer_agent/beam_layout.py`), and the changes to the pages, deck, poster and documents that follow from the result. Later the same day, also with Fable 5.2: the run of the 48 older note scenarios with version 7, the move of the light beams to a place the CAD model allows, the height sensor at each port with its check against the CAD model and its row in `cad/design.py`, the three-step comparison in `wafer_agent/beam_layout.py`, the switch of the demo page, the story and the rounds of You decide to version 7, and the video, the 20 slides and the poster rewritten for version 7, with a second slide check that measures boxes (`tools/presentation/check_deck_boxes.js`) | 2026-12-24 |
 | Firecrawl (web search and page reader, a connector in Claude Code) | none | Read the public data sheet of one laser distance sensor (Keyence IL-100 on keyence.com) for the time per reading of a height sensor. The value, 0.33 ms, is in `cad/design.py` as an estimate, because no sensor head is chosen. Nothing about the project was sent. | 2026-12-24 |
+| Claude Code (desktop app) | Claude Opus 5.6 | The pages made easier for judges (2026-12-25), after I asked for it: the new start page with two recorded runs side by side (`web/start.js`, `web/start.src.html`, `tools/build_start.py`), the calmer layout of the guided story and a link for every tab (`web/agent.*`, `wafer_agent/build_demo.py`), the 3D showcase moved from version 2 to version 7 (`tools/presentation/make_showcase.py`, `tools/showcase/`), the page pictures (`tools/presentation/capture_start.js`) and the test record that runs four files at a time. No model of the agent was called. | 2026-12-25 |
 | Claude Code sub-agent | Claude Sonnet 5.6 | The wording of the 49 notes of the fourth set in English, Mandarin, Malay and Tamil. It got the meanings only. The notes were used as delivered. | 2026-12-24 |
 | Claude Code sub-agent | Claude Opus 5.6 | Translated the 36 notes that are not in English back into English, from the notes alone. I compared the translations with the meanings; the keyword reader was also run on them. | 2026-12-24 |
 | Claude Code sub-agent | Claude Opus 5.6 | Invented the twelve requests E1 to E12 and wrote the function that checks each finished run. It got a description of the tool and the list of the kinds that already exist. | 2026-12-24 |
@@ -111,13 +112,14 @@ separately:
 - Using the existing FreeCAD model with 3 process chambers for the renders instead of a new OpenSCAD model with 4.
 - Keeping the cache per scenario and discarding the first full run.
 - The showcase: the illustrative fab bay around the tool (sizes in `tools/showcase/scene.json`), the camera views,
-  the walkthrough steps of S3, and plain WebGL instead of the three.js library.
+  the walkthrough steps (first S3 with version 2, since 2026-12-25 K29 with version 7), and plain WebGL instead of the three.js library.
+- The start page (2026-12-25): which run is played side by side, the order of the sections, and the table for judges.
 - The deck: which numbers and claims go on which slide, the slide titles, and the speaker notes (to be rewritten
   in my own words before I present).
 
 ## How AI output was checked
 
-- 417 automated tests for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link; 551 tests in the repository, all pass (2026-12-24).
+- 417 automated tests for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link; 551 tests in the repository, all pass (2026-12-25).
 - Before version 3 was run, the published version-2 run was replayed from its cache with the new code: the metrics
   of all 24 scenarios are identical.
 - Every agent pause in the published version-2 run was read one by one; the findings are in `docs/project-intro.md`.
@@ -125,7 +127,7 @@ separately:
 - The replay page was opened in a browser and checked for console errors.
 - The showcase page checks itself on screen: wafer balance per unit (18 of 18 close), flow totals against the
   balance, and equipment values against `wafer_sim/data/params.json` (8 of 8 match). A text overlap check
-  (`tools/showcase/overlap_check.js`) found 0 overlaps on 19 views at 1440 x 900, 1024 x 768 and 390 x 844.
+  (`tools/showcase/overlap_check.js`) found 0 overlaps on 14 views, each at 1440 x 900, 1024 x 768 and 390 x 844 (2026-12-25).
   Screenshots of every tab were looked at.
 - The video draws the robot, the wafers, the notes and the reasons from the recorded runs. A first version showed the
   wrong decision (wafer 4 instead of wafer 7); a check in `tools/video/stage.js` now stops the build when the narration and the runs differ.

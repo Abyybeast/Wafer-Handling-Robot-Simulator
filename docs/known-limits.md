@@ -181,8 +181,11 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
 
 - `docs/showcase.html` shows the tool in a fab bay. The neighbour tools, walls, floor and person are illustrative
   boxes (sizes in `tools/showcase/scene.json`) and copy no real tool or building.
-- The walkthrough replays one recorded run (S3, run 0). The KPI ranges cover all 4 runs.
+- The page shows agent version 7. The walkthrough replays one recorded run (K29, one of the known note scenarios, not one of the 40 counted ones). The flows and
+  balances add up the 40 runs with notes in four languages, first of three runs.
+- The chart of wafers per hour also shows runs that broke an order. In two of them (T16 and T18, keyword reader) the lot stood still, because the reader misread which
+  chamber a wafer had to use, so their throughput is close to zero.
 - The robot in the 3D view moves by the arm kinematics of the CAD renders, at the angle and reach recorded in the
-  run. The flow dots move at the mean rates of 24 runs, compressed so that 60 s on screen show 1 h of tool time.
+  run. The flow dots move at the mean rates of these 40 runs, compressed so that 60 s on screen show 1 h of tool time.
 - The page draws with WebGL and no outside library, so it needs a browser with WebGL. The CAD meshes are not
-  decimated: the page is 1.8 MB.
+  decimated: the page is 1.9 MB.

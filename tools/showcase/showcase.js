@@ -29,10 +29,8 @@ function rangeTxt(min, max, dp = 1) { return min === max ? fmt(min, dp) : `${fmt
 const lab = (l) => `<span class="lab ${esc(l)}">${esc(l)}</span>`;
 
 /* ---------- data ---------- */
-const K = D.kpis, PB = K.policies.baseline, PA = K.policies.agent, AR = K.agent_runs, AM = K.agent_model || {};
-const NRUN = AR ? AR.runs : 1;
-const SRC_K = K.source, SRC_AR = AR ? AR.source : K.source;
-const arun = (k) => (AR && AR[k]) ? AR[k] : { min: PA[k], max: PA[k], per_run: [PA[k]] };
+const K = D.kpis, PA = K.policies.agent, PK = K.policies.keyword, AR = K.agent_runs, AM = K.agent_model, NS = K.test_window.scenarios, SRC_K = K.source;
+const LANGS = K.test_window.languages, NAMES = { agent: 'AI agent', keyword: 'Keyword reader' };
 const EQ = Object.fromEntries(D.equipment.modules.map((m) => [m.tag, m]));
 const PAR = Object.fromEntries(D.params.map((r) => [r.key, r]));
 const TS = D.ts, S = TS.samples, T_END = S[S.length - 1][0];
@@ -42,9 +40,14 @@ const ST = Object.fromEntries(TS.stations.map((s) => [s.name, s]));
 const R_ST = PAR.r_st ? PAR.r_st.value / 1000 : null, R_RET = PAR.r_ret ? PAR.r_ret.value / 1000 : 0.2;
 const POS = {};
 for (const m of D.equipment.modules) if (m.position_mm) POS[m.tag] = [m.position_mm.x / 1000, m.position_mm.y / 1000];
-const resRow = (sc, pol) => D.results.find((r) => r.scenario === sc && r.policy === pol);
 const tOff = {};
 for (const e of TS.events) if (e.kind === 'offline') { const m = /^(PM\d)/.exec(e.text); if (m) tOff[m[1]] = e.t; }
+/* chambers that an order in a note keeps empty: from the moment the note is read until another note lifts it */
+const keep = {};
+for (const r of TS.readings) for (const o of r.orders) {
+  if (o.kind === 'keep_empty') (keep[o.pm] = keep[o.pm] || []).push([r.t_read, Infinity]);
+  if (o.kind === 'use_again') for (const k of keep[o.pm] || []) k[1] = Math.min(k[1], r.t_read);
+}
 const pauses = (TS.pauses || []).map((p) => ({ t0: p.t, t1: p.t_end ?? (p.t + (TS.t_operator_s || 120)) }));
 const inPause = (t) => pauses.some((p) => t >= p.t0 && t < p.t1);
 
@@ -75,10 +78,11 @@ function at(t) {
 function pmState(pm, t, s) {
   if (inPause(t)) return 'pause';
   if (tOff[pm] !== undefined && t >= tOff[pm]) return 'offline';
-  return s[4][PMS.indexOf(pm)];
+  const st = s[4][PMS.indexOf(pm)];
+  return st === 'idle' && (keep[pm] || []).some((k) => t >= k[0] && t < k[1]) ? 'kept' : st;
 }
-const STC = { processing: '#2e9e5b', complete: '#8fcca7', idle: null, offline: '#e0a320', pause: '#d64534' };
-const STN = { processing: 'processing', complete: 'done, waiting for unload', idle: 'idle', offline: 'out of use', pause: 'operator pause' };
+const STC = { processing: '#2e9e5b', complete: '#8fcca7', idle: null, offline: '#e0a320', kept: '#e0a320', pause: '#d64534' };
+const STN = { processing: 'processing', complete: 'done, waiting for unload', idle: 'idle', offline: 'out of use', kept: 'kept empty by a note', pause: 'operator pause' };
 
 /* ---------- robot kinematics (same as tools/presentation/render_cad.py) ---------- */
 const META = D.meta, L1 = META.L1_m, L2 = META.L2_m, DW = META.d_w_m, ZT = META.z_tp_m;
@@ -303,7 +307,7 @@ function anchor(tag, ps, s) {
 }
 function unitStatus(tag, s) {
   if (tag === 'WF') return 'none';
-  if (PMS.includes(tag)) { const st = pmState(tag, T, s); return st === 'offline' ? 'warn' : st === 'pause' ? 'alarm' : st === 'idle' ? 'none' : ''; }
+  if (PMS.includes(tag)) { const st = pmState(tag, T, s); return st === 'offline' || st === 'kept' ? 'warn' : st === 'pause' ? 'alarm' : st === 'idle' ? 'none' : ''; }
   if (inPause(T)) return 'alarm';
   return '';
 }
@@ -501,7 +505,7 @@ function setOpt(k, v) { opt[k] = v; $('tg-' + k).setAttribute('aria-pressed', v)
 function legend() {
   const items = [
     `<span><i style="background:#2e9e5b"></i>Chamber processing</span>`, `<span><i style="background:#8fcca7"></i>Done, waiting for unload</span>`,
-    `<span><i style="background:#e0a320;border-radius:1px;transform:rotate(45deg) scale(.8)"></i>Out of use</span>`, `<span><i style="background:#d64534;border-radius:0"></i>Operator pause</span>`,
+    `<span><i style="background:#e0a320;border-radius:1px;transform:rotate(45deg) scale(.8)"></i>Out of use, or kept empty by a note</span>`, `<span><i style="background:#d64534;border-radius:0"></i>Operator pause</span>`,
     `<span><i style="border:2px solid var(--base);border-radius:50%"></i>Idle chamber</span>`,
     `<span><i style="background:#3f4c6b"></i>Wafer, not processed</span>`, `<span><i style="background:#8493b4"></i>Wafer, processed</span>`,
   ];
@@ -524,46 +528,40 @@ function select(tag, fly) {
 
 /* ---------- KPI strip ---------- */
 {
-  const wph = arun('wafers_per_hour_mean'), done = arun('wafers_done'), pau = arun('operator_pauses'), wr = arun('wrong_decisions');
-  const rec = arun('faults_recovered_without_operator').per_run, con = arun('faults_contained').per_run;
-  const hand = rec.map((v, i) => v + (con[i] || 0)), hmin = Math.min(...hand), hmax = Math.max(...hand);
-  const runs = `${NRUN} runs of all ${K.test_window.scenarios} scenarios`;
   const kp = (title, value, ctx, note) => `<div class="card kpi"><span>${title}</span><b>${value}</b><i>${ctx}</i>${note ? `<i>${note}</i>` : ''}</div>`;
-  const rv = (st, unit, dp = 1) => tagged(esc(rangeTxt(st.min, st.max, dp)) + (unit ? ` <small>${esc(unit)}</small>` : ''), 'Simulation', SRC_AR);
+  const of = (a, b, src = SRC_K) => tagged(`${esc(fmt(a, 0))} <small>of ${esc(fmt(b, 0))}</small>`, 'Simulation', src);
+  const F = K.faults, X = K.stress;
   $('kpis').innerHTML = [
-    kp('Agent v2 throughput, mean', rv(wph, 'wafers/h'), `Simple rule: ${val(PB.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K)}`, runs),
-    kp('Wafers finished', tagged(`${esc(rangeTxt(done.min, done.max, 0))} <small>of ${esc(fmt(PA.wafers_total, 0))}</small>`, 'Simulation', SRC_AR), `Baseline: ${val(PB.wafers_done, '', 'Simulation', SRC_K, 0)} of ${esc(fmt(PB.wafers_total, 0))}`, 'The agent leaves stuck wafers in a chamber it took out of use'),
-    kp('Operator pauses', rv(pau, '', 0), `Baseline: ${val(PB.operator_pauses, '', 'Simulation', SRC_K, 0)}`, `Each costs an assumed ${val(D.agent.t_operator_s, 's', 'Estimate', 'wafer_agent/env.py T_OPERATOR; not measured', 0)}`),
-    kp('Faults handled without the operator', tagged(esc(rangeTxt(hmin, hmax, 0)), 'Derived', SRC_AR + ': recovered + contained per run'), `Baseline: ${val(PB.faults_recovered_without_operator + PB.faults_contained, '', 'Derived', SRC_K + ': recovered + contained', 0)} of ${esc(fmt(PB.faults_met, 0))} faults`, `Fixed, or kept to one chamber that was taken out of use`),
-    kp('Wrong decisions', rv(wr, '', 0), 'Moves the guardrail refused, plus interlock trips', `Baseline: ${val(PB.wrong_decisions, '', 'Simulation', SRC_K, 0)}`),
-    kp('Model answer time, mean', val(AM.mean_answer_time_s, 's', AM.label || 'Simulation', AM.source || '', 2), `${esc(AM.model || D.agent.model || '–')}, effort ${esc(AM.effort || D.agent.effort || '–')}`, `${val(AM.api_calls, 'calls', AM.label || 'Simulation', AM.source || '', 0)} in run 0. Not added to the simulated time`),
+    kp('Every order in the notes kept', of(PA.kept, NS), `Keyword reader: ${val(PK.kept, '', 'Simulation', SRC_K, 0)}`, `AI agent, ${AR.runs} runs with the same result`),
+    kp('Throughput, mean', val(PA.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K), `Keyword reader: ${val(PK.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K)}`, 'Time for the AI to answer is included'),
+    kp('Robot waits for the AI', val(PA.think_s_mean, 's per lot', 'Simulation', SRC_K), `${val(AM.mean_answer_time_s, 's', AM.label, AM.source)} per answer, mean`, `${esc(AM.model)}, effort ${esc(AM.effort)}`),
+    kp('Lots with a needless call', of(PA.lots_with_avoidable_pause, NS), `Keyword reader: ${val(PK.lots_with_avoidable_pause, '', 'Simulation', SRC_K, 0)}`, 'A person called although the tool was safe'),
+    kp('Harder machine faults passed', of(F.counted, F.n, F.source), 'By the planner in plain code, no AI', `After a sensor was moved: ${val(F.after, '', 'Simulation', F.source, 0)}, not a blind test`),
+    kp('Collisions with a bad controller', of(X.collisions, X.runs, X.source), 'In place of the AI, runs with harder faults', `${val(X.refused, 'moves', 'Simulation', X.source, 0)} refused by the rules`),
   ].join('');
-  $('ov-runs').textContent = String(NRUN);
 }
 
 /* ---------- overview charts ---------- */
 function drawWph() {
   const svg = $('ch-wph'), Wd = svg.clientWidth; if (!Wd) return;
-  const rows = D.spread; if (!rows.length) { svg.innerHTML = '<text x="10" y="20">not available: run python -m wafer_agent.repeat summary</text>'; return; }
-  const H = 280, pl = 44, pb = 52, pt = 14;
-  const max = Math.ceil(Math.max(...rows.map((r) => Math.max(+r.agent_wph_max, +r.baseline_wph))) / 50) * 50;
-  const n = rows.length, gw = (Wd - pl - 6) / n, bw = Math.max(3, Math.min(14, gw * 0.34));
+  const rows = K.scenarios, H = 280, pl = 44, pb = 52, pt = 14;
+  const max = Math.ceil(Math.max(...rows.map((r) => Math.max(...r.agent, r.keyword))) / 50) * 50;
+  const n = rows.length, gw = (Wd - pl - 6) / n, bw = Math.max(3, Math.min(14, gw * 0.36));
   const y = (v) => pt + (H - pt - pb) * (1 - v / max);
-  let s = '';
+  let s = `<defs><pattern id="ha" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--alarm)"/><line x1="0" y1="0" x2="0" y2="5" stroke="#fff" stroke-width="1.6"/></pattern></defs>`;
   for (let g = 0; g <= max; g += 50) s += `<line class="grid" x1="${pl}" x2="${Wd - 4}" y1="${y(g)}" y2="${y(g)}"/><text class="mut" x="${pl - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
-  const rot = gw < 24;
+  const rot = gw < 28;
   let g0 = 0;
   rows.forEach((r, i) => {
-    const cx = pl + gw * (i + 0.5), b = +r.baseline_wph, m = +r.agent_wph_mean, lo = +r.agent_wph_min, hi = +r.agent_wph_max;
-    const tip = `${r.scenario}: baseline ${fmt(b)} wafers/h; agent mean ${fmt(m)}, ${fmt(lo)} to ${fmt(hi)} over ${NRUN} runs. Simulation: results/repeats/spread.csv`;
-    s += `<g><title>${esc(tip)}</title><rect x="${cx - bw - 1}" y="${y(b)}" width="${bw}" height="${y(0) - y(b)}" fill="var(--base)"/>
-      <rect x="${cx + 1}" y="${y(m)}" width="${bw}" height="${y(0) - y(m)}" fill="var(--acc)"/>
-      <line x1="${cx + 1 + bw / 2}" x2="${cx + 1 + bw / 2}" y1="${y(hi)}" y2="${y(lo)}" stroke="var(--ink)" stroke-width="1.2"/></g>`;
-    s += rot ? `<text class="mut" transform="translate(${cx + 4},${H - pb + 8}) rotate(-90)" text-anchor="end">${esc(r.scenario)}</text>`
-      : `<text x="${cx}" y="${H - pb + 16}" text-anchor="middle">${esc(r.scenario)}</text>`;
-    if (i === n - 1 || rows[i + 1].group !== r.group) {
+    const cx = pl + gw * (i + 0.5), a = r.agent.reduce((x, v) => x + v, 0) / r.agent.length;
+    const tip = `${r.id}, ${r.title}: AI agent ${fmt(a)} wafers/h, order ${r.agent_ok ? 'kept' : 'broken'}; keyword reader ${fmt(r.keyword)} wafers/h, order ${r.keyword_ok ? 'kept' : 'broken or lot not finished well'}. Simulation: ${SRC_K}`;
+    s += `<g><title>${esc(tip)}</title><rect x="${cx - bw - 1}" y="${y(r.keyword)}" width="${bw}" height="${Math.max(2, y(0) - y(r.keyword))}" fill="${r.keyword_ok ? 'var(--base)' : 'url(#ha)'}"/>
+      <rect x="${cx + 1}" y="${y(a)}" width="${bw}" height="${y(0) - y(a)}" fill="${r.agent_ok ? 'var(--acc)' : 'url(#ha)'}"/></g>`;
+    s += rot ? `<text class="mut" transform="translate(${cx + 4},${H - pb + 8}) rotate(-90)" text-anchor="end">${esc(r.id)}</text>`
+      : `<text x="${cx}" y="${H - pb + 16}" text-anchor="middle">${esc(r.id)}</text>`;
+    if (i === n - 1 || rows[i + 1].language !== r.language) {
       const x0 = pl + gw * g0, x1 = pl + gw * (i + 1);
-      s += `<line class="grid" x1="${x0 + 3}" x2="${x1 - 3}" y1="${H - 26}" y2="${H - 26}"/>` + (x1 - x0 > 34 ? `<text class="mut" x="${(x0 + x1) / 2}" y="${H - 10}" text-anchor="middle">${esc(r.group)}</text>` : '');
+      s += `<line class="grid" x1="${x0 + 3}" x2="${x1 - 3}" y1="${H - 26}" y2="${H - 26}"/><text class="mut" x="${(x0 + x1) / 2}" y="${H - 10}" text-anchor="middle">${esc(r.language)}</text>`;
       g0 = i + 1;
     }
   });
@@ -572,59 +570,47 @@ function drawWph() {
 }
 {
   /* register the per-scenario values once (the chart redraws on resize) */
-  for (const r of D.spread) REG.push({ label: 'Simulation', source: 'results/repeats/spread.csv' }, { label: 'Simulation', source: 'results/results.csv' });
-  const rows = [['Baseline', PB.faults_recovered_without_operator, PB.faults_contained, PB.faults_stopped_for_operator, SRC_K]];
-  const R = arun('faults_recovered_without_operator').per_run, C = arun('faults_contained').per_run, O = arun('faults_stopped_for_operator').per_run;
-  R.forEach((v, i) => rows.push([`Agent, run ${i}`, v, C[i], O[i], SRC_AR]));
-  const mx = Math.max(...rows.map((r) => r[1] + r[2] + r[3]));
-  /* the red part is also hatched and every row carries its counts in words, so the split does not rest on colour */
-  $('ch-fault').innerHTML = rows.map(([n, a, b, c, src]) => `<div class="bar"><span>${esc(n)}</span><span class="tr" role="img" aria-label="${esc(`${n}: fixed ${a}, kept to one chamber ${b}, needed the operator ${c}`)}">
-    <i style="width:${a / mx * 100}%;background:var(--ok)" title="${esc(`fixed ${a}; Simulation: ${src}`)}"></i>
-    <i style="width:${b / mx * 100}%;background:var(--warn)" title="${esc(`kept to one chamber ${b}; Simulation: ${src}`)}"></i>
-    <i class="hatch" style="width:${c / mx * 100}%;background-color:var(--alarm)" title="${esc(`needed the operator ${c}; Simulation: ${src}`)}"></i></span>${tagged(esc(fmt(a + b + c, 0)), 'Simulation', src)}</div>`).join('') +
-    `<div class="key"><span><i style="background:var(--ok)"></i>Fixed</span><span><i style="background:var(--warn)"></i>Kept to one chamber, taken out of use</span><span><i class="hatch" style="background-color:var(--alarm)"></i>Needed the operator</span></div>`;
-  const pr = [['Baseline', PB.operator_pauses, PB.avoidable_pauses, SRC_K]];
-  const P = arun('operator_pauses').per_run, A = arun('avoidable_pauses').per_run;
-  P.forEach((v, i) => pr.push([`Agent, run ${i}`, v, A[i], SRC_AR]));
-  const pm = Math.max(...pr.map((r) => r[1]));
-  $('ch-pause').innerHTML = pr.map(([n, t, a, src]) => `<div class="bar"><span>${esc(n)}</span><span class="tr" role="img" aria-label="${esc(`${n}: needed ${t - a}, avoidable ${a}`)}">
-    <i style="width:${(t - a) / pm * 100}%;background:var(--base)" title="${esc(`needed ${t - a}; Simulation: ${src}`)}"></i>
-    <i class="hatch" style="width:${a / pm * 100}%;background-color:var(--alarm)" title="${esc(`avoidable ${a}; Simulation: ${src}`)}"></i></span>${tagged(esc(fmt(t, 0)), 'Simulation', src)}</div>`).join('') +
-    `<div class="key"><span><i style="background:var(--base)"></i>Needed: a wafer was lost or an interlock tripped</span><span><i class="hatch" style="background-color:var(--alarm)"></i>Avoidable: the simulator's true state was safe</span></div>`;
+  for (const r of K.scenarios) REG.push(...r.agent.map(() => ({ label: 'Simulation', source: SRC_K })), { label: 'Simulation', source: SRC_K });
+  /* the broken part is also hatched and every row carries its count in words, so the split does not rest on colour */
+  $('ch-read').innerHTML = K.readers.map((r) => {
+    const k = r.kept.reduce((a, v) => a + v, 0);
+    return `<div class="bar wide"><span>${esc(r.name)}</span><span class="tr" role="img" aria-label="${esc(`${r.name}: orders kept in ${k} of ${NS} scenarios`)}">
+      <i style="width:${k / NS * 100}%;background:${r === K.readers[0] ? 'var(--acc)' : 'var(--base)'}" title="${esc(`kept ${k}; Simulation: ${r.source}`)}"></i>
+      <i class="hatch" style="width:${(NS - k) / NS * 100}%;background-color:var(--alarm)" title="${esc(`not kept ${NS - k}; Simulation: ${r.source}`)}"></i></span>${tagged(esc(fmt(k, 0)), 'Simulation', r.source)}</div>`;
+  }).join('') + `<div class="key"><span><i style="background:var(--acc)"></i>Every order kept</span><span><i class="hatch" style="background-color:var(--alarm)"></i>An order broken</span></div>`;
+  $('ch-lang').innerHTML = `<table class="stack"><thead><tr><th>Reader of the notes</th>${LANGS.map((l) => `<th class="n">${esc(l)}</th>`).join('')}</tr></thead><tbody>` +
+    K.readers.map((r) => `<tr><td>${esc(r.name)}</td>${r.kept.map((v) => `<td class="n">${tagged(esc(fmt(v, 0)), 'Simulation', r.source)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
 }
 
 /* ---------- walkthrough ---------- */
 const DEC = TS.decisions;
-const STEPS = [];
+const STEPS = [], BY = (d) => d.source === 'llm' ? 'the AI' : 'planner';
 {
-  const sc = TS.scenario, at0 = S[0][3];
+  const sc = TS.scenario, at0 = S[0][3], R = TS.readings, WK = K.walk_keyword;
   const nA = at0.filter((l) => l === 'LL-A').length, nB = at0.filter((l) => l === 'LL-B').length;
   const firstPlace = DEC.find((d) => d.action.startsWith('place_pm'));
   const allBusy = S.find((s) => s[4].every((x) => x !== 'idle'));
-  const fault = TS.events.find((e) => e.kind === 'fault'), off = TS.events.find((e) => e.kind === 'offline');
-  const offDec = off && DEC.find((d) => d.action.startsWith('take_offline'));
-  const iOff = DEC.findIndex((d) => d.action.startsWith('take_offline'));
-  const react = fault ? DEC.filter((d, i) => d.t > fault.t && (iOff < 0 || i < iOff)) : [];
-  const q = (d) => `<blockquote style="margin:6px 0;padding-left:10px;border-left:3px solid var(--line)">${esc(d.reason)} <span class="note">(t = ${esc(fmt(d.t, 1))} s, ${esc(d.source === 'llm' ? 'model' : 'fixed rule')}, confidence ${esc(fmt(d.confidence, 2))})</span></blockquote>`;
-  const tp = sc.t_proc.map((v) => fmt(v, 0)).join(', ');
-  STEPS.push({ t: 0, view: 'll-a', title: `${nA + nB} wafers wait in the load locks`, body: `<p>${nA} wafers in LL-A and ${nB} in LL-B. Scenario ${esc(sc.id)}: ${esc(sc.title)}. Process time per chamber: ${esc(tp)} s. Fault planted in this run: ${esc(sc.faults.map((f) => f.text).join('; ') || 'none')}.</p>` });
-  if (firstPlace) STEPS.push({ t: firstPlace.t, view: firstPlace.action.split(':')[1].toLowerCase(), title: `The agent loads ${firstPlace.action.split(':')[1]}`, body: `<p>Every robot move is one decision. The model picks one of the allowed moves and writes a one-line reason. The guardrail checks the move before the robot runs it.</p>${q(firstPlace)}` });
-  if (allBusy) STEPS.push({ t: allBusy[0], view: 'top', title: 'All three chambers are busy', body: `<p>From t = ${esc(fmt(allBusy[0], 1))} s every chamber holds a wafer. The robot waits at the chamber that will finish first. Moves marked "fixed rule" (a processed wafer goes back to its load lock) are not sent to the model.</p>` });
-  if (fault) STEPS.push({ t: fault.t, view: 'pm3', title: 'A wafer sticks to the PM3 chuck', body: `<p>Planted fault: ${esc(fault.text)}. After the pick, the blade sensor reads empty but PM3 still reads a wafer. The tracking and the sensors now disagree.</p>` });
-  if (react.length) STEPS.push({ t: react[0].t, view: 'pm3', title: 'The agent rechecks, resyncs and retries', body: react.map(q).join('') });
-  if (off) STEPS.push({ t: off.t, view: 'pm3', title: 'The agent takes PM3 out of use', body: `${offDec ? q(offDec) : ''}<p>Production goes on with PM1 and PM2. The stuck wafer stays in PM3 for the operator after the run.</p>` });
-  const mt = TS.metrics, bl = resRow(sc.id, 'baseline');
+  const q = (d) => `<blockquote>${esc(d.reason)} <span class="note">(t = ${esc(fmt(d.t, 1))} s, ${esc(BY(d))})</span></blockquote>`;
+  const note = (r) => `<blockquote class="say">\u201c${esc(r.text)}\u201d <span class="note">(t = ${esc(fmt(r.t, 0))} s)</span></blockquote>`;
+  const read = (r) => `<p><b>The AI understood:</b> ${esc(r.understood)}</p><p><b>Its answer to the writer:</b> ${esc(r.reply)}</p>`;
+  const kept = R[1].orders.find((o) => o.kind === 'keep_empty').pm, first = R[0].orders.find((o) => o.kind === 'keep_empty').pm;
+  const out = DEC.find((d) => d.t > R[1].t_read && d.action === 'pick_pm:' + kept), next = DEC.find((d) => d.t > out.t && d.action.startsWith('place_pm'));
+  STEPS.push({ t: 0, view: 'll-a', title: `${nA + nB} wafers wait in the load locks`, body: `<p>${nA} wafers in LL-A and ${nB} in LL-B. Process time per chamber: ${esc(sc.t_proc.map((v) => fmt(v, 0)).join(', '))} s. Nobody has typed a note yet, so the AI is not asked.</p>` });
+  STEPS.push({ t: firstPlace.t, view: firstPlace.action.split(':')[1].toLowerCase(), title: `The planner loads ${firstPlace.action.split(':')[1]}`, body: `<p>A planner in plain code works out the whole lot and picks each move. Seven safety rules check the move before the robot makes it.</p>${q(firstPlace)}` });
+  STEPS.push({ t: allBusy[0], view: 'top', title: 'All three chambers are busy', body: `<p>From t = ${esc(fmt(allBusy[0], 1))} s every chamber holds a wafer. The robot waits for the chamber that finishes first.</p>` });
+  STEPS.push({ t: R[0].t_read, view: first.toLowerCase(), title: 'A person types a note', body: `${note(R[0])}<p>The AI reads it once, in ${val(R[0].think_s, 's', 'Simulation', SRC_TS)}.</p>${read(R[0])}` });
+  STEPS.push({ t: R[1].t_read, view: kept.toLowerCase(), title: 'The note named the wrong chamber', body: `${note(R[1])}${read(R[1])}` });
+  STEPS.push({ t: next.t, view: kept.toLowerCase(), title: `${kept} stays empty`, body: `<p>${kept} was unloaded at ${esc(fmt(out.t, 0))} s and gets no new wafer. The planner goes on with the other two chambers.</p>${q(next)}` });
+  const mt = TS.metrics, km = WK.metrics;
   STEPS.push({ t: T_END, view: 'cell', title: `Run ends: ${mt.done} of ${mt.wafers} wafers done`, body: `<div class="nums">
-    <div><b>${val(mt.wph, 'wafers/h', 'Simulation', SRC_TS)}</b><span>agent</span></div>
-    <div><b>${bl ? val(+bl.wph, 'wafers/h', 'Simulation', 'results/results.csv (' + sc.id + ', baseline)') : '–'}</b><span>baseline, same seed</span></div>
-    <div><b>${val(mt.operator_pauses, '', 'Simulation', SRC_TS, 0)}</b><span>operator pauses, agent</span></div>
-    <div><b>${bl ? val(+bl.operator_pauses, '', 'Simulation', 'results/results.csv (' + sc.id + ', baseline)', 0) : '–'}</b><span>operator pauses, baseline</span></div>
-    <div><b>${val(mt.held, '', 'Simulation', SRC_TS, 0)}</b><span>wafer held in PM3</span></div>
-    <div><b>${val(mt.makespan_s, 's', 'Simulation', SRC_TS)}</b><span>run time</span></div></div>
-    <p class="note">This is agent run 0. Across ${NRUN} runs, the stuck-wafer scenarios vary the most (Report tab).</p>` });
+    <div><b>${val(mt.notes_broken, '', 'Simulation', SRC_TS, 0)}</b><span>orders broken, AI agent</span></div>
+    <div><b class="bad">${val(km.notes_broken, '', WK.label, WK.source, 0)}</b><span>orders broken, keyword reader</span></div>
+    <div><b>${val(mt.makespan_s, 's', 'Simulation', SRC_TS)}</b><span>run time, AI agent</span></div>
+    <div><b>${val(km.makespan_s, 's', WK.label, WK.source)}</b><span>run time, keyword reader</span></div></div>
+    <p>The keyword reader finds no order in either note and is faster because it uses ${kept}, the chamber it was told to keep empty: ${esc(km.broken.join('; '))}.</p>` });
   $('steps').innerHTML = STEPS.map((s, i) => `<li><button data-i="${i}" id="step-${i + 1}"><b>${i + 1}</b><span>${esc(s.title)}</span></button></li>`).join('');
   $('steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) goStep(+b.dataset.i); });
-  $('wk-lead').innerHTML = `Replay of the recorded agent run ${esc(sc.id)} (${esc(SRC_TS)}), one sample every ${esc(fmt(TS.dt_s, 1))} s. The arm moves to the recorded robot angle and wafer-centre radius through its two-link kinematics. Chamber colours show the recorded chamber states.`;
+  $('wk-lead').innerHTML = `Replay of the recorded run ${esc(sc.id)} of agent version 7 (${esc(SRC_TS)}), one sample every ${esc(fmt(TS.dt_s, 1))} s. The arm moves to the recorded robot angle and wafer-centre radius through its two-link kinematics. Chamber colours show the recorded chamber states.`;
   $('time').max = String(T_END);
 }
 let curStep = -1;
@@ -635,7 +621,7 @@ function goStep(i, instant) {
   $('step-panel').innerHTML = `<h3 style="margin-top:14px">${esc(s.title)}</h3>${s.body}`;
 }
 const logEl = $('wk-log');
-logEl.innerHTML = DEC.map((d, i) => `<div data-i="${i}" class="${d.refused && d.refused.length ? 'blk' : ''}"><span>${esc(fmt(d.t, 1))} s</span><span><code>${esc(d.action)}</code></span><span>${esc(d.reason)} <span class="note">${esc(d.source === 'llm' ? 'model' : 'fixed rule')}, ${esc(fmt(d.confidence, 2))}</span>${d.refused && d.refused.length ? ` <em>refused: ${esc(d.refused.join(', '))}</em>` : ''}</span></div>`).join('');
+logEl.innerHTML = DEC.map((d, i) => `<div data-i="${i}" class="${d.refused && d.refused.length ? 'blk' : ''}"><span>${esc(fmt(d.t, 1))} s</span><span><code>${esc(d.action)}</code></span><span>${esc(d.reason)} <span class="note">${esc(BY(d))}</span>${d.refused && d.refused.length ? ` <em>refused: ${esc(d.refused.join(', '))}</em>` : ''}</span></div>`).join('');
 logEl.addEventListener('click', (e) => { const r = e.target.closest('div[data-i]'); if (r) { setPlaying(false); T = DEC[+r.dataset.i].t; updateTime(); dirty = true; kick(); } });
 REG.push(...DEC.map(() => ({ label: 'Simulation', source: SRC_TS })));
 let lastDec = -2;
@@ -684,7 +670,7 @@ const SEG = {};
 function drawGantt() {
   const svg = $('gantt'), Wd = svg.clientWidth; if (!Wd) return;
   const H = 150, pl = 54, rows = Object.keys(SEG), rh = 22, gap = 6, x = (t) => pl + (Wd - pl - 8) * t / T_END;
-  const col = { processing: 'var(--ok)', complete: '#8fcca7', idle: 'var(--soft)', offline: 'var(--warn)', pause: 'var(--alarm)', carry: 'var(--base)', empty: 'var(--soft)' };
+  const col = { processing: 'var(--ok)', complete: '#8fcca7', idle: 'var(--soft)', offline: 'var(--warn)', kept: '#f3dca6', pause: 'var(--alarm)', carry: 'var(--base)', empty: 'var(--soft)' };
   let s = '';
   rows.forEach((r, k) => {
     const y = 6 + k * (rh + gap);
@@ -692,8 +678,7 @@ function drawGantt() {
     for (const g of SEG[r]) if (g.st !== 'idle' && g.st !== 'empty') s += `<rect x="${x(g.t0)}" y="${y + 1}" width="${Math.max(0.5, x(g.t1) - x(g.t0))}" height="${rh - 2}" fill="${col[g.st]}"><title>${esc(`${r}: ${STN[g.st] || (g.st === 'carry' ? 'carrying a wafer' : g.st)} from ${fmt(g.t0, 1)} to ${fmt(g.t1, 1)} s`)}</title></rect>`;
   });
   const yb = 6 + rows.length * (rh + gap);
-  for (let t = 0; t <= T_END; t += 60) s += `<text class="mut" x="${x(t)}" y="${yb + 12}" text-anchor="middle">${t}</text>`;
-  s += `<text class="mut" x="${Wd - 8}" y="${yb + 12}" text-anchor="end">s</text>`;
+  for (let t = 0; t <= T_END; t += 60) s += `<text class="mut" x="${x(t)}" y="${yb + 12}" text-anchor="middle">${t ? t : '0 s'}</text>`;
   for (const e of TS.events) s += `<line x1="${x(e.t)}" x2="${x(e.t)}" y1="2" y2="${yb}" stroke="${e.kind === 'fault' ? 'var(--alarm)' : 'var(--warn)'}" stroke-dasharray="3 3"><title>${esc(`t = ${fmt(e.t, 1)} s: ${e.text}`)}</title></line>`;
   s += `<line x1="${x(T)}" x2="${x(T)}" y1="0" y2="${yb}" stroke="var(--acc)" stroke-width="2"/>`;
   svg.setAttribute('viewBox', `0 0 ${Wd} ${H}`); svg.innerHTML = s;
@@ -725,36 +710,37 @@ for (const pol of Object.keys(AGG)) {
 let flowPol = 'agent';
 function drawPFD() {
   const g = AGG[flowPol], sp = D.streams.policies[flowPol];
-  const B = { 'LL-A': [40, 80, 170, 64], 'LL-B': [40, 316, 170, 64], PM1: [890, 20, 170, 64], PM2: [890, 196, 170, 64], PM3: [890, 372, 170, 64], lost: [470, 392, 160, 52], 'removed by operator': [700, 404, 170, 44] };
+  const B = { 'LL-A': [40, 80, 170, 64], 'LL-B': [40, 316, 170, 64], PM1: [890, 20, 170, 64], PM2: [890, 196, 170, 64], PM3: [890, 372, 170, 64], lost: [270, 396, 160, 52], 'removed by operator': [590, 400, 180, 44] };
   const C = [550, 220], RC = 58;
   const ctr = (b) => [b[0] + b[2] / 2, b[1] + b[3] / 2];
   const edge = (b, toward) => { const c = ctr(b), dx = toward[0] - c[0], dy = toward[1] - c[1], sx = (b[2] / 2) / Math.abs(dx || 1e-9), sy = (b[3] / 2) / Math.abs(dy || 1e-9), k = Math.min(sx, sy); return [c[0] + dx * k, c[1] + dy * k]; };
   const mk = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
   let s = `<defs>${mk('ah-acc', 'var(--acc)')}${mk('ah-ink', 'var(--ink)')}${mk('ah-alarm', 'var(--alarm)')}</defs>`;
-  let num = 0; const rows = [];
+  let num = 0, labels = ''; const rows = [];
   const line = (p, q, colr, label, side, mid, t) => {
     const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), nx = -dy / l * side, ny = dx / l * side;
     const a = [p[0] + nx * 7, p[1] + ny * 7], b = [q[0] + nx * 7, q[1] + ny * 7];
     s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${colr}" stroke-width="2" marker-end="url(#${mid})"/>`;
     const m = [a[0] + (b[0] - a[0]) * t + nx * 22, a[1] + (b[1] - a[1]) * t + ny * 22], tw = label.t.length * 7 + 36;
-    s += `<rect x="${m[0] - 42}" y="${m[1] - 15}" width="${tw}" height="22" rx="11" fill="var(--card)" opacity="0.94"/><circle cx="${m[0] - 30}" cy="${m[1] - 4}" r="10" fill="var(--card)" stroke="${colr}"/><text x="${m[0] - 30}" y="${m[1]}" text-anchor="middle" font-size="12">${label.n}</text><text x="${m[0] - 16}" y="${m[1]}">${esc(label.t)}</text>`;
+    labels += `<rect x="${m[0] - 42}" y="${m[1] - 15}" width="${tw}" height="22" rx="11" fill="var(--card)" opacity="0.94"/><circle cx="${m[0] - 30}" cy="${m[1] - 4}" r="10" fill="var(--card)" stroke="${colr}"/><text x="${m[0] - 30}" y="${m[1]}" text-anchor="middle" font-size="12">${label.n}</text><text x="${m[0] - 16}" y="${m[1]}">${esc(label.t)}</text>`;
   };
   const rb = (pt) => { const dx = pt[0] - C[0], dy = pt[1] - C[1], l = Math.hypot(dx, dy); return [C[0] + dx / l * RC, C[1] + dy / l * RC]; };
-  const order = [['LL-A', 'RB-01'], ['LL-B', 'RB-01'], ['RB-01', 'PM1'], ['RB-01', 'PM2'], ['RB-01', 'PM3'], ['PM1', 'RB-01'], ['PM2', 'RB-01'], ['PM3', 'RB-01'], ['RB-01', 'LL-A'], ['RB-01', 'LL-B'], ['RB-01', 'lost'], ['lost', 'removed by operator']];
+  const order = [['LL-A', 'RB-01'], ['LL-B', 'RB-01'], ['RB-01', 'PM1'], ['RB-01', 'PM2'], ['RB-01', 'PM3'], ['PM1', 'RB-01'], ['PM2', 'RB-01'], ['PM3', 'RB-01'], ['RB-01', 'LL-A'], ['RB-01', 'LL-B'], ['RB-01', 'lost'], ['lost', 'removed by operator'], ['RB-01', 'removed by operator']];
   for (const [a, b] of order) {
     const e = g[a + '>' + b]; if (!e) continue;
     num++;
     rows.push({ n: num, a, b, w: e.w, r: e.r });
-    const fwd = a.startsWith('LL') || b.startsWith('PM'), lost = a === 'lost' || b === 'lost';
+    const fwd = a.startsWith('LL') || b.startsWith('PM'), lost = a === 'lost' || b === 'lost' || b === 'removed by operator';
     const colr = lost ? 'var(--alarm)' : fwd ? 'var(--acc)' : 'var(--ink)', mid = lost ? 'ah-alarm' : fwd ? 'ah-acc' : 'ah-ink';
-    const t = lost ? `${fmt(e.w, 0)} wafers` : `${fmt(e.w, 0)} wafers, ${fmt(e.r, 1)}/h`;
+    const t = lost ? `${fmt(e.w, 0)} ${e.w === 1 ? 'wafer' : 'wafers'}` : `${fmt(e.w, 0)} wafers, ${fmt(e.r, 1)}/h`;
     let p, q;
     if (a === 'RB-01' && b !== 'lost') { const bb = B[b]; q = edge(bb, C); p = rb(ctr(bb)); }
     else if (b === 'RB-01') { const bb = B[a]; p = edge(bb, C); q = rb(ctr(bb)); }
-    else if (b === 'lost') { p = [C[0], C[1] + RC]; q = [ctr(B.lost)[0], B.lost[1]]; }
+    else if (b === 'lost') { p = rb(ctr(B.lost)); q = edge(B.lost, C); }
     else { p = [B.lost[0] + B.lost[2], ctr(B.lost)[1]]; q = [B[b][0], ctr(B[b])[1]]; }
-    line(p, q, colr, { n: num, t }, 1, mid, a === 'RB-01' && b !== 'lost' ? 0.62 : b === 'RB-01' ? 0.38 : 0.5);
+    line(p, q, colr, { n: num, t }, 1, mid, b === 'lost' ? 0.8 : a === 'RB-01' && !lost ? 0.62 : b === 'RB-01' ? 0.38 : 0.5);
   }
+  s += labels;
   for (const [k, b] of Object.entries(B)) {
     const t1 = EQ[k] ? k : k === 'lost' ? 'Lost from blade' : 'Removed by operator', t2 = EQ[k] ? EQ[k].name : '';
     s += `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><text x="${b[0] + b[2] / 2}" y="${b[1] + (t2 ? 27 : b[3] / 2 + 5)}" text-anchor="middle" font-weight="600">${esc(t1)}</text>` + (t2 ? `<text class="mut" x="${b[0] + b[2] / 2}" y="${b[1] + 47}" text-anchor="middle">${esc(t2)}</text>` : '');
@@ -768,21 +754,26 @@ function drawPFD() {
     rows.map((r) => `<tr><td>${r.n}</td><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td class="n">${val(r.w, '', sp.label, sp.source, 0)}</td><td class="n">${val(r.r, 'wafers/h', sp.label, sp.source + ', ' + sp.window)}</td><td>out of ${esc(r.a)}: ${chk(r.a, 'out')}; into ${esc(r.b)}: ${chk(r.b, 'in')}</td></tr>`).join('') + '</tbody>';
   $('stream-table').insertAdjacentHTML('beforeend', `<caption class="note" style="caption-side:bottom;text-align:left;padding-top:8px">${esc(sp.window)}. Rates are wafers per hour of simulated tool time. Each stream adds up the wafer events in ${esc(sp.source)}. The 3D view draws them as ${FLOWS.length} paths, from each load lock to each chamber and back. Lost wafers have no path.</caption>`);
 }
-$('flow-pol').innerHTML = ['agent', 'baseline'].map((p) => `<button class="btn" data-p="${p}" aria-pressed="${p === flowPol}">${p === 'agent' ? 'Agent' : 'Baseline rule'}</button>`).join('');
+$('flow-pol').innerHTML = Object.keys(NAMES).map((p) => `<button class="btn" data-p="${p}" aria-pressed="${p === flowPol}">${NAMES[p]}</button>`).join('');
 $('flow-pol').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; flowPol = b.dataset.p; $('flow-pol').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); drawPFD(); });
 {
   const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="${c || 'var(--line)'}" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 26}" text-anchor="middle" font-weight="600">${esc(t)}</text>${sub.map((s, i) => `<text class="mut" x="${x + w / 2}" y="${y + 46 + i * 17}" text-anchor="middle">${esc(s)}</text>`).join('')}`;
   const ar = (x1, y1, x2, y2, t, c = 'var(--ink)') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2" marker-end="url(#ah2)"/>` + (t ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 8}" text-anchor="middle" class="mut">${esc(t)}</text>` : '');
   const A = D.agent;
   $('dfd').innerHTML = `<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>` +
-    box(10, 60, 180, 96, 'Simulator', ['wafer_sim ClusterTool', 'plus planted faults']) +
-    box(240, 60, 190, 96, 'Observation', ['tracking, sensor readings,', 'allowed moves']) +
-    box(480, 60, 190, 96, 'Agent', [`${A.model || 'model'}, effort ${A.effort || '–'}`, 'action, reason, confidence'], 'var(--acc)') +
-    box(720, 60, 170, 96, 'Guardrail', [`rules G0 to G${A.rules.length - 1}`, `confidence below ${fmt(A.conf_min, 1)} pauses`]) +
-    box(940, 10, 150, 70, 'Robot move', []) + box(940, 100, 150, 70, 'Operator pause', []) + box(720, 190, 170, 60, 'Refused', ['agent asked again']) +
-    ar(190, 108, 240, 108) + ar(430, 108, 480, 108) + ar(670, 108, 720, 108) + ar(890, 90, 940, 50, 'allow') + ar(890, 125, 940, 135, 'pause') +
-    ar(805, 156, 805, 190, '') + `<path d="M720,220 L575,220 L575,156" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>` +
-    `<path d="M1015,10 L1015,2 L100,2 L100,60" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah2)"/><text class="mut" x="560" y="18" text-anchor="middle">the move changes the simulated tool</text>`;
+    box(10, 100, 170, 96, 'Simulator', ['wafer_sim ClusterTool', 'plus planted faults']) +
+    box(230, 100, 190, 96, 'Observation', ['tracking, wafer sensors,', 'port sensors, chamber times']) +
+    box(230, 10, 190, 66, 'Note from a person', ['any wording or language']) +
+    box(480, 10, 200, 66, 'AI reads the note once', [`${A.model || 'model'}`], 'var(--acc)') +
+    box(480, 100, 200, 96, 'Planner in plain code', ['plans the whole lot', 'by the orders']) +
+    box(740, 100, 170, 96, 'Safety rules', [`G0 to G${A.rules.length - 1}, plain code`, 'check every move']) +
+    box(960, 70, 130, 60, 'Robot move', []) + box(960, 166, 130, 60, 'Call a person', []) + box(740, 226, 170, 34, '', []) +
+    `<text x="825" y="248" text-anchor="middle" font-weight="600">Refused: choose again</text>` +
+    ar(180, 148, 230, 148) + ar(420, 148, 480, 148) + ar(420, 43, 480, 43) + ar(680, 148, 740, 148) + ar(910, 130, 960, 104) + ar(910, 170, 960, 194) + ar(825, 196, 825, 226, '') +
+    ar(580, 76, 580, 100, '') + `<text class="mut" x="590" y="93">orders</text>` +
+    `<path d="M740,243 L580,243 L580,196" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>` +
+    `<path d="M680,30 L720,30" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/><text x="728" y="35">one line back to the writer</text>` +
+    `<path d="M1040,70 L1040,4 L95,4 L95,100" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah2)"/><text class="mut" x="106" y="34">the move</text><text class="mut" x="106" y="52">changes the tool</text>`;
 }
 
 /* ---------- balances ---------- */
@@ -796,7 +787,7 @@ const BALCHK = { units: 0, bad: 0 };
     const seg = (v, c, n) => v ? `<i style="width:${v / tl.loaded * 100}%;background:${c}" title="${esc(`${n} ${v}; ${b.label}: ${b.source}`)}"></i>` : '';
     const rows = mods.map(([m, r]) => { const c = r.start + r.wafers_in - r.wafers_out - r.end; BALCHK.units++; if (Math.abs(c) > D.balances.tolerance) BALCHK.bad++;
       return `<tr><td>${esc(m)}</td><td class="n">${val(r.start, '', b.label, b.source, 0)}</td><td class="n">${val(r.wafers_in, '', b.label, b.source, 0)}</td><td class="n">${val(r.wafers_out, '', b.label, b.source, 0)}</td><td class="n">${val(r.end, '', b.label, b.source, 0)}</td><td class="n ${c ? 'bad' : 'ok'}">${c}</td></tr>`; }).join('');
-    return `<div class="card"><h3>${p === 'agent' ? 'Agent' : 'Baseline rule'} <span class="note">${esc(b.window)}</span></h3>
+    return `<div class="card"><h3>${NAMES[p]} <span class="note">${esc(b.window)}</span></h3>
       <div class="bar"><span>Loaded ${esc(fmt(tl.loaded, 0))}</span><span class="tr">${seg(tl.done, 'var(--ok)', 'done')}${seg(tl.held_in_chamber, 'var(--warn)', 'held in a chamber')}${seg(tl.lost, 'var(--alarm)', 'lost')}${seg(tl.not_started + tl.on_blade, 'var(--base)', 'not started or on blade')}</span><b class="${tc ? 'bad' : 'ok'}">${tc}</b></div>
       <p class="note">Done ${val(tl.done, '', b.label, b.source, 0)}, held in a chamber ${val(tl.held_in_chamber, '', b.label, b.source, 0)}, lost ${val(tl.lost, '', b.label, b.source, 0)}, not started ${val(tl.not_started, '', b.label, b.source, 0)}, on the blade ${val(tl.on_blade, '', b.label, b.source, 0)}. Loaded minus these: ${tc}.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Unit</th><th class="n">Start</th><th class="n">In</th><th class="n">Out</th><th class="n">End</th><th class="n">Closure</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
@@ -869,32 +860,29 @@ const PARCHK = { n: 0, bad: [] };
 
 /* ---------- report ---------- */
 {
-  const wph = arun('wafers_per_hour_mean'), nf0 = arun('wafers_per_hour_mean_no_fault'), pau = arun('operator_pauses');
-  const STK = ['S1', 'S2', 'S3'], sd = D.spread.filter((r) => STK.includes(r.scenario)).map((r) => +r.agent_wph_sd);
-  const faster = D.spread.filter((r) => +r.runs_faster === NRUN).map((r) => r.scenario), slower = D.spread.filter((r) => +r.runs_slower === NRUN).map((r) => r.scenario);
   $('rep-sum').innerHTML = `<h3>Summary</h3>
-    <p>On the same ${esc(fmt(K.test_window.scenarios, 0))} test scenarios and seeds, the agent ran at ${tagged(esc(rangeTxt(wph.min, wph.max)), 'Simulation', SRC_AR)} wafers per hour over ${NRUN} runs, against ${val(PB.wafers_per_hour_mean, '', 'Simulation', SRC_K)} for the fixed baseline rule. It called the operator ${tagged(esc(rangeTxt(pau.min, pau.max, 0)), 'Simulation', SRC_AR)} times per run, against ${val(PB.operator_pauses, '', 'Simulation', SRC_K, 0)} for the baseline. In no run did the guardrail refuse a move or an interlock trip.</p>
-    <p>Faster in all ${NRUN} runs: ${esc(faster.join(', ') || '–')}. Slower in all ${NRUN} runs: ${esc(slower.join(', ') || '–')}. In the four scenarios without faults (N1 to N4) the agent's mean was ${tagged(esc(rangeTxt(nf0.min, nf0.max)), 'Simulation', SRC_AR)} wafers per hour, against ${val(PB.wafers_per_hour_mean_no_fault, '', 'Simulation', SRC_K)}. Only run 0 reached ${esc(fmt(nf0.max))}; runs 1 to ${NRUN - 1} stayed near ${esc(fmt(nf0.min))}.</p>
-    <p>The agent finishes fewer wafers (${esc(rangeTxt(arun('wafers_done').min, arun('wafers_done').max, 0))} against ${esc(fmt(PB.wafers_done, 0))}). When a wafer sticks, it leaves the wafer in that chamber, takes the chamber out of use and keeps running, instead of stopping the tool.</p>`;
+    <p>Agent version 7 kept every order in ${val(PA.kept, '', 'Simulation', SRC_K, 0)} of ${NS} scenarios with notes in ${esc(LANGS.slice(0, -1).join(', '))} and ${esc(LANGS[LANGS.length - 1])}, in each of ${AR.runs} runs. The same planner with a keyword reader, which got an English translation of every note, kept them in ${val(PK.kept, '', 'Simulation', SRC_K, 0)}.</p>
+    <p>The agent ran at ${val(PA.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K)}, the keyword reader at ${val(PK.wafers_per_hour_mean, 'wafers/h', 'Simulation', SRC_K)}. A run that ignores an order can be the faster one, so speed alone says little here: the planner without any reader is the fastest and keeps the fewest orders.</p>
+    <p>For machine faults the project uses no AI. The planner passed ${val(K.faults.counted, '', 'Simulation', K.faults.source, 0)} of ${esc(fmt(K.faults.n, 0))} harder fault scenarios in the counted run; version 6 passed ${val(K.faults.v6, '', 'Simulation', K.faults.source, 0)}.</p>`;
   const V = D.verification;
   $('rep-ver').innerHTML = `<h3>Verification</h3><ul class="plain">
     <li>Test suite: ${V ? tagged(`${V.passed} passed, ${V.failed + V.errors} failed`, 'Simulation', V.command + ', ' + V.date + ': ' + V.summary) + ` (<code>python -m pytest</code>, ${esc(V.date)})` : 'not available: run python tools/showcase/verify.py'}.</li>
     <li>Wafer balances recomputed here: ${BALCHK.bad ? `<span class="bad">${BALCHK.bad} of ${BALCHK.units} do not close</span>` : `<span class="ok">${BALCHK.units} of ${BALCHK.units} close</span>`}.</li>
-    <li>Flow streams against the balance: ${FLOWCHK.bad ? `<span class="bad">${FLOWCHK.bad} of ${FLOWCHK.n} unit totals differ</span>` : `<span class="ok">${FLOWCHK.n} of ${FLOWCHK.n} unit totals match</span>`}, agent and baseline (Flow diagram tab).</li>
+    <li>Flow streams against the balance: ${FLOWCHK.bad ? `<span class="bad">${FLOWCHK.bad} of ${FLOWCHK.n} unit totals differ</span>` : `<span class="ok">${FLOWCHK.n} of ${FLOWCHK.n} unit totals match</span>`}, for both controllers (Flow diagram tab).</li>
     <li>Equipment values against <code>params.json</code>: ${PARCHK.bad.length ? `<span class="bad">${PARCHK.bad.length} differ</span>` : `<span class="ok">${PARCHK.n} of ${PARCHK.n} match</span>`}.</li>
     <li>Not checked: real hardware. The page runs no model of its own, so there is no second model to compare against.</li></ul>`;
   $('rep-lim').innerHTML = `<h3>Limits</h3><ul class="plain">
     <li>No real hardware: robot, chambers and sensors are simulated.</li>
-    <li>The prompt was changed once after a test scenario, and the same ${esc(fmt(K.test_window.scenarios, 0))} scenarios were used to tune and to test.</li>
-    <li>${NRUN} runs per scenario is a small sample. In the stuck-wafer scenarios ${STK.join(', ')} the standard deviation is ${esc(rangeTxt(Math.min(...sd), Math.max(...sd), 0))} wafers per hour.</li>
-    <li>Operator time per pause (${esc(fmt(D.agent.t_operator_s, 0))} s) is an assumption. The model's answer time is not added to the simulated time here; with it the published run falls from 102.4 to 86.4 wafers per hour (worst case, results/v4/compare.md).</li>
-    <li>The baseline is too simple. A stronger rule, tested later, finishes 23 of the 24 scenarios successfully at 106.3 wafers per hour, better than the agent shown here (results/v4/compare.md). The final agent, version 7, leaves faults to a planner in plain code and uses the model to read operator notes (results/v4/compare7.md).</li></ul><p class="note">Full list: docs/known-limits.md.</p>`;
-  $('rep-wrong').innerHTML = `<h3>Where agent version 2 fails</h3><p>In one state (all chambers busy, t = 201 s) the model either picked a move that its own reason called not allowed, or gave no usable answer. This happened in 19 of 32 visits over 4 runs. The guardrail treats it as low confidence and pauses the tool. That is safe, but each pause costs the assumed operator time. Version 3 asks for the reason before the action and chose a safe move in that state.</p><p class="note">Source: docs/known-limits.md, results/repeats/.</p>`;
-  REG.push({ label: 'Simulation', source: 'docs/known-limits.md, results/repeats/' });
+    <li>The notes were written by separate AI sessions, not by people in a fab. No native speaker has read the ones in Mandarin, Malay and Tamil.</li>
+    <li>The prompt was tuned on practice notes. The ${NS} scenarios here were new to it, and the test plan was committed before the runs.</li>
+    <li>The time a person needs per call (${esc(fmt(D.agent.t_operator_s, 0))} s) is an assumption.</li>
+    <li>The port sensors are lines in the simulator and in the CAD model. No sensor head is chosen.</li></ul><p class="note">Full list: docs/known-limits.md.</p>`;
+  $('rep-wrong').innerHTML = `<h3>Where version 7 is weak</h3><p>A request that fits none of its order kinds is decided step by step by the AI. That works, but the robot then stands still for about 95 s per lot, against 2 to 7 s when the note fits an order.</p><p>In the counted run two of the ${esc(fmt(K.faults.n, 0))} harder fault scenarios failed. After a sensor was moved to a place where it can be built, all ${esc(fmt(K.faults.n, 0))} pass, but the scenarios were known by then.</p><p class="note">Source: docs/known-limits.md, results/v4/compare7.md.</p>`;
+  REG.push({ label: 'Simulation', source: 'docs/known-limits.md, results/v4/compare7.md' });
   $('rep-links').innerHTML = `<h3>In the repository</h3><ul class="plain">
-    <li><a href="agent.html">docs/agent.html</a>: replay of the final agent (version 7) and its opponents without AI, no login</li>
+    <li><a href="agent.html">docs/agent.html</a>: guided story and all recordings of agent version 7 and its opponents, no login</li>
     <li>docs/project-intro.md, docs/known-limits.md, docs/ai-tools-used.md</li>
-    <li>results/: results.csv, summary.csv, repeats/spread.md, showcase/*.json</li>
+    <li>results/v4/compare7.md: every controller on every test; results/showcase/: the data of this page</li>
     <li>wafer_agent/: environment, guardrail, agent, harness; tools/showcase/: this page</li></ul>`;
   $('ab-model').textContent = `${D.agent.model || '–'}, effort ${D.agent.effort || '–'}`;
 }

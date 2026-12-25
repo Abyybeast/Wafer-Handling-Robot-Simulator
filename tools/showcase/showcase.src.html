@@ -71,6 +71,8 @@ h2.sec{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:6px 0 14px}
 @media(max-width:980px){.grid21{grid-template-columns:minmax(0,1fr)}}
 .bars{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
 .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.bar.wide{grid-template-columns:minmax(0,1fr) 2.2em;row-gap:3px}.bar.wide>span:first-child{grid-column:1/-1}
+blockquote{margin:8px 0;padding:0 0 0 12px;border-left:3px solid var(--line)}blockquote.say{border:0;padding:10px 14px;border-radius:12px 12px 12px 3px;background:#fff4ec}
 .bar .tr{display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--soft)}
 .bar .tr i{display:block;height:100%}
 .bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
@@ -165,22 +167,22 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
     </div>
     <div class="card">
       <h2 id="ov-title">What the tool does</h2>
-      <p>New wafers wait in two load locks. A single-arm vacuum robot carries each wafer to one of three process chambers and back. In agent version 2, shown here, a language model chooses almost every robot move and writes its reason in one line. A guardrail written in plain code checks each move. It pauses the tool and calls the operator when the state is unsafe or the agent is unsure.</p>
-      <p><b>The final agent is version 7.</b> It reads the notes people on shift type and turns them into orders. A planner in plain code drives the robot by them and handles the faults, because code turned out better at that than version 2. <a href="agent.html#story">See version 7 in the guided story</a>.</p>
-      <p class="note">Agent numbers show the lowest and highest of <span id="ov-runs"></span> runs over all 24 test scenarios. The baseline is the first, simple rule: first come, first served, one retry, else alarm. Every run gives the same result. Hover over or tap a number to see its source.</p>
-      <h3 style="margin-top:16px">What happened to each fault</h3>
-      <div class="bars" id="ch-fault"></div>
+      <p>New wafers wait in two load locks. A robot with one arm carries each wafer to one of three process chambers and back.</p>
+      <p>People on shift type notes to the tool, in their own words and language. An AI reads each note once and turns it into orders. A planner in plain code drives the robot by them, and seven safety rules check every move. <a href="agent.html#story">See it in the guided story</a>.</p>
+      <h3 style="margin-top:16px">Scenarios where every order was kept, of 40</h3>
+      <div class="bars" id="ch-read"></div>
+      <p class="note">All four use the same planner, sensors and safety rules. Only the reading of the notes differs. Hover over or tap a number to see its source.</p>
       <div id="ov-sel"><p class="note">Click or tap a tag in the 3D view for that unit's main dimensions.</p></div>
     </div>
   </div>
   <div class="grid21">
-    <div class="card"><h3>Throughput per scenario, wafers per hour</h3><div class="scroll"><svg class="chart" id="ch-wph" role="img" aria-label="Throughput per scenario, baseline and agent"></svg></div><p class="note phone-only">Swipe sideways to see all scenarios.</p><div class="key"><span><i style="background:var(--base)"></i>Baseline rule, one run</span><span><i style="background:var(--acc)"></i>Agent, mean of 4 runs</span><span><i style="background:var(--ink);width:2px"></i>Lowest to highest run</span></div><p class="note">Source: results/results.csv, results/repeats/spread.csv. Hover over or tap a bar to see its values.</p></div>
-    <div class="card"><h3>Operator pauses per run</h3><div class="bars" id="ch-pause"></div><p class="note">Each pause costs an assumed 120 s of tool time. Source: results/repeats/spread_runs.csv.</p></div>
+    <div class="card"><h3>Throughput per scenario, wafers per hour</h3><div class="scroll"><svg class="chart" id="ch-wph" role="img" aria-label="Throughput per scenario, keyword reader and AI agent"></svg></div><p class="note phone-only">Swipe sideways to see all scenarios.</p><div class="key"><span><i style="background:var(--acc)"></i>AI agent, mean of 3 runs</span><span><i style="background:var(--base)"></i>Keyword reader, order kept</span><span><i class="hatch" style="background-color:var(--alarm)"></i>Keyword reader, order broken</span></div><p class="note">A tall hatched bar is a fast run that ignored the note. In two scenarios it is close to zero: the lot stood still and a person was called again and again.</p></div>
+    <div class="card"><h3>Orders kept by language, of 10</h3><div class="scroll" id="ch-lang"></div><p class="note">Ten scenarios per language. The first keyword reader got an English translation of every note, the second one read the notes as written.</p></div>
   </div>
 </section>
 
 <section id="tab-walkthrough">
-  <h2 class="sec">One recorded run: a wafer sticks three times</h2>
+  <h2 class="sec">One recorded run: a note names the wrong chamber</h2>
   <p class="lead" id="wk-lead"></p>
   <div class="grid2">
     <div id="slot-walk"></div>
@@ -204,7 +206,7 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
 
 <section id="tab-flow">
   <h2 class="sec">Every wafer goes through the robot</h2>
-  <p class="lead">Each stream counts the wafer moves in all recorded runs (24 runs, 12 wafers each). The numbers match the Balances tab and the moving dots in the 3D view.</p>
+  <p class="lead">Each stream counts the wafer moves in the 40 recorded runs with notes, 12 wafers each. The numbers match the Balances tab and the moving dots in the 3D view.</p>
   <div class="switch" id="flow-pol"></div>
   <p class="note phone-only">Swipe sideways to see the whole diagram.</p>
   <div class="card flow scroll"><svg id="pfd" viewBox="0 0 1100 470" role="img" aria-label="Block diagram of wafer streams between load locks, robot and process chambers"></svg></div>
@@ -253,12 +255,12 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
   <div class="grid2">
     <div class="card">
       <h3>Project</h3>
-      <p>Solo entry to the YAI Singapore Youth AI Hackathon 2026/27, University division, AI Robotics &amp; Smart Devices track. An AI agent reads the notes people on shift type and runs the simulated tool by them. This page shows the tool itself and one run of an earlier version of the agent, which chose almost every move.</p>
+      <p>Solo entry to the YAI Singapore Youth AI Hackathon 2026/27, University division, AI Robotics &amp; Smart Devices track. An AI agent reads the notes people on shift type and runs the simulated tool by them. This page shows the tool itself, one run of the agent (version 7) and the figures of its test.</p>
       <p>Author name, university and photo are added by the author.</p>
     </div>
     <div class="card">
       <h3>AI tools used</h3>
-      <p>The scheduling agent is a language model (<span id="ab-model"></span>). The code, the test harness, the renders and this page were written with an AI coding assistant. <code>docs/ai-tools-used.md</code> in the repository lists what the author decided and checked.</p>
+      <p>The reader of the notes is a language model (<span id="ab-model"></span>). The code, the test harness, the renders and this page were written with an AI coding assistant. <code>docs/ai-tools-used.md</code> in the repository lists what the author decided and checked.</p>
     </div>
   </div>
 </section>

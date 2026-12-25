@@ -682,6 +682,35 @@ Changed
 - Not done: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the
   video watched from start to end, a phone scan of the QR code, a test print of the poster.
 
+## 2026-12-25, session 20: easier for a judge
+
+Decided
+- My message was: upgrade what can still be upgraded, make it easier for judges and better to look at. Claude Code went through the pages like a judge who sees
+  them for the first time and proposed the order: start page, guided story, 3D showcase. The agent itself did not change and no model was called.
+- The start page opens with one lot played twice, side by side: without AI the order in the note is broken, with the agent it is kept. The numbers come after it.
+- A table for judges names each item of the Boss Check and of the submission list and links to the place that shows it.
+- The replay page opens with the guided story. The recordings, the results and the limits each have their own tab and link.
+- The 3D showcase now shows version 7. Until today it still showed version 2 and its old numbers.
+
+Failed
+- The old start page asked for a lot of reading before anything moved.
+- The first count said "76 needless calls" for the keyword reader. They come from two lots only, T16 and T18, with 38 calls each. The page now counts lots: 0 of 40
+  with the agent, 2 of 40 with the keyword reader.
+- A first text on the showcase said that the reader had taken every chamber out of use in these two lots. The recordings show something else: it misread
+  which chamber one wafer had to use, and the lot stood still. The text was corrected.
+- The flow table of the showcase did not close at first (956 against 958 wafers): two wafers that an operator took off the robot had no line of their own. They have one now.
+- In the guided story notes were cut off on a laptop with a low screen (1366 x 657). Smaller type and a hidden timeline, except where the chapter is about it, fixed it.
+- On a phone some station names lay on top of each other or on a box. They now move clear of the boxes.
+
+Changed
+- `docs/index.html`, `docs/agent.html`, `docs/showcase.html` and `docs/sim.html` rebuilt; new `docs/preview.jpg` for links in chat and mail programs.
+- `tools/presentation/make_showcase.py` reads the recorded runs of version 7; the pictures in `presentation-assets/showcase/` and the page pictures in the deck were taken again.
+- `tools/showcase/verify.py` runs the 19 test files four at a time: 551 passed in 90 s, and 551 again after the last change.
+- Checks: the 12 screens of the guided story at four sizes, the other tabs at three, the start page at five and the showcase at three sizes. Nothing wider than the
+  screen, no cut-off notes, no console errors. Showcase: 0 text overlaps on 42 views. Deck: 20 of 20 slides ok.
+- Not done, as before: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the
+  pages on a real phone (the phone sizes are simulated in Chrome), and by a person who sees them for the first time.
+
 ## Reflection (to write at the end)
 
 Notes to draw on: where the agent beat the baseline and where it did not; which wrong decisions surprised me;

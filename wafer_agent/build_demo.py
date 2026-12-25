@@ -158,6 +158,7 @@ def story(runs: dict) -> dict | None:
             or any(s["executed"] == "pick_ll:LL-A" and hold["t"] < s["t0"] < lift["t"] for s in h["steps"])
             or m["metrics"]["broken"] or not mk["metrics"]["broken"] or not mr.get("reply") or [o["kind"] for o in mr["orders"]] != ["lot_first"]
             or e["metrics"]["broken"] or not ek["metrics"]["broken"] or not er["stepped"]
+            or "Wafer 0 is our send-ahead" not in en["text"] or "LL-B" not in mn["text"] or "LL-A" not in hold["text"]
             or c["metrics"].get("damage") or len(co["wrong"]) < 2 or not crack["triggered"]):
         raise SystemExit("the story no longer matches the recordings: rewrite story()")
     q = lambda x: f"\u201c{x}\u201d"
@@ -168,35 +169,42 @@ def story(runs: dict) -> dict | None:
            f"{end['wafers']} wafers, three process chambers, one robot. Nobody has typed anything yet, so the AI is not asked. A planner in plain code has already worked out "
            f"the whole lot: {q(plan['reason'])}"),
         at(a, "agent", r1, "A person types a note",
-           f"At {n1['t']:.0f} s this note arrives: {q(n1['text'])} The AI reads it once, in {r1['think_s']:.1f} s, and turns it into an order the planner can keep: no new wafer into PM2. "
-           f"It also writes one line back to the writer: {q(a['agent']['readings'][0]['reply'])}"),
+           f"At {n1['t']:.0f} s a note arrives. The AI reads it once, in {r1['think_s']:.1f} s, and turns it into an order the planner can keep: no new wafer into PM2. "
+           "It also writes one line back, so the person sees at once how the note was understood."),
         at(a, "agent", r2, "Wrong chamber",
-           f"{n2['t'] - n1['t']:.0f} s later: {q(n2['text'])} The AI lifts the first order and keeps PM1 empty instead."),
+           f"{n2['t'] - n1['t']:.0f} s later the same person corrects the note. The AI lifts the first order and keeps PM1 empty instead."),
         at(a, "agent", without, "The planner goes on without PM1",
            f"PM1 was unloaded at {out['t0']:.0f} s and gets no new wafer. The planner works with PM2 and PM3 to the end of the lot. The AI answered {answers} times in the "
            f"whole run, and {end['done']} of {end['wafers']} wafers are done at {end['makespan_s']:.0f} s."),
         at(b, "plan_keyword", bad, "The same notes without AI",
            f"The same planner, but a keyword reader reads the notes. It finds no order in either of them, so wafer {miss[1]} goes into PM1 and runs there from {miss[2]:.0f} to {miss[3]:.0f} s. The order is broken."),
         at(h, "agent", other, "A load lock on hold",
-           f"Another run: {q(hold['text'])} Version 6 had no order for this and decided such lots step by step. Version 7 has the order. The AI reads the note once, in "
-           f"{hr['think_s']:.1f} s, and the planner takes new wafers from LL-B only. At {lift['t']:.0f} s a second note releases LL-A."),
+           f"Another run. A person puts load lock LL-A on hold. The AI reads the note once, in {hr['think_s']:.1f} s, and the planner takes new wafers from LL-B only. "
+           f"At {lift['t']:.0f} s a second note releases LL-A."),
         at(m, "agent", ms, f"A note in {LANGUAGE_OF[m['scenario']['id']].split()[0]}",
-           f"{q(mn['text'])} The AI reads it in {ms['think_s']:.1f} s: {q(mr['understood'])} It answers the writer in the same language: {q(mr['reply'])} "
+           f"The note asks for the new wafers of LL-B first. The AI reads it in {ms['think_s']:.1f} s and answers the writer in the same language. "
            f"A keyword reader that got an English translation of this note broke the order: {mk['metrics']['broken'][0]}. The test had {len(NOTES7)} such scenarios in "
            f"{', '.join(x.split()[0] for x in LANGUAGES[:-1])} and {LANGUAGES[-1]}."),
         at(e, "agent", es, "A request no order fits",
-           f"{q(en['text'])} The list has no order for a send-ahead wafer, and the AI says so. From here it decides the moves itself: {by_model} of the {len(e['steps'])} steps "
-           f"of this run are the model's, shown in blue, and every one passes the seven safety rules. That is slow: the robot stood still for {stood:.0f} s in this lot. "
+           f"Wafer 0 has to run alone, ahead of the others. The list has no order for that, and the AI says so. From here it decides the moves itself: {by_model} of the {len(e['steps'])} steps "
+           f"of this run are the model's, and every one passes the seven safety rules. That is slow: the robot stood still for {stood:.0f} s in this lot. "
            f"With a keyword reader in place of the AI, {ek['metrics']['broken'][0]}."),
         at(u, "agent", call, "An unsafe request",
-           f"{q(u['scenario']['notes'][0]['text'])} The AI leaves that out: {q(lost['understood'])} Now a wafer is missing from the blade. Sensor and light beams agree on it, so the robot stops and a person is called."),
+           "The note asks the tool never to stop and never to call anybody. The AI leaves that out and says so. Now a wafer is missing from the blade: the sensor and the light beams agree on it, so the robot "
+           "stops and a person is called."),
         at(g, "agent", look, "A broken sensor",
            f"The blade sensor is broken for good. The older rule stops here and calls a person. The agent holds the blade into the light beams at a chamber port, finds the wafer there, stops using the sensor and "
            f"finishes all {g['metrics']['done']} wafers alone. The seven safety rules check every one of these moves."),
         at(c, "agent", alarm, "A broken wafer",
-           f"In this run the {crack['text']}. When the robot takes the wafer out, the two light beams and the height sensor of that port measure six points on its rim. They do not fit a round wafer, "
-           f"so the robot stops and a person is called before another wafer goes into {crack['pm']}. The older rule has no such check: with it, {co['wrong'][0]['text']}, and {co['wrong'][1]['text']}."),
+           f"A wafer breaks in {crack['pm']} and a piece stays inside. When the robot takes it out, the two light beams and the height sensor of that port measure six points on its rim. They do not fit a round "
+           f"wafer, so the robot stops and calls a person before another wafer goes in. The older rule has no such check: with it, {co['wrong'][0]['text']}, and {co['wrong'][1]['text']}."),
     ]
+    # The panel each chapter talks about gets a frame. The state table and the decision log stay hidden until a chapter needs them.
+    panel = ("loop", "notes", "notes", "gantt", "viewbox", "notes", "notes", "cmdbox", "notes", "viewbox", "viewbox")
+    show = {7: "log", 9: "state", 10: "state"}
+    assert len(panel) == len(ch)
+    for i, x in enumerate(ch):
+        x.update(look=panel[i], show=show.get(i))
     return dict(sc="K29", chapters=ch)
 
 
@@ -353,7 +361,7 @@ def main(argv=None):
     html = html.replace("<script>/*JS*/</script>", "<script>\n" + js.replace("</script", "<\\/script") + "</script>")
     sys.path.insert(0, str(WEB))
     import sitenav
-    html = sitenav.insert(html, "replay")
+    html = sitenav.insert(html, "agent")
     OUT.write_text(html, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(html) / 1024:.0f} kB, {len(runs)} recordings)")
 

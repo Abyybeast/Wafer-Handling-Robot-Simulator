@@ -197,7 +197,7 @@ def main(argv=None) -> int:
         """One controller on the 40 scenarios with notes in four languages: totals over its recorded runs."""
         runs = [json.loads(p.read_text(encoding="utf-8"))["metrics"] for p in sorted((REPO / "results/v4" / folder / "runs").glob("T*.json"))]
         assert len(runs) == 40, folder
-        return {k: sum(r[k] for r in runs) for k in ("notes_broken", "avoidable_pauses", "wrong_decisions")}
+        return {k: sum(r[k] for r in runs) for k in ("notes_broken", "wrong_decisions")} | {"needless_lots": sum(r["avoidable_pauses"] > 0 for r in runs)}      # lots, not calls: one stuck lot calls 38 times
 
     a7, kw, pl = (language_runs(f) for f in ("notes7_v7_r1", "notes7_plan_keyword7_en", "notes7_plan_rule7"))
     f7 = n7["faults"]["faults7"]
@@ -220,14 +220,14 @@ rules in code check every move, and the tool asks a person when the state is uns
 simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
-**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play)
+**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play) · [where to find each item]({PAGES_URL}/#judges)
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
 | 40 scenarios, notes in four languages | Planner, no reader | Planner + keywords * | AI agent, version 7 |
 |---|---|---|---|
 | Done right (success) | {t7["plan_rule7"]["ok"]} of 40 | {t7["plan_keyword7_en"]["ok"]} of 40 | **{t7["v7"]["ok"]} of 40**, {len(n7["t_runs"])} runs of {len(n7["t_runs"])} |
 | Orders in notes broken | {pl["notes_broken"]} | {kw["notes_broken"]} | **{a7["notes_broken"]}** |
-| Needless operator calls | {pl["avoidable_pauses"]} | {kw["avoidable_pauses"]} | {a7["avoidable_pauses"]} |
+| Lots with a needless operator call | {pl["needless_lots"]} | {kw["needless_lots"]} | {a7["needless_lots"]} |
 | Wrong decisions | {pl["wrong_decisions"]} | {kw["wrong_decisions"]} | {a7["wrong_decisions"]} |
 | Mean wafers per hour | {t7["plan_rule7"]["wph"]:.1f} | {t7["plan_keyword7_en"]["wph"]:.1f} | {t7["v7"]["wph"]:.1f} |
 | Response time | under 0.1 s a plan | under 0.1 s a plan | {n7["answers"]["seconds"]:.1f} s a model answer |
