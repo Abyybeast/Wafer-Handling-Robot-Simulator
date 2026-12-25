@@ -184,7 +184,7 @@ def plain(md: str) -> str:
         line = re.sub(r"^#+ ", "", line) if not line.startswith("# ") else line[2:]
         out.append(re.sub(r"\*\*|`", "", re.sub(r"(?<!\*)\*(?!\*)", "", line)))
     text = "\n".join(out)
-    return re.sub(r"(?<=[^\n])\n(?=[^\n-])", " ", text).strip()              # one line per paragraph, so the box wraps it
+    return re.sub(r"(?<=[^\n])\n *(?=[^\n -])", " ", text).strip()              # one line per paragraph, so the box wraps it
 
 
 def form_answers(names: list[str]) -> str:
@@ -380,7 +380,7 @@ rules in code check every move, and the tool asks a person when the state is uns
 simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
-**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play) · [where to find each item]({PAGES_URL}/#judges)
+**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play) · [where to find each item]({PAGES_URL}/#judges)  
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
 | 40 scenarios, notes in four languages | Planner, no reader | Planner + keywords * | AI agent, version 7 |
