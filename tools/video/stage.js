@@ -201,7 +201,7 @@
     const [html, draw, clock] = S[sc.id](u, sc.dur);
     $("main").innerHTML = html;
     $("top").innerHTML = "<b>WAFER ROBOT + AI AGENT</b><span>" + (clock != null ? `recorded run, simulation <span style="display:inline-block;min-width:180px;text-align:right;color:#EA5B0C;font-weight:800">t = ${clock.toFixed(0)} s</span>` : "YAI Singapore 2026/27") + "</span>";
-    $("cap").textContent = sc.caption;
+    $("cap").textContent = sc.caption.replace(/LL-([AB])/g, "LL\u2011$1");      // no line break inside the name of a load lock
     if (draw) draw();
     await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
   };

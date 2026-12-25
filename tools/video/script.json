@@ -2,7 +2,7 @@
  "about": "Narration of the judge video, one entry per scene. say = what the voice reads when it differs from the caption.",
  "scenes": [
     {"id": "robot", "caption": "One robot moves every wafer in this simulated chip-making tool."},
-    {"id": "people", "caption": "People on shift leave it notes, in their own words and their own language. A control program cannot read them. This AI agent can."},
+    {"id": "people", "caption": "People on shift leave it notes, in their own words and their own language. A program only knows the wordings it was given. This AI agent reads the note itself."},
     {"id": "note", "caption": "At 60 seconds a note comes in. Nothing new into PM2.", "say": "At sixty seconds, a note comes in. Nothing new into chamber two."},
     {"id": "correct", "caption": "20 seconds later: my bad, wrong chamber. It's PM1.", "say": "Twenty seconds later. My bad, wrong chamber. It's chamber one."},
     {"id": "understood", "caption": "The agent reads each note once, says what it understood, and turns it into orders the tool can follow."},

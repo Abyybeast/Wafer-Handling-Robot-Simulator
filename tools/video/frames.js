@@ -22,7 +22,9 @@ const uri = (p, m) => `data:image/${m};base64,` + fs.readFileSync(path.join(ROOT
   const info = await p.evaluate((d) => window.setup(d), data);
   const last = timeline[timeline.length - 1], total = last.start + last.dur;
   const spill = () => p.evaluate(() => [...document.querySelectorAll(".card, #cap, #top, .row .l, .os")].filter((e) => (!e.matches(".os") && e.scrollHeight > e.clientHeight + 2) || e.scrollWidth > e.clientWidth + 2 || e.getBoundingClientRect().right > 1921).map((e) => e.textContent.slice(0, 50)));
-  const shot = async (v, name) => { await p.evaluate((x) => window.frame(x), v); await p.screenshot({ path: path.join(out, name), type: "jpeg", quality: 93 }); };
+  const shot = async (v, name) => { await p.evaluate((x) => window.frame(x), v); 
+    for (let k = 1; ; k++) try { return await p.screenshot({ path: path.join(out, name), type: "jpeg", quality: 93 }); }      // Chrome now and then refuses a capture under load; the picture stays the same
+      catch (e) { if (k === 5) throw e; await p.waitForTimeout(400 * k); } };
   if (fps === "at") for (const v of k.split(",")) {
     await shot(+v, `at_${(+v).toFixed(1).padStart(5, "0")}.jpg`);
     const bad = await spill(); if (bad.length) { console.error(`text does not fit at ${v} s:`, bad); process.exitCode = 1; }
