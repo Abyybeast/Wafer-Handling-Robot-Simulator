@@ -881,7 +881,7 @@ const PARCHK = { n: 0, bad: [] };
   REG.push({ label: 'Simulation', source: 'docs/known-limits.md, results/v4/compare7.md' });
   $('rep-links').innerHTML = `<h3>In the repository</h3><ul class="plain">
     <li><a href="agent.html">docs/agent.html</a>: guided story and all recordings of agent version 7 and its opponents, no login</li>
-    <li>docs/project-intro.md, docs/known-limits.md, docs/ai-tools-used.md</li>
+    <li>docs/project-intro.md, docs/project-details.md, docs/process-log.md, docs/known-limits.md, docs/ai-tools-used.md</li>
     <li>results/v4/compare7.md: every controller on every test; results/showcase/: the data of this page</li>
     <li>wafer_agent/: environment, guardrail, agent, harness; tools/showcase/: this page</li></ul>`;
   $('ab-model').textContent = `${D.agent.model || '–'}, effort ${D.agent.effort || '–'}`;

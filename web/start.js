@@ -36,7 +36,10 @@
       if (loc === "blade") held = +wid;
       else { const st = L.stations.find((q) => q.name === loc); if (st.pm) disc(G.r_st * Math.cos(st.a), G.r_st * Math.sin(st.a), G.R_w, state(+wid), C.ink, wid); else { const n = lots[loc] = lots[loc] || [0, 0]; n[state(+wid) === C.done ? 1 : 0]++; } }
     }
-    for (const st of L.stations) if (!st.pm) { const n = lots[st.name] || [0, 0]; disc(G.r_st * Math.cos(st.a), G.r_st * Math.sin(st.a), G.R_w, n[0] ? C.neu : n[1] ? C.done : "#fff", C.wall, n[0] + n[1]); }
+    for (const st of L.stations) if (!st.pm) { const n = lots[st.name] || [0, 0]; const x = G.r_st * Math.cos(st.a), y = G.r_st * Math.sin(st.a), sum = n[0] + n[1];
+      if (G.R_w * s < 24) { disc(x, y, G.R_w, n[0] ? C.neu : n[1] ? C.done : "#fff", C.wall, sum); continue; }
+      disc(x, y, G.R_w, n[0] ? C.neu : n[1] ? C.done : "#fff", C.wall);                                     // a count, not the number of a wafer: say so
+      c.fillStyle = C.ink; c.font = "600 " + fs + "px Helvetica,Arial,sans-serif"; c.fillText(sum, X(x), Y(y) - 0.42 * fs); c.font = Math.max(10, 0.72 * fs) + "px Helvetica,Arial,sans-serif"; c.fillText(sum === 1 ? "wafer" : "wafers", X(x), Y(y) + 0.62 * fs); }
     c.font = "600 " + fs + "px Helvetica,Arial,sans-serif";
     for (const st of L.stations) {              // names stand beside the boxes, on the side that faces away from the wafers' paths
       const hot = asked && st.name === L.keep, off = 0.22 + 21 / s, v = Math.cos(st.a) < -0.1 ? -off : off;
@@ -58,7 +61,7 @@
       let s = sd.run.say[0]; for (const x of sd.run.say) if (x[0] <= t + 1e-6) s = x;
       if (s !== sd.last) { sd.last = s; sd.say.textContent = s[1]; sd.say.className = "say1 " + (s[2] || ""); }
     }
-    $("lbar").style.width = 100 * (t - T0) / (T1 - T0) + "%"; $("lclk").textContent = "Lot clock " + Math.round(t) + " s";
+    $("lbar").style.width = 100 * (t - T0) / (T1 - T0) + "%"; $("lclk").textContent = "Clock " + Math.round(t) + " s";
   }
   function render() { sides.forEach(draw); words(); }
   function button() { $("lplay").textContent = playing ? "Pause" : t >= T1 ? "Play again" : "Play"; }
@@ -80,5 +83,7 @@
   if (still) { t = T1; cue = L.holds.length; }               // reduced motion: show the end, let the visitor press Play
   render(); button();
   if (!still && "IntersectionObserver" in window) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !seen) { seen = true; ob.disconnect(); play(true); } }, { threshold: 0.45 }).observe(box);
+  const video = () => { if (location.hash === "#video") $("video").open = true; };      // the link next to the buttons opens the video
+  window.addEventListener("hashchange", video); video();
   window.StartDemo = { at(x) { playing = false; t = x; render(); button(); }, get t() { return t; } };   // for screenshots
 })();

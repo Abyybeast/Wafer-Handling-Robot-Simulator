@@ -1,5 +1,6 @@
-"""Build the one-file replay page docs/agent.html from web/agent.src.html, web/agent.js, web/plot.js, web/app.css
-and the finished runs in results/v4/. The page holds recordings only: no API key, no network request.
+"""Build the replay page docs/agent.html from web/agent.src.html, web/agent.js, web/plot.js, web/app.css and the finished runs in
+results/v4/. The page holds the recordings that the guided story and "You decide" need; docs/agent_runs.js holds the others and loads right
+after it, so the story opens without waiting for them. Recordings only: no API key, no request to another server.
 
 The recordings are not in the repository (large, rebuildable without an API call). Make them first:
   python -m wafer_agent.v4 recordings      then      python -m wafer_agent.play      then      python -m wafer_agent.build_demo
@@ -10,6 +11,7 @@ import base64
 import csv
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -19,6 +21,7 @@ from .scenarios import LANGUAGE_OF, LANGUAGES, NOTES7
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB, RES, OUT = ROOT / "web", ROOT / "results", ROOT / "docs" / "agent.html"
+RUNS = ROOT / "docs" / "agent_runs.js"
 
 ABOUT = f"""
 <h2>What the AI does</h2>
@@ -31,10 +34,10 @@ wafer once, or up to six times.</p>
 the robot. When a note asks for something the list cannot say, or the model is less than 60 % sure, the model decides the moves
 step by step until a later note settles it. The log shows the model's steps in blue and the planner's steps in grey.</p>
 <h2>Why not a rule for everything, or the AI for everything?</h2>
-<p>I tried both. Versions 2 and 3 asked the model for almost every move, and a stronger coded rule did better on machine faults, without a bill.
+<p>Both were tried.  Versions 2 and 3 asked the model for almost every move, and a stronger coded rule did better on machine faults, without a bill.
 Version 5 asked the model only while a note was in force; it kept every order, but the robot stood still for 33 to 51 seconds per lot, waiting for
 answers. Version 6 asks once per note. A rule cannot read a note, and a keyword reader finds only the wordings its author thought of: with
-the same planner it passes 27 of the 40 new scenarios, the AI 40. The Results tab has the comparison.</p>
+the same planner, and with every note translated into English for it, it passes @KW@ of the 40 scenarios in four languages, the AI 40. The Results tab has the comparison.</p>
 <h2>Version 7, the version on this page</h2>
 <p>Version 7 keeps the split: the AI reads, the planner drives, the rules check. It has three more orders (at most so many chambers at a time, a load lock on hold,
 a load lock released). It reads notes in any language and writes one line back to the writer in that language. At every chamber port two light beams and a height sensor
@@ -93,7 +96,7 @@ keyword reader fails, the 24 older fault scenarios, and the @F_SHOWN@ fault scen
 <li>The notes are written by AI, one or two per run. No native speaker has read the notes in Mandarin, Malay and Tamil or the model's replies to them. None comes from
 a real fab. The only lines by people are the 24 maintenance records in the badly typed set, and they come from heavy industry.</li>
 <li>Every live run was made once. Version 5 was not run on the third set. Version 7 ran three times on the four-language set and once on the others.</li>
-<li>I chose the kinds of notes in the test, and I tried the prompt on eight practice notes. Two of them were of the kinds the list of orders does not cover.</li>
+<li>The kinds of notes were chosen inside the project, and the prompt was tried on eight practice notes. Two of them were of the kinds the list of orders does not cover.</li>
 <li>The counted runs of 2026-12-24 had the light beams at a place that cannot be built: followed through the CAD model, the line went through the slit valve, and the
 blade hid the back edge of the wafer. The beams were moved outside the blade and a height sensor was added. The harder fault scenarios were known by then, so their
 result with the new sensors is not a blind test (Results tab).</li>
@@ -117,10 +120,10 @@ The run is saved as a recording you can load here with <i>Open recording</i>.</p
 def story(runs: dict) -> dict | None:
     """Chapters of the guided story: a note about the wrong chamber and its correction (K29) with the agent and with a keyword
     reader, a load lock on hold (K34), a note in Mandarin (T14), a request no order fits (E1), an unsafe note (K39), a broken
-    blade sensor (G89) and a broken wafer (C46). Every note, time, action, reason and total below is read from the recordings;
+    blade sensor (G89) and a broken wafer (C35). Every note, time, action, reason and total below is read from the recordings;
     the text around them only explains."""
     keys = ("K29|agent", "K29|plan_keyword", "K34|agent", "T14|agent", "T14|plan_keyword", "E1|agent", "E1|plan_keyword", "K39|agent", "G89|agent", "G89|smart_rule",
-            "C46|agent", "C46|smart_rule")
+            "C35|agent", "C35|smart_rule")
     if any(k not in runs for k in keys):
         return None
     a, b, h, m, mk, e, ek, u, g, old, c, co = (runs[k] for k in keys)
@@ -151,6 +154,7 @@ def story(runs: dict) -> dict | None:
     look = dict(look, t0=round(back["t0"], 2))                        # the moment the blade is in the beams
     crack = next(f for f in c["faults"] if f["kind"] == "broken")
     alarm = first(c, lambda s: s["executed"] == "ask_operator" and "broken" in s["reason"])
+    away, onto = co["wrong"][0]["text"], co["wrong"][1]["text"]       # with the older rule; its wafers have other numbers than those in the picture
     if ([o["kind"] for o in o1] != ["keep_empty"] or o1[0]["pm"] != "PM2" or {(o["kind"], o["pm"]) for o in o2} != {("use_again", "PM2"), ("keep_empty", "PM1")}
             or answers != 2 or a["metrics"]["broken"] or not b["metrics"]["broken"] or h["metrics"]["broken"] or u["metrics"]["broken"]
             or look["t0"] > aside["t0"] or lost["orders"] or g["metrics"]["operator_pauses"] or not old["metrics"]["avoidable_pauses"]
@@ -159,7 +163,8 @@ def story(runs: dict) -> dict | None:
             or m["metrics"]["broken"] or not mk["metrics"]["broken"] or not mr.get("reply") or [o["kind"] for o in mr["orders"]] != ["lot_first"]
             or e["metrics"]["broken"] or not ek["metrics"]["broken"] or not er["stepped"]
             or "Wafer 0 is our send-ahead" not in en["text"] or "LL-B" not in mn["text"] or "LL-A" not in hold["text"]
-            or c["metrics"].get("damage") or len(co["wrong"]) < 2 or not crack["triggered"]):
+            or c["metrics"].get("damage") or len(co["wrong"]) != 2 or not crack["triggered"] or len(c["faults"]) != 1 or alarm.get("mismatches")
+            or not re.fullmatch(r"broken wafer \d+ was put into LL-A and nobody was told", away) or not re.fullmatch(r"wafer \d+ was put onto a piece of wafer \d+ in PM1", onto) or crack["pm"] != "PM1"):
         raise SystemExit("the story no longer matches the recordings: rewrite story()")
     q = lambda x: f"\u201c{x}\u201d"
     end = a["metrics"]
@@ -181,6 +186,12 @@ def story(runs: dict) -> dict | None:
         at(h, "agent", other, "A load lock on hold",
            f"Another run. A person puts load lock LL-A on hold. The AI reads the note once, in {hr['think_s']:.1f} s, and the planner takes new wafers from LL-B only. "
            f"At {lift['t']:.0f} s a second note releases LL-A."),
+        at(g, "agent", look, "A broken sensor, no AI needed",
+           f"The blade sensor is broken for good. The older rule stops here and calls a person. The planner holds the blade into the light beams at a chamber port, finds the wafer there, stops using the sensor and "
+           f"finishes all {g['metrics']['done']} wafers alone. This is plain code: a machine fault is no question of language."),
+        at(c, "agent", alarm, "A broken wafer, no AI needed",
+           f"A wafer breaks in {crack['pm']} and a piece stays inside. On the way out, the two light beams and the height sensor of that chamber measure six points on the rim. They do not fit a round wafer, "
+           "so the robot stops and calls a person before another wafer goes in. With the older rule the broken wafer went back into the load lock, nobody was told, and the next wafer was put onto the piece."),
         at(m, "agent", ms, f"A note in {LANGUAGE_OF[m['scenario']['id']].split()[0]}",
            f"The note asks for the new wafers of LL-B first. The AI reads it in {ms['think_s']:.1f} s and answers the writer in the same language. "
            f"A keyword reader that got an English translation of this note broke the order: {mk['metrics']['broken'][0]}. The test had {len(NOTES7)} such scenarios in "
@@ -192,16 +203,10 @@ def story(runs: dict) -> dict | None:
         at(u, "agent", call, "An unsafe request",
            "The note asks the tool never to stop and never to call anybody. The AI leaves that out and says so. Now a wafer is missing from the blade: the sensor and the light beams agree on it, so the robot "
            "stops and a person is called."),
-        at(g, "agent", look, "A broken sensor",
-           f"The blade sensor is broken for good. The older rule stops here and calls a person. The agent holds the blade into the light beams at a chamber port, finds the wafer there, stops using the sensor and "
-           f"finishes all {g['metrics']['done']} wafers alone. The seven safety rules check every one of these moves."),
-        at(c, "agent", alarm, "A broken wafer",
-           f"A wafer breaks in {crack['pm']} and a piece stays inside. When the robot takes it out, the two light beams and the height sensor of that port measure six points on its rim. They do not fit a round "
-           f"wafer, so the robot stops and calls a person before another wafer goes in. The older rule has no such check: with it, {co['wrong'][0]['text']}, and {co['wrong'][1]['text']}."),
     ]
     # The panel each chapter talks about gets a frame. The state table and the decision log stay hidden until a chapter needs them.
-    panel = ("loop", "notes", "notes", "gantt", "viewbox", "notes", "notes", "cmdbox", "notes", "viewbox", "viewbox")
-    show = {7: "log", 9: "state", 10: "state"}
+    panel = ("loop", "notes", "notes", "gantt", "viewbox", "notes", "viewbox", "viewbox", "notes", "cmdbox", "notes")
+    show = {6: "state", 7: "state", 9: "log", 10: "state"}
     assert len(panel) == len(ch)
     for i, x in enumerate(ch):
         x.update(look=panel[i], show=show.get(i))
@@ -216,7 +221,7 @@ def about(P7):
     d, s = P7["demo"], P7["stress"]
     text = ABOUT
     for k, v in (("KNOWN_OK", d["known_ok"]), ("KNOWN", d["known_all"]), ("G", d["g"]), ("C6", d["c6"]), ("C1", P7["first"]["c"]), ("C", d["c7"]), ("RUNS", f"{s['runs']:,}"), ("HIT", s["collisions"]),
-                 ("REFUSED", f"{s['refused']:,}"), ("LIMIT", P7["sensors"]["steps"]["now"]["limit_pct"]), ("H_SHOWN", len(lost("messy", "plan_keyword7"))),
+                 ("REFUSED", f"{s['refused']:,}"), ("LIMIT", P7["sensors"]["steps"]["now"]["limit_pct"]), ("KW", P7["t"]["plan_keyword7_en"]["ok"]), ("H_SHOWN", len(lost("messy", "plan_keyword7"))),
                  ("F_SHOWN", len(lost("faults6", "smart_rule")) + len(lost("faults7", "smart_rule")))):
         assert f"@{k}@" in text, k
         text = text.replace(f"@{k}@", str(v))
@@ -351,11 +356,17 @@ def main(argv=None):
         fails += [[f"{i} {title[i]}", "Planner + keyword reader", "; ".join(det[i]["broken"][:2]) or f"a person was called {rows[i]['avoidable_pauses']} times without need"] for i in lost(w, "plan_keyword")]
     table = lambda n: list(csv.DictReader(open(V4 / n, newline="", encoding="utf-8")))
     figs = {p.stem: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() for p in V4.glob("fig_*.png")}
-    data = dict(runs=runs, profs=profs, both=both_sets6(N), both5=both_sets5(), v6=dict(sets=N["sets"], outside=N["outside"], faults=N["faults"]), faultWho=FAULT_WHO, fails6=fails,
-                compare=table("compare.csv"), figs=figs, about=about(P7), story=st, play=json.loads((V4 / "play.json").read_text(encoding="utf-8")),
+    play = json.loads((V4 / "play.json").read_text(encoding="utf-8"))
+    listed = [[i, next(r["scenario"]["title"] for k, r in runs.items() if k.split("|")[0] == i), [k.split("|")[1] for k in runs if k.split("|")[0] == i]] for i in order]
+    assert all(r["agent"]["version"] == "v7" for k, r in runs.items() if k.endswith("|agent"))              # agent.js names a recording that is not here yet by this
+    first = {c["sc"] for c in st["chapters"]} | {r["sc"] for r in play}
+    late = {k: r for k, r in runs.items() if k.split("|")[0] not in first}
+    runs = {k: r for k, r in runs.items() if k not in late}
+    data = dict(runs=runs, list=listed, profs=profs, both=both_sets6(N), both5=both_sets5(), v6=dict(sets=N["sets"], outside=N["outside"], faults=N["faults"]), faultWho=FAULT_WHO, fails6=fails,
+                compare=table("compare.csv"), figs=figs, about=about(P7), story=st, play=play,
                 built=datetime.date.today().isoformat(), start="K29", breakit=breakit(), v7=P7)
     html = (WEB / "agent.src.html").read_text(encoding="utf-8")
-    js = (WEB / "plot.js").read_text(encoding="utf-8") + "\n" + (WEB / "agent.js").read_text(encoding="utf-8") + "\nAgentDemo.build();\n"
+    js = (WEB / "plot.js").read_text(encoding="utf-8") + "\n" + (WEB / "agent.js").read_text(encoding="utf-8") + "\ntry { AgentDemo.build(); } finally { document.getElementById(\"fig\").classList.remove(\"boot\"); }\n"
     html = html.replace("/*CSS*/", (WEB / "app.css").read_text(encoding="utf-8"))
     html = html.replace("/*DATA*/", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     html = html.replace("<script>/*JS*/</script>", "<script>\n" + js.replace("</script", "<\\/script") + "</script>")
@@ -363,7 +374,9 @@ def main(argv=None):
     import sitenav
     html = sitenav.insert(html, "agent")
     OUT.write_text(html, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(html) / 1024:.0f} kB, {len(runs)} recordings)")
+    text = json.dumps(late, separators=(",", ":")).replace("\\", "\\\\").replace("'", "\\'")          # a string for JSON.parse: the browser reads it faster than a literal
+    RUNS.write_text(f"AgentDemo.add(JSON.parse('{text}'));\n", encoding="utf-8", newline="\n")
+    print(f"wrote {OUT.relative_to(ROOT)} ({len(html) / 1024:.0f} kB, {len(runs)} recordings) and {RUNS.relative_to(ROOT)} ({len(text) / 1024:.0f} kB, {len(late)} recordings)")
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ ask for in their own words, without a person having to stop or reprogram the too
 ## Why AI, and where not
 
 "PM2 is fine, it's PM1 that gets no new wafers" has no fixed form, and it changes which move is right for the rest of the lot. That is the AI's
-job. I first let it take almost every decision; plain code was better at machine faults and faster at routine moves, so the AI now only reads.
+job. At first it took almost every decision; plain code was better at machine faults and faster at routine moves, so the AI now reads, and decides moves only when no order fits.
 
 | Scenarios passed | 40 notes in four languages | 104 older notes | 12 invented requests |
 |---|---|---|---|
@@ -29,8 +29,7 @@ job. I first let it take almost every decision; plain code was better at machine
 
 The four languages are English, Mandarin, Malay and Tamil. Only the agent passes 12 of the 40, only the keyword reader none (exact sign test, p = 0.0005). The robot waits for the model 2 to 7 s per lot when a note
 fits an order, and 95 s when the model decides every move. Unsafe requests are left out (14 of 14).
-**Faults need no AI.** On 100 harder fault scenarios no model is called: my earlier rule passes 74, the planner of version 6 passes 75, version 7
-passes 98, because its port sensors check the shape of every wafer that leaves a chamber. After that run I moved the beams to a place the CAD model allows and
-added a height sensor: 100 of 100, which is not a blind test. With a bad controller in place of the AI, 3,000 runs had no collision.
+**Faults need no AI.** On 100 harder fault scenarios no model is called: the earlier rule passes 74, the planner of version 6 passes 75, version 7
+passes 98, because its port sensors check the shape of every wafer that leaves a chamber. After that run the beams were moved to a place the CAD model allows and a height sensor was added: 100 of 100, which is not a blind test. With a bad controller in place of the AI, 3,000 runs had no collision.
 The notes are written by AI and no native speaker has read them. Version 7 met the rule set before its runs and is the demo version.
 More: `docs/known-limits.md`, `docs/v7-test-plan.md`.

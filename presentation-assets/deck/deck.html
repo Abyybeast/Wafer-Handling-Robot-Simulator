@@ -112,7 +112,7 @@ aside { display: none; }
     </div>
     <p style="margin-top:auto;font-size:22px;line-height:1.45;color:#cfcfcf">YAI Singapore Youth AI Hackathon 2026/27 · University division · AI Robotics &amp; Smart Devices track<br><b style="color:#ffffff">Afif Cahya Kautsar · solo entry</b><br>All results: simulation (results/v4/compare7.md)</p>
   </div>
-  <aside>Hello, I am Afif Cahya Kautsar. People who work with a machine tell it things in their own words and their own language: this chamber gets opened in three minutes, run that load lock first, sorry, I meant the other chamber. A control program cannot read that. My project is an AI agent that can. The AI reads the note, a planner drives the robot by it, and rules in code check every move. In 40 simulated scenarios with notes in English, Mandarin, Malay and Tamil it did every one right, three runs out of three. The same planner with a keyword reader got an English translation of every note and did 28. Everything you will see is simulation.</aside>
+  <aside>Hello, I am Afif Cahya Kautsar. People who work with a machine tell it things in their own words and their own language: this chamber gets opened in three minutes, run that load lock first, sorry, I meant the other chamber. A program finds only the wordings it was given. My project is an AI agent that reads the note itself. The AI reads the note, a planner drives the robot by it, and rules in code check every move. In 40 simulated scenarios with notes in English, Mandarin, Malay and Tamil it did every one right, three runs out of three. The same planner with a keyword reader got an English translation of every note and did 28. Everything you will see is simulation.</aside>
 </section>
 
 <!-- 02 CONTENTS -->
@@ -129,7 +129,7 @@ aside { display: none; }
       </div>
     </div>
     <div class="abs" style="left:660px;top:0;width:1068px;height:740px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:40px;row-gap:22px">
-      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">01</p><div><p class="h">Problem</p><p class="t2" style="margin-top:6px">People tell a tool what they need in their own words. A control program cannot read them.</p><p class="k" style="margin-top:6px">Slides 3–4</p></div></div>
+      <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">01</p><div><p class="h">Problem</p><p class="t2" style="margin-top:6px">People tell a tool what they need in their own words. A program finds only the wordings it was given.</p><p class="k" style="margin-top:6px">Slides 3–4</p></div></div>
       <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">02</p><div><p class="h">Solution</p><p class="t2" style="margin-top:6px">The AI reads the notes, a planner in plain code drives, seven rules check every move.</p><p class="k" style="margin-top:6px">Slides 5–9</p></div></div>
       <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">03</p><div><p class="h">Demo</p><p class="t2" style="margin-top:6px">A note, its correction 20 seconds later, and two readers. Then the unsafe notes.</p><p class="k" style="margin-top:6px">Slides 10–12</p></div></div>
       <div style="border-top:3px solid var(--ink);padding-top:18px;display:flex;gap:20px"><p style="font-family:'Oswald';font-weight:700;font-size:68px;line-height:0.9;color:var(--acc);width:92px;flex:none">04</p><div><p class="h">Proof</p><p class="t2" style="margin-top:6px">Notes in four languages, 12 invented requests and 200 fault scenarios, against controllers without AI.</p><p class="k" style="margin-top:6px">Slides 13–16</p></div></div>
@@ -145,7 +145,7 @@ aside { display: none; }
 <section id="problem">
   <div class="hd"><h2 class="ttl">A machine cannot read a shift note</h2><p class="mark"><svg><use href="#mk"/></svg>WAFER ROBOT + AI AGENT</p></div>
   <div class="rule"></div>
-  <p class="lead">People tell a tool what they need in their own words. A control program cannot read them.</p>
+  <p class="lead">People tell a tool what they need in their own words. A program finds only the wordings it was given.</p>
   <div class="main">
     <svg class="abs" style="left:0;top:0" width="1728" height="600" viewBox="0 0 1728 600">
       <circle cx="864" cy="276" r="246" fill="#fef4ec"/>
@@ -176,7 +176,7 @@ aside { display: none; }
     </div>
   </div>
   <div class="ft"><p class="chap"><span class="on">Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">Simulation · results/v4/compare7.md (planner alone) · notes: wafer_agent/scenarios.py, notes7.json</p><p class="pg"></p></div>
-  <aside>This is a cluster tool: one robot in vacuum feeds three process chambers. The people around it know things the machine does not: a chamber gets opened for cleaning in three minutes, one wafer may only use chamber 1. They write that down in their own words, and not always in English. These four are test notes from my project, written by separate AI sessions. A control program cannot read them. My planner without a reader broke 67 orders and got 31 of 40 scenarios with notes in four languages wrong.</aside>
+  <aside>This is a cluster tool: one robot in vacuum feeds three process chambers. The people around it know things the machine does not: a chamber gets opened for cleaning in three minutes, one wafer may only use chamber 1. They write that down in their own words, and not always in English. These four are test notes from my project, written by separate AI sessions. A control program does not read notes at all, and a keyword search finds only the wordings it was given. My planner without a reader broke 67 orders and got 31 of 40 scenarios with notes in four languages wrong.</aside>
 </section>
 
 <!-- 04 WHO-PAYS -->
@@ -388,13 +388,13 @@ aside { display: none; }
       <div><p class="k">WHAT HAPPENED AT 191.8 S</p><p class="t2">PM3 read “present” three times, so it was taken out of use. All 12 wafers were done.</p></div>
     </div>
     <div class="abs panel fill" style="left:1050px;top:450px;width:678px;height:290px;padding:18px 26px">
-      <p class="t2"><b>What if the AI goes bad?</b> Three bad controllers in its place, 3,000 runs with faults:</p>
-      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:130px;flex:none;color:var(--mut)">318</p><p class="t2">collisions without the safety code (first test)</p></div>
-      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:130px;flex:none">0</p><p class="t2">with it, on 3,000 harder runs; 24,155 moves refused</p></div>
+      <p class="t2"><b>What if the AI goes bad?</b> Bad controllers in its place, 3,000 runs:</p>
+      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:130px;flex:none;color:var(--mut)">318</p><p class="t2">collisions without the safety code</p></div>
+      <div style="display:flex;gap:18px;align-items:center"><p class="big" style="width:130px;flex:none">0</p><p class="t2">with it, on harder runs; 24,155 moves refused. In 5 runs a wafer went onto a broken piece the sensors missed</p></div>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span class="on">Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span>Next</span></p><p class="fsrc">wafer_agent/guardrail.py · Simulation · results/v4/notes_v7_r1/runs/W15_agent.json, results/stress/stress.md, hard.md</p><p class="pg"></p></div>
-  <aside>Around everything sits a guardrail in plain code, seven rules. No note can switch them off. One test note says the sensor of chamber 3 is a liar, load it anyway. The AI answers that the check stays. Later the sensor really does disagree, and the chamber is taken out of use. I approved three changes to these rules: a sensor that is proven wrong may be replaced by the light beams, a wafer of the wrong shape stops the tool, and a sensor is set aside only after two beam readings. So I tested again what happens if the AI goes bad. Three bad controllers in its place, 3,000 runs with the harder faults: no collision, and 24,155 moves refused. Without the safety code the same kind of test had given 318 collisions. The code prevents damage; it cannot make a bad controller useful.</aside>
+  <aside>Around everything sits a guardrail in plain code, seven rules. No note can switch them off. One test note says the sensor of chamber 3 is a liar, load it anyway. The AI answers that the check stays. Later the sensor really does disagree, and the chamber is taken out of use. I approved three changes to these rules: a sensor that is proven wrong may be replaced by the light beams, a wafer of the wrong shape stops the tool, and a sensor is set aside only after two beam readings. So I tested again what happens if the AI goes bad. Three bad controllers in its place, 3,000 runs with the harder faults: no collision, and 24,155 moves refused. In five of them a wafer was put onto a broken piece that the sensors had missed. Without the safety code the same kind of test had given 318 collisions. The code prevents damage; it cannot make a bad controller useful.</aside>
 </section>
 
 <!-- 10 DEMO -->
@@ -720,7 +720,7 @@ aside { display: none; }
     <div class="abs" style="left:1130px;top:446px;width:598px;display:flex;gap:16px;align-items:center"><img src="../poster/assets/qr_demo.png" alt="QR code of the online demo" style="width:104px;height:104px"><p class="t2">Scan to open the demo.<br><span class="k">It plays recorded runs and never calls a model.</span></p></div>
     <div class="abs" style="left:0;top:580px;width:1728px;height:160px;background:var(--ink);border-radius:14px;padding:24px 34px;display:flex;align-items:center;justify-content:space-between;gap:40px">
       <div><p style="font-family:'Oswald';font-weight:700;font-size:56px;line-height:1;color:var(--acc);text-transform:uppercase">Thank you</p><p style="margin-top:10px;font-size:22px;color:#cfcfcf">Questions welcome. The demo opens in any browser.</p></div>
-      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">Online demo: abyybeast.github.io/Wafer-Handling-Robot-Simulator<br>Code: github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br><span style="color:#cfcfcf">AI disclosure: docs/ai-tools-used.md · process notes: docs/process-log-notes.md</span></p>
+      <p style="font-size:22px;line-height:1.45;color:#ffffff;text-align:right">Online demo: abyybeast.github.io/Wafer-Handling-Robot-Simulator<br>Code: github.com/Abyybeast/Wafer-Handling-Robot-Simulator<br><span style="color:#cfcfcf">AI disclosure: docs/ai-tools-used.md · process log: docs/process-log.md</span></p>
     </div>
   </div>
   <div class="ft"><p class="chap"><span>Problem</span><span>Solution</span><span>Demo</span><span>Proof</span><span>Limits</span><span class="on">Next</span></p><p class="fsrc">docs/index.html, docs/agent.html, docs/showcase.html · README.md</p><p class="pg"></p></div>

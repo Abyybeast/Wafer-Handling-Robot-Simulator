@@ -3,6 +3,11 @@
   python tools/make_submission.py                 writes ../submission/<package>/ and ../submission/<package>.zip
   python tools/make_submission.py --out D:/elsewhere
 
+Next to the package it writes Form_Answers.md, the text for each question of the submission form, and Talk_10_Minutes.pdf. My_Answers.md holds the parts of the
+process log that only the team member can answer (team code, age, reflection). It is written once with empty answers and never overwritten;
+what it says goes into 6_Process_Log.pdf and nowhere else, so the public repository does not get it. None of the three is part of the
+package. The form takes files up to 10 MB each, so the script stops when a file is larger.
+
 The package holds one copy of each thing a judge opens (start page, deck, poster, video, intro, design note, process
 log) and one folder, Supporting_Files, with the other documents the brief asks for. The demo itself is online; the
 code and the raw results are in the public repository, so neither is copied in.
@@ -41,27 +46,30 @@ BRANCH = "main"
 PAGES_URL = "https://abyybeast.github.io/Wafer-Handling-Robot-Simulator"
 
 SUPPORT = "Supporting_Files/"
+MAX_BYTES = 10_000_000          # the submission form takes files up to 10 MB each (yai.sg, read on 2026-12-26)
 # (source in the repository, name in the package, what it is)
 FILES = [
     ("presentation-assets/deck/export/Wafer_Robot_AI_Agent_Deck.pdf", "1_Pitch_Deck.pdf", "20 slides"),
-    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v10.png", "2_Poster.png",
+    ("presentation-assets/poster/export/Wafer_Robot_AI_Agent_YAI_2026-27_Poster_v11.png", "2_Poster.png",
      "The project on one page"),
     ("presentation-assets/video/export/Wafer_Robot_AI_Agent_story.mp4", "3_Demo_Video.mp4",
-     "Under 2 minutes, with sound: recorded runs of version 7. A note and its correction, a note in Mandarin, an unsafe note, a broken sensor"),
+     "2 minutes, with sound: a note and its correction, a note in Mandarin, an unsafe note"),
 ]
 # Markdown documents, printed to PDF ("a + b" prints both files into one PDF)
 DOCS = [
-    ("docs/project-intro.md", "4_Project_Intro.pdf", "Problem, what the AI does, test method, results"),
+    ("docs/project-intro.md", "4_Project_Intro.pdf", "The idea, how to use it, what the AI does, tests, limits, who did what"),
     ("docs/design-note.md", "5_Design_Note.pdf", "One page: inputs, decision, outputs, and why a rule alone is not enough"),
-    ("docs/process-log-notes.md", "6_Process_Log.pdf", "Dated process log and reflection"),
+    ("docs/process-log.md", "6_Process_Log.pdf", "Process log in the YAI template, eight dated key entries"),
+    ("docs/project-details.md", SUPPORT + "Project_Details.pdf", "Test method and all results in one text"),
     ("docs/v6-test-plan.md + docs/v7-test-plan.md", SUPPORT + "Test_Plans.pdf", "Test plans of versions 6 and 7, each written before its test notes existed, and the results"),
     ("results/v4/compare6.md + results/v4/compare7.md + results/gem_link/link.md + results/v4/beam_layout.md", SUPPORT + "Results.pdf",
-     "Versions 6 and 7 against the controllers without AI; orders over SECS/GEM; the port sensors against the CAD model"),
+     "Versions 6 and 7 against controllers without AI; orders over SECS/GEM; the port sensors in the CAD model"),
     ("results/stress/beams.md + results/stress/stress.md + results/stress/hard.md", SUPPORT + "Stress_Test.pdf", "A bad controller in place of the AI: 3,000 runs each with versions 7, 6 and 5"),
     ("results/v4/compare.md + results/trials.md", SUPPORT + "Earlier_Results_v2_to_v5.pdf", "Versions 2 to 5: every run, and why the AI no longer handles faults"),
     ("docs/safety-and-versions.md", SUPPORT + "Safety_and_Versions.pdf", "Fail-safe, safety rules with their tests, the versions (at least 3 required)"),
     ("docs/known-limits.md", SUPPORT + "Known_Limits.pdf", "Limits and assumptions"),
     ("docs/ai-tools-used.md", SUPPORT + "AI_Tools_Used.pdf", "Which AI did what, and what I decided"),
+    ("docs/process-log-notes.md", SUPPORT + "Work_Session_Notes.pdf", "Notes of every work session, the source of the process log"),
 ]
 
 # Text that marks something the author still has to fill in
@@ -69,15 +77,13 @@ DOCS = [
 PLACEHOLDER = re.compile(
     r"(?i:\[(?:Your name|name|University[^\]]*|Photo|One line[^\]]*|One sentence[^\]]*|study programme)\])"
     r"|TO FILL IN|TO WRITE|TO ADD|TO DO by me|\(to confirm by me\)|Not yet checked by me")
-REFLECTION = re.compile(r"\(to write at the end\)")
-# The process log is a dated record: older entries quote placeholders that were filled later, so only the
-# unwritten reflection counts there.
+ANSWERS = re.compile(r"\[(?:team code|age|tick|to be answered[^\]]*|never / [^\]]*|yes / [^\]]*)\]")       # the parts of the YAI template only the team member can fill in
 SCAN = [("presentation-assets/deck/deck.html", PLACEHOLDER), ("docs/ai-tools-used.md", PLACEHOLDER),
-        ("docs/project-intro.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
+        ("docs/project-intro.md", PLACEHOLDER), ("docs/project-details.md", PLACEHOLDER), ("docs/known-limits.md", PLACEHOLDER),
         ("docs/design-note.md", PLACEHOLDER), ("docs/safety-and-versions.md", PLACEHOLDER),
         ("docs/v6-test-plan.md", PLACEHOLDER), ("docs/v7-test-plan.md", PLACEHOLDER),
         ("presentation-assets/poster/poster_v2.html", PLACEHOLDER),
-        ("docs/process-log-notes.md", REFLECTION)]
+        ("docs/process-log.md", ANSWERS)]
 
 CSS = """
 body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f;
@@ -88,6 +94,7 @@ table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9pt; }
 th, td { border: 1px solid #ccc; padding: 3pt 5pt; text-align: left; vertical-align: top; }
 th { background: #f1ede8; } code { font-family: Consolas, monospace; font-size: 9pt; }
 pre { background: #f6f4f1; padding: 6pt; white-space: pre-wrap; font-size: 8.5pt; }
+img { max-width: 100%; max-height: 95mm; display: block; margin: 6pt auto; } h3 { break-after: avoid; } tr { break-inside: avoid; }
 .src { color: #777; font-size: 8pt; margin-top: 18pt; border-top: 1px solid #ddd; padding-top: 4pt; }
 """
 
@@ -97,6 +104,156 @@ PAGE_BREAK = "\n\n<div style='break-before: page'></div>\n\n"
 
 def parts(src: str) -> list[str]:
     return src.split(" + ") if src.endswith(".md") else [src]
+
+
+def read(src: str) -> str:
+    """A Markdown document with its pictures as absolute addresses, because the PDF is printed from another folder."""
+    here = (REPO / src).parent
+    return re.sub(r"(!\[[^\]]*\]\()(?!\w+:)([^)]+)\)", lambda m: m.group(1) + (here / m.group(2)).resolve(strict=True).as_uri() + ")", (REPO / src).read_text(encoding="utf-8"))
+
+
+def my_answers(path: Path) -> dict[str, str]:
+    """The questions of the process log that are open in docs/process-log.md, and what My_Answers.md says to them."""
+    log = (REPO / "docs/process-log.md").read_text(encoding="utf-8")
+    rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in log.splitlines() if ln.startswith("|") and ANSWERS.search(ln)]
+    open_ = {re.sub(r"^(?:C1|Your team code)$", lambda m: r[1] if m.group(0) == "C1" else "Team code", r[0]): ANSWERS.search(" | ".join(r)).group(0) for r in rows}
+    if not path.exists():
+        hint = {"[tick]": "[never / rarely / sometimes / often / always]", "[age]": "[your age]", "[team code]": "[team code]"}
+        path.write_text("# My answers for the process log\n\nWrite under each question, in place of the line in square brackets. Then run tools/make_submission.py again.\n\n"
+                        + "\n".join(f"## {q}\n{hint.get(p, p if '/' in p else '[your answer, in your own words]')}\n" for q, p in open_.items()), encoding="utf-8")
+    got = {}
+    for part in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)[1:]:
+        q, _, a = part.partition("\n")
+        a = " ".join(a.split())
+        if a and not a.startswith("["):
+            got[q.strip()] = a.replace("|", "/")
+    unknown = set(got) - set(open_)
+    if unknown:
+        sys.exit(f"{path.name}: these questions are not in docs/process-log.md: {sorted(unknown)}")
+    return got
+
+
+def with_answers(text: str, got: dict[str, str]) -> str:
+    out = []
+    for ln in text.splitlines():
+        if ln.startswith("|") and ANSWERS.search(ln):
+            q = next((k for k in got if f"| {k} |" in ln), "Team code" if "team code]" in ln else None)
+            if q in got:
+                ln = ANSWERS.sub(lambda m: got[q], ln)
+        out.append(ln)
+    return "\n".join(out)
+
+
+def lighter_pdf(path: Path) -> None:
+    """The deck PDF holds its large renders as PNG. Above the limit of the form they become JPEG; plots and text stay as they are."""
+    if path.stat().st_size < 0.95 * MAX_BYTES:
+        return
+    import io
+    import pymupdf
+    from PIL import Image
+    doc, done = pymupdf.open(path), set()
+    for page in doc:
+        for im in page.get_images(full=True):
+            xref, smask = im[0], im[1]
+            if xref in done or smask or len(doc.xref_stream_raw(xref)) < 600_000:
+                continue
+            done.add(xref)
+            buf = io.BytesIO()
+            Image.open(io.BytesIO(doc.extract_image(xref)["image"])).convert("RGB").save(buf, "JPEG", quality=92, subsampling=0)
+            page.replace_image(xref, stream=buf.getvalue())
+    small = path.with_suffix(".tmp")
+    doc.save(small, garbage=4, deflate=True)
+    doc.close()
+    small.replace(path)
+
+
+def plain(md: str) -> str:
+    """Markdown as plain text for a text box: no marks, tables as lines."""
+    out, head = [], None
+    for line in md.splitlines():
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if set("".join(cells)) <= set("-: "):
+                continue
+            if head is None:
+                head = cells
+                continue
+            line = "- " + ": ".join(cells)
+        else:
+            head = None
+        line = re.sub(r"^#+ ", "", line) if not line.startswith("# ") else line[2:]
+        out.append(re.sub(r"\*\*|`", "", re.sub(r"(?<!\*)\*(?!\*)", "", line)))
+    text = "\n".join(out)
+    return re.sub(r"(?<=[^\n])\n *(?=[^\n -])", " ", text).strip()              # one line per paragraph, so the box wraps it
+
+
+def form_answers(names: list[str]) -> str:
+    intro = plain((REPO / "docs/project-intro.md").read_text(encoding="utf-8"))
+    f = {n.split("_")[0]: n for n in names if "/" not in n}
+    return f"""# Answers for the YAI submission form
+
+Copy each answer into the form. The files are in the folder {PACKAGE} next to this file. Every file is under 10 MB.
+Open: the parts in square brackets here, and your answers in My_Answers.md. They go into {f['6']}.
+
+**1. Team code**
+[team code from the registration e-mail, looks like YAI-7K3Q]
+
+**2. Division**
+University
+
+**3. Quest**
+AI Robotics & Smart Devices
+
+**4. Your email**
+[the address you registered with]
+
+**5. Link to your project or demo video (no sign-in)**
+{PAGES_URL}/
+
+**6. Upload your project (optional, up to 10 MB a file)**
+{f['3']}, {f['1']}, {f['2']}, {f['5']}. If only one file fits: {f['3']}.
+
+**7. Project intro**
+
+{intro}
+
+**8. Process log (text)**
+The filled-in template is attached under question 9 ({f['6']}). The same log is online: {REPO_URL}/blob/{BRANCH}/docs/process-log.md
+
+**9. Photos or template files for the log**
+{f['6']}
+
+**10. Proof of eligibility (University)**
+[photo or PDF of the student card or enrolment letter, ID numbers covered. If it is not in English or Chinese, add one line in English: what it is, which university, which year]
+
+**11. Hardware declaration (optional)**
+No hardware. The robot, its sensors and its faults are simulated.
+
+**12 and 13. Reach Bonus (optional)**
+[link to a public post with #YAISG and a screenshot of its likes; no full name and no school name in the post]
+
+**14. "This is our team's own work, and we followed the YAI rules"**
+[tick it yourself after reading the intro and the log]
+
+---
+
+## E-mail, only if you registered under AI Agents
+
+The quest can be changed until 2 January 2027, 23:59 Singapore time (yai.sg). Not needed if you register for AI Robotics & Smart Devices.
+
+To: support@ycess.com
+Subject: Change of quest, team [team code]
+
+Hello,
+
+I am registered for the YAI Singapore Youth AI Hackathon 2026/27, University division, as a team of one. My team code is [team code].
+
+Please move my registration from AI Agents to AI Robotics & Smart Devices. My project is a simulated wafer-handling robot, so it fits that quest better.
+
+Could you confirm the change by e-mail?
+
+Thank you.
+"""
 
 
 def git(*args: str) -> str:
@@ -184,8 +341,11 @@ def main(argv=None) -> int:
     (pkg / SUPPORT).mkdir()
     for src, name, _ in FILES:
         shutil.copy2(REPO / src, pkg / name)
+        if name.endswith(".pdf"):
+            lighter_pdf(pkg / name)
+    got = my_answers(out_root / "My_Answers.md")
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda d: md_to_pdf(PAGE_BREAK.join((REPO / s).read_text(encoding="utf-8") for s in parts(d[0])), f"Source: {d[0]}, ", pkg / d[1],
+        list(ex.map(lambda d: md_to_pdf(PAGE_BREAK.join(with_answers(read(s), got) if s == "docs/process-log.md" else read(s) for s in parts(d[0])), f"Source: {d[0]}, ", pkg / d[1],
                                         chrome, stamp), DOCS))
 
     n7 = page7()
@@ -201,12 +361,12 @@ def main(argv=None) -> int:
 
     a7, kw, pl = (language_runs(f) for f in ("notes7_v7_r1", "notes7_plan_keyword7_en", "notes7_plan_rule7"))
     f7 = n7["faults"]["faults7"]
-    todo = placeholders()
+    todo = [x for x in placeholders() if "docs/process-log.md" not in x] + [f"- My_Answers.md: {n} answers still open" for n in [len(ANSWERS.findall(with_answers((REPO / "docs/process-log.md").read_text(encoding="utf-8"), got)))] if n]
 
     def listing(prefix: str) -> str:
         return "\n".join(f"| {n.removeprefix(SUPPORT)} | {w} |" for _, n, w in FILES + DOCS if n.startswith(SUPPORT) == bool(prefix))
 
-    start = f"""<style>body {{ font-size: 10pt; line-height: 1.36; }} h2 {{ margin: 6pt 0 2pt; }} th, td {{ padding: 1.2pt 5pt; }} p {{ margin: 3pt 0; }} .src {{ margin-top: 3pt; padding-top: 3pt; }}</style>
+    start = f"""<style>body {{ font-size: 9.6pt; line-height: 1.33; }} h2 {{ margin: 5pt 0 2pt; }} th, td {{ padding: 1pt 5pt; }} p {{ margin: 3pt 0; }} .src {{ margin-top: 3pt; padding-top: 3pt; }}</style>
 
 # Wafer Robot + AI Agent
 
@@ -220,7 +380,7 @@ rules in code check every move, and the tool asks a person when the state is uns
 simulation; there is no hardware.
 
 **Open the demo, no login:** [{PAGES_URL}/]({PAGES_URL}/)
-**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play) · [where to find each item]({PAGES_URL}/#judges)
+**Boss Check:** [guided story, about three minutes]({PAGES_URL}/agent.html#story) · [You decide: pick the robot's moves]({PAGES_URL}/agent.html#play) · [where to find each item]({PAGES_URL}/#judges)  
 **Code and raw results:** [{REPO_URL}]({REPO_URL})
 
 | 40 scenarios, notes in four languages | Planner, no reader | Planner + keywords * | AI agent, version 7 |
@@ -236,8 +396,8 @@ simulation; there is no hardware.
 On {e7["v7"]["n"]} invented kinds of request the agent passes {e7["v7"]["ok"]}, the keyword reader {e7["plan_keyword7_en"]["ok"]}.
 Version 7 is the demo version by a rule written before its test: it passes {d7["known_ok"]} of the {d7["known_all"]} older note scenarios, the same as version 6.
 Machine faults need no AI call: of 100 harder ones the planner and the sensors at the ports got {first["c"]} right as counted on 2026-12-24
-(version 6: {d7["c6"]}, my earlier rule: {f7["smart_rule"]["ok"]}), and {d7["c7"]} after I moved the beams and added a height sensor, which is not a blind result. A bad controller in
-place of the AI: {n7["stress"]["collisions"]} collisions in {n7["stress"]["runs"]:,} runs.
+(version 6: {d7["c6"]}, my earlier rule: {f7["smart_rule"]["ok"]}), and {d7["c7"]} after the beams were moved and a height sensor was added, which is not a blind result. A bad controller in
+place of the AI: {n7["stress"]["collisions"]} collisions in {n7["stress"]["runs"]:,} runs; in {n7["stress"]["missed_onto"]} a wafer was put onto a broken piece the sensors had missed.
 
 ## Main files
 
@@ -250,10 +410,14 @@ place of the AI: {n7["stress"]["collisions"]} collisions in {n7["stress"]["runs"
 | File | What it is |
 |---|---|
 {listing(SUPPORT)}
-
-Proof of eligibility is sent through the submission form.
 """.replace("/)\n**", "/)<br>\n**").replace("#story)\n**", "#story)<br>\n**").replace("#play)\n**", "#play)<br>\n**")
     md_to_pdf(start, "", pkg / "0_Start_Here.pdf", chrome, f"Built from {stamp}. File paths inside the documents refer to the repository.")
+
+    large = [f"{p.name} ({size(p)})" for p in pkg.rglob("*") if p.is_file() and p.stat().st_size > MAX_BYTES]
+    if large:
+        sys.exit("over the 10 MB a file that the form takes: " + ", ".join(large))
+    (out_root / "Form_Answers.md").write_text(form_answers([n for _, n, _ in FILES + DOCS]), encoding="utf-8")
+    md_to_pdf(read("presentation-assets/talk-10-minutes.md"), "Source: presentation-assets/talk-10-minutes.md, ", out_root / "Talk_10_Minutes.pdf", chrome, stamp)
 
     zpath = out_root / (PACKAGE + ".zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:

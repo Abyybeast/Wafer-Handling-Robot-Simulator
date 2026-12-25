@@ -15,6 +15,8 @@ numbers of agent version 2.
 - Build: `node render_poster.mjs <abs path to poster_v2.html> <out.png> <out.pdf>` (competition-poster-builder
   skill). Exports go to `export/` (git-ignored). Send the PNG: some PDF viewers draw
   the shadows and see-through layers of the PDF as dark spots.
-- Checked on 2026-12-24 (`export/..._Poster_v10.png`, 4200 x 5940 px): the render script reports no issue (nothing past the
-  sheet, smallest text 14 px, 922 body words), and the QR code read back from the PNG gives the address of the replay page.
-  Not checked: a scan from a phone, and the colours on paper.
+- Checked on 2026-12-26 (`export/..._Poster_v11.png`, 4200 x 5940 px): the render script reports no issue (nothing past the sheet, smallest
+  text 14 px). The QR code is 200 px wide since then (150 before). A decoder (jsQR) reads it from pictures of the whole poster that are 1000 to
+  4200 px wide, with blur, a tilt of 2 to 5 degrees, noise and less light added; at 800 px, and in a very dark and blurred picture, it does not.
+- Paper size: the smallest text is 5.6 pt on A3, 7.9 pt on A2 and 11.2 pt on A1, so print it on A2 or larger. The PNG has 254 dpi on A2 and 180 dpi on A1.
+  In grey the bars and numbers stay readable. Not checked: a scan with a real phone, and the colours on paper.

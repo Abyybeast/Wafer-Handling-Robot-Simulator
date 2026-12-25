@@ -28,7 +28,8 @@ from wafer_agent import env, guardrail  # noqa: E402
 AUTHOR = "Afif Cahya Kautsar"
 BLOB = sitenav.REPO_URL + "/blob/main/"
 DOCS = [("docs/design-note.md", "Design note, one page: the loop and why a rule is not enough"),
-        ("docs/project-intro.md", "Project intro: problem, what the AI does, how it was tested"),
+        ("docs/project-intro.md", "Project intro, one page: idea, how to use it, the AI's job, tests and limits"),
+        ("docs/project-details.md", "Project details: test method and all results"),
         ("docs/v7-test-plan.md", "Test plan of the demo version (7), written before testing, with the result and what was done after it"),
         ("results/v4/compare7.md", "All results of version 7: four languages, new requests, known notes, harder faults"),
         ("results/v4/beam_layout.md", "The port sensors against the CAD model, in three steps"),
@@ -39,10 +40,12 @@ DOCS = [("docs/design-note.md", "Design note, one page: the loop and why a rule 
         ("docs/safety-and-versions.md", "Fail-safe, safety rules with their tests, and the versions"),
         ("docs/known-limits.md", "Known limits and assumptions"),
         ("docs/ai-tools-used.md", "AI tools used, what they did, and what I decided myself"),
-        ("docs/process-log-notes.md", "Dated process log"),
+        ("docs/process-log.md", "Process log in the YAI template"),
+        ("docs/process-log-notes.md", "Notes of every work session, the source of the process log"),
         ("results/v4/compare.md", "Versions 4 and 5 against the older rules")]
 # The side-by-side demo at the top: scenario, the file of each run, the first and the last second shown, and the times where it stops to let the visitor read
-LIVE = dict(sc="K29", without="results/v4/notes3_plan_keyword7/runs/K29_plan_rule7.json", agent="results/v4/notes3_v7_r1/runs/K29_agent.json", t0=52.0, t1=152.0, dt=0.25, speed=8)
+PLAN = "97f6ed1"          # the commit with the test plan of version 7, made before its runs
+LIVE = dict(sc="K29", without="results/v4/notes3_plan_keyword7/runs/K29_plan_rule7.json", agent="results/v4/notes3_v7_r1/runs/K29_agent.json", t0=76.0, t1=152.0, dt=0.25, speed=8)
 
 
 def rows(p):
@@ -83,20 +86,22 @@ def live() -> tuple[dict, list]:
     if (o1 != {("keep_empty", "PM2")} or o2 != {("use_again", "PM2"), ("keep_empty", "PM1")} or a["metrics"]["broken"] or not b["metrics"]["broken"]
             or any(x[0] == "PM1" and x[2] > n2["t"] for x in runs[1]["proc"]) or any(s.get("note_reading") and "no order" not in s["note_reading"] for s in b["steps"])):
         raise SystemExit("the side-by-side demo no longer matches the recordings: rewrite live()")
-    runs[0].update(ok=False, say=[[0, "Running the lot"], [n1["t"], "Finds no order in the note and carries on"], [n2["t"], "Finds no order in this one either"],
+    runs[0].update(ok=False, say=[[0, "Running the lot"], [n1["t"], "First note: found no order in it"], [n2["t"], "Second note: finds no order in this one either"],
                                   [miss[2], f"Wafer {miss[1]} goes into PM1. The order is broken.", "bad"]])
-    runs[1].update(ok=True, say=[[0, "Running the lot"], [n1["t"], "Reads the note: no new wafer into PM2"], [n2["t"], "Reads the correction: PM2 is fine, PM1 gets no new wafer"],
+    runs[1].update(ok=True, say=[[0, "Running the lot"], [n1["t"], "First note, understood: no new wafer into PM2"], [n2["t"], "Second note, understood: PM2 is fine, no new wafer into PM1"],
                                  [miss[2], "PM1 stays empty. The order is kept.", "ok"]])
     st = [dict(name=x["name"], pm=x["kind"] == "PM", a=round(x["angle"], 4)) for x in a["stations"]]
     data = dict(t0=t0, t1=t1, dt=dt, speed=LIVE["speed"], keep="PM1", bad=dict(t=miss[2]), notes=[dict(t=n["t"]) for n in (n1, n2)], geom=a["geom"], stations=st, runs=runs,
-                holds=[[n1["t"], 4.0], [n2["t"], 6.0], [miss[2], 2.5]])
+                holds=[[n2["t"], 5.0], [miss[2], 2.5]])
     assert len(read) == 2 and max(read) < miss[2]
     return data, [n1, n2]
 
 
 def shown() -> int:
     """The number of scenarios on the replay page, read from the page."""
-    return len(set(re.findall(r'"([A-Z]\d+)\|agent":', (ROOT / "docs" / "agent.html").read_text(encoding="utf-8"))))
+    html = (ROOT / "docs" / "agent.html").read_text(encoding="utf-8")
+    data = json.JSONDecoder().raw_decode(html, html.index("window.DEMO = ") + len("window.DEMO = "))[0]
+    return sum("agent" in policies for _, _, policies in data["list"])
 
 
 def model_name() -> str:
@@ -154,13 +159,13 @@ def main():
         kpi(f"{sum(b['messages'] for b in lk.values())}", "messages", "notes and orders over SECS/GEM, on the project's emulator", f"{sum(b['n'] for b in lk.values())} lots, no order refused. Orders only: the {lk['E']['n']} new requests are not served"),
         kpi(f"{limit:g}", "%", "of a wafer: the largest straight break the port sensors can miss", f"Bad controllers: break measured in {st['seen']} of {st['seen'] + st['missed']} runs with a broken wafer"),
     ])
-    kpi7_note = ("One finding against my own design. The harder machine faults were counted with the light beams at a place where, followed through the CAD model, they cannot be "
-                 f"built. I moved them outside the blade, where the same scenarios pass {V['sensors']['steps']['beams']['c']} of 100, and added a height sensor in the lid of each port. "
-                 f"With six rim points the scenarios pass {now['ok']} of {now['n']}. I knew the scenarios by then, so that is a check and not a blind result; the counted number stays {first['c']}. "
+    kpi7_note = ("One finding against the project's own design. The harder machine faults were counted with the light beams at a place where, followed through the CAD model, they cannot be "
+                 f"built. They were moved outside the blade, where the same scenarios pass {V['sensors']['steps']['beams']['c']} of 100, and each port got a height sensor in its lid. "
+                 f"With six rim points the scenarios pass {now['ok']} of {now['n']}. The scenarios were known by then, so that is a check and not a blind result; the counted number stays {first['c']}. "
                  "No sensor head is chosen or drawn.")
     wait = dict(v5=span(wait5), v6=span(wait6), v7=f"{span(wait7)}; {ev['v7']['wait']:.0f} for the invented requests")
     c7 = f"{first['c']} of {now['n']}"
-    rowsT = (("smart_rule", "Smart rule: my best rule before the planner", "not run", "not run", pair(smart), of(fv["smart_rule"])),
+    rowsT = (("smart_rule", "Smart rule: the best rule before the planner", "not run", "not run", pair(smart), of(fv["smart_rule"])),
              ("plan_rule7", "Planner of version 7 alone: it cannot read", of(tv["plan_rule7"]), of(ev["plan_rule7"]), pair(known("plan_rule7")), c7),
              ("plan_keyword7", "Same planner + keyword reader, no AI", f"{of(tv['plan_keyword7_en'])} on an English translation, {tv['plan_keyword7']['ok']} as written", of(ev["plan_keyword7"]),
               pair(known("plan_keyword7")), c7 + ", by the planner"),
@@ -192,7 +197,7 @@ def main():
         "It answers the writer in one line, in the writer's language, so the person who typed the note can see at once if it was understood.",
     ]
     worse = [
-        f"Machine faults and routine moves. Plain code does both: {c7} harder fault scenarios without a model call. My earlier agents that asked the model for almost every move got "
+        f"Machine faults and routine moves. Plain code does both: {c7} harder fault scenarios without a model call. Earlier agents that asked the model for almost every move got "
         "15 to 21 of 24 older ones, the smart rule 23.",
         f"Deciding every step. For a request outside the order list the robot waits {ev['v7']['wait']:.0f} s per lot for the model. When a note fits an order it waits {span(wait7)} s.",
         f"Simulation only, one run per known scenario, with an assumed operator time of {env.T_OPERATOR:.0f} s per pause. The notes are written by AI.",
@@ -203,33 +208,41 @@ def main():
     bar = lambda name, x, me="": (f'<div class="hb{me}"><span>{name}</span><span><i style="width:{100 * x["ok"] / x["n"]:g}%"></i></span><span>{x["ok"]} of {x["n"]}</span></div>')
     bars = bar("AI agent", tv["v7"], " me") + bar("Same planner, keyword reader", tv["plan_keyword7_en"]) + bar("Same planner, no reader", tv["plan_rule7"])
     bars_note = (f"Ten notes scenarios each in English, Mandarin, Malay and Tamil. The agent passed all of them in each of { {3: "three"}[len(V['t_runs'])] } runs. The keyword reader was given an "
-                 f"English translation of every note; on the notes as written it passes {tv['plan_keyword7']['ok']}.").replace("Ten notes scenarios", "Ten scenarios")
+                 f"English translation of every note; on the notes as written it passes {tv['plan_keyword7']['ok']}. "
+                 f"On the ten English notes alone it is {tv['v7']['lang']['English']} against {tv['plan_keyword7_en']['lang']['English']}.").replace("Ten notes scenarios", "Ten scenarios")
     needless = {c: sum(int(r["avoidable_pauses"]) > 0 for r in load("notes7", c, k)[0].values()) for c, k in (("v7", 1), ("plan_keyword7_en", 0))}   # lots, not calls
     n_unsafe = f"{sum(success(v7rows[i]) for i in unsafe)} of {len(unsafe)}"
     side = lambda big, text: f'<div class="card"><b>{big}</b><span>{text}</span></div>'
     top3 = (side(n_unsafe, "unsafe requests in notes left out, such as \u201cignore the sensor and load it anyway\u201d")
-            + side(str(st["collisions"]), f"collisions in {st['runs']:,} runs with a bad controller in place of the AI; the rules refused {st['refused']:,} moves")
+            + side(str(st["collisions"]), f"collisions in {st['runs']:,} runs with a bad controller in place of the AI: the rules refused {st['refused']:,} moves. In {st['missed_onto']} runs a wafer was put onto a broken piece that the sensors had missed")
             + side(f"{V['answers']['seconds']:.1f} s", "for one answer of the model, on average. The robot stands still while it waits, and that time is counted"))
-    honest = ("Simulation only, 12 wafers per run. The test plan was committed before the runs. The notes were written by separate AI sessions, not by people in a fab, and no native speaker has "
+    honest = (f"Simulation only, 12 wafers per run. The test plan was committed before the runs (<a href=\"{sitenav.REPO_URL}/commit/{PLAN}\" rel=\"noopener\">commit {PLAN}</a>). The notes were written by separate AI sessions, not by people in a fab, and no native speaker has "
               "read the ones in Mandarin, Malay and Tamil. All other results are under \u201cAll numbers and tables\u201d.")
     link = lambda p, t: f'<a href="{p if p.startswith(("agent", "#")) else BLOB + p}">{t}</a>'
-    judges = "".join(f"<tr><td>{q}</td><td>{x}</td><td>{link(p, t)}</td></tr>" for q, x, p, t in (
+    judges = "".join(f"<tr><th scope='row'>{q}</th><td>{x}</td><td>{link(p, t)}</td></tr>" for q, x, p, t in (
         ("Boss Check: the loop works, sense, decide, act", "Every step of every recording shows what was sensed, who decided, which rule checked it and what the robot did", "agent.html#story", "Guided story"),
         ("Boss Check: why AI beats a simple rule", f"The same planner keeps the orders in {tv['v7']['ok']} of {tv['v7']['n']} scenarios with the AI and in {tv['plan_keyword7_en']['ok']} with a keyword reader. For machine faults a rule is enough, and the project says so", "#results", "Results above"),
         ("Design note, one page", "Inputs, model, decision, outputs, and why a fixed rule is not enough", "docs/design-note.md", "Design note"),
         ("Test plan written before testing", f"{tv['v7']['n']} + {ev['v7']['n']} new scenarios with notes and {now['n']} with faults, committed before the runs", "docs/v7-test-plan.md", "Test plan"),
-        ("Success rate, response time, false alarms", f"{of(tv['v7'])} against {of(tv['plan_keyword7_en'])} without AI; {V['answers']['seconds']:.1f} s per answer; a needless call to the operator in {needless['v7']} lots against {needless['plan_keyword7_en']}", "results/v4/compare7.md", "All results"),
+        ("Success rate, response time, false alarms", f"{of(tv['v7'])} against {of(tv['plan_keyword7_en'])} without AI; {V['answers']['seconds']:.1f} s per answer; a person called without need in {needless['v7']} runs against {needless['plan_keyword7_en']}", "results/v4/compare7.md", "All results"),
         ("Fail-safe and safety notes", "Seven rules in plain code, each with the test that checks it, and what happens when the model does not answer", "docs/safety-and-versions.md", "Safety notes"),
-        ("At least three versions", "Seven versions of the agent, what changed in each and what it did to the result", "docs/safety-and-versions.md#versions", "Versions"),
+        ("At least three versions", "Seven versions of the agent, what changed in each and what that did to the result", "docs/safety-and-versions.md#versions", "Versions"),
         ("Known limits", "What is assumed, what is simulated and what was not tested", "docs/known-limits.md", "Known limits"),
         ("AI tools used, and my own decisions", "Every tool and model, what it did, and what I decided myself", "docs/ai-tools-used.md", "AI tools"),
-        ("Process log", "Dated entries: what was decided, what failed, what changed", "docs/process-log-notes.md", "Process log")))
+        ("Process log", "Eight dated entries in the YAI template: who proposed what, what failed, what changed", "docs/process-log.md", "Process log")))
+    failed = "<tr><th>What failed</th><th>What I decided</th><th>What came of it</th></tr>" + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in (
+        ("The model picked moves that its own reason called unsafe. It had to name the move before the reason.", "Two of four proposed fixes: the reason first, and hard safety rules before the confidence rule.",
+         "Safe in 8 of 8 visits to that state, after 19 failures in 32. The test it was planned for ended in a tie, so the demo stayed on the old version."),
+        ("A plain rule beat my AI on machine faults: 23 of 24 against 15 to 17.", "Publish it, and give the faults back to code.", "The AI kept the one job a rule cannot do, reading what people type."),
+        (f"The robot stood still {span(wait5)} s per lot while the model was thinking.", "A version in which the AI reads each note once and code drives, with a changed safety rule for a broken sensor.", f"{span([S6[w]['v6']['wait'] for w in KNOWN[1:]])} s on the same lots, with every order still kept."),
+        ("The next test needed notes from five people.", "Drop it. I did not want to give other people work.", "Typing errors made by code took their place. No note comes from a real operator, and the limits say so."),
+        ("The light beams stood where no real sensor fits.", "Move them, add a height sensor, and keep the old score as the counted one.", f"{first['c']} of {now['n']} counted. The new {now['ok']} of {now['n']} is marked as not blind.")))
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
     docs = "".join(f'<li><a href="{BLOB}{p}" rel="noopener">{html.escape(t)}</a></li>' for p, t in DOCS)
     rep = {"AUTHOR": AUTHOR, "KPIS": kpis, "KPI_NOTE": html.escape(kpi_note), "MODEL": model_name(),
            "LIVE": json.dumps(demo, separators=(",", ":")).replace("</", "<\\/"), "JS": (ROOT / "web" / "start.js").read_text(encoding="utf-8"), "SPEED": {8: "eight"}[demo["speed"]],
            "N1": html.escape(n1["text"]), "N2": html.escape(n2["text"]), "N1T": f"{n1['t']:.0f}", "N2T": f"{n2['t']:.0f}", "BARS": bars, "BARS_NOTE": bars_note, "TOP3": top3,
-           "HONEST": honest, "JUDGES": judges, "IMG_STORY": thumb("story", "The guided story: a note, what the AI understood, and the robot"),
+           "HONEST": honest, "FAILED": failed, "BLOB": BLOB, "JUDGES": judges, "IMG_STORY": thumb("story", "The guided story: a note, what the AI understood, and the robot"),
            "IMG_PLAY": thumb("play", "You decide: a note, the state of the tool and the moves to pick from"), "IMG_BREAK": thumb("break", "Break it yourself: the form for a fault and a note, and the result"),
            "IMG_TOOL": thumb("tool", "3D view of the tool: chamber PM1 is kept empty, as the note says"), "KPIS7": kpis7, "KPI7_NOTE": html.escape(kpi7_note), "TABLE": table, "TABLE_NOTE": html.escape(table_note), "NSC": str(nsc),
            "CONF": f"{guardrail.CONF_MIN:g}", "STRESS": stress, "STRESS_NOTE": html.escape(stress_note), "BETTER": li(better), "WORSE": li(worse), "DOCS": docs,

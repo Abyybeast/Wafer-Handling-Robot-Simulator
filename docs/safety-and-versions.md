@@ -78,7 +78,7 @@ faster, and no collision with bad controllers. After the runs one error in the c
 beam check depended on a random seed of Python. All runs were replayed and no published result changed.
 The online demo now shows version 7. Its rule, written before the runs, asks for at least as many of the 104 known note scenarios as version 6, at least 99 of G1 to
 G100, and more of C1 to C100. Version 7 passed 104 of 104 (version 6: 104), 100 of G1 to G100, and 98 of C1 to C100 in the counted run against 75. The last 48 note
-scenarios were run after I raised the limit for live runs from US$8 to US$9.60; all live runs of version 7 cost about US$8.61. After the counted runs the light beams
+scenarios were run after the limit for live runs was raised from US$8 to US$9.60; all live runs of version 7 cost about US$8.61. After the counted runs the light beams
 were moved to a place that the CAD model allows and a height sensor was added at each port. With them version 7 passes 100 of C1 to C100, which is not a blind result
 because the scenarios were known by then (`results/v4/beam_layout.md`). The recordings, the story, the rounds of You decide and Break it yourself are version 7.
 Comparison: `results/v4/compare7.md` and `results/v4/compare6.md`; versions 4 and 5: `results/v4/compare.md`; versions 2 and 3: `results/versions/compare.md`.

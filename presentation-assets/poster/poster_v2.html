@@ -131,8 +131,8 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
 .road p.d i{background:var(--o);color:var(--k)}
 .cc p{font-size:21px;line-height:1.3;margin-bottom:9px;font-weight:500}
 .cc p b{font-family:Oswald;font-weight:700;color:var(--o);font-size:26px;margin-right:8px}
-.qr{display:flex;gap:16px;align-items:center;background:var(--o);color:var(--k);border-radius:var(--r2);padding:16px 18px}
-.qr img{width:150px;height:150px;border-radius:var(--r1);background:#fff;padding:8px;flex:none}
+.qr{display:flex;gap:12px;align-items:center;background:var(--o);color:var(--k);border-radius:var(--r2);padding:12px 12px}
+.qr img{width:200px;height:200px;border-radius:var(--r1);background:#fff;padding:5px;flex:none}
 .qr b{font-family:Oswald;font-size:27px;font-weight:700;display:block;line-height:1.1}
 .qr p{font-size:17.5px;line-height:1.3;margin-top:5px;font-weight:600}
 .repo{font-size:16px;line-height:1.35;margin-top:10px;color:#DDD}
@@ -165,7 +165,7 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
     <div class="cols">
       <div class="col fit">
         <div class="tab"><span class="num">1</span><h2>Problem</h2></div>
-        <p class="lead">People tell a machine what they need <b>in their own words</b>. A control program cannot read them.</p>
+        <p class="lead">People tell a machine what they need <b>in their own words</b>. A program finds only the wordings it was given.</p>
         <div class="badges4">
           <div class="bd or"><i>31<small>of 40</small></i><span>go wrong if notes are ignored</span></div>
           <div class="bd"><i>67<small>orders</small></i><span>broken in those runs</span></div>
@@ -296,11 +296,10 @@ table.runs tr.p td{background:#FDEBDD;font-weight:700}
         <p><b>Rules</b>check every single move</p>
       </div>
       <div style="align-self:center">
-        <div class="qr"><img src="assets/qr_demo.png" alt="QR code to the replay demo"><div><b>Open the demo</b><p>Recorded agent runs. No login, no API key.</p></div></div>
-        <p class="repo">Code: github.com/Abyybeast/<br>Wafer-Handling-Robot-Simulator</p>
+        <div class="qr"><img src="assets/qr_demo.png" alt="QR code to the replay demo"><div><b>Open the demo</b><p>No login</p></div></div>
       </div>
     </div>
-    <footer class="ft"><span><b>Status:</b> simulation, no hardware; numbers from results/v4/, results/stress/ and results/gem_link/. <b>AI used:</b> Claude Opus 5.5 reads the notes at run time; Claude Code wrote the code and this poster; separate AI sessions wrote the test notes, their translations and the keyword reader (docs/ai-tools-used.md).</span><span class="cr">Pictures: own CAD renders, plots, pages.</span></footer>
+    <footer class="ft"><span><b>Status:</b> simulation, no hardware; in 5 of the 3,000 bad runs a wafer was put onto a broken piece the sensors had missed; numbers from results/v4/, results/stress/ and results/gem_link/. <b>AI used:</b> Claude Opus 5.5 reads the notes at run time; Claude Code wrote the code and this poster; separate AI sessions wrote the test notes, their translations and the keyword reader (docs/ai-tools-used.md). <b>Code:</b> github.com/Abyybeast/Wafer-Handling-Robot-Simulator</span><span class="cr" style="white-space:nowrap">Pictures: own CAD<br>renders, plots, pages</span></footer>
   </section>
 </div>
 <script>

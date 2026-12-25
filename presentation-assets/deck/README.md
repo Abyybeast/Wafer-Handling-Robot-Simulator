@@ -7,7 +7,7 @@ file in the slide footer and is labelled Simulation, Design or Estimate.
 
 | File | What it is |
 |---|---|
-| `deck.html` | The deck source: one `<section>` per slide, speaker notes in the `<aside>` of each section (about 115 words per slide, 2,305 words in total: about 16 minutes at 140 words a minute) |
+| `deck.html` | The deck source: one `<section>` per slide, speaker notes in the `<aside>` of each section (about 117 words per slide, 2,342 words in total: about 16 minutes at 140 words a minute) |
 | `export/` | PDF, PPTX and contact sheet, rebuilt from `deck.html`; kept out of git. `export/v01_blue/` holds the first, royal-blue version |
 
 The images are read from the folders next to this one: `../renders/` (CAD renders of the project's own FreeCAD
@@ -70,6 +70,9 @@ The checker measures text, not boxes. `tools/presentation/check_deck_boxes.js` d
 table cell, blocks that overlap, blocks past the working area of the slide, on every slide (`NODE_PATH=<folder with playwright>/node_modules node
 tools/presentation/check_deck_boxes.js`). On 2026-12-24 it found five slides that the text checker had passed (4, 8, 12, 15 and 18); they were shortened, and
 it now reports 0 findings. Look at the slide pictures after every change all the same.
+
+On 2026-12-26 slides 1, 2, 3 and 9 got more exact wording (a program finds only the wordings it was given; the 5 wafers put onto a missed piece), the page pictures
+were taken again, and all checks ran again: 20 slides `ok`, 0 findings. A shorter talk for the finals is in `../talk-10-minutes.md` (10 of the 20 slides).
 
 All 20 slides tell agent version 7, the version in the online demo since 2026-12-24. The numbers come from `results/v4/compare7.md`, `results/v4/beam_layout.md`,
 `results/stress/hard.md`, `results/gem_link/link.md` and the recorded runs in `results/v4/*_v7_r1/`; version 6 appears where it is the comparison (slides 7, 13

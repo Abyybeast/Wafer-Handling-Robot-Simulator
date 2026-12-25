@@ -4,14 +4,13 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
 
 ## Limits of the demo version (version 7, tested 2026-12-24)
 
-- **It became the demo version in two rounds.** The first round ran 56 of the 104 known note scenarios and stopped at US$7.61 of the US$8 limit. I raised the limit to
-  US$9.60 and ran the other 48 (Q and H) the same day: 104 of 104, as version 6. The older sets were known when version 7 was written, so they show only that nothing
+- **It became the demo version in two rounds.** The first round ran 56 of the 104 known note scenarios and stopped at US$7.61 of the US$8 limit. The limit was raised to US$9.60 and the other 48 (Q and H) were run the same day: 104 of 104, as version 6. The older sets were known when version 7 was written, so they show only that nothing
   was lost.
-- **No native speaker has read the notes.** The notes in Mandarin, Malay and Tamil were written by one AI model and translated back by another, and I compared the
+- **No native speaker has read the notes.** The notes in Mandarin, Malay and Tamil were written by one AI model and translated back by another, and a Claude Code session compared the
   translations with the meanings. Nobody who speaks these languages has read the notes or the one-line replies of the model. Real notes have slang, abbreviations and
   typing errors that these do not have.
 - **One reply came in the wrong language.** In K40 the note is in English and the model's line back to the writer is in German. A script compared the language of
-  each of the 311 recorded notes of version 7 with its reply, and I read the 34 pairs it flagged; this is the only wrong one. The orders of that reading were right.
+  each of the 311 recorded notes of version 7 with its reply, and Claude Code read the 34 pairs it flagged; this is the only wrong one. The orders of that reading were right.
 - **Everything comes from Claude models.** The writer of the notes, the translator, the inventor of the twelve requests and the agent. They may share blind spots.
 - **A request of a new kind is slow.** All twelve invented requests were kept, in one live run. The model decides every move there: the robot stands still for it for
   95 s per lot (62 s to 148 s), with 416 answers in 12 lots and US$0.34 per lot. The lots make 99.0 wafers per hour; the planner alone makes 126.0 and breaks eleven of the twelve.
@@ -21,7 +20,7 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
 - **The port sensors were changed after the counted runs.** The counted runs had the two beams 440 mm from the robot axis and 100 mm to each side. `cad/beam_sight.json`
   showed that this place cannot be built: the line goes through the slit valve and its gate, and the 256 mm wide blade hides the back edge of the wafer. The beams were
   moved outside the blade (345 mm, 138 mm to each side). On their own they pass 97 of 100 harder fault scenarios instead of 98, because a break at the front or back of
-  the wafer lies between their four points. A height sensor in the lid, on the centre line of each port, closes that gap: 100 of 100. The scenarios were known when I
+  the wafer lies between their four points. A height sensor in the lid, on the centre line of each port, closes that gap: 100 of 100. The scenarios were known when it
   did this, so 100 of 100 is not a blind test. The counted result stays 98 (`results/v4/beam_layout.md`).
 - **Moving the beams made one thing worse.** The beams correct the part of a theta-encoder drift that they see at their own radius. At 345 mm they see less than
   at 440 mm: with 20 mdeg/min of drift and no re-homing, the largest placement error in a lot of 30 wafers is 1.43 mm instead of 1.02 mm. The drift alarm comes at the
@@ -32,7 +31,7 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
   standing robot where version 6 needed 2.6 s. The run passed.
 - **Over SECS/GEM only orders are carried.** The twelve requests outside the order list are not served over the link (0 of 12 there, 12 of 12 in the counted run). The
   link ran on the project's own emulator with the recorded answers of the model. No real tool or host is connected.
-- **The harder faults are my own draw.** C1 to C100 use fault kinds that I chose, and the practice set (Y1 to Y300) was drawn by the same code with another seed.
+- **The harder faults were drawn inside the project.** C1 to C100 use fault kinds that Claude Code chose, and the practice set (Y1 to Y300) was drawn by the same code with another seed.
 - **Break it yourself calls no model.** A note there comes with the model's recorded answer, or it is read by the keyword reader.
 
 ## Limits of version 6 (the demo version until 2026-12-24)

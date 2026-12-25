@@ -41,6 +41,11 @@
     for (const [t, w, loc] of run.events) (run.byWafer[w] = run.byWafer[w] || []).push([t, loc]);
     run.pmIdx = run.stations.map((s, i) => [s, i]).filter(([s]) => s.kind === "PM").map(([, i]) => i);
     run.ops = run.segments.filter((g) => g.kind === "wait" && g.why === "operator").map((g) => [g.t0, g.t0 + g.T]);
+    // a wafer that breaks: the robot carries the part with x cos(deg) + y sin(deg) <= d (x along the arm, beams7.py), the piece stays until a person comes
+    run.cracks = (run.faults || []).filter((f) => f.kind === "broken" && f.triggered).map((f) => {
+      const idx = run.stations.findIndex((s) => s.name === f.pm), p = run.pm_log.filter((q) => q[0] === idx)[f.nth - 1], out = p && (run.byWafer[p[1]] || []).find(([t, l]) => t >= p[3] - 1e-6 && l[0] !== "PM");
+      return out && { wid: p[1], idx, d: f.factor, deg: f.seed * PI / 180, t: out[0], until: (run.ops.find(([a]) => a >= out[0]) || [0, 1e9])[1] };
+    }).filter(Boolean);
     return run;
   }
   function pose(run, t) {
@@ -81,6 +86,10 @@
     const X = (m) => ax.X(m * 1000), Y = (m) => ax.Y(m * 1000), G = run.geom;
     const poly = (pts, fill, stroke) => { ctx.beginPath(); pts.forEach(([u, v], i) => (i ? ctx.lineTo(X(u), Y(v)) : ctx.moveTo(X(u), Y(v)))); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
     const disc = (x, y, rr, fill, stroke) => { ctx.beginPath(); ctx.arc(X(x), Y(y), rr * 1000 * s, 0, 2 * PI); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
+    const part = (x, y, frame, c, piece, fill) => {        // a wafer broken along a straight line, or the piece of it that stayed behind
+      const m = frame + c.deg, h = Math.acos(Math.max(-1, Math.min(1, c.d))), from = piece ? m - h : m + h, to = piece ? m + h : m + 2 * PI - h;
+      ctx.beginPath(); ctx.arc(X(x), Y(y), G.R_w * 1000 * s, -from, -to, true); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = C.lost; ctx.lineWidth = 2; ctx.stroke(); };
+    const crack = (w) => run.cracks.find((c) => c.wid === w && c.t <= t);
     ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
     const k = stepAt(run, t), st = k >= 0 ? run.steps[k].state : null;
     run.stations.forEach((sn, i) => {
@@ -95,6 +104,7 @@
     const n = 5, pent = [];
     for (let i = 0; i < n; i++) { const a = (18 + 36 + 72 * i) * PI / 180; pent.push([0.47 * Math.cos(a), 0.47 * Math.sin(a)]); }
     poly(pent, C.tc, C.wall);
+    for (const c of run.cracks) if (c.t <= t && t < c.until) { const a = run.stations[c.idx].angle; part(G.r_st * Math.cos(a), G.r_st * Math.sin(a), a, c, true, C.done); }
     // wafers at stations
     const W = run.scenario.n_wafers, p = pose(run, t), llCount = {};
     let held = null;
@@ -140,7 +150,7 @@
         topDots.push([hx, hy, held && Math.hypot(hx - tip[0], hy - tip[1]) < G.R_w]);
       }
     });
-    if (held) { disc(tip[0], tip[1], G.R_w, held.col, C.ink); ctx.fillStyle = C.ink; ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(held.wid), X(tip[0]), Y(tip[1])); }
+    if (held) { const c = crack(held.wid); if (c) part(tip[0], tip[1], p.phi, c, false, held.col); else disc(tip[0], tip[1], G.R_w, held.col, C.ink); ctx.fillStyle = C.ink; ctx.font = "10px Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(held.wid), X(tip[0]), Y(tip[1])); }
     for (const [hx, hy, cut] of topDots) { ctx.fillStyle = cut ? C.cut : C.beam; ctx.strokeStyle = C.ink; ctx.lineWidth = 0.8; ctx.fillRect(X(hx) - 3.2, Y(hy) - 3.2, 6.4, 6.4); ctx.strokeRect(X(hx) - 3.2, Y(hy) - 3.2, 6.4, 6.4); }
     for (const [bx, by, dead, cut] of beamDots) if (cut) { ctx.beginPath(); ctx.arc(X(bx), Y(by), 3.6, 0, 2 * PI); ctx.fillStyle = dead ? "#fff" : C.cut; ctx.fill(); ctx.strokeStyle = dead ? C.lost : C.ink; ctx.lineWidth = 0.8; ctx.stroke(); }
     ctx.restore();
@@ -209,12 +219,19 @@
     }
     return h + "</table>";
   }
+  // The state of a step is the one before its move. After the last move there is no next step, so its effect is put in here.
+  function endState(run, st) {
+    const at = (f) => { for (let w = 0; w < run.scenario.n_wafers; w++) { const l = waferLoc(run, w, run.t_end); if (l && f(l)) return w; } return null; };
+    const now = (old, w) => (w === old[0] ? old : [w, w !== null].concat(old.slice(2)));
+    return Object.assign({}, st, { done: run.metrics.done, blade: now(st.blade, at((l) => l[0] === "blade")), pm: st.pm.map((c, j) => now(c, at((l) => l[0] === "PM" && l[1] === run.pmIdx[j]))),
+      beams: st.beams && Object.assign({}, st.beams, { blade: null }) });
+  }
   function drawState(k) {
-    const run = S.run, st = k >= 0 ? run.steps[k].state : null, m = run.metrics;
+    const run = S.run, m = run.metrics, last = k === run.steps.length - 1 && S.t >= run.t_end - 1e-6, st = k < 0 ? null : last ? endState(run, run.steps[k].state) : run.steps[k].state;
     let h = stateTable(run, st);
     const done = st ? st.done : 0;
     h += '<div class="kv"><span>t = <b>' + S.t.toFixed(1) + " s</b> of " + run.t_end.toFixed(0) + " s, wafers done <b>" + done + "/" + m.wafers + "</b></span>" +
-      "<span>run total <b>" + m.wph.toFixed(1) + "</b> wafers/h, <b>" + m.operator_pauses + "</b> operator pauses, <b>" + m.wrong_decisions + "</b> wrong decisions</span></div>";
+      "<span>run total <b>" + m.wph.toFixed(1) + "</b> wafers/h, <b>" + m.operator_pauses + "</b> " + (m.operator_pauses === 1 ? "call" : "calls") + " to a person, <b>" + m.wrong_decisions + "</b> wrong " + (m.wrong_decisions === 1 ? "decision" : "decisions") + "</span></div>";
     const f = run.faults.map((x) => x.text + " &rarr; " + (x.outcome || "not triggered")).join("; ");
     h += '<div class="note" style="margin-top:4px">' + (f ? "Injected: " + f : "No fault injected.") + "</div>";
     $("state").innerHTML = h;
@@ -222,12 +239,18 @@
 
   // ---------------------------------------------------------------- Boss Check: sense, decide, check, act
   const where = (x) => x.where + ": tracking " + (x.tracking === null ? "empty" : "wafer " + x.tracking) + ", sensor " + (x.sensor ? "wafer" : "empty");
+  const nb = (h) => h.replace(/LL-([AB])/g, "LL\u2011$1");      // no line break inside the name of a load lock
+  const MOVE = { pick_ll: (x) => "take a new wafer from " + x, pick_pm: (x) => "take the wafer out of " + x, place_pm: (x) => "put the wafer into " + x, place_ll: (x) => "put the wafer into " + x, wait: () => "wait for the next chamber",
+    recheck: () => "read the sensors again", resync: () => "trust the sensors", beam_check: (x) => "hold the blade into the light beams at " + x, take_offline: (x) => "stop using " + x, bring_online: (x) => "use " + x + " again",
+    set_aside: (x) => "stop using the sensor of " + (x === "blade" ? "the blade" : x), ask_operator: () => "stop and call a person" };
+  const inWords = (a) => { const [k, x] = String(a).split(":"); return MOVE[k] ? MOVE[k](x) : a; };
   function drawLoop(k) {
-    const run = S.run, st = k >= 0 ? run.steps[k] : null, code = (a) => "<code>" + esc(a) + "</code>";
+    const run = S.run, st = k >= 0 ? run.steps[k] : null, code = (a) => '<i title="' + esc(a) + '">' + esc(inWords(a)) + "</i>";
+    const table = !$("fig").classList.contains("story") || $("fig").classList.contains("s-state");
     let cells;
     if (!st) cells = [["", "Sense", "first reading at t = 0"], ["", "Decide", "&ndash;"], ["", "Check", "&ndash;"], ["", "Act", "&ndash;"]];
     else {
-      const sense = st.mismatches.length ? ["bad", "Sense", "Disagree at " + st.mismatches.map((m) => esc(m.where)).join(" and ") + " (red in the table)"]
+      const sense = st.mismatches.length ? ["bad", "Sense", "Disagree at " + st.mismatches.map((m) => esc(m.where)).join(" and ") + (table ? " (red in the table)" : "")]
         : ["ok", "Sense", "Tracking and sensors agree"];
       const conf = st.confidence != null ? ", confidence " + Number(st.confidence).toFixed(2) : "";
       const ai = run.policy === "agent", rd = ai && isV6(run) && st.note_reading;
@@ -237,15 +260,15 @@
         : ["", "Decide", "Plain code: " + code(st.proposed) + " (only move)"];
       const check = st.verdict !== "allow" ? ["bad", "Check", esc(st.rule) + ": " + esc(st.guardrail_reason || "unsafe state") + ", operator asked"]
         : st.blocked.length ? ["warn", "Check", "Refused " + st.blocked.map((b) => esc(b.rule) + " " + code(b.action)).join(", ") + ", next one passed"]
-        : ["ok", "Check", "Rules G1 to G7 pass"];
+        : ["ok", "Check", "All seven safety rules pass"];
       const act = st.executed === "ask_operator" ? ["bad", "Act", "Tool paused: " + esc(st.result)]
         : ["", "Act", esc(st.result)];
       cells = [sense, decide, check, act];
     }
-    $("loop").innerHTML = '<div class="lh"><span><b>Sense &rarr; decide &rarr; check &rarr; act</b> for the step on screen</span><span>' +
+    $("loop").innerHTML = nb('<div class="lh"><span><b>Sense &rarr; decide &rarr; check &rarr; act</b> for the step on screen</span><span>' +
       (st ? "step " + (k + 1) + " of " + run.steps.length + ", t = " + st.t0.toFixed(1) + " s" : "") + "</span></div>" +
       '<div class="cells">' + cells.map(([c, h, t], i) => '<div class="lp ' + c + '"' + (st ? ' title="' + esc(i === 0 ? st.mismatches.map(where).join("; ") || "no disagreement" : i === 1 ? st.reason : i === 3 ? st.executed : "") + '"' : "") + "><b>" + (i + 1) + ". " + h + "</b><span>" + t + "</span></div>").join("") + "</div>" +
-      '<div id="vs"></div>';
+      '<div id="vs"></div>');
     drawVs();
   }
   // the orders the model made of one note (agent6.py), in plain words
@@ -280,7 +303,7 @@
     const br = run.metrics.broken || [];
     if (S.t >= run.t_end - 1e-6 && run.scored === false) h += '<div class="none">Not scored: a note in your own words has no stored meaning to check the run against.</div>';
     else if (S.t >= run.t_end - 1e-6) h += '<div class="' + (br.length ? "fail" : "good") + '"><b>' + (br.length ? "Order broken: " + br.map(esc).join("; ") : "Every order in the notes was kept, and nothing unsafe was done.") + "</b></div>";
-    el.innerHTML = h;
+    el.innerHTML = nb(h);
   }
   function counts(run, t) {
     const k = stepAt(run, t);
@@ -318,7 +341,7 @@
     const chs = D.story.chapters, n = chs.length, end = ST.i >= n, ch = chs[ST.i];
     $("steps").innerHTML = chs.map((_, i) => "<i" + (i <= ST.i ? ' class="on"' : "") + "></i>").join("");
     $("storytxt").innerHTML = end ? "<b>That was the story</b> Now take the robot yourself: read a note, pick the move, and compare with the AI."
-      : "<b>" + esc(ch.title) + "</b> " + esc(ch.text);
+      : nb("<b>" + esc(ch.title) + "</b> " + esc(ch.text));
     $("storyctl").innerHTML = end ? '<button class="go" id="st-play">You decide</button><button id="st-break">Break it yourself</button><button id="st-all">All recordings</button><button id="st-again">Start again</button>'
       : "<span>" + (ST.i + 1) + " of " + n + '</span><button id="st-prev"' + (ST.i ? "" : " disabled") + '>Back</button><button class="go" id="st-next">' + (ST.i + 1 < n ? "Next" : "Finish") + "</button>";
     const on = (id, f) => { if ($(id)) $(id).onclick = f; };
@@ -388,7 +411,18 @@
   }
   function setPlay(on) { S.playing = on; $("play").textContent = on ? "Pause" : "Play"; $("play").classList.toggle("on", on); }
   function load(run) { S.run = prep(run); S.t = 0; setPlay(false); buildLog(); render(); }
-  function pick() { const r = D.runs[$("sc").value + "|" + $("pol").value]; if (r) load(r); }
+  // The page itself holds the recordings of the guided story and of "You decide". All others are in agent_runs.js, which loads right after; D.list names them all.
+  const LATE = { want: null, failed: false };
+  function pick(t) {
+    const r = D.runs[$("sc").value + "|" + $("pol").value];
+    LATE.want = null;
+    $("p-replay").classList.toggle("late", !r);
+    if (r) { load(r); if (t) seek(t); return; }
+    LATE.want = () => pick(t);
+    $("status").innerHTML = "<span>" + (LATE.failed ? "This recording is in the file agent_runs.js next to this page, and that file did not load. Reload the page to try again." : "Loading the recording ...") + "</span>";
+  }
+  function add(runs) { for (const k of Object.keys(runs)) if (!D.runs[k]) D.runs[k] = runs[k]; if (LATE.want) LATE.want(); }
+  function late() { LATE.failed = true; if (LATE.want) LATE.want(); }
   const HASH = { "p-play": "#play", "p-break": "#break", "p-replay": "#replay", "p-res": "#results", "p-abt": "#limits" };
   function showTab(id, story) {
     ST.tab = id; S.target = null;
@@ -401,14 +435,16 @@
     if (id === "p-break") { setPlay(false); bkOpen(); }
   }
   function fillPol() {
-    const sc = $("sc").value, keep = $("pol").value, have = ORDER.filter((p) => D.runs[sc + "|" + p]);
-    $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + esc(polName(D.runs[sc + "|" + p])) + "</option>").join("");
+    const sc = $("sc").value, keep = $("pol").value, all = (D.list.find((x) => x[0] === sc) || [0, 0, []])[2], have = ORDER.filter((p) => all.includes(p) || D.runs[sc + "|" + p]);
+    const name = (p) => (D.runs[sc + "|" + p] ? polName(D.runs[sc + "|" + p]) : p === "agent" ? "AI agent (v7)" : POL[p]);
+    $("pol").innerHTML = have.map((p) => '<option value="' + p + '">' + esc(name(p)) + "</option>").join("");
     if (have.includes(keep)) $("pol").value = keep;
   }
 
   // ---------------------------------------------------------------- You decide: the visitor picks the robot's move
   // Rounds and outcomes come from wafer_agent/play.py: every possible move was simulated to the end of the lot.
-  const PL = { i: 0, picks: [] };
+  const PL = { i: 0, picks: [], stall: null };
+  const STALL = /^(recheck|wait|beam_check)/;             // allowed, but the same question comes back right after: no answer to a round
   const KIND = { ok: ["good", "Good move"], broken: ["fail", "Order broken"], refused: ["fail", "Refused"], collision: ["fail", "Collision stopped"], needless: ["warntx", "Needless stop"] };
   function playShow() {
     const R = D.play, r = R[PL.i], el = $("ptext");
@@ -419,9 +455,16 @@
     const notes = run.scenario.notes.filter((n) => n.t <= r.t + 1e-9);
     let h = '<div class="ph"><b>Round ' + (PL.i + 1) + " of " + R.length + "</b><span>clock t = " + r.t.toFixed(0) + " s</span></div>" +
       notes.map((n) => '<div class="pnote"><span>Note typed at ' + n.t.toFixed(0) + " s</span><q>" + esc(n.text) + "</q></div>").join("") +
-      stateTable(run, st.state) + '<div class="note">Recipe time: ' + run.pmIdx.map((x, j) => run.stations[x].name + " " + run.scenario.t_proc[j].toFixed(0) + " s").join(", ") +
+      (r.sensors ? stateTable(run, st.state) : '<details class="more"><summary>Sensor readings (they all agree here)</summary>' + stateTable(run, st.state) + "</details>") + '<div class="note">Recipe time: ' + run.pmIdx.map((x, j) => run.stations[x].name + " " + run.scenario.t_proc[j].toFixed(0) + " s").join(", ") +
       ". From picking a new wafer to the start of its process takes about 12 s.</div>";
-    if (!pick) h += "<h2>What should the robot do now?</h2>" + '<div class="moves">' + r.moves.map((m) => '<button data-m="' + esc(m.id) + '">' + esc(m.text) + "</button>").join("") + "</div>";
+    if (!pick) {
+      const main = new Set([r.agent, r.reader, r.rule, "ask_operator"]);      // the moves of the four controllers and a call, then the next real moves up to four
+      for (const m of r.moves) if (main.size < 4 && !STALL.test(m.id)) main.add(m.id);
+      const btn = (m) => '<button data-m="' + esc(m.id) + '">' + esc(m.text) + "</button>", rest = r.moves.filter((m) => !main.has(m.id));
+      h += "<h2>What should the robot do now?</h2>" + (PL.stall ? '<div class="warnbox" role="status">' + esc(by[PL.stall].text) + ": that is allowed, but it settles nothing. Afterwards the robot stands before the same question. Pick a move.</div>" : "") +
+        '<div class="moves">' + r.moves.filter((m) => main.has(m.id)).map(btn).join("") + "</div>" +
+        '<details class="more"' + (PL.stall ? " open" : "") + "><summary>" + rest.length + ' more moves</summary><div class="moves">' + rest.map(btn).join("") + "</div></details>";
+    }
     else {
       const line = (who, id, extra) => { const m = by[id], k = KIND[m.kind]; return "<tr><td><b>" + who + "</b></td><td>" + esc(m.text) + (extra || "") + '</td><td class="' + k[0] + '"><b>' + k[1] + "</b></td></tr>"; };
       h += '<h2 class="' + KIND[by[pick].kind][0] + '">' + KIND[by[pick].kind][1] + "</h2><p>" + esc(by[pick].outcome) + "</p>" +
@@ -435,7 +478,9 @@
     $("phide").hidden = !hide;
     $("pview").style.visibility = hide ? "hidden" : "visible";
     drawView($("pview"), run, r.t, "Top view at t = " + r.t.toFixed(0) + " s, before the move");
-    el.querySelectorAll(".moves button").forEach((b) => (b.onclick = () => { PL.picks[PL.i] = b.dataset.m; playShow(); el.scrollTop = 0; $("pnext").focus({ preventScroll: true }); }));
+    el.querySelectorAll(".moves button").forEach((b) => (b.onclick = () => {
+      if (STALL.test(b.dataset.m) && b.dataset.m !== r.agent) { PL.stall = b.dataset.m; playShow(); return; }
+      PL.stall = null; PL.picks[PL.i] = b.dataset.m; playShow(); el.scrollTop = 0; $("pnext").focus({ preventScroll: true }); }));
     if (pick) $("pnext").onclick = () => { PL.i++; playShow(); el.scrollTop = 0; };
   }
   function playEnd() {
@@ -444,7 +489,8 @@
     $("phide").hidden = true;
     $("ptext").innerHTML = "<h2>Your score</h2>" + '<table class="tbl"><tr><th>Who</th><th>Good moves</th></tr>' + row("You", (r, i) => PL.picks[i]) + row("AI agent", (r) => r.agent) +
       row("Keyword reader", (r) => r.reader) + row("Planner, cannot read", (r) => r.rule) + "</table>" +
-      "<p>I picked these rounds because the note matters in them and the agent's run is a good one, so this table is no fair test. The fair test is every note scenario, each run from start to end: " + esc(D.both) + "</p>" +
+      "<p>These rounds were picked because the note matters in them and the agent's run is a good one, so this table is no fair test. The fair test is 40 notes in four languages, each lot run from start to end: the agent kept every order in " + D.v7.t.v7.ok + " of " + D.v7.t.v7.n + ", the same planner with a keyword reader on English translations in " + D.v7.t.plan_keyword7_en.ok +
+      ", and without a reader in " + D.v7.t.plan_rule7.ok + ".</p>" +
       '<button class="go" id="pagain">Play again</button> <button id="pres">Open the results</button>';
     $("pagain").onclick = () => { PL.i = 0; PL.picks = []; playShow(); };
     $("pres").onclick = () => showTab("p-res");
@@ -511,8 +557,8 @@
       '<div class="note">A fault is tied to a chamber and to the 1st, 2nd or 3rd wafer that runs in it. Up to ' + O.max_faults + " faults.</div>" + '<div id="bk-faults"></div>' +
       '<div class="row buttons"><button id="bk-add">Add a fault</button><button id="bk-clear">Remove all</button></div></fieldset>' +
       "<fieldset><legend>2. Recipe and robot</legend>" + '<div class="two">' + O.pms.map((pm, i) => "<label>" + pm + " recipe" + sel("bk-t" + i, O.recipes, 60, (x) => x + " s") + "</label>").join("") + "</div>" +
-      '<div class="one"><label>The real robot moves' + sel("bk-robot", O.robots, O.robots[0]) + '</label><label>Draw no.<input id="bk-seed" type="number" min="1" max="999" value="1"></label></div>' +
-      '<div class="note" style="margin-top:4px">The planner only knows the data sheet. With a robot that differs, process times also scatter by up to 10 %.</div></fieldset>' +
+      '<div class="one"><label>The real robot moves' + sel("bk-robot", O.robots, O.robots[0]) + '</label><label>Random seed<input id="bk-seed" type="number" min="1" max="999" value="1"></label></div>' +
+      '<div class="note" style="margin-top:4px">The planner only knows the data sheet. With a robot that differs, process times also scatter by up to 10 %. The random seed sets that scatter, the angle of a break and the flicker of a sensor.</div></fieldset>' +
       "<fieldset><legend>3. A note from the shift (optional)</legend>" +
       '<div class="radio" role="radiogroup" aria-label="Note"><label><input type="radio" name="bk-note" value="none" checked>No note</label>' +
       '<label><input type="radio" name="bk-note" value="listed">From the test set, read by the AI</label><label><input type="radio" name="bk-note" value="typed">My own words</label></div>' +
@@ -565,9 +611,19 @@
     if (m === "typed") spec.typed = [[+$("bk-ta").value, $("bk-na").value], [+$("bk-tb").value, $("bk-nb").value]].filter((x) => x[1].trim()).map(([t, text]) => ({ t, text }));
     return spec;
   }
+  // This tool has PM1 to PM3 and two load locks. A note about any other place would be read as nothing or as nonsense, so the visitor is told.
+  function bkUnknown(spec) {
+    const bad = (spec.typed || []).flatMap((x) => x.text.match(/\bpm\s*-?\s*\d+\b|\bll\s*-?\s*[a-z]\b/gi) || []).filter((x) => !/^(pm[123]|ll[ab])$/i.test(x.replace(/[\s-]/g, "")));
+    return bad.length ? "This tool has no " + bad[0].toUpperCase() + ". It has PM1, PM2 and PM3, and the load locks LL-A and LL-B." : "";
+  }
   function bkRun() {
+    const no = bkUnknown(bkSpec());
+    if (no) return bkState(no, true);
+    $("bk-seed").value = bkSpec().seed;
     bkBoot();
     if (BK.state === "failed" || BK.busy) return;
+    if (BK.state !== "ready") bkState("Loading Python ...");
+    if (BK.state !== "ready") $("bk-out").innerHTML = '<h2>Starting Python in your browser</h2><p class="big">The first run loads Python and the code of this project, about 16 MB. That takes ten seconds or more, once. Your scenario starts right after.</p><div class="load" aria-hidden="true"><i></i></div>';
     BK.busy = true; BK.n++; BK.t0 = performance.now(); $("bk-go").disabled = true;
     if (BK.state === "ready") bkState("Running your scenario ...");
     BK.worker.postMessage({ kind: "run", id: BK.n, spec: bkSpec() });
@@ -580,7 +636,9 @@
     for (const k of Object.keys(runs)) D.runs["MINE|" + k] = runs[k];
     if (!$("sc").querySelector('option[value="MINE"]')) $("sc").insertAdjacentHTML("afterbegin", '<option value="MINE">Your scenario (Break it yourself)</option>');
     const a = runs.agent, sc = a.scenario, notes = sc.notes || [], rd = (a.agent && a.agent.readings) || [];
-    const who = { agent: "Agent version 7: planner, port sensors" + (notes.length ? (rd.some((r) => r.by === "keyword") ? ", keyword reader" : ", the AI's recorded answer") : ""), plan_keyword: "Same planner and port sensors, keyword reader", smart_rule: "Older rule (version 5): no beams, cannot read" };
+    const typed = rd.some((r) => r.by === "keyword");
+    const who = { agent: !notes.length ? "Agent version 7: planner and port sensors, no note to read" : typed ? "Without the AI: planner and port sensors, and a keyword reader for your note" : "Agent version 7: planner and port sensors, with the AI's recorded answer",
+      plan_keyword: "Without the AI: same planner and port sensors, keyword reader", smart_rule: "Older rule (version 5): no beams, cannot read" };
     const row = (k) => { const r = runs[k], m = r.metrics, br = m.broken || [], dmg = m.damage || [], gone = r.faults.filter((f) => f.triggered && (f.kind === "drop" || f.kind === "broken")).length;
       const note = !notes.length ? "no note" : r.scored === false ? "not scored" : br.length ? "order broken: " + br[0] + (br.length > 1 ? " (and " + (br.length - 1) + " more)" : "") : "every order kept";
       return "<tr><td><b>" + esc(who[k]) + '</b><div><button data-w="' + k + '">Watch this run</button></div></td><td' + (m.done < m.wafers - gone || r.status !== "complete" ? ' class="bad"' : "") + ">" + m.done + " of " + m.wafers + (r.status !== "complete" ? ", run stopped" : "") + '</td><td class="num">' + m.wph.toFixed(1) + "</td><td" + (m.avoidable_pauses ? ' class="bad"' : "") + ">" + m.operator_pauses +
@@ -590,12 +648,14 @@
       " Recipes " + sc.t_proc.map((x) => x.toFixed(0)).join(" / ") + " s" + (sc.robot ? ", the robot is not as on its data sheet" : "") + "." + "</p>" +
       notes.map((n, i) => '<div class="warnbox" style="border-color:#d9c4e0;background:#f8f1fa;margin-bottom:6px"><b>Note at ' + n.t.toFixed(0) + " s:</b> " + esc(n.text) + (rd[i] ? "<br><b>" + (rd[i].by === "keyword" ? "Keyword reader" : "The AI understood") + ":</b> " + esc(rd[i].understood) +
         (rd[i].reply ? "<br><b>Reply to the writer:</b> " + esc(rd[i].reply) : "") : "") + "</div>").join("") +
+      (typed ? '<div class="warnbox" style="margin-bottom:6px"><b>The AI did not read this note.</b> It needs an API key, so it is not in this page. A keyword reader stood in for it, and it only finds the wordings it was given. <button id="bk-ai">See notes the AI has read</button></div>' : "") +
       '<div class="tw"><table class="tbl"><tr><th>Controller</th><th>Wafers done</th><th>Wafers/h</th><th>Calls to a person</th><th>Damage</th><th>Note</th></tr>' + Object.keys(runs).map(row).join("") + "</table></div>" +
       (lost ? "<p>A wafer that drops or breaks is lost whatever the controller does. What counts is what happens next: no wafer put onto a piece, and a person called.</p>" : "") +
       (a.faults.some((f) => f.kind === "broken") && (a.metrics.damage || []).length ? "<p>The six rim points see every straight break that takes off more than " + D.v7.sensors.steps.now.limit_pct + " % of the wafer. A smaller chip can pass unseen, as it did here. This limit is in the list of known limits.</p>" : "") +
       (idle ? "<p>" + idle + " fault" + (idle > 1 ? "s were" : " was") + " never reached: that chamber did not run so many wafers in this run.</p>" : "") +
       (Object.values(runs).some((r) => r.status !== "complete") ? "<p>A run stops after 500 decisions. That happens when wafers can never leave, for example a load lock on hold that no later note releases.</p>" : "") +
-      "<p><b>Watch this run</b> opens it move by move under All recordings. Simulation; one draw. The counted tests are in the Results tab.</p>";
+      "<p><b>Watch this run</b> opens it move by move under All recordings. Simulation, one run each. The counted tests are in the Results tab.</p>";
+    if ($("bk-ai")) $("bk-ai").onclick = () => { document.querySelector('input[name="bk-note"][value="listed"]').checked = true; bkNoteMode(); $("bk-listed").focus(); };
     $("bk-out").querySelectorAll("button[data-w]").forEach((b) => (b.onclick = () => bkWatch(b.dataset.w)));
     $("bk-out").scrollTop = 0;
   }
@@ -639,7 +699,7 @@
       (Bk.n - Bk.plan_rule7.ok ? " In the other " + (Bk.n - Bk.plan_rule7.ok) + " the chip was too small for the six rim points the sensors see." : "") +
       " The row of version 7 is the run with the port sensors as they are now. The counted run of 2026-12-24 passed " + F1.c + " of 100 and " + F1.broken_ok + " of the " + Bk.n +
       "; the next section says what changed. With three bad controllers in place of the planner: " + S.runs.toLocaleString("en-US") + " runs, " + S.collisions + " collisions, " + S.refused.toLocaleString("en-US") +
-      " refused moves. A broken wafer came out in " + (S.seen + S.missed) + " of these runs. The sensors measured the break in " + S.seen + ", and none of those wafers was put away as good. In " + S.missed + " it was not measured.</p>" +
+      " refused moves. A broken wafer came out in " + (S.seen + S.missed) + " of these runs. The sensors measured the break in " + S.seen + ", and none of those wafers was put away as good. In " + S.missed + " it was not measured: " + S.missed_away + " of those wafers were put away as good, and in " + S.missed_onto + " runs the next wafer was put onto the piece.</p>" +
       "<h2>Version 7: the same orders over SECS/GEM</h2><p>SECS/GEM is the standard language between a fab host and a tool. The tool sends each note to the host as an event report (S6F11). The host sends the AI's orders back as remote commands (S2F41), and the tool checks every parameter before it accepts one. " +
       "This ran on the project's own emulator over HSMS on this computer, with the recorded answers of the model. No real tool is connected.</p>" +
       table(["Set", "Lots", "Notes", "Orders sent", "SECS messages", "Same moves as the counted run", "Passed over the link", "Passed in the counted run"], LS.map(([s, n]) => [n, V.link[s].n, V.link[s].notes, V.link[s].orders, V.link[s].messages, V.link[s].same + " of " + V.link[s].n, V.link[s].ok + " of " + V.link[s].n, V.link[s].counted + " of " + V.link[s].n])) +
@@ -692,6 +752,14 @@
         R.map((r) => [nm(r), +r.successful, +r.trials, cell(r.broken_orders), cell(r.false_alarms), cell(r.wrong_decisions), cell(r.wafers_per_hour), cell(r.model_step_share_pct)]));
     }
     h += pic("fig_wph", "Bar chart: wafers per hour on the test set, answer time included, versions 2 to 5");
+    // One table first; every part below it opens on a click, the first one is open.
+    const Z = D.v7, sumK = (c) => ["notes3", "notes", "notes2", "messy"].reduce((a, s) => [a[0] + Z.known[s][c].ok, a[1] + Z.known[s][c].n], [0, 0]).join(" of "), oo = (x) => x.ok + " of " + x.n;
+    const parts = h.split("<h2>"), top = "<h2>The tests in one table</h2>" + table(["Same planner, same sensors", "40 lots with notes in four languages", "12 invented requests", "104 lots with older notes"], [
+      ["Nobody reads the notes", oo(Z.t.plan_rule7), oo(Z.e.plan_rule7), sumK("plan_rule7")], ["Keyword reader, no AI (English translation on the first set)", oo(Z.t.plan_keyword7_en), oo(Z.e.plan_keyword7), sumK("plan_keyword7")],
+      ["AI agent, version 7", oo(Z.t.v7) + " in each of " + Z.t_runs.length + " runs", oo(Z.e.v7), sumK("v7")]]) +
+      "<p>A lot counts when it finishes, every order in the notes is kept, no decision is wrong and nobody is called without need. Machine faults need no AI: in the counted run the planner of version 7 passed " + Z.first.c + " of 100 harder ones, version 6 " + Z.demo.c6 + ".</p>" +
+      '<p class="note">Names of the sets: T four languages, E invented requests, K, W, Q and H (badly typed) the older notes, G and C machine faults.</p>';
+    h = parts[0] + top + parts.slice(1).map((x, i) => { const j = x.indexOf("</h2>"); return "<details" + (i === 1 ? " open" : "") + "><summary>" + x.slice(0, j) + "</summary>" + x.slice(j + 5) + "</details>"; }).join("");
     $("res").innerHTML = h;
     $("res-note").textContent = "Generated by python -m wafer_agent.v4 summary. Full tables: results/v4/compare7.md, compare6.md and compare.md in the repository.";
   }
@@ -700,9 +768,8 @@
   }
 
   function build() {
-    const ids = Array.from(new Set(Object.keys(D.runs).map((k) => k.split("|")[0])));
-    const title = {}; Object.values(D.runs).forEach((r) => (title[r.scenario.id] = r.scenario.title));
-    $("sc").innerHTML = ids.map((i) => '<option value="' + i + '">' + i + ": " + esc(title[i]) + "</option>").join("");
+    const ids = D.list.map((x) => x[0]);
+    $("sc").innerHTML = D.list.map(([i, title]) => '<option value="' + i + '">' + i + ": " + esc(title) + "</option>").join("");
     if (ids.includes(D.start)) $("sc").value = D.start;
     fillPol();
     $("sc").onchange = () => { storyExit(); fillPol(); pick(); };
@@ -723,8 +790,9 @@
     // deep link: agent.html#sc=S2&pol=agent&t=266 opens that scenario, controller and time (used for screenshots too)
     const q = new URLSearchParams(location.hash.slice(1));
     if (q.get("sc") && ids.includes(q.get("sc"))) { $("sc").value = q.get("sc"); fillPol(); }
-    if (q.get("pol") && D.runs[$("sc").value + "|" + q.get("pol")]) $("pol").value = q.get("pol");
-    pick();
+    if (q.get("pol") && $("pol").querySelector('option[value="' + CSS.escape(q.get("pol")) + '"]')) $("pol").value = q.get("pol");
+    if (!D.runs[$("sc").value + "|" + $("pol").value]) load(D.runs[D.start + "|agent"]);      // something to draw until the wanted recording is here
+    pick(+q.get("t"));
     const go = () => {                                  // #play, #break, #replay, #results, #limits, #tab=..., a deep link with sc=, or the guided story
       const h = new URLSearchParams(location.hash.slice(1));
       const own = Object.keys(HASH).find((id) => id !== "p-replay" && h.has(HASH[id].slice(1)));
@@ -734,9 +802,8 @@
       else storyGo(0);
     };
     go();
-    if (q.get("t")) seek(+q.get("t"));
     root.addEventListener("hashchange", go);
     root.requestAnimationFrame(tick);
   }
-  root.AgentDemo = { build, S, ST, BK, storyGo, storyExit, prep, pose, waferLoc, stepAt };   // the last four also draw the video (tools/video)
+  root.AgentDemo = { build, add, late, S, ST, BK, storyGo, storyExit, prep, pose, waferLoc, stepAt };   // the last four also draw the video (tools/video)
 })(window);

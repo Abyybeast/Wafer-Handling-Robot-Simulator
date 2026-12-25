@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3D view of a simulated 300 mm cluster tool from its CAD model, playing a recorded run of the AI agent, with a source for every number.">
 <title>Wafer tool showcase</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Deployment showcase of a simulated 300 mm vacuum cluster tool with an LLM scheduling agent, shown in an illustrative fab bay. Orbit the 3D CAD model, step through one recorded run in which a wafer sticks and the agent takes the chamber out of use, and read the KPIs, wafer flows, balances, equipment sheets and data sources. A digital-twin style walkthrough page with product-style charts.">
@@ -11,7 +12,7 @@
 --ink:light-dark(#1d1d1f,#eceae6);--mut:light-dark(#6f6a63,#a49e95);--acc:#f26a1b;--ok:#2e9e5b;--warn:#e0a320;--alarm:#d64534;
 --soft:light-dark(#f6f4f1,#201f1d);--base:light-dark(#9a948b,#8c867d);
 /* status colours as text: darker shades in light mode so small text keeps 4.5:1 (bars, borders and dots keep the colours above) */
---acc-t:light-dark(#b84a0c,#f26a1b);--ok-t:light-dark(#1f7342,#3fb36e);--alarm-t:light-dark(#b02f1f,#f08070)}
+--acc-t:light-dark(#ad450b,#f26a1b);--ok-t:light-dark(#1f7342,#3fb36e);--alarm-t:light-dark(#b02f1f,#f08070)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -134,7 +135,7 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
 <header>
   <div>
     <h1>Wafer handling cluster tool with a scheduling agent</h1>
-    <p>A 300 mm vacuum cluster tool shown in a fab bay. The tool shape comes from the project CAD and every number from the simulation tests. The room around the tool is illustrative.</p>
+    <p>A 300 mm vacuum cluster tool shown in a fab bay. The shape of the tool comes from the project's CAD model and every result from the simulation tests. Each number shows its source. The room around the tool is illustrative.</p>
   </div>
   <div class="who">Solo entry, YAI Singapore 2026/27<br>University division, AI Robotics &amp; Smart Devices track</div>
 </header>
@@ -150,7 +151,6 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
 </nav>
 <main>
 <section id="tab-overview" class="on">
-  <div class="kpis" id="kpis"></div>
   <div class="grid2">
     <div id="slot-overview">
       <div id="scene">
@@ -175,6 +175,7 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
       <div id="ov-sel"><p class="note">Click or tap a tag in the 3D view for that unit's main dimensions.</p></div>
     </div>
   </div>
+  <div class="kpis" id="kpis" style="margin:14px 0 0"></div>
   <div class="grid21">
     <div class="card"><h3>Throughput per scenario, wafers per hour</h3><div class="scroll"><svg class="chart" id="ch-wph" role="img" aria-label="Throughput per scenario, keyword reader and AI agent"></svg></div><p class="note phone-only">Swipe sideways to see all scenarios.</p><div class="key"><span><i style="background:var(--acc)"></i>AI agent, mean of 3 runs</span><span><i style="background:var(--base)"></i>Keyword reader, order kept</span><span><i class="hatch" style="background-color:var(--alarm)"></i>Keyword reader, order broken</span></div><p class="note">A tall hatched bar is a fast run that ignored the note. In two scenarios it is close to zero: the lot stood still and a person was called again and again.</p></div>
     <div class="card"><h3>Orders kept by language, of 10</h3><div class="scroll" id="ch-lang"></div><p class="note">Ten scenarios per language. The first keyword reader got an English translation of every note, the second one read the notes as written.</p></div>
@@ -256,7 +257,7 @@ footer{padding:0 max(3vw,16px) 30px;color:var(--mut);font-size:13px;max-width:15
     <div class="card">
       <h3>Project</h3>
       <p>Solo entry to the YAI Singapore Youth AI Hackathon 2026/27, University division, AI Robotics &amp; Smart Devices track. An AI agent reads the notes people on shift type and runs the simulated tool by them. This page shows the tool itself, one run of the agent (version 7) and the figures of its test.</p>
-      <p>Author name, university and photo are added by the author.</p>
+      <p>Made by Afif Cahya Kautsar, working alone.</p>
     </div>
     <div class="card">
       <h3>AI tools used</h3>
