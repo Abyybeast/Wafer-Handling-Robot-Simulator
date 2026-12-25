@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wafer robot AI agent: start here</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="A wafer robot that reads what people type">
+<meta property="og:description" content="The same recorded lot side by side, without and with the AI. Guided story, a game against the AI, and the project's code running in the browser. No login.">
+<meta property="og:image" content="https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="An AI agent reads the notes people on shift type and runs a simulated wafer-handling robot by them; plain-code rules check each move. Start page with the guided story, the replay of all recorded runs and the 3D showcase.">
 <style>
 :root{color-scheme:light;--bg:#efece8;--card:#fff;--line:#e6e1da;--ink:#1d1d1f;--mut:#6f6a63;--acc:#f26a1b;--acc-t:#b84a0c;--ok-t:#1f7342;--soft:#f6f4f1}
@@ -15,18 +19,49 @@ a{color:var(--acc-t)}
 a:focus-visible,.cta:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
 .top{padding-top:10px}
-header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px 0 8px}
-@media(max-width:900px){header{grid-template-columns:minmax(0,1fr)}}
-h1{font-size:clamp(28px,3.6vw,46px);line-height:1.05;margin:0 0 12px}
-.lead{font-size:18px;margin:0 0 10px;max-width:62ch}
-.who{color:var(--mut);font-size:14px;margin:0 0 18px}
-.hero{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:var(--soft)}
-.cap{color:var(--mut);font-size:13px;margin-top:6px}
+header{padding:20px 0 16px}
+h1{font-size:clamp(32px,4vw,50px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 16px;max-width:108ch;text-wrap:pretty}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--acc-t);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:12px 20px;border-radius:10px;min-height:48px}
 .cta:hover{background:#9c3e09}
 .cta small{font-weight:400;font-size:14px;opacity:.95}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.alt{display:inline-block;white-space:nowrap;font-size:15px}
+.cta.two2{background:#fff;color:var(--acc-t);border:1.5px solid var(--acc-t)}.cta.two2:hover{background:#fff4ec}
+.nolog{color:var(--mut);font-size:15px}
+/* the live comparison */
+.live{padding:18px}
+.notes1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+.nt1{margin:0;padding:10px 14px;border-radius:12px 12px 12px 3px;background:#fff4ec;opacity:.28;transition:opacity .3s}
+.nt1.on{opacity:1}.nt1.on.old{opacity:.62}.nt1 b em{font-style:normal;font-weight:400;visibility:hidden}.nt1.old b em{visibility:visible}
+.nt1 b{display:block;font-size:13px;color:var(--acc-t)}.nt1 q{font-size:16px;line-height:1.35;quotes:"\201C" "\201D"}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.pair h2{font-size:20px;margin:0 0 6px}.pair h2 small{font-weight:400;font-size:14px;color:var(--mut)}
+.pair canvas{width:100%;height:clamp(200px,31vw,350px);display:block;background:var(--soft);border-radius:10px}
+.say1{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:16px;font-weight:700;min-height:2.6em;line-height:1.3;display:flex;align-items:center}
+.say1.bad{background:#fbe3e0;color:#8f1d17}.say1.ok{background:#e2f2e6;color:#175a33}
+.ctl1{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ctl1 button{font:700 15px Helvetica,Arial,sans-serif;min-height:40px;min-width:104px;border-radius:8px;border:1.5px solid var(--acc-t);background:#fff;color:var(--acc-t);cursor:pointer}
+.ctl1 button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar1{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar1 i{display:block;height:100%;width:0;background:var(--acc)}
+.live .note{margin:10px 0 0}
+@media(max-width:700px){.live{padding:12px}.notes1{grid-template-columns:minmax(0,1fr);gap:8px}.nt1 q{font-size:15px}.pair{gap:10px}.pair h2{font-size:17px}.pair h2 small{display:block;font-size:13px}.pair canvas{height:46vw}.say1{font-size:14px;padding:8px;min-height:5.4em}.ctl1 a{display:none}}
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.res h3{margin:0 0 14px;font-size:19px}
+.hb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:12px;align-items:center;margin:10px 0;font-size:16px}
+.hb i{display:block;height:34px;border-radius:4px;background:#b9b2a8}.hb.me i{background:var(--acc)}.hb.me{font-weight:700}
+.hb span:last-child{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big p{margin:14px 0 0;font-size:15px;max-width:70ch}
+.side3{display:grid;gap:12px}.side3 .card{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center}
+.side3 b{font-size:28px;line-height:1.05}.side3 span{font-size:15px}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 5.3em}.hb span:first-child{grid-column:1/-1;margin-bottom:-8px}.side3 .card{grid-template-columns:6.2em minmax(0,1fr)}.side3 b{font-size:24px}}
+/* for judges */
+.jt td:first-child{font-weight:700;width:31%}.jt td:last-child{white-space:nowrap}
+@media(max-width:700px){.jt,.jt tbody,.jt tr,.jt td{display:block}.jt td{border:0;padding:3px 12px;width:auto!important}.jt tr{border-bottom:1px solid var(--line);padding:9px 0}}
+.more{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.more summary{cursor:pointer;font-size:19px;font-weight:700;padding:14px 0}.more[open]{padding-bottom:16px}
+.more h3{font-size:19px;margin:20px 0 10px}
 h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -45,21 +80,21 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .two h3{margin:0 0 8px;font-size:19px}
 .two ul{margin:0;padding-left:20px}.two li{margin:4px 0}
-.go{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.also{margin:14px 0 0;font-size:16px}
 @media(max-width:1000px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.go{grid-template-columns:minmax(0,1fr)}}
 .go a{display:block;text-decoration:none;color:var(--ink)}
 .go a:hover{border-color:var(--acc)}
-.go a b{display:block;font-size:18px;color:var(--acc-t);margin-bottom:4px}
-.go a span{font-size:14px}
+.go a b{display:block;font-size:19px;color:var(--acc-t);margin-bottom:4px}.go a b small{font-weight:400;font-size:14px;color:var(--mut)}
+.go img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:12px}
+.go a span{font-size:15px}
 .docs{columns:2 300px;column-gap:28px;margin:0;padding-left:20px}.docs li{margin:3px 0;break-inside:avoid}
 .tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
 .tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{background:var(--soft);font-size:14px}.tbl tr:last-child td{border-bottom:0}
 .tbl .me td{background:#fff4ec;font-weight:700}
 .scroll{overflow-x:auto}
-.say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:900px){.say{grid-template-columns:minmax(0,1fr)}}
 /* phone: every table row becomes a block with its own labels, so no column is cut off */
 @media(max-width:640px){
   .stack,.stack tbody{display:block}
@@ -77,8 +112,6 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
   .t2 td:nth-child(3)::before{content:"Collisions with it"}
   .t2 td:nth-child(4)::before{content:"Wafers finished with it"}
 }
-.say q{display:block;font-size:17px;line-height:1.35;quotes:"\201C" "\201D"}
-.say p{margin:8px 0 0;font-size:15px}.say p b{color:var(--acc-t)}
 footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 </style>
 </head>
@@ -86,40 +119,54 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
 <div class="wrap top"><!--NAV--></div>
 <div class="wrap">
 <header>
-  <div>
-    <h1>An AI agent that reads shift notes and runs the wafer robot by them</h1>
-    <p class="lead">People on shift tell a machine things in their own words and in their own language: &ldquo;PM1 gets opened up in about 3&nbsp;min&rdquo;. A control rule cannot read that. This agent can. The AI reads the note and turns it into orders, a planner in plain code drives the robot by them, and seven safety rules check every move.</p>
-    <p class="who">{{AUTHOR}} &middot; solo entry &middot; YAI Singapore Youth AI Hackathon 2026/27 &middot; University division, AI Robotics &amp; Smart Devices track</p>
-    <div class="act"><a class="cta" href="agent.html#story">Watch the guided story <small>about 3 minutes</small></a><a class="alt" href="agent.html">or open the replay</a><a class="alt" href="agent.html#play">or make the moves yourself</a></div>
-  </div>
-  <div>
-    <img class="hero" src="{{HERO}}" alt="Render of the cluster tool: a pentagonal transfer chamber with a two-link robot, three process chambers and two load locks">
-    <div class="cap">The simulated tool, rendered from the project's own FreeCAD model.</div>
-  </div>
+  <h1>A wafer robot that reads what people type</h1>
+  <p class="lead">On shift, people tell a machine things in their own words, in their own language. A control rule cannot read that. Here an AI reads the note and turns it into orders, a planner in plain code drives the robot by them, and seven safety rules check every move.</p>
+  <div class="act"><a class="cta" href="agent.html#story">Start the guided story <small>3 minutes</small></a><a class="cta two2" href="agent.html#play">Make the moves yourself</a><span class="nolog">No login, nothing to install</span></div>
 </header>
 
-<h2>Three notes from the test, and what the agent did</h2>
-<div class="say">{{NOTES}}</div>
+<section id="live" class="card live" aria-label="One recorded lot, with a keyword reader and with the AI agent">
+  <div class="notes1">
+    <p class="nt1" id="ln0"><b>Note at {{N1T}} s<em>, corrected by the next one</em></b><q>{{N1}}</q></p>
+    <p class="nt1" id="ln1"><b>Note at {{N2T}} s</b><q>{{N2}}</q></p>
+  </div>
+  <div class="pair">
+    <div><h2>Without AI <small>keyword reader instead</small></h2><canvas id="lv0" role="img" aria-label="Top view of the tool with the keyword reader. After the second note, a new wafer goes into PM1 although the note says to keep it empty."></canvas><p class="say1" id="ls0"></p></div>
+    <div><h2>With the AI agent <small>same robot, same planner</small></h2><canvas id="lv1" role="img" aria-label="Top view of the tool with the AI agent. After the second note, PM1 gets no new wafer."></canvas><p class="say1" id="ls1"></p></div>
+  </div>
+  <div class="ctl1"><button id="lplay" type="button">Play</button><span class="bar1" aria-hidden="true"><i id="lbar"></i></span><span id="lclk"></span><a href="agent.html#sc=K29&amp;pol=agent&amp;t={{N2T}}">Open this run</a></div>
+  <p class="note">Two recorded runs of the same lot, {{SPEED}} times faster than the simulated clock. PM1 to PM3 are process chambers, LL-A and LL-B are load locks with the number of wafers in them.</p>
+</section>
 
-<h2>Results</h2>
-<div class="kpis">{{KPIS}}</div>
-<p class="note">{{KPI_NOTE}}</p>
+<h2 id="results">What the tests show</h2>
+<div class="res">
+  <div class="card big">
+    <h3>Scenarios where every order in the notes was kept</h3>
+    {{BARS}}
+    <p>{{BARS_NOTE}}</p>
+  </div>
+  <div class="side3">{{TOP3}}</div>
+</div>
+<p class="note">{{HONEST}}</p>
 
-<h2>Also measured</h2>
-<div class="kpis">{{KPIS7}}</div>
-<p class="note">{{KPI7_NOTE}}</p>
+<h2>Try it</h2>
+<div class="go">
+  <a class="card" href="agent.html#story">{{IMG_STORY}}<b>Guided story <small>3 min</small></b><span>A wrong note and its correction, a note in Mandarin, a request that fits no order, an unsafe request, a broken sensor and a broken wafer.</span></a>
+  <a class="card" href="agent.html#play">{{IMG_PLAY}}<b>You decide <small>5 min</small></b><span>Read the note, pick the robot's next move, see what it leads to, then compare with the AI. Six rounds.</span></a>
+  <a class="card" href="agent.html#break">{{IMG_BREAK}}<b>Break it yourself <small>5 min</small></b><span>Break a sensor, a wafer or the light beams and add a note. The project's Python code runs in your browser.</span></a>
+  <a class="card" href="showcase.html">{{IMG_TOOL}}<b>3D showcase <small>2 min</small></b><span>The tool from the project's CAD model, playing a recorded run of the agent, with a source for every number.</span></a>
+</div>
+<p class="also">Also: <a href="agent.html#replay">all {{NSC}} recorded scenarios</a>, with every note, order and move, and the <a href="sim.html">physics simulator</a> the agent runs on: robot motion, wafer slip and throughput.</p>
 
-<h2>The loop: sense, decide, check, act</h2>
+<h2 id="judges">For judges: the Boss Check and where to find the rest</h2>
+<div class="scroll"><table class="tbl jt">{{JUDGES}}</table></div>
+
+<h2>How it works</h2>
 <div class="loop">
   <div><b>1. Sense</b><span>Wafer sensors, two light beams and a height sensor at every chamber port, the controller's own tracking, chamber timers, and the operator notes.</span></div>
   <div><b>2. Decide</b><span>{{MODEL}} reads each note once, in any language, writes it as orders and answers the writer in one line. A planner in plain code plans the whole lot by them. If a note fits no order, the AI decides step by step.</span></div>
   <div><b>3. Check</b><span>Rules G1 to G7, plain Python, refuse an unsafe move, whoever chose it and whatever a note says. A move with a confidence below {{CONF}} is not made: the operator is asked.</span></div>
   <div><b>4. Act</b><span>The simulated robot makes the move. The result is logged and the next turn starts from the new sensor readings.</span></div>
 </div>
-
-<h2>Why AI and not a simple rule?</h2>
-<div class="scroll"><table class="tbl stack t1"><tr><th>Controller</th><th>Notes in four languages, 40 scenarios</th><th>Invented requests, 12 scenarios</th><th>Known notes, 104 scenarios</th><th>Harder machine faults, 100 scenarios</th><th>Robot waits for the AI, s per lot</th></tr>{{TABLE}}</table></div>
-<p class="note">{{TABLE_NOTE}}</p>
 <div class="two">
   <div class="card">
     <h3>Where the AI is needed</h3>
@@ -131,25 +178,27 @@ footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
   </div>
 </div>
 
-<h2>What if the AI goes bad?</h2>
-<p class="note">I took the AI out and put three bad controllers in its place, on scenarios with machine faults.</p>
+<details class="more" id="numbers"><summary>All numbers and tables</summary>
+<h3>Version 7, the demo version</h3>
+<div class="kpis">{{KPIS}}</div>
+<p class="note">{{KPI_NOTE}}</p>
+<h3>Also measured</h3>
+<div class="kpis">{{KPIS7}}</div>
+<p class="note">{{KPI7_NOTE}}</p>
+<h3>Every controller on every test</h3>
+<div class="scroll"><table class="tbl stack t1"><tr><th>Controller</th><th>Notes in four languages, 40 scenarios</th><th>Invented requests, 12 scenarios</th><th>Known notes, 104 scenarios</th><th>Harder machine faults, 100 scenarios</th><th>Robot waits for the AI, s per lot</th></tr>{{TABLE}}</table></div>
+<p class="note">{{TABLE_NOTE}}</p>
+<h3>A bad controller in place of the AI</h3>
 <div class="scroll"><table class="tbl stack t2"><tr><th>Controller in place of the AI</th><th>Collisions without the safety code</th><th>Collisions with it</th><th>Wafers finished with it</th></tr>{{STRESS}}</table></div>
 <p class="note">{{STRESS_NOTE}}</p>
-
-<h2>Explore</h2>
-<div class="go">
-  <a class="card" href="agent.html#story"><b>Guided story</b><span>A note names the wrong chamber and the next one corrects it. Watch the agent follow, watch the same planner without AI miss it, then see a note in Mandarin, a request no order fits, an unsafe note, a broken sensor and a broken wafer.</span></a>
-  <a class="card" href="agent.html#play"><b>You decide</b><span>Read a note, pick the robot's next move, and see what it leads to. Then compare with the AI and with its opponents. Six rounds.</span></a>
-  <a class="card" href="agent.html#break"><b>Break it yourself</b><span>Break a sensor, a wafer or the light beams, add a note in one of four languages, and run it. The project's Python code runs in your browser. No login, no key.</span></a>
-  <a class="card" href="agent.html"><b>Replay</b><span>{{NSC}} recorded scenarios with the agent and its opponents side by side. Every note, the orders made from it, every move with its reason.</span></a>
-  <a class="card" href="showcase.html"><b>3D showcase</b><span>The tool in an illustrative fab bay, with flows, balances and data sources. It replays an earlier agent version.</span></a>
-  <a class="card" href="sim.html"><b>Physics simulator</b><span>Robot motion, wafer slip and throughput models. The agent runs on top of it.</span></a>
-</div>
-
-<h2>Documents</h2>
+</details>
+<details class="more"><summary>All documents</summary>
 <ul class="docs">{{DOCS}}</ul>
+</details>
 
-<footer>No login and no API key: the pages play back recorded runs and never call a model. All numbers come from the simulator; no real robot was used. Built from <code>results/</code> on {{BUILT}}. Source: <a href="{{REPO}}" rel="noopener">{{REPO_SHORT}}</a>.</footer>
+<footer>{{AUTHOR}}, solo entry, YAI Singapore Youth AI Hackathon 2026/27, University division, AI Robotics &amp; Smart Devices track. The pages play back recorded runs and never call a model, so there is no API key in them. All numbers come from the simulator; no real robot was used. Built from <code>results/</code> on {{BUILT}}. Source: <a href="{{REPO}}" rel="noopener">{{REPO_SHORT}}</a>.</footer>
 </div>
+<script>window.LIVE = {{LIVE}};</script>
+<script>{{JS}}</script>
 </body>
 </html>
