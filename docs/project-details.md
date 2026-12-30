@@ -177,6 +177,8 @@ scenarios were known. A chip below 4.3 % of the wafer can pass unseen, and a bro
 Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
 - Start page: the same lot with and without the AI, side by side, in half a minute.
+- Demo (`console.html`): four examples in three steps each: what happened, what the AI understood, what the robot does. One button shows the full console. All tools
+  below are listed on the page for judges.
 - Be the operator (`agent.html#operator`): send one of the test notes in four languages and watch two robots, one with the AI and one with a keyword reader. At the end: the
   shift report, and what a missed note costs (an estimate you can change).
 - Try to trick the robot (`agent.html#trick`): send an unsafe request and see what happens with and without the safety rules.

@@ -86,15 +86,7 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .two h3{margin:0 0 8px;font-size:19px}
 .two ul{margin:0;padding-left:20px}.two li{margin:4px 0}
-.go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .also{margin:14px 0 0;font-size:16px}
-@media(max-width:1000px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.go{grid-template-columns:minmax(0,1fr)}}
-.go a{display:block;text-decoration:none;color:var(--ink)}
-.go a:hover{border-color:var(--acc)}
-.go a b{display:block;font-size:19px;color:var(--acc-t);margin-bottom:4px}.go a b small{font-weight:400;font-size:14px;color:var(--mut)}
-.go img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:12px}
-.go a span{font-size:15px}
 .docs{columns:2 300px;column-gap:28px;margin:0;padding-left:20px}.docs li{margin:3px 0;break-inside:avoid}
 .tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
 .tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -136,15 +128,17 @@ section.part{margin-top:44px}section.part>h2{margin-top:0}
 .jhead{padding:22px 0 4px}.jhead h1{font-size:clamp(28px,3.4vw,42px)}
 @media(max-width:900px){.chain{grid-template-columns:minmax(0,1fr)}.chain .ar{justify-self:center;transform:rotate(90deg)}.chain svg.pic{height:80px}.cost{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.three .card{padding:16px}.hero{padding:16px 0}.hero .lead{font-size:18px}.hero .cta{width:100%;justify-content:center}.act.sec .cta{font-size:16px}section.part{margin-top:34px}}
+.fold{margin-top:14px}.fold summary{cursor:pointer;font-size:17px;color:var(--acc-t);padding:8px 0}.part.last .act{gap:12px 24px}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr);row-gap:0}.pair>div+div{margin-top:14px}.pair canvas{height:58vw}.say1{min-height:2.7em}}
 </style>
 </head>
 <body>
-<div class="wrap top"><style>.sitenav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font:12px/1.3 Helvetica,Arial,sans-serif}.sitenav a{padding:3px 8px;border-radius:3px;color:#0062a3;text-decoration:none;white-space:nowrap}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid #0062a3;outline-offset:1px}.sitenav a[aria-current=page]{background:#0072bd;color:#fff}.sitenav.prod{font-size:14px;gap:4px}.sitenav.prod a{color:var(--acc-t,#ad450b);border-radius:6px;padding:4px 10px}.sitenav.prod a:focus-visible{outline-color:var(--acc,#f26a1b)}.sitenav.prod a[aria-current=page]{background:#ad450b;color:#fff}</style><div class="sitenav prod" role="navigation" aria-label="Project pages"><a href="index.html" aria-current="page">Home</a><a href="agent.html">Demo</a><a href="console.html">Console</a><a href="showcase.html">3D view</a><a href="judges.html">For judges</a></div></div>
+<div class="wrap top"><style>.sitenav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font:12px/1.3 Helvetica,Arial,sans-serif}.sitenav a{padding:3px 8px;border-radius:3px;color:#0062a3;text-decoration:none;white-space:nowrap}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid #0062a3;outline-offset:1px}.sitenav a[aria-current=page]{background:#0072bd;color:#fff}.sitenav.prod{font-size:14px;gap:4px}.sitenav.prod a{color:var(--acc-t,#ad450b);border-radius:6px;padding:4px 10px}.sitenav.prod a:focus-visible{outline-color:var(--acc,#f26a1b)}.sitenav.prod a[aria-current=page]{background:#ad450b;color:#fff}</style><div class="sitenav prod" role="navigation" aria-label="Project pages"><a href="index.html" aria-current="page">Home</a><a href="console.html">Demo</a><a href="judges.html">For judges</a></div></div>
 <main class="wrap">
 <header class="hero">
   <h1>A wafer robot that reads what people type</h1>
   <p class="lead">People on shift leave a chip-making machine notes in their own words and their own language. Here an AI reads them, so the robot does what was asked.</p>
-  <div class="act"><a class="cta" href="agent.html#story">Start the 2-minute story</a><span class="nolog">No login, nothing to install</span></div>
+  <div class="act"><a class="cta" href="console.html">Open the demo</a><span class="nolog">No login, nothing to install</span></div>
 </header>
 
 <section id="live" class="card live" aria-label="The same 12 wafers twice, without and with the AI">
@@ -176,14 +170,14 @@ section.part{margin-top:44px}section.part>h2{margin-top:0}
 <section class="part" id="numbers">
 <h2>What the tests show</h2>
 <div class="three"><div class="card me"><b>40 of 40</b><span>notes followed with the AI, in each of three test runs</span></div><div class="card"><b>28 of 40</b><span>followed by the same robot with a keyword program, although it got an English translation</span></div><div class="card"><b>0</b><span>collisions in 3,000 runs with a bad controller in place of the AI. In 5 runs a wafer was put onto a broken piece that the sensors had missed</span></div></div>
+<details class="fold"><summary>What does a missed note cost? An estimate</summary>
 <form class="card cost" id="cost" onsubmit="return false">
-  <h3>What does a missed note cost? <em>Estimate</em></h3>
   <div><label for="c-price">Price of one wafer, US$<input id="c-price" type="number" min="0" max="1000000" step="1" value="2891" inputmode="numeric"></label>
   <label for="c-notes">Notes a day<input id="c-notes" type="number" min="0" max="10000" step="1" value="10" inputmode="numeric"></label></div>
   <div class="out" aria-live="polite">With the keyword program<b id="c-kw"></b>lost a day</div>
   <div class="out me" aria-live="polite">With the AI<b id="c-ai"></b>lost a day</div>
   <p class="note">Assumed: a missed note costs one wafer, and your notes are like our 40 test notes. The keyword program missed 12 of 40, the AI none; with 40 tests its true rate can still be up to 7 %. US$2,891 is the price of a 28 nm wafer in 2020 as <a href="https://cset.georgetown.edu/publication/ai-chips-what-they-are-and-why-they-matter/" rel="noopener">estimated by CSET</a>. 10 notes a day is only an example. The AI itself costs about US$0.013 per lot of 12 wafers.</p>
-</form>
+</form></details>
 </section>
 
 <section class="part">
@@ -195,10 +189,7 @@ section.part{margin-top:44px}section.part>h2{margin-top:0}
 </div>
 </section>
 
-<section class="part">
-<h2>Your turn</h2>
-<div class="links"><a href="console.html">Open the operator console</a><a href="agent.html#operator">Be the operator</a><a href="agent.html#trick">Try to trick the robot</a><a href="judges.html">For judges: all evidence and limits</a></div>
-</section>
+<section class="part last"><div class="act"><a class="cta" href="console.html">Open the demo</a><a href="judges.html">For judges: all evidence, limits and tools</a></div></section>
 
 <footer>Afif Cahya Kautsar, solo entry, YAI Singapore Youth AI Hackathon 2026/27. All numbers come from a simulation; no real robot was used. Built 2026-12-30.</footer>
 </main>
@@ -292,7 +283,7 @@ var ROBOT_DATA = {"cam":{"elev":56.0,"n":72,"cols":9,"cell":{"upper":[0.84,0.72]
       number(o.held.id, tip[0] + g * Math.cos(m), tip[1] + g * Math.sin(m) - (o.held.low ? 0.085 : 0), Z.blade); }
 
     if (names) for (const st of o.stations) {             // names stand clear of the machine: above a chamber, below an entrance
-      const mid = Math.abs(Math.cos(st.angle)) < 0.1, sd = Math.sign(Math.cos(st.angle)), wide = s > 215, m = st.mark, t = st.label + (wide && st.code ? " (" + st.code + ")" : "") + (st.off ? ", not in use" : m && !m.bad && m.text && (st.pm || wide) ? ": " + m.text : "");
+      const mid = Math.abs(Math.cos(st.angle)) < 0.1, sd = Math.sign(Math.cos(st.angle)), wide = s > 215, m = st.mark, t = st.label + (wide && st.code ? " (" + st.code + ")" : "") + (st.off ? ", not in use" : m && !m.bad && m.text && (st.pm || wide) && s > 150 ? ": " + m.text : "");
       ctx.font = "bold " + fs + "px " + FONT;
       const hw = ctx.measureText(t).width / 2 + 3, y = st.pm ? (mid ? cy - 0.925 * s : cy - 0.535 * s) : cy + 0.885 * s;
       let x = X(mid ? 0 : sd * (st.pm ? 0.64 : 0.37)); if (st.pm && !mid) x = sd < 0 ? Math.min(x, X(-0.31) - hw) : Math.max(x, X(0.31) + hw);

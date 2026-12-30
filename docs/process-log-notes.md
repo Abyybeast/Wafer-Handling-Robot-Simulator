@@ -787,6 +787,17 @@ Changed
 - Checks: 560 tests passed (four are new). All four lots clicked through to the end, dragging, zoom and both views, 1536, 1366, 1024 and 390 px wide, and a browser without WebGL: no errors.
   A test file for the SECS/GEM link hung once while 3D pictures were taken at the same time; alone it passed in 41 s.
 
+### Later the same day: the demo in three steps
+
+- Decided by me: the demo has to be easy to understand, with the complicated parts behind it. With so many pages it was no longer clear which features existed and which were too much.
+- Counted by Claude Code: five pages and about 16 places to go. The start page, the guided story, Be the operator and the console all showed the same example.
+- Changed: the menu has three links (Home, Demo, For judges). The demo is `docs/console.html`: pick one of four examples and follow three steps, what happened, what the AI
+  understood, what the robot does. The clock waits while a step is read. At the end one line says what happened in the same lot without the AI, from the recorded runs.
+- Moved, not deleted: the full console is one button on the demo (`console.html#full`); the page for judges lists all other tools with one line each. All old links still work.
+- Failed at first: the chamber showed "no new wafer" before the AI had read the note; on a phone the labels of the two small robots on the start page lay over each other. Both fixed.
+- Checks: 562 tests passed (two are new). All four examples watched to the end in 32 to 45 s and clicked through; every page at 1366, 1024 and 390 px: nothing wider than the screen,
+  no errors. All nine old links into `agent.html` open the right tab.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.

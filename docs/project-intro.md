@@ -22,8 +22,8 @@ change its program for that.
 Open **https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/** (no login, laptop or phone).
 
 - **Half a minute:** the start page plays the same lot twice, without and with the AI.
-- **Three minutes:** the guided story explains one step at a time.
-- **Try it:** *You decide* lets you pick the robot's moves; *Break it yourself* lets you break a sensor or a wafer and watch the robot deal with it.
+- **Three minutes:** the demo has four examples: a corrected note, a note in Mandarin, an unsafe request, a broken sensor. Each shows what happened, what the AI understood and what the robot does.
+- **Try it:** the page for judges lists every other tool. You decide lets you pick the robot's moves; Break it yourself lets you break a sensor or a wafer and watch the robot deal with it.
 
 ## The AI's job, with one piece of evidence
 
