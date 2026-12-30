@@ -775,6 +775,18 @@ Changed
 - Not done, as before: notes from real operators, a native speaker's check of the Mandarin, Malay and Tamil notes, a real sensor head, a real tool. Not checked: the pages on a real
   phone, the poster on paper, and the pages by a person who sees them for the first time.
 
+### Later the same day: a simpler operator console
+
+- Decided by me: the web console has to look like the desktop console of this project, with less on it, and the demo page stays as it is.
+- Added by Claude Code: `docs/console.html` (`web/whr.src.html`, `web/whr.js`, `tools/build_console.py`). Four recorded lots, one Start button, the machine in the middle, tiles for the
+  chambers and entrances, a progress gauge, messages, and an alarm that waits for Confirm. No model is called and nothing is computed anew.
+- Asked by me: why not the 3D model of the desktop console? Claude Code had used the flat picture of the machine. Now the page shows the same model, all 463 parts and 629,098 triangles
+  (2.8 MB, `tools/presentation/pack_console_model.py`, `web/whr3d.js`). It can be turned, and the arm moves as in the recording. The picture stays for browsers without WebGL.
+- Changed: the source repository is private; a second, public repository holds only the demo (`tools/publish_demo.py`).
+- Failed at first: on a phone the alarm covered the robot, and the Resume button looked active while the alarm was waiting. Both fixed.
+- Checks: 560 tests passed (four are new). All four lots clicked through to the end, dragging, zoom and both views, 1536, 1366, 1024 and 390 px wide, and a browser without WebGL: no errors.
+  A test file for the SECS/GEM link hung once while 3D pictures were taken at the same time; alone it passed in 41 s.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.
