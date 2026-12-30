@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wafer robot that reads notes: start here</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f26a1b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Cpath d='M16 16 L25 7' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="A wafer robot that reads what people type">
+<meta property="og:description" content="See the same robot twice, without and with the AI. A 2-minute story, and two trials where you send the notes. No login.">
+<meta property="og:image" content="https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="People on shift leave a chip machine notes in their own words and language. An AI reads them, plain code drives the robot, and safety rules check every move. Two-minute story, no login.">
+<style>
+/* Start page and page for judges (tools/build_start.py puts this file into both) */
+:root{color-scheme:light;--bg:#efece8;--card:#fff;--line:#e6e1da;--ink:#1d1d1f;--mut:#6f6a63;--acc:#f26a1b;--acc-t:#ad450b;--ok-t:#1f7342;--soft:#f6f4f1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Helvetica,Arial,sans-serif}
+a{color:var(--acc-t)}
+a:focus-visible,.cta:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.top{padding-top:10px}
+header{padding:20px 0 16px}
+h1{font-size:clamp(32px,4vw,50px);line-height:1.06;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 16px;max-width:108ch;text-wrap:pretty}
+.cta{display:inline-flex;align-items:center;gap:10px;background:#c2500d;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:12px 20px;border-radius:10px;min-height:48px}
+.cta:hover{background:#a94409}
+.cta small{font-weight:400;font-size:14px;opacity:.95}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.cta.two2{background:#fff;color:var(--acc-t);border:1.5px solid var(--acc-t)}.cta.two2:hover{background:#fff4ec}
+.nolog{color:var(--mut);font-size:15px}
+/* the live comparison */
+.live{padding:18px}
+.notes1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+.nt1{margin:0;padding:10px 14px;border-radius:12px 12px 12px 3px;background:#fff4ec}
+.nt1 q{visibility:hidden}.nt1.on q{visibility:visible}.nt1.on.old q{color:#6f6a63}.nt1 b em{font-style:normal;font-weight:400;visibility:hidden}.nt1.old b em{visibility:visible}
+.nt1 b{display:block;font-size:13px;color:var(--acc-t)}.nt1 q{font-size:16px;line-height:1.35;quotes:"\201C" "\201D"}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.pair h2{font-size:20px;margin:0 0 6px}.pair h2 small{font-weight:400;font-size:14px;color:var(--mut)}
+.pair canvas{width:100%;height:clamp(220px,33vw,400px);display:block;background:var(--soft);border-radius:10px}
+.say1{margin:0 0 8px;padding:7px 12px;border-radius:8px;background:var(--soft);font-size:16px;font-weight:700;min-height:2.6em;line-height:1.3;display:flex;align-items:center}
+.say1.bad{background:#fbe3e0;color:#8f1d17}.say1.ok{background:#e2f2e6;color:#175a33}
+.ctl1{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ctl1 button{font:700 15px Helvetica,Arial,sans-serif;min-height:40px;min-width:104px;border-radius:8px;border:1.5px solid var(--acc-t);background:#fff;color:var(--acc-t);cursor:pointer}
+.ctl1 button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar1{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar1 i{display:block;height:100%;width:0;background:var(--acc)}
+.live .note{margin:10px 0 0}
+@supports(grid-template-rows:subgrid){.pair{grid-template-rows:auto auto auto;row-gap:0}.pair>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}}
+#video video{display:block;width:100%;height:auto;max-width:1000px;border-radius:10px;background:#111}
+@media(max-width:700px){.live{padding:12px}.notes1{grid-template-columns:minmax(0,1fr);gap:8px}.nt1 q{font-size:15px}.pair{gap:10px}.pair h2{font-size:17px}.pair h2 small{display:block;font-size:13px}.pair canvas{height:46vw}.say1{font-size:14px;padding:8px;min-height:5.4em}.ctl1 a{display:none}}
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.res h3{margin:0 0 14px;font-size:19px}
+.hb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:12px;align-items:center;margin:10px 0;font-size:16px}
+.hb i{display:block;height:34px;border-radius:4px;background:#b9b2a8}.hb.me i{background:var(--acc)}.hb.me{font-weight:700}
+.hb span:last-child{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big p{margin:14px 0 0;font-size:15px;max-width:70ch}
+.side3{display:grid;gap:12px}.side3 .card{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center}
+.side3 b{font-size:28px;line-height:1.05}.side3 span{font-size:15px}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.pair h2 small{font-size:11.5px}}
+@media(max-width:560px){.hb{grid-template-columns:minmax(0,1fr) 5.3em}.hb span:first-child{grid-column:1/-1;margin-bottom:-8px}.side3 .card{grid-template-columns:6.2em minmax(0,1fr)}.side3 b{font-size:24px}}
+/* for judges */
+.fl td{width:33.3%}.fl td:nth-child(2){font-weight:700}
+.jt th{width:31%;background:none!important;font-size:inherit!important}.jt td:last-child{white-space:nowrap}
+@media(max-width:700px){.fl,.fl tbody,.fl tr,.fl td{display:block}.fl tr:first-child{display:none}.tbl.fl td{border:0;padding:3px 12px;width:auto}.fl td::before{color:var(--mut);font-weight:400}.fl td:nth-child(1)::before{content:"Failed: "}.fl td:nth-child(2)::before{content:"I decided: "}.fl td:nth-child(3)::before{content:"Result: "}.fl tr{border-bottom:1px solid var(--line);padding:9px 0}}
+@media(max-width:700px){.jt,.jt tbody,.jt tr,.jt td,.jt th{display:block}.tbl.jt td,.tbl.jt th{border:0;padding:3px 12px;width:auto!important}.jt tr{border-bottom:1px solid var(--line);padding:9px 0}}
+.more{margin-top:14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.more summary{cursor:pointer;font-size:19px;font-weight:700;padding:14px 0}.more[open]{padding-bottom:16px}
+.more h3{font-size:19px;margin:20px 0 10px}
+h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);padding:16px}
+.kpi b{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+.kpi b small{font-size:15px;font-weight:400;color:var(--mut)}
+.kpi span{display:block;font-size:15px;margin-top:2px}
+.kpi i{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:6px}
+.note{color:var(--mut);font-size:14px}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px;counter-reset:s}
+@media(max-width:800px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.loop div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.loop div b{display:block;font-size:17px;color:var(--acc-t)}
+.loop div span{font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h3{margin:0 0 8px;font-size:19px}
+.two ul{margin:0;padding-left:20px}.two li{margin:4px 0}
+.go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.also{margin:14px 0 0;font-size:16px}
+@media(max-width:1000px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.go{grid-template-columns:minmax(0,1fr)}}
+.go a{display:block;text-decoration:none;color:var(--ink)}
+.go a:hover{border-color:var(--acc)}
+.go a b{display:block;font-size:19px;color:var(--acc-t);margin-bottom:4px}.go a b small{font-weight:400;font-size:14px;color:var(--mut)}
+.go img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:12px}
+.go a span{font-size:15px}
+.docs{columns:2 300px;column-gap:28px;margin:0;padding-left:20px}.docs li{margin:3px 0;break-inside:avoid}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--soft);font-size:14px}.tbl tr:last-child td{border-bottom:0}
+.tbl .me td{background:#fff4ec;font-weight:700}
+.scroll{overflow-x:auto}
+/* phone: every table row becomes a block with its own labels, so no column is cut off */
+@media(max-width:640px){
+  .stack,.stack tbody{display:block}
+  .stack tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e6e1da;padding:8px 0}
+  .stack tr:first-child{display:none}.stack .me{background:#fff4ec}
+  .stack td{border:0;padding:4px 12px}
+  .stack td:first-child{grid-column:1/-1;font-weight:700}
+  .stack td+td::before{display:block;font-size:13px;font-weight:400;color:#6b655e}
+  .t1 td:nth-child(2)::before{content:"Notes in four languages"}
+  .t1 td:nth-child(3)::before{content:"Invented requests"}
+  .t1 td:nth-child(4)::before{content:"Known notes"}
+  .t1 td:nth-child(5)::before{content:"Harder machine faults"}
+  .t1 td:nth-child(6)::before{content:"Robot waits, s per lot"}
+  .t2 td:nth-child(2)::before{content:"Collisions, no safety code"}
+  .t2 td:nth-child(3)::before{content:"Collisions with it"}
+  .t2 td:nth-child(4)::before{content:"Wafers finished with it"}
+}
+footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
+/* the four short parts of the start page */
+.hero{padding:26px 0 22px}.hero .lead{font-size:21px;line-height:1.45;max-width:62ch}.hero .cta{font-size:20px;padding:14px 26px}.act.sec{margin-top:14px}.act.sec a{font-size:17px}
+section.part{margin-top:44px}section.part>h2{margin-top:0}
+.chain{display:grid;grid-template-columns:1.15fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.chain .ar{align-self:center;width:26px;height:26px;color:var(--acc-t)}
+.chain>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.chain>div.say0{background:#fff4ec;border-color:#f3d3bd;border-radius:14px 14px 14px 3px}.chain svg.pic{width:100%;height:96px;display:block}.chain b{font-size:19px}.chain span{font-size:15.5px;line-height:1.4}.chain q{font-size:17px;line-height:1.4;quotes:"\201C" "\201D"}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.three .card{padding:20px}.three b{display:block;font-size:clamp(34px,4.2vw,54px);line-height:1.05}.three .me b{color:var(--acc-t)}.three span{display:block;font-size:17px;margin-top:6px;line-height:1.4}
+.cost{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px 22px;align-items:start;padding:20px}
+.cost h3{margin:0;font-size:21px;grid-column:1/-1}.cost h3 em{font-style:normal;font-size:13px;font-weight:700;color:var(--acc-t);border:1.5px solid var(--acc-t);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:3px}
+.cost label{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:16px;margin:0 0 8px}.cost input{font:700 18px Helvetica,Arial,sans-serif;height:44px;width:100%;border:1.5px solid #8a847c;border-radius:8px;padding:0 10px;text-align:right;background:#fff;color:var(--ink)}
+.cost input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}.cost .out b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.cost .out{font-size:15.5px;line-height:1.4}.cost .out.me b{color:var(--acc-t)}.cost .note{grid-column:1/-1;margin:0}
+.use .card b{font-size:21px;line-height:1.2}.use .card i{display:inline-block;font-style:normal;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-top:10px;background:var(--soft);border:1px solid var(--line)}.use .card.me i{background:#e2f2e6;border-color:#b9dcc3;color:#175a33}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{background:#fff;border:1.5px solid var(--acc-t);border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:16px}.links a:hover{background:#fff4ec}
+.jhead{padding:22px 0 4px}.jhead h1{font-size:clamp(28px,3.4vw,42px)}
+@media(max-width:900px){.chain{grid-template-columns:minmax(0,1fr)}.chain .ar{justify-self:center;transform:rotate(90deg)}.chain svg.pic{height:80px}.cost{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.three .card{padding:16px}.hero{padding:16px 0}.hero .lead{font-size:18px}.hero .cta{width:100%;justify-content:center}.act.sec .cta{font-size:16px}section.part{margin-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap top"><style>.sitenav{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font:12px/1.3 Helvetica,Arial,sans-serif}.sitenav a{padding:3px 8px;border-radius:3px;color:#0062a3;text-decoration:none;white-space:nowrap}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid #0062a3;outline-offset:1px}.sitenav a[aria-current=page]{background:#0072bd;color:#fff}.sitenav.prod{font-size:14px;gap:4px}.sitenav.prod a{color:var(--acc-t,#ad450b);border-radius:6px;padding:4px 10px}.sitenav.prod a:focus-visible{outline-color:var(--acc,#f26a1b)}.sitenav.prod a[aria-current=page]{background:#ad450b;color:#fff}</style><div class="sitenav prod" role="navigation" aria-label="Project pages"><a href="index.html" aria-current="page">Home</a><a href="agent.html">Demo</a><a href="showcase.html">3D view</a><a href="judges.html">For judges</a></div></div>
+<main class="wrap">
+<header class="hero">
+  <h1>A wafer robot that reads what people type</h1>
+  <p class="lead">People on shift leave a chip-making machine notes in their own words and their own language. Here an AI reads them, so the robot does what was asked.</p>
+  <div class="act"><a class="cta" href="agent.html#story">Start the 2-minute story</a><span class="nolog">No login, nothing to install</span></div>
+</header>
+
+<section id="live" class="card live" aria-label="The same 12 wafers twice, without and with the AI">
+  <div class="notes1">
+    <p class="nt1" id="ln0"><b>First note<em>, corrected by the next one</em></b><q>nothing new into PM2 from now. a wafer already inside can finish and come out</q></p>
+    <p class="nt1" id="ln1"><b>Second note</b><q>my bad, wrong chamber in that last note. PM2 is fine, use it normally. it&#x27;s PM1 that gets no new wafers from now on; one already in it can finish and be taken out.</q></p>
+  </div>
+  <div class="pair">
+    <div><h2>Without AI <small>a program that looks for keywords</small></h2><p class="say1" id="ls0"></p><canvas id="lv0" role="img" aria-label="Top view of the machine without AI. After the second note, a new wafer goes into Chamber 1 although the note says to keep it empty."></canvas></div>
+    <div><h2>With the AI <small>same robot, same plan</small></h2><p class="say1" id="ls1"></p><canvas id="lv1" role="img" aria-label="Top view of the machine with the AI. After the second note, Chamber 1 gets no new wafer."></canvas></div>
+  </div>
+  <div class="ctl1"><button id="lplay" type="button">Play</button><span class="bar1" aria-hidden="true"><i id="lbar"></i></span><span id="lclk"></span></div>
+  <p class="note">Two recorded runs of a simulation, with recorded AI answers. The robot carries silicon wafers, the numbered discs, from two entrances into three chambers. In the notes, PM1 is Chamber 1 and PM2 is Chamber 2.</p>
+</section>
+
+<section class="part">
+<h2>How it works</h2>
+<div class="chain">
+  <div class="say0"><q>it's PM1 that gets no new wafers from now on</q><span>A person types a note, in any wording. Tested in English, Mandarin, Malay and Tamil.</span></div>
+  <svg class="ar" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13h18M14 5l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><svg class="pic" viewBox="0 0 200 96" aria-hidden="true"><rect x="18" y="14" width="74" height="68" rx="8" fill="#fff4ec" stroke="#ad450b" stroke-width="2"/><path d="M30 32h50M30 46h50M30 60h32" stroke="#ad450b" stroke-width="4" stroke-linecap="round"/><path d="M100 48h22M115 40l8 8-8 8" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="134" y="24" width="48" height="48" rx="4" fill="#fff" stroke="#ad450b" stroke-width="3" stroke-dasharray="7 5"/></svg><b>1. The AI reads</b><span>It turns the note into an order, here: keep Chamber 1 empty.</span></div>
+  <svg class="ar" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13h18M14 5l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><svg class="pic" viewBox="0 0 200 96" aria-hidden="true"><rect x="22" y="58" width="36" height="28" fill="#e6dfd3" stroke="#a9a39a" stroke-width="2"/><rect x="142" y="10" width="36" height="36" fill="#f6f4f1" stroke="#a9a39a" stroke-width="2"/><path d="M40 60 100 48 156 30" fill="none" stroke="#4a5058" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="48" r="9" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><circle cx="160" cy="28" r="14" fill="#f7b27e" stroke="#1d1d1f" stroke-width="1.5"/></svg><b>2. Code drives</b><span>A planner in ordinary code picks every move of the robot by that order.</span></div>
+  <svg class="ar" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13h18M14 5l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><svg class="pic" viewBox="0 0 200 96" aria-hidden="true"><path d="M100 8l36 12v26c0 20-15 33-36 42-21-9-36-22-36-42V20z" fill="#e2f2e6" stroke="#1f7342" stroke-width="3" stroke-linejoin="round"/><path d="M84 47l12 12 22-24" fill="none" stroke="#1f7342" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>3. Rules check</b><span>Seven safety rules can refuse any move. No note can switch them off.</span></div>
+</div>
+</section>
+
+<section class="part" id="numbers">
+<h2>What the tests show</h2>
+<div class="three"><div class="card me"><b>40 of 40</b><span>notes followed with the AI, in each of three test runs</span></div><div class="card"><b>28 of 40</b><span>followed by the same robot with a keyword program, although it got an English translation</span></div><div class="card"><b>0</b><span>collisions in 3,000 runs with a bad controller in place of the AI. In 5 runs a wafer was put onto a broken piece that the sensors had missed</span></div></div>
+<form class="card cost" id="cost" onsubmit="return false">
+  <h3>What does a missed note cost? <em>Estimate</em></h3>
+  <div><label for="c-price">Price of one wafer, US$<input id="c-price" type="number" min="0" max="1000000" step="1" value="2891" inputmode="numeric"></label>
+  <label for="c-notes">Notes a day<input id="c-notes" type="number" min="0" max="10000" step="1" value="10" inputmode="numeric"></label></div>
+  <div class="out" aria-live="polite">With the keyword program<b id="c-kw"></b>lost a day</div>
+  <div class="out me" aria-live="polite">With the AI<b id="c-ai"></b>lost a day</div>
+  <p class="note">Assumed: a missed note costs one wafer, and your notes are like our 40 test notes. The keyword program missed 12 of 40, the AI none; with 40 tests its true rate can still be up to 7 %. US$2,891 is the price of a 28 nm wafer in 2020 as <a href="https://cset.georgetown.edu/publication/ai-chips-what-they-are-and-why-they-matter/" rel="noopener">estimated by CSET</a>. 10 notes a day is only an example. The AI itself costs about US$0.013 per lot of 12 wafers.</p>
+</form>
+</section>
+
+<section class="part">
+<h2>Where this could be used</h2>
+<div class="three use">
+  <div class="card me"><b>Chip factories</b><span>One robot, many chambers, and people of several languages who hand over by note.</span><i>Tested in simulation</i></div>
+  <div class="card"><b>Warehouses</b><span>“Leave aisle 4 free until noon” is the same kind of note.</span><i>Not tested</i></div>
+  <div class="card"><b>Lab robots</b><span>“Run the red rack first” is one too.</span><i>Not tested</i></div>
+</div>
+</section>
+
+<section class="part">
+<h2>Your turn</h2>
+<div class="links"><a href="agent.html#operator">Be the operator</a><a href="agent.html#trick">Try to trick the robot</a><a href="judges.html">For judges: all evidence and limits</a></div>
+</section>
+
+<footer>Afif Cahya Kautsar, solo entry, YAI Singapore Youth AI Hackathon 2026/27. All numbers come from a simulation; no real robot was used. Built 2026-12-30.</footer>
+</main>
+<script>window.LIVE = {"t0":76.0,"t1":152.0,"dt":0.25,"speed":8,"keep":"PM1","bad":{"t":113.545},"notes":[{"t":60.0},{"t":80.0}],"geom":{"r_st":0.68,"r_ret":0.2,"L1":0.3,"L2":0.3,"R_w":0.15,"d_w":0.19,"z_stroke":0.01,"r_sens":0.34500000000000003,"s_sens":0.138,"r_top":0.365},"stations":[{"name":"LL-A","pm":false,"a":4.0841},{"name":"LL-B","pm":false,"a":5.3407},{"name":"PM1","pm":true,"a":2.8274},{"name":"PM2","pm":true,"a":1.5708},{"name":"PM3","pm":true,"a":0.3142}],"runs":[{"arm":[[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,225],[7854,365],[7854,570],[7854,673],[7854,680],[7854,680],[7854,650],[7854,503],[7854,300],[7854,205],[7813,200],[7294,200],[6509,200],[5734,200],[5349,200],[5341,200],[5341,200],[5341,200],[5341,200],[5341,216],[5341,338],[5341,547],[5341,666],[5341,680],[5341,680],[5341,661],[5341,530],[5341,322],[5341,211],[5323,200],[4884,200],[4224,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,256],[4084,434],[4084,617],[4084,680],[4084,680],[4084,680],[4084,616],[4084,433],[4084,256],[4084,200],[3943,200],[3272,200],[2487,200],[1772,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,241],[1571,404],[1571,599],[1571,678],[1571,680],[1571,680],[1571,632],[1571,463],[1571,273],[1571,201],[1662,200],[2272,200],[2788,200],[2827,200],[2827,200],[2827,200],[2827,200],[2827,205],[2827,300],[2827,504],[2827,650],[2827,680],[2827,680],[2827,673],[2827,570],[2827,364],[2827,225],[2829,200],[3134,200],[3838,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,233],[4084,386],[4084,586],[4084,676],[4084,680],[4084,680],[4084,641],[4084,482],[4084,285],[4084,202],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,213],[4084,330],[4084,539],[4084,664],[4084,680],[4084,680],[4084,664],[4084,538],[4084,330],[4084,213],[4072,200],[3659,200],[2986,200],[2827,200],[2827,200],[2827,200],[2827,200],[2827,200],[2827,251],[2827,424],[2827,611],[2827,679],[2827,680],[2827,680],[2827,622],[2827,443],[2827,261],[2827,200],[2704,200],[2050,200],[1264,200],[538,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,200],[314,228],[314,372],[314,576],[314,674],[314,680],[314,680],[314,647],[314,496],[314,294],[314,204],[266,200],[-271,200],[-864,200],[-942,200],[-942,200],[-942,200],[-942,200],[-942,202],[-942,278],[-942,471],[-942,636],[-942,680],[-942,680],[-942,677],[-942,593],[-942,396],[-942,238],[-942,200],[-942,200],[-942,200],[-942,200],[-942,200],[-942,200],[-942,200],[-942,200],[-942,200],[-942,244],[-942,410],[-942,603],[-942,678],[-942,680],[-942,680],[-942,629],[-942,457],[-942,269],[-942,201],[-842,200],[-221,200],[280,200],[314,200],[314,200],[314,200],[314,200],[314,206],[314,305],[314,509],[314,653],[314,680],[314,680],[314,672],[314,565],[314,359],[314,223],[317,200],[637,200],[1339,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,218],[1571,346],[1571,554],[1571,668],[1571,680],[1571,680],[1571,658],[1571,522],[1571,315],[1571,209],[1594,200],[2059,200],[2843,200],[3624,200],[4066,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,210],[4084,322]],"moves":[[0.0,0,"LL-A"],[0.0,1,"LL-A"],[0.0,2,"LL-A"],[0.0,3,"LL-A"],[0.0,4,"LL-A"],[0.0,5,"LL-A"],[0.0,6,"LL-B"],[0.0,7,"LL-B"],[0.0,8,"LL-B"],[0.0,9,"LL-B"],[0.0,10,"LL-B"],[0.0,11,"LL-B"],[2.485,0,"blade"],[6.871,0,"PM1"],[11.655,6,"blade"],[16.04,6,"PM3"],[20.426,7,"blade"],[25.21,7,"PM2"],[60.61,6,"blade"],[64.996,6,"LL-B"],[69.566,8,"blade"],[73.951,8,"PM3"],[79.78,7,"blade"],[84.564,7,"LL-B"],[88.95,1,"blade"],[93.733,1,"PM2"],[98.119,0,"blade"],[102.505,0,"LL-A"],[107.075,2,"blade"],[111.461,2,"PM1"],[118.521,8,"blade"],[122.907,8,"LL-B"],[127.477,9,"blade"],[131.863,9,"PM3"],[148.303,1,"blade"]],"proc":[["PM1",0,8.956,83.956],["PM3",6,18.125,58.125],["PM2",7,27.295,77.295],["PM3",8,76.036,116.036],["PM2",1,95.818,145.818],["PM1",2,113.545,188.545],["PM3",9,133.947,173.947]],"ok":false,"say":[[0,"Running the lot"],[60.0,"First note: found no order in it"],[80.0,"Second note: finds no order in this one either"],[113.545,"Wafer 2 goes into Chamber 1. The order is broken.","bad"]]},{"arm":[[6597,679],[6597,680],[6597,680],[6597,627],[6597,452],[6597,266],[6597,201],[6705,200],[7335,200],[7824,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,207],[7854,308],[7854,513],[7854,654],[7854,680],[7854,680],[7854,671],[7854,562],[7854,355],[7854,221],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7843,200],[7436,200],[6658,200],[5873,200],[5374,200],[5341,200],[5341,200],[5341,200],[5341,200],[5341,206],[5341,306],[5341,510],[5341,653],[5341,680],[5341,680],[5341,671],[5341,564],[5341,358],[5341,222],[5338,200],[5014,200],[4313,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,236],[4084,392],[4084,591],[4084,677],[4084,680],[4084,680],[4084,638],[4084,475],[4084,280],[4084,202],[4010,200],[3421,200],[2635,200],[1877,200],[1572,200],[1571,200],[1571,200],[1571,200],[1571,200],[1571,224],[1571,364],[1571,570],[1571,673],[1571,680],[1571,680],[1571,650],[1571,504],[1571,300],[1571,205],[1610,200],[2126,200],[2737,200],[2827,200],[2827,200],[2827,200],[2827,200],[2827,201],[2827,273],[2827,463],[2827,632],[2827,680],[2827,680],[2827,678],[2827,599],[2827,404],[2827,241],[2827,200],[3029,200],[3722,200],[4079,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,218],[4084,347],[4084,555],[4084,669],[4084,680],[4084,680],[4084,657],[4084,521],[4084,315],[4084,208],[4108,200],[4575,200],[5358,200],[6140,200],[6580,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,222],[6597,356],[6597,563],[6597,671],[6597,680],[6597,680],[6597,654],[6597,512],[6597,307],[6597,207],[6566,200],[6073,200],[5446,200],[5341,200],[5341,200],[5341,200],[5341,200],[5341,201],[5341,267],[5341,454],[5341,628],[5341,680],[5341,680],[5341,679],[5341,605],[5341,413],[5341,246],[5341,200],[5160,200],[4474,200],[4092,200],[4084,200],[4084,200],[4084,200],[4084,200],[4084,216],[4084,339],[4084,548],[4084,666],[4084,680],[4084,680],[4084,660],[4084,529],[4084,322],[4084,210],[4102,200],[4544,200],[5326,200],[6109,200],[6574,200],[6597,200],[6597,200],[6597,200],[6597,200],[6597,209],[6597,315],[6597,522],[6597,658],[6597,680],[6597,680],[6597,668],[6597,554],[6597,346],[6597,218],[6603,200],[6962,200],[7655,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,200],[7854,208],[7854,313],[7854,519],[7854,656],[7854,680],[7854,680]],"moves":[[0.0,0,"LL-A"],[0.0,1,"LL-A"],[0.0,2,"LL-A"],[0.0,3,"LL-A"],[0.0,4,"LL-A"],[0.0,5,"LL-A"],[0.0,6,"LL-B"],[0.0,7,"LL-B"],[0.0,8,"LL-B"],[0.0,9,"LL-B"],[0.0,10,"LL-B"],[0.0,11,"LL-B"],[2.485,0,"blade"],[6.871,0,"PM1"],[11.655,6,"blade"],[16.04,6,"PM3"],[20.426,7,"blade"],[25.21,7,"PM2"],[60.61,6,"blade"],[67.516,6,"LL-B"],[72.086,8,"blade"],[76.471,8,"PM3"],[80.857,7,"blade"],[88.361,7,"LL-B"],[92.747,1,"blade"],[97.531,1,"PM2"],[101.917,0,"blade"],[106.302,0,"LL-A"],[121.041,8,"blade"],[125.427,8,"LL-B"],[129.813,2,"blade"],[134.597,2,"PM3"]],"proc":[["PM1",0,8.956,83.956],["PM3",6,18.125,58.125],["PM2",7,27.295,77.295],["PM3",8,78.556,118.556],["PM2",1,99.616,149.616],["PM3",2,136.682,176.682]],"ok":true,"say":[[0,"Running the lot"],[60.0,"First note, understood: no new wafer into Chamber 2"],[80.0,"Second note, understood: not Chamber 2, keep Chamber 1 empty"],[113.545,"Chamber 1 stays empty. The order is kept.","ok"]]}],"holds":[[80.0,5.0],[113.545,2.5]]};window.COST = {"kw": 0.3, "ai_max": 0.0722};</script>
+<script>/* Written by tools/presentation/pack_robot.py: camera and picture places of docs/robot/*.webp */
+var ROBOT_DATA = {"cam":{"elev":56.0,"n":72,"cols":9,"cell":{"upper":[0.84,0.72],"fore":[0.84,0.72],"blade":[0.76,0.7]},"px":460,"view":[2.3,2.02],"centre_v":-0.05,"z_wafer":0.11},"small":0.8,"machine":[1587,1394],"upper":[[1175,713,196,88,-48.0,-37.0],[389,713,195,92,-47.0,-41.0],[1536,602,195,97,-48.0,-48.0],[1342,602,193,101,-48.0,-53.0],[190,602,190,109,-49.0,-61.0],[1638,472,187,115,-49.0,-68.0],[531,472,183,122,-50.0,-75.0],[1835,326,178,129,-50.0,-82.0],[1144,326,172,135,-50.0,-88.0],[479,326,165,139,-49.0,-93.0],[1850,167,158,145,-49.0,-99.0],[1243,167,151,150,-49.0,-104.0],[809,167,144,153,-50.0,-108.0],[257,167,135,157,-50.0,-112.0],[1550,0,128,160,-51.0,-115.0],[846,0,120,162,-53.0,-117.0],[313,0,111,164,-53.0,-119.0],[105,0,104,165,-54.0,-120.0],[210,0,102,165,-55.0,-120.0],[0,0,104,166,-59.0,-120.0],[425,0,112,164,-68.0,-119.0],[967,0,119,162,-76.0,-117.0],[1679,0,127,159,-85.0,-114.0],[1807,0,136,158,-93.0,-112.0],[665,167,143,154,-101.0,-108.0],[1395,167,151,150,-109.0,-104.0],[0,326,159,145,-117.0,-99.0],[645,326,165,139,-123.0,-94.0],[1317,326,171,134,-129.0,-88.0],[0,472,175,129,-134.0,-82.0],[715,472,182,122,-140.0,-76.0],[1264,472,185,117,-144.0,-69.0],[0,602,189,110,-147.0,-62.0],[762,602,192,103,-151.0,-55.0],[0,713,193,95,-152.0,-47.0],[585,713,195,91,-154.0,-41.0],[1372,713,196,87,-154.0,-36.0],[781,713,196,91,-154.0,-35.0],[194,713,194,95,-153.0,-33.0],[955,602,193,102,-151.0,-33.0],[572,602,189,107,-148.0,-32.0],[1826,472,186,115,-144.0,-32.0],[898,472,182,121,-141.0,-32.0],[353,472,177,127,-135.0,-32.0],[1489,326,172,133,-131.0,-32.0],[978,326,165,138,-123.0,-31.0],[160,326,159,144,-117.0,-32.0],[1547,167,150,149,-109.0,-32.0],[954,167,143,153,-101.0,-32.0],[393,167,134,156,-93.0,-31.0],[0,167,127,158,-85.0,-31.0],[1319,0,118,161,-77.0,-31.0],[1438,0,111,161,-69.0,-31.0],[538,0,103,164,-61.0,-32.0],[642,0,99,163,-54.0,-32.0],[742,0,103,163,-52.0,-32.0],[1087,0,111,162,-51.0,-32.0],[1199,0,119,162,-50.0,-32.0],[128,167,128,158,-51.0,-32.0],[528,167,136,156,-50.0,-32.0],[1098,167,144,153,-50.0,-32.0],[1698,167,151,148,-49.0,-32.0],[320,326,158,144,-49.0,-33.0],[811,326,166,139,-49.0,-32.0],[1662,326,172,132,-49.0,-32.0],[176,472,176,128,-48.0,-33.0],[1081,472,182,121,-48.0,-33.0],[1450,472,187,116,-49.0,-33.0],[381,602,190,108,-48.0,-33.0],[1149,602,192,102,-48.0,-34.0],[1732,602,195,96,-48.0,-34.0],[978,713,196,90,-49.0,-35.0]],"fore":[[0,922,201,90,-48.0,-35.0],[1507,816,200,92,-48.0,-40.0],[707,816,199,99,-48.0,-48.0],[1166,696,197,106,-48.0,-56.0],[384,696,195,113,-49.0,-63.0],[1483,563,191,119,-49.0,-70.0],[732,563,187,125,-50.0,-77.0],[0,563,183,132,-50.0,-84.0],[1320,409,176,138,-50.0,-90.0],[809,409,170,143,-50.0,-96.0],[315,409,164,149,-50.0,-102.0],[1701,246,157,153,-51.0,-106.0],[1101,246,149,157,-51.0,-111.0],[534,246,141,160,-52.0,-114.0],[0,246,133,162,-52.0,-118.0],[656,0,124,165,-53.0,-120.0],[781,0,116,165,-54.0,-121.0],[334,0,108,167,-55.0,-123.0],[443,0,103,167,-57.0,-123.0],[547,0,108,167,-63.0,-123.0],[898,0,116,165,-71.0,-121.0],[1453,0,125,164,-80.0,-119.0],[134,246,132,162,-88.0,-117.0],[676,246,141,160,-97.0,-114.0],[1251,246,149,156,-105.0,-111.0],[1859,246,155,153,-111.0,-106.0],[480,409,164,147,-120.0,-101.0],[980,409,169,143,-125.0,-97.0],[1497,409,176,138,-132.0,-91.0],[184,563,181,132,-137.0,-84.0],[920,563,186,125,-142.0,-78.0],[1675,563,191,119,-147.0,-71.0],[580,696,193,112,-149.0,-64.0],[1364,696,307,106,-153.0,-56.0],[198,816,308,100,-154.0,-49.0],[1106,816,197,93,-154.0,-41.0],[202,922,308,88,-154.0,-35.0],[1708,816,198,92,-154.0,-33.0],[907,816,198,99,-154.0,-33.0],[1672,696,197,105,-153.0,-33.0],[774,696,195,112,-151.0,-33.0],[0,696,191,119,-147.0,-33.0],[1107,563,187,125,-143.0,-33.0],[366,563,182,131,-138.0,-33.0],[1674,409,176,137,-133.0,-33.0],[1150,409,169,142,-125.0,-32.0],[645,409,163,147,-119.0,-33.0],[0,409,157,153,-113.0,-33.0],[1401,246,149,156,-105.0,-33.0],[818,246,141,159,-97.0,-33.0],[267,246,132,161,-88.0,-32.0],[1579,0,125,164,-81.0,-33.0],[1015,0,116,165,-72.0,-33.0],[1132,0,108,165,-64.0,-33.0],[1241,0,103,165,-57.0,-33.0],[1345,0,107,165,-53.0,-33.0],[1705,0,117,164,-54.0,-33.0],[1823,0,124,163,-52.0,-33.0],[400,246,133,161,-52.0,-33.0],[960,246,140,158,-50.0,-33.0],[1551,246,149,155,-51.0,-33.0],[158,409,156,151,-50.0,-34.0],[0,0,163,245,-50.0,-132.0],[164,0,169,241,-49.0,-132.0],[1851,409,176,136,-49.0,-34.0],[549,563,182,130,-49.0,-33.0],[1295,563,187,125,-49.0,-34.0],[192,696,191,118,-49.0,-34.0],[970,696,195,112,-49.0,-34.0],[0,816,197,105,-48.0,-34.0],[507,816,199,100,-48.0,-34.0],[1304,816,202,93,-48.0,-34.0]],"blade":[[1393,823,187,140,-53.0,-64.0],[743,521,192,146,-55.0,-70.0],[368,521,196,150,-56.0,-76.0],[0,521,199,156,-59.0,-82.0],[1323,352,280,161,-140.0,-89.0],[178,352,280,165,-140.0,-94.0],[1466,177,280,169,-140.0,-99.0],[459,177,280,171,-140.0,-103.0],[178,177,280,173,-140.0,-107.0],[1317,0,207,174,-72.0,-110.0],[0,0,205,176,-74.0,-113.0],[206,0,201,176,-75.0,-115.0],[940,0,199,175,-78.0,-116.0],[1525,0,195,174,-79.0,-116.0],[1104,177,190,170,-80.0,-116.0],[1747,177,185,169,-82.0,-115.0],[459,352,178,165,-83.0,-114.0],[983,352,173,162,-85.0,-112.0],[1776,352,165,158,-85.0,-109.0],[1157,352,165,162,-86.0,-112.0],[638,352,168,165,-89.0,-114.0],[1295,177,170,170,-91.0,-115.0],[740,177,172,171,-94.0,-116.0],[1721,0,175,174,-98.0,-117.0],[1140,0,176,175,-100.0,-116.0],[408,0,177,176,-102.0,-115.0],[586,0,176,176,-103.0,-113.0],[763,0,176,176,-106.0,-110.0],[0,177,177,174,-109.0,-107.0],[913,177,190,171,-123.0,-103.0],[0,352,177,168,-113.0,-99.0],[807,352,175,165,-113.0,-94.0],[1604,352,171,161,-113.0,-89.0],[200,521,167,156,-112.0,-83.0],[565,521,177,150,-125.0,-76.0],[1552,521,173,144,-124.0,-69.0],[1581,823,166,140,-120.0,-64.0],[1748,823,169,140,-121.0,-63.0],[281,823,162,141,-110.0,-63.0],[771,678,169,142,-114.0,-63.0],[941,678,171,142,-113.0,-63.0],[595,678,175,143,-114.0,-62.0],[1726,521,177,144,-113.0,-62.0],[0,678,178,144,-112.0,-61.0],[1113,678,178,142,-109.0,-59.0],[444,823,179,141,-108.0,-58.0],[477,966,176,138,-103.0,-56.0],[654,966,173,137,-98.0,-54.0],[1019,966,170,134,-94.0,-51.0],[1190,966,168,133,-90.0,-49.0],[1359,966,169,129,-90.0,-46.0],[1714,966,167,124,-88.0,-43.0],[180,1107,167,119,-88.0,-40.0],[348,1107,167,115,-86.0,-37.0],[690,1107,166,112,-86.0,-35.0],[516,1107,173,115,-86.0,-37.0],[0,1107,179,121,-84.0,-40.0],[1529,966,184,129,-82.0,-43.0],[828,966,190,135,-81.0,-46.0],[0,966,195,140,-80.0,-49.0],[1292,678,199,142,-78.0,-51.0],[936,521,202,145,-76.0,-54.0],[1139,521,205,145,-74.0,-56.0],[1345,521,206,145,-72.0,-58.0],[179,678,207,144,-70.0,-59.0],[387,678,207,144,-67.0,-61.0],[624,823,206,141,-66.0,-62.0],[1492,678,280,142,-140.0,-63.0],[0,823,280,142,-140.0,-63.0],[831,823,280,141,-140.0,-63.0],[1112,823,280,141,-140.0,-63.0],[196,966,280,140,-140.0,-63.0]],"wafers":{"new":[157,0,156,131,-79.0,-60.5],"proc":[314,0,155,130,-79.0,-60.5],"done":[0,0,156,132,-79.0,-61.5]}};
+
+/* Draws the machine from Blender pictures of the project's CAD (docs/robot/*.webp, made by tools/presentation/render_robot.py).
+ * The arm is three pictures, one per moving part. They are placed with the same joint angles as in the recording, so the
+ * picture shows where the robot was. World coordinates are metres: x to the right, y away from the viewer, z up. */
+(function (root) {
+  "use strict";
+  const D = root.ROBOT_DATA, PI = Math.PI, SE = Math.sin(D.cam.elev * PI / 180), CE = Math.cos(D.cam.elev * PI / 180);
+  const Z = { cut: 0.128, chuck: 0.074, blade: D.cam.z_wafer + 0.002, slot: -0.005 };                 // heights of what is drawn: rim of the open chambers, wafer in a chamber, on the blade, lowest slot
+  const INK = "#1d1d1f", RED = "#b3261e", ORANGE = "#c2540f", GREEN = "#1f7342", COL = { neu: "#7f9fcb", proc: "#f39a57", done: "#7fc598" };
+  const img = {}, waiting = []; let ready = false, failed = false, left = 0;
+  const base = root.ROBOT_BASE || "robot/";
+  for (const n of ["machine", "upper", "fore", "blade", "wafers"]) {
+    const im = (img[n] = new Image()); left++;
+    im.onload = () => { if (!--left) { ready = true; waiting.forEach((f) => f()); } };
+    im.onerror = () => { failed = true; waiting.forEach((f) => f()); };
+    im.src = base + n + ".webp";
+  }
+  const kept = new Map();                                 // the machine scaled to a canvas once, not in every frame
+  function machine(w, h) {
+    const key = w + "x" + h; if (kept.has(key)) return kept.get(key);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img.machine, 0, 0, w, h);
+    if (kept.size > 6) kept.delete(kept.keys().next().value);
+    kept.set(key, c); return c;
+  }
+
+  /* o.box = [x, y, w, h] in css pixels, o.run geometry o.G, o.phi, o.r; o.stations = [{ angle, pm, label, wafer: { id, state, crack }, piece, n, d, off, mark }];
+   * mark = { bad | good, text }; o.held = { id, state, crack }; o.lost = id; o.fs, o.font for the video. Returns { X, Y, s, labels } for what a caller adds. */
+  function draw(ctx, dpr, o) {
+    const [bx, by, bw, bh] = o.box, names = o.names !== false, u = 0.985, top = names ? 0.965 : 0.90, low = names ? -0.955 : -0.83;
+    const s = Math.min(bw / (2 * u), bh / (top - low)), cx = bx + bw / 2, cy = by + bh / 2 + (top + low) / 2 * s;
+    const X = (x) => cx + x * s, Y = (y, z) => cy - (y * SE + (z || 0) * CE) * s, rot = (p, q, a) => [p * Math.cos(a) - q * Math.sin(a), p * Math.sin(a) + q * Math.cos(a)];
+    const fs = o.fs || Math.max(11, Math.min(15, s * 0.046)), FONT = o.font || "Helvetica, Arial, sans-serif", labels = {};
+    ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.imageSmoothingQuality = "high";
+    if (!ready) {
+      ctx.fillStyle = "#6f6a63"; ctx.font = "13px " + FONT; ctx.fillText(failed ? "The picture of the machine did not load. Please reload the page." : "Loading the machine", cx, by + bh / 2);
+      ctx.restore(); return { X, Y, s, fs, labels };
+    }
+    const [vw, vh] = D.cam.view, mw = Math.round(vw * s * dpr), mh = Math.round(vh * s * dpr);
+    ctx.drawImage(machine(mw, mh), X(0) - vw * s / 2, cy - D.cam.centre_v * s - vh * s / 2, vw * s, vh * s);
+    const oval = (x, y, z, r, fill, stroke, wd, dash) => { ctx.beginPath(); ctx.ellipse(X(x), Y(y, z), r * s, r * s * SE, 0, 0, 2 * PI); paint(fill, stroke, wd, dash); };
+    const paint = (fill, stroke, wd, dash) => { if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = wd || 1; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); } };
+    const text = (t, x, y, font, col) => { ctx.font = font; ctx.fillStyle = col || INK; ctx.fillText(t, x, y); };
+    const disc = (state, x, y, z) => { const c = D.wafers[state], k = s / D.cam.px; ctx.drawImage(img.wafers, c[0], c[1], c[2], c[3], X(x) + c[4] * k, Y(y, z) + c[5] * k, c[2] * k, c[3] * k); };
+    // a wafer broken along a straight line, or the piece of it that stayed behind
+    const part = (state, x, y, z, frame, c, piece) => {
+      const m = frame + c.deg, h = Math.acos(Math.max(-1, Math.min(1, c.d))), a = piece ? m - h : m + h, b = piece ? m + h : m + 2 * PI - h, R = o.G.R_w;
+      const path = () => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const g = a + (b - a) * i / 48; ctx[i ? "lineTo" : "moveTo"](X(x + R * Math.cos(g)), Y(y + R * Math.sin(g), z)); } ctx.closePath(); };
+      ctx.save(); path(); ctx.clip(); disc(state, x, y, z); ctx.restore(); path(); paint(null, RED, 2.2);
+    };
+    const number = (id, x, y, z) => text(String(id), X(x), Y(y, z), "bold " + Math.max(11, 0.95 * fs) + "px " + FONT);
+
+    for (const st of o.stations) {
+      const x = o.G.r_st * Math.cos(st.angle), y = o.G.r_st * Math.sin(st.angle);
+      if (st.pm) {
+        if (st.piece) part("done", x, y, Z.chuck, st.angle, st.piece, true);
+        if (st.wafer) { disc(st.wafer.state, x, y, Z.chuck); number(st.wafer.id, x, y, Z.chuck); }
+      } else {
+        const n = st.n + st.d, z = (i) => Z.slot + 0.01 * i, k = Math.min(12, n);                       // the open box shows 12 of its 25 slots; what is there is counted in words
+        for (let i = 0; i < k; i++) disc(i < k - Math.min(k, st.n) ? "done" : "new", x, y, z(i));
+        const zt = n ? z(k - 1) : 0, big = "bold " + fs + "px " + FONT, small = Math.max(11, 0.86 * fs) + "px " + FONT, yy = Y(y, zt);
+        if (o.split && s * 0.15 > 24) { text(st.n + " new", X(x), yy - 0.55 * fs, small); text(st.d + " done", X(x), yy + 0.55 * fs, small); }
+        else if (s * 0.15 > 24) { text(String(n), X(x), yy - 0.5 * fs, big); text(n === 1 ? "wafer" : "wafers", X(x), yy + 0.55 * fs, small); }
+        else text(String(n), X(x), yy, big);
+      }
+      if (st.off || st.mark) {                            // not in use: greyed; an order in force: orange, dashed; broken: red
+        const m = st.mark || {}, bad = m.bad, fill = st.off ? "rgba(239,236,232,.62)" : bad ? "rgba(214,69,52,.30)" : m.good ? "rgba(46,158,91,.20)" : "rgba(242,106,27,.17)", line = st.off ? null : bad ? RED : m.good ? GREEN : ORANGE, wd = Math.max(2.5, 0.011 * s), dash = bad || m.good ? null : [2.6 * wd, 1.8 * wd];
+        if (st.pm) { const [mx, my] = rot(0.705, 0, st.angle); oval(mx, my, Z.cut, 0.272, fill, line, wd, dash); }
+        else { ctx.beginPath(); [[0.475, -0.245], [0.905, -0.245], [0.905, 0.245], [0.475, 0.245]].forEach(([p, q], i) => { const [a, b] = rot(p, q, st.angle); ctx[i ? "lineTo" : "moveTo"](X(a), Y(b, Z.cut)); }); ctx.closePath(); paint(fill, line, wd, dash); }
+        if (st.pm && st.wafer && !st.off) number(st.wafer.id, x, y, Z.chuck);
+      }
+    }
+    if (o.lost != null) { oval(0.17, -0.2, 0, o.G.R_w, "rgba(214,69,52,.28)", RED, 1.5); text("wafer " + o.lost + " lost", X(0.17), Y(-0.2, 0), "bold " + Math.max(11, 0.7 * fs) + "px " + FONT, RED); }
+
+    // the arm: joint angles from the angle and reach of the blade, as in the simulator
+    const L = o.G.L1 + o.G.L2, rw = Math.max(0.02, Math.min(L - 1e-6, o.r - o.G.d_w)), q = Math.acos(Math.min(1, rw / L)), a1 = o.phi + q, a2 = o.phi - q;
+    const el = [o.G.L1 * Math.cos(a1), o.G.L1 * Math.sin(a1)], wr = [rw * Math.cos(o.phi), rw * Math.sin(o.phi)], tip = [o.r * Math.cos(o.phi), o.r * Math.sin(o.phi)];
+    const link = (name, x, y, a, zp) => {                 // nearest picture, then the rest of the angle as a turn in the plane of the floor
+      const n = D.cam.n, step = 2 * PI / n, i = Math.round(a / step), e = a - i * step, c = D[name][((i % n) + n) % n], k = s / (D.cam.px * D.small);
+      ctx.save(); ctx.translate(X(x), Y(y, zp)); ctx.transform(Math.cos(e), -SE * Math.sin(e), Math.sin(e) / SE, Math.cos(e), 0, 0);
+      ctx.drawImage(img[name], c[0], c[1], c[2], c[3], c[4] * k, c[5] * k + zp * CE * s, c[2] * k, c[3] * k); ctx.restore();
+    };
+    link("upper", 0, 0, a1, 0.07); link("fore", el[0], el[1], a2, 0.08); link("blade", wr[0], wr[1], o.phi, 0.108);
+    if (o.held) { const c = o.held.crack; if (c) part(o.held.state, tip[0], tip[1], Z.blade, o.phi, c, false); else disc(o.held.state, tip[0], tip[1], Z.blade); const g = c ? o.G.R_w * (c.d - 1) / 2 : 0, m = c ? o.phi + c.deg : 0;      // the number stands on what is left of a broken wafer
+      number(o.held.id, tip[0] + g * Math.cos(m), tip[1] + g * Math.sin(m) - (o.held.low ? 0.085 : 0), Z.blade); }
+
+    if (names) for (const st of o.stations) {             // names stand clear of the machine: above a chamber, below an entrance
+      const mid = Math.abs(Math.cos(st.angle)) < 0.1, sd = Math.sign(Math.cos(st.angle)), wide = s > 215, m = st.mark, t = st.label + (wide && st.code ? " (" + st.code + ")" : "") + (st.off ? ", not in use" : m && !m.bad && m.text && (st.pm || wide) ? ": " + m.text : "");
+      ctx.font = "bold " + fs + "px " + FONT;
+      const hw = ctx.measureText(t).width / 2 + 3, y = st.pm ? (mid ? cy - 0.925 * s : cy - 0.535 * s) : cy + 0.885 * s;
+      let x = X(mid ? 0 : sd * (st.pm ? 0.64 : 0.37)); if (st.pm && !mid) x = sd < 0 ? Math.min(x, X(-0.31) - hw) : Math.max(x, X(0.31) + hw);
+      x = Math.max(bx + hw, Math.min(bx + bw - hw, x));
+      text(t, x, y, ctx.font, m && !m.good ? (m.bad ? RED : "#ad450b") : INK); labels[st.name || st.code || st.label] = { x, y, hw };
+    }
+    ctx.restore();
+    return { X, Y, s, fs, tip, labels };
+  }
+  root.Robot = { draw, COL, get ready() { return ready; }, whenReady(f) { if (ready) f(); waiting.push(f); } };
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* Start page: one recorded lot played twice side by side, with a keyword reader and with the AI agent (scenario K29).
+ * window.LIVE is made by tools/build_start.py from the two recordings: the robot pose every LIVE.dt seconds, where each
+ * wafer is, and the chamber processes. The drawing is in robot.js. */
+(function () {
+  "use strict";
+  const L = window.LIVE, $ = (id) => document.getElementById(id), box = $("live");
+  if (!L || !box) return;
+  const sides = L.runs.map((run, i) => ({ run, cv: $("lv" + i), say: $("ls" + i), last: null }));
+  const T0 = L.t0, T1 = L.t1, G = L.geom, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = T0, playing = false, hold = 0, prev = 0, cue = 0, seen = false;
+
+  function pose(run, tt) {
+    const k = Math.max(0, Math.min(run.arm.length - 1, (tt - T0) / L.dt)), i = Math.floor(k), f = k - i, a = run.arm[i], b = run.arm[Math.min(i + 1, run.arm.length - 1)];
+    return [(a[0] + (b[0] - a[0]) * f) / 1000, (a[1] + (b[1] - a[1]) * f) / 1000];
+  }
+  function draw(side) {
+    const { run, cv } = side, w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
+    if (!w) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const where = {}; for (const [tt, wid, loc] of run.moves) if (tt <= t) where[wid] = loc;
+    const state = (wid) => { let v = "new"; for (const [, q, a, b] of run.proc) if (q === wid && a <= t) v = t < b ? "proc" : "done"; return v; };
+    const asked = t >= L.notes[1].t, broken = !run.ok && t >= L.bad.t; let held = null;
+    const stations = L.stations.map((st) => ({ angle: st.a, pm: st.pm, name: st.name, label: st.name.replace("PM", "Chamber ").replace("LL-", "Entrance "), code: st.name, n: 0, d: 0, mark: asked && st.name === L.keep ? { bad: broken, text: "keep empty" } : null }));
+    for (const [id, loc] of Object.entries(where)) {
+      const st = stations.find((q) => q.name === loc), v = state(+id);
+      if (loc === "blade") held = { id, state: v }; else if (st && st.pm) st.wafer = { id, state: v }; else if (st) st[v === "done" ? "d" : "n"]++;
+    }
+    const [phi, r] = pose(run, t);
+    Robot.draw(c, dpr, { box: [0, 5, w, h - 10], G, phi, r, stations, held });
+  }
+  function words() {
+    L.notes.forEach((n, i) => $("ln" + i).classList.toggle("on", t >= n.t));
+    $("ln0").classList.toggle("old", t >= L.notes[1].t);
+    for (const sd of sides) {
+      let s = sd.run.say[0]; for (const x of sd.run.say) if (x[0] <= t + 1e-6) s = x;
+      if (s !== sd.last) { sd.last = s; sd.say.textContent = s[1]; sd.say.className = "say1 " + (s[2] || ""); }
+    }
+    $("lbar").style.width = 100 * (t - T0) / (T1 - T0) + "%"; $("lclk").textContent = "Clock " + Math.round(t) + " s";
+  }
+  function render() { sides.forEach(draw); words(); }
+  function button() { $("lplay").textContent = playing ? "Pause" : t >= T1 ? "Play again" : "Play"; }
+  function frame(now) {
+    if (!playing) return;
+    const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+    if (hold > 0) hold -= dt;
+    else {
+      t = Math.min(T1, t + dt * L.speed);
+      if (cue < L.holds.length && t >= L.holds[cue][0]) { t = L.holds[cue][0]; hold = L.holds[cue][1]; cue++; }
+      render();
+      if (t >= T1) { playing = false; button(); return; }
+    }
+    requestAnimationFrame(frame);
+  }
+  function play(on) { if (on && t >= T1) { t = T0; cue = 0; hold = 0; } playing = on; button(); if (on) { prev = performance.now(); requestAnimationFrame(frame); } }
+  $("lplay").onclick = () => { seen = true; play(!playing); };
+  window.addEventListener("resize", render);
+  if (still) { t = T1; cue = L.holds.length; }               // reduced motion: show the end, let the visitor press Play
+  render(); button(); Robot.whenReady(() => sides.forEach(draw));
+  if (!still && "IntersectionObserver" in window) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !seen) { seen = true; ob.disconnect(); play(true); } }, { threshold: 0.45 }).observe(box);
+  // old links to parts that are now on the page for judges
+  if (["#judges", "#results", "#decided", "#video"].includes(location.hash)) location.replace("judges.html" + (location.hash === "#judges" ? "" : location.hash));
+  // what a missed note costs: price x notes a day x the share of test lots with a broken order. An estimate; the assumptions stand below it.
+  const K = window.COST, two = (x) => { if (x < 1) return x > 0 ? "less than 1" : "0"; const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(x)) - 1)); return (Math.round(x / p) * p).toLocaleString("en-US"); };
+  function cost() {
+    const v = (id) => Math.max(0, Math.min(+$(id).max, +$(id).value || 0)), day = v("c-price") * v("c-notes");
+    $("c-kw").textContent = "US$" + two(day * K.kw); $("c-ai").textContent = day ? "US$0 to " + two(day * K.ai_max) : "US$0";
+  }
+  ["c-price", "c-notes"].forEach((id) => $(id).addEventListener("input", cost)); cost();
+  window.StartDemo = { at(x) { playing = false; t = x; render(); button(); }, get t() { return t; } };   // for screenshots
+})();
+</script>
+</body>
+</html>
