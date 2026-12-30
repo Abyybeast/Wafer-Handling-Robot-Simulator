@@ -798,6 +798,15 @@ Changed
 - Checks: 562 tests passed (two are new). All four examples watched to the end in 32 to 45 s and clicked through; every page at 1366, 1024 and 390 px: nothing wider than the screen,
   no errors. All nine old links into `agent.html` open the right tab.
 
+### Later the same day: everything back, each fact once
+
+- Decided by me: nothing should be removed, only the writing made easy. What is already clear needs no extra text, and empty space gets what is missing.
+- Failed: the simpler demo of this morning had put half of the content behind buttons and short menus.
+- Changed: the menu has its five links again, and the start page and the page for judges are as before. The demo shows everything on one screen: the machine, the three steps,
+  the twelve wafers as numbered dots, the chambers and the robot, a history (replies, sensor checks, alarms), and before an example the test scores 40, 28 and 9 of 40.
+  Removed only what was said twice: the second wafer counter, the percentage gauge, the counts on the labels, the tagline.
+- Checks: 561 tests passed. The four examples watched and clicked to the end; 1366, 1024 and 390 px wide: nothing wider than the screen, no errors.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.
