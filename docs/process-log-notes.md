@@ -821,6 +821,12 @@ Changed
 - Checks: the finished files were looked at picture by picture (71.5 s, 9.7 MB; clip 28.1 s), and a program read the address out of the QR code in both. The old two-minute video on the page for
   judges is replaced by the new one.
 
+### 2027-01-01, later: display name only
+
+- I gave Claude Code the link to my team page; it read the page and the challenge pack: fee paid, place confirmed, quest AI Robotics & Smart Devices. The package has every item of the challenge except my own reflection and my proof of eligibility.
+- The guide to the process log asks for display names only. Claude Code pointed it out and I agreed to show "Afif" on the start page, the pages of the demo, the deck, the poster and the CAD files of the package.
+- Failed at first: drawing the sheets again changed the lettering, because the font is no longer on this laptop. Now only the letters after the first name are taken out of the title blocks; a comparison of all 21 sheets before and after found no other change.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.
