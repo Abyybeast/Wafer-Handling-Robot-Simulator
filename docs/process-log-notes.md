@@ -807,6 +807,20 @@ Changed
   Removed only what was said twice: the second wafer counter, the percentage gauge, the counts on the labels, the tagline.
 - Checks: 561 tests passed. The four examples watched and clicked to the end; 1366, 1024 and 390 px wide: nothing wider than the screen, no errors.
 
+## 2027-01-01: one story, told from the person
+
+- Decided by me: no new features. The concept stays "the AI reads, a planner drives, rules check", and every text starts with the person who writes the message, not with the
+  machine. I asked for a new video in the style of two explainer videos I like: a strong first sentence, 3D pictures, and the real results.
+- Made by Claude Code: the story video (72 s) and a 28-second upright clip (`tools/story/`). The robot in the 3D scenes is the CAD model, cut open at the lids, and it moves by the joint
+  angles of two recorded runs: K29 with the AI, and the same lot with the keyword reader, which puts a wafer into the wrong chamber. One scene films the real demo page. The messages on the screen are
+  the recorded ones. The results 9, 28 and 40 of 40 are read from the result files, and the build stops when the voice says something else.
+- Only for the picture: the dark room, the person and the lights on the chambers. The colours of the lights follow the recorded run.
+- Changed: the project intro is about 400 words instead of 884. What was only said there went to `docs/project-details.md`.
+- Failed at first: two renders at the same time were slower than one after the other (2.2 s against 0.7 s per picture); the words of the captions stood on top of the demo window; a label for chamber 2 stood on
+  chamber 3; in the upright clip the closing card covered the person. All fixed.
+- Checks: the finished files were looked at picture by picture (71.5 s, 9.7 MB; clip 28.1 s), and a program read the address out of the QR code in both. The old two-minute video on the page for
+  judges is replaced by the new one.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.

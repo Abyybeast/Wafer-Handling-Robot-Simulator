@@ -12,6 +12,9 @@ process chambers, and a control program decides the moves. The program knows the
 what people on shift know: PM1 gets opened for cleaning in three minutes, the lot in LL-B is urgent, wafer 4 is the
 monitor and has to go through PM1. Today a person has to stop the tool or change its program for that.
 
+**How the idea came.** I first built a drone that lifts things with a Bernoulli gripper and was meant for wafers. I saw that moving a wafer with a drone could
+slightly damage it, so I went over to a robot arm and built a simulator of the whole machine. The gap in this text was the next one I saw.
+
 ## What the AI does
 
 People type notes to the tool in their own words. **The AI reads, the planner drives, the rules check.**
@@ -34,7 +37,9 @@ The wafer sensors have a second witness. Two light beams stand at each chamber p
 down from the lid. When the blade sensor and the tracking disagree, the robot holds the blade into the beams and looks. The same sensors
 measure six points on the rim of every wafer that comes out of a chamber, so a broken wafer stops the tool.
 
-`docs/design-note.md` draws the loop (sense, decide, check, act) on one page; `docs/safety-and-versions.md` has the
+The loop, in short. Sense: wafer sensors, two light beams and a height sensor at every chamber door, timers, and the notes. Decide: the AI reads, the
+planner in code plans. Check: seven rules in code refuse unsafe moves and call a person when the state is unclear or the AI is unsure. Act: the robot moves.
+The demo shows all four at every step. `docs/design-note.md` draws it on one page; `docs/safety-and-versions.md` has the
 fail-safe, the safety rules with their tests, and the versions.
 
 ## Example: scenario K29
@@ -125,7 +130,7 @@ The AI was replaced by three bad controllers, on 1,000 scenarios each with machi
 
 Versions 6 and 7 were tested again because they changed safety rules. In version 6 the robot may go on without a broken blade sensor once the light beams
 prove what is on the blade. In version 7 no sensor is set aside on one reading, and a wafer of the wrong shape stops the tool. The 3,000 runs of version 7 have
-the harder faults: 24,155 moves were refused. A broken wafer came out of a chamber in 495 of these runs. The port sensors measured the break in 486 and none
+the harder faults: 24,155 moves were refused, and there was no collision; in 5 runs a wafer was put onto a broken piece that the sensors had missed. A broken wafer came out of a chamber in 495 of these runs. The port sensors measured the break in 486 and none
 of those wafers was put away as good; in 9 the chip was too small or the beams of that port did not work. Sources: `results/stress/stress.md` (first two
 columns), `results/stress/beams.md`, `results/stress/hard.md`.
 
@@ -171,6 +176,14 @@ Simulation only. The notes are written by AI; none comes from a real fab, and no
 scenario, three on the four-language set. Version 5 was not run on the third set. The session that wrote the prompt also chose the kinds of notes, except the
 twelve invented requests. The port sensors are lines in the simulator and the CAD model: no sensor head is chosen, and they were moved after the harder fault
 scenarios were known. A chip below 4.3 % of the wafer can pass unseen, and a broken wafer whose pieces stay on the blade is not modelled. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
+
+## Who did what
+
+I work alone, and no person helped. Mine: the problem, the requirements, the choice of the quest, the choice between proposed fixes, the budgets, dropping what
+would have needed other people, and using the result until it was right. The tools: code, tests, wording and first drafts. Claude Code wrote the code, the pages
+and the documents after I had approved each plan; I have not read all of the code line by line and rely on 556 automated tests and on using the result. The agent
+runs on Claude Opus 5.5 through the Anthropic API. The process log shows who proposed each step; every tool, model and source is in `docs/ai-tools-used.md` and in
+Part A of the process log.
 
 ## Demo
 

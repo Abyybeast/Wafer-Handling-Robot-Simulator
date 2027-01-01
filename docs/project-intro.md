@@ -1,76 +1,43 @@
-# Project intro: a wafer robot that reads what people type
+# Project intro: a factory robot that reads its colleagues' messages
 
 YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices · solo entry
 
-## One sentence
+**A factory robot can read its sensors. It cannot read a message from a colleague. I built one that can.**
 
-People on shift type notes to a chip-making machine in their own words and language; an AI reads each note once and turns it into orders, code
-drives the robot by them, and seven safety rules check every move.
+## The problem
 
-## The idea and the problem
+In a chip-making machine, one robot carries every wafer (a thin slice of silicon) from chamber to chamber. The people around it know things no sensor shows: a
+chamber needs cleaning, somebody made a mistake. Today they have to stop the machine or change its program.
 
-Computer chips start as thin, round slices of silicon called wafers. Inside the machine that processes them, one robot carries every wafer between two
-entrance chambers (load locks) and three process chambers, in vacuum.
+## One example
 
-I first built a drone that lifts things with a Bernoulli gripper and was meant for wafers. I saw that moving a wafer with a drone could slightly damage it, so I
-went over to a robot arm and built a simulator of the whole machine. Then came the next gap. A control program knows its sensors and its timers. It does not know what
-the people around the machine know: *"PM1 gets opened for cleaning in 3 minutes"*, *"wrong chamber in my last note, sorry"*. Today somebody has to stop the machine or
-change its program for that.
+Someone types: *"nothing new into PM2 from now"*. 20 seconds later: *"my bad, wrong chamber in that last note. […] it's PM1"* (PM is a chamber). A program that looks for
+keywords still puts the next wafer into chamber 1. My robot opens chamber 2 again, keeps chamber 1 empty and finishes all 12 wafers.
 
-## How to use it
+## How it works
 
-Open **https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/** (no login, laptop or phone).
+1. **The AI reads.** Claude Opus 5.5 turns each note into orders and answers in the writer's language.
+2. **Plain code drives.** It plans every move and handles machine faults.
+3. **Rules check.** Seven rules stop unsafe moves and call a person when something is unclear. No note can switch them off.
 
-- **Half a minute:** the start page plays the same lot twice, without and with the AI.
-- **Three minutes:** the demo has four examples: a corrected note, a note in Mandarin, an unsafe request, a broken sensor. Each shows what happened, what the AI understood and what the robot does.
-- **Try it:** the Demo tools page. You decide lets you pick the robot's moves; Break it yourself lets you break a sensor or a wafer and watch the robot deal with it.
+## Does it need AI?
 
-## The AI's job, with one piece of evidence
+40 simulated test lots, with notes in English, Mandarin, Malay and Tamil:
 
-The AI (Claude Opus 5.5) reads each note, says in one line what it understood, writes it as orders such as "no new wafer into PM2", and answers in the writer's
-language. When no order fits, it picks the robot's moves one by one, each with a reason and a confidence.
-
-**Take the AI out and the job fails.** On 40 scenarios with notes in English, Mandarin, Malay and Tamil:
-
-| Same robot, same planner | Every order kept |
+| Who reads the notes | Lots with every order kept |
 |---|---|
-| Nobody reads the notes | 9 of 40 |
-| A keyword reader without AI, with every note translated to English for it | 28 of 40 |
-| **The AI agent** | **40 of 40, in each of three runs** |
+| Nobody | 9 of 40 |
+| A keyword program, with the notes translated into English | 28 of 40 |
+| **The AI** | **40 of 40, in each of three runs** |
 
-## Boss Check
+Only the reading needs it. On machine faults a simple rule beat my first AI agents (23 of 24 against 15 to 17), so I gave that job back to code.
 
-**The loop works.** Sense: wafer sensors, two light beams and a height sensor at every chamber door, timers, and the notes. Decide: the AI reads, the planner in code
-plans. Check: seven rules in code refuse unsafe moves and call a person when the state is unclear or the AI is unsure. Act: the robot moves. The demo shows all
-four at every step.
+## Try it
 
-**Why AI beats a simple rule here.** Only for reading. A rule I had built without AI handled machine faults *better* than my first AI agents (23 of 24 against 15 to 17), so I gave
-the faults back to code. The AI kept the part that rules cannot do: understanding what people mean, corrections included.
+**https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/** works without login, on a laptop or a phone. The start page shows the idea in half a minute. In the demo
+tools you can break a sensor yourself.
 
-## What I tested
+## Limits and help
 
-All in simulation. Each plan was written before its runs.
-
-- **Notes:** 40 scenarios in four languages, 12 kinds of request that another AI session invented (12 of 12), and 104 older ones (104 of 104).
-- **Machine faults:** 100 harder scenarios with unreliable sensors and breaking wafers. Version 7 got 98 right, my best simple rule 74. It called no person without need, the rule 9 times.
-- **A bad AI:** 3,000 runs with the AI replaced by controllers that behave badly. The safety rules refused 24,155 moves. There was no collision; in 5 runs a wafer was
-  put onto a broken piece that the sensors had missed.
-- **Speed:** 2.5 s for one answer of the AI. The robot waits about 3 s per lot.
-
-## Limits
-
-There is no real robot. The notes are written by AI, none by a real operator, and no native speaker has read the Mandarin, Malay and Tamil ones. A request that fits no
-order is slow: the robot waits 95 s per lot. A chip smaller than 4.3 % of the wafer can pass unseen. Full list: `docs/known-limits.md`.
-
-## Help and credits
-
-No person helped. The agent runs on Claude Opus 5.5 through the Anthropic API. Claude Code wrote the code, the pages and the documents after I had approved each plan; I have not
-read all of the code line by line and rely on 556 automated tests and on using the result. Every tool, model and source is in `docs/ai-tools-used.md` and in Part A of the
-process log.
-
-## Who did what
-
-I work alone. Mine: the problem, the requirements, the choice of the quest, the choice between proposed fixes, the budgets, dropping what would have needed other
-people, and using the result until it was right. The tools: code, tests, wording and first drafts. The process log shows who proposed each step.
-
-More: `docs/design-note.md` (one page), `docs/project-details.md` (method and all results), `docs/process-log.md`.
+The robot is a simulation. AI wrote the test notes; no real operator or native speaker has checked them. I chose the problem, the scope and the fixes, and used
+the result until it was right. Claude Code wrote the code and the documents after I had approved each plan. I have not read all of the code line by line. No person helped.

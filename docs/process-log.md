@@ -24,7 +24,7 @@ sessions. My messages were in Indonesian; the quotes are translated. Everything 
 | Claude Code sub-agents | Claude Sonnet 5.6 | Wrote the wording of the test notes. They got the meanings only and saw no code. |
 | Claude Code sub-agents | Claude Opus 5.6 | Wrote the keyword reader (the opponent without AI), translated the notes back to English, and invented twelve requests nobody had planned for. |
 | Claude Code sub-agents | Claude Opus 5.6, once Sonnet 5.6 | Opened the finished pages like a judge who sees them for the first time, and said what they did not understand. |
-| Kokoro-82M (open text-to-speech, on my laptop) | Kokoro v0.19, voice af_bella | Speaks the text of the demo video. |
+| Kokoro-82M (open text-to-speech, on my laptop) | Kokoro v1.0, voice am_puck (until 2027-01-01: v0.19, af_bella) | Speaks the text of the demo video. |
 
 The full list, with dates and what each one wrote, is in `docs/ai-tools-used.md`.
 
