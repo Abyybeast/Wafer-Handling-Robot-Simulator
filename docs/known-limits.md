@@ -1,6 +1,6 @@
 # Known limits
 
-Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-test-plan.md` on that day. Its limits come first. Versions 2 to 6 are older.
+Status: 2027-01-02. The demo version is version 7; it met the rule of `docs/v7-test-plan.md` on that day. Its limits come first. Versions 2 to 6 are older.
 
 ## Limits of the demo version (version 7, tested 2026-12-24)
 
@@ -12,7 +12,7 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
 - **One reply came in the wrong language.** In K40 the note is in English and the model's line back to the writer is in German. A script compared the language of
   each of the 311 recorded notes of version 7 with its reply, and Claude Code read the 34 pairs it flagged; this is the only wrong one. The orders of that reading were right.
 - **Everything comes from Claude models.** The writer of the notes, the translator, the inventor of the twelve requests and the agent. They may share blind spots.
-- **A request of a new kind is slow.** All twelve invented requests were kept, in one live run. The model decides every move there: the robot stands still for it for
+- **A request of a new kind is slow.** All twelve invented requests were kept, in one live run. The model decides move by move there, and only bringing a finished wafer back stays with the code. The robot stands still for it for
   95 s per lot (62 s to 148 s), with 416 answers in 12 lots and US$0.34 per lot. The lots make 99.0 wafers per hour; the planner alone makes 126.0 and breaks eleven of the twelve.
 - **A small chip can pass.** The two beams and the height sensor of a port give six points on the rim. They see every straight break that takes off more than 4.3 % of the wafer.
   None of the 17 broken wafers in C1 to C100 is below that, so all 17 are seen. With bad controllers, 9 of 495 broken wafers were not measured: 5 were put away as good,
@@ -33,6 +33,16 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
   link ran on the project's own emulator with the recorded answers of the model. No real tool or host is connected.
 - **The harder faults were drawn inside the project.** C1 to C100 use fault kinds that Claude Code chose, and the practice set (Y1 to Y300) was drawn by the same code with another seed.
 - **Break it yourself calls no model.** A note there comes with the model's recorded answer, or it is read by the keyword reader.
+
+## Limits of the test wafer example (scenario E1, the main example since 2027-01-02)
+
+- **One recorded run.** E1 is one of the twelve invented requests. Each of them was run once with the model. The note was written by an AI session, not by an engineer.
+- **The wafer is not measured.** The simulation waits until the test wafer is back in its load lock. In a real factory it is measured first, and the others go only when the result is good.
+- **The sources are about other machines.** That test wafers are routine and that many factory systems have no function for them comes from lithography and from a company that sells
+  such a function (`docs/project-details.md`, First example). No source was found for a vacuum cluster tool like this one, and none for how often such a message is missed.
+- **Three wafers lost is the worst case.** When the test fails, wafers 1 and 2 have had the same process. Whether they are really lost depends on the process; some steps can be done again.
+- **It is slower and costs more.** 428 s with the AI against 348 s without, because the others wait and the model answers before 38 of the 50 steps (64 s in all), and US$0.34 for the lot.
+- **A button would be better where one exists.** The AI is for requests without one. A factory that runs test wafers every day could pay for the function, and then this example no longer needs the AI.
 
 ## Limits of version 6 (the demo version until 2026-12-24)
 
@@ -170,7 +180,7 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
 - Live agent runs need Anthropic API credentials and network access. The replay page does not.
 - Version 6 costs about US$0.02 per run with notes (estimate: US$2.19 for the 104 counted note scenarios) and nothing without notes.
 - Version 7 costs about the same where a note fits an order (estimate: US$1.89 for the same 104 scenarios) and about US$0.34 per run for a request outside the order
-  list, where the model decides every move.
+  list, where the model decides move by move.
 - Version 5 cost about US$0.13 to 0.21 per run with notes (estimate: US$2.1 for the first 16 scenarios, US$5.0 for the
   other 24) and nothing without notes.
 - Cost and answer time per decision depend on the model chosen (`WAFER_AGENT_MODEL`). Measured on 2026-12-20: 983 calls for 24 scenarios, mean answer time 1.9 s,
@@ -180,7 +190,7 @@ Status: 2026-12-24. The demo version is version 7; it met the rule of `docs/v7-t
 
 - `docs/showcase.html` shows the tool in a fab bay. The neighbour tools, walls, floor and person are illustrative
   boxes (sizes in `tools/showcase/scene.json`) and copy no real tool or building.
-- The page shows agent version 7. The walkthrough replays one recorded run (K29, one of the known note scenarios, not one of the 40 counted ones). The flows and
+- The page shows agent version 7. The walkthrough replays one recorded run (E1, the test wafer, one of the twelve requests without a button). The flows and
   balances add up the 40 runs with notes in four languages, first of three runs.
 - The chart of wafers per hour also shows runs that broke an order. In two of them (T16 and T18, keyword reader) the lot stood still, because the reader misread which
   chamber a wafer had to use, so their throughput is close to zero.

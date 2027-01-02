@@ -827,6 +827,33 @@ Changed
 - The guide to the process log asks for display names only. Claude Code pointed it out and I agreed to show "Afif" on the start page, the pages of the demo, the deck, the poster and the CAD files of the package.
 - Failed at first: drawing the sheets again changed the lettering, because the font is no longer on this laptop. Now only the letters after the first name are taken out of the title blocks; a comparison of all 21 sheets before and after found no other change.
 
+## 2027-01-02: one test wafer first
+
+- My doubt: is this useful in a real factory? I asked Claude Code to argue with me instead of agreeing. Two weak points stayed. It looked as if an engineer has to write commands, and where a
+  button exists, the AI is not needed.
+- Tried at my wish: predicting a fault before it happens. The simulator made 1,800 lots of 50 wafers, half of them with a slow drift of an angle sensor of the arm. What counts as a success was written down
+  before the result was seen. On 600 lots the models had not seen, 300 of them with drift, the warning came in time in 20 % with a trained model (gradient boosting), 19 % with a small neural network,
+  9 % with the best simple rule and 12 % with the alarm the machine has now. False alarms: 4 to 7 % of the healthy lots. By the written rule the trained model won (10 points, 95 % interval 7 to 14), but it misses
+  four out of five, so it is not in the project. The trial stayed outside the repository.
+- Decided by me: the concept stays, and the example has to be clear at first sight and must be something the robot has no button for. From the requests Claude Code proposed I took the test wafer (scenario E1, one
+  of the twelve requests of 24 December). No new features, such as voice, because they would widen the project.
+- Read before the change: five public sources on test wafers and on the chip industry in Singapore (four are in `docs/project-details.md` with links; the fifth is a paper from GlobalFoundries that calls
+  such test lots expensive, doi 10.1117/12.2046331), and public pages of earlier hackathon winners. Their common point: one problem in one sentence, with the reason why a button is not enough.
+- Changed by Claude Code: the test wafer is the first example on the start page, in the demo, in Be the operator, in the guided story, in the 3D walkthrough, in the deck, the 10-minute talk, the poster and the video. The
+  older example, the note about the wrong chamber, is still there as the second one. The project details name the sources, and the limits have a part about this example. The words "the robot listens" are gone: they
+  sounded as if people had to give it commands.
+- Video: 81 s, and an upright clip of 31 s. The 3D pictures were made again from the two recorded runs of E1. Orange is the test wafer, red marks the wafers that left too early.
+- Found while filming the demo page: the tile of the robot said "Waits" at every moment since the page was made. It compared the time with the end of a step, and the page has no such times. It now reads the recorded segments of the arm.
+- Found while checking the words of the video: pages, deck and poster said that for such a request the AI picks every move. In the recorded lot it picked 38 of the 50; the other 12 bring a finished wafer back, and plain code does that
+  without asking the AI. The wording is now "decides move by move", and the limits name the 38 of 50.
+- Found while checking the video file: the QR code on the poster, in the deck and in the video opened the page "Demo tools", while the words beside it name the start page. The new code opens the start page. A small script of this
+  project makes it (`tools/presentation/make_qr.py`); a separate reader read it from the poster, from the video and from the web copy.
+- Failed at first: the first camera of the 3D scene cut off a chamber; eight renders at once needed 14 to 38 s for each picture, one alone 0.6 s; the poster was 251 pixels too tall; on three slides the longer text ran out of its box; labels in the video stood on the
+  message. All fixed.
+- Found at the very end: the first page of the package still told the older story, and it had the results of the 40 everyday lots only. It now starts with the test wafer and has the 12 requests without a button as well.
+- Checks: 563 tests passed. Every page opens without an error, and nothing is wider than the screen, at 1440, 1366, 390 and 360 pixels. Deck: 20 of 20 slides without a finding. Poster: no finding. The text of the video was checked at
+  68 moments and the text of the clip at 31: nothing stands on anything else. Video 81.3 s and 9.8 MB, clip 31.1 s. The package has 24 files, all under 10 MB; its first page, the intro and the design note have one page each.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.

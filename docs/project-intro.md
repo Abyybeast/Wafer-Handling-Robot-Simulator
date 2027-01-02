@@ -1,43 +1,41 @@
-# Project intro: a factory robot that reads its colleagues' messages
+# Project intro: a robot that acts on what people write
 
-YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices · solo entry
+YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices · solo entry.
+Try it without login, on a laptop or a phone: **https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/**
 
-**A factory robot can read its sensors. It cannot read a message from a colleague. I built one that can.**
+**A factory robot knows its sensors. It does not know what a colleague just wrote. In my project an AI reads the message, and the robot does what was asked, even when
+there is no button for it.**
 
 ## The problem
 
-In a chip-making machine, one robot carries every wafer (a thin slice of silicon) from chamber to chamber. The people around it know things no sensor shows: a
-chamber needs cleaning, somebody made a mistake. Today they have to stop the machine or change its program.
+In a chip-making machine, one robot carries every wafer (a thin slice of silicon) from chamber to chamber. The people around it ask for things its program has no function
+for. One of them is routine: test a single wafer first. At one chip factory a new test wafer was due every shift to every two days for each product. Most older factory systems
+have no function for it, says a company that sells one. So people arrange it by hand.
 
 ## One example
 
-Someone types: *"nothing new into PM2 from now"*. 20 seconds later: *"my bad, wrong chamber in that last note. […] it's PM1"* (PM is a chamber). A program that looks for
-keywords still puts the next wafer into chamber 1. My robot opens chamber 2 again, keeps chamber 1 empty and finishes all 12 wafers.
+Someone types: *"Wafer 0 is our send-ahead today, so please run it on its own […] don't pull any other wafer from either load lock until wafer 0 is processed and back"*.
+Send-ahead means test wafer. Without the AI, the robot also takes wafers 1 and 2. If the test fails, three wafers can be lost instead of one. With the AI, the other eleven
+wait until the test wafer is back. Then all 12 are finished.
 
 ## How it works
 
-1. **The AI reads.** Claude Opus 5.5 turns each note into orders and answers in the writer's language.
-2. **Plain code drives.** It plans every move and handles machine faults.
-3. **Rules check.** Seven rules stop unsafe moves and call a person when something is unclear. No note can switch them off.
+1. **The AI reads.** Claude Opus 5.5 says in one sentence what it understood.
+2. **The robot moves.** Plain code plans the moves. When a request fits no function, the AI decides move by move and can overrule the plan.
+3. **Rules check.** Seven safety rules can refuse any move. No message can switch them off.
 
 ## Does it need AI?
 
-40 simulated test lots, with notes in English, Mandarin, Malay and Tamil:
+| Who reads the messages | 12 requests with no button | 40 everyday lots, 4 languages |
+|---|---|---|
+| Nobody | 1 right | 9 right |
+| A keyword program, with an English translation | 2 right | 28 right |
+| **The AI** | **12 right** | **40 right, in each of three runs** |
 
-| Who reads the notes | Lots with every order kept |
-|---|---|
-| Nobody | 9 of 40 |
-| A keyword program, with the notes translated into English | 28 of 40 |
-| **The AI** | **40 of 40, in each of three runs** |
-
-Only the reading needs it. On machine faults a simple rule beat my first AI agents (23 of 24 against 15 to 17), so I gave that job back to code.
-
-## Try it
-
-**https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/** works without login, on a laptop or a phone. The start page shows the idea in half a minute. In the demo
-tools you can break a sensor yourself.
+Machine faults do not: a simple rule beat three versions of my AI (23 of 24 against 15 to 21).
 
 ## Limits and help
 
-The robot is a simulation. AI wrote the test notes; no real operator or native speaker has checked them. I chose the problem, the scope and the fixes, and used
-the result until it was right. Claude Code wrote the code and the documents after I had approved each plan. I have not read all of the code line by line. No person helped.
+The robot is a simulation. It waits until the test wafer is back; a real factory also measures it. With the AI this lot takes 428 s instead of 348 s, because the others wait
+and the AI thinks between the moves. AI wrote the test messages; no real operator or native speaker has checked them. I chose the problem, the scope and the fixes, and used the
+result until it was right. Claude Code wrote the code and the documents after I had approved each plan. I have not read all of the code. No person helped.

@@ -1,6 +1,6 @@
 # AI tools used
 
-Status: 2026-12-30. This file is updated whenever a tool or model is added.
+Status: 2027-01-02. This file is updated whenever a tool or model is added.
 
 ## Tools and models
 
@@ -29,7 +29,9 @@ Status: 2026-12-30. This file is updated whenever a tool or model is added.
 | Claude Code sub-agent | Claude Opus 5.6 | Translated the 36 notes that are not in English back into English, from the notes alone. Claude Code compared the translations with the meanings; the keyword reader was also run on them. | 2026-12-24 |
 | Claude Code sub-agent | Claude Opus 5.6 | Invented the twelve requests E1 to E12 and wrote the function that checks each finished run. It got a description of the tool and the list of the kinds that already exist. | 2026-12-24 |
 | Claude Code (desktop app) | Claude Opus 5.6 | The story video and the 30-second clip of 2027-01-01 (`tools/story/`), after I asked for an explainer with a stronger first sentence, 3D pictures and the real results: words, 3D scene, captions, music and sounds (made with numpy). Also the shorter project intro. | 2027-01-01 |
-| Kokoro-82M v1.0 (open text-to-speech model, Apache 2.0), run on my laptop | Kokoro, voice `am_puck` | The voice of the story video and the clip. The words are in `tools/story/script.json` and `clip.json`. The voice is synthetic, not a person, and no text was sent to an online service. | 2027-01-01 |
+| Claude Code (desktop app) | Claude Opus 5.6 | The round of 2027-01-02, after I had doubted the main example and approved the plan: the search for sources on test wafers, a trial of fault prediction on simulated data (not used, see the process log), and the change of the main example to the test wafer on the start page, the demo, the story, the 3D walkthrough, the deck, the poster, the video, the clip and the documents. Also a mended display on the demo page: the robot tile said "Waits" all the time. No model of the agent was called. | 2027-01-02 |
+| Firecrawl and the web search of Claude Code | none | Found and read the public sources named in `docs/project-details.md` (First example), and public pages on earlier hackathon winners and on the YAI criteria. Nothing about me or the project was sent. | 2027-01-02 |
+| Kokoro-82M v1.0 (open text-to-speech model, Apache 2.0), run on my laptop | Kokoro, voice `am_puck` | The voice of the story video and the clip. The words are in `tools/story/script.json` and `clip.json`. The voice is synthetic, not a person, and no text was sent to an online service. | 2027-01-01 to 2027-01-02 |
 | Kokoro-82M v0.19 (open text-to-speech model, Apache 2.0), run through sherpa-onnx 1.12.40 on my laptop | Kokoro, voice `af_bella` | The spoken narration of the first judge video (replaced on 2027-01-01). The narration text is in `tools/video/script.json`, drafted by Claude Code. The voice is synthetic, not a person, and no text was sent to an online service. | 2026-12-23 |
 | Claude Code skills | none (instruction files) | `simulate-project` and `sim-lab-house-rules` (my own lab rules) set the showcase's tabs, look and data rules; `no-ai-slop` (github.com/petergyang/no-ai-slop, MIT) set the wording rules; `unslop-anything` (design review: a code detector and a page probe, run from outside the repository) found the accessibility fixes listed in the process log for 2026-12-21; `pitch-deck-builder` (my own deck workflow: a slide checker and the PDF and PPTX export scripts, run from outside the repository) built and checked the deck; `competition-poster-builder` (my own poster workflow: layout rules and a render check) did the same for the poster. No code came from them. | 2026-12-20 to 2026-12-21 |
 | Anthropic API (Messages) | Claude Opus 5.5 by default (`WAFER_AGENT_MODEL`), effort `low` | The scheduling agent itself: one request per robot decision. Three test runs of S2, one discarded full run (490 calls) the published full run (983 calls) and 3 repeat runs (2,968 calls, about 18 US dollars, estimate from token counts). Version 3 tests on 2026-12-21: versions 2 and 3 on the 6 check scenarios and version 3 on the 24 (1,454 calls, about 7.9 US dollars, estimate). Versions 4 and 5 on 2026-12-23: 2,247 answers, about 14.4 US dollars (estimate). Version 5 on the badly typed set, same day: 829 calls, about 5.3 US dollars (estimate). Version 6, same day: 412 answers, about 2.9 US dollars (estimate), 93 of them for practice on eight notes. Version 7 on 2026-12-24: 936 answers, about 8.6 US dollars (estimate), 1.2 of it for practice. The run script stops itself before its limit: US$8 for the first 823 answers, raised to US$9.60 the same day for the 48 older note scenarios (113 answers, about 1.0 US dollar). | 2026-12-20 to 2026-12-24 |
@@ -45,7 +47,7 @@ In the demo version (version 7) the language model reads every note an operator 
 writes the note as orders from a fixed list, writes one line back to the writer in their language, and reports a confidence. A planner in plain code then plans the lot
 by these orders. When a note asks for something the list cannot say, or the confidence is below 0.6, the model takes the scheduling decisions step by step: it reads the
 tool state, the notes and the planner's proposal, picks the robot's next action and writes the one-line reason, until a later note settles it. In the 104 known note
-scenarios that was the case for 4 of 144 readings. In the 12 lots with a request that fits no order, the model decided every move (416 answers). Without a note no model
+scenarios that was the case for 4 of 144 readings. In the 12 lots with a request that fits no order, the model decided move by move (416 answers). Without a note no model
 is used, and machine faults are handled by code alone. The answers are recorded in `results/v4/*_v7_r*/llm_cache.json`. The SECS/GEM link and the tab Break it yourself
 replay these recorded answers and call no model.
 
@@ -89,6 +91,8 @@ Decisions I made and gave to the tool as requirements:
   version 7, with the limit for live runs raised by at most US$2 (it cost about US$1.00), and the move of the light beams to a place that can be built.
 - On 2026-12-30: the plan with four features and simpler pages; that the deck and the poster keep their full length; which files judges should find first (CAD, drawings, board);
   and that every picture of the robot comes from the 3D model in Blender, in the style of my console.
+- On 2027-01-02: that the main example has to be clear at first sight and must be a request the robot has no button for, because with a button the AI would not be needed; the test
+  wafer, out of what Claude Code proposed; a trial of fault prediction, and to leave it out after the result; no new features.
 - The deck: an orange, black and white theme (I changed it from royal blue on 2026-12-21), the story flow of a
   slide template I chose, at most 20 slides, full content.
 
@@ -120,16 +124,17 @@ separately:
 - Using the existing FreeCAD model with 3 process chambers for the renders instead of a new OpenSCAD model with 4.
 - Keeping the cache per scenario and discarding the first full run.
 - The showcase: the illustrative fab bay around the tool (sizes in `tools/showcase/scene.json`), the camera views,
-  the walkthrough steps (first S3 with version 2, since 2026-12-25 K29 with version 7), and plain WebGL instead of the three.js library.
+  the walkthrough steps (first S3 with version 2, from 2026-12-25 K29 with version 7, since 2027-01-02 the test wafer E1), and plain WebGL instead of the three.js library.
 - The start page (2026-12-25): which run is played side by side, the order of the sections, and the table for judges.
 - The start page and demo page on 2026-12-26: which reports of the two readers to follow, the order of the guided story, which recordings load first, and the five rows of "What failed, and what I decided".
 - The pages of 2026-12-30: the wording of the new tabs, how the harm of an obeyed unsafe note is counted, the inputs of the cost estimate, and the camera angle of the renders.
+- The pages, deck, poster and video of 2027-01-02: which recorded run shows the test wafer, which three other requests stand beside it, the sources that are quoted, and the wording.
 - The deck: which numbers and claims go on which slide, the slide titles, and the speaker notes (to be rewritten
   in my own words before I present).
 
 ## How AI output was checked
 
-- 422 automated tests for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link; 556 tests in the repository, all pass (2026-12-30).
+- 422 automated tests for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link; 563 tests in the repository, all pass (2027-01-02).
 - Before version 3 was run, the published version-2 run was replayed from its cache with the new code: the metrics
   of all 24 scenarios are identical.
 - Every agent pause in the published version-2 run was read one by one; the findings are in `docs/project-details.md`.

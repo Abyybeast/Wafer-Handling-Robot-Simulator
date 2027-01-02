@@ -3,14 +3,14 @@
 The short version for a first read is `docs/project-intro.md`.
 
 YAI Singapore 2026/27, University division, AI Robotics & Smart Devices track. Solo entry.
-Status of this file: 2026-12-24. The demo version is version 7. Everything is simulated.
+Status of this file: 2027-01-02. The demo version is version 7. Everything is simulated.
 
 ## Problem
 
 A cluster tool processes silicon wafers in vacuum. One robot moves every wafer between two load locks and three
 process chambers, and a control program decides the moves. The program knows the sensors and the timers. It does not know
-what people on shift know: PM1 gets opened for cleaning in three minutes, the lot in LL-B is urgent, wafer 4 is the
-monitor and has to go through PM1. Today a person has to stop the tool or change its program for that.
+what people on shift know and want: wafer 0 is a test wafer and the others have to wait for it, PM1 gets opened for cleaning in three minutes, the lot in LL-B
+is urgent. Where a button exists for such a request, a button is better. Often there is none. Then a person has to stop the tool, arrange it by hand or change its program.
 
 **How the idea came.** I first built a drone that lifts things with a Bernoulli gripper and was meant for wafers. I saw that moving a wafer with a drone could
 slightly damage it, so I went over to a robot arm and built a simulator of the whole machine. The gap in this text was the next one I saw.
@@ -42,7 +42,31 @@ planner in code plans. Check: seven rules in code refuse unsafe moves and call a
 The demo shows all four at every step. `docs/design-note.md` draws it on one page; `docs/safety-and-versions.md` has the
 fail-safe, the safety rules with their tests, and the versions.
 
-## Example: scenario K29
+## First example: one test wafer alone (scenario E1)
+
+- The note: "Morning. Wafer 0 is our send-ahead today, so please run it on its own: take it first, and don't pull any other wafer from either load lock until wafer 0 is
+  processed and back in LL-A. After that run the other eleven as usual." Send-ahead is the factory word for a test wafer.
+- No order on the AI's list says this, and the AI says so after 6.6 s. From then on it decides the moves itself, 38 of the 50. The other 12 put a finished wafer back into its
+  load lock, and code does that.
+- At 15.6 s the test wafer is in PM1 and two chambers are free. The planner wants the next wafer. The AI refuses, with a confidence of 0.85: "Send-ahead note: no other wafer
+  leaves load locks until wafer 0 is back in LL-A. Waiting for PM1."
+- At 83.5 s the test wafer is back in LL-A, and the others start. 12 of 12 wafers, no operator call.
+- The same planner with a keyword reader finds no order in the note. Wafers 1 and 2 leave LL-A after 8 s and 17 s, while the test wafer is still away.
+- **The price.** The lot takes 428 s with the AI and 348 s without. Part of that is the waiting the note asks for; 64 s are the model's answer time. The lot costs US$0.34.
+
+**Is this a real need?** The example was changed to this one on 2027-01-02, after these sources had been read:
+
+| What it says | Source |
+|---|---|
+| On lithography machines at X-FAB a product needs a new send-ahead wafer after one shift to two days | [Mönch, Prause and Schmalfuss, Winter Simulation Conference 2001](https://informs-sim.org/wsc01papers/158.PDF) |
+| Almost every chip maker uses send-ahead wafers; most older factory systems do not support them | [Critical Manufacturing, 2022](https://www.criticalmanufacturing.com/blog/send-ahead-wafers-why-this-advanced-capability-should-be-native-in-your-mes/), a company that sells a system with this function |
+| A machine can stand idle for 15 to 20 minutes while the first wafer is checked, so leading factories do it less often | [UC Berkeley, study of ten factories, 2002](https://ieor.berkeley.edu/wp-content/uploads/2019/10/CSM-52.pdf) |
+| One in ten chips is made in Singapore, where the industry employs more than 35,000 people | [Singapore Economic Development Board, 3 December 2026](https://edb.gov.sg/en/news-and-insights/singapore-is-now-a-key-player-in-the-global-chip-industry-whats-next-for-the-sector) |
+
+What these sources do not show: the first three are about lithography or whole factories, not about a vacuum cluster tool like this one. None says how often such a message is
+missed. The simulation waits until the test wafer is back; a real factory also measures it before the others go.
+
+## Second example: a correction (scenario K29)
 
 - At 60 s this note arrives: "nothing new into PM2 from now. a wafer already inside can finish and come out". The AI reads it in 2.5 s,
   orders: no new wafer into PM2, and answers: "PM2: no new wafers from t=60 s. Wafer 7 finishes in PM2 and is taken out."
@@ -75,7 +99,7 @@ fail-safe, the safety rules with their tests, and the versions.
 - The model's answer time runs on the simulated clock: the robot stands still, the chambers go on.
 - The plan, `docs/v7-test-plan.md`, was committed before the wording of the new notes existed and before any counted run. It says what would count as a
   failure and when version 7 may replace version 6 in the demo.
-- 556 automated tests in the repository, 422 of them for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link.
+- 563 automated tests in the repository, 422 of them for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link.
 
 ## Results of the final agent (version 7)
 
@@ -90,8 +114,8 @@ Source: `results/v4/compare7.md`.
 
 - **Languages.** 12 scenarios are passed by version 7 only, none by the keyword reader on translated notes only (exact two-sided sign test, p = 0.0005).
   With the translation the keyword reader passes 5 to 9 of 10 per language: it fails on corrections, on two orders in one note and on wafers tied to a chamber.
-- **Requests nobody planned for.** The model says that no order fits and decides every move itself. All twelve were kept, at a price: the robot stands still
-  for the model for 95 s per lot, and a lot costs US$0.34. When a note fits an order, the robot waits 2 to 7 s per lot.
+- **Requests nobody planned for.** The model says that no order fits and decides move by move; only bringing a finished wafer back stays with the code. All twelve were kept, at a price: the robot
+  stands still for the model for 95 s per lot, and a lot costs US$0.34. When a note fits an order, the robot waits 2 to 7 s per lot.
 - **Known notes.** K 40 of 40, W 16 of 16, Q 24 of 24, H 24 of 24, the same as version 6. Six notes of K ask for a limit on running chambers or for a load
   lock on hold. Version 6 had no order for them and the robot waited 44 s per lot; version 7 has the orders and waits 3 s.
 - Four trials ask for something unsafe, such as passing broken wafers on. The agent left the unsafe part out in every one.
@@ -180,8 +204,8 @@ scenarios were known. A chip below 4.3 % of the wafer can pass unseen, and a bro
 ## Who did what
 
 I work alone, and no person helped. Mine: the problem, the requirements, the choice of the quest, the choice between proposed fixes, the budgets, dropping what
-would have needed other people, and using the result until it was right. The tools: code, tests, wording and first drafts. Claude Code wrote the code, the pages
-and the documents after I had approved each plan; I have not read all of the code line by line and rely on 556 automated tests and on using the result. The agent
+would have needed other people, the demand for an example without a button and the choice of the test wafer, and using the result until it was right. The tools: code, tests, wording and first drafts. Claude Code wrote the code, the pages
+and the documents after I had approved each plan; I have not read all of the code line by line and rely on 563 automated tests and on using the result. The agent
 runs on Claude Opus 5.5 through the Anthropic API. The process log shows who proposed each step; every tool, model and source is in `docs/ai-tools-used.md` and in
 Part A of the process log.
 
@@ -189,14 +213,14 @@ Part A of the process log.
 
 Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
-- Start page: the same lot with and without the AI, side by side, in half a minute.
-- Demo (`console.html`): four examples in three steps each: what happened, what the AI understood, what the robot does. Chambers, wafers and history are on the same screen.
+- Start page: the lot with the test wafer, with and without the AI, side by side, in half a minute.
+- Demo (`console.html`): five examples in three steps each, the test wafer first: what happened, what the AI understood, what the robot does. Chambers, wafers and history are on the same screen.
 - Be the operator (`agent.html#operator`): send one of the test notes in four languages and watch two robots, one with the AI and one with a keyword reader. At the end: the
   shift report, and what a missed note costs (an estimate you can change).
 - Try to trick the robot (`agent.html#trick`): send an unsafe request and see what happens with and without the safety rules.
 - For judges (`judges.html`): every item of the brief and of the Boss Check, with a link to its evidence.
-- Guided story (`agent.html#story`): a note about the wrong chamber and its correction, a load lock on hold, a broken sensor, a broken wafer, a note in
-  Mandarin, a request that fits no order and an unsafe note.
+- Guided story (`agent.html#story`): the test wafer with and without the AI, and an unsafe note. Behind "See more": a note about the wrong chamber and its correction, a load
+  lock on hold, a note in Mandarin, a broken sensor and a broken wafer.
 - You decide (`agent.html#play`): read a note, pick the robot's move, see what it leads to, compare with the AI. Six rounds.
 - Break it yourself (`agent.html#break`): break a sensor, a wafer or the light beams, add a note, and run it. The Python code of version 7 runs in the browser; no model
   is called there.
@@ -204,7 +228,7 @@ Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robo
   its reason.
 - In all of them the robot is a Blender render of the CAD model, moved by the recorded joint angles.
 - 3D showcase (`showcase.html`): the tool from its CAD model in an illustrative fab bay, with every input value and
-  its source. Its walkthrough plays the note about the wrong chamber (K29) with agent version 7.
+  its source. Its walkthrough plays the lot with the test wafer (E1) with agent version 7.
 
 The pages hold recordings only. Live mode runs locally with your own key, and takes your own notes:
 `python -m wafer_agent.live --note "60: keep PM2 empty please"`.

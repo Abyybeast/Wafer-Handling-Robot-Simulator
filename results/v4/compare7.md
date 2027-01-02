@@ -43,7 +43,7 @@ The wafers per hour of the controllers without a model include runs that broke a
 | E11 Blade cools before touching a new wafer | kept | 83.5 | 62 | 35 | 0.26 | broken | 124.2 |
 | E12 Finished wafers must come out quickly | kept | 101.6 | 131 | 34 | 0.40 | kept | 125.2 |
 
-None of the twelve fits an order of the planner, so the model decides every move of these lots. That costs 95 s of standing robot per lot and US$0.34 per lot on average.
+None of the twelve fits an order of the planner, so the model decides these lots move by move. That costs 95 s of standing robot per lot and US$0.34 per lot on average.
 
 ## Known note sets
 

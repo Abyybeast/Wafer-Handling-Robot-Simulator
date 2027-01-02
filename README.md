@@ -1,4 +1,4 @@
-# Wafer robot that reads notes: demo
+# Wafer robot that acts on what people write: demo
 
 Open it, no login: https://abyybeast.github.io/Wafer-Handling-Robot-Simulator/
 
