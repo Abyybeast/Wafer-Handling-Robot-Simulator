@@ -854,6 +854,21 @@ Changed
 - Checks: 563 tests passed. Every page opens without an error, and nothing is wider than the screen, at 1440, 1366, 390 and 360 pixels. Deck: 20 of 20 slides without a finding. Poster: no finding. The text of the video was checked at
   68 moments and the text of the clip at 31: nothing stands on anything else. Video 81.3 s and 9.8 MB, clip 31.1 s. The package has 24 files, all under 10 MB; its first page, the intro and the design note have one page each.
 
+### 2027-01-02, later: the four languages made smaller
+
+- I did not see the point of the AI reading many languages; it looked like a small thing made big. Claude Code agreed: most AI models can translate, so it is no strength of this project. The point is the request that has no button.
+- Changed: the cover, the results, the start page, the poster, the video and the intro now say "everyday messages". The chart of the results has three groups (no button, everyday notes, machine faults) in place of four
+  groups for languages. That ten notes each are in English, Mandarin, Malay and Tamil, that AI wrote them, and that no native speaker read them is still said where the test and its limits are described. No number changed.
+- One line of the video was spoken again. It now says "three times over", because all 40 lots were right in each of three runs.
+- Failed at first: the English text of the quoted notes was longer, and on three slides it ran out of its box. Shortened.
+- I also asked for a list of other small things that are made too big. Claude Code listed six, and I decided to make all six smaller:
+  the dollars lost a day on the start page are gone, because they assumed that each missed message costs a wafer and 10 messages a day (in 3 of the 12 lots the keyword program got wrong, no wafer was harmed);
+  "it knows when it does not know" is now what really happened, five test messages to which the AI asked back; the 996 messages of the factory link are one sentence, because the other side is the project's own emulator;
+  the zero collisions stand in the text and no longer as a headline, because the bad controllers were made for the test; the p value is only in the detailed results; "in any wording" is now "in ordinary words".
+- Counted for this: in the recorded runs of version 7 the AI decided 616 steps. The safety rules refused none of them, and the limit for low confidence stopped none. The pages now say so.
+- In Be the operator the notes now come first and the choice of language stands below them.
+- Checks: 563 tests passed. Deck: 20 of 20 slides without a finding. Poster: no finding. Pages: no error, and nothing wider than the screen at four widths. Video: 81.3 s, 9.8 MB.
+
 ## Reflection
 
 In Part D of the YAI template, answered by me before the submission.

@@ -16,7 +16,7 @@ have no function for it, says a company that sells one. So people arrange it by 
 
 Someone types: *"Wafer 0 is our send-ahead today, so please run it on its own […] don't pull any other wafer from either load lock until wafer 0 is processed and back"*.
 Send-ahead means test wafer. Without the AI, the robot also takes wafers 1 and 2. If the test fails, three wafers can be lost instead of one. With the AI, the other eleven
-wait until the test wafer is back. Then all 12 are finished.
+wait until it is back. Then all 12 are finished.
 
 ## How it works
 
@@ -26,10 +26,10 @@ wait until the test wafer is back. Then all 12 are finished.
 
 ## Does it need AI?
 
-| Who reads the messages | 12 requests with no button | 40 everyday lots, 4 languages |
+| Who reads the messages | 12 requests with no button | 40 lots with everyday messages |
 |---|---|---|
 | Nobody | 1 right | 9 right |
-| A keyword program, with an English translation | 2 right | 28 right |
+| A keyword program, all messages in English | 2 right | 28 right |
 | **The AI** | **12 right** | **40 right, in each of three runs** |
 
 Machine faults do not: a simple rule beat three versions of my AI (23 of 24 against 15 to 21).

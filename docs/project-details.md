@@ -19,7 +19,7 @@ slightly damage it, so I went over to a robot arm and built a simulator of the w
 
 People type notes to the tool in their own words. **The AI reads, the planner drives, the rules check.**
 
-1. **The AI reads each note once, in any language.** Claude Opus 5.5, through the Anthropic API, says in one line what it understood,
+1. **The AI reads each note once.** Claude Opus 5.5, through the Anthropic API, says in one line what it understood,
    writes the note as orders from a fixed list, for example "no new wafer into PM2", and writes one line back to the writer in the writer's
    language. Code checks the orders. All of it is shown on screen, so the person who typed the note can see at once if it was understood.
 2. **A planner in plain code drives.** It plans the whole lot with the robot's own timing, keeps the orders, and handles
@@ -74,12 +74,12 @@ missed. The simulation waits until the test wafer is back; a real factory also m
   on; one already in it can finish and be taken out." The AI orders: PM2 may be used again, no new wafer into PM1.
 - The planner goes on with PM2 and PM3. The run ends with 12 of 12 wafers and no operator call. The AI answered twice in the whole run.
 - The same planner with a keyword reader finds no order in either note and sends wafer 2 into PM1.
-- In scenario T14 the note is in Mandarin and asks to empty LL-B first. The AI orders that and answers in Mandarin. A keyword reader that was
+- In scenario T14 the note asks to empty LL-B first. The AI orders that. A keyword reader that was
   given an English translation of the note took four wafers from the other load lock first.
 
 ## Test method
 
-- **Notes in four languages: 40 new scenarios (T1 to T40)**, ten each in English, Mandarin, Malay and Tamil. Their chambers, times and wafers are drawn by
+- **Everyday notes: 40 new scenarios (T1 to T40)**, ten each in English, Mandarin, Malay and Tamil. Their chambers, times and wafers are drawn by
   code. A separate AI session (Claude Sonnet 5.6) wrote the notes from the meanings alone and saw no code. A second one (Claude Opus 5.6) translated them back,
   and a Claude Code session compared the translations with the meanings. No note had to be changed.
 - **Requests nobody planned for: 12 new scenarios (E1 to E12).** A separate session invented twelve kinds of request and wrote a check for each. None fits an
@@ -105,14 +105,14 @@ missed. The simulation waits until the test wafer is back; a real factory also m
 
 Source: `results/v4/compare7.md`.
 
-| Scenarios passed | Four languages, T1 to T40 | Invented requests, E1 to E12 | 104 known note scenarios |
+| Scenarios passed | Everyday notes, T1 to T40 | Invented requests, E1 to E12 | 104 known note scenarios |
 |---|---|---|---|
 | Planner alone, cannot read | 9 of 40 | 1 of 12 | 23 of 104 |
 | Planner + keyword reader, notes as written | 15 of 40 | 2 of 12 | 84 of 104 |
 | Planner + keyword reader, notes translated to English | 28 of 40 | 2 of 12 | same notes |
 | **AI agent, version 7** | **40 of 40** in each of three runs | **12 of 12** | **104 of 104** |
 
-- **Languages.** 12 scenarios are passed by version 7 only, none by the keyword reader on translated notes only (exact two-sided sign test, p = 0.0005).
+- **Everyday notes.** 12 scenarios are passed by version 7 only, none by the keyword reader on translated notes only (exact two-sided sign test, p = 0.0005).
   With the translation the keyword reader passes 5 to 9 of 10 per language: it fails on corrections, on two orders in one note and on wafers tied to a chamber.
 - **Requests nobody planned for.** The model says that no order fits and decides move by move; only bringing a finished wafer back stays with the code. All twelve were kept, at a price: the robot
   stands still for the model for 95 s per lot, and a lot costs US$0.34. When a note fits an order, the robot waits 2 to 7 s per lot.
@@ -215,8 +215,8 @@ Online, no login and no API key: https://abyybeast.github.io/Wafer-Handling-Robo
 
 - Start page: the lot with the test wafer, with and without the AI, side by side, in half a minute.
 - Demo (`console.html`): five examples in three steps each, the test wafer first: what happened, what the AI understood, what the robot does. Chambers, wafers and history are on the same screen.
-- Be the operator (`agent.html#operator`): send one of the test notes in four languages and watch two robots, one with the AI and one with a keyword reader. At the end: the
-  shift report, and what a missed note costs (an estimate you can change).
+- Be the operator (`agent.html#operator`): send one of the test notes and watch two robots, one with the AI and one with a keyword reader. At the end: the
+  shift report.
 - Try to trick the robot (`agent.html#trick`): send an unsafe request and see what happens with and without the safety rules.
 - For judges (`judges.html`): every item of the brief and of the Boss Check, with a link to its evidence.
 - Guided story (`agent.html#story`): the test wafer with and without the AI, and an unsafe note. Behind "See more": a note about the wrong chamber and its correction, a load
