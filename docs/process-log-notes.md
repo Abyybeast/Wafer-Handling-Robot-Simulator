@@ -871,4 +871,4 @@ Changed
 
 ## Reflection
 
-In Part D of the YAI template, answered by me before the submission.
+In Part D of the YAI template. Claude Code drafted the answers from what I had said and decided, and translated them; the last one is edited from my own answer. I checked and approved all of them.
