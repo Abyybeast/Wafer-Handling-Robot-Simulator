@@ -913,6 +913,14 @@ Changed
   1366, 390 and 360 pixels; no text stands on other text in any tab of the 3D page. Deck: 20 of 20 slides without a finding. Poster: no finding. Video 84.8 s and 9.8 MB, clip 53.0 s; a second model listened to both and
   heard every sentence. The package has 24 files, all under 10 MB; its first page, the intro and the design note have one page each.
 
+### 2027-01-03: the plan to a real robot, in four cards
+
+- I asked what could make the project look more mature besides practising questions. Claude Code advised against a new feature and proposed a plan in steps with a number for each step. Slide 19, the poster and the talk
+  already had a short version without numbers.
+- The first draft was a table with long sentences. I said that it was too dense and asked for something simple that is easy to read. It became four picture cards that climb like stairs.
+- Decided: advise, then ask first, then act alone. 300 right in a row before the next step, which means a true error rate below 1 % at the 95 % limit. Claude Code proposed the number and I approved it. It is a plan, not a result.
+- Changed: the page for judges, part 5 of the talk and two answers for the questions. Two sentences about the waiting time of versions 5 and 6 left the talk to make room.
+
 ## Reflection
 
 In Part D of the YAI template. Claude Code drafted the answers from what I had said and decided, and translated them; the last one is edited from my own answer. I checked and approved all of them.
