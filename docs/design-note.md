@@ -1,7 +1,6 @@
 # Design note: an AI agent that acts on what people write
 
-YAI Singapore 2026/27 · University division · AI Robotics & Smart Devices track · solo entry · 2027-01-02.
-Simulation only, no hardware.
+YAI Singapore 2026/27 · University · AI Robotics & Smart Devices · solo entry · simulation only, no hardware.
 
 **User and task.** The operators and engineers of a 300 mm vacuum cluster tool. One single-arm robot moves 12 wafers
 between two load locks and three process chambers. The task: keep the chambers busy, and do what people on shift
@@ -22,15 +21,15 @@ ask for in their own words, also when the tool has no button for it.
 1 and 2 after it; the AI makes them wait. "It's PM1 that gets no new wafers" has a function but no fixed wording. Both are the AI's job. Plain code was better at routine moves and
 machine faults, so the AI decides moves only when no order fits. Where a button exists, a button is better.
 
-| Scenarios passed | 12 requests with no button | 40 everyday notes | 104 older notes |
-|---|---|---|---|
-| Planner alone, no reader | 1 of 12 | 9 of 40 | 23 of 104 |
-| Planner + keyword reader | 2 of 12 | 28 of 40 on translations, 15 as written | 84 of 104 |
-| **AI agent, version 7** | **12 of 12** | **40 of 40** in each of three runs | **104 of 104** |
+| Scenarios passed | 12 requests with no button | 6 instructions from real documents | 40 everyday notes | 104 older notes |
+|---|---|---|---|---|
+| Planner alone, no reader | 1 of 12 | 0 of 6 | 9 of 40 | 23 of 104 |
+| Planner + keyword reader | 2 of 12 | 0 of 6 | 28 of 40 on translations, 15 as written | 84 of 104 |
+| **AI agent, version 7** | **11 of 12** in all three runs | **5 of 6** | **40 of 40** in each of three runs | **104 of 104** |
 
-The everyday notes are ten each in English, Mandarin, Malay and Tamil. Only the agent passes 12 of the 40, only the keyword reader none. The robot waits for the model 2 to 7 s per lot when a note
-fits an order, and 95 s (US$0.34) when the model decides move by move. Unsafe requests are left out (14 of 14).
+The six instructions come from procedures of university cleanrooms and from patents. In the one that failed, the AI understood it but chose an order that says less. The everyday notes are ten each in English, Mandarin, Malay and Tamil. The robot waits for the model 2 to 7 s per lot when a note
+fits an order, and 96 s (US$0.35) when the model decides move by move. Unsafe requests are left out (14 of 14).
 **Faults need no AI.** On 100 harder fault scenarios no model is called: the earlier rule passes 74, the planner of version 6 passes 75, version 7
-passes 98, because its port sensors check the shape of every wafer that leaves a chamber. After that run the beams were moved to where the CAD model allows them and a height sensor was added: 100 of 100, not a blind test. With bad controllers made for this test in place of the AI, 3,000 runs had no collision.
-The notes are written by AI and no native speaker has read them. Version 7 met the rule set before its runs and is the demo version.
-More: `docs/known-limits.md`, `docs/v7-test-plan.md`.
+passes 98, because its port sensors check the shape of every wafer that leaves a chamber. With the sensors changed after that run: 100 of 100, not a blind test. With bad controllers in place of the AI, 3,000 runs had no collision.
+AI wrote all other notes, and no native speaker has read them.
+More: `docs/known-limits.md`, `docs/v7-test-plan.md`, `docs/v7-repeat-plan.md`.

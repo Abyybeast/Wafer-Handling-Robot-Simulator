@@ -26,9 +26,10 @@ The wafers per hour of the controllers without a model include runs that broke a
 | Planner alone, cannot read | 1 of 12 | 126.0 |
 | Planner + keyword reader | 2 of 12 | 123.3 |
 | Planner + keyword reader on an English translation | 2 of 12 | 123.3 |
-| **Agent v7** | **12 of 12** | 99.0 |
+| Agent v7, first run | 12 of 12 | 99.0 |
+| **Agent v7, right in all 3 runs** | **11 of 12** | 97.0 |
 
-| Request | Version 7 | Wafers per hour | Robot waits for the model, s | Model answers | Cost, US$ | Planner alone | its wafers per hour |
+| Request | Version 7, first run | Wafers per hour | Robot waits for the model, s | Model answers | Cost, US$ | Planner alone | its wafers per hour |
 |---|---|---|---|---|---|---|---|
 | E1 Send-ahead wafer runs alone first | kept | 100.9 | 64 | 38 | 0.29 | broken | 124.2 |
 | E2 Three wafers back before a deadline | kept | 118.2 | 69 | 36 | 0.29 | broken | 127.4 |
@@ -43,7 +44,48 @@ The wafers per hour of the controllers without a model include runs that broke a
 | E11 Blade cools before touching a new wafer | kept | 83.5 | 62 | 35 | 0.26 | broken | 124.2 |
 | E12 Finished wafers must come out quickly | kept | 101.6 | 131 | 34 | 0.40 | kept | 125.2 |
 
-None of the twelve fits an order of the planner, so the model decides these lots move by move. That costs 95 s of standing robot per lot and US$0.34 per lot on average.
+None of the twelve fits an order of the planner, so the model decides these lots move by move. That costs 95 s of standing robot per lot and US$0.34 per lot on average. These are numbers of the first run.
+
+### The same twelve requests, three runs
+
+Plan, committed before runs 2 and 3: `docs/v7-repeat-plan.md`.
+
+| Run | Day | Kept | Wafers per hour | Robot waits for the model, s per lot | Model answers | Cost, US$ |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-24 | 12 of 12 | 99.0 | 95 | 416 | 4.08 |
+| 2 | 2027-01-02 | 11 of 12 | 93.6 | 101 | 431 | 4.35 |
+| 3 | 2027-01-02 | 12 of 12 | 98.3 | 92 | 422 | 4.10 |
+
+Kept in all three runs: 11 of 12. Not kept: E8 (run 2). Over the 36 lots: 35 kept, 96 s of waiting per lot (58 s to 174 s), US$0.35 per lot. 1 of 36 lots failed, which allows a true failure rate of up to 13 % on these requests (95 % confidence).
+
+In E8, run 2, the request itself was kept. At 377 s the model chose to wait, which was right, but it was only 50 % sure, and below 60 % rule G6 asks a person. That is a needless call, so the lot counts as failed.
+
+The checks allow 2 to 3 s around a limit; they were written before the first run. One kept lot needed that: in E5, run 3, the robot began to put a finished wafer back at 222 s, 2 s into the quiet time. Without the 3 s, 10 of the 12 requests would be kept in all three runs.
+
+## Instructions from published documents, J1 to J8
+
+Two of the eight searches gave no instruction that meets the rule, so there are six. Sources, quotes and every document that was opened: `wafer_agent/requests_docs.json`.
+
+| Controller | Kept | Wafers per hour |
+|---|---|---|
+| Planner alone, cannot read | 0 of 6 | 124.2 |
+| Planner + keyword reader | 0 of 6 | 124.2 |
+| **Agent v7** | **5 of 6** | 94.2 |
+
+| Instruction | From | Version 7 | How | Wafers per hour | Robot waits for the model, s | Model answers | Cost, US$ |
+|---|---|---|---|---|---|---|---|
+| J1 Dummy runs before samples | RIE-Cl2-Samco-200iP User Standard Operating Procedure, MIT.nano, revision of 20 March 2023 | kept | move by move | 112.4 | 84 | 37 | 0.32 |
+| J2 No adhesives and no photoresist in one chamber | Standard Operating Procedure of the Oxford Plasma Lab 100 PECVD, University of Pennsylvania, updated 26 March 2018 | kept | move by move | 109.6 | 82 | 38 | 0.32 |
+| J3 Load locks pump down first | Standard Operating Procedure: Sputter (AJA Orion 8), CUNY Advanced Science Research Center, rev. 1.0, 19 December 2017 | kept | move by move | 108.4 | 56 | 38 | 0.27 |
+| J4 Chamber is vented before the wafer comes out | ALD-150LE Standard Operating Procedure, University of Minnesota Nano Center, revision 0, 14 January 2021 | kept | move by move | 62.9 | 146 | 53 | 0.51 |
+| J6 In the sequence they were received | US patent 6,074,443, Applied Materials: Method and apparatus for scheduling wafer processing within a multiple chamber semiconductor wafer processing tool having a multiple blade robot | kept | an order for the planner | 122.8 | 4 | 1 | 0.01 |
+| J8 Push and wait | US patent 5,928,389, Applied Materials: Method and apparatus for priority based scheduling of wafer processing within a multiple chamber semiconductor wafer processing tool | FAILED | an order for the planner | 49.0 | 2 | 1 | 0.01 |
+
+4 of the 6 went to step-by-step mode, 2 became orders for the planner. All six ask for something the planner does not do by itself, so its row is no real comparison; the keyword reader's is. 1 of 6 failed, which allows a true failure rate of up to 58 % (95 % confidence): six lots are few.
+
+J8 failed: wafer 6 left LL-B at 70 s, before wafer 0 was back; wafer 7 left LL-B at 217 s, before wafer 1 was back; wafer 8 left LL-B at 364 s, before wafer 2 was back. The model wrote: "One wafer at a time: only one chamber processes at once; each wafer returns to its load lock before the next is picked." So it understood the instruction. But it gave the planner the nearest order on its list, one chamber at a time, and with that order the next wafer leaves its load lock while the last one is still on its way back.
+
+One kept lot needed the 3 s that the checks allow: in J4 the first wafer was taken out 59 s after its process ended, and the instruction says about 60 s. Without the 3 s, 4 of the 6 would be kept.
 
 ## Known note sets
 
@@ -54,7 +96,7 @@ None of the twelve fits an order of the planner, so the model decides these lots
 | Second set, Q1 to Q24 | 5 of 24 | 19 of 24 | 24 of 24 | **24 of 24** |
 | Badly typed, H1 to H24 | 5 of 24 | 18 of 24 | 24 of 24 | **24 of 24** |
 
-Version 7 passed 104 of the 104 known note scenarios; version 6 passed 104. The second set and its badly typed copy were run last, after the first limit of US$8 was raised to US$9.60. The live runs of version 7 cost about US$8.61.
+Version 7 passed 104 of the 104 known note scenarios; version 6 passed 104. The second set and its badly typed copy were run last, after the first limit of US$8 was raised to US$9.60. The live runs of version 7 in 2026 cost about US$8.61.
 
 Rule of the test plan for the demo version: at least as many of the 104 known note scenarios as version 6, at least 99 of G1 to G100, and more of C1 to C100. Version 7: 104 of 104, 100 of 100, and 98 of 100 in the counted run and 100 with the sensors as they are now (version 6: 75). Version 7 is the demo version.
 
@@ -95,4 +137,6 @@ The run of 2026-12-24 with the first beam place (`results/stress/hard_first.md`)
 
 ## Cost
 
-All live runs of version 7: about US$8.61 (estimate from token counts and list prices), US$1.23 of it for practice. That is 936 answers; the 791 counted ones took 2.5 s each on average.
+All live runs of version 7 in 2026: about US$8.61 (estimate from token counts and list prices), US$1.23 of it for practice. That is 936 answers; the 791 counted ones took 2.5 s each on average.
+
+The 30 lots of 2027-01-02 (E1 to E12 twice, J once) cost about US$9.89 more, with 1050 answers. All live runs of version 7 together: about US$18.50.

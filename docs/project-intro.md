@@ -26,16 +26,16 @@ wait until it is back. Then all 12 are finished.
 
 ## Does it need AI?
 
-| Who reads the messages | 12 requests with no button | 40 lots with everyday messages |
-|---|---|---|
-| Nobody | 1 right | 9 right |
-| A keyword program, all messages in English | 2 right | 28 right |
-| **The AI** | **12 right** | **40 right, in each of three runs** |
+| Who reads the messages | 12 requests with no button | 6 instructions from real documents | 40 lots with everyday messages |
+|---|---|---|---|
+| Nobody | 1 right | 0 right | 9 right |
+| A keyword program, all messages in English | 2 right | 0 right | 28 right |
+| **The AI** | **11 right, in all three runs** | **5 right, one run** | **40 right, in each of three runs** |
 
 Machine faults do not: a simple rule beat three versions of my AI (23 of 24 against 15 to 21).
 
 ## Limits and help
 
 The robot is a simulation. It waits until the test wafer is back; a real factory also measures it. With the AI this lot takes 428 s instead of 348 s, because the others wait
-and the AI thinks between the moves. AI wrote the test messages; no real operator or native speaker has checked them. I chose the problem, the scope and the fixes, and used the
-result until it was right. Claude Code wrote the code and the documents after I had approved each plan. I have not read all of the code. No person helped.
+and the AI thinks between the moves. AI wrote all test messages except the six from documents (cleanroom procedures, patents). No real operator has checked them. I chose the problem, the scope and the fixes. Claude Code
+wrote the code and the documents after I had approved each plan. I have not read all of the code. No person helped.

@@ -65,8 +65,8 @@ h1{font-size:clamp(32px,4vw,50px);line-height:1.06;margin:0 0 10px;text-wrap:bal
 .more summary{cursor:pointer;font-size:19px;font-weight:700;padding:14px 0}.more[open]{padding-bottom:16px}
 .more h3{font-size:19px;margin:20px 0 10px}
 h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1000px){.kpis,.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.five>:first-child{grid-column:1/-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);padding:16px}
 .kpi b{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
 .kpi b small{font-size:15px;font-weight:400;color:var(--mut)}
@@ -106,10 +106,11 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:34px 0 12px}
   .stack td:first-child{grid-column:1/-1;font-weight:700}
   .stack td+td::before{display:block;font-size:13px;font-weight:400;color:#6b655e}
   .t1 td:nth-child(2)::before{content:"Notes in four languages"}
-  .t1 td:nth-child(3)::before{content:"Invented requests"}
-  .t1 td:nth-child(4)::before{content:"Known notes"}
-  .t1 td:nth-child(5)::before{content:"Harder machine faults"}
-  .t1 td:nth-child(6)::before{content:"Robot waits, s per lot"}
+  .t1 td:nth-child(3)::before{content:"Requests without a button"}
+  .t1 td:nth-child(4)::before{content:"Instructions from documents"}
+  .t1 td:nth-child(5)::before{content:"Known notes"}
+  .t1 td:nth-child(6)::before{content:"Harder machine faults"}
+  .t1 td:nth-child(7)::before{content:"Robot waits, s per lot"}
   .t2 td:nth-child(2)::before{content:"Collisions, no safety code"}
   .t2 td:nth-child(3)::before{content:"Collisions with it"}
   .t2 td:nth-child(4)::before{content:"Wafers finished with it"}
@@ -172,7 +173,8 @@ section.part{margin-top:44px}section.part>h2{margin-top:0}
   <div class="card"><q>Stand still from 220 to 270 s. They are measuring vibration on the tool next to us.</q></div>
   <div class="card"><q>Wafers 3 and 9 are a pair. Run them in the same chamber, one right after the other.</q></div>
 </div>
-<div class="card big only"><h3>12 requests that no one had planned for</h3><div class="hb"><span>Nobody reads the messages</span><span><i style="width:8.33333%"></i></span><span>1 of 12</span></div><div class="hb"><span>A program looks for keywords</span><span><i style="width:16.6667%"></i></span><span>2 of 12</span></div><div class="hb me"><span>The AI reads them</span><span><i style="width:100%"></i></span><span>12 of 12</span></div><p>A separate AI session made them up for the test, the test wafer included; the three above are shortened. One test run each. For such a request the AI decides move by move, so the robot waits 95 s per lot on average.</p></div>
+<div class="card big only"><h3>12 requests that no one had planned for</h3><div class="hb"><span>Nobody reads the messages</span><span><i style="width:8.33333%"></i></span><span>1 of 12</span></div><div class="hb"><span>A program looks for keywords</span><span><i style="width:16.6667%"></i></span><span>2 of 12</span></div><div class="hb me"><span>The AI reads them</span><span><i style="width:91.6667%"></i></span><span>11 of 12</span></div><p>A separate AI session made them up for the test, the test wafer included; the three above are shortened. Each one ran three times, and the AI got 11 of them right every time. In the twelfth the robot once asked a person without need. For such a request the AI decides move by move, so the robot waits 96 s per lot on average.</p></div>
+<div class="card big only"><h3>6 instructions that people wrote</h3><div class="hb"><span>Nobody reads the messages</span><span><i style="width:0%"></i></span><span>0 of 6</span></div><div class="hb"><span>A program looks for keywords</span><span><i style="width:0%"></i></span><span>0 of 6</span></div><div class="hb me"><span>The AI reads them</span><span><i style="width:83.3333%"></i></span><span>5 of 6</span></div><p>They come from published documents: procedures of four university cleanrooms (<a href="https://web.mit.edu/mitnano-sops/www/sops/rie-cl2-samco-200ip-sop.pdf" rel="noopener">MIT</a>, <a href="https://www.engineering.upenn.edu/~nanosop/PECVD_SOP.htm" rel="noopener">Pennsylvania</a>, <a href="https://asrc.gc.cuny.edu/wp-content/uploads/media/facilities/facilities-demo/nanofabrication/user-resources/instrument-policies-procedures/Sputter-SOP.pdf" rel="noopener">New York</a>, <a href="https://docs.google.com/document/d/1snLk7dlAS4208__7vq3epqx0VVDXcaG6/export?format=pdf" rel="noopener">Minnesota</a>) and two patents (<a href="https://patents.google.com/patent/US6074443A/en" rel="noopener">one</a>, <a href="https://patents.google.com/patent/US5928389A/en" rel="noopener">two</a>) of a company that builds such machines. One of them says: run dummy wafers first, then the samples. Names and times are changed to fit this machine. One test run each. The sixth went wrong: the AI understood it, but gave the planner an order that was only nearly the same.</p></div>
 </section>
 
 <section class="part" id="numbers">
@@ -181,7 +183,7 @@ section.part{margin-top:44px}section.part>h2{margin-top:0}
 <div class="card cost"><h3>What it costs</h3>
   <p><b>US$2,891</b><span>one finished wafer (28 nm chips, 2020)</span></p>
   <p><b>US$0.01</b><span>the AI, for an everyday message, per lot of 12 wafers</span></p>
-  <p><b>US$0.34</b><span>the AI, when it decides move by move, per lot</span></p>
+  <p><b>US$0.35</b><span>the AI, when it decides move by move, per lot</span></p>
   <p class="src1">The wafer price is an estimate by <a href="https://cset.georgetown.edu/publication/ai-chips-what-they-are-and-why-they-matter/" rel="noopener">CSET</a>. How often a message is missed in a real factory is not known, so no saving is claimed.</p></div></div>
 </section>
 
@@ -197,7 +199,7 @@ section.part{margin-top:44px}section.part>h2{margin-top:0}
   <div><svg class="pic" viewBox="0 0 200 96" aria-hidden="true"><path d="M100 8l36 12v26c0 20-15 33-36 42-21-9-36-22-36-42V20z" fill="#e2f2e6" stroke="#1f7342" stroke-width="3" stroke-linejoin="round"/><path d="M84 47l12 12 22-24" fill="none" stroke="#1f7342" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>3. Safety rules check</b><span>Seven safety rules can refuse any move. No message can switch them off.</span></div>
 </div>
 <h3 class="sub">Behind the scenes</h3>
-<ul class="behind"><li><b>The AI is used only where it is needed.</b> Plain code alone handled 98 of 100 hard machine faults, such as a wafer that breaks.</li><li><b>The AI asks when a message is unclear.</b> Five test messages named no place. It changed nothing and asked back, for example: “Which chamber has the broken power step control cable?”</li><li><b>The safety rules were tested without the AI.</b> Three bad controllers made for this test took its place for 3,000 runs: 0 collisions, but in 5 runs a wafer was put onto a broken piece that the sensors had missed. In the tests of this version the AI never proposed a move that the rules had to refuse.</li><li><b>The robot is designed in CAD.</b> The 3D view shows the same model, part by part. Orders can also reach it over SECS/GEM, the standard link of chip machines, but only on my own emulator.</li></ul>
+<ul class="behind"><li><b>The AI is used only where it is needed.</b> Plain code alone handled 98 of 100 hard machine faults, such as a wafer that breaks.</li><li><b>The AI asks when a message is unclear.</b> Five test messages named no place. It changed nothing and asked back, for example: “Which chamber has the broken power step control cable?”</li><li><b>The safety rules were tested without the AI.</b> Three bad controllers made for this test took its place for 3,000 runs: 0 collisions, but in 5 runs a wafer was put onto a broken piece that the sensors had missed. In the tests of this version the rules never had to refuse a move of the AI. Once they called a person, because it was unsure of a right one.</li><li><b>The robot is designed in CAD.</b> The 3D view shows the same model, part by part. Orders can also reach it over SECS/GEM, the standard link of chip machines, but only on my own emulator.</li></ul>
 </section>
 
 <section class="part">

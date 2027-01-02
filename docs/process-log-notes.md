@@ -869,6 +869,50 @@ Changed
 - In Be the operator the notes now come first and the choice of language stands below them.
 - Checks: 563 tests passed. Deck: 20 of 20 slides without a finding. Poster: no finding. Pages: no error, and nothing wider than the screen at four widths. Video: 81.3 s, 9.8 MB.
 
+### 2027-01-02, evening: a new clip for social media
+
+- I said that a viewer would not understand the 31-second clip, and asked for a clear order (hook, background, problem, solution, conclusion), pictures that look more real and alive, and a better voice.
+  Claude Code looked for the reasons: the clip started in the middle, never said what a wafer is, and used factory words.
+- New order, with the chapter named on the screen: hook, background (chips are made on wafers, one arm moves them, a test wafer goes first), problem (no button, two more wafers go in too early), solution (the AI reads the message and says "not yet"), result (2 of 12 against 12 of 12).
+  A row of twelve discs shows the batch from the background to the solution.
+- New pictures: the CAD model in a bright cleanroom, traced light, wafers with a chip pattern, a worker with a tablet. The room, the worker and the glow in the chambers are drawn for the picture. Arm and wafers move as in the recorded runs of E1.
+- Voice: three voices of the same open model were compared. `af_heart` has the widest range of pitch (13.5 semitones; the others 10.8 and 9.5). A second model listened to the finished mix and heard every sentence.
+- The link and the QR code are gone from the clip. The rules for posts ask for a recording and not for a public link to a working app.
+- Failed at first: the walls were so white that the machine disappeared, the worker looked like a shop-window doll, and two labels stood on the caption. All fixed.
+- Checks: 51.5 s, 1080 x 1920, 30 pictures a second, 52 MB, loudness -14.7 LUFS. No text stands on other text at 102 moments. The words of the voice are checked against the results (2 and 12 of 12) each time the clip is built. 563 tests passed.
+- The old builder of the upright clip is removed from `tools/story/`; it stays in the history.
+
+### 2027-01-02, night: better evidence for the test wafer
+
+- I asked for the strengths and weaknesses, and then for help with the weak points. Claude Code looked first for what costs nothing: better sources.
+- Found and checked: an IBM patent (2008) says that in etching on 300 mm wafers a person takes the test wafer out and measures it, and that this can take several hours; GlobalFoundries engineers (2021) etch and measure
+  one wafer before the rest; a TSMC factory counted 163 operator errors in 1997 and 19 in 1998. Only the patent was read in full; the other two are an excerpt and an abstract.
+- Changed: `docs/project-details.md`, `docs/known-limits.md`, slides 4 and 17, and two answers in the talk. On slide 4 the IBM source takes the place of the Berkeley study, which stays in the details.
+- Still open, and still said: no source names a cluster tool like this one, and none says how often a message is missed. The twelve requests with no button ran once.
+
+### 2027-01-02, late night: a second test, and "12 of 12" becomes 11
+
+- Two weak points were left that a test could answer: the twelve requests had run only once, and an AI had written every message. Claude Code proposed to run the twelve two more times and to look for instructions that people
+  wrote. It told me before that the result could be worse than 12 of 12, and that the real number has to be written then. I agreed and allowed at most US$12.
+- First the plan, then the test: `docs/v7-repeat-plan.md` has the searches, the rule for choosing, the changes to names and times, the checks and the rule for counting. It was saved (commit `c317a09`) before the first search.
+  The instructions and their checks were saved (commit `821f368`) before the first run. Nothing in the agent was changed, and no run was repeated.
+- Searched: eight searches, 45 documents opened, 8 of them could not be read. Two searches gave nothing that fits. Six instructions are left: four procedures of university cleanrooms and two patents of Applied Materials.
+- Result of the twelve: 12, 11 and 12 of 12. Eleven were right in all three runs, and by the rule written before this is the number that counts. In the other one (E8, second run) the AI was right to wait but only 50 % sure, so
+  rule G6 called a person without need.
+- Result of the six: the AI kept 5, the keyword program 0, the planner alone 0. The sixth (J8) is a real mistake of the AI. The text says that a wafer has to be back before the next one leaves. The AI told the writer exactly
+  that, but gave the planner "one chamber at a time", and six times the next wafer left 14 s too early.
+- Found by a second count (a script that uses no code of the project) and by a count with every tolerance set to zero: two lots passed only because the checks allow 3 s. Without that it would be 10 of 12 and 4 of 6. This is written in the limits.
+- Changed: "12 of 12" is gone from every page, slide, video and text. The results have a new group "from real documents", and the demo has the six new lots, the failed one too. The tables said "wrong decisions: 0". That would have
+  hidden J8, so they now say what was counted: unsafe moves of the AI.
+- Corrected on the way: a lot of the main example costs US$0.29 and not US$0.34, which is the mean of all twelve.
+- Failed at first: on six slides the new sentences were too long for their boxes. The wide video came out with the layout of the upright clip, because one switch was left open when the clip got its own folder. Both fixed.
+- Video and clip: the result line was spoken again, and the video has the six documents as well. Two labels that touched another text for half a second were moved.
+- The package is now on A4 paper, and its first page no longer calls the public repository "code": it holds the demo and the results, the source repository is private.
+- Cost: 30 lots, 1,050 answers, US$9.89. All test runs of version 7 together: US$18.50.
+- Checks: 590 tests passed, 21 of them new: they hold the counts, play the two close lots back, and stop any public text that still says 12 of 12. Every page opens without an error, and nothing is wider than the screen, at 1440,
+  1366, 390 and 360 pixels; no text stands on other text in any tab of the 3D page. Deck: 20 of 20 slides without a finding. Poster: no finding. Video 84.8 s and 9.8 MB, clip 53.0 s; a second model listened to both and
+  heard every sentence. The package has 24 files, all under 10 MB; its first page, the intro and the design note have one page each.
+
 ## Reflection
 
 In Part D of the YAI template. Claude Code drafted the answers from what I had said and decided, and translated them; the last one is edited from my own answer. I checked and approved all of them.

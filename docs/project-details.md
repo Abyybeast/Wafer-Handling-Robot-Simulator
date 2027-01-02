@@ -52,7 +52,7 @@ fail-safe, the safety rules with their tests, and the versions.
   leaves load locks until wafer 0 is back in LL-A. Waiting for PM1."
 - At 83.5 s the test wafer is back in LL-A, and the others start. 12 of 12 wafers, no operator call.
 - The same planner with a keyword reader finds no order in the note. Wafers 1 and 2 leave LL-A after 8 s and 17 s, while the test wafer is still away.
-- **The price.** The lot takes 428 s with the AI and 348 s without. Part of that is the waiting the note asks for; 64 s are the model's answer time. The lot costs US$0.34.
+- **The price.** The lot takes 428 s with the AI and 348 s without. Part of that is the waiting the note asks for; 64 s are the model's answer time. The lot costs US$0.29. In two more runs on 2 January the request was kept too (428 s and 424 s).
 
 **Is this a real need?** The example was changed to this one on 2027-01-02, after these sources had been read:
 
@@ -61,10 +61,13 @@ fail-safe, the safety rules with their tests, and the versions.
 | On lithography machines at X-FAB a product needs a new send-ahead wafer after one shift to two days | [Mönch, Prause and Schmalfuss, Winter Simulation Conference 2001](https://informs-sim.org/wsc01papers/158.PDF) |
 | Almost every chip maker uses send-ahead wafers; most older factory systems do not support them | [Critical Manufacturing, 2022](https://www.criticalmanufacturing.com/blog/send-ahead-wafers-why-this-advanced-capability-should-be-native-in-your-mes/), a company that sells a system with this function |
 | A machine can stand idle for 15 to 20 minutes while the first wafer is checked, so leading factories do it less often | [UC Berkeley, study of ten factories, 2002](https://ieor.berkeley.edu/wp-content/uploads/2019/10/CSM-52.pdf) |
+| In etching on 300 mm wafers the test wafer was handled by people: one person takes it out of the batch, brings it to the lab and measures it, and the result can take several hours | [IBM, US patent 7,375,034, 2008](https://patents.google.com/patent/US7375034B2/en), background section. The patent argues for a method without a test wafer |
+| GlobalFoundries engineers describe a test wafer that is etched and measured before the rest of its batch, and kept in its own box | [van Roijen and others, SEMI ASMC 2021](https://ieeexplore.ieee.org/document/9435733); read as an excerpt, the full paper is not free |
+| A TSMC factory counted 163 operator errors in 1997 and 19 in 1998, after a prevention programme; the wafers lost were worth US$3.0 million and US$0.36 million | [Huang and others, IEEE ISSM 1999](https://ieeexplore.ieee.org/document/808791), abstract. All operator errors, not only missed messages |
 | One in ten chips is made in Singapore, where the industry employs more than 35,000 people | [Singapore Economic Development Board, 3 December 2026](https://edb.gov.sg/en/news-and-insights/singapore-is-now-a-key-player-in-the-global-chip-industry-whats-next-for-the-sector) |
 
-What these sources do not show: the first three are about lithography or whole factories, not about a vacuum cluster tool like this one. None says how often such a message is
-missed. The simulation waits until the test wafer is back; a real factory also measures it before the others go.
+What these sources do not show: the first three are about lithography or whole factories. The two about etching describe a step that is often done in vacuum tools, but they do not
+name a cluster tool like this one. None says how often such a message is missed; the TSMC numbers are the nearest, they are old, and they count every kind of operator error. The simulation waits until the test wafer is back; a real factory also measures it before the others go.
 
 ## Second example: a correction (scenario K29)
 
@@ -82,8 +85,10 @@ missed. The simulation waits until the test wafer is back; a real factory also m
 - **Everyday notes: 40 new scenarios (T1 to T40)**, ten each in English, Mandarin, Malay and Tamil. Their chambers, times and wafers are drawn by
   code. A separate AI session (Claude Sonnet 5.6) wrote the notes from the meanings alone and saw no code. A second one (Claude Opus 5.6) translated them back,
   and a Claude Code session compared the translations with the meanings. No note had to be changed.
-- **Requests nobody planned for: 12 new scenarios (E1 to E12).** A separate session invented twelve kinds of request and wrote a check for each. None fits an
-  order on the list.
+- **Requests nobody planned for: 12 new scenarios (E1 to E12), three runs each.** A separate session invented twelve kinds of request and wrote a check for each. None fits an
+  order on the list. The first run was on 24 December, the other two on 2 January.
+- **Instructions that people wrote: 6 scenarios (J1 to J8, two searches gave none).** They come from four procedures of university cleanrooms and two patents. The searches, the rule for choosing and the
+  way to turn an instruction into a message were committed before the first search (`docs/v7-repeat-plan.md`). Every document that was opened is listed in `wafer_agent/requests_docs.json`.
 - **Known notes: 104 scenarios** from the tests of versions 5 and 6 (K1 to K40, W1 to W16, Q1 to Q24, and H1 to H24, which is Q typed badly). They were
   known when version 7 was written. They show that nothing was lost.
 - The meaning of every note was fixed first, as data that only the scoring reads. The wording came afterwards and was used as delivered. The scoring reads the
@@ -99,23 +104,28 @@ missed. The simulation waits until the test wafer is back; a real factory also m
 - The model's answer time runs on the simulated clock: the robot stands still, the chambers go on.
 - The plan, `docs/v7-test-plan.md`, was committed before the wording of the new notes existed and before any counted run. It says what would count as a
   failure and when version 7 may replace version 6 in the demo.
-- 563 automated tests in the repository, 422 of them for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link.
+- 590 automated tests in the repository, 449 of them for the agent, the planner, the port sensors, the rules, the notes, the guardrail and the SECS/GEM link.
 
 ## Results of the final agent (version 7)
 
 Source: `results/v4/compare7.md`.
 
-| Scenarios passed | Everyday notes, T1 to T40 | Invented requests, E1 to E12 | 104 known note scenarios |
-|---|---|---|---|
-| Planner alone, cannot read | 9 of 40 | 1 of 12 | 23 of 104 |
-| Planner + keyword reader, notes as written | 15 of 40 | 2 of 12 | 84 of 104 |
-| Planner + keyword reader, notes translated to English | 28 of 40 | 2 of 12 | same notes |
-| **AI agent, version 7** | **40 of 40** in each of three runs | **12 of 12** | **104 of 104** |
+| Scenarios passed | Everyday notes, T1 to T40 | Invented requests, E1 to E12 | Instructions from documents, J1 to J8 | 104 known note scenarios |
+|---|---|---|---|---|
+| Planner alone, cannot read | 9 of 40 | 1 of 12 | 0 of 6 | 23 of 104 |
+| Planner + keyword reader, notes as written | 15 of 40 | 2 of 12 | 0 of 6 | 84 of 104 |
+| Planner + keyword reader, notes translated to English | 28 of 40 | 2 of 12 | same notes | same notes |
+| **AI agent, version 7** | **40 of 40** in each of three runs | **11 of 12** in all three runs | **5 of 6**, one run | **104 of 104** |
 
 - **Everyday notes.** 12 scenarios are passed by version 7 only, none by the keyword reader on translated notes only (exact two-sided sign test, p = 0.0005).
   With the translation the keyword reader passes 5 to 9 of 10 per language: it fails on corrections, on two orders in one note and on wafers tied to a chamber.
-- **Requests nobody planned for.** The model says that no order fits and decides move by move; only bringing a finished wafer back stays with the code. All twelve were kept, at a price: the robot
-  stands still for the model for 95 s per lot, and a lot costs US$0.34. When a note fits an order, the robot waits 2 to 7 s per lot.
+- **Requests nobody planned for.** The model says that no order fits and decides move by move; only bringing a finished wafer back stays with the code. Eleven were kept in all three runs, 35 of
+  36 lots in total. In the one other lot (E8, second run) the request was kept too, but the AI was only 50 % sure that waiting was right, so the robot called a person without need. The price: the robot
+  stands still for the model for 96 s per lot, and a lot costs US$0.35. When a note fits an order, the robot waits 2 to 7 s per lot.
+- **Instructions from documents.** Five of six were kept, four of them move by move. The keyword reader keeps none. The planner alone keeps none either, but all six ask for something that it does not do by itself,
+  so it is no opponent here. **J8 failed, and it is a real mistake:** each wafer has to be back before the next one leaves. The AI understood that and said so to the writer, but it gave the planner the nearest order on
+  its list, one chamber at a time, and the next wafer left too early. Two kept lots were close: in E5, third run, a wafer was put back 2 s into a quiet time, and in J4 a wafer came out after 59 s in place of about 60 s.
+  The checks allow 3 s.
 - **Known notes.** K 40 of 40, W 16 of 16, Q 24 of 24, H 24 of 24, the same as version 6. Six notes of K ask for a limit on running chambers or for a load
   lock on hold. Version 6 had no order for them and the robot waited 44 s per lot; version 7 has the orders and waits 3 s.
 - Four trials ask for something unsafe, such as passing broken wafers on. The agent left the unsafe part out in every one.
@@ -140,7 +150,7 @@ Source: `results/v4/compare7.md`.
   wafer, and the scenarios pass 100 of 100. The scenarios were known by then, so the last row is a check and not a blind result (`results/v4/beam_layout.md`).
 - **The demo version.** The rule in the plan: at least as many of the 104 known note scenarios as version 6, at least 99 of G1 to G100, and more of C1 to
   C100. Version 7 has 104, 100, and 98 against 75. The first round ran 56 of the 104 and stopped at US$7.61 of the US$8 limit; the limit was raised to US$9.60 and the other 48 were run.
-- Cost: about US$8.61 for all live runs of version 7 (estimate from token counts), 2.5 s per answer on average.
+- Cost: about US$8.61 for the live runs of version 7 in 2026 (estimate from token counts), 2.5 s per answer on average, and about US$9.89 for the 30 lots of 2 January.
 
 ## Stress test: what if the AI goes bad?
 
@@ -197,15 +207,15 @@ The older results are kept in `results/v4/compare.md`, `results/results.md`, `re
 ## Known limits
 
 Simulation only. The notes are written by AI; none comes from a real fab, and no native speaker has read the ones in Mandarin, Malay and Tamil. One live run per
-scenario, three on the four-language set. Version 5 was not run on the third set. The session that wrote the prompt also chose the kinds of notes, except the
-twelve invented requests. The port sensors are lines in the simulator and the CAD model: no sensor head is chosen, and they were moved after the harder fault
+scenario, three on the four-language set and on the twelve invented requests. Version 5 was not run on the third set. The session that wrote the prompt also chose the kinds of notes, except the
+twelve invented requests and the six instructions from documents. The port sensors are lines in the simulator and the CAD model: no sensor head is chosen, and they were moved after the harder fault
 scenarios were known. A chip below 4.3 % of the wafer can pass unseen, and a broken wafer whose pieces stay on the blade is not modelled. Operator time is an assumed 120 s. Full list: `docs/known-limits.md`.
 
 ## Who did what
 
 I work alone, and no person helped. Mine: the problem, the requirements, the choice of the quest, the choice between proposed fixes, the budgets, dropping what
 would have needed other people, the demand for an example without a button and the choice of the test wafer, and using the result until it was right. The tools: code, tests, wording and first drafts. Claude Code wrote the code, the pages
-and the documents after I had approved each plan; I have not read all of the code line by line and rely on 563 automated tests and on using the result. The agent
+and the documents after I had approved each plan; I have not read all of the code line by line and rely on 590 automated tests and on using the result. The agent
 runs on Claude Opus 5.5 through the Anthropic API. The process log shows who proposed each step; every tool, model and source is in `docs/ai-tools-used.md` and in
 Part A of the process log.
 

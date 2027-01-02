@@ -2,7 +2,7 @@
 
 YAI Singapore 26/27. Layout: the YAI process log template (Parts A to D).
 
-Claude Code filled in this log on 26 December 2026, entry 9 on 30 December and entry 10 on 2 January, from my dated notes (`docs/process-log-notes.md`), the commits, and my own messages in the work
+Claude Code filled in this log on 26 December 2026, entry 9 on 30 December and entries 10 and 11 on 2 January, from my dated notes (`docs/process-log-notes.md`), the commits, and my own messages in the work
 sessions. My messages were in Indonesian; the quotes are translated. Everything in it is simulation. There is no hardware.
 
 ## Part A: About our team
@@ -43,6 +43,7 @@ The full list, with dates and what each one wrote, is in `docs/ai-tools-used.md`
 | Python libraries: NumPy, SciPy, Matplotlib, secsgem, PySide6, PyVista, ezdxf | Public packages, listed in `requirements.txt` | Simulator, plots, factory messages, console, drawings |
 | Dimensions and limits of the tool | Standards, data sheets, vendor catalogues and patents; each value has its source in `cad/design.py` | The size and the speed of the simulated robot |
 | FreeCAD, KiCad, CalculiX, Blender, Google Chrome | Free programs | CAD model, circuit board, strength check, renders, page tests |
+| Six instructions from published documents | Procedures of four university cleanrooms (MIT.nano, University of Pennsylvania, CUNY, University of Minnesota) and two patents of Applied Materials; each link is in `wafer_agent/requests_docs.json` | As test messages that people wrote. The words stay close to the published ones, names and times are changed to fit my machine |
 | Facts on test wafers and on the chip industry in Singapore | Four public sources, named with links in `docs/project-details.md` (First example) | To choose the main example and to say how common it is |
 
 ## Part B: Dated entries
@@ -260,13 +261,35 @@ One-line notes: 21 December, first poster; I asked for a different and denser de
 | | What it gave back | I wanted to try fault prediction first. On 300 simulated lots with a slow drift, a trained model warned in time in 20 %, the best simple rule in 9 %, the alarm the machine has now in 12 %. Better, but it misses four out of five. Then it proposed requests that have no button, and named the test wafer. |
 | | What we did with it | ☒ Did not use it (fault prediction) ☒ Used it as an idea and made our own (the test wafer) |
 | | Why we decided that | Where a button exists, a button is better. Testing one wafer first is routine in chip factories, and a company that sells a function for it says that most older systems have none. |
-| 4. What we changed, and why | What we tested, what happened | The recorded lot with this request. Without the AI, wafers 1 and 2 leave after 8 and 17 seconds. With the AI, all eleven wait until the test wafer is back. Of twelve requests without a button the AI kept 12, a keyword program 2. |
+| 4. What we changed, and why | What we tested, what happened | The recorded lot with this request. Without the AI, wafers 1 and 2 leave after 8 and 17 seconds. With the AI, all eleven wait until the test wafer is back. Of twelve requests without a button the AI kept 12 in the one run there was until then, a keyword program 2 (entry 11 has the result of three runs). |
 | | What we changed after that | The test wafer is the first example on the start page, in the demo, the story, the 3D view, the deck, the poster and the video. The older example stays as the second one. |
 | | Something the AI got wrong | The main example until then was a note about the wrong chamber. Two buttons could have done the same, and no page said so. And the demo page showed "Waits" for the robot all the time, also while the arm was moving. That was noticed only when the new video was filmed. It is mended, with two new tests. |
 | 5. Help received | | Nobody. |
 | 6. Evidence | | Sources: `docs/project-details.md`. Commits `512f32c` (pages), `e2a9d83` (deck), `97954e1` (poster), `6eac088` (the robot's display). Start page on 1 January (left) and on 2 January (right). |
 
 ![Start page before and after the change of the example](../presentation-assets/process-log/start_page_test_wafer_before_after.jpg)
+
+### Key entry 11: a second test that could only make my best result smaller
+
+| Heading | Prompt | |
+|---|---|---|
+| 1. Date | Today's date | 2 January 2027, in the evening |
+| | Who worked, who did what | Solo. I asked where my project is weak, wanted to work on that and gave the money for one more test. Claude Code named the weak points, wrote the test plan, looked for the documents, ran the test and changed every page. |
+| 2. What we did | Today I wanted to... | Use the last week for the weakest points of the project. |
+| | Where the idea came from | ☒ One of us ☐ Something we saw or read ☒ The AI suggested it ☐ A helper suggested it. To work on the weak points was my idea. This test was proposed by Claude Code. |
+| 3. What the AI did, and what we decided | The job we gave the AI | Two weak points: my 12 requests without a button had run only once, and an AI had written all of them. So run them two more times, and find instructions that people wrote. |
+| | What we expected to get | The same 12 of 12, or less. Claude Code told me before that the result could get worse, and that the real number has to be written then. I agreed. |
+| | What we asked it | "I want to know where the strengths and the weaknesses of my project are." "Can you help me to overcome these weaknesses? I still have time." "Yes, at most US$12." |
+| | What it gave back | A plan with fixed searches and fixed rules for counting, saved before the first search. Six instructions out of 45 opened documents: four procedures of university cleanrooms and two patents. 30 recorded lots for about US$9.89. |
+| | What we did with it | ☒ Kept it as it was |
+| | Why we decided that | One good run is no proof. And an AI that passes the exam of another AI convinces nobody. |
+| 4. What we changed, and why | What we tested, what happened | The requests: 12, 11 and 12 of 12. Eleven were right in all three runs. The instructions from documents: the AI kept 5 of 6, the keyword program none. |
+| | What we changed after that | "12 of 12" is gone from every page, slide and video. It is now "11 of 12, in all three runs". The six instructions are in the demo, the failed one too. The agent was not changed, so that the numbers stay honest. |
+| | Something the AI got wrong | One patent says: bring a wafer back before the next one leaves. The AI understood that and said so. But it gave the planner the nearest order on its list, one chamber at a time, and the next wafer left too early. In another lot it was right to wait but only 50 % sure, so the robot called a person without need. And two lots passed only because the check allows 3 seconds. A second count and a count without any tolerance found them, and the limits name them. |
+| 5. Help received | | Nobody. |
+| 6. Evidence | | Plan: commit `c317a09`, before the search. Recordings: commit `ddf7552`. All results: `docs/v7-repeat-plan.md`. The demo page after the instruction that the AI got wrong: |
+
+![The demo page after the instruction that the AI got wrong](../presentation-assets/process-log/demo_page_ai_mistake.jpg)
 
 One-line notes: 1 January, a video with a voice, 3D pictures and the real results; only my display name on everything.
 

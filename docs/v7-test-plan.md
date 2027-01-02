@@ -124,7 +124,8 @@ delivered: the 12 check functions ran without an error on 12 planner runs each (
 - **What that costs.** The robot stands still for the model for 95 s per lot (between 62 s and 148 s), 416 answers in 12 lots, US$0.34 per lot. Version 7 makes 99.0 wafers per hour
   here; the planner alone makes 126.0 and breaks eleven of the twelve requests. On a real tool a request of a new kind would be slow in this way until someone adds an order for it.
 - The planner alone keeps E12 (finished wafers must come out within 10 s) because it unloads finished wafers at once anyway. The keyword reader also keeps E9.
-- One live run. The requests, the notes and the agent all come from Claude models.
+- One live run on that day. The requests, the notes and the agent all come from Claude models. Two more runs on 2 January 2027 kept 11 and 12 of them: **11 of 12 are right in all three runs**, and this is the number that counts
+  (`docs/v7-repeat-plan.md`).
 
 ### Known note sets
 
